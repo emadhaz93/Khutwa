@@ -1,0 +1,35 @@
+name: Build Khutwa 6.4 APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reassemble and verify full project
+        run: |
+          cat khutwa64-01.bin khutwa64-02.bin khutwa64-03.bin khutwa64-04.bin khutwa64-05.bin > project.zip
+          echo 'cc597f18f693c49fe977f2a4e42a5dd2b77586c1aeed7041ac54c2744eef6ecc  project.zip' | sha256sum -c -
+          unzip -q project.zip -d project
+          cd project
+          python3 Tests/check.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Build full debug APK
+        working-directory: project/Android
+        run: gradle --no-daemon :app:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Khutwa-6.4-Full-APK
+          path: project/Android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
