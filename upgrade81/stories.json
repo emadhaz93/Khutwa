@@ -1,0 +1,380 @@
+[
+  {
+    "id": "story-7",
+    "kind": "story",
+    "level": "A1",
+    "title": "المظلة الحمراء",
+    "subtitle": "Der rote Regenschirm",
+    "pairs": [
+      [
+        "Es ist Montagmorgen. Draußen regnet es. Sami möchte zur Schule gehen, aber er findet seinen Regenschirm nicht. Im Flur steht ein roter Schirm. Er gehört seiner Schwester. Sami fragt sie: „Kann ich deinen Schirm nehmen?“ Sie sagt ja, denn sie bleibt heute zu Hause. An der Bushaltestelle wartet eine Frau ohne Schirm. Sami stellt sich neben sie. Sie stehen zusammen unter dem roten Schirm, bis der Bus kommt. Die Frau bedankt sich. In der Schule erzählt Sami seinem Freund von der kleinen Begegnung. Am Abend bringt er den Schirm zurück.",
+        "إنه صباح الاثنين. تمطر في الخارج. يريد سامي الذهاب إلى المدرسة لكنه لا يجد مظلته. في الممر مظلة حمراء تخص أخته. يسألها: هل يمكنني أخذ مظلتك؟ توافق لأنها ستبقى في المنزل اليوم. عند موقف الحافلة تنتظر امرأة بلا مظلة. يقف سامي بجانبها. يقفان تحت المظلة الحمراء حتى تأتي الحافلة. تشكره المرأة. في المدرسة يحكي لصديقه عن اللقاء الصغير. وفي المساء يعيد المظلة."
+      ]
+    ],
+    "words": [
+      [
+        "der Regenschirm",
+        "المظلة"
+      ],
+      [
+        "die Bushaltestelle",
+        "موقف الحافلة"
+      ],
+      [
+        "gehören",
+        "يخص"
+      ],
+      [
+        "zurückbringen",
+        "يعيد"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "لمن تعود المظلة الحمراء؟",
+        "options": [
+          "لصديقه",
+          "لأخته",
+          "لمعلمه"
+        ],
+        "answer": 1,
+        "why": "Sie gehört seiner Schwester."
+      },
+      {
+        "text": "أين قابل المرأة؟",
+        "options": [
+          "في المدرسة",
+          "في المنزل",
+          "عند موقف الحافلة"
+        ],
+        "answer": 2,
+        "why": "An der Bushaltestelle."
+      },
+      {
+        "text": "ماذا فعل سامي مساء؟",
+        "options": [
+          "أعاد المظلة",
+          "اشترى حافلة",
+          "ذهب إلى المدرسة"
+        ],
+        "answer": 0,
+        "why": "Er bringt den Schirm zurück."
+      }
+    ]
+  },
+  {
+    "id": "story-8",
+    "kind": "story",
+    "level": "A2",
+    "title": "وصفة من الجيران",
+    "subtitle": "Ein Rezept von nebenan",
+    "pairs": [
+      [
+        "Nora war gerade in eine neue Wohnung gezogen und kannte im Haus noch niemanden. Am Sonntag wollte sie einen Kuchen backen. Als sie den Teig vorbereitete, merkte sie, dass sie keine Eier mehr hatte. Die Geschäfte in ihrer Nähe waren geschlossen. Sie klingelte bei ihrer Nachbarin, die ihr zwei Eier gab. Nora fragte nach einem einfachen Rezept, weil sie beim Backen noch unsicher war. Die Nachbarin erklärte ihr, wie lange der Kuchen im Ofen bleiben sollte. Später brachte Nora ihr zwei Stücke Kuchen. Die beiden tranken zusammen Kaffee und erzählten von ihren Familien. Seit diesem Nachmittag grüßen sie sich nicht mehr nur im Treppenhaus, sondern besuchen sich manchmal auch am Wochenende.",
+        "كانت نورا قد انتقلت إلى شقة جديدة ولم تكن تعرف أحدًا في المبنى. أرادت يوم الأحد خبز كعكة، لكنها لاحظت أثناء إعداد العجين أن البيض نفد. كانت المتاجر القريبة مغلقة. قرعت جرس جارتها فأعطتها بيضتين. طلبت نورا وصفة سهلة لأنها ما زالت غير واثقة في الخَبز. شرحت لها الجارة مدة بقاء الكعكة في الفرن. أحضرت نورا لاحقًا قطعتين من الكعكة لجارتها. شربتا القهوة وتحدثتا عن عائلتيهما. ومنذ ذلك العصر لم تعودا تكتفيان بالتحية في الدرج، بل تتزاوران أحيانًا في نهاية الأسبوع."
+      ]
+    ],
+    "words": [
+      [
+        "der Teig",
+        "العجين"
+      ],
+      [
+        "der Ofen",
+        "الفرن"
+      ],
+      [
+        "klingeln",
+        "يقرع الجرس"
+      ],
+      [
+        "das Treppenhaus",
+        "بيت الدرج"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "لماذا قرعت نورا جرس الجارة؟",
+        "options": [
+          "لأنها فقدت المفتاح",
+          "لأنها تريد الانتقال",
+          "لأن البيض نفد"
+        ],
+        "answer": 2,
+        "why": "Es fehlten Eier."
+      },
+      {
+        "text": "كيف ردت نورا الجميل؟",
+        "options": [
+          "أحضرت قطعتين من الكعكة",
+          "أعطتها كتابًا",
+          "اتصلت بالمتجر"
+        ],
+        "answer": 0,
+        "why": "Zwei Stücke Kuchen."
+      },
+      {
+        "text": "كيف تغيرت العلاقة؟",
+        "options": [
+          "انتقلتا إلى مدينة أخرى",
+          "بدأتا تتزاوران",
+          "توقفتا عن التحية"
+        ],
+        "answer": 1,
+        "why": "Sie besuchen sich manchmal."
+      }
+    ]
+  },
+  {
+    "id": "story-9",
+    "kind": "story",
+    "level": "B1",
+    "title": "رسالة لم تصل",
+    "subtitle": "Eine Nachricht, die nicht ankam",
+    "pairs": [
+      [
+        "Yusuf hatte mit einem Freund vereinbart, am Freitag gemeinsam eine Ausstellung zu besuchen. Kurz vor dem Treffen musste er länger arbeiten. Er schrieb seinem Freund eine Nachricht, in der er vorschlug, sich eine Stunde später zu treffen. Da sein Handy fast leer war, schaltete er es aus. Als er am Museum ankam, wartete dort niemand. Er lud sein Handy in einem Café auf und stellte fest, dass die Nachricht wegen einer schlechten Verbindung nicht gesendet worden war. Sein Freund war inzwischen nach Hause gefahren. Yusuf rief ihn an und entschuldigte sich, ohne die Technik für alles verantwortlich zu machen. Er hätte die Nachricht vor dem Ausschalten überprüfen können. Sein Freund war zunächst enttäuscht, nahm die Entschuldigung aber an. Sie vereinbarten einen neuen Termin und beschlossen, künftig bei Änderungen kurz anzurufen. Yusuf erkannte, dass zuverlässige Kommunikation nicht nur darin besteht, eine Nachricht zu schreiben, sondern auch sicherzustellen, dass sie angekommen ist.",
+        "اتفق يوسف مع صديق على زيارة معرض يوم الجمعة. قبيل اللقاء اضطر للبقاء في العمل مدة أطول. كتب رسالة يقترح فيها تأخير اللقاء ساعة. ولأن بطارية هاتفه أوشكت على النفاد أطفأه. عندما وصل إلى المتحف لم يجد أحدًا. شحن هاتفه في مقهى واكتشف أن الرسالة لم تُرسل بسبب ضعف الاتصال. كان صديقه قد عاد إلى بيته. اتصل به واعتذر دون تحميل التقنية كامل المسؤولية؛ فقد كان يمكنه التحقق من إرسال الرسالة قبل إطفاء الهاتف. شعر الصديق بخيبة أمل أولًا لكنه قبل الاعتذار. اتفقا على موعد آخر وعلى الاتصال هاتفيًا مستقبلًا عند تغيير الخطط. أدرك يوسف أن التواصل الموثوق ليس مجرد كتابة رسالة، بل التأكد من وصولها أيضًا."
+      ]
+    ],
+    "words": [
+      [
+        "die Verbindung",
+        "الاتصال"
+      ],
+      [
+        "vereinbaren",
+        "يتفق على"
+      ],
+      [
+        "enttäuscht",
+        "خائب الأمل"
+      ],
+      [
+        "sicherstellen",
+        "يتأكد من"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "لماذا لم يجد يوسف صديقه؟",
+        "options": [
+          "الرسالة لم تصل والصديق غادر",
+          "أغلق المتحف",
+          "ضاع هاتف الصديق"
+        ],
+        "answer": 0,
+        "why": "Die Nachricht wurde nicht gesendet."
+      },
+      {
+        "text": "ما مسؤولية يوسف التي اعترف بها؟",
+        "options": [
+          "لم يكن عليه فعل شيء",
+          "كان يمكنه التأكد من الإرسال",
+          "كان يجب أن يشتري متحفًا"
+        ],
+        "answer": 1,
+        "why": "Er hätte die Nachricht überprüfen können."
+      },
+      {
+        "text": "ما الاتفاق الجديد؟",
+        "options": [
+          "إلغاء كل اللقاءات",
+          "عدم استخدام الهاتف",
+          "الاتصال عند تغيير الموعد"
+        ],
+        "answer": 2,
+        "why": "Bei Änderungen kurz anrufen."
+      }
+    ]
+  },
+  {
+    "id": "story-10",
+    "kind": "story",
+    "level": "B2",
+    "title": "الممر المشترك",
+    "subtitle": "Der gemeinsame Flur",
+    "pairs": [
+      [
+        "In einem Mehrfamilienhaus entstand ein Konflikt, weil mehrere Bewohner ihre Fahrräder im gemeinsamen Flur abstellten. Für diejenigen, die täglich damit zur Arbeit fuhren, war der Platz praktisch. Eine ältere Bewohnerin berichtete jedoch, dass sie mit ihrem Rollator kaum noch an den Fahrrädern vorbeikam. Der Hausverwalter wollte zunächst sämtliche Fahrräder entfernen lassen. Bei einem Treffen zeigte sich, dass einige Bewohner keine andere sichere Abstellmöglichkeit hatten. Eine Studentin schlug vor, den ungenutzten Raum neben dem Eingang genauer zu prüfen. Gemeinsam maßen die Beteiligten den Platz aus und fragten die Verwaltung, welche Nutzung dort zulässig wäre. Nachdem die Voraussetzungen geklärt waren, wurden geeignete Stellplätze eingerichtet. Der Flur blieb frei, und die Fahrradbesitzer mussten ihre Räder nicht mehr draußen stehen lassen. Nicht alle waren mit der Lösung völlig zufrieden, denn der neue Raum war kleiner als erwartet. Dennoch akzeptierten sie die Regelung. Die Diskussion hatte gezeigt, dass die Interessen der anderen leichter nachvollziehbar werden, wenn konkrete Schwierigkeiten statt pauschaler Vorwürfe zur Sprache kommen.",
+        "نشأ خلاف في مبنى سكني لأن بعض السكان وضعوا دراجاتهم في الممر المشترك. كان المكان عمليًا لمن يذهبون بها يوميًا إلى العمل. لكن ساكنة مسنة أوضحت أنها بالكاد تستطيع المرور باستخدام مشاية. أراد مدير المبنى أولًا إزالة الدراجات كلها. تبين في اجتماع أن بعض السكان لا يملكون بديلًا آمنًا. اقترحت طالبة فحص الغرفة غير المستخدمة قرب المدخل. قاس المشاركون المساحة وسألوا الإدارة عن الاستخدام المسموح. وبعد توضيح الشروط جُهزت أماكن مناسبة. بقي الممر خاليًا ولم يعد على أصحاب الدراجات تركها خارجًا. لم يرض الجميع تمامًا لصغر المساحة، لكنهم قبلوا الترتيب. أظهر النقاش أن فهم مصالح الآخرين يصبح أسهل عند طرح المشكلات المحددة بدل الاتهامات العامة."
+      ]
+    ],
+    "words": [
+      [
+        "abstellen",
+        "يضع / يركن"
+      ],
+      [
+        "der Rollator",
+        "مشاية بعجلات"
+      ],
+      [
+        "zulässig",
+        "مسموح"
+      ],
+      [
+        "der Vorwurf",
+        "الاتهام"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "ما حاجة الساكنة المسنة؟",
+        "options": [
+          "غرفة دراسة",
+          "ممر يمكن عبوره بسهولة",
+          "مزيد من الدراجات"
+        ],
+        "answer": 1,
+        "why": "Sie kam kaum vorbei."
+      },
+      {
+        "text": "ما الخطوة التي ساعدت على الحل؟",
+        "options": [
+          "إلغاء الاجتماع",
+          "تجاهل الاعتراض",
+          "فحص المساحة البديلة وشروط استخدامها"
+        ],
+        "answer": 2,
+        "why": "Sie prüften den ungenutzten Raum."
+      },
+      {
+        "text": "ما دلالة النهاية؟",
+        "options": [
+          "التفاهم ممكن رغم عدم الرضا الكامل",
+          "الجميع حصل على كل ما يريد",
+          "الخلاف لم يتغير"
+        ],
+        "answer": 0,
+        "why": "Sie akzeptierten die Regelung trotz Einschränkungen."
+      }
+    ]
+  },
+  {
+    "id": "story-11",
+    "kind": "story",
+    "level": "C1",
+    "title": "التجربة الثانية",
+    "subtitle": "Der zweite Versuch",
+    "pairs": [
+      [
+        "Für ein Seminar über digitale Lernmethoden untersuchte Jana, ob kurze Wiederholungsphasen den Wortschatz von Studierenden verbessern. In ihrer ersten Untersuchung schnitt die Gruppe, die regelmäßig wiederholt hatte, deutlich besser ab als die Vergleichsgruppe. Jana war begeistert und begann bereits, eine allgemeine Empfehlung zu formulieren. Ihre Betreuerin fragte jedoch, wie die Teilnehmenden den Gruppen zugeordnet worden waren. Jana musste einräumen, dass sich die Studierenden selbst für eine Gruppe entschieden hatten. Möglicherweise waren diejenigen, die ohnehin motivierter lernten, häufiger in der Wiederholungsgruppe vertreten. In einer zweiten Untersuchung wurden die Gruppen nach dem Zufallsprinzip gebildet. Beide erhielten dieselbe Lernzeit, unterschieden sich aber in der Verteilung der Übungen. Der beobachtete Vorteil fiel nun geringer aus. Jana hätte das erste Ergebnis in ihrem Bericht hervorheben und die zweite Untersuchung als weniger gelungen darstellen können. Stattdessen erläuterte sie, weshalb der zweite Versuch eine andere Aussagekraft besaß. Sie diskutierte außerdem, dass auch dieser Versuch Grenzen hatte, etwa die kurze Beobachtungsdauer. Das Seminar bewertete ihre Arbeit nicht deshalb positiv, weil sie eine spektakuläre Wirkung nachgewiesen hatte, sondern weil sie ihre ursprüngliche Deutung anhand neuer Erkenntnisse korrigierte.",
+        "في حلقة حول طرق التعلم الرقمية، درست يانا ما إذا كانت فترات المراجعة القصيرة تحسن حصيلة الطلاب اللغوية. في بحثها الأول تفوقت مجموعة المراجعة المنتظمة بوضوح. تحمست وبدأت صياغة توصية عامة، لكن مشرفتها سألتها عن كيفية توزيع المشاركين. أقرت يانا بأن الطلاب اختاروا مجموعاتهم بأنفسهم. وربما تركز الأكثر دافعية في مجموعة المراجعة. في الدراسة الثانية شُكلت المجموعات عشوائيًا، وتساوت في وقت التعلم واختلف توزيع التدريبات. أصبح التفوق الملحوظ أصغر. كان يمكنها إبراز النتيجة الأولى وتصوير الثانية على أنها أقل نجاحًا. لكنها شرحت لماذا كانت للثانية قوة استدلالية مختلفة، وناقشت حدودها أيضًا مثل قصر الملاحظة. حصل عملها على تقييم إيجابي لا لأنها أثبتت أثرًا مذهلًا، بل لأنها صححت تفسيرها الأصلي استنادًا إلى معرفة جديدة."
+      ]
+    ],
+    "words": [
+      [
+        "zuordnen",
+        "يوزع على فئات"
+      ],
+      [
+        "das Zufallsprinzip",
+        "مبدأ العشوائية"
+      ],
+      [
+        "die Aussagekraft",
+        "القوة الاستدلالية"
+      ],
+      [
+        "einräumen",
+        "يقر"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "ما المشكلة المنهجية في التجربة الأولى؟",
+        "options": [
+          "غياب أي مفردات",
+          "تساوي النتائج",
+          "الاختيار الذاتي للمجموعات"
+        ],
+        "answer": 2,
+        "why": "Selbstzuordnung kann die Gruppen verzerren."
+      },
+      {
+        "text": "لماذا كانت الثانية مختلفة؟",
+        "options": [
+          "توزيع عشوائي ووقت تعلم متساوٍ",
+          "تغيير لغة الطلاب",
+          "إلغاء التمارين"
+        ],
+        "answer": 0,
+        "why": "Die Zuordnung erfolgte zufällig."
+      },
+      {
+        "text": "ما سبب التقييم الإيجابي؟",
+        "options": [
+          "إخفاء الحدود",
+          "تصحيح التفسير وفق الأدلة",
+          "إثبات نتيجة كبيرة فقط"
+        ],
+        "answer": 1,
+        "why": "Sie korrigierte ihre Deutung."
+      }
+    ]
+  },
+  {
+    "id": "story-12",
+    "kind": "story",
+    "level": "C2",
+    "title": "نافذة على الساحة",
+    "subtitle": "Das Fenster zum Platz",
+    "pairs": [
+      [
+        "Jeden Morgen betrachtete Herr Kern von seinem Fenster aus den kleinen Platz vor dem Haus. Er kannte die Gewohnheiten der Menschen, die dort vorbeigingen, glaubte zumindest, sie zu kennen. Ein Mann mit einer Ledertasche erschien stets kurz nach acht, eine Frau stellte regelmäßig einen Korb vor die Tür des Blumenladens. Aus diesen wiederkehrenden Bewegungen entwarf Herr Kern Geschichten, die er seiner Nichte bei ihren Besuchen erzählte. Als der Mann mehrere Tage ausblieb, erklärte er dessen Abwesenheit mit einer Reise. Die Nichte fragte, ob er ihn denn persönlich kenne. Herr Kern musste verneinen. Eines Tages wurde auf dem Platz eine Bank aufgestellt, von der aus man die Fenster der gegenüberliegenden Häuser sehen konnte. Herr Kern setzte sich dorthin und bemerkte eine Person, die hinter seinem eigenen Fenster stand: seine Nichte, die während seines Spaziergangs die Pflanzen goss. Aus dieser Entfernung schien ihm sogar die vertraute Gestalt rätselhaft. Er stellte sich vor, jemand könnte ihr Verhalten beobachten und daraus eine ebenso überzeugende wie falsche Geschichte ableiten. Am Abend erzählte er seiner Nichte von dieser Erfahrung. Sie widersprach nicht, fragte aber, ob er nun ganz auf seine Geschichten verzichten werde. Herr Kern antwortete, das wäre schade. Er wolle lediglich lernen, zwischen dem, was er gesehen habe, und dem, was er daraus mache, einen kleinen Abstand zu lassen. Seitdem begann er seine Erzählungen mit einem Wort, das er früher für überflüssig gehalten hatte: vielleicht.",
+        "كان السيد كيرن ينظر كل صباح من نافذته إلى الساحة الصغيرة أمام المنزل. عرف عادات المارة، أو ظن أنه يعرفها. يظهر رجل بحقيبة جلدية بعد الثامنة بقليل، وتضع امرأة سلة أمام متجر الزهور بانتظام. نسج من الحركات المتكررة قصصًا يرويها لابنة أخيه أو أخته عند زيارتها. وعندما غاب الرجل أيامًا فسر غيابه بالسفر. سألته قريبته إن كان يعرفه شخصيًا فنفى ذلك. وفي يوم وُضع مقعد في الساحة يمكن منه رؤية نوافذ البيوت المقابلة. جلس كيرن عليه ولاحظ شخصًا خلف نافذته: قريبته تسقي النباتات أثناء نزهته. ومن تلك المسافة بدت له حتى الهيئة المألوفة غامضة. تخيل أن أحدهم قد يراقب سلوكها ويستنبط قصة مقنعة بقدر ما هي خاطئة. أخبرها مساء بتجربته. لم تعترض، لكنها سألته هل سيتخلى كليًا عن قصصه. أجاب أن ذلك مؤسف؛ يريد فقط أن يترك مسافة صغيرة بين ما رآه وما يصنعه منه. ومنذ ذلك الحين بدأ رواياته بكلمة كان يعدها زائدة سابقًا: ربما."
+      ]
+    ],
+    "words": [
+      [
+        "rätselhaft",
+        "غامض"
+      ],
+      [
+        "ableiten",
+        "يستنبط"
+      ],
+      [
+        "wiederkehrend",
+        "متكرر"
+      ],
+      [
+        "überflüssig",
+        "زائد عن الحاجة"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "ما دلالة تبدل موقع الراوي؟",
+        "options": [
+          "كشف حدود معرفته من الملاحظة الخارجية",
+          "أثبت صحة قصصه",
+          "ألغى وجود الساحة"
+        ],
+        "answer": 0,
+        "why": "Die vertraute Gestalt wurde rätselhaft."
+      },
+      {
+        "text": "لماذا لا يتخلى كيرن عن القصص؟",
+        "options": [
+          "لا يملك نافذة",
+          "يفصل الخيال عن الادعاء بدل رفض الخيال",
+          "يريد إثبات السفر"
+        ],
+        "answer": 1,
+        "why": "Er lässt Abstand zwischen Beobachtung und Deutung."
+      },
+      {
+        "text": "ما وظيفة vielleicht في النهاية؟",
+        "options": [
+          "إعلان يقين",
+          "تحديد موعد",
+          "إشارة إلى تواضع معرفي"
+        ],
+        "answer": 2,
+        "why": "Das Wort markiert Unsicherheit."
+      }
+    ]
+  }
+]
