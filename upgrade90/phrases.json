@@ -1,0 +1,194 @@
+[
+  [
+    "Guten Morgen!",
+    "صباح الخير!",
+    "Good morning!",
+    "Bonjour !",
+    "Günaydın!",
+    "Доброго ранку!"
+  ],
+  [
+    "Wie geht es Ihnen?",
+    "كيف حالك؟ (رسمي)",
+    "How are you? (formal)",
+    "Comment allez-vous ?",
+    "Nasılsınız?",
+    "Як ви поживаєте?"
+  ],
+  [
+    "Ich heiße Lina.",
+    "اسمي لينا.",
+    "My name is Lina.",
+    "Je m'appelle Lina.",
+    "Benim adım Lina.",
+    "Мене звати Ліна."
+  ],
+  [
+    "Wo ist der Bahnhof?",
+    "أين محطة القطار؟",
+    "Where is the train station?",
+    "Où est la gare ?",
+    "Tren istasyonu nerede?",
+    "Де залізничний вокзал?"
+  ],
+  [
+    "Ich hätte gern ein Glas Wasser.",
+    "أود كوب ماء.",
+    "I'd like a glass of water.",
+    "Je voudrais un verre d'eau.",
+    "Bir bardak su rica ediyorum.",
+    "Я хотів би / хотіла б склянку води."
+  ],
+  [
+    "Könnten Sie das bitte wiederholen?",
+    "هل يمكنكم تكرار ذلك من فضلكم؟",
+    "Could you please repeat that?",
+    "Pourriez-vous répéter, s'il vous plaît ?",
+    "Lütfen tekrar eder misiniz?",
+    "Не могли б ви повторити це, будь ласка?"
+  ],
+  [
+    "Ich verstehe die Frage nicht.",
+    "لا أفهم السؤال.",
+    "I don't understand the question.",
+    "Je ne comprends pas la question.",
+    "Soruyu anlamıyorum.",
+    "Я не розумію запитання."
+  ],
+  [
+    "Wann beginnt der Kurs?",
+    "متى تبدأ الدورة؟",
+    "When does the course start?",
+    "Quand commence le cours ?",
+    "Kurs ne zaman başlıyor?",
+    "Коли починається курс?"
+  ],
+  [
+    "Ich möchte einen Termin vereinbaren.",
+    "أود تحديد موعد.",
+    "I'd like to make an appointment.",
+    "Je voudrais prendre rendez-vous.",
+    "Randevu almak istiyorum.",
+    "Я хочу домовитися про зустріч."
+  ],
+  [
+    "Die Heizung funktioniert nicht.",
+    "التدفئة لا تعمل.",
+    "The heating doesn't work.",
+    "Le chauffage ne fonctionne pas.",
+    "Isıtma çalışmıyor.",
+    "Опалення не працює."
+  ],
+  [
+    "Ich bin auf dem Weg.",
+    "أنا في الطريق.",
+    "I'm on my way.",
+    "Je suis en route.",
+    "Yoldayım.",
+    "Я вже в дорозі."
+  ],
+  [
+    "Können wir den Termin verschieben?",
+    "هل يمكننا تأجيل الموعد؟",
+    "Can we reschedule the appointment?",
+    "Pouvons-nous reporter le rendez-vous ?",
+    "Randevuyu erteleyebilir miyiz?",
+    "Чи можемо ми перенести зустріч?"
+  ],
+  [
+    "Welche Unterlagen brauche ich?",
+    "ما الوثائق التي أحتاجها؟",
+    "Which documents do I need?",
+    "De quels documents ai-je besoin ?",
+    "Hangi belgelere ihtiyacım var?",
+    "Які документи мені потрібні?"
+  ],
+  [
+    "Ich habe eine Frage zum Vertrag.",
+    "لدي سؤال حول العقد.",
+    "I have a question about the contract.",
+    "J'ai une question concernant le contrat.",
+    "Sözleşmeyle ilgili bir sorum var.",
+    "У мене є запитання щодо договору."
+  ],
+  [
+    "Das hängt von der Situation ab.",
+    "هذا يعتمد على الوضع.",
+    "That depends on the situation.",
+    "Cela dépend de la situation.",
+    "Bu, duruma bağlı.",
+    "Це залежить від ситуації."
+  ],
+  [
+    "Meiner Meinung nach ist das sinnvoll.",
+    "برأيي هذا منطقي.",
+    "In my opinion, that makes sense.",
+    "À mon avis, c'est raisonnable.",
+    "Bence bu mantıklı.",
+    "На мою думку, це має сенс."
+  ],
+  [
+    "Ich würde eine andere Lösung vorschlagen.",
+    "أقترح حلًا آخر.",
+    "I would suggest a different solution.",
+    "Je proposerais une autre solution.",
+    "Başka bir çözüm önerirdim.",
+    "Я запропонував би / запропонувала б інше рішення."
+  ],
+  [
+    "Wir sollten die Ergebnisse überprüfen.",
+    "ينبغي أن نراجع النتائج.",
+    "We should check the results.",
+    "Nous devrions vérifier les résultats.",
+    "Sonuçları kontrol etmeliyiz.",
+    "Нам слід перевірити результати."
+  ],
+  [
+    "Das ist nachvollziehbar, aber nicht zwingend.",
+    "هذا مفهوم، لكنه ليس لازمًا.",
+    "That is understandable, but not necessarily conclusive.",
+    "C'est compréhensible, mais pas nécessairement décisif.",
+    "Bu anlaşılır, ancak zorunlu bir sonuç değil.",
+    "Це зрозуміло, але не обов'язково випливає з цього."
+  ],
+  [
+    "Die Daten reichen für eine Schlussfolgerung nicht aus.",
+    "البيانات لا تكفي لاستخلاص نتيجة.",
+    "The data are insufficient to draw a conclusion.",
+    "Les données ne suffisent pas pour tirer une conclusion.",
+    "Veriler bir sonuca varmak için yeterli değil.",
+    "Даних недостатньо, щоб зробити висновок."
+  ],
+  [
+    "Ich räume ein, dass es Grenzen gibt.",
+    "أقر بأن هناك حدودًا.",
+    "I acknowledge that there are limitations.",
+    "Je reconnais qu'il existe des limites.",
+    "Sınırlamalar olduğunu kabul ediyorum.",
+    "Я визнаю, що існують обмеження."
+  ],
+  [
+    "Der Einwand ist durchaus berechtigt.",
+    "الاعتراض له ما يبرره بالفعل.",
+    "The objection is indeed justified.",
+    "L'objection est tout à fait justifiée.",
+    "İtiraz gerçekten yerinde.",
+    "Заперечення цілком обґрунтоване."
+  ],
+  [
+    "Die Aussage lässt sich unterschiedlich deuten.",
+    "يمكن تفسير العبارة بطرق مختلفة.",
+    "The statement can be interpreted in different ways.",
+    "L'énoncé peut être interprété de différentes manières.",
+    "İfade farklı şekillerde yorumlanabilir.",
+    "Твердження можна тлумачити по-різному."
+  ],
+  [
+    "Das schließt andere Möglichkeiten nicht aus.",
+    "هذا لا يستبعد احتمالات أخرى.",
+    "That does not rule out other possibilities.",
+    "Cela n'exclut pas d'autres possibilités.",
+    "Bu, diğer olasılıkları dışlamaz.",
+    "Це не виключає інших можливостей."
+  ]
+]
