@@ -53,7 +53,7 @@ with tempfile.TemporaryDirectory() as tmp:
  with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_STORED) as z:
   for row in rows:z.write(d/row[0],row[0])
   z.writestr('LICENSE.txt',license_text);z.writestr('manifest.tsv',manifest)
- (data/'academy-pack-index.tsv').write_text('\n'.join('\t'.join(x[:3]) for x in rows)+'\n',encoding='utf-8')
- (data/'academy-pack-hash.tsv').write_text(hashlib.sha256(out.read_bytes()).hexdigest()+'\n',encoding='utf-8')
+ (data/'academy-pack-index.tsv').write_text('\n'.join('\t'.join(x[:3]+['','','','']) for x in rows)+'\n',encoding='utf-8')
+ (data/'academy-pack-hash.tsv').write_text(hashlib.sha256(out.read_bytes()).hexdigest()+'\t\t\t\t\t\t\n',encoding='utf-8')
  (data/'legal/Academy-pack-source.txt').write_text(license_text+'\n'+card,encoding='utf-8')
  print('PASS:',target,'human CC0 clips in optional pack; archive and individual file digests recorded.')
