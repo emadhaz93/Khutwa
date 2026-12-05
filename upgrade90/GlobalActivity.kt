@@ -76,9 +76,8 @@ class GlobalActivity : ComponentActivity() {
     private fun stage(i:Int):Int=prefs.getString("g9stage/"+i,"0")?.toIntOrNull()?.coerceIn(0,5)?:0
     private fun today()=LocalDate.now().toEpochDay()
     private fun review(i:Int,remembered:Boolean){
-        val next=if(remembered) (stage(i)+1).coerceAtMost(5) else 0
-        val days=intArrayOf(0,1,3,7,14,30)
-        prefs.edit().putString("g9stage/"+i,next.toString()).putString("g9due/"+i,(today()+days[next]).toString()).apply()
+        val next=ReviewSchedule.next(stage(i),remembered)
+        prefs.edit().putString("g9stage/"+i,next.toString()).putString("g9due/"+i,ReviewSchedule.due(today(),next).toString()).apply()
     }
     @Composable private fun Panel(title:String,content:@Composable ColumnScope.()->Unit){
         Card(modifier=Modifier.fillMaxWidth(),shape=RoundedCornerShape(20.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surface)){
@@ -111,7 +110,7 @@ class GlobalActivity : ComponentActivity() {
                         "home"->{
                             item { Panel("تعلّم الألمانية بطريقتك"){Text("أدوات عالمية تعمل محليًا. المنهج السابق محفوظ بالكامل.");Button({page="languages"},Modifier.fillMaxWidth()){Text("لغات التعلم")};Button({page="memory"},Modifier.fillMaxWidth()){Text("خريطة الذاكرة")};OutlinedButton({page="passport"},Modifier.fillMaxWidth()){Text("جواز المهارات")}} }
                             item { Panel("استماع ومحادثة"){Button({page="audio"},Modifier.fillMaxWidth()){Text("جلسة استماع بشرية")};OutlinedButton({route("free")},Modifier.fillMaxWidth()){Text("المدرّس الصوتي الموجود")};OutlinedButton({page="dialect"},Modifier.fillMaxWidth()){Text("اختلافات إقليمية")}} }
-                            item { Panel("الدراسة والعمل"){Button({route("academy-item-story-19")},Modifier.fillMaxWidth()){Text("رواية قصيرة: بداية جديدة")};OutlinedButton({page="teacher"},Modifier.fillMaxWidth()){Text("ورقة واجب للمدرس")};OutlinedButton({route("transfer")},Modifier.fillMaxWidth()){Text("نقل التقدم ومزامنته")};OutlinedButton({page="privacy"},Modifier.fillMaxWidth()){Text("الخصوصية وحالة الخدمات")}} }
+                            item { Panel("الدراسة والعمل"){Button({route("academy-item-story-19")},Modifier.fillMaxWidth()){Text("بداية جديدة · الفصل الأول")};OutlinedButton({route("academy-item-story-20")},Modifier.fillMaxWidth()){Text("الفصل الثاني")};OutlinedButton({route("academy-item-story-21")},Modifier.fillMaxWidth()){Text("الفصل الثالث")};OutlinedButton({page="teacher"},Modifier.fillMaxWidth()){Text("ورقة واجب للمدرس")};OutlinedButton({route("transfer")},Modifier.fillMaxWidth()){Text("نقل التقدم ومزامنته")};OutlinedButton({page="privacy"},Modifier.fillMaxWidth()){Text("الخصوصية وحالة الخدمات")}} }
                         }
                         "languages"->{
                             item { Panel("اختر لغة شرح العبارات"){Text("هذه ترجمة للمسار المصغر فقط؛ بقية التطبيق ما زالت بالعربية.");names.forEachIndexed { i,n -> FilterChip(selected=language==i+1,onClick={language=i+1;prefs.edit().putString("g9lang",language.toString()).apply()},label={Text(n)}) }} }
