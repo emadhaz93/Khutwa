@@ -21,10 +21,13 @@ jobs:
           python3 Tests/check.py
       - name: Integrate all new tools into full project
         run: python3 upgrade7/apply.py project
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Import 60 CC0 human voice recordings
         run: |
           python3 -m venv "$RUNNER_TEMP/khutwa-audio"
-          "$RUNNER_TEMP/khutwa-audio/bin/pip" install pyarrow==19.0.1
+          "$RUNNER_TEMP/khutwa-audio/bin/pip" install --only-binary=:all: pyarrow==19.0.1
           "$RUNNER_TEMP/khutwa-audio/bin/python" upgrade7/import_audio.py project
       - name: Verify updated project and all audio
         run: python3 project/Tests/check.py
