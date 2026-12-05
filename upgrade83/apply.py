@@ -67,7 +67,7 @@ change('a.title("أكاديمية خطوة");','a.design.section("أكاديمي
 change('a.title("مركز الموارد والتنزيلات");','a.design.section("مركز الموارد","كتب وقصص وصوتيات دون اتصال","art/F02.webp");')
 change('LinearLayout c=a.card(a.white);a.line(c,t.getString("level")','LinearLayout c=a.card(a.white);if(t.getString("kind").equals("story"))a.design.cover(c,coverArt(t.getString("id")),92);a.line(c,t.getString("level")')
 change('    JSONObject find(String id)', '''    String coverArt(String id){
-        String[] art={"A1-02","F08","B1-01","E02","E06","C2-05","A1-05","A2-03","B1-05","A2-05","C1-02","A1-16"};
+        String[] art={"A1-02","F08","B1-01","E02","E06","C2-05","A1-05","A2-03","B1-05","A2-05","C1-02","A1-16","A1-12","A2-05","F26","B1-08","E06","E08"};
         try{int i=Integer.parseInt(id.substring(id.lastIndexOf('-')+1))-1;return "art/"+art[Math.floorMod(i,art.length)]+".webp";}catch(Exception e){return "art/E02.webp";}
     }
     JSONObject find(String id)''')
@@ -76,17 +76,19 @@ s=s.replace('actions/workflows/build-v82.yml','actions/workflows/build-v83.yml')
 p.write_text(s,encoding='utf-8')
 p=java/'V7Studio.java';s=p.read_text(encoding='utf-8');s=s.replace('a.title("استوديو النطق");','a.design.section("استوديو النطق","استماع بشري وتسجيل ومقارنة","art/F11.webp");',1);p.write_text(s,encoding='utf-8')
 g=root/'Android/app/build.gradle';s=g.read_text();assert 'versionCode 15' in s and 'versionName "8.2"' in s;g.write_text(s.replace('versionCode 15','versionCode 16').replace('versionName "8.2"','versionName "8.3"'))
-data=root/'Shared/data/academy';old=json.loads((data/'texts.json').read_text());extra=json.loads((here/'lessons.json').read_text())
-assert len(old)==36 and len(extra)==6 and len({x['id'] for x in old+extra})==42
-assert sum(len(t['questions']) for t in extra)==18
+data=root/'Shared/data/academy';old=json.loads((data/'texts.json').read_text());extra=json.loads((here/'lessons.json').read_text())+json.loads((here/'stories.json').read_text())
+assert len(old)==36 and len(extra)==12 and len({x['id'] for x in old+extra})==48
+assert sum(len(t['questions']) for t in extra)==36
 for t in extra:
- assert len(t['pairs'])==3 and len(t['words'])==4 and len(t['explain'])>100
+ assert len(t['words'])==4
+ if t['kind']=='lesson':assert len(t['pairs'])==3 and len(t['explain'])>100
+ else:assert len(t['pairs'])==1 and len(t['pairs'][0][0].split())>=80
  for q in t['questions']:assert len(set(q['options']))==3 and q['answer'] in (0,1,2) and q['why']
 (data/'texts.json').write_text(json.dumps(old+extra,ensure_ascii=False,indent=2),encoding='utf-8')
 assert json.loads((data/'texts.json').read_text())[:36]==old
-readme=root/'README.md';readme.write_text('# خطوة 8.3 — الهوية البصرية المطوّرة\nCairo وInter بترخيص OFL وصورة برلين بالملكية العامة، أشرطة تقدم متصلة وتغذية بصرية للضغط، تنقل أخف، أغلفة من الرسوم السابقة، ستة دروس و18 سؤالًا جديدة. لم تخضع الواجهة لاختبار جهاز حقيقي. لا درجات نطق وهمية أو حذف لمحتوى 8.2.\n\n'+readme.read_text(),encoding='utf-8')
+readme=root/'README.md';readme.write_text('# خطوة 8.3 — الهوية البصرية المطوّرة\nCairo وInter بترخيص OFL وصورة برلين بالملكية العامة، أشرطة تقدم متصلة وتغذية بصرية للضغط، تنقل أخف، أغلفة من الرسوم السابقة، ستة دروس وست قصص و36 سؤالًا جديدة. لم تخضع الواجهة لاختبار جهاز حقيقي. لا درجات نطق وهمية أو حذف لمحتوى 8.2.\n\n'+readme.read_text(),encoding='utf-8')
 allowed={'Android/app/src/main/java/app/khutwa/deutsch/lernen/'+x for x in ['MainActivity.java','Academy.java','V7Studio.java','BrandHome.java']}|{'Android/app/build.gradle','README.md','Shared/data/academy/texts.json'}
 for rel,h in before.items():
  f=root/rel;assert f.is_file(),rel
  if rel not in allowed:assert hashlib.sha256(f.read_bytes()).hexdigest()==h,rel
-print('PASS: 8.2 resources preserved; 42 Academy units and 120 Academy questions; premium native styles.')
+print('PASS: 8.2 resources preserved; 48 Academy units and 138 Academy questions; premium native styles.')
