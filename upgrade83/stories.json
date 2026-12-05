@@ -1,0 +1,380 @@
+[
+  {
+    "id": "story-13",
+    "kind": "story",
+    "level": "A1",
+    "title": "رسالة على الثلاجة",
+    "subtitle": "Ein Zettel am Kühlschrank",
+    "pairs": [
+      [
+        "Mila wohnt mit ihrer Freundin Anna in einer kleinen Wohnung. Am Dienstag steht Mila früh auf. In der Küche ist es still. Anna schläft noch. Mila möchte Brot kaufen, aber sie hat heute wenig Zeit. Sie schreibt einen Zettel: „Anna, kannst du bitte Brot kaufen? Danke!“ Sie legt ihn auf den Küchentisch. Am Abend kommt Mila nach Hause. Auf dem Tisch liegen zwei Brote und eine kleine Packung Käse. Anna hat auch einen Zettel geschrieben: „Das Abendessen ist im Kühlschrank.“ Mila lächelt. Sie macht zwei Tassen Tee. Dann essen die Freundinnen zusammen und sprechen über ihren Tag.",
+        "تسكن ميلا مع صديقتها آنا في شقة صغيرة. تستيقظ باكرًا يوم الثلاثاء. المطبخ هادئ وآنا ما زالت نائمة. تريد ميلا شراء الخبز، لكن وقتها قليل اليوم. تكتب ورقة: «آنا، هل يمكنك شراء الخبز من فضلك؟ شكرًا!» وتضعها على طاولة المطبخ. تعود مساءً فتجد رغيفين وعلبة جبن صغيرة على الطاولة. كتبت آنا أيضًا ورقة: «العشاء في الثلاجة». تبتسم ميلا وتعد كوبين من الشاي. ثم تأكل الصديقتان معًا وتتحدثان عن يومهما."
+      ]
+    ],
+    "words": [
+      [
+        "der Zettel",
+        "ورقة ملاحظة"
+      ],
+      [
+        "der Kühlschrank",
+        "الثلاجة"
+      ],
+      [
+        "die Packung",
+        "العبوة"
+      ],
+      [
+        "lächeln",
+        "يبتسم"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "ماذا طلبت ميلا من آنا؟",
+        "options": [
+          "شراء طاولة",
+          "شراء الخبز",
+          "إصلاح الثلاجة"
+        ],
+        "answer": 1,
+        "why": "Kannst du bitte Brot kaufen?"
+      },
+      {
+        "text": "أين وجدت ميلا العشاء؟",
+        "options": [
+          "في الحافلة",
+          "عند الجيران",
+          "في الثلاجة"
+        ],
+        "answer": 2,
+        "why": "Das Abendessen ist im Kühlschrank."
+      },
+      {
+        "text": "ماذا أعدت ميلا في المساء؟",
+        "options": [
+          "كوبين من الشاي",
+          "ثلاثة أرغفة",
+          "كعكة"
+        ],
+        "answer": 0,
+        "why": "Sie macht zwei Tassen Tee."
+      }
+    ]
+  },
+  {
+    "id": "story-14",
+    "kind": "story",
+    "level": "A2",
+    "title": "الدراجة المستعارة",
+    "subtitle": "Das geliehene Fahrrad",
+    "pairs": [
+      [
+        "Omar wollte am Wochenende mit seiner Freundin einen Ausflug machen. Sein Fahrrad war jedoch kaputt. Ein Nachbar bot ihm an, sein altes Fahrrad auszuleihen. Omar nahm das Angebot gern an. Auf dem Weg zum See merkte er, dass die Klingel nicht funktionierte. Er hielt an und prüfte sie, konnte das Problem aber nicht lösen. Nach dem Ausflug brachte er das Fahrrad zurück und erzählte dem Nachbarn davon. Der Nachbar erklärte, dass die Klingel schon vorher kaputt gewesen war. Beide gingen am nächsten Tag in eine Fahrradwerkstatt. Omar wollte die Reparatur bezahlen, doch der Nachbar schlug vor, sich die Kosten zu teilen. Danach verabredeten sie sich für eine gemeinsame Radtour. Aus der kleinen Hilfe war eine neue Bekanntschaft entstanden.",
+        "أراد عمر القيام بنزهة مع صديقته في عطلة نهاية الأسبوع، لكن دراجته كانت معطلة. عرض عليه جار استعارة دراجته القديمة، فقبل بسرور. في الطريق إلى البحيرة لاحظ أن الجرس لا يعمل. توقف وفحصه، لكنه لم يستطع إصلاحه. أعاد الدراجة بعد النزهة وأخبر جاره بالأمر. أوضح الجار أن الجرس كان معطلًا من قبل. ذهبا في اليوم التالي إلى ورشة دراجات. أراد عمر دفع تكلفة الإصلاح، لكن الجار اقترح تقاسمها. ثم اتفقا على جولة مشتركة بالدراجة. تحولت المساعدة الصغيرة إلى معرفة جديدة."
+      ]
+    ],
+    "words": [
+      [
+        "ausleihen",
+        "يعير أو يستعير حسب السياق"
+      ],
+      [
+        "die Klingel",
+        "الجرس"
+      ],
+      [
+        "die Werkstatt",
+        "الورشة"
+      ],
+      [
+        "die Bekanntschaft",
+        "المعرفة الشخصية"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "لماذا استعار عمر الدراجة؟",
+        "options": [
+          "لم يكن لديه موعد",
+          "أراد بيعها",
+          "دراجته كانت معطلة"
+        ],
+        "answer": 2,
+        "why": "Sein Fahrrad war kaputt."
+      },
+      {
+        "text": "متى تعطل الجرس؟",
+        "options": [
+          "قبل الاستعارة",
+          "عند البحيرة حتمًا",
+          "بعد الإصلاح"
+        ],
+        "answer": 0,
+        "why": "Die Klingel war schon vorher kaputt."
+      },
+      {
+        "text": "كيف اتفقا على تكلفة الإصلاح؟",
+        "options": [
+          "لم يصلحا الجرس",
+          "تقاسمها",
+          "دفعها شخص مجهول"
+        ],
+        "answer": 1,
+        "why": "Sich die Kosten teilen."
+      }
+    ]
+  },
+  {
+    "id": "story-15",
+    "kind": "story",
+    "level": "B1",
+    "title": "موعد في المكتب",
+    "subtitle": "Ein Termin im Büro",
+    "pairs": [
+      [
+        "Rania hatte einen Termin in einem Beratungsbüro vereinbart, um sich über Weiterbildungsmöglichkeiten zu informieren. Sie hatte mehrere Fragen vorbereitet und die wichtigsten Unterlagen in einer Mappe gesammelt. Als sie ankam, erfuhr sie, dass die zuständige Mitarbeiterin krank war. Ein anderer Berater konnte sie zwar empfangen, kannte sich aber mit ihrem Berufsfeld weniger gut aus. Rania entschied sich, zunächst allgemeine Informationen einzuholen und anschließend einen weiteren Termin zu vereinbaren. Gemeinsam notierten sie, welche Nachweise noch fehlten und welche Fragen beim nächsten Gespräch geklärt werden sollten. Der Berater schickte ihr danach eine kurze Zusammenfassung per E-Mail. Zu Hause ergänzte Rania ihre Liste und suchte die fehlenden Dokumente heraus. Beim zweiten Termin konnte sie dadurch gezielter nachfragen. Sie stellte fest, dass eine gute Vorbereitung nicht bedeutet, alle Antworten bereits zu kennen. Vielmehr hilft sie dabei, Unsicherheiten zu erkennen und die richtigen Fragen zu stellen.",
+        "حددت رانيا موعدًا في مكتب استشاري للاستفسار عن فرص التعليم المستمر. أعدت أسئلة عدة وجمعت أهم الوثائق في ملف. عندما وصلت علمت أن الموظفة المختصة مريضة. استطاع مستشار آخر استقبالها، لكنه أقل معرفة بمجالها المهني. قررت الحصول أولًا على معلومات عامة وتحديد موعد آخر. سجلا معًا الوثائق الناقصة والأسئلة التي ينبغي توضيحها في اللقاء التالي. أرسل إليها المستشار ملخصًا بالبريد الإلكتروني. أكملت رانيا قائمتها في المنزل واستخرجت الوثائق الناقصة. وهكذا استطاعت في الموعد الثاني طرح أسئلة أدق. أدركت أن التحضير الجيد لا يعني معرفة الأجوبة كلها مسبقًا؛ بل يساعد على تحديد مواطن عدم اليقين وطرح الأسئلة الصحيحة."
+      ]
+    ],
+    "words": [
+      [
+        "die Weiterbildung",
+        "التعليم المستمر"
+      ],
+      [
+        "zuständig",
+        "مختص"
+      ],
+      [
+        "der Nachweis",
+        "إثبات أو وثيقة"
+      ],
+      [
+        "gezielt",
+        "بشكل محدد"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "لماذا لم تحصل رانيا على جميع المعلومات في الموعد الأول؟",
+        "options": [
+          "غياب الموظفة المختصة",
+          "فقدان جميع الوثائق",
+          "إغلاق المكتب"
+        ],
+        "answer": 0,
+        "why": "Die zuständige Mitarbeiterin war krank."
+      },
+      {
+        "text": "ما الذي فعلاه قبل انتهاء اللقاء؟",
+        "options": [
+          "كتبا طلب عمل",
+          "حددا الوثائق والأسئلة الناقصة",
+          "ألغيا كل المواعيد"
+        ],
+        "answer": 1,
+        "why": "Sie notierten fehlende Nachweise und Fragen."
+      },
+      {
+        "text": "ما الفكرة التي تعلمتها رانيا؟",
+        "options": [
+          "لا حاجة إلى الأسئلة",
+          "ينبغي معرفة كل جواب مسبقًا",
+          "التحضير يساعد على طرح أسئلة دقيقة"
+        ],
+        "answer": 2,
+        "why": "Vorbereitung hilft, Unsicherheiten zu erkennen."
+      }
+    ]
+  },
+  {
+    "id": "story-16",
+    "kind": "story",
+    "level": "B2",
+    "title": "حديقة على السطح",
+    "subtitle": "Ein Garten auf dem Dach",
+    "pairs": [
+      [
+        "Die Bewohner eines Bürogebäudes wollten die ungenutzte Dachfläche in einen kleinen Gemeinschaftsgarten verwandeln. Einige Mitarbeitende versprachen sich davon einen ruhigeren Ort für die Mittagspause. Andere bezweifelten, dass sich der Aufwand für Bewässerung und Pflege rechtfertigen ließe. Eine Arbeitsgruppe sammelte deshalb zunächst die Erwartungen und mögliche Schwierigkeiten. Sie stellte fest, dass die meisten Interessierten bereit waren, gelegentlich Pflanzen zu gießen, aber niemand die Verantwortung allein übernehmen wollte. Die Gruppe schlug vor, zunächst nur wenige mobile Pflanzgefäße aufzustellen, sofern die zuständige Gebäudeverwaltung die Nutzung genehmigte. Ein einfacher Wochenplan sollte die Aufgaben verteilen. Nach drei Monaten wollten die Beteiligten prüfen, wie häufig der Garten tatsächlich genutzt wurde und ob die Pflege funktioniert hatte. Der Versuch erwies sich als nützlich, allerdings mussten zwei besonders empfindliche Pflanzen ersetzt werden. Die Gruppe wertete das nicht als Scheitern, sondern als Hinweis darauf, welche Pflanzen besser zu den Bedingungen passten. Sie beschloss, den Garten schrittweise zu erweitern.",
+        "أراد العاملون في مبنى مكاتب تحويل السطح غير المستخدم إلى حديقة مشتركة صغيرة. توقع بعضهم مكانًا أهدأ لاستراحة الغداء. وشك آخرون في جدوى جهد الري والعناية. لذلك جمعت مجموعة عمل التوقعات والصعوبات أولًا. وجدت أن معظم المهتمين مستعدون لري النباتات أحيانًا، لكن لا أحد يريد تحمل المسؤولية وحده. اقترحت وضع عدد قليل من الأحواض المتنقلة أولًا، بشرط موافقة إدارة المبنى. وتوزيع المهام بجدول أسبوعي. بعد ثلاثة أشهر أراد المشاركون تقييم الاستخدام والعناية. تبين أن التجربة مفيدة، لكن احتاج نباتان حساسان إلى الاستبدال. لم يعتبروا ذلك فشلًا بل دليلًا على الأنواع الأنسب للظروف، وقرروا توسيع الحديقة تدريجيًا."
+      ]
+    ],
+    "words": [
+      [
+        "die Dachfläche",
+        "مساحة السطح"
+      ],
+      [
+        "die Bewässerung",
+        "الري"
+      ],
+      [
+        "rechtfertigen",
+        "يبرر"
+      ],
+      [
+        "schrittweise",
+        "تدريجيًا"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "لماذا بدأوا بعدد قليل من الأحواض؟",
+        "options": [
+          "لمنع الموظفين من المشاركة",
+          "لاختبار الاستخدام والعناية",
+          "لأن المشروع انتهى"
+        ],
+        "answer": 1,
+        "why": "Ein begrenzter Versuch sollte Aufschluss geben."
+      },
+      {
+        "text": "كيف فهموا استبدال النباتين؟",
+        "options": [
+          "فشل كامل",
+          "إشارة لوقف كل عمل",
+          "معلومة عن ملاءمة الأنواع"
+        ],
+        "answer": 2,
+        "why": "Ein Hinweis auf passende Pflanzen."
+      },
+      {
+        "text": "ما الشرط الذي ذكروه؟",
+        "options": [
+          "موافقة إدارة المبنى",
+          "شراء مبنى آخر",
+          "عدم وجود جدول"
+        ],
+        "answer": 0,
+        "why": "Sofern die Gebäudeverwaltung zustimmt."
+      }
+    ]
+  },
+  {
+    "id": "story-17",
+    "kind": "story",
+    "level": "C1",
+    "title": "مقياس النجاح",
+    "subtitle": "Was als Erfolg zählt",
+    "pairs": [
+      [
+        "Eine Hochschule führte ein neues Mentoringprogramm ein. Ursprünglich wollte das Projektteam dessen Erfolg anhand der Zahl abgeschlossener Studiengänge beurteilen. Die studentischen Vertreterinnen wiesen jedoch darauf hin, dass diese Kennzahl erst nach mehreren Jahren aussagekräftig sein würde und zudem von zahlreichen Faktoren abhinge. Gemeinsam entwickelten sie deshalb ergänzende Kriterien: die Erreichbarkeit der Beratung, die Fähigkeit der Teilnehmenden, geeignete Unterstützungsangebote zu finden, und die Zufriedenheit mit konkreten Gesprächen. Bei der ersten Auswertung zeigte sich, dass die meisten Befragten den Austausch hilfreich fanden, während einige wegen ungünstiger Termine kaum teilnehmen konnten. Das Team hätte die durchschnittliche Zufriedenheit als Erfolg präsentieren können. Stattdessen unterschied es zwischen der Qualität der tatsächlich geführten Gespräche und dem Zugang zum Angebot. Diese Trennung erwies sich als entscheidend, denn eine gute Bewertung durch die erreichten Personen sagt noch wenig über jene aus, die gar nicht erreicht wurden. Daraufhin wurden die Termine flexibler gestaltet. Das Projekt blieb bei seinen langfristigen Zielen, machte aber transparent, welche Zwischenindikatoren zu welchem Zeitpunkt sinnvoll waren.",
+        "أطلقت جامعة برنامج إرشاد جديدًا. أراد الفريق أولًا تقييم نجاحه بعدد من أنهوا دراستهم. غير أن ممثلات الطلاب أشرن إلى أن هذا المؤشر لا يصبح ذا دلالة إلا بعد سنوات، ويتأثر بعوامل كثيرة. وضعوا معًا معايير إضافية: سهولة الوصول إلى الاستشارة، وقدرة المشاركين على إيجاد الدعم المناسب، والرضا عن اللقاءات. أظهر التقييم الأول أن معظم المستجيبين وجدوا التبادل مفيدًا، بينما تعذر على بعضهم الحضور بسبب المواعيد. كان يمكن عرض متوسط الرضا بوصفه نجاحًا. لكن الفريق ميّز بين جودة اللقاءات الفعلية وإمكانية الوصول إليها. كان هذا حاسمًا، فتقييم من وصل إليهم البرنامج لا يكشف كثيرًا عن الذين لم يصل إليهم. أصبحت المواعيد أكثر مرونة. حافظ البرنامج على أهدافه البعيدة، وبيّن بشفافية المؤشرات المرحلية المناسبة وتوقيتها."
+      ]
+    ],
+    "words": [
+      [
+        "die Kennzahl",
+        "المؤشر العددي"
+      ],
+      [
+        "die Erreichbarkeit",
+        "إمكانية الوصول"
+      ],
+      [
+        "die Auswertung",
+        "التقييم"
+      ],
+      [
+        "der Zwischenindikator",
+        "المؤشر المرحلي"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "ما عيب الاقتصار على عدد الخريجين؟",
+        "options": [
+          "لا يمكن عده مطلقًا",
+          "يثبت كل أثر فورًا",
+          "يتطلب وقتًا ويتأثر بعوامل أخرى"
+        ],
+        "answer": 2,
+        "why": "Die Kennzahl ist erst später aussagekräftig und hängt von vielen Faktoren ab."
+      },
+      {
+        "text": "ما التمييز المهم في التقييم؟",
+        "options": [
+          "جودة اللقاءات وإمكانية الوصول إليها",
+          "الطلاب والكتب فقط",
+          "عدد المدن"
+        ],
+        "answer": 0,
+        "why": "Qualität der Gespräche und Zugang."
+      },
+      {
+        "text": "ما الذي تغير بعد التقييم؟",
+        "options": [
+          "توقف البرنامج نهائيًا",
+          "أصبحت المواعيد أكثر مرونة",
+          "أُلغيت الأهداف كلها"
+        ],
+        "answer": 1,
+        "why": "Die Termine wurden flexibler gestaltet."
+      }
+    ]
+  },
+  {
+    "id": "story-18",
+    "kind": "story",
+    "level": "C2",
+    "title": "الاسم على المغلف",
+    "subtitle": "Der Name auf dem Umschlag",
+    "pairs": [
+      [
+        "In einem Antiquariat entdeckte Lea einen Band, in dessen Einband ein ungeöffneter Umschlag steckte. Auf der Vorderseite stand lediglich ein Vorname, der ihr merkwürdigerweise vertraut vorkam. Sie hätte den Brief lesen können; niemand im Laden wusste von seiner Existenz. Doch gerade die Möglichkeit, ohne Konsequenzen einen fremden Text zu öffnen, machte sie zögerlich. Der Buchhändler erinnerte sich, dass das Buch aus einer Wohnungsauflösung stammte, konnte den Vorbesitzer aber nicht mehr eindeutig zuordnen. Lea nahm den Band mit nach Hause und legte den Umschlag auf ihren Schreibtisch. In den folgenden Tagen bemerkte sie, dass sie zunehmend weniger über den tatsächlichen Inhalt nachdachte als über die verschiedenen Geschichten, die der ungeöffnete Brief zuließ. Vielleicht enthielt er eine Entschuldigung, vielleicht eine belanglose Verabredung. Schließlich brachte sie den Umschlag zurück und bat den Händler, ihn aufzubewahren, falls sich jemand nach dem Buch erkundigen sollte. Auf dem Heimweg kam ihr der Gedanke, dass sie sich nicht nur gegen einen Eingriff in eine fremde Angelegenheit entschieden hatte. Sie hatte zugleich auf eine Gewissheit verzichtet, die möglicherweise jede ihrer Vorstellungen entzaubert hätte. Was von der Begegnung blieb, war weder die Geschichte eines unbekannten Menschen noch eine moralische Heldentat, sondern die Erfahrung, dass ein nicht gelöstes Rätsel mitunter mehr über den Betrachtenden verrät als über seinen Gegenstand.",
+        "وجدت ليا في متجر كتب قديمة مجلدًا داخل غلافه مغلف لم يُفتح. على وجهه اسم أول بدا مألوفًا لها على نحو غريب. كان يمكنها قراءة الرسالة؛ فلا أحد في المتجر يعرف بوجودها. لكن إمكانية فتح نص شخص آخر بلا عواقب هي ما جعلها تتردد. تذكر البائع أن الكتاب جاء من إخلاء شقة، لكنه لم يعد قادرًا على تحديد مالكه السابق بدقة. أخذت ليا المجلد إلى المنزل ووضعت المغلف على مكتبها. لاحظت خلال الأيام التالية أنها تفكر أقل في مضمونه الحقيقي وأكثر في الحكايات التي تتيحها رسالة غير مفتوحة: ربما اعتذار، وربما موعد لا أهمية له. أعادت المغلف أخيرًا وطلبت من البائع الاحتفاظ به إن سأل أحد عن الكتاب. في طريقها فكرت بأنها لم تمتنع عن التدخل في شأن غيرها فحسب، بل تخلت أيضًا عن يقين كان ربما سيبدد كل تصوراتها. وما بقي لم يكن حكاية شخص مجهول أو بطولة أخلاقية، بل تجربة أن لغزًا غير محلول يكشف أحيانًا عن الناظر أكثر مما يكشف عن موضوعه."
+      ]
+    ],
+    "words": [
+      [
+        "das Antiquariat",
+        "متجر الكتب القديمة"
+      ],
+      [
+        "der Einband",
+        "غلاف الكتاب"
+      ],
+      [
+        "belanglos",
+        "غير ذي أهمية"
+      ],
+      [
+        "entzaubern",
+        "يبدد السحر أو الوهم"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "ما مصدر تردد ليا؟",
+        "options": [
+          "إمكانية التدخل في خصوصية غيرها بلا عواقب",
+          "عدم معرفة القراءة",
+          "تعطل الكتاب"
+        ],
+        "answer": 0,
+        "why": "Die folgenlose Möglichkeit des Öffnens machte sie zögerlich."
+      },
+      {
+        "text": "لماذا كان عدم فتح المغلف يحمل معنى آخر؟",
+        "options": [
+          "ألغى كل شعور بالفضول",
+          "حافظ على تعدد التخيلات بدل حسمها",
+          "أثبت صحة التخيلات"
+        ],
+        "answer": 1,
+        "why": "Die Gewissheit hätte Vorstellungen entzaubern können."
+      },
+      {
+        "text": "ما الذي تقترحه النهاية عن اللغز؟",
+        "options": [
+          "له جواب معلوم في النص",
+          "لا قيمة أدبية له",
+          "قد يكشف عن الناظر أكثر من موضوعه"
+        ],
+        "answer": 2,
+        "why": "Das ungelöste Rätsel verrät etwas über den Betrachtenden."
+      }
+    ]
+  }
+]
