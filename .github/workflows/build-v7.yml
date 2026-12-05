@@ -27,8 +27,10 @@ jobs:
       - name: Import 60 CC0 human voice recordings
         run: |
           python3 -m venv "$RUNNER_TEMP/khutwa-audio"
-          "$RUNNER_TEMP/khutwa-audio/bin/pip" install --only-binary=:all: pyarrow==19.0.1
-          "$RUNNER_TEMP/khutwa-audio/bin/python" upgrade7/import_audio.py project
+          "$RUNNER_TEMP/khutwa-audio/bin/pip" install --only-binary=:all: pyarrow==19.0.1 imageio-ffmpeg==0.6.0
+          ln -s "$("$RUNNER_TEMP/khutwa-audio/bin/python" -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" "$RUNNER_TEMP/khutwa-audio/bin/ffmpeg"
+          export PATH="$RUNNER_TEMP/khutwa-audio/bin:$PATH"
+          python upgrade7/import_audio.py project
       - name: Verify updated project and all audio
         run: python3 project/Tests/check.py
       - uses: actions/setup-java@v4
