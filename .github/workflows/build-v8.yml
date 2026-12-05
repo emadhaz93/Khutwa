@@ -41,7 +41,8 @@ jobs:
         timeout-minutes: 5
         run: |
           export PATH="$RUNNER_TEMP/khutwa-audio/bin:$PATH"
-          python upgrade8/audio_pack.py project Academy-Human-Audio.zip
+          python -m pip install --only-binary=:all: pyarrow==22.0.0
+          python -X faulthandler upgrade8/audio_pack.py project Academy-Human-Audio.zip
       - name: Upload optional human audio resource
         if: steps.voicepack.outcome == 'success'
         uses: actions/upload-artifact@v4
