@@ -1,0 +1,434 @@
+[
+  {
+    "id": "lesson-13",
+    "kind": "lesson",
+    "level": "A1",
+    "title": "الأوقات وروتين اليوم",
+    "subtitle": "Uhrzeit und Tagesablauf",
+    "explain": "نقول um قبل الساعة، وam مع أيام الأسبوع وأوقات مثل am Morgen. الأفعال المنفصلة مثل aufstehen تفصل السابقة في الجملة الرئيسية: Ich stehe um sieben auf. إذا بدأنا بظرف زمني، يأتي الفعل المصرف بعده مباشرة.",
+    "pairs": [
+      [
+        "Ich stehe um sieben Uhr auf.",
+        "أستيقظ في السابعة."
+      ],
+      [
+        "Am Montag arbeite ich bis fünf Uhr.",
+        "أعمل يوم الاثنين حتى الخامسة."
+      ],
+      [
+        "Wann beginnt der Kurs?",
+        "متى تبدأ الدورة؟"
+      ]
+    ],
+    "words": [
+      [
+        "aufstehen",
+        "ينهض"
+      ],
+      [
+        "beginnen",
+        "يبدأ"
+      ],
+      [
+        "der Morgen",
+        "الصباح"
+      ],
+      [
+        "bis",
+        "حتى"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Ich stehe ___ sieben Uhr auf.",
+        "options": [
+          "um",
+          "am",
+          "im"
+        ],
+        "answer": 0,
+        "why": "الساعة المحددة تأخذ um."
+      },
+      {
+        "text": "Am Montag ___ ich zu Hause.",
+        "options": [
+          "arbeiten",
+          "arbeite",
+          "ich arbeite"
+        ],
+        "answer": 1,
+        "why": "الفعل في الموقع الثاني."
+      },
+      {
+        "text": "Ich ___ früh auf.",
+        "options": [
+          "aufstehe",
+          "stehen",
+          "stehe"
+        ],
+        "answer": 2,
+        "why": "الفعل المنفصل stehe ... auf."
+      }
+    ]
+  },
+  {
+    "id": "lesson-14",
+    "kind": "lesson",
+    "level": "A2",
+    "title": "السكن والمشكلات المنزلية",
+    "subtitle": "Wohnen und Reparaturen",
+    "explain": "عند الإبلاغ عن عطل صف المشكلة ومتى بدأت ثم اطلب موعد إصلاح. seit مع الداتيف تعبّر عن مدة ما زالت مستمرة ويأتي الفعل غالبًا في الحاضر. können وkönnten يساعدان في الطلب المهذب.",
+    "pairs": [
+      [
+        "Seit zwei Tagen funktioniert die Heizung nicht.",
+        "التدفئة لا تعمل منذ يومين."
+      ],
+      [
+        "Könnten Sie einen Techniker schicken?",
+        "هل يمكنكم إرسال فني؟"
+      ],
+      [
+        "Ich bin morgen ab neun Uhr zu Hause.",
+        "سأكون غدًا في المنزل ابتداءً من التاسعة."
+      ]
+    ],
+    "words": [
+      [
+        "die Heizung",
+        "التدفئة"
+      ],
+      [
+        "der Techniker",
+        "الفني"
+      ],
+      [
+        "funktionieren",
+        "يعمل"
+      ],
+      [
+        "seit",
+        "منذ"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Seit zwei ___ ist die Heizung kaputt.",
+        "options": [
+          "Tag",
+          "Tagen",
+          "Tage"
+        ],
+        "answer": 1,
+        "why": "الداتيف الجمع يأخذ n هنا."
+      },
+      {
+        "text": "Könnten Sie ...? تعبر عن",
+        "options": [
+          "أمر مباشر",
+          "رفض",
+          "طلب مهذب"
+        ],
+        "answer": 2,
+        "why": "Konjunktiv II للتلطيف."
+      },
+      {
+        "text": "Ab neun Uhr تعني",
+        "options": [
+          "ابتداءً من التاسعة",
+          "حتى التاسعة",
+          "قبل التاسعة"
+        ],
+        "answer": 0,
+        "why": "ab يحدد البداية."
+      }
+    ]
+  },
+  {
+    "id": "lesson-15",
+    "kind": "lesson",
+    "level": "B1",
+    "title": "الطبيب ووصف الأعراض",
+    "subtitle": "Beim Arzt",
+    "explain": "يمكن وصف الأعراض باستعمال seit وschmerzen، ثم ذكر تأثيرها. نقول mir tut der Hals weh، ومع الجمع mir tun die Beine weh. استخدم dass لنقل معلومة واضحة؛ الفعل المصرف يأتي في نهاية الجملة التابعة. هذه عبارات لغوية وليست إرشادًا طبيًا.",
+    "pairs": [
+      [
+        "Mir tut seit gestern der Hals weh.",
+        "أشعر بألم في الحلق منذ أمس."
+      ],
+      [
+        "Ich habe bemerkt, dass ich nachts oft huste.",
+        "لاحظت أنني أسعل كثيرًا ليلًا."
+      ],
+      [
+        "Welche Untersuchungen sind nötig?",
+        "ما الفحوص اللازمة؟"
+      ]
+    ],
+    "words": [
+      [
+        "der Hals",
+        "الحلق"
+      ],
+      [
+        "husten",
+        "يسعل"
+      ],
+      [
+        "die Untersuchung",
+        "الفحص"
+      ],
+      [
+        "wehtun",
+        "يؤلم"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Mir ___ die Beine weh.",
+        "options": [
+          "tut",
+          "tue",
+          "tun"
+        ],
+        "answer": 2,
+        "why": "الفاعل die Beine جمع."
+      },
+      {
+        "text": "Ich merke, dass ich oft ___.",
+        "options": [
+          "huste",
+          "husten",
+          "huste ich"
+        ],
+        "answer": 0,
+        "why": "الفعل المصرف في نهاية dass."
+      },
+      {
+        "text": "Seit gestern تعني",
+        "options": [
+          "قبل أسبوع",
+          "منذ أمس",
+          "غدًا"
+        ],
+        "answer": 1,
+        "why": "seit تحدد بداية مدة مستمرة."
+      }
+    ]
+  },
+  {
+    "id": "lesson-16",
+    "kind": "lesson",
+    "level": "B2",
+    "title": "تقييم عرض أو تقرير",
+    "subtitle": "Einen Bericht bewerten",
+    "explain": "عند التقييم فرّق بين النتيجة التي يذكرها المصدر واستنتاجك الخاص. تستخدم demnach للاستنتاج المبني على ما سبق، وallerdings للتحفظ، وsofern لتقييد الحكم بشرط. تجنب إطلاق أحكام مطلقة عندما تكون البيانات ناقصة.",
+    "pairs": [
+      [
+        "Der Bericht nennt mehrere Vorteile, allerdings fehlen Vergleichsdaten.",
+        "يذكر التقرير مزايا عدة، لكن بيانات المقارنة غائبة."
+      ],
+      [
+        "Die Methode ist geeignet, sofern die Daten vollständig sind.",
+        "الطريقة ملائمة بشرط اكتمال البيانات."
+      ],
+      [
+        "Demnach wäre eine weitere Prüfung sinnvoll.",
+        "وبناء على ذلك سيكون فحص إضافي مفيدًا."
+      ]
+    ],
+    "words": [
+      [
+        "die Vergleichsdaten",
+        "بيانات المقارنة"
+      ],
+      [
+        "allerdings",
+        "لكن / مع ذلك"
+      ],
+      [
+        "sofern",
+        "بشرط أن"
+      ],
+      [
+        "demnach",
+        "بناء على ذلك"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Sofern die Daten vollständig ___, ist die Methode geeignet.",
+        "options": [
+          "sind",
+          "sein",
+          "sind sie"
+        ],
+        "answer": 0,
+        "why": "الفعل في نهاية الجملة التابعة."
+      },
+      {
+        "text": "allerdings يقدّم هنا",
+        "options": [
+          "سببًا زمنيًا",
+          "تحفظًا",
+          "تحية"
+        ],
+        "answer": 1,
+        "why": "يقيّد ما قيل قبلها."
+      },
+      {
+        "text": "Demnach يربط الجملة بـ",
+        "options": [
+          "سؤال عن المكان",
+          "طلب شراء",
+          "استنتاج مما سبق"
+        ],
+        "answer": 2,
+        "why": "ظرف استنتاجي."
+      }
+    ]
+  },
+  {
+    "id": "lesson-17",
+    "kind": "lesson",
+    "level": "C1",
+    "title": "الكتابة البحثية: حدود الاستنتاج",
+    "subtitle": "Reichweite wissenschaftlicher Aussagen",
+    "explain": "حدّد ما تسمح به البيانات بالفعل، واستعمل Formulierungen مثل lässt sich nicht ausschließen لعرض احتمال دون الجزم به. Mit Blick auf يحدد زاوية النظر، وunter der Voraussetzung, dass يصرح بشرط الاستنتاج. لا تساوِ عدم وجود دليل بدليل عدم الوجود.",
+    "pairs": [
+      [
+        "Ein Einfluss des Alters lässt sich nicht ausschließen.",
+        "لا يمكن استبعاد تأثير العمر."
+      ],
+      [
+        "Mit Blick auf die Stichprobe ist Vorsicht geboten.",
+        "بالنظر إلى العينة يلزم الحذر."
+      ],
+      [
+        "Die Aussage gilt unter der Voraussetzung, dass die Messung zuverlässig ist.",
+        "ينطبق القول بشرط موثوقية القياس."
+      ]
+    ],
+    "words": [
+      [
+        "die Reichweite",
+        "نطاق الانطباق"
+      ],
+      [
+        "die Messung",
+        "القياس"
+      ],
+      [
+        "ausschließen",
+        "يستبعد"
+      ],
+      [
+        "geboten",
+        "مطلوب"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "lässt sich nicht ausschließen تعني",
+        "options": [
+          "مستحيل",
+          "لا يمكن استبعاده",
+          "ثبت يقينًا"
+        ],
+        "answer": 1,
+        "why": "العبارة تبقي الاحتمال مفتوحًا."
+      },
+      {
+        "text": "Vorsicht ist geboten تعني",
+        "options": [
+          "الحذر ممنوع",
+          "لا حاجة للفحص",
+          "يلزم الحذر"
+        ],
+        "answer": 2,
+        "why": "صيغة رسمية للتنبيه."
+      },
+      {
+        "text": "Welche Aussage ist vorsichtiger?",
+        "options": [
+          "Die Ergebnisse deuten darauf hin.",
+          "Die Ergebnisse beweisen alles.",
+          "Es gibt keine Grenzen."
+        ],
+        "answer": 0,
+        "why": "deuten darauf hin ترجيح لا جزم."
+      }
+    ]
+  },
+  {
+    "id": "lesson-18",
+    "kind": "lesson",
+    "level": "C2",
+    "title": "التفاوض الدقيق والسجل اللغوي",
+    "subtitle": "Verhandeln mit Nuancen",
+    "explain": "في النقاش المتقدم ميّز بين اعتراض على المبدأ واعتراض على طريقة التنفيذ. صيغة keineswegs ... vielmehr تصحح فهمًا سابقًا. mitnichten أقوى وأكثر رسمية من nicht. وeinräumen يعترف بنقطة صحيحة لدى الطرف الآخر دون التنازل عن الموقف كله.",
+    "pairs": [
+      [
+        "Ich bestreite keineswegs das Ziel, vielmehr bezweifle ich die Umsetzbarkeit.",
+        "لا أنكر الهدف إطلاقًا، بل أشك في قابلية تنفيذه."
+      ],
+      [
+        "Ich räume ein, dass der Einwand berechtigt ist.",
+        "أقر بأن الاعتراض له ما يبرره."
+      ],
+      [
+        "Das bedeutet mitnichten, dass jede Alternative ausgeschlossen wäre.",
+        "لا يعني ذلك إطلاقًا أن كل بديل مستبعد."
+      ]
+    ],
+    "words": [
+      [
+        "die Umsetzbarkeit",
+        "قابلية التنفيذ"
+      ],
+      [
+        "einräumen",
+        "يقر"
+      ],
+      [
+        "mitnichten",
+        "إطلاقًا لا"
+      ],
+      [
+        "berechtigt",
+        "له ما يبرره"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "keineswegs ... vielmehr تعبر عن",
+        "options": [
+          "تتابع زمني",
+          "طلب إذن",
+          "تصحيح وتحديد موقف"
+        ],
+        "answer": 2,
+        "why": "تنفي تأويلًا وتطرح المقصود."
+      },
+      {
+        "text": "Einräumen في السياق يعني",
+        "options": [
+          "الإقرار بنقطة",
+          "إخفاء معلومة",
+          "إخلاء غرفة"
+        ],
+        "answer": 0,
+        "why": "معناه السياقي الاعتراف بحجة."
+      },
+      {
+        "text": "أي صياغة تفصل الهدف عن التنفيذ؟",
+        "options": [
+          "Ich bin nicht hier.",
+          "Ich teile das Ziel, bezweifle aber den Weg.",
+          "Alles ist falsch."
+        ],
+        "answer": 1,
+        "why": "تقر بالهدف وتتحفظ على الوسيلة."
+      }
+    ]
+  }
+]
