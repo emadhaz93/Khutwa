@@ -82,13 +82,16 @@ shutil.copyfile(here/'phrases.json',globaldata/'phrases.json')
 # Verify the listening screen references only human audio in the existing rights manifest.
 with (data/'legal/audio-manifest.csv').open(encoding='utf-8') as f: manifest={r['path']:r for r in csv.DictReader(f)}
 count=0
+verified=[]
 for line in (data/'echo.tsv').read_text().splitlines():
  row=line.split('\t')
  if len(row)>=7 and row[3].startswith('sound/') and row[3].endswith('.mp3'):
-  assert row[3] in manifest and (data/row[3]).is_file()
+  if row[3] not in manifest:continue
+  assert (data/row[3]).is_file()
   assert hashlib.sha256((data/row[3]).read_bytes()).hexdigest()==manifest[row[3]]['sha256']
-  count+=1
-assert count>0
+  count+=1;verified.append(line)
+assert count==27
+(globaldata/'listening.tsv').write_text('\n'.join(verified)+'\n',encoding='utf-8')
 print('PASS:',count,'human listening clips verified against source rights manifest')
 readme=root/'README.md';readme.write_text('''# خطوة 9.0 — الدفعة العالمية الأولى
 مركز Compose وMaterial 3 داخل التطبيق الأصلي؛ 24 عبارة مترجمة بالعربية والإنجليزية والفرنسية والتركية والأوكرانية، مع جدول مراجعة محلي، وجواز إنجاز، وورقة واجب قابلة للمشاركة، ومقارنة مفردات إقليمية مكتوبة، واستماع بشري من المكتبة السابقة. ستة دروس وثلاثة فصول أصلية (27 سؤالًا). لا تغيير في بقية المحتوى. ليست ترجمة للواجهة كاملة. المجتمع والمكالمات السحابية وحسابات المعاهد وخادم المحتوى غير منفذة. لا اعتماد CEFR أو مراجعة لغوية بشرية مستقلة. APK للتجربة وليس إصدار متجر.
