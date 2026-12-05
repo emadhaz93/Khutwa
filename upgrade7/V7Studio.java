@@ -58,6 +58,7 @@ final class V7Studio {
         else if(s.equals("v7-city"))city();
         else if(s.equals("v7-stories"))stories();
         else if(s.startsWith("v7-story-"))story(Integer.parseInt(s.substring(9)));
+        else if(s.startsWith("v7-mission-"))mission(Integer.parseInt(s.substring(11)));
         else if(s.equals("v7-camera"))camera();
         else if(s.equals("v7-exam"))exam();
         else if(s.equals("v7-games"))games();
@@ -81,7 +82,7 @@ final class V7Studio {
         a.title("استوديو النطق · "+(i+1)+" / 27");
         LinearLayout c=a.card(a.white);
         a.line(c,q[1],23,a.ink,true,true);a.line(c,q[2],17,a.dim,false,false);
-        btn(c,"استمع إلى المرجع البشري","v7:reference");
+        btn(c,"استمع إلى المرجع البشري","play:"+q[3]);
         primary(c,recorder==null?"سجّل صوتك (حتى 30 ثانية)":"إيقاف وحفظ التسجيل","v7:record");
         if(recordedIndex==i&&recording!=null&&recording.exists()){
             btn(c,"استمع إلى صوتك","v7:play");
@@ -123,7 +124,25 @@ final class V7Studio {
             String[] q=city.get(i*3);a.link(q[2],q[1]+" · "+a.branchCount(i)+"/2 مسارات","go:scene-"+i,q[3]);
         }
         primary(a.body,"مهام إضافية: العمل والدوائر والمقابلات","go:jobs");
+        btn(a.body,"المطار · الاستفسار عن الطريق","go:hear-fsi-03");
+        for(int i=0;i<4;i++)btn(a.body,missionNames[i],"go:v7-mission-"+i);
         btn(a.body,"المحادثات اليومية","go:list:محادثة");
+    }
+    final String[] missionNames={"البنك · فتح حساب","المستشفى · حجز موعد","السوبرماركت · البحث عن منتج","مكتب الهجرة · المستندات"};
+    final String[][] missions={
+      {"Guten Tag. Was kann ich für Sie tun?","أريد فتح حساب.","Ich möchte ein Konto eröffnen.","Ich möchte ein Brot kaufen.","Ich bin müde.","Welche Unterlagen brauchen Sie?","ما المستندات التي تحتاجها؟"},
+      {"Wie kann ich Ihnen helfen?","أريد حجز موعد مع الطبيب.","Ich möchte einen Arzttermin vereinbaren.","Ich möchte Geld abheben.","Ich fahre mit dem Zug.","Haben Sie morgen Zeit?","هل لديك وقت غدًا؟"},
+      {"Kann ich Ihnen helfen?","أين أجد الحليب؟","Wo finde ich die Milch?","Wo ist mein Reisepass?","Ich habe einen Termin.","Die Milch steht hinten links.","الحليب موجود في الخلف جهة اليسار."},
+      {"Haben Sie alle Unterlagen dabei?","أحتاج إلى معرفة المستندات المطلوبة.","Welche Unterlagen brauche ich?","Wie viel kostet das Brot?","Ich spiele Fußball.","Bitte bringen Sie Ihren Ausweis mit.","يرجى إحضار هويتك."}
+    };
+    void mission(int i){
+        if(i<0||i>=missions.length)return;
+        String[] q=missions[i];a.title(missionNames[i]);note("موقف تدريبي خيالي، لا يمثل إجراءات جهة رسمية.");
+        LinearLayout c=a.card(a.white);a.line(c,q[0],22,a.ink,true,true);a.line(c,q[1],17,a.dim,false,false);
+        int answer=a.has("v7Mission/"+i)?a.number("v7Mission/"+i):-1;
+        for(int j=0;j<3;j++)btn(c,q[2+j],"v7:mission:"+i+":"+j);
+        if(answer==0){a.line(a.card(a.mint),q[5]+"\\n"+q[6],18,a.green,true,false);}
+        else if(answer>0)note("جرّب صياغة تناسب الموقف.");
     }
     void stories() throws IOException{
         a.title("قصص تفاعلية · A1–C2");
@@ -157,7 +176,7 @@ final class V7Studio {
         a.title("مترجم الكاميرا · ألماني ← عربي");
         note("استخراج النص اللاتيني محليًا من الصورة. الترجمة تحتاج تنزيل نموذج اللغة عبر Wi-Fi أول مرة؛ راجع النص المستخرج.");
         btn(a.body,"التقاط صورة","v7:camera");btn(a.body,"اختيار صورة واضحة من الهاتف","v7:image");
-        a.inputBox(a.body,"v7CameraDraft",cameraText,"اكتب نصًا ألمانيًا أو استخرج النص من صورة");
+        a.inputBox(a.body,"",cameraText,"اكتب نصًا ألمانيًا أو استخرج النص من صورة");
         if(!cameraStatus.isEmpty())note(cameraStatus);
         if(!cameraBusy)primary(a.body,"ترجم النص إلى العربية","v7:translate");
         if(!translation.isEmpty())a.line(a.card(a.mint),translation,19,a.ink,false,false);
@@ -253,11 +272,11 @@ final class V7Studio {
         btn(a.body,"مصدر وترخيص CC0","url:https://huggingface.co/datasets/Thorsten-Voice/TV-24kHz-2025.12-Neutral-FT-Mini");
     }
     boolean click(String cmd) throws IOException{
+        if(a.screen.equals("v7-record")&&cmd.startsWith("play:")){stopAudio();return false;}
         if(!cmd.startsWith("v7:"))return false;
         if(cmd.equals("v7:motion")){a.flip("v7ReduceMotion");repaint();}
         else if(cmd.equals("v7:correct")){String s=a.get("v7CoachDraft").trim();if(s.isEmpty()){a.toast("اكتب جملة أولًا.");return true;}String[] hit=a.speechRule(s);String revised=a.correctLetter(s);correction=hit!=null?hit[2]+"\n"+hit[4]:revised.equals(s)?"لم يكتشف الفحص المحلي خطأً معروفًا؛ قد توجد أخطاء أخرى.":revised+"\n"+a.edits;repaint();}
         else if(cmd.equals("v7:record"))record();
-        else if(cmd.equals("v7:reference")){stopAudio();a.play(a.load("echo").get(ref())[3],null);}
         else if(cmd.equals("v7:play")){a.silence();stopAudio();if(recording!=null&&recordedIndex==ref()&&recording.exists()){try{player=new MediaPlayer();player.setDataSource(recording.getAbsolutePath());player.prepare();player.start();}catch(Exception e){stopAudio();a.toast("تعذّر تشغيل التسجيل.");}}}
         else if(cmd.equals("v7:delete")){stopAudio();if(recording!=null)recording.delete();recordedIndex=-1;repaint();}
         else if(cmd.startsWith("v7:ref:")){stopAudio();a.silence();a.writeInt("v7Ref",Math.floorMod(ref()+Integer.parseInt(cmd.substring(7)),27));repaint();}
@@ -265,6 +284,7 @@ final class V7Studio {
         else if(cmd.startsWith("v7:reveal:")){a.flip(cmd.substring(10));repaint();}
         else if(cmd.equals("v7:camera")||cmd.equals("v7:image")){try{if(cmd.endsWith("camera"))a.startActivityForResult(new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE),171);else{Intent in=new Intent(Intent.ACTION_OPEN_DOCUMENT);in.setType("image/*");in.addCategory(Intent.CATEGORY_OPENABLE);a.startActivityForResult(in,172);}}catch(Exception e){a.toast("تعذّر فتح الكاميرا أو الصور.");}}
         else if(cmd.equals("v7:translate"))translate();
+        else if(cmd.startsWith("v7:mission:")){String[] p=cmd.split(":");int i=Integer.parseInt(p[2]),v=Integer.parseInt(p[3]);if(i>=0&&i<missions.length&&v>=0&&v<3){a.writeInt("v7Mission/"+i,v);a.record(4,v==0);if(v==0)a.award("v7Mission/"+i,5);}repaint();}
         else if(cmd.equals("v7:claim")){if(a.dailyPosition()>=a.dailyQuestions().size()){String k="v7Week/"+week()+"/"+(java.time.LocalDate.now().getDayOfWeek().getValue()-1);if(!a.has(k)){a.put(k,"1");a.award(k,5);}}repaint();}
         else if(cmd.startsWith("v7:grammar:")){ArrayList<String[]> qs=grammarQuestions();int i=grammarAt(qs);String v=cmd.substring(11);if(i<qs.size()&&v.matches("[0-2]")){a.put(grammarKey()+i,v);a.record(2,v.equals(qs.get(i)[5]));if(i+1==qs.size())a.award(grammarKey()+"finished",8);}repaint();}
         else if(cmd.startsWith("v7:audio:")){a.silence();a.writeInt("v7AudioPage",Math.max(0,a.number("v7AudioPage")+Integer.parseInt(cmd.substring(9))));repaint();}
