@@ -27,8 +27,10 @@ with tempfile.TemporaryDirectory() as tmp:
     b=r.read(1024*1024)
     if not b:break
     size+=len(b);assert size<850_000_000;w.write(b)
-  p=pq.ParquetFile(f)
-  for batch in p.iter_batches(batch_size=32,columns=['id','text','audio','subset','style','durationSeconds']):
+  print('Downloaded verified-revision parquet shard',path,size,flush=True)
+  table=pq.read_table(f,columns=['id','text','audio','subset','style','durationSeconds'],use_threads=False)
+  print('Read',table.num_rows,'source rows',flush=True)
+  for batch in table.to_batches(max_chunksize=16):
    for row in batch.to_pylist():
     if len(rows)==target:break
     ident=str(row['id']);text=str(row['text']).strip();audio=row['audio']['bytes']
@@ -42,6 +44,7 @@ with tempfile.TemporaryDirectory() as tmp:
     rows.append([name,text,h,ident,hashlib.sha256(audio).hexdigest(),path])
     ids.add(ident);seen.add(text.casefold())
    if len(rows)==target:break
+  del table
   f.unlink()
   if len(rows)==target:break
  assert len(rows)==target
