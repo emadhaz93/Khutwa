@@ -1,0 +1,623 @@
+[
+  {
+    "id": "lesson-25",
+    "kind": "lesson",
+    "level": "A1",
+    "title": "في الصيدلية: طلب المساعدة",
+    "subtitle": "In der Apotheke",
+    "explain": "للطلب المؤدب نستعمل Können Sie mir helfen? ونستخدم für مع حالة المفعول به. عند وصف احتياج نقول Ich brauche ... دون استعمال الجملة بوصفها نصيحة طبية. اسأل عن طريقة الاستعمال بدل افتراضها.",
+    "pairs": [
+      [
+        "Ich brauche etwas für meine Reise.",
+        "أحتاج شيئًا لرحلتي."
+      ],
+      [
+        "Können Sie mir bitte helfen?",
+        "هل يمكنكم مساعدتي من فضلكم؟"
+      ],
+      [
+        "Wie soll ich das anwenden?",
+        "كيف ينبغي أن أستخدم هذا؟"
+      ]
+    ],
+    "words": [
+      [
+        "die Apotheke",
+        "الصيدلية"
+      ],
+      [
+        "die Reise",
+        "الرحلة"
+      ],
+      [
+        "anwenden",
+        "يستخدم"
+      ],
+      [
+        "helfen",
+        "يساعد"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Können Sie ___ helfen?",
+        "options": [
+          "mir",
+          "mich",
+          "mein"
+        ],
+        "answer": 0,
+        "why": "helfen يأخذ الداتيف."
+      },
+      {
+        "text": "Etwas für ___ Reise.",
+        "options": [
+          "meinem",
+          "meine",
+          "meiner"
+        ],
+        "answer": 1,
+        "why": "für يأخذ المفعول به."
+      },
+      {
+        "text": "Wie soll ich das anwenden? تسأل عن",
+        "options": [
+          "السعر",
+          "الموقع",
+          "طريقة الاستخدام"
+        ],
+        "answer": 2,
+        "why": "anwenden يعني يستخدم."
+      }
+    ]
+  },
+  {
+    "id": "lesson-26",
+    "kind": "lesson",
+    "level": "A2",
+    "title": "الحجز وتغيير الخطط",
+    "subtitle": "Buchen und umbuchen",
+    "explain": "تستخدم wenn للتعبير عن شرط متكرر أو ممكن، والفعل المصرف في نهاية الجملة التابعة. يمكنك طلب تغيير الحجز بعبارة umbuchen. استخدم falls عند التعبير عن احتمال مشروط.",
+    "pairs": [
+      [
+        "Falls der Zug ausfällt, nehme ich den Bus.",
+        "في حال إلغاء القطار سأستقل الحافلة."
+      ],
+      [
+        "Ich möchte meine Fahrkarte umbuchen.",
+        "أود تغيير حجز تذكرتي."
+      ],
+      [
+        "Wenn ich früher ankomme, rufe ich dich an.",
+        "إذا وصلت مبكرًا سأتصل بك."
+      ]
+    ],
+    "words": [
+      [
+        "die Fahrkarte",
+        "التذكرة"
+      ],
+      [
+        "umbuchen",
+        "يغيّر الحجز"
+      ],
+      [
+        "ausfallen",
+        "يُلغى"
+      ],
+      [
+        "falls",
+        "في حال"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Falls der Zug ___, nehme ich den Bus.",
+        "options": [
+          "ausfallen",
+          "ausfällt",
+          "fällt aus"
+        ],
+        "answer": 1,
+        "why": "الفعل المنفصل يندمج في نهاية الجملة التابعة."
+      },
+      {
+        "text": "Ich rufe dich an, wenn ich früher ___.",
+        "options": [
+          "komme an",
+          "ankommen",
+          "ankomme"
+        ],
+        "answer": 2,
+        "why": "الفعل في آخر الجملة التابعة."
+      },
+      {
+        "text": "umbuchen تعني",
+        "options": [
+          "تغيير الحجز",
+          "إغلاق المتجر",
+          "شراء خبز"
+        ],
+        "answer": 0,
+        "why": "تستخدم لتعديل حجز قائم."
+      }
+    ]
+  },
+  {
+    "id": "lesson-27",
+    "kind": "lesson",
+    "level": "B1",
+    "title": "السكن: الاتفاق على القواعد",
+    "subtitle": "Regeln für die Wohngemeinschaft",
+    "explain": "عند الاتفاق على قواعد استخدم sollten للاقتراح، müssen للإلزام، وdürfen للإذن. يمكن استخدام damit لبيان الهدف من إجراء يقوم به شخص ويستفيد منه شخص آخر. صِغ القواعد بطريقة واضحة ومحترمة.",
+    "pairs": [
+      [
+        "Wir sollten die Küche gemeinsam sauber halten.",
+        "ينبغي أن نحافظ معًا على نظافة المطبخ."
+      ],
+      [
+        "Ich räume auf, damit du kochen kannst.",
+        "أرتب المكان لكي تتمكن من الطبخ."
+      ],
+      [
+        "Darf ich meine Freunde einladen?",
+        "هل يسمح لي بدعوة أصدقائي؟"
+      ]
+    ],
+    "words": [
+      [
+        "die Wohngemeinschaft",
+        "السكن المشترك"
+      ],
+      [
+        "aufräumen",
+        "يرتب"
+      ],
+      [
+        "gemeinsam",
+        "معًا"
+      ],
+      [
+        "einladen",
+        "يدعو"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Wir ___ die Kosten fair teilen. (اقتراح)",
+        "options": [
+          "mussten",
+          "konnten gestern",
+          "sollten"
+        ],
+        "answer": 2,
+        "why": "sollten تعبر عن اقتراح."
+      },
+      {
+        "text": "Ich räume auf, ___ du kochen kannst.",
+        "options": [
+          "damit",
+          "um",
+          "obwohl"
+        ],
+        "answer": 0,
+        "why": "فاعل الهدف يختلف عن فاعل الجملة."
+      },
+      {
+        "text": "Darf ich ...? سؤال عن",
+        "options": [
+          "المكان",
+          "الإذن",
+          "الزمن"
+        ],
+        "answer": 1,
+        "why": "dürfen يدل على السماح."
+      }
+    ]
+  },
+  {
+    "id": "lesson-28",
+    "kind": "lesson",
+    "level": "B2",
+    "title": "إدارة الوقت وتحديد الأولويات",
+    "subtitle": "Prioritäten setzen",
+    "explain": "في سياق العمل يمكن ترتيب البدائل باستخدام zunächst ثم anschließend. يدل sofern على شرط، بينما andernfalls يبين نتيجة عدم تحقيق الشرط. اذكر الافتراضات قبل إعطاء توصية كي لا تبدو النتيجة مطلقة.",
+    "pairs": [
+      [
+        "Zunächst sollten wir die dringenden Aufgaben klären.",
+        "ينبغي أولًا توضيح المهام العاجلة."
+      ],
+      [
+        "Die Frist ist realistisch, sofern alle Unterlagen vorliegen.",
+        "المهلة واقعية بشرط توفر الوثائق كلها."
+      ],
+      [
+        "Andernfalls müssen wir den Zeitplan anpassen.",
+        "وإلا فيجب تعديل الجدول الزمني."
+      ]
+    ],
+    "words": [
+      [
+        "die Frist",
+        "المهلة"
+      ],
+      [
+        "vorliegen",
+        "يكون متوفرًا"
+      ],
+      [
+        "andernfalls",
+        "وإلا"
+      ],
+      [
+        "anpassen",
+        "يعدّل"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Sofern alle Unterlagen ___, können wir beginnen.",
+        "options": [
+          "vorliegen",
+          "liegen vor",
+          "vorliegt"
+        ],
+        "answer": 0,
+        "why": "الفعل في النهاية والفاعل جمع."
+      },
+      {
+        "text": "Andernfalls يدل على",
+        "options": [
+          "ملكية",
+          "نتيجة عدم تحقق الشرط",
+          "تحية"
+        ],
+        "answer": 1,
+        "why": "يستعمل بمعنى وإلا."
+      },
+      {
+        "text": "Zunächst ... anschließend ينظمان",
+        "options": [
+          "جنس الأسماء",
+          "الأعداد",
+          "تتابع الإجراءات"
+        ],
+        "answer": 2,
+        "why": "الظرفان يرتبان الخطوات."
+      }
+    ]
+  },
+  {
+    "id": "lesson-29",
+    "kind": "lesson",
+    "level": "C1",
+    "title": "إعادة صياغة المصادر",
+    "subtitle": "Quellen paraphrasieren",
+    "explain": "عند إعادة الصياغة حافظ على المعنى ونطاق الادعاء واذكر مصدره. استخدم zufolge أو nach Ansicht von لنسبة الرأي. ميّز بين behaupten وnachweisen؛ الأول يعني الادعاء ولا يضمن صحة القول. لا تبدل نتيجة احتمالية إلى يقين.",
+    "pairs": [
+      [
+        "Der Autorin zufolge sind weitere Untersuchungen nötig.",
+        "وفقًا للمؤلفة، يلزم إجراء دراسات إضافية."
+      ],
+      [
+        "Der Artikel stellt die Annahme infrage.",
+        "يشكك المقال في الافتراض."
+      ],
+      [
+        "Die Untersuchung weist lediglich einen Zusammenhang nach.",
+        "لا تثبت الدراسة سوى وجود علاقة."
+      ]
+    ],
+    "words": [
+      [
+        "zufolge",
+        "وفقًا لـ"
+      ],
+      [
+        "infrage stellen",
+        "يشكك في"
+      ],
+      [
+        "lediglich",
+        "فقط"
+      ],
+      [
+        "die Annahme",
+        "الافتراض"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Der Autorin zufolge bedeutet",
+        "options": [
+          "دون مصدر",
+          "وفقًا للمؤلفة",
+          "عكس رأي المؤلفة"
+        ],
+        "answer": 1,
+        "why": "التعبير ينسب القول إلى مصدره."
+      },
+      {
+        "text": "Welche Formulierung ist zurückhaltender?",
+        "options": [
+          "Die Daten beweisen alles.",
+          "Der Effekt ist immer gleich.",
+          "Die Daten deuten auf einen Effekt hin."
+        ],
+        "answer": 2,
+        "why": "الترجيح لا يساوي الإثبات القطعي."
+      },
+      {
+        "text": "لماذا نحافظ على lediglich عند التلخيص؟",
+        "options": [
+          "لأنها تقيد نطاق الادعاء",
+          "لأنها اسم علم",
+          "لأنها تحية"
+        ],
+        "answer": 0,
+        "why": "حذف القيد يغير المعنى."
+      }
+    ]
+  },
+  {
+    "id": "lesson-30",
+    "kind": "lesson",
+    "level": "C2",
+    "title": "المفارقة في الحوار",
+    "subtitle": "Ironie und Gesprächskontext",
+    "explain": "قد تكون المفارقة ناتجة من التباين بين العبارة والسياق. كلمة immerhin يمكن أن تعرض جانبًا إيجابيًا محدودًا بعد نقد، بينما bezeichnenderweise قد تكشف موقف المتكلم. لا يُحكم على النبرة دون قرائن؛ وعبارة lässt sich ... lesen تترك مجالًا لتأويل بديل.",
+    "pairs": [
+      [
+        "Immerhin hat er seinen Fehler eingeräumt.",
+        "على الأقل أقر بخطئه."
+      ],
+      [
+        "Bezeichnenderweise fehlte gerade dieser Punkt im Bericht.",
+        "ومن اللافت أن هذه النقطة بالذات غابت عن التقرير."
+      ],
+      [
+        "Die Bemerkung lässt sich als ironische Distanzierung lesen.",
+        "يمكن قراءة الملاحظة بوصفها تباعدًا ساخرًا."
+      ]
+    ],
+    "words": [
+      [
+        "immerhin",
+        "على الأقل"
+      ],
+      [
+        "bezeichnenderweise",
+        "على نحو دال"
+      ],
+      [
+        "die Distanzierung",
+        "التباعد"
+      ],
+      [
+        "die Bemerkung",
+        "الملاحظة"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Immerhin هنا يقدم",
+        "options": [
+          "نفيًا تامًا",
+          "تاريخًا",
+          "جانبًا إيجابيًا محدودًا"
+        ],
+        "answer": 2,
+        "why": "يخفف الحكم السابق بميزة محددة."
+      },
+      {
+        "text": "Warum sagt man lässt sich ... lesen?",
+        "options": [
+          "لطرح تأويل ممكن",
+          "لإثبات تأويل وحيد",
+          "لتحديد عدد الصفحات"
+        ],
+        "answer": 0,
+        "why": "العبارة تحتفظ بتعدد القراءات."
+      },
+      {
+        "text": "ما الدليل الأهم على السخرية؟",
+        "options": [
+          "عدد علامات الترقيم وحده",
+          "التباين بين ظاهر العبارة والسياق",
+          "طول الكلمة"
+        ],
+        "answer": 1,
+        "why": "السياق أساسي في التأويل."
+      }
+    ]
+  },
+  {
+    "id": "story-19",
+    "kind": "story",
+    "level": "B1",
+    "title": "بداية جديدة — الفصل الأول: المحطة",
+    "subtitle": "Ein neuer Anfang: Kapitel 1 – Der Bahnhof",
+    "pairs": [
+      [
+        "Als Dalia in Leipzig ankam, hatte sie nur einen Koffer und die Adresse eines Sprachkurses. Sie wollte zunächst ihre Unterkunft finden. Auf dem Bahnsteig bemerkte sie, dass ihr Handy fast leer war. Ein älterer Mann zeigte ihr den Weg zur Straßenbahn. Dalia verstand nicht jedes Wort, aber sie fragte höflich nach und schrieb die Haltestelle auf. In der Unterkunft traf sie ihre neue Mitbewohnerin Eva. Eva schlug vor, am Abend gemeinsam einzukaufen. Auf dem Weg erzählte Dalia von ihrer Sorge, im Kurs zu wenig zu verstehen. Eva antwortete, dass sie selbst beim Lernen einer fremden Sprache oft Fehler gemacht habe. Sie verabredeten, jeden Abend zehn Minuten auf Deutsch zu sprechen. Als Dalia später ihren Koffer auspackte, legte sie ein kleines Heft neben das Bett. Auf die erste Seite schrieb sie: Heute habe ich gefragt, obwohl ich unsicher war. Morgen werde ich wieder fragen.",
+        "عندما وصلت داليا إلى لايبزيغ لم يكن معها سوى حقيبة وعنوان دورة لغة. أرادت أولًا العثور على سكنها. لاحظت على الرصيف أن بطارية هاتفها توشك على النفاد. أرشدها رجل مسن إلى الترام. لم تفهم كل كلمة لكنها سألت بأدب ودوّنت اسم المحطة. التقت في السكن بزميلتها الجديدة إيفا التي اقترحت التسوق معًا مساء. أخبرت داليا إيفا في الطريق عن خوفها من عدم فهم الدورة. أجابت إيفا بأنها هي أيضًا أخطأت كثيرًا عند تعلم لغة أجنبية. اتفقتا على التحدث بالألمانية عشر دقائق كل مساء. عندما فرغت داليا حقيبتها وضعت دفترًا قرب السرير وكتبت: سألت اليوم رغم عدم ثقتي. وغدًا سأسأل مجددًا."
+      ]
+    ],
+    "words": [
+      [
+        "die Unterkunft",
+        "السكن"
+      ],
+      [
+        "der Bahnsteig",
+        "رصيف القطار"
+      ],
+      [
+        "nachfragen",
+        "يستوضح"
+      ],
+      [
+        "die Mitbewohnerin",
+        "شريكة السكن"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "ماذا فعلت داليا عندما لم تفهم؟",
+        "options": [
+          "سألت للتوضيح",
+          "غادرت المدينة",
+          "ألغت الدورة"
+        ],
+        "answer": 0,
+        "why": "Sie fragte höflich nach."
+      },
+      {
+        "text": "ما اتفاقها مع إيفا؟",
+        "options": [
+          "ترك الدراسة",
+          "عشر دقائق محادثة يوميًا",
+          "تغيير السكن"
+        ],
+        "answer": 1,
+        "why": "Jeden Abend zehn Minuten."
+      },
+      {
+        "text": "ما الفكرة المركزية؟",
+        "options": [
+          "ضرورة تجنب كل خطأ",
+          "السفر دون خطة",
+          "التعلم رغم عدم الثقة"
+        ],
+        "answer": 2,
+        "why": "السؤال رغم التردد."
+      }
+    ]
+  },
+  {
+    "id": "story-20",
+    "kind": "story",
+    "level": "B1",
+    "title": "بداية جديدة — الفصل الثاني: السؤال",
+    "subtitle": "Ein neuer Anfang: Kapitel 2 – Die Frage",
+    "pairs": [
+      [
+        "Am nächsten Morgen begann Dalias Sprachkurs. Die Lehrerin bat alle, sich in kleinen Gruppen vorzustellen. Dalia hatte ihre Vorstellung vorbereitet, doch als sie an der Reihe war, vergaß sie einen Satz. Sie atmete ruhig ein und sagte, dass sie erst seit gestern in Leipzig sei. Ein Teilnehmer namens Karim fragte, was sie beruflich machen wolle. Dalia erklärte, dass sie früher in einer Bibliothek gearbeitet habe und sich für eine Weiterbildung interessiere. In der Pause erzählte Karim ihr von einer öffentlichen Bibliothek, in der regelmäßig ein Lesekreis stattfand. Dalia wollte hingehen, war aber unsicher, ob ihr Deutsch dafür ausreichte. Die Lehrerin empfahl ihr, zunächst zuzuhören und sich später mit einer kurzen Frage zu beteiligen. Am Abend suchte Dalia den Termin heraus und schrieb ihn in ihr Heft. Eva las die Notiz und bot an, sie beim ersten Besuch zu begleiten. Dalia freute sich, denn sie musste nicht alles allein schaffen.",
+        "في صباح اليوم التالي بدأت دورة داليا. طلبت المعلمة من الجميع التعارف في مجموعات صغيرة. كانت داليا قد أعدت تقديم نفسها لكنها نسيت جملة حين جاء دورها. أخذت نفسًا هادئًا وقالت إنها في لايبزيغ منذ أمس فقط. سألها مشارك يدعى كريم عن العمل الذي ترغب فيه. شرحت أنها عملت سابقًا في مكتبة وتهتم بالتعليم المستمر. أخبرها كريم في الاستراحة عن مكتبة عامة تنظم مجموعة قراءة بانتظام. أرادت الذهاب لكنها لم تكن واثقة من كفاية لغتها. نصحتها المعلمة بالاستماع أولًا ثم المشاركة بسؤال قصير. بحثت داليا مساء عن الموعد وكتبته في دفترها. عرضت إيفا مرافقتها في الزيارة الأولى. فرحت داليا لأنها ليست مضطرة لإنجاز كل شيء وحدها."
+      ]
+    ],
+    "words": [
+      [
+        "die Vorstellung",
+        "التعريف بالنفس"
+      ],
+      [
+        "die Weiterbildung",
+        "التعليم المستمر"
+      ],
+      [
+        "der Lesekreis",
+        "مجموعة القراءة"
+      ],
+      [
+        "sich beteiligen",
+        "يشارك"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "ما العمل السابق لداليا؟",
+        "options": [
+          "في مطعم",
+          "في مكتبة",
+          "في مطار"
+        ],
+        "answer": 1,
+        "why": "Sie hatte in einer Bibliothek gearbeitet."
+      },
+      {
+        "text": "بماذا نصحتها المعلمة؟",
+        "options": [
+          "ترك المجموعة",
+          "قراءة كتاب كامل قبل الذهاب",
+          "الاستماع ثم المشاركة بسؤال"
+        ],
+        "answer": 2,
+        "why": "Zunächst zuhören."
+      },
+      {
+        "text": "من عرض مرافقتها؟",
+        "options": [
+          "إيفا",
+          "المعلم الجديد",
+          "صاحب الترام"
+        ],
+        "answer": 0,
+        "why": "Eva bot an, sie zu begleiten."
+      }
+    ]
+  },
+  {
+    "id": "story-21",
+    "kind": "story",
+    "level": "B1",
+    "title": "بداية جديدة — الفصل الثالث: خطوة صغيرة",
+    "subtitle": "Ein neuer Anfang: Kapitel 3 – Ein kleiner Schritt",
+    "pairs": [
+      [
+        "Eine Woche später gingen Dalia und Eva zum Lesekreis. Die Gruppe sprach über eine kurze Geschichte, in der eine Frau ihren Arbeitsplatz wechselte. Dalia konnte dem Gespräch folgen, obwohl einige Wörter neu für sie waren. Sie notierte zwei Ausdrücke und wartete auf einen passenden Moment. Schließlich fragte sie, warum die Hauptfigur ihre Entscheidung so lange verschwiegen hatte. Ein anderer Teilnehmer erklärte seine Vermutung, und eine ältere Frau widersprach ihm freundlich. Dalia merkte, dass es nicht nur eine richtige Antwort gab. Sie erzählte von einer ähnlichen Erfahrung aus ihrem eigenen Leben, ohne alle Einzelheiten zu nennen. Nach dem Treffen gab ihr die Leiterin eine Liste mit Büchern, die sie ausleihen konnte. Auf dem Rückweg sagte Eva, dass Dalia heute viel gesprochen habe. Dalia lachte: Sie hatte sich vorher auf jedes mögliche Problem vorbereitet, aber nicht darauf, dass das Gespräch Spaß machen könnte. Zu Hause ergänzte sie ihr Heft um einen neuen Satz: Ich muss nicht perfekt sprechen, um etwas beitragen zu können.",
+        "بعد أسبوع ذهبت داليا وإيفا إلى مجموعة القراءة. ناقشت المجموعة قصة قصيرة عن امرأة غيّرت مكان عملها. تمكنت داليا من متابعة الحوار رغم وجود كلمات جديدة. دوّنت تعبيرين وانتظرت لحظة مناسبة. سألت أخيرًا لماذا أخفت الشخصية الرئيسية قرارها مدة طويلة. شرح مشارك آخر تخمينه وعارضته امرأة مسنة بلطف. أدركت داليا أنه لا توجد إجابة صحيحة واحدة فقط. تحدثت عن تجربة مشابهة من حياتها دون ذكر كل التفاصيل. أعطتها مديرة المجموعة قائمة كتب يمكن استعارتها. في طريق العودة قالت إيفا إن داليا تكلمت كثيرًا اليوم. ضحكت داليا: استعدت لكل مشكلة محتملة لكنها لم تستعد لاحتمال أن تستمتع بالحوار. أضافت في البيت جملة إلى دفترها: لست مضطرة للتحدث بإتقان كي أقدم مساهمة."
+      ]
+    ],
+    "words": [
+      [
+        "die Hauptfigur",
+        "الشخصية الرئيسية"
+      ],
+      [
+        "verschweigen",
+        "يخفي"
+      ],
+      [
+        "die Vermutung",
+        "التخمين"
+      ],
+      [
+        "beitragen",
+        "يساهم"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "عن ماذا سألت داليا؟",
+        "options": [
+          "عن سعر الترام",
+          "عن عنوان الدورة",
+          "لماذا أخفت الشخصية قرارها"
+        ],
+        "answer": 2,
+        "why": "Warum die Hauptfigur ihre Entscheidung verschwiegen hatte."
+      },
+      {
+        "text": "ماذا اكتشفت عن النقاش؟",
+        "options": [
+          "قد توجد تفسيرات متعددة",
+          "كل الأسئلة ممنوعة",
+          "توجد إجابة واحدة دائمًا"
+        ],
+        "answer": 0,
+        "why": "Es gab nicht nur eine richtige Antwort."
+      },
+      {
+        "text": "ما الدرس الذي كتبته؟",
+        "options": [
+          "يجب ترك القراءة",
+          "المساهمة ممكنة دون إتقان كامل",
+          "الحديث يحتاج كمالًا"
+        ],
+        "answer": 1,
+        "why": "Ich muss nicht perfekt sprechen."
+      }
+    ]
+  }
+]
