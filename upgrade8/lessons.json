@@ -1,0 +1,866 @@
+[
+  {
+    "id": "lesson-1",
+    "kind": "lesson",
+    "level": "A1",
+    "title": "في المدينة: السؤال عن الطريق",
+    "subtitle": "Nach dem Weg fragen",
+    "explain": "نستخدم Wo ist ...? للسؤال عن مكان ثابت، وWie komme ich zu ...? للسؤال عن الطريق. بعد zu يأتي الداتيف؛ zu dem تصبح zum، وzu der تصبح zur. عند إعطاء الاتجاه استعمل geradeaus وlinks وrechts.",
+    "pairs": [
+      [
+        "Entschuldigung, wo ist der Bahnhof?",
+        "عذرًا، أين محطة القطار؟"
+      ],
+      [
+        "Wie komme ich zur Apotheke?",
+        "كيف أصل إلى الصيدلية؟"
+      ],
+      [
+        "Gehen Sie geradeaus und dann nach links.",
+        "امشِ إلى الأمام ثم انعطف يسارًا."
+      ]
+    ],
+    "words": [
+      [
+        "der Bahnhof",
+        "محطة القطار"
+      ],
+      [
+        "die Kreuzung",
+        "التقاطع"
+      ],
+      [
+        "die Apotheke",
+        "الصيدلية"
+      ],
+      [
+        "geradeaus",
+        "مباشرة إلى الأمام"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Wie komme ich ___ Bahnhof?",
+        "options": [
+          "zum",
+          "zur",
+          "am"
+        ],
+        "answer": 0,
+        "why": "Bahnhof مذكر، zu dem = zum."
+      },
+      {
+        "text": "ما معنى rechts؟",
+        "options": [
+          "يمينًا",
+          "يسارًا",
+          "أمامًا"
+        ],
+        "answer": 0,
+        "why": "rechts تعني إلى اليمين."
+      },
+      {
+        "text": "اختر سؤالًا عن الطريق.",
+        "options": [
+          "Wie komme ich zur Post?",
+          "Ich bin in der Post.",
+          "Die Post ist offen."
+        ],
+        "answer": 0,
+        "why": "Wie komme ich ...? تسأل عن كيفية الوصول."
+      }
+    ]
+  },
+  {
+    "id": "lesson-2",
+    "kind": "lesson",
+    "level": "A1",
+    "title": "التسوّق بالأعداد والكميات",
+    "subtitle": "Einkaufen und Mengen",
+    "explain": "نطلب شيئًا بأدب بواسطة Ich möchte أو Ich hätte gern. عند طلب كمية نقول ein Kilo Äpfel أو zwei Flaschen Wasser. مع الاسم المذكر المفرد بعد möchte نستخدم einen؛ المؤنث eine والمحايد ein.",
+    "pairs": [
+      [
+        "Ich hätte gern ein Brot.",
+        "أود رغيف خبز."
+      ],
+      [
+        "Ich möchte einen Apfel und zwei Flaschen Wasser.",
+        "أريد تفاحة وزجاجتي ماء."
+      ],
+      [
+        "Wie viel kostet das zusammen?",
+        "كم يكلف ذلك إجمالًا؟"
+      ]
+    ],
+    "words": [
+      [
+        "das Brot",
+        "الخبز"
+      ],
+      [
+        "der Apfel",
+        "التفاحة"
+      ],
+      [
+        "die Flasche",
+        "الزجاجة"
+      ],
+      [
+        "zusammen",
+        "إجمالًا"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Ich möchte ___ Apfel.",
+        "options": [
+          "einen",
+          "ein",
+          "eine"
+        ],
+        "answer": 0,
+        "why": "Apfel مذكر ومفعول به."
+      },
+      {
+        "text": "Wie viel kostet das? تسأل عن ...",
+        "options": [
+          "السعر",
+          "الوقت",
+          "المكان"
+        ],
+        "answer": 0,
+        "why": "kosten تعني يكلف."
+      },
+      {
+        "text": "اختر طلبًا مهذبًا.",
+        "options": [
+          "Ich hätte gern ein Brot.",
+          "Brot ist hier.",
+          "Ich kaufe gestern."
+        ],
+        "answer": 0,
+        "why": "hätte gern صيغة طلب مهذبة."
+      }
+    ]
+  },
+  {
+    "id": "lesson-3",
+    "kind": "lesson",
+    "level": "A2",
+    "title": "حكاية الأمس: الماضي القريب",
+    "subtitle": "Das Perfekt im Alltag",
+    "explain": "يتكون Perfekt من haben أو sein في الموقع الثاني وPartizip II في نهاية الجملة. معظم الأفعال مع haben، وأفعال الانتقال مثل fahren وgehen غالبًا مع sein عند الدلالة على الانتقال. الأفعال المنفصلة تضع ge بين السابقة والجذر، مثل eingekauft.",
+    "pairs": [
+      [
+        "Ich habe gestern eingekauft.",
+        "تسوّقت أمس."
+      ],
+      [
+        "Wir sind mit dem Bus gefahren.",
+        "ذهبنا بالحافلة."
+      ],
+      [
+        "Sie hat ihre Freundin angerufen.",
+        "اتصلت بصديقتها."
+      ]
+    ],
+    "words": [
+      [
+        "einkaufen",
+        "يتسوق"
+      ],
+      [
+        "anrufen",
+        "يتصل"
+      ],
+      [
+        "gestern",
+        "أمس"
+      ],
+      [
+        "ankommen",
+        "يصل"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Wir ___ nach Köln gefahren.",
+        "options": [
+          "sind",
+          "haben",
+          "hat"
+        ],
+        "answer": 0,
+        "why": "fahren هنا يدل على انتقال."
+      },
+      {
+        "text": "Ich habe meine Mutter ___.",
+        "options": [
+          "angerufen",
+          "anruft",
+          "anrufen"
+        ],
+        "answer": 0,
+        "why": "Partizip II من anrufen هو angerufen."
+      },
+      {
+        "text": "أين يأتي Partizip II عادة؟",
+        "options": [
+          "في نهاية الجملة الرئيسية",
+          "قبل الفاعل دائمًا",
+          "مكان الفعل المصرف"
+        ],
+        "answer": 0,
+        "why": "الفعل المساعد في الموقع الثاني واسم المفعول في النهاية."
+      }
+    ]
+  },
+  {
+    "id": "lesson-4",
+    "kind": "lesson",
+    "level": "A2",
+    "title": "المواعيد والأسباب",
+    "subtitle": "Termine verschieben",
+    "explain": "لذكر سبب نستخدم weil، ويأتي الفعل المصرف في آخر الجملة التابعة. مع deshalb يأتي الفعل مباشرة بعد الظرف إن بدأنا به الجملة. نستخدم könnte أو könnten للتلطيف عند اقتراح موعد بديل.",
+    "pairs": [
+      [
+        "Ich kann nicht kommen, weil ich arbeite.",
+        "لا أستطيع الحضور لأنني أعمل."
+      ],
+      [
+        "Ich bin krank. Deshalb bleibe ich zu Hause.",
+        "أنا مريض، لذلك أبقى في البيت."
+      ],
+      [
+        "Könnten wir den Termin verschieben?",
+        "هل يمكننا تأجيل الموعد؟"
+      ]
+    ],
+    "words": [
+      [
+        "verschieben",
+        "يؤجل"
+      ],
+      [
+        "der Termin",
+        "الموعد"
+      ],
+      [
+        "deshalb",
+        "لذلك"
+      ],
+      [
+        "absagen",
+        "يلغي"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Ich komme später, weil ich noch ___.",
+        "options": [
+          "arbeite",
+          "arbeiten",
+          "arbeite ich"
+        ],
+        "answer": 0,
+        "why": "الفعل المصرف آخر جملة weil."
+      },
+      {
+        "text": "Deshalb ___ ich morgen an.",
+        "options": [
+          "rufe",
+          "ich rufe",
+          "rufen"
+        ],
+        "answer": 0,
+        "why": "deshalb في أول الجملة، الفعل في الموقع الثاني."
+      },
+      {
+        "text": "Könnten wir ...? تعبر عن ...",
+        "options": [
+          "طلب مهذب",
+          "أمر صارم",
+          "حدث ماضٍ"
+        ],
+        "answer": 0,
+        "why": "Konjunktiv II هنا للتلطيف."
+      }
+    ]
+  },
+  {
+    "id": "lesson-5",
+    "kind": "lesson",
+    "level": "B1",
+    "title": "الرسالة الرسمية: الشكوى",
+    "subtitle": "Eine Beschwerde schreiben",
+    "explain": "ابدأ بالتحية الرسمية، واذكر سبب الكتابة والوقائع بوضوح، ثم اطلب حلًا محددًا. تستخدم obwohl للتعبير عن تعارض، وtrotzdem في جملة رئيسية. لا تخلط بين صيغة du وSie.",
+    "pairs": [
+      [
+        "Sehr geehrte Damen und Herren, ich wende mich an Sie wegen meiner Bestellung.",
+        "السادة المحترمون، أتواصل معكم بشأن طلبي."
+      ],
+      [
+        "Obwohl ich bezahlt habe, ist das Paket nicht angekommen.",
+        "رغم أنني دفعت، لم تصل الطردية."
+      ],
+      [
+        "Ich bitte Sie um eine Rückerstattung.",
+        "أرجو منكم رد المبلغ."
+      ]
+    ],
+    "words": [
+      [
+        "die Bestellung",
+        "الطلب"
+      ],
+      [
+        "die Rückerstattung",
+        "رد المبلغ"
+      ],
+      [
+        "sich wenden an",
+        "يتوجه إلى"
+      ],
+      [
+        "die Beschwerde",
+        "الشكوى"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Obwohl ich bezahlt ___, fehlt die Ware.",
+        "options": [
+          "habe",
+          "haben",
+          "ich habe"
+        ],
+        "answer": 0,
+        "why": "الفعل المصرف في آخر الجملة التابعة."
+      },
+      {
+        "text": "اختر خاتمة رسمية.",
+        "options": [
+          "Mit freundlichen Grüßen",
+          "Bis dann, du!",
+          "Hallo Leute"
+        ],
+        "answer": 0,
+        "why": "هذه خاتمة مناسبة للمراسلات الرسمية."
+      },
+      {
+        "text": "Ich bitte Sie ___ eine Antwort.",
+        "options": [
+          "um",
+          "zu",
+          "bei"
+        ],
+        "answer": 0,
+        "why": "bitten um + Akkusativ."
+      }
+    ]
+  },
+  {
+    "id": "lesson-6",
+    "kind": "lesson",
+    "level": "B1",
+    "title": "عرض رأي ومناقشة البدائل",
+    "subtitle": "Meinung und Alternativen",
+    "explain": "ابنِ رأيك من موقف واضح، سبب، مثال، ثم اعتراف بوجهة نظر أخرى. تستخدم einerseits ... andererseits لعرض الجانبين، وwenn لشرط ممكن، وwürde + Infinitiv لاقتراح افتراضي.",
+    "pairs": [
+      [
+        "Meiner Meinung nach sollten Busse häufiger fahren.",
+        "برأيي ينبغي أن تعمل الحافلات بوتيرة أكبر."
+      ],
+      [
+        "Einerseits ist das Auto bequem, andererseits kostet es viel.",
+        "من ناحية السيارة مريحة ومن ناحية أخرى تكلف كثيرًا."
+      ],
+      [
+        "Wenn es mehr Radwege gäbe, würde ich öfter radeln.",
+        "لو وُجدت مسارات دراجات أكثر لركبت الدراجة كثيرًا."
+      ]
+    ],
+    "words": [
+      [
+        "einerseits",
+        "من ناحية"
+      ],
+      [
+        "andererseits",
+        "من ناحية أخرى"
+      ],
+      [
+        "der Radweg",
+        "مسار الدراجات"
+      ],
+      [
+        "häufig",
+        "متكرر"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Meiner Meinung ___ ist das sinnvoll.",
+        "options": [
+          "nach",
+          "zu",
+          "aus"
+        ],
+        "answer": 0,
+        "why": "التعبير الثابت Meiner Meinung nach."
+      },
+      {
+        "text": "Wenn ich mehr Zeit hätte, ___ ich Deutsch lernen.",
+        "options": [
+          "würde",
+          "werde",
+          "hatte"
+        ],
+        "answer": 0,
+        "why": "شرط افتراضي مع würde."
+      },
+      {
+        "text": "ما وظيفة andererseits؟",
+        "options": [
+          "طرح الجانب المقابل",
+          "ذكر التاريخ",
+          "التحية"
+        ],
+        "answer": 0,
+        "why": "توازن بين جانبين."
+      }
+    ]
+  },
+  {
+    "id": "lesson-7",
+    "kind": "lesson",
+    "level": "B2",
+    "title": "الخبر والرواية المنقولة",
+    "subtitle": "Indirekte Rede",
+    "explain": "في التقارير يمكن استعمال Konjunktiv I لنقل قول دون تبنّيه. من sein: er sei، ومن haben: er habe. إذا تطابقت صيغة Konjunktiv I مع الخبرية يمكن استعمال Konjunktiv II بحسب السياق. ميّز بين ادعاء المصدر وحقيقة مثبتة.",
+    "pairs": [
+      [
+        "Die Sprecherin sagte, die Lage sei stabil.",
+        "قالت المتحدثة إن الوضع مستقر."
+      ],
+      [
+        "Der Zeuge erklärte, er habe nichts gesehen.",
+        "أوضح الشاهد أنه لم ير شيئًا."
+      ],
+      [
+        "Laut dem Bericht könnten weitere Maßnahmen folgen.",
+        "وفق التقرير قد تتبع إجراءات أخرى."
+      ]
+    ],
+    "words": [
+      [
+        "die Aussage",
+        "التصريح"
+      ],
+      [
+        "der Zeuge",
+        "الشاهد"
+      ],
+      [
+        "laut",
+        "وفقًا لـ"
+      ],
+      [
+        "die Maßnahme",
+        "الإجراء"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Er sagt, er ___ keine Zeit.",
+        "options": [
+          "habe",
+          "haben",
+          "hättet"
+        ],
+        "answer": 0,
+        "why": "habe صيغة Konjunktiv I للغائب المفرد."
+      },
+      {
+        "text": "اختر قولًا منقولًا.",
+        "options": [
+          "Sie erklärt, er sei krank.",
+          "Er ist krank.",
+          "Sei vorsichtig!"
+        ],
+        "answer": 0,
+        "why": "sei ينقل قول المتحدثة."
+      },
+      {
+        "text": "ما فائدة laut dem Bericht؟",
+        "options": [
+          "نسبة المعلومة إلى مصدر",
+          "إثباتها نهائيًا",
+          "نفيها"
+        ],
+        "answer": 0,
+        "why": "التعبير يوضح مصدر الادعاء."
+      }
+    ]
+  },
+  {
+    "id": "lesson-8",
+    "kind": "lesson",
+    "level": "B2",
+    "title": "التعبير عن العمليات",
+    "subtitle": "Passiv und Vorgänge",
+    "explain": "يتكون Vorgangspassiv من werden + Partizip II ويبرز العملية. أما Zustandspassiv من sein + Partizip II فيصف الحالة الناتجة. يمكن ذكر الفاعل بـvon + Dativ، أو الأداة غالبًا بـdurch + Akkusativ.",
+    "pairs": [
+      [
+        "Die Anträge werden geprüft.",
+        "تجري مراجعة الطلبات."
+      ],
+      [
+        "Die Tür ist geschlossen.",
+        "الباب مغلق."
+      ],
+      [
+        "Das Ergebnis wurde von der Kommission veröffentlicht.",
+        "نُشرت النتيجة من اللجنة."
+      ]
+    ],
+    "words": [
+      [
+        "prüfen",
+        "يفحص"
+      ],
+      [
+        "veröffentlichen",
+        "ينشر"
+      ],
+      [
+        "der Antrag",
+        "الطلب الرسمي"
+      ],
+      [
+        "die Kommission",
+        "اللجنة"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Die Dokumente ___ morgen geprüft.",
+        "options": [
+          "werden",
+          "sind",
+          "haben"
+        ],
+        "answer": 0,
+        "why": "عملية مستقبلية أو مرتبة بصيغة المبني للمجهول."
+      },
+      {
+        "text": "Die Tür ist geschlossen تصف ...",
+        "options": [
+          "حالة",
+          "عملية الإغلاق",
+          "الفاعل"
+        ],
+        "answer": 0,
+        "why": "sein + Partizip II يصف الحالة."
+      },
+      {
+        "text": "von ___ Kommission",
+        "options": [
+          "der",
+          "die",
+          "den"
+        ],
+        "answer": 0,
+        "why": "von يأخذ الداتيف."
+      }
+    ]
+  },
+  {
+    "id": "lesson-9",
+    "kind": "lesson",
+    "level": "C1",
+    "title": "الحجاج الأكاديمي",
+    "subtitle": "Argumente präzisieren",
+    "explain": "لا يكفي عرض نتيجة؛ حدد نطاقها ودرجة اليقين. تستخدم insofern ... als لبيان القيد، وzwar ... jedoch للتنازل ثم التعقيب. صياغة مثل Die Daten legen nahe تحافظ على الفرق بين الدليل والاستنتاج.",
+    "pairs": [
+      [
+        "Die Daten legen nahe, dass der Effekt vom Kontext abhängt.",
+        "تشير البيانات إلى أن الأثر يعتمد على السياق."
+      ],
+      [
+        "Die These ist insofern überzeugend, als sie mehrere Befunde erklärt.",
+        "الأطروحة مقنعة بقدر ما تفسر عدة نتائج."
+      ],
+      [
+        "Die Stichprobe ist zwar groß, jedoch nicht repräsentativ.",
+        "العينة كبيرة، لكنها ليست ممثلة."
+      ]
+    ],
+    "words": [
+      [
+        "der Befund",
+        "النتيجة البحثية"
+      ],
+      [
+        "die Stichprobe",
+        "العينة"
+      ],
+      [
+        "insofern",
+        "بقدر ما"
+      ],
+      [
+        "nahelegen",
+        "يشير إلى"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Die Daten legen nahe ... تعني أن النتائج ...",
+        "options": [
+          "ترجح استنتاجًا",
+          "تثبت كل شيء قطعًا",
+          "غير موجودة"
+        ],
+        "answer": 0,
+        "why": "التعبير احترازي لا قطعي."
+      },
+      {
+        "text": "Die Methode ist zwar schnell, ___ ungenau.",
+        "options": [
+          "jedoch",
+          "weil",
+          "sobald"
+        ],
+        "answer": 0,
+        "why": "zwar ... jedoch تعارض بين ميزتين."
+      },
+      {
+        "text": "ما معنى repräsentativ؟",
+        "options": [
+          "ممثل للمجتمع المدروس",
+          "مؤقت",
+          "مترجم"
+        ],
+        "answer": 0,
+        "why": "التمثيل يتعلق بمدى تعميم العينة."
+      }
+    ]
+  },
+  {
+    "id": "lesson-10",
+    "kind": "lesson",
+    "level": "C1",
+    "title": "تحويل الجمل إلى أسماء",
+    "subtitle": "Nominalstil und Lesbarkeit",
+    "explain": "في النصوص الرسمية يستعمل Nominalstil أسماء مثل Durchführung وAuswertung. يمكن تحويلها إلى أسلوب فعلي أوضح عندما تكون الجملة طويلة. عند wegen أو während يشيع Genitiv في الكتابة الرسمية.",
+    "pairs": [
+      [
+        "Nach der Auswertung der Daten wurde die These revidiert.",
+        "بعد تحليل البيانات جرى تعديل الأطروحة."
+      ],
+      [
+        "Nachdem das Team die Daten ausgewertet hatte, revidierte es die These.",
+        "بعد أن حلّل الفريق البيانات عدّل الأطروحة."
+      ],
+      [
+        "Wegen des Zeitmangels entfiel die Diskussion.",
+        "بسبب ضيق الوقت أُلغي النقاش."
+      ]
+    ],
+    "words": [
+      [
+        "die Auswertung",
+        "التحليل"
+      ],
+      [
+        "revidieren",
+        "يراجع ويعدل"
+      ],
+      [
+        "entfallen",
+        "يُلغى"
+      ],
+      [
+        "der Zeitmangel",
+        "ضيق الوقت"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Wegen ___ Zeitmangels",
+        "options": [
+          "des",
+          "dem",
+          "den"
+        ],
+        "answer": 0,
+        "why": "Genitiv في الأسلوب الرسمي."
+      },
+      {
+        "text": "اختر البديل الفعلي لـ nach der Prüfung.",
+        "options": [
+          "nachdem man geprüft hat",
+          "ohne Prüfung",
+          "vor der Prüfung"
+        ],
+        "answer": 0,
+        "why": "nachdem يعبر عن التتابع الزمني."
+      },
+      {
+        "text": "متى يكون الأسلوب الفعلي مفيدًا؟",
+        "options": [
+          "عند تبسيط سلسلة أسماء طويلة",
+          "دائمًا لإخفاء الفاعل",
+          "لتغيير المعنى"
+        ],
+        "answer": 0,
+        "why": "يزيد قابلية القراءة."
+      }
+    ]
+  },
+  {
+    "id": "lesson-11",
+    "kind": "lesson",
+    "level": "C2",
+    "title": "الدلالة الضمنية والنبرة",
+    "subtitle": "Implikatur und Register",
+    "explain": "قد يحمل القول معنى سياقيًا يتجاوز معناه الحرفي. كلمة wohl قد تشير إلى ترجيح، وangeblich قد تفيد مسافة نقدية عن ادعاء. اقرأ المقام والعلاقة بين المتكلمين قبل تفسير السخرية؛ ليست كل عبارة مبهمة سخرية.",
+    "pairs": [
+      [
+        "Das dürfte wohl kaum ausreichen.",
+        "على الأرجح لن يكفي ذلك بالكاد."
+      ],
+      [
+        "Die angeblich einfache Lösung erwies sich als äußerst aufwendig.",
+        "الحل الذي قيل إنه بسيط اتضح أنه بالغ التعقيد."
+      ],
+      [
+        "Das ist ja eine bemerkenswerte Pünktlichkeit!, sagte sie nach einer Stunde Wartezeit.",
+        "يا له من التزام ملحوظ بالوقت! قالت بعد ساعة انتظار."
+      ]
+    ],
+    "words": [
+      [
+        "angeblich",
+        "بحسب الادعاء"
+      ],
+      [
+        "aufwendig",
+        "يتطلب جهدًا"
+      ],
+      [
+        "die Anspielung",
+        "التلميح"
+      ],
+      [
+        "kaum",
+        "بالكاد"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "angeblich يشير عادة إلى ...",
+        "options": [
+          "قول غير متبنّى بالكامل",
+          "يقين مطلق",
+          "طلب مباشر"
+        ],
+        "answer": 0,
+        "why": "يضع مسافة بين الكاتب والادعاء."
+      },
+      {
+        "text": "لماذا قد تكون الجملة الثالثة ساخرة؟",
+        "options": [
+          "لأن السياق يناقض ظاهر المديح",
+          "لأنها ألمانية",
+          "لأنها بصيغة الماضي"
+        ],
+        "answer": 0,
+        "why": "المفارقة بين التأخير والمديح قرينة."
+      },
+      {
+        "text": "wohl في هذا السياق تدل على ...",
+        "options": [
+          "ترجيح",
+          "أمر",
+          "نفي كامل"
+        ],
+        "answer": 0,
+        "why": "جسيم لغوي يدل على الاحتمال."
+      }
+    ]
+  },
+  {
+    "id": "lesson-12",
+    "kind": "lesson",
+    "level": "C2",
+    "title": "تحليل نص أدبي ومفارقة",
+    "subtitle": "Literarische Mehrdeutigkeit",
+    "explain": "في التحليل الأدبي افصل بين الراوي والمؤلف والشخصية. اربط تأويلك بقرائن نصية؛ قد يكون الرمز متعدد الدلالات. تستعمل lässt sich ... deuten لتقديم قراءة ممكنة لا حقيقة وحيدة، وwenngleich للتنازل بأسلوب رسمي.",
+    "pairs": [
+      [
+        "Die verschlossene Tür lässt sich als Symbol der Ausgrenzung deuten.",
+        "يمكن تأويل الباب المغلق رمزًا للإقصاء."
+      ],
+      [
+        "Die Erzählerin scheint zuverlässig, wenngleich ihre Erinnerungen lückenhaft sind.",
+        "تبدو الراوية موثوقة رغم وجود فجوات في ذكرياتها."
+      ],
+      [
+        "Die Wiederholung erzeugt eine Spannung zwischen Nähe und Distanz.",
+        "يولّد التكرار توترًا بين القرب والبعد."
+      ]
+    ],
+    "words": [
+      [
+        "die Ausgrenzung",
+        "الإقصاء"
+      ],
+      [
+        "mehrdeutig",
+        "متعدد الدلالات"
+      ],
+      [
+        "lückenhaft",
+        "ناقص"
+      ],
+      [
+        "die Erzählerin",
+        "الراوية"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "lässt sich als Symbol deuten تعبر عن ...",
+        "options": [
+          "تأويل ممكن",
+          "حقيقة وحيدة",
+          "تعليمات"
+        ],
+        "answer": 0,
+        "why": "الصياغة تترك مجالًا لقراءات أخرى."
+      },
+      {
+        "text": "wenngleich تعني ...",
+        "options": [
+          "على الرغم من",
+          "لكي",
+          "قبل أن"
+        ],
+        "answer": 0,
+        "why": "تربط تنازلًا بالجملة الرئيسة."
+      },
+      {
+        "text": "أيّ دليل أقوى في تحليل الرمز؟",
+        "options": [
+          "قرائن متكررة في النص",
+          "اسم المؤلف وحده",
+          "طول الكتاب وحده"
+        ],
+        "answer": 0,
+        "why": "التأويل يستند إلى النص."
+      }
+    ]
+  }
+]
