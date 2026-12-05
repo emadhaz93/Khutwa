@@ -39,7 +39,7 @@ class GlobalActivity : ComponentActivity() {
         }
     }
     private val clips by lazy {
-        assets.open("data/echo.tsv").bufferedReader().useLines { lines ->
+        assets.open("data/global/listening.tsv").bufferedReader().useLines { lines ->
             lines.map { it.split('\t') }.filter { it.size>=7 && it[3].startsWith("sound/") && it[3].endsWith(".mp3") }.toList()
         }
     }
@@ -140,7 +140,7 @@ class GlobalActivity : ComponentActivity() {
                             item { Panel("جواز المهارات اللغوية"){Text("المستوى المختار: "+(intent.getStringExtra("level")?:"A1"));Text("الدروس الأساسية المكتملة: "+basic+" / 108");LinearProgressIndicator(progress={basic.coerceIn(0,108)/108f},modifier=Modifier.fillMaxWidth());Text("مواد الأكاديمية المكتملة: "+academy+" / "+total);LinearProgressIndicator(progress={academy.coerceAtLeast(0).toFloat()/total.coerceAtLeast(1).coerceAtLeast(academy)},modifier=Modifier.fillMaxWidth());Text("XP: "+intent.getIntExtra("xp",0));Text("إنجاز تدريبي ذاتي وليس اعتماد CEFR.");Button({share(report)},Modifier.fillMaxWidth()){Text("مشاركة تقرير الإنجاز")};OutlinedButton({route("weekly")},Modifier.fillMaxWidth()){Text("تحليل المهارات الأسبوعي")}} }
                         }
                         "audio"->{
-                            item { Panel("جلسة استماع بشرية"){Text("مقاطع FSI وThorsten المتاحة داخل التطبيق، مع النص الألماني والترجمة. ليست تسجيلًا جديدًا أو حلقة بودكاست كاملة.")}
+                            item { Panel("جلسة استماع بشرية"){Text("مقاطع بشرية موثقة من المكتبة السابقة، مع النص الألماني والترجمة. ليست تسجيلًا جديدًا أو حلقة بودكاست كاملة.")}
                             }
                             if(clips.isNotEmpty()){
                                 val x=clips[clip.coerceIn(clips.indices)]
