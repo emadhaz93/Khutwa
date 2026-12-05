@@ -1,0 +1,880 @@
+[
+  {
+    "id": "lesson-37",
+    "kind": "lesson",
+    "level": "A1",
+    "title": "المواصلات داخل المدينة",
+    "subtitle": "Mit dem Bus fahren",
+    "explain": "للسؤال عن الطريق نستعمل Wo ist ...? وللسؤال عن الاتجاه Wohin ...? مع وسائل النقل نقول mit dem Bus أو mit der Bahn، لأن mit يأخذ Dativ. لاحظ أن fahren يتغير إلى fährt مع er/sie/es.",
+    "pairs": [
+      [
+        "Wo ist die nächste Haltestelle?",
+        "أين أقرب موقف؟"
+      ],
+      [
+        "Ich fahre mit dem Bus zur Arbeit.",
+        "أذهب إلى العمل بالحافلة."
+      ],
+      [
+        "Fährt dieser Bus zum Bahnhof?",
+        "هل تذهب هذه الحافلة إلى محطة القطار؟"
+      ]
+    ],
+    "words": [
+      [
+        "die Haltestelle",
+        "الموقف"
+      ],
+      [
+        "der Bus",
+        "الحافلة"
+      ],
+      [
+        "der Bahnhof",
+        "محطة القطار"
+      ],
+      [
+        "fahren",
+        "يسافر أو يقود"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Ich fahre mit ___ Bus.",
+        "options": [
+          "dem",
+          "den",
+          "der"
+        ],
+        "answer": 0,
+        "why": "mit يأخذ Dativ والاسم مذكر."
+      },
+      {
+        "text": "Er ___ zur Arbeit.",
+        "options": [
+          "fahre",
+          "fährt",
+          "fahren"
+        ],
+        "answer": 1,
+        "why": "يتغير حرف العلة مع er."
+      },
+      {
+        "text": "Wo ist die Haltestelle? تسأل عن",
+        "options": [
+          "السبب",
+          "السعر",
+          "المكان"
+        ],
+        "answer": 2,
+        "why": "Wo للسؤال عن المكان."
+      }
+    ]
+  },
+  {
+    "id": "lesson-38",
+    "kind": "lesson",
+    "level": "A2",
+    "title": "استرجاع سلعة",
+    "subtitle": "Eine Ware zurückgeben",
+    "explain": "عند شرح سبب الإرجاع نستعمل weil والفعل في نهاية الجملة التابعة. في الطلب المهذب يمكن قول Ich würde gern ... مع المصدر في النهاية. كلمة Quittung تعني إيصال الشراء، وumtauschen تعني استبدال السلعة.",
+    "pairs": [
+      [
+        "Ich würde die Jacke gern zurückgeben.",
+        "أود إرجاع السترة."
+      ],
+      [
+        "Ich möchte sie umtauschen, weil sie zu klein ist.",
+        "أرغب في استبدالها لأنها صغيرة أكثر من اللازم."
+      ],
+      [
+        "Hier ist die Quittung.",
+        "هذا إيصال الشراء."
+      ]
+    ],
+    "words": [
+      [
+        "zurückgeben",
+        "يعيد"
+      ],
+      [
+        "umtauschen",
+        "يستبدل"
+      ],
+      [
+        "die Quittung",
+        "الإيصال"
+      ],
+      [
+        "die Ware",
+        "السلعة"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Weil die Jacke zu klein ___ ...",
+        "options": [
+          "ist sie",
+          "ist",
+          "sein"
+        ],
+        "answer": 1,
+        "why": "الفعل المصرف في نهاية التابعة."
+      },
+      {
+        "text": "Ich würde sie gern ___.",
+        "options": [
+          "tausche um",
+          "umgetauscht",
+          "umtauschen"
+        ],
+        "answer": 2,
+        "why": "مع würde نستخدم المصدر."
+      },
+      {
+        "text": "die Quittung تعني",
+        "options": [
+          "إيصال الشراء",
+          "الحافلة",
+          "الفاتورة الطبية"
+        ],
+        "answer": 0,
+        "why": "إثبات الدفع."
+      }
+    ]
+  },
+  {
+    "id": "lesson-39",
+    "kind": "lesson",
+    "level": "B1",
+    "title": "طلب توضيح في الاجتماع",
+    "subtitle": "Im Gespräch nachfragen",
+    "explain": "عندما لا تتضح نقطة في اجتماع، اطلب مثالًا أو إعادة صياغة. السؤال غير المباشر مع was أو wie يضع الفعل في النهاية. يمكن استعمال damit للتحقق من أن الطرفين يتحدثان عن الهدف نفسه. عبارات التوضيح تجعل الحوار أكثر احترامًا.",
+    "pairs": [
+      [
+        "Könnten Sie erklären, was Sie damit meinen?",
+        "هل يمكنكم توضيح ما تقصدونه بذلك؟"
+      ],
+      [
+        "Habe ich richtig verstanden, dass wir morgen beginnen?",
+        "هل فهمت بصورة صحيحة أننا سنبدأ غدًا؟"
+      ],
+      [
+        "Ein Beispiel würde mir helfen.",
+        "سيساعدني مثال."
+      ]
+    ],
+    "words": [
+      [
+        "nachfragen",
+        "يستوضح"
+      ],
+      [
+        "erklären",
+        "يشرح"
+      ],
+      [
+        "das Beispiel",
+        "المثال"
+      ],
+      [
+        "verstehen",
+        "يفهم"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Was Sie damit ___ ...",
+        "options": [
+          "meint",
+          "Sie meinen",
+          "meinen"
+        ],
+        "answer": 2,
+        "why": "الفعل في نهاية السؤال التابع."
+      },
+      {
+        "text": "Habe ich richtig verstanden, ___ wir morgen beginnen?",
+        "options": [
+          "dass",
+          "denn",
+          "aber"
+        ],
+        "answer": 0,
+        "why": "dass تقدم مضمون الفهم."
+      },
+      {
+        "text": "Ein Beispiel würde mir helfen. تعني",
+        "options": [
+          "لدي موعد",
+          "سيساعدني مثال",
+          "أرفض المثال"
+        ],
+        "answer": 1,
+        "why": "würde + مصدر للطلب المهذب."
+      }
+    ]
+  },
+  {
+    "id": "lesson-40",
+    "kind": "lesson",
+    "level": "B2",
+    "title": "إدارة المخاطر في مشروع",
+    "subtitle": "Risiken im Projekt einschätzen",
+    "explain": "للتعبير عن احتمال نستعمل könnte أو möglicherweise، وللتعبير عن نتيجة مشروطة نستعمل falls أو sofern. لا تخلط بين Risiko، وهو احتمال وقوع أثر سلبي، وProblem، وهو صعوبة قائمة. صغ بديلًا عمليًا قبل وقوع المشكلة.",
+    "pairs": [
+      [
+        "Die Lieferung könnte sich verzögern.",
+        "قد يتأخر التسليم."
+      ],
+      [
+        "Falls das Material fehlt, passen wir den Ablauf an.",
+        "إذا نقصت المواد نعدّل سير العمل."
+      ],
+      [
+        "Wir sollten vorsorglich einen Ersatztermin vereinbaren.",
+        "ينبغي تحديد موعد بديل احتياطًا."
+      ]
+    ],
+    "words": [
+      [
+        "das Risiko",
+        "المخاطرة"
+      ],
+      [
+        "die Lieferung",
+        "التسليم"
+      ],
+      [
+        "vorsorglich",
+        "احتياطًا"
+      ],
+      [
+        "der Ablauf",
+        "سير العمل"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Die Lieferung ___ sich verzögern. (احتمال)",
+        "options": [
+          "könnte",
+          "können",
+          "mussten"
+        ],
+        "answer": 0,
+        "why": "Konjunktiv II يعبر عن احتمال."
+      },
+      {
+        "text": "Falls das Material ___ ...",
+        "options": [
+          "fehlt es",
+          "fehlt",
+          "fehlen"
+        ],
+        "answer": 1,
+        "why": "الفعل في نهاية التابعة."
+      },
+      {
+        "text": "Vorsorglich تعني",
+        "options": [
+          "متأخرًا دائمًا",
+          "بلا قصد",
+          "احتياطًا"
+        ],
+        "answer": 2,
+        "why": "تدل على إجراء وقائي."
+      }
+    ]
+  },
+  {
+    "id": "lesson-41",
+    "kind": "lesson",
+    "level": "C1",
+    "title": "تقييم اقتراح عام",
+    "subtitle": "Einen Vorschlag abwägen",
+    "explain": "في الكتابة التحليلية يمكن عرض الفوائد والقيود باستخدام einerseits ... andererseits. كلمة unter Umständen تحد من عمومية الادعاء. صيغة abzuwägen gilt توضح أن القرار يحتاج موازنة بين معايير، لا مجرد وصف النتيجة المرغوبة.",
+    "pairs": [
+      [
+        "Einerseits sinkt der Aufwand, andererseits entstehen neue Kosten.",
+        "من جهة يقل الجهد، ومن جهة أخرى تنشأ تكاليف جديدة."
+      ],
+      [
+        "Unter Umständen wäre eine Pilotphase sinnvoll.",
+        "قد تكون مرحلة تجريبية مفيدة في ظروف معينة."
+      ],
+      [
+        "Es gilt, Nutzen und Risiken sorgfältig abzuwägen.",
+        "ينبغي الموازنة بين المنافع والمخاطر بعناية."
+      ]
+    ],
+    "words": [
+      [
+        "abwägen",
+        "يوازن"
+      ],
+      [
+        "der Nutzen",
+        "المنفعة"
+      ],
+      [
+        "der Aufwand",
+        "الجهد أو الكلفة"
+      ],
+      [
+        "die Pilotphase",
+        "المرحلة التجريبية"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Einerseits ... andererseits تنظمان",
+        "options": [
+          "نفيًا مزدوجًا",
+          "وجهين مختلفين للمسألة",
+          "تاريخًا"
+        ],
+        "answer": 1,
+        "why": "تقدمان جوانب متقابلة."
+      },
+      {
+        "text": "Unter Umständen تقيد",
+        "options": [
+          "جنس الاسم",
+          "صيغة الجمع",
+          "عمومية الادعاء"
+        ],
+        "answer": 2,
+        "why": "لا تعني دائمًا."
+      },
+      {
+        "text": "Es gilt ... abzuwägen تعني",
+        "options": [
+          "ينبغي الموازنة",
+          "حُسم القرار",
+          "انتهى الاجتماع"
+        ],
+        "answer": 0,
+        "why": "تدل على مهمة تقييم."
+      }
+    ]
+  },
+  {
+    "id": "lesson-42",
+    "kind": "lesson",
+    "level": "C2",
+    "title": "مراجعة الحجة المضادة",
+    "subtitle": "Ein Gegenargument differenzieren",
+    "explain": "قد يكون الاعتراض صائبًا في جزء من نطاقه دون إسقاط الحجة كاملة. تعبير greift zu kurz يشير إلى قصور التفسير، لا إلى خطأ شامل. وتفيد nicht zuletzt في إبراز عامل مهم بين عوامل عدة. ميّز بين الاعتراف بمحدودية الحجة وتبنّي نقيضها.",
+    "pairs": [
+      [
+        "Der Einwand greift insofern zu kurz, als er den Kontext ausblendet.",
+        "يقصر الاعتراض من ناحية أنه يتجاهل السياق."
+      ],
+      [
+        "Nicht zuletzt deshalb bedarf die These einer Präzisierung.",
+        "ولهذا السبب، من بين أسباب أخرى، تحتاج الأطروحة إلى مزيد من الدقة."
+      ],
+      [
+        "Damit ist die ursprüngliche Argumentation noch nicht widerlegt.",
+        "لا يعني ذلك أن الحجة الأصلية قد دُحضت بعد."
+      ]
+    ],
+    "words": [
+      [
+        "zu kurz greifen",
+        "يقصر عن التفسير"
+      ],
+      [
+        "ausblenden",
+        "يتجاهل"
+      ],
+      [
+        "die These",
+        "الأطروحة"
+      ],
+      [
+        "widerlegen",
+        "يدحض"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "greift zu kurz تعني",
+        "options": [
+          "أنه قصير جسديًا",
+          "أنه مؤكد",
+          "لا يفي بالتفسير"
+        ],
+        "answer": 2,
+        "why": "انتقاد كفاية التفسير."
+      },
+      {
+        "text": "Die These bedarf ___ Präzisierung.",
+        "options": [
+          "einer",
+          "eine",
+          "einen"
+        ],
+        "answer": 0,
+        "why": "bedürfen يأخذ Genitiv."
+      },
+      {
+        "text": "noch nicht widerlegt تعني",
+        "options": [
+          "اختفت",
+          "لم تُدحض بعد",
+          "ثَبَتت يقينًا"
+        ],
+        "answer": 1,
+        "why": "نفي الدحض ليس إثباتًا للحجة."
+      }
+    ]
+  },
+  {
+    "id": "story-22",
+    "kind": "story",
+    "level": "B1",
+    "title": "بداية جديدة — الفصل الرابع: الاختيار",
+    "subtitle": "Ein neuer Anfang – Kapitel 4: Die Entscheidung",
+    "pairs": [
+      [
+        "Nach einigen Wochen bekam Dalia eine Einladung zu einem Gespräch in der Bibliothek. Es ging um ein Praktikum, bei dem sie Besucherinnen und Besuchern helfen und Bücher sortieren sollte. Dalia las die Aufgabenbeschreibung mehrmals. Sie wusste, dass sie viele Wörter verstand, doch am Telefon fiel ihr das Sprechen noch schwer. Gemeinsam mit Eva übte sie ein kurzes Gespräch. Am nächsten Tag rief Dalia an und vereinbarte einen Termin. Als sie die Bibliothek betrat, fragte die Leiterin, warum sie sich für die Stelle interessierte. Dalia erzählte von ihrer früheren Arbeit und von dem Lesekreis. Sie sagte auch offen, dass sie manchmal um Wiederholung bitten müsse. Die Leiterin fand das selbstverständlich. Dalia verließ das Gebäude mit einem klaren Plan: Sie wollte das Praktikum ausprobieren und gleichzeitig ihren Sprachkurs fortsetzen.",
+        "بعد أسابيع تلقت داليا دعوة لمقابلة في المكتبة بشأن تدريب عملي لمساعدة الزوار وترتيب الكتب. قرأت وصف المهام مرارًا. كانت تفهم كلمات كثيرة، لكن التحدث عبر الهاتف ظل صعبًا عليها. تدربت مع إيفا على محادثة قصيرة. اتصلت في اليوم التالي وحددت موعدًا. عندما دخلت المكتبة سألتها المديرة عن سبب اهتمامها بالوظيفة. تحدثت داليا عن عملها السابق ومجموعة القراءة، وقالت بصراحة إنها تحتاج أحيانًا إلى طلب التكرار. رأت المديرة ذلك أمرًا طبيعيًا. غادرت داليا بخطة واضحة: تجربة التدريب ومتابعة دورة اللغة."
+      ]
+    ],
+    "words": [
+      [
+        "das Praktikum",
+        "التدريب العملي"
+      ],
+      [
+        "die Einladung",
+        "الدعوة"
+      ],
+      [
+        "vereinbaren",
+        "يتفق على"
+      ],
+      [
+        "fortsetzen",
+        "يواصل"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "لماذا اتصلت داليا؟",
+        "options": [
+          "لشراء كتاب",
+          "لتحديد موعد",
+          "لإلغاء دورة اللغة"
+        ],
+        "answer": 1,
+        "why": "Sie vereinbarte einen Termin."
+      },
+      {
+        "text": "ماذا قالت بصراحة؟",
+        "options": [
+          "لا تريد العمل",
+          "لا تقرأ الألمانية إطلاقًا",
+          "تحتاج أحيانًا إلى طلب التكرار"
+        ],
+        "answer": 2,
+        "why": "Sie müsse manchmal um Wiederholung bitten."
+      },
+      {
+        "text": "ما خطتها؟",
+        "options": [
+          "التدريب ومتابعة الدورة",
+          "ترك الدورة",
+          "السفر فورًا"
+        ],
+        "answer": 0,
+        "why": "Das Praktikum ausprobieren und den Kurs fortsetzen."
+      }
+    ]
+  },
+  {
+    "id": "story-23",
+    "kind": "story",
+    "level": "B1",
+    "title": "بداية جديدة — الفصل الخامس: صوتها الخاص",
+    "subtitle": "Ein neuer Anfang – Kapitel 5: Die eigene Stimme",
+    "pairs": [
+      [
+        "Am Ende des Praktikums saß Dalia mit der Bibliotheksleiterin in einem kleinen Büro. Gemeinsam gingen sie eine Liste durch, auf der Dalias Aufgaben standen. Die Leiterin lobte, dass Dalia bei unklaren Anfragen nachgefragt hatte, statt einfach zu raten. Dalia erzählte, dass sie sich inzwischen traute, auch längere Gespräche zu führen. Sie wollte dennoch weiter an ihrem Wortschatz arbeiten. Für die letzte Stunde hatte sie eine kleine Empfehlung vorbereitet: einen Tisch mit Büchern für Menschen, die gerade Deutsch lernten. Die Leiterin bat sie, ihre Idee beim nächsten Teamtreffen vorzustellen. Dalia war nervös, aber diesmal notierte sie nur drei Stichpunkte. Am Abend zeigte sie Eva ihr altes Heft. Die ersten Seiten waren voller Fragen und Korrekturen. Auf die letzte Seite schrieb Dalia einen neuen Satz: Ich habe noch viel zu lernen, aber ich kann schon etwas verändern.",
+        "في نهاية التدريب جلست داليا مع مديرة المكتبة في مكتب صغير وراجعتا قائمة مهامها. أثنت المديرة على استيضاح داليا للطلبات الغامضة بدل التخمين. قالت داليا إنها باتت تجرؤ على إجراء محادثات أطول، لكنها تريد مواصلة توسيع مفرداتها. أعدت اقتراحًا صغيرًا: طاولة كتب لمن يتعلمون الألمانية. طلبت منها المديرة عرض الفكرة في اجتماع الفريق المقبل. توترت داليا، لكنها اكتفت هذه المرة بثلاث نقاط موجزة. أظهرت مساءً دفترها القديم لإيفا. كانت الصفحات الأولى مليئة بالأسئلة والتصحيحات، وكتبت في الأخيرة: ما زال أمامي الكثير لأتعلمه، لكنني أستطيع بالفعل تغيير شيء."
+      ]
+    ],
+    "words": [
+      [
+        "die Anfrage",
+        "الاستفسار"
+      ],
+      [
+        "loben",
+        "يمدح"
+      ],
+      [
+        "der Stichpunkt",
+        "النقطة الموجزة"
+      ],
+      [
+        "verändern",
+        "يغيّر"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "ما الذي أثنت عليه المديرة؟",
+        "options": [
+          "الصمت دائمًا",
+          "سرعة ترتيب الكتب فقط",
+          "الاستيضاح بدل التخمين"
+        ],
+        "answer": 2,
+        "why": "Sie hatte nachgefragt, statt zu raten."
+      },
+      {
+        "text": "ما اقتراح داليا؟",
+        "options": [
+          "طاولة كتب لمتعلمي الألمانية",
+          "إغلاق المكتبة",
+          "بيع الدفتر"
+        ],
+        "answer": 0,
+        "why": "Ein Tisch mit Büchern für Deutschlernende."
+      },
+      {
+        "text": "ماذا يعبر السطر الأخير؟",
+        "options": [
+          "التوقف عن التعلم",
+          "الثقة مع استمرار التعلم",
+          "الكمال المطلق"
+        ],
+        "answer": 1,
+        "why": "Noch viel zu lernen, aber etwas verändern."
+      }
+    ]
+  },
+  {
+    "id": "article-7",
+    "kind": "article",
+    "level": "B1",
+    "title": "التمريض: تسليم المناوبة",
+    "subtitle": "Pflege: Übergabe im Team",
+    "track": "career",
+    "pairs": [
+      [
+        "Die Pflegekraft Mira bereitet die Übergabe für das nächste Team vor. Sie liest die vorhandene Dokumentation und trennt Beobachtungen von Vermutungen. Sie sagt: „Herr Weber hat um neun Uhr gefrühstückt. Er hat anschließend um Hilfe beim Aufstehen gebeten.“ Eine Kollegin fragt nach, ob die Information bereits dokumentiert ist. Mira bestätigt dies und weist darauf hin, dass eine weitere Frage noch mit der zuständigen Fachkraft geklärt werden muss. Die Übergabe ist kurz, sachlich und respektvoll. Beim Sprachtraining geht es darum, Zeitpunkte, Beobachtungen und offene Fragen verständlich zu formulieren. Medizinische Entscheidungen werden hier nicht trainiert.",
+        "تستعد الممرضة ميرا لتسليم المناوبة للفريق التالي. تقرأ التوثيق وتفصل الملاحظات عن الافتراضات. تقول: تناول السيد فيبر الفطور الساعة التاسعة، ثم طلب المساعدة في النهوض. تستوضح زميلة إن كانت المعلومة موثقة. تؤكد ميرا ذلك وتذكر أن سؤالًا آخر يحتاج توضيحًا مع المختص المسؤول. التسليم موجز وموضوعي ومحترم. التدريب لغوي على صياغة الأوقات والملاحظات والأسئلة المفتوحة بوضوح، وليس تدريبًا على القرارات الطبية."
+      ]
+    ],
+    "words": [
+      [
+        "die Übergabe",
+        "تسليم المناوبة"
+      ],
+      [
+        "die Beobachtung",
+        "الملاحظة"
+      ],
+      [
+        "die Dokumentation",
+        "التوثيق"
+      ],
+      [
+        "zuständig",
+        "مسؤول"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "ما الذي تفصله ميرا؟",
+        "options": [
+          "الملاحظات عن الافتراضات",
+          "المرضى عن الفريق",
+          "الكتب عن الدفاتر"
+        ],
+        "answer": 0,
+        "why": "Sie trennt Beobachtungen von Vermutungen."
+      },
+      {
+        "text": "عن ماذا استفسرت الزميلة؟",
+        "options": [
+          "ثمن الوجبة",
+          "هل المعلومة موثقة",
+          "موعد السفر"
+        ],
+        "answer": 1,
+        "why": "Ob die Information dokumentiert ist."
+      },
+      {
+        "text": "ما هدف التدريب؟",
+        "options": [
+          "وصف علاج طبي",
+          "اختبار جرعات",
+          "الصياغة المهنية الواضحة"
+        ],
+        "answer": 2,
+        "why": "Es geht um verständliche Formulierungen."
+      }
+    ]
+  },
+  {
+    "id": "article-8",
+    "kind": "article",
+    "level": "B2",
+    "title": "البرمجة: شرح خطأ تقني",
+    "subtitle": "IT: Einen Fehlerbericht verfassen",
+    "track": "career",
+    "pairs": [
+      [
+        "Ein Team erhält die Meldung, dass sich eine Datei nach dem Speichern nicht mehr öffnen lässt. Der Entwickler sammelt zunächst Informationen über die Umgebung, die erwartete Funktion und das tatsächliche Verhalten. Er kann den Fehler auf einem Testgerät reproduzieren, aber noch nicht eindeutig erklären. Im Bericht notiert er die Schritte, die zur Beobachtung geführt haben, ohne voreilig eine Ursache zu behaupten. Eine Kollegin prüft anschließend, ob der Fehler auch in einer anderen Version auftritt. Das Team entscheidet erst nach dieser Prüfung über das weitere Vorgehen. Eine gute technische Meldung ist nachvollziehbar, unterscheidet Tatsachen von Hypothesen und enthält keine vertraulichen Kundendaten.",
+        "يتلقى فريق بلاغًا بأن ملفًا لم يعد يُفتح بعد الحفظ. يجمع المطور معلومات عن البيئة والوظيفة المتوقعة والسلوك الفعلي. يستطيع إعادة ظهور الخطأ على جهاز اختبار، لكنه لا يستطيع تفسيره بدقة بعد. يسجل خطوات الملاحظة دون ادعاء سبب متسرع. تتحقق زميلة من ظهوره في نسخة أخرى. يقرر الفريق الإجراء التالي بعد التحقق. البلاغ التقني الجيد قابل للتتبع ويميز الحقائق من الفرضيات ولا يتضمن بيانات عملاء سرية."
+      ]
+    ],
+    "words": [
+      [
+        "der Fehlerbericht",
+        "تقرير الخطأ"
+      ],
+      [
+        "reproduzieren",
+        "يعيد إظهار المشكلة"
+      ],
+      [
+        "die Umgebung",
+        "البيئة"
+      ],
+      [
+        "vertraulich",
+        "سري"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "ماذا جمع المطور أولًا؟",
+        "options": [
+          "أسعار الأجهزة",
+          "البيئة والسلوك المتوقع والفعلي",
+          "عناوين العملاء"
+        ],
+        "answer": 1,
+        "why": "Informationen über Umgebung und Verhalten."
+      },
+      {
+        "text": "هل عرف السبب يقينًا؟",
+        "options": [
+          "نعم",
+          "لم يوجد خطأ",
+          "لا"
+        ],
+        "answer": 2,
+        "why": "Noch nicht eindeutig erklären."
+      },
+      {
+        "text": "ماذا يجب استبعاده؟",
+        "options": [
+          "بيانات العملاء السرية",
+          "الخطوات المفيدة",
+          "وصف الملاحظة"
+        ],
+        "answer": 0,
+        "why": "Keine vertraulichen Kundendaten."
+      }
+    ]
+  },
+  {
+    "id": "article-9",
+    "kind": "article",
+    "level": "C1",
+    "title": "الهندسة: توثيق القرار",
+    "subtitle": "Technik: Eine Entscheidung dokumentieren",
+    "track": "career",
+    "pairs": [
+      [
+        "Ein Planungsteam muss zwischen zwei Varianten für eine technische Anlage wählen. Die erste Variante wäre günstiger in der Anschaffung, die zweite ließe sich nach Einschätzung des Teams leichter warten. Da die späteren Betriebskosten noch nicht zuverlässig bestimmt werden können, kennzeichnet das Team die entsprechenden Zahlen als vorläufig. Im Entscheidungsprotokoll hält es die Kriterien, die verfügbaren Nachweise und die offenen Fragen fest. Außerdem benennt es die Bedingungen, unter denen die Empfehlung erneut überprüft werden soll. Auf diese Weise bleibt nachvollziehbar, warum eine Variante zum damaligen Zeitpunkt bevorzugt wurde. Das Protokoll ersetzt keine technische Freigabe und ist hier lediglich Gegenstand einer sprachlichen Übung.",
+        "يجب على فريق تخطيط الاختيار بين بديلين لمنظومة تقنية. الأول أقل كلفة عند الشراء، والثاني أسهل صيانة بحسب تقدير الفريق. ولأن تكاليف التشغيل المستقبلية لم تتحدد بصورة موثوقة، يصف الفريق الأرقام بالأولية. يوثق المعايير والأدلة المتاحة والأسئلة المفتوحة في محضر القرار. ويحدد شروط إعادة مراجعة التوصية. بذلك يبقى سبب تفضيل البديل في ذلك الوقت قابلًا للتتبع. لا يحل المحضر محل اعتماد تقني؛ وهو هنا مادة لتدريب لغوي."
+      ]
+    ],
+    "words": [
+      [
+        "die Anschaffung",
+        "الشراء"
+      ],
+      [
+        "warten",
+        "يصون"
+      ],
+      [
+        "der Nachweis",
+        "الدليل"
+      ],
+      [
+        "das Protokoll",
+        "المحضر"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "لماذا وصفت الأرقام بالأولية؟",
+        "options": [
+          "البديلان متطابقان",
+          "رفض الفريق الحساب",
+          "تكاليف التشغيل غير مؤكدة"
+        ],
+        "answer": 2,
+        "why": "Betriebskosten noch nicht zuverlässig bestimmt."
+      },
+      {
+        "text": "ما الذي يسجله المحضر؟",
+        "options": [
+          "المعايير والأدلة والأسئلة",
+          "نتيجة مؤكدة بلا شروط",
+          "بيانات شخصية"
+        ],
+        "answer": 0,
+        "why": "Kriterien, Nachweise und offene Fragen."
+      },
+      {
+        "text": "ما فائدة المحضر؟",
+        "options": [
+          "ضمان أرخص سعر",
+          "إتاحة تتبع أسباب القرار",
+          "إلغاء الحاجة لاعتماد تقني"
+        ],
+        "answer": 1,
+        "why": "Nachvollziehbarkeit."
+      }
+    ]
+  },
+  {
+    "id": "article-10",
+    "kind": "article",
+    "level": "A2",
+    "title": "خبر تدريبي: مكتبة الحي",
+    "subtitle": "Übungsnachricht: Eine Stadtteilbibliothek",
+    "track": "news",
+    "pairs": [
+      [
+        "In einer erfundenen Stadt öffnet die Stadtteilbibliothek am Samstag einen neuen Leseraum. Dort können Besucherinnen und Besucher in Ruhe lesen und gemeinsam lernen. Der Raum hat zwanzig Plätze. Die Bibliothek plant außerdem eine wöchentliche Gesprächsrunde für Menschen, die Deutsch lernen. Die Teilnahme ist in diesem Übungstext kostenlos. Interessierte sollen sich an der Information anmelden. Die Leitung möchte nach einem Monat prüfen, ob die Öffnungszeiten zu den Bedürfnissen der Gäste passen. Danach könnte das Angebot angepasst werden.",
+        "في مدينة خيالية تفتح مكتبة الحي يوم السبت غرفة قراءة جديدة. يستطيع الزوار القراءة بهدوء والتعلم معًا فيها. تضم عشرين مقعدًا. تخطط المكتبة أيضًا لجلسة محادثة أسبوعية لمتعلمي الألمانية. المشاركة مجانية في هذا النص التدريبي، وعلى المهتمين التسجيل عند الاستعلامات. تريد الإدارة بعد شهر التحقق من ملاءمة ساعات العمل لاحتياجات الزوار، ثم قد تعدل العرض."
+      ]
+    ],
+    "words": [
+      [
+        "der Leseraum",
+        "غرفة القراءة"
+      ],
+      [
+        "die Teilnahme",
+        "المشاركة"
+      ],
+      [
+        "die Öffnungszeiten",
+        "ساعات العمل"
+      ],
+      [
+        "anpassen",
+        "يعدّل"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "متى تفتح الغرفة؟",
+        "options": [
+          "السبت",
+          "الاثنين",
+          "الجمعة"
+        ],
+        "answer": 0,
+        "why": "Am Samstag."
+      },
+      {
+        "text": "كم مقعدًا؟",
+        "options": [
+          "خمسون",
+          "عشرون",
+          "ثلاثون"
+        ],
+        "answer": 1,
+        "why": "Zwanzig Plätze."
+      },
+      {
+        "text": "ماذا ستراجع الإدارة؟",
+        "options": [
+          "أسعار التذاكر",
+          "أسماء الشوارع",
+          "ساعات العمل"
+        ],
+        "answer": 2,
+        "why": "Ob die Öffnungszeiten passen."
+      }
+    ]
+  },
+  {
+    "id": "article-11",
+    "kind": "article",
+    "level": "B2",
+    "title": "خبر تدريبي: تجربة حافلة",
+    "subtitle": "Übungsnachricht: Ein Busversuch",
+    "track": "news",
+    "pairs": [
+      [
+        "Eine fiktive Kommune möchte für drei Monate eine zusätzliche Busverbindung testen. Sie soll zwei Wohngebiete mit dem Bahnhof verbinden. Vor Beginn des Versuchs wurden Anwohnerinnen und Anwohner nach ihren bevorzugten Abfahrtszeiten gefragt. Während der Testphase will die Kommune sowohl die Zahl der Fahrgäste als auch die Zuverlässigkeit der Verbindung erfassen. Ein Mitglied des fiktiven Planungsteams erklärt, dass eine hohe Auslastung allein noch keine Entscheidung über eine dauerhafte Linie rechtfertige. Auch Kosten und Anschlüsse seien zu berücksichtigen. Nach Abschluss der Testphase sollen die Ergebnisse öffentlich vorgestellt werden. Der Text dient ausschließlich dem Lesen von Nachrichtenstrukturen; er beschreibt kein reales Verkehrsprojekt.",
+        "تريد بلدية خيالية اختبار خط حافلة إضافي لمدة ثلاثة أشهر يصل منطقتين سكنيتين بمحطة القطار. سُئل السكان قبل التجربة عن أوقات الانطلاق المفضلة. تريد البلدية تسجيل عدد الركاب وموثوقية الخط. يوضح عضو في فريق التخطيط الخيالي أن الإقبال المرتفع وحده لا يبرر قرار خط دائم، إذ يجب مراعاة التكاليف والوصلات. بعد التجربة ستعرض النتائج علنًا. النص للتدريب على بنية الأخبار ولا يصف مشروعًا واقعيًا."
+      ]
+    ],
+    "words": [
+      [
+        "die Kommune",
+        "البلدية"
+      ],
+      [
+        "die Testphase",
+        "المرحلة التجريبية"
+      ],
+      [
+        "die Auslastung",
+        "نسبة الإشغال"
+      ],
+      [
+        "der Anschluss",
+        "وصلة النقل"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "ما مدة التجربة؟",
+        "options": [
+          "سنة",
+          "ثلاثة أشهر",
+          "أسبوع"
+        ],
+        "answer": 1,
+        "why": "Drei Monate."
+      },
+      {
+        "text": "ما الذي يقاس؟",
+        "options": [
+          "عدد المتاجر فقط",
+          "درجة الحرارة",
+          "الركاب والموثوقية"
+        ],
+        "answer": 2,
+        "why": "Fahrgäste und Zuverlässigkeit."
+      },
+      {
+        "text": "هل يكفي الإقبال المرتفع؟",
+        "options": [
+          "لا، توجد معايير أخرى",
+          "نعم دائمًا",
+          "لا يُقاس الإقبال"
+        ],
+        "answer": 0,
+        "why": "Kosten und Anschlüsse zählen auch."
+      }
+    ]
+  }
+]
