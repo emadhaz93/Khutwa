@@ -1,0 +1,434 @@
+[
+  {
+    "id": "lesson-19",
+    "kind": "lesson",
+    "level": "A1",
+    "title": "في المقهى: طلب الفطور",
+    "subtitle": "Frühstück im Café",
+    "explain": "عند الطلب استخدم Ich hätte gern أو Für mich bitte. للتعبير عن شيء إضافي نقول noch einen أو noch ein بحسب جنس الاسم. وللسؤال عن الحساب نقول Kann ich bitte bezahlen?",
+    "pairs": [
+      [
+        "Für mich bitte einen Tee und ein Brötchen.",
+        "لي شاي ورغيف صغير من فضلك."
+      ],
+      [
+        "Ich hätte gern noch ein Glas Wasser.",
+        "أود كوب ماء إضافيًا."
+      ],
+      [
+        "Kann ich bitte bezahlen?",
+        "هل يمكنني الدفع من فضلك؟"
+      ]
+    ],
+    "words": [
+      [
+        "das Brötchen",
+        "رغيف صغير"
+      ],
+      [
+        "das Glas",
+        "الكوب"
+      ],
+      [
+        "bezahlen",
+        "يدفع"
+      ],
+      [
+        "noch",
+        "إضافيًا"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Für mich bitte ___ Tee.",
+        "options": [
+          "einen",
+          "eine",
+          "ein"
+        ],
+        "answer": 0,
+        "why": "Tee مذكر في حالة المفعول به."
+      },
+      {
+        "text": "Ich hätte gern noch ___ Glas Wasser.",
+        "options": [
+          "eine",
+          "ein",
+          "einen"
+        ],
+        "answer": 1,
+        "why": "Glas محايد."
+      },
+      {
+        "text": "أي سؤال يطلب الحساب؟",
+        "options": [
+          "Wo ist der Bus?",
+          "Wie heißt du?",
+          "Kann ich bitte bezahlen?"
+        ],
+        "answer": 2,
+        "why": "bezahlen تعني يدفع."
+      }
+    ]
+  },
+  {
+    "id": "lesson-20",
+    "kind": "lesson",
+    "level": "A2",
+    "title": "السفر: فقدان الأمتعة",
+    "subtitle": "Gepäck vermisst",
+    "explain": "عند فقدان شيء وصفه باستعمال صفات اللون والحجم، واذكر آخر مكان شاهدته فيه. بعد haben يأتي المفعول به في Akkusativ. ضمير المفعول ihn للمذكر وsie للمؤنث وes للمحايد.",
+    "pairs": [
+      [
+        "Ich habe meinen schwarzen Koffer nicht gefunden.",
+        "لم أجد حقيبتي السوداء."
+      ],
+      [
+        "Ich habe ihn zuletzt am Bahnsteig gesehen.",
+        "رأيته آخر مرة على رصيف القطار."
+      ],
+      [
+        "An wen kann ich mich wenden?",
+        "إلى من يمكنني التوجه؟"
+      ]
+    ],
+    "words": [
+      [
+        "der Koffer",
+        "حقيبة السفر"
+      ],
+      [
+        "der Bahnsteig",
+        "رصيف القطار"
+      ],
+      [
+        "zuletzt",
+        "آخر مرة"
+      ],
+      [
+        "sich wenden an",
+        "يتوجه إلى"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Ich suche ___ schwarzen Koffer.",
+        "options": [
+          "meine",
+          "meinen",
+          "mein"
+        ],
+        "answer": 1,
+        "why": "Koffer مذكر ومفعول به."
+      },
+      {
+        "text": "Ich habe den Koffer gesehen. Ich habe ___ gesehen.",
+        "options": [
+          "er",
+          "ihm",
+          "ihn"
+        ],
+        "answer": 2,
+        "why": "ihn ضمير المفعول المذكر."
+      },
+      {
+        "text": "An wen kann ich mich wenden? تعني ...",
+        "options": [
+          "إلى من يمكنني التوجه؟",
+          "متى يغادر القطار؟",
+          "كم سعر الحقيبة؟"
+        ],
+        "answer": 0,
+        "why": "سؤال عن الشخص المناسب للتواصل."
+      }
+    ]
+  },
+  {
+    "id": "lesson-21",
+    "kind": "lesson",
+    "level": "B1",
+    "title": "تقديم طلب عمل",
+    "subtitle": "Eine Bewerbung vorbereiten",
+    "explain": "في رسالة التقديم اربط المهارة بمثال واقعي. تستخدم um ... zu للتعبير عن الهدف عندما يكون الفاعل واحدًا، وdamit عندما يكون الهدف متعلقًا بفاعل آخر. حافظ على الأسلوب الرسمي.",
+    "pairs": [
+      [
+        "Ich besuche einen Kurs, um meine Deutschkenntnisse zu verbessern.",
+        "أحضر دورة لتحسين معرفتي بالألمانية."
+      ],
+      [
+        "Ich füge die Unterlagen bei, damit Sie meine Erfahrung beurteilen können.",
+        "أرفق الوثائق كي تتمكنوا من تقييم خبرتي."
+      ],
+      [
+        "Über eine Einladung zum Gespräch würde ich mich freuen.",
+        "سيسرني أن أتلقى دعوة للمقابلة."
+      ]
+    ],
+    "words": [
+      [
+        "beifügen",
+        "يرفق"
+      ],
+      [
+        "beurteilen",
+        "يقيّم"
+      ],
+      [
+        "die Einladung",
+        "الدعوة"
+      ],
+      [
+        "die Erfahrung",
+        "الخبرة"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Ich lerne Deutsch, ___ meine Chancen zu verbessern.",
+        "options": [
+          "damit",
+          "weil",
+          "um"
+        ],
+        "answer": 2,
+        "why": "الفاعل نفسه في الفعل والهدف."
+      },
+      {
+        "text": "Ich sende die Datei, ___ Sie sie prüfen können.",
+        "options": [
+          "damit",
+          "um",
+          "obwohl"
+        ],
+        "answer": 0,
+        "why": "الهدف يتعلق بفاعل مختلف."
+      },
+      {
+        "text": "اختر صياغة رسمية مناسبة.",
+        "options": [
+          "Gib mir sofort Arbeit!",
+          "Über eine Einladung würde ich mich freuen.",
+          "Na, schreib mal!"
+        ],
+        "answer": 1,
+        "why": "صيغة رسمية مهذبة."
+      }
+    ]
+  },
+  {
+    "id": "lesson-22",
+    "kind": "lesson",
+    "level": "B2",
+    "title": "حل النزاع في الفريق",
+    "subtitle": "Konflikte im Team lösen",
+    "explain": "في النزاع المهني صف المشكلة بدل اتهام الأشخاص. استخدم anstatt ... zu للتعبير عن بديل لسلوك، وje ... desto للتعبير عن علاقة متدرجة. يمكن أن توضح wessen أو worüber مرجع السؤال.",
+    "pairs": [
+      [
+        "Anstatt Schuldige zu suchen, sollten wir die Ursache klären.",
+        "بدل البحث عن مذنبين ينبغي توضيح السبب."
+      ],
+      [
+        "Je genauer wir die Aufgaben verteilen, desto seltener entstehen Missverständnisse.",
+        "كلما وزعنا المهام بدقة أكبر قل سوء الفهم."
+      ],
+      [
+        "Worüber sind wir uns bereits einig?",
+        "ما الذي اتفقنا عليه بالفعل؟"
+      ]
+    ],
+    "words": [
+      [
+        "der Konflikt",
+        "النزاع"
+      ],
+      [
+        "die Ursache",
+        "السبب"
+      ],
+      [
+        "das Missverständnis",
+        "سوء الفهم"
+      ],
+      [
+        "sich einig sein",
+        "يتفق"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Je klarer die Regeln sind, ___ leichter ist die Zusammenarbeit.",
+        "options": [
+          "desto",
+          "denn",
+          "obwohl"
+        ],
+        "answer": 0,
+        "why": "je ... desto علاقة متدرجة."
+      },
+      {
+        "text": "Anstatt Vorwürfe zu machen, ... تعني",
+        "options": [
+          "بعد الاتهامات",
+          "بدل توجيه الاتهامات",
+          "بسبب الاتهامات"
+        ],
+        "answer": 1,
+        "why": "anstatt تعبر عن البديل."
+      },
+      {
+        "text": "Worüber sind wir uns einig? تسأل عن",
+        "options": [
+          "مدة الاجتماع",
+          "عدد الموظفين",
+          "موضوع الاتفاق"
+        ],
+        "answer": 2,
+        "why": "worüber يحيل إلى موضوع."
+      }
+    ]
+  },
+  {
+    "id": "lesson-23",
+    "kind": "lesson",
+    "level": "C1",
+    "title": "صياغة ملخص علمي",
+    "subtitle": "Ein wissenschaftliches Abstract verfassen",
+    "explain": "يتضمن الملخص سؤال البحث والمنهج والنتيجة الأساسية وحدًا مهمًا عند الحاجة. استخدم untersucht wurde عندما يهم الإجراء لا الفاعل، وwährend للمقارنة، وinwiefern لطرح حدود الاستنتاج. لا تضف نتائج لا يذكرها النص.",
+    "pairs": [
+      [
+        "Untersucht wurde, inwiefern regelmäßige Rückmeldungen die Lernleistung beeinflussen.",
+        "دُرس مدى تأثير التغذية الراجعة المنتظمة في الأداء التعليمي."
+      ],
+      [
+        "Während die erste Gruppe deutliche Fortschritte zeigte, blieb der Effekt in der zweiten Gruppe gering.",
+        "بينما أظهرت المجموعة الأولى تقدمًا واضحًا ظل الأثر محدودًا في الثانية."
+      ],
+      [
+        "Die kurze Beobachtungsdauer schränkt die Aussagekraft ein.",
+        "تحد مدة الملاحظة القصيرة من قوة الاستدلال."
+      ]
+    ],
+    "words": [
+      [
+        "die Rückmeldung",
+        "التغذية الراجعة"
+      ],
+      [
+        "die Lernleistung",
+        "الأداء التعليمي"
+      ],
+      [
+        "einschränken",
+        "يحد من"
+      ],
+      [
+        "inwiefern",
+        "إلى أي مدى"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Inwiefern تعني ...",
+        "options": [
+          "كم سعر",
+          "إلى أي مدى",
+          "في أي مدينة"
+        ],
+        "answer": 1,
+        "why": "تسأل عن النطاق أو الدرجة."
+      },
+      {
+        "text": "Während die erste Gruppe ... في السياق تؤدي وظيفة",
+        "options": [
+          "الطلب",
+          "التعجب",
+          "المقارنة"
+        ],
+        "answer": 2,
+        "why": "تضع نتيجتين في مقابل بعضهما."
+      },
+      {
+        "text": "ما الذي يجب تجنبه في الملخص؟",
+        "options": [
+          "إضافة نتائج غير موجودة في الدراسة",
+          "ذكر المنهج",
+          "ذكر القيد"
+        ],
+        "answer": 0,
+        "why": "الملخص يحافظ على أمانة المصدر."
+      }
+    ]
+  },
+  {
+    "id": "lesson-24",
+    "kind": "lesson",
+    "level": "C2",
+    "title": "المعنى بين النص والسياق",
+    "subtitle": "Bedeutung zwischen Text und Kontext",
+    "explain": "يفيد التحليل الدقيق التمييز بين دلالة العبارة الحرفية ووظيفتها التداولية. قد يعمل ausgerechnet على إبراز مفارقة غير متوقعة، وallenfalls على حصر الاحتمال، وgeschweige denn على الانتقال إلى حالة أشد استبعادًا. تتحدد النبرة بالسياق.",
+    "pairs": [
+      [
+        "Ausgerechnet der Kritiker verteidigte den Vorschlag.",
+        "دافع الناقد بالذات عن الاقتراح، على نحو غير متوقع."
+      ],
+      [
+        "Die Befunde erlauben allenfalls eine vorläufige Einschätzung.",
+        "لا تتيح النتائج في أحسن الأحوال سوى تقييم أولي."
+      ],
+      [
+        "Er hatte nicht einmal Zeit für eine Antwort, geschweige denn für ein Gespräch.",
+        "لم يكن لديه وقت حتى للرد، ناهيك عن إجراء محادثة."
+      ]
+    ],
+    "words": [
+      [
+        "ausgerechnet",
+        "بالذات على نحو مفارق"
+      ],
+      [
+        "allenfalls",
+        "في أحسن الأحوال"
+      ],
+      [
+        "vorläufig",
+        "أولي"
+      ],
+      [
+        "geschweige denn",
+        "ناهيك عن"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Allenfalls يعبّر هنا عن",
+        "options": [
+          "تأكيد مطلق",
+          "زمن مستقبلي",
+          "حصر الاستنتاج"
+        ],
+        "answer": 2,
+        "why": "يحدد أقصى ما يمكن قوله."
+      },
+      {
+        "text": "Ausgerechnet der Kritiker ... يبرز",
+        "options": [
+          "المفارقة",
+          "الوقت",
+          "الكمية"
+        ],
+        "answer": 0,
+        "why": "المتوقع عادة هو الاعتراض."
+      },
+      {
+        "text": "Geschweige denn يضيف",
+        "options": [
+          "تحية",
+          "حالة أشد استبعادًا",
+          "سببًا طبيًا"
+        ],
+        "answer": 1,
+        "why": "يؤكد استبعاد الأمر الثاني بدرجة أكبر."
+      }
+    ]
+  }
+]
