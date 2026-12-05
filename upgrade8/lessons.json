@@ -301,7 +301,7 @@
       ],
       [
         "Obwohl ich bezahlt habe, ist das Paket nicht angekommen.",
-        "رغم أنني دفعت، لم تصل الطردية."
+        "رغم أنني دفعت، لم يصل الطرد."
       ],
       [
         "Ich bitte Sie um eine Rückerstattung.",
@@ -729,7 +729,7 @@
     "pairs": [
       [
         "Das dürfte wohl kaum ausreichen.",
-        "على الأرجح لن يكفي ذلك بالكاد."
+        "من المستبعد أن يكفي ذلك."
       ],
       [
         "Die angeblich einfache Lösung erwies sich als äußerst aufwendig.",
