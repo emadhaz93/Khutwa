@@ -32,7 +32,8 @@ change('واجهة زجاجية حديثة، وخطوات واضحة تناسب 
 change('line(hero,lookup(key)[2],26,white,true,false);','line(hero,lookup(key)[2],23,white,true,false);')
 change('line(hero,"الدرس التالي المقترح لك بناءً على تقدّمك الحالي.",15,0xffd8efed,false,false);','line(hero,"تابع رحلتك التعليمية",14,0xffd8efed,false,false);')
 change('        academy.homeLink();\n        v7.homeLink();','        academy.homeLink();')
-change('button(body,"استماع بشري فقط · 27 مقطعًا","go:humanAudio"','button(body,"الاستماع البشري","go:humanAudio"')
+assert s.count('button(body,"استماع بشري فقط · 27 مقطعًا","go:humanAudio"')==2
+s=s.replace('button(body,"استماع بشري فقط · 27 مقطعًا","go:humanAudio"','button(body,"الاستماع البشري","go:humanAudio"')
 change('أكاديمية خطوة 8.0','أكاديمية خطوة')
 change('استوديو خطوة 7.0','استوديو خطوة')
 change('title("المكتبة");link','title("مكتبة خطوة");link')
