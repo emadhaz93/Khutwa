@@ -1,0 +1,98 @@
+name: Build Khutwa 10.0 Global APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build-v100.yml', 'upgrade100/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download exact successful 8.4 artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir previous-source previous-audio
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/15940616059/zip" > source.zip
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/15940576080/zip" > voice.zip
+          unzip -q source.zip -d previous-source
+          unzip -q voice.zip -d previous-audio
+      - name: Verify and extract original 8.4 source and voice pack
+        run: |
+          unzip -q previous-source/Khutwa-8.4-Full-Projects.zip -d project
+          cp previous-audio/Academy-Human-Audio.zip .
+          python3 project/Tests/check.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,zipfile
+          data=Path('project/Shared/data')
+          pack=Path('Academy-Human-Audio.zip')
+          expected=(data/'academy-pack-hash.tsv').read_text().split()[0]
+          assert hashlib.sha256(pack.read_bytes()).hexdigest()==expected
+          rows=[l.split('\t') for l in (data/'academy-pack-index.tsv').read_text().splitlines() if l.strip()]
+          with zipfile.ZipFile(pack) as z:
+              for row in rows: assert hashlib.sha256(z.read(row[0])).hexdigest()==row[2]
+          print('PASS: exact previous audio pack preserved,',len(rows),'verified human recordings')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Academy-Human-Audio
+          path: Academy-Human-Audio.zip
+          if-no-files-found: error
+      - name: Integrate Global Compose hub and content
+        run: python3 upgrade90/apply.py project
+      - name: Apply 10.0 global improvements
+        run: python3 upgrade100/apply.py project
+      - name: Check full original content and bundled audio
+        run: python3 project/Tests/check.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Prepare preinstalled Android SDK
+        shell: bash
+        run: |
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          if [[ ! -x "$manager" ]]; then
+            manager="$(find "$sdk/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
+          fi
+          test -x "$manager"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+          (set +o pipefail; yes | "$manager" --sdk_root="$sdk" --licenses > /dev/null)
+          if [[ ! -f "$sdk/platforms/android-36/android.jar" || ! -x "$sdk/build-tools/36.0.0/aapt2" ]]; then
+            "$manager" --sdk_root="$sdk" --install "platforms;android-36" "build-tools;36.0.0"
+          fi
+          test -f "$sdk/platforms/android-36/android.jar"
+          test -x "$sdk/build-tools/36.0.0/aapt2"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Build full debug APK
+        working-directory: project/Android
+        run: gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug
+      - name: Verify installable package and version
+        run: |
+          apk=project/Android/app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk" | grep "versionName='10.0'"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Khutwa-10.0-Global-APK
+          path: project/Android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+      - name: Archive full updated source
+        run: |
+          cd project
+          zip -qr ../Khutwa-10.0-Full-Projects.zip . -x '*/build/*' '*/.gradle/*' '*/__pycache__/*'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Khutwa-10.0-Full-Projects
+          path: Khutwa-10.0-Full-Projects.zip
+          if-no-files-found: error
