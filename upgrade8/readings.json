@@ -1,0 +1,698 @@
+[
+  {
+    "id": "story-1",
+    "kind": "story",
+    "level": "A1",
+    "title": "مفتاح الشقة",
+    "subtitle": "Der Schlüssel",
+    "pairs": [
+      [
+        "Lina wohnt seit einer Woche in Bonn. Heute kommt sie um sechs Uhr nach Hause. Sie sucht ihren Schlüssel in der Tasche. Er ist nicht da. Lina ist müde und hat Hunger. Ihre Nachbarin Frau Wolf kommt gerade aus dem Haus. Lina sagt: „Ich finde meinen Schlüssel nicht.“ Frau Wolf fragt: „Hast du ihn im Büro vergessen?“ Lina ruft ihren Kollegen an. Er findet den Schlüssel auf ihrem Schreibtisch. Zum Glück arbeitet er noch. Lina fährt mit dem Bus zurück. Eine Stunde später ist sie wieder zu Hause. Jetzt macht sie Tee und isst ein Brot.",
+        "تسكن لينا في بون منذ أسبوع. تعود اليوم إلى البيت في السادسة. تبحث عن مفتاحها في الحقيبة، لكنه ليس فيها. لينا متعبة وجائعة. تخرج جارتها السيدة فولف من المنزل. تقول لينا: لا أجد مفتاحي. تسألها الجارة: هل نسيته في المكتب؟ تتصل لينا بزميلها، فيجد المفتاح على مكتبها. لحسن الحظ ما زال يعمل. تعود لينا بالحافلة. وبعد ساعة تصبح في منزلها مجددًا. الآن تعد الشاي وتأكل خبزًا."
+      ]
+    ],
+    "words": [
+      [
+        "der Schlüssel",
+        "المفتاح"
+      ],
+      [
+        "die Nachbarin",
+        "الجارة"
+      ],
+      [
+        "vergessen",
+        "ينسى"
+      ],
+      [
+        "der Schreibtisch",
+        "مكتب العمل"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "أين وجد الزميل المفتاح؟",
+        "options": [
+          "على المكتب",
+          "في الحافلة",
+          "في المطبخ"
+        ],
+        "answer": 0,
+        "why": "auf ihrem Schreibtisch."
+      },
+      {
+        "text": "لماذا اتصلت لينا بالزميل؟",
+        "options": [
+          "للبحث عن المفتاح",
+          "لطلب الطعام",
+          "لبيع شقة"
+        ],
+        "answer": 0,
+        "why": "لقد فقدت مفتاحها."
+      },
+      {
+        "text": "Seit einer Woche تعني ...",
+        "options": [
+          "منذ أسبوع",
+          "بعد أسبوع",
+          "كل أسبوع"
+        ],
+        "answer": 0,
+        "why": "seit تشير إلى مدة بدأت في الماضي."
+      }
+    ]
+  },
+  {
+    "id": "story-2",
+    "kind": "story",
+    "level": "A2",
+    "title": "قطار إلى البحر",
+    "subtitle": "Ein Zug ans Meer",
+    "pairs": [
+      [
+        "Am Samstag wollten Amir und seine Schwester Sara nach Rostock fahren. Sie hatten die Fahrkarten schon am Abend gekauft. Am Bahnhof stand auf der Anzeigetafel, dass ihr Zug eine halbe Stunde Verspätung hatte. Sara schlug vor, Kaffee zu holen. Während sie warteten, hörten sie eine Durchsage: Der Zug fuhr heute von Gleis sieben statt von Gleis drei. Amir verstand die Ansage nicht ganz und fragte einen Mitarbeiter. Der erklärte ihnen den Weg. Sie erreichten den Zug rechtzeitig. In Rostock mieteten sie zwei Fahrräder und fuhren zum Strand. Dort war es windig, aber die Sonne schien. Als sie abends zurückkamen, sagte Sara: „Gut, dass wir nachgefragt haben.“",
+        "أراد أمير وأخته سارة السفر إلى روستوك يوم السبت. كانا قد اشتريا التذاكر في المساء. أظهرت لوحة المحطة تأخر القطار نصف ساعة. اقترحت سارة شراء القهوة. وأثناء الانتظار سمعا إعلانًا بأن القطار يغادر اليوم من الرصيف السابع بدل الثالث. لم يفهم أمير الإعلان تمامًا فسأل موظفًا، فشرح لهما الطريق. وصلا إلى القطار في الوقت المناسب. استأجرا دراجتين في روستوك وذهبا إلى الشاطئ. كان الجو عاصفًا لكن الشمس مشرقة. ولما عادا مساء قالت سارة: من الجيد أننا سألنا."
+      ]
+    ],
+    "words": [
+      [
+        "die Anzeigetafel",
+        "لوحة المعلومات"
+      ],
+      [
+        "die Verspätung",
+        "التأخير"
+      ],
+      [
+        "das Gleis",
+        "رصيف أو مسار القطار"
+      ],
+      [
+        "rechtzeitig",
+        "في الوقت المناسب"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "من أي رصيف غادر القطار؟",
+        "options": [
+          "السابع",
+          "الثالث",
+          "الثاني"
+        ],
+        "answer": 0,
+        "why": "Gleis sieben statt Gleis drei."
+      },
+      {
+        "text": "لماذا سأل أمير الموظف؟",
+        "options": [
+          "لم يفهم الإعلان تمامًا",
+          "أراد شراء دراجة",
+          "فقد تذكرته"
+        ],
+        "answer": 0,
+        "why": "nicht ganz verstanden."
+      },
+      {
+        "text": "Während sie warteten تعني ...",
+        "options": [
+          "بينما كانا ينتظران",
+          "بعد أن غادرا",
+          "قبل الشراء"
+        ],
+        "answer": 0,
+        "why": "während يدل على تزامن."
+      }
+    ]
+  },
+  {
+    "id": "story-3",
+    "kind": "story",
+    "level": "B1",
+    "title": "المشروع الأول",
+    "subtitle": "Das erste Projekt",
+    "pairs": [
+      [
+        "Als Mariam ihre neue Stelle in einer kleinen Firma antrat, bekam sie die Aufgabe, eine Präsentation über die Kundenanfragen vorzubereiten. Sie war nervös, weil sie noch nie vor so vielen Kolleginnen und Kollegen auf Deutsch gesprochen hatte. Zunächst sammelte sie Zahlen, doch ihr fiel auf, dass die Daten aus zwei Monaten fehlten. Statt die Lücken zu verschweigen, fragte sie ihren Teamleiter nach den Unterlagen. Gemeinsam fanden sie heraus, dass die alte Tabelle falsch gespeichert worden war. Mariam erklärte bei der Präsentation, welche Ergebnisse zuverlässig waren und welche noch überprüft werden mussten. Eine Kollegin stellte eine schwierige Frage. Mariam bat sie, die Frage zu wiederholen, und antwortete dann in Ruhe. Nach der Sitzung erhielt sie keine perfekte Bewertung, aber konkretes Lob: Sie hatte sorgfältig gearbeitet und Unsicherheiten offen angesprochen. Zum ersten Mal empfand sie ihre Fehler nicht als Hindernis, sondern als Teil des Lernens.",
+        "عندما بدأت مريم عملها الجديد في شركة صغيرة، كُلّفت بإعداد عرض عن استفسارات العملاء. كانت متوترة لأنها لم تتحدث بالألمانية أمام هذا العدد من الزملاء سابقًا. جمعت الأرقام أولًا، ولاحظت غياب بيانات شهرين. بدل إخفاء النقص، سألت مدير الفريق عن المستندات. اكتشفا أن الجدول القديم حُفظ بطريقة خاطئة. شرحت مريم في العرض النتائج الموثوقة وتلك التي تحتاج إلى مراجعة. طرحت زميلة سؤالًا صعبًا؛ طلبت منها مريم تكراره وأجابت بهدوء. بعد الاجتماع لم تحصل على تقييم مثالي، بل ثناء محدد: عملت بعناية وتحدثت بصراحة عن مواطن عدم اليقين. ولأول مرة رأت أخطاءها جزءًا من التعلم لا عائقًا."
+      ]
+    ],
+    "words": [
+      [
+        "die Unterlagen",
+        "المستندات"
+      ],
+      [
+        "verschweigen",
+        "يخفي متعمدًا"
+      ],
+      [
+        "zuverlässig",
+        "موثوق"
+      ],
+      [
+        "die Unsicherheit",
+        "عدم اليقين"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "لماذا كانت البيانات ناقصة؟",
+        "options": [
+          "الجدول القديم حُفظ بصورة خاطئة",
+          "لم يحضر المدير",
+          "لم يكن هناك عملاء"
+        ],
+        "answer": 0,
+        "why": "Die alte Tabelle war falsch gespeichert worden."
+      },
+      {
+        "text": "ما الذي نالت مريم عليه الثناء؟",
+        "options": [
+          "الدقة والشفافية",
+          "سرعة الكلام فقط",
+          "إخفاء النقص"
+        ],
+        "answer": 0,
+        "why": "sorgfältig gearbeitet und Unsicherheiten offen angesprochen."
+      },
+      {
+        "text": "Statt ... zu verschweigen تفيد ...",
+        "options": [
+          "بدل أن تخفي",
+          "رغم أنها أخفت",
+          "بعد الإخفاء"
+        ],
+        "answer": 0,
+        "why": "statt ... zu بديل لفعل."
+      }
+    ]
+  },
+  {
+    "id": "story-4",
+    "kind": "story",
+    "level": "B2",
+    "title": "صمت في المكتبة",
+    "subtitle": "Stille in der Bibliothek",
+    "pairs": [
+      [
+        "Die Stadt plante, ihre kleine Stadtteilbibliothek an drei Nachmittagen pro Woche zu schließen, um Kosten zu sparen. Der Vorschlag klang vernünftig, solange man nur die Zahl der ausgeliehenen Bücher betrachtete. Nina, die dort regelmäßig für ihre Ausbildung lernte, bemerkte jedoch, dass die Räume auch von Menschen genutzt wurden, die keinen ruhigen Arbeitsplatz zu Hause hatten. Gemeinsam mit anderen Besucherinnen erstellte sie eine kurze Befragung. Sie fragte nicht nur nach dem Nutzen der Bibliothek, sondern auch danach, welche Alternativen tatsächlich erreichbar wären. Die Antworten zeigten ein widersprüchliches Bild: Manche hätten problemlos zu einer anderen Filiale wechseln können, andere wären auf lange Busfahrten angewiesen gewesen. Bei der öffentlichen Sitzung stellte Nina beide Seiten vor. Sie verlangte nicht, dass alles unverändert bleiben müsse. Stattdessen schlug sie vor, die Öffnungszeiten zunächst versuchsweise zu verschieben. Der Stadtrat beschloss einen befristeten Test. Drei Monate später sollte anhand neuer Daten entschieden werden. Nina wusste, dass sie nicht gewonnen hatte; dennoch war aus einer abstrakten Sparmaßnahme eine überprüfbare Entscheidung geworden.",
+        "خططت المدينة لإغلاق مكتبة الحي ثلاثة أوقات بعد الظهر أسبوعيًا لتوفير النفقات. بدا الاقتراح معقولًا ما دام النظر مقتصرًا على عدد الكتب المعارة. لكن نينا، التي تدرس فيها بانتظام، لاحظت أن المكان يخدم أشخاصًا لا يملكون مكانًا هادئًا للعمل في بيوتهم. أعدت مع زائرات أخريات استطلاعًا قصيرًا، لم تسأل فيه عن الفائدة فقط بل عن البدائل المتاحة بالفعل. أظهرت الأجوبة صورة متناقضة: يمكن لبعضهم الانتقال إلى فرع آخر بسهولة، فيما يضطر آخرون إلى رحلات طويلة بالحافلة. عرضت نينا الجانبين في الاجتماع العام، ولم تطالب ببقاء كل شيء كما هو. اقترحت بدلًا من ذلك تجربة تغيير ساعات الفتح. وافق المجلس على اختبار محدود المدة، على أن يتخذ القرار بعد ثلاثة أشهر وفق بيانات جديدة. أدركت نينا أنها لم تنتصر، لكن إجراء التقشف المجرد تحول إلى قرار قابل للتقييم."
+      ]
+    ],
+    "words": [
+      [
+        "befristet",
+        "محدد المدة"
+      ],
+      [
+        "die Sparmaßnahme",
+        "إجراء تقشفي"
+      ],
+      [
+        "angewiesen sein auf",
+        "يعتمد على"
+      ],
+      [
+        "widersprüchlich",
+        "متناقض"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "ما قصور المؤشر الأول؟",
+        "options": [
+          "لا يقيس كل استخدامات المكتبة",
+          "يحسب الكتب مرتين",
+          "يتضمن ساعات الحافلات"
+        ],
+        "answer": 0,
+        "why": "الاستعارة ليست الاستخدام الوحيد."
+      },
+      {
+        "text": "ماذا اقترحت نينا؟",
+        "options": [
+          "تغييرًا تجريبيًا للساعات",
+          "إغلاق كل الفروع",
+          "رفض كل تغيير"
+        ],
+        "answer": 0,
+        "why": "versuchsweise verschieben."
+      },
+      {
+        "text": "ما معنى befristet؟",
+        "options": [
+          "محدد المدة",
+          "دائم",
+          "مجهول"
+        ],
+        "answer": 0,
+        "why": "ينتهي بعد فترة محددة."
+      }
+    ]
+  },
+  {
+    "id": "story-5",
+    "kind": "story",
+    "level": "C1",
+    "title": "أرشيف الأصوات",
+    "subtitle": "Das Archiv der Stimmen",
+    "pairs": [
+      [
+        "Im Rahmen eines Forschungsseminars erhielt Elias Zugang zu einem Archiv, in dem Interviews mit ehemaligen Bewohnern eines inzwischen abgerissenen Stadtviertels aufbewahrt wurden. Die Aufgabe bestand darin, aus den Gesprächen Rückschlüsse auf den Wandel des Viertels zu ziehen. Schon beim ersten Interview stieß er auf ein Problem: Die Erzählerin erinnerte sich lebhaft an einen Laden, dessen Existenz in den amtlichen Unterlagen nicht belegt war. Ein Kommilitone hielt die Erinnerung deshalb für unbrauchbar. Elias widersprach. Zwar könne man aus ihr nicht auf die genaue Lage des Geschäfts schließen, doch verrate sie etwas über die Bedeutung, die alltägliche Begegnungen für die Bewohnerin gehabt hätten. Im Seminar entwickelte die Gruppe daraufhin zwei Kategorien: überprüfbare Angaben und subjektive Deutungen. Wo sich beide widersprachen, wurde der Widerspruch ausdrücklich dokumentiert. Später entdeckte Elias eine Fotografie, auf der ein Schild zu erkennen war, das möglicherweise zu dem Laden gehörte. Er verzichtete darauf, den Fund als Beweis auszugeben. Stattdessen ergänzte er die Dokumentation um eine vorsichtige Hypothese. Am Ende bestand der Wert des Projekts weniger darin, eine lückenlose Vergangenheit zu rekonstruieren, als vielmehr darin, die Grenzen des Erinnerbaren sichtbar zu machen.",
+        "في إطار حلقة بحثية حصل إلياس على أرشيف يحفظ مقابلات مع سكان سابقين لحي هُدم لاحقًا. كانت المهمة استخلاص استنتاجات عن تغير الحي. واجه منذ المقابلة الأولى مشكلة: تذكرت الراوية بوضوح متجرًا لا تثبت الوثائق الرسمية وجوده. اعتبر زميل الذكرى غير صالحة للاستخدام، لكن إلياس عارضه. فمع أنها لا تتيح تحديد موقع المتجر بدقة، فإنها تكشف أهمية اللقاءات اليومية بالنسبة للسيدة. طورت المجموعة فئتين: معلومات قابلة للتحقق وتأويلات ذاتية. وحيث تتعارضان وثقت التعارض صراحة. عثر إلياس لاحقًا على صورة تظهر لافتة ربما تخص المتجر. امتنع عن اعتبارها دليلًا قاطعًا وألحق بالتوثيق فرضية حذرة. وفي النهاية لم تكن قيمة المشروع في إعادة بناء ماضٍ كامل بقدر ما كانت في إظهار حدود ما يمكن تذكره."
+      ]
+    ],
+    "words": [
+      [
+        "Rückschlüsse ziehen",
+        "يستخلص استنتاجات"
+      ],
+      [
+        "belegt",
+        "موثّق"
+      ],
+      [
+        "die Deutung",
+        "التأويل"
+      ],
+      [
+        "die Hypothese",
+        "الفرضية"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "كيف عالج الفريق التعارض؟",
+        "options": [
+          "وثّقه صراحة",
+          "حذف الروايات",
+          "اختار رواية واحدة دائمًا"
+        ],
+        "answer": 0,
+        "why": "Der Widerspruch wurde ausdrücklich dokumentiert."
+      },
+      {
+        "text": "لماذا لم يعتبر إلياس الصورة دليلًا؟",
+        "options": [
+          "العلاقة بالمتجر غير مؤكدة",
+          "الصورة مفقودة",
+          "لم يقرأ الأرشيف"
+        ],
+        "answer": 0,
+        "why": "möglicherweise متعلق باحتمال."
+      },
+      {
+        "text": "ما الفكرة الأساسية؟",
+        "options": [
+          "التمييز بين الوقائع والذاكرة وتأويلها",
+          "رفض كل مقابلة",
+          "تفضيل الصور دائمًا"
+        ],
+        "answer": 0,
+        "why": "المشروع يبرز حدود المعرفة."
+      }
+    ]
+  },
+  {
+    "id": "story-6",
+    "kind": "story",
+    "level": "C2",
+    "title": "الساعة التي لم تدق",
+    "subtitle": "Die Uhr, die nicht schlug",
+    "pairs": [
+      [
+        "In der Wohnung meiner Großmutter hing eine Uhr, die, soweit ich zurückdenken kann, stets um sieben Minuten nach vier stehen geblieben war. Niemand hielt es für nötig, sie aufzuziehen. Als Kind nahm ich an, die Zeit selbst habe beschlossen, in diesem Zimmer etwas länger zu verweilen. Später, nachdem ich gelernt hatte, zwischen Metaphern und Tatsachen zu unterscheiden, schämte ich mich dieser Vorstellung. Ich hielt mich für aufgeklärt und die Uhr für einen defekten Gegenstand. Erst als die Wohnung geräumt werden sollte, erfuhr ich, dass meine Großmutter die Uhr nach dem Tod meines Großvaters absichtlich angehalten hatte. Nicht der Zeitpunkt seines Todes war darauf verzeichnet, wie ich zunächst vermutete, sondern die Stunde, in der er gewöhnlich von der Arbeit zurückkehrte. Die Uhr bewahrte also keinen vergangenen Augenblick, sondern eine Erwartung, die sich nicht mehr erfüllen konnte. Als ich sie in die neue Wohnung brachte, fragte mich ein Freund, ob ich sie reparieren lassen wolle. Ich antwortete, sie funktioniere bereits. Er lachte, in der Annahme, ich hätte einen Scherz gemacht. Vielleicht hatte er sogar recht. Doch während ich das Pendel in die Schublade legte, begriff ich, dass ein Gegenstand seine ursprüngliche Aufgabe verlieren und gerade dadurch eine andere erfüllen kann. Seither hängt die Uhr in meinem Flur, und ich muss mich jedes Mal entscheiden, ob ich auf ihre Zeiger oder auf die Armbanduhr sehe.",
+        "كانت في شقة جدتي ساعة ظلت، بقدر ما أتذكر، متوقفة عند الرابعة وسبع دقائق. لم ير أحد حاجة إلى تشغيلها. افترضت طفلًا أن الزمن قرر البقاء في تلك الغرفة مدة أطول. ولاحقًا بعد أن تعلمت التمييز بين المجاز والحقائق خجلت من تصوري. رأيت نفسي مستنيرًا والساعة شيئًا معطّلًا. ولم أعرف إلا عند إخلاء الشقة أن جدتي أوقفتها عمدًا بعد وفاة جدي. لم تكن تشير إلى وقت وفاته كما ظننت أولًا، بل إلى الساعة التي اعتاد الرجوع فيها من العمل. فالساعة لم تحفظ لحظة مضت، بل انتظارًا لن يتحقق ثانية. حين نقلتها إلى شقتي الجديدة سألني صديق إن كنت أريد إصلاحها. قلت إنها تعمل بالفعل. ضحك ظانًا أنني أمزح، وربما كان محقًا. لكنني حين وضعت البندول في الدرج فهمت أن الشيء قد يفقد وظيفته الأولى ويؤدي بذلك وظيفة أخرى. ومنذ ذلك الحين تعلق الساعة في ممري، وفي كل مرة أختار النظر إلى عقاربها أم إلى ساعة يدي."
+      ]
+    ],
+    "words": [
+      [
+        "verweilen",
+        "يمكث"
+      ],
+      [
+        "aufziehen",
+        "يعبئ نابض الساعة"
+      ],
+      [
+        "verzeichnen",
+        "يسجّل"
+      ],
+      [
+        "die Erwartung",
+        "التوقع أو الانتظار"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "ما الذي تمثله الساعة في التأويل الذي يقدمه الراوي؟",
+        "options": [
+          "انتظارًا فقد إمكانية تحققه",
+          "وقت الوفاة بالضرورة",
+          "تعطلًا بلا معنى"
+        ],
+        "answer": 0,
+        "why": "النص يميز لحظة الماضي عن توقع لا يتحقق."
+      },
+      {
+        "text": "لماذا يقول الراوي إنها تعمل؟",
+        "options": [
+          "لأن وظيفتها الرمزية قائمة",
+          "لأنها صارت رقمية",
+          "لأنه أصلحها"
+        ],
+        "answer": 0,
+        "why": "المفارقة بين الوظيفة التقنية والرمزية."
+      },
+      {
+        "text": "ما أثر الانتقال من الطفولة إلى الرشد؟",
+        "options": [
+          "إعادة النظر في معنى المعرفة والذاكرة",
+          "إلغاء المجاز تمامًا",
+          "تحديد تاريخ وفاة الجد"
+        ],
+        "answer": 0,
+        "why": "يعود الراوي إلى فهم رمزي أعمق."
+      }
+    ]
+  },
+  {
+    "id": "article-1",
+    "kind": "article",
+    "level": "A1",
+    "title": "في مكان العمل: التعارف",
+    "subtitle": "Der erste Arbeitstag",
+    "pairs": [
+      [
+        "Paul arbeitet heute zum ersten Mal in einem Hotel. Um acht Uhr trifft er seine Chefin. Sie zeigt ihm die Rezeption und die Küche. Paul fragt nach seinem Dienstplan. Er arbeitet heute bis sechzehn Uhr. In der Pause isst er mit einer Kollegin. Am Abend weiß er, wo seine Arbeitskleidung liegt und wen er bei Fragen anrufen kann.",
+        "يعمل بول اليوم للمرة الأولى في فندق. يلتقي مديرته في الثامنة، وتريه الاستقبال والمطبخ. يسأل عن جدول دوامه. يعمل إلى الرابعة عصرًا. يأكل مع زميلة في الاستراحة. في المساء يعرف مكان ملابس العمل ومن يتصل به عند وجود أسئلة."
+      ]
+    ],
+    "words": [
+      [
+        "der Dienstplan",
+        "جدول الدوام"
+      ],
+      [
+        "die Rezeption",
+        "الاستقبال"
+      ],
+      [
+        "die Pause",
+        "الاستراحة"
+      ],
+      [
+        "die Arbeitskleidung",
+        "ملابس العمل"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "متى ينتهي دوام بول؟",
+        "options": [
+          "16:00",
+          "08:00",
+          "12:00"
+        ],
+        "answer": 0,
+        "why": "bis sechzehn Uhr."
+      },
+      {
+        "text": "ماذا يسأل بول؟",
+        "options": [
+          "عن جدول الدوام",
+          "عن سعر الفندق",
+          "عن تذكرة القطار"
+        ],
+        "answer": 0,
+        "why": "nach seinem Dienstplan."
+      }
+    ]
+  },
+  {
+    "id": "article-2",
+    "kind": "article",
+    "level": "A2",
+    "title": "العمل: تبديل المناوبة",
+    "subtitle": "Eine Schicht tauschen",
+    "pairs": [
+      [
+        "Leila muss am Donnerstag zu einem wichtigen Termin. Sie möchte deshalb ihre Spätschicht mit einem Kollegen tauschen. Bevor sie den Tausch bestätigt, fragt sie die Teamleitung, ob das möglich ist. Ihr Kollege kann am Donnerstag arbeiten, wenn Leila dafür seine Schicht am Freitag übernimmt. Die Teamleitung stimmt zu und ändert den Dienstplan. Leila bedankt sich schriftlich, damit alle dieselben Informationen haben.",
+        "يجب على ليلى الذهاب إلى موعد مهم الخميس، لذلك ترغب في تبديل مناوبتها المسائية مع زميل. قبل تأكيد التبديل تسأل إدارة الفريق إن كان ممكنًا. يستطيع زميلها العمل الخميس إذا تولت مناوبته الجمعة. توافق الإدارة وتعدّل الجدول. تشكر ليلى الجميع كتابيًا حتى تتطابق المعلومات."
+      ]
+    ],
+    "words": [
+      [
+        "die Schicht",
+        "المناوبة"
+      ],
+      [
+        "tauschen",
+        "يبدّل"
+      ],
+      [
+        "übernehmen",
+        "يتولى"
+      ],
+      [
+        "zustimmen",
+        "يوافق"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "متى تتولى ليلى مناوبة زميلها؟",
+        "options": [
+          "الجمعة",
+          "الخميس",
+          "الأحد"
+        ],
+        "answer": 0,
+        "why": "am Freitag."
+      },
+      {
+        "text": "لماذا تراسل الإدارة؟",
+        "options": [
+          "للتأكد من الموافقة والمعلومات",
+          "لتترك العمل",
+          "لتطلب راتبًا"
+        ],
+        "answer": 0,
+        "why": "تبديل المناوبة يحتاج تنسيقًا."
+      }
+    ]
+  },
+  {
+    "id": "article-3",
+    "kind": "article",
+    "level": "B1",
+    "title": "مقابلة العمل: مثال عملي",
+    "subtitle": "Ein Beispiel im Bewerbungsgespräch",
+    "pairs": [
+      [
+        "Im Bewerbungsgespräch genügt es oft nicht, sich als zuverlässig zu beschreiben. Ein konkretes Beispiel macht die Aussage verständlicher. Eine Bewerberin kann erklären, welche Aufgabe sie hatte, welche Schwierigkeit entstand und wie sie darauf reagierte. Wichtig ist, dass sie keine Erfahrungen erfindet. Wenn sie eine Frage nicht versteht, darf sie höflich um eine Wiederholung bitten. Eine kurze, klare Antwort ist häufig besser als eine lange Liste von Eigenschaften.",
+        "في مقابلة العمل غالبًا لا يكفي وصف النفس بالموثوقية. المثال المحدد يجعل القول أوضح. يمكن للمتقدمة شرح مهمتها والصعوبة التي نشأت وكيف تعاملت معها. المهم ألا تختلق خبرات. وإذا لم تفهم سؤالًا يمكنها طلب تكراره بأدب. والإجابة القصيرة الواضحة أفضل غالبًا من قائمة صفات طويلة."
+      ]
+    ],
+    "words": [
+      [
+        "die Bewerberin",
+        "المتقدمة للعمل"
+      ],
+      [
+        "die Eigenschaft",
+        "الصفة"
+      ],
+      [
+        "die Schwierigkeit",
+        "الصعوبة"
+      ],
+      [
+        "um Wiederholung bitten",
+        "يطلب التكرار"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "ما أفضل دعم لقول إنك موثوق؟",
+        "options": [
+          "مثال حقيقي محدد",
+          "خبرة مختلقة",
+          "قائمة صفات بلا أمثلة"
+        ],
+        "answer": 0,
+        "why": "Ein konkretes Beispiel."
+      },
+      {
+        "text": "إذا لم تفهم السؤال ماذا تفعل؟",
+        "options": [
+          "تطلب تكراره بأدب",
+          "تتجاهله",
+          "تخترع إجابة"
+        ],
+        "answer": 0,
+        "why": "höflich um Wiederholung bitten."
+      }
+    ]
+  },
+  {
+    "id": "article-4",
+    "kind": "article",
+    "level": "B2",
+    "title": "مهن تقنية: تسليم مشروع",
+    "subtitle": "Eine technische Übergabe",
+    "pairs": [
+      [
+        "Bei einer technischen Übergabe sollte das Team nicht nur beschreiben, welche Funktionen fertiggestellt wurden. Ebenso wichtig sind bekannte Einschränkungen, offene Aufgaben und die Bedingungen, unter denen ein Test durchgeführt wurde. Wenn eine Anwendung beispielsweise nur mit kleinen Datenmengen geprüft wurde, muss dies dokumentiert werden. Andernfalls könnte das nächste Team fälschlicherweise davon ausgehen, dass auch große Datenmengen zuverlässig verarbeitet werden. Ein Übergabeprotokoll unterscheidet deshalb zwischen überprüften Ergebnissen, Annahmen und noch ausstehenden Prüfungen.",
+        "عند تسليم مشروع تقني لا ينبغي للفريق وصف الوظائف المنجزة وحدها، بل القيود المعروفة والمهام المفتوحة وشروط إجراء الاختبار. فإذا اختُبر تطبيق بكمية بيانات صغيرة فقط وجب توثيق ذلك. وإلا قد يفترض الفريق التالي خطأً أنه يعالج أيضًا كميات كبيرة بموثوقية. لذلك يميز محضر التسليم بين النتائج المتحققة والافتراضات والفحوص المنتظرة."
+      ]
+    ],
+    "words": [
+      [
+        "die Übergabe",
+        "التسليم"
+      ],
+      [
+        "die Einschränkung",
+        "القيد"
+      ],
+      [
+        "ausstehend",
+        "لم يُنجز بعد"
+      ],
+      [
+        "fälschlicherweise",
+        "عن طريق الخطأ"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "لماذا توثّق شروط الاختبار؟",
+        "options": [
+          "لتجنب تعميم نتائج محدودة",
+          "لإخفاء الأخطاء",
+          "لمنع التحديث"
+        ],
+        "answer": 0,
+        "why": "المثال يوضح خطر تعميم الاختبار الصغير."
+      },
+      {
+        "text": "ما الفرق الذي يوضحه المحضر؟",
+        "options": [
+          "نتائج وافتراضات وفحوص منتظرة",
+          "أسماء العملاء فقط",
+          "وقت الغداء"
+        ],
+        "answer": 0,
+        "why": "التمييز يحدد ما جرى التحقق منه."
+      }
+    ]
+  },
+  {
+    "id": "article-5",
+    "kind": "article",
+    "level": "C1",
+    "title": "الجامعة: قراءة دراسة",
+    "subtitle": "Eine Studie kritisch lesen",
+    "pairs": [
+      [
+        "Bei der Lektüre einer wissenschaftlichen Studie empfiehlt es sich, zunächst die Forschungsfrage zu identifizieren und anschließend zu prüfen, ob die gewählte Methode tatsächlich geeignet ist, diese Frage zu beantworten. Eine statistisch auffällige Beziehung zwischen zwei Variablen erlaubt für sich genommen noch keinen Schluss auf eine Ursache. Auch die Auswahl der Teilnehmenden kann die Übertragbarkeit der Ergebnisse einschränken. Eine gute Zusammenfassung nennt daher neben dem zentralen Befund mindestens eine relevante Einschränkung. Statt die Schlussfolgerungen der Autorinnen ungeprüft zu übernehmen, sollte man erläutern, welche Aussagen durch die vorgelegten Daten gestützt werden.",
+        "عند قراءة دراسة علمية يستحسن تحديد سؤال البحث أولًا، ثم التحقق من ملاءمة المنهج للإجابة عنه. العلاقة الإحصائية اللافتة بين متغيرين لا تتيح وحدها استنتاج سبب. وقد يحد اختيار المشاركين من قابلية تعميم النتائج. لذلك يذكر الملخص الجيد إلى جانب النتيجة المركزية قيدًا ذا صلة على الأقل. وبدل قبول استنتاجات المؤلفات دون تمحيص، ينبغي توضيح الأقوال المدعومة بالبيانات المقدمة."
+      ]
+    ],
+    "words": [
+      [
+        "die Forschungsfrage",
+        "سؤال البحث"
+      ],
+      [
+        "die Übertragbarkeit",
+        "قابلية التعميم"
+      ],
+      [
+        "die Variable",
+        "المتغير"
+      ],
+      [
+        "die Schlussfolgerung",
+        "الاستنتاج"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "هل الارتباط يثبت السببية وحده؟",
+        "options": [
+          "لا",
+          "نعم دائمًا",
+          "فقط إذا كان النص طويلًا"
+        ],
+        "answer": 0,
+        "why": "keinen Schluss auf eine Ursache."
+      },
+      {
+        "text": "ما الذي ينبغي إضافته إلى الملخص؟",
+        "options": [
+          "قيد ذو صلة",
+          "كل الأرقام دون سياق",
+          "عنوان مختلف"
+        ],
+        "answer": 0,
+        "why": "eine relevante Einschränkung."
+      }
+    ]
+  },
+  {
+    "id": "article-6",
+    "kind": "article",
+    "level": "C2",
+    "title": "الأكاديمية: الخلاف العلمي",
+    "subtitle": "Wissenschaftlicher Dissens",
+    "pairs": [
+      [
+        "Wissenschaftlicher Dissens ist nicht zwangsläufig Ausdruck mangelnder Sachkenntnis. Häufig beruht er darauf, dass Forschende unterschiedliche theoretische Voraussetzungen für plausibel halten oder denselben Daten einen unterschiedlichen Erklärungswert zuschreiben. Wer eine Gegenposition überzeugend kritisieren möchte, muss deren stärkste Begründung rekonstruieren, statt eine vereinfachte Variante zu widerlegen. Dabei ist zu unterscheiden, ob sich der Einwand gegen die empirische Grundlage, gegen die Schlusslogik oder gegen einen normativen Maßstab richtet. Diese Unterscheidung verhindert zwar nicht jeden Konflikt, macht jedoch sichtbar, welche zusätzliche Information zur Klärung beitragen könnte. Mitunter bleibt selbst nach gründlicher Prüfung ein begründeter Pluralismus bestehen.",
+        "الخلاف العلمي ليس بالضرورة دليل نقص المعرفة. فكثيرًا ما ينشأ من اعتبار الباحثين افتراضات نظرية مختلفة معقولة، أو إسنادهم قيمة تفسيرية مختلفة للبيانات نفسها. ومن يريد نقد موقف مقابل بإقناع عليه إعادة بناء أقوى حججه بدل دحض نسخة مبسطة منها. ويجب التمييز بين اعتراض على الأساس التجريبي واعتراض على منطق الاستنتاج أو على معيار قيمي. وهذا التمييز لا يمنع كل نزاع، لكنه يظهر أي معلومات إضافية قد تسهم في توضيحه. وأحيانًا تبقى تعددية مبررة حتى بعد الفحص الدقيق."
+      ]
+    ],
+    "words": [
+      [
+        "der Dissens",
+        "الخلاف"
+      ],
+      [
+        "die Voraussetzung",
+        "الافتراض المسبق"
+      ],
+      [
+        "widerlegen",
+        "يدحض"
+      ],
+      [
+        "der Maßstab",
+        "المعيار"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "كيف ينتقد الباحث موقفًا مقابلًا وفق النص؟",
+        "options": [
+          "يعيد بناء أقوى حججه",
+          "يختار أضعف نسخة",
+          "يهاجم الشخص"
+        ],
+        "answer": 0,
+        "why": "deren stärkste Begründung rekonstruieren."
+      },
+      {
+        "text": "ما نتيجة التمييز بين أنواع الاعتراض؟",
+        "options": [
+          "توضيح المعلومات اللازمة للحسم",
+          "إلغاء كل خلاف",
+          "رفض التعددية"
+        ],
+        "answer": 0,
+        "why": "يبين نوع المعلومات التي تسهم في التوضيح."
+      }
+    ]
+  }
+]
