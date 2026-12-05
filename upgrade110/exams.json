@@ -1,0 +1,260 @@
+[
+  {
+    "level": "A1",
+    "questions": [
+      {
+        "text": "Die Bäckerei ist am Montag geschlossen. Am Dienstag öffnet sie um sieben Uhr. Wann kann man am Dienstag Brot kaufen?",
+        "options": [
+          "Um sieben Uhr.",
+          "Um fünf Uhr.",
+          "Gar nicht."
+        ],
+        "answer": 0
+      },
+      {
+        "text": "Ich fahre mit ___ Bahn.",
+        "options": [
+          "den",
+          "der",
+          "die"
+        ],
+        "answer": 1
+      },
+      {
+        "text": "Mia ___ heute zu Hause.",
+        "options": [
+          "sind",
+          "bist",
+          "ist"
+        ],
+        "answer": 2
+      },
+      {
+        "text": "Welche Frage bittet höflich um Hilfe?",
+        "options": [
+          "Können Sie mir helfen?",
+          "Wie alt bist du?",
+          "Das ist mein Buch."
+        ],
+        "answer": 0
+      }
+    ],
+    "write": "اكتب دعوة قصيرة لصديق وحدد اليوم والوقت والمكان.",
+    "oral": "عرّف بنفسك واذكر مكان السكن وشيئًا تحبه."
+  },
+  {
+    "level": "A2",
+    "questions": [
+      {
+        "text": "Lukas hat seinen Termin vom Mittwoch auf Freitag verschoben, weil er arbeiten muss. Wann findet der Termin jetzt statt?",
+        "options": [
+          "Am Donnerstag.",
+          "Am Freitag.",
+          "Am Mittwoch."
+        ],
+        "answer": 1
+      },
+      {
+        "text": "Ich warte hier, ___ der Bus kommt.",
+        "options": [
+          "ob",
+          "denn",
+          "bis"
+        ],
+        "answer": 2
+      },
+      {
+        "text": "Sie hat das Formular ___.",
+        "options": [
+          "ausgefüllt",
+          "ausfüllen",
+          "füllt aus"
+        ],
+        "answer": 0
+      },
+      {
+        "text": "Welche Formulierung fragt höflich nach dem Weg?",
+        "options": [
+          "Ich habe keine Post.",
+          "Könnten Sie mir sagen, wo die Post ist?",
+          "Die Post war gestern zu."
+        ],
+        "answer": 1
+      }
+    ],
+    "write": "اكتب رسالة لتغيير موعد، واذكر السبب واقترح موعدًا بديلًا.",
+    "oral": "صف رحلتك الأخيرة مستخدمًا الماضي."
+  },
+  {
+    "level": "B1",
+    "questions": [
+      {
+        "text": "Die Firma erlaubt Mitarbeitenden, an zwei Tagen pro Woche von zu Hause zu arbeiten. Die übrigen Tage finden im Büro statt. Was ist richtig?",
+        "options": [
+          "Alle Tage zu Hause.",
+          "Nur ein Tag im Büro.",
+          "Zwei Tage zu Hause, die übrigen im Büro."
+        ],
+        "answer": 2
+      },
+      {
+        "text": "Obwohl es regnet, ___ wir spazieren.",
+        "options": [
+          "gehen",
+          "wir gehen",
+          "gegangen"
+        ],
+        "answer": 0
+      },
+      {
+        "text": "Wir besprechen die Aufgaben, ___ jeder weiß, was er tun soll.",
+        "options": [
+          "trotzdem",
+          "damit",
+          "obwohl"
+        ],
+        "answer": 1
+      },
+      {
+        "text": "Welche Aussage ist ein höflicher Vorschlag?",
+        "options": [
+          "Sie müssen sofort zustimmen.",
+          "Das ist verboten.",
+          "Wir könnten den Termin verschieben."
+        ],
+        "answer": 2
+      }
+    ],
+    "write": "اكتب بريدًا لمشرفك تشرح فيه صعوبة وتعرض حلين.",
+    "oral": "ناقش مزايا وعيوب العمل من المنزل."
+  },
+  {
+    "level": "B2",
+    "questions": [
+      {
+        "text": "Eine Befragung zeigte eine hohe Zufriedenheit unter den Teilnehmenden. Personen, die das Angebot nie nutzten, wurden nicht befragt. Was folgt daraus?",
+        "options": [
+          "Die Ergebnisse erfassen nicht die Sicht der Nichtnutzenden.",
+          "Alle Personen sind zufrieden.",
+          "Die Ergebnisse sind ohne jede Bedeutung."
+        ],
+        "answer": 0
+      },
+      {
+        "text": "Die Sitzung wird verlegt, ___ die Unterlagen nicht rechtzeitig eintreffen.",
+        "options": [
+          "damit",
+          "falls",
+          "obwohl"
+        ],
+        "answer": 1
+      },
+      {
+        "text": "Je genauer die Planung, ___ geringer das Risiko.",
+        "options": [
+          "weil",
+          "während",
+          "desto"
+        ],
+        "answer": 2
+      },
+      {
+        "text": "Welche Formulierung ist zurückhaltend?",
+        "options": [
+          "Die Ergebnisse sprechen für eine Überprüfung.",
+          "Die Ergebnisse garantieren den Erfolg.",
+          "Das ist für alle immer richtig."
+        ],
+        "answer": 0
+      }
+    ],
+    "write": "اكتب اقتراحًا لحل مشكلة في فريق مع حجتين واعتراض.",
+    "oral": "وازن بين بديلين لمشروع وأعط توصية مشروطة."
+  },
+  {
+    "level": "C1",
+    "questions": [
+      {
+        "text": "Die Untersuchung erfasste die Einstellungen der Befragten unmittelbar nach dem Kurs. Ob sich die Einstellungen langfristig änderten, wurde nicht geprüft. Was ist durch die Untersuchung nicht geklärt?",
+        "options": [
+          "Dass Einstellungen erfasst wurden.",
+          "Die langfristige Veränderung.",
+          "Die Befragung nach dem Kurs."
+        ],
+        "answer": 1
+      },
+      {
+        "text": "Die Autorin weist darauf hin, ___ weitere Daten erforderlich seien.",
+        "options": [
+          "denn",
+          "trotz",
+          "dass"
+        ],
+        "answer": 2
+      },
+      {
+        "text": "Die Aussage bedarf ___ weiteren Prüfung.",
+        "options": [
+          "einer",
+          "eine",
+          "einen"
+        ],
+        "answer": 0
+      },
+      {
+        "text": "Welche Formulierung trennt Interpretation von Nachweis?",
+        "options": [
+          "Die Befunde sind eine Garantie.",
+          "Die Befunde legen einen Zusammenhang nahe.",
+          "Die Befunde beweisen jede Ursache."
+        ],
+        "answer": 1
+      }
+    ],
+    "write": "لخص نتيجة دراسة افتراضية مع منهجها وحدود الاستنتاج.",
+    "oral": "اعرض حجة واعتراضًا عليها ثم قيّم مدى قوة الأدلة."
+  },
+  {
+    "level": "C2",
+    "questions": [
+      {
+        "text": "Der Redner erklärte, ein bestimmter Vorschlag sei alternativlos. Zugleich ließ er offen, nach welchen Kriterien die übrigen Varianten verworfen worden waren. Was lässt sich aus dem Text ableiten?",
+        "options": [
+          "Keine Alternative existiert sicher.",
+          "Alle Alternativen sind gleichwertig.",
+          "Die behauptete Alternativlosigkeit ist nicht hinreichend begründet."
+        ],
+        "answer": 2
+      },
+      {
+        "text": "Die Kritik greift insofern zu kurz, ___ sie die Randbedingungen ausblendet.",
+        "options": [
+          "als",
+          "damit",
+          "denn"
+        ],
+        "answer": 0
+      },
+      {
+        "text": "Die Schlussfolgerung ist keineswegs zwingend; sie ___ einer weiteren Begründung.",
+        "options": [
+          "bedurfte gestern",
+          "bedarf",
+          "bedürfen"
+        ],
+        "answer": 1
+      },
+      {
+        "text": "Welche Aussage räumt einen Einwand ein, ohne die These vollständig aufzugeben?",
+        "options": [
+          "Jeder Einwand ist falsch.",
+          "Die These ist allein deshalb vollständig widerlegt.",
+          "Der Einwand ist berechtigt, widerlegt die These jedoch nicht insgesamt."
+        ],
+        "answer": 2
+      }
+    ],
+    "write": "اكتب تعليقًا نقديًا يميز بين الافتراض والنتيجة ويبين حدود الدليل.",
+    "oral": "حلل تعارضًا ظاهريًا بين حجتين وأعد صياغة كل منهما بإنصاف."
+  }
+]
