@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/build-v8.yml']
+    paths: ['.github/workflows/build-v8.yml', 'upgrade8/**']
 permissions:
   contents: read
 jobs:
