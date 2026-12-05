@@ -37,7 +37,7 @@ jobs:
         run: python3 upgrade8/apply.py project
       - name: Expand licensed optional speech corpus
         run: |
-          sed -e 's/target=200/target=400/' -e 's/paths\[:2\]/paths[:4]/' upgrade8/audio_pack.py > upgrade81/audio_pack.py
+          sed -e 's/target=200/target=400/' -e 's/paths\[:2\]/paths/' upgrade8/audio_pack.py > upgrade81/audio_pack.py
       - name: Prepare optional verified human audio pack
         id: voicepack
         timeout-minutes: 8
