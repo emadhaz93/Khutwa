@@ -1,0 +1,434 @@
+[
+  {
+    "id": "verb-1",
+    "de": "sein",
+    "ar": "يكون",
+    "present": [
+      "bin",
+      "bist",
+      "ist",
+      "sind",
+      "seid",
+      "sind"
+    ],
+    "past": "war",
+    "participle": "gewesen",
+    "aux": "sein",
+    "example": "Ich bin heute zu Hause.",
+    "translation": "أنا اليوم في المنزل."
+  },
+  {
+    "id": "verb-2",
+    "de": "haben",
+    "ar": "يملك / لديه",
+    "present": [
+      "habe",
+      "hast",
+      "hat",
+      "haben",
+      "habt",
+      "haben"
+    ],
+    "past": "hatte",
+    "participle": "gehabt",
+    "aux": "haben",
+    "example": "Wir haben genug Zeit.",
+    "translation": "لدينا وقت كافٍ."
+  },
+  {
+    "id": "verb-3",
+    "de": "werden",
+    "ar": "يصبح",
+    "present": [
+      "werde",
+      "wirst",
+      "wird",
+      "werden",
+      "werdet",
+      "werden"
+    ],
+    "past": "wurde",
+    "participle": "geworden",
+    "aux": "sein",
+    "example": "Es wird langsam dunkel.",
+    "translation": "يحل الظلام تدريجيًا."
+  },
+  {
+    "id": "verb-4",
+    "de": "gehen",
+    "ar": "يذهب",
+    "present": [
+      "gehe",
+      "gehst",
+      "geht",
+      "gehen",
+      "geht",
+      "gehen"
+    ],
+    "past": "ging",
+    "participle": "gegangen",
+    "aux": "sein",
+    "example": "Ich gehe zur Arbeit.",
+    "translation": "أذهب إلى العمل."
+  },
+  {
+    "id": "verb-5",
+    "de": "kommen",
+    "ar": "يأتي",
+    "present": [
+      "komme",
+      "kommst",
+      "kommt",
+      "kommen",
+      "kommt",
+      "kommen"
+    ],
+    "past": "kam",
+    "participle": "gekommen",
+    "aux": "sein",
+    "example": "Sie kommt morgen zurück.",
+    "translation": "تعود غدًا."
+  },
+  {
+    "id": "verb-6",
+    "de": "fahren",
+    "ar": "يسافر / يقود",
+    "present": [
+      "fahre",
+      "fährst",
+      "fährt",
+      "fahren",
+      "fahrt",
+      "fahren"
+    ],
+    "past": "fuhr",
+    "participle": "gefahren",
+    "aux": "sein / haben حسب المعنى",
+    "example": "Wir sind nach Berlin gefahren.",
+    "translation": "سافرنا إلى برلين."
+  },
+  {
+    "id": "verb-7",
+    "de": "nehmen",
+    "ar": "يأخذ",
+    "present": [
+      "nehme",
+      "nimmst",
+      "nimmt",
+      "nehmen",
+      "nehmt",
+      "nehmen"
+    ],
+    "past": "nahm",
+    "participle": "genommen",
+    "aux": "haben",
+    "example": "Er nimmt den Bus.",
+    "translation": "يستقل الحافلة."
+  },
+  {
+    "id": "verb-8",
+    "de": "geben",
+    "ar": "يعطي",
+    "present": [
+      "gebe",
+      "gibst",
+      "gibt",
+      "geben",
+      "gebt",
+      "geben"
+    ],
+    "past": "gab",
+    "participle": "gegeben",
+    "aux": "haben",
+    "example": "Gibst du mir das Buch?",
+    "translation": "هل تعطيني الكتاب؟"
+  },
+  {
+    "id": "verb-9",
+    "de": "lesen",
+    "ar": "يقرأ",
+    "present": [
+      "lese",
+      "liest",
+      "liest",
+      "lesen",
+      "lest",
+      "lesen"
+    ],
+    "past": "las",
+    "participle": "gelesen",
+    "aux": "haben",
+    "example": "Sie liest einen Artikel.",
+    "translation": "تقرأ مقالًا."
+  },
+  {
+    "id": "verb-10",
+    "de": "sprechen",
+    "ar": "يتحدث",
+    "present": [
+      "spreche",
+      "sprichst",
+      "spricht",
+      "sprechen",
+      "sprecht",
+      "sprechen"
+    ],
+    "past": "sprach",
+    "participle": "gesprochen",
+    "aux": "haben",
+    "example": "Wir sprechen über das Projekt.",
+    "translation": "نتحدث عن المشروع."
+  },
+  {
+    "id": "verb-11",
+    "de": "essen",
+    "ar": "يأكل",
+    "present": [
+      "esse",
+      "isst",
+      "isst",
+      "essen",
+      "esst",
+      "essen"
+    ],
+    "past": "aß",
+    "participle": "gegessen",
+    "aux": "haben",
+    "example": "Was isst du zum Frühstück?",
+    "translation": "ماذا تأكل على الفطور؟"
+  },
+  {
+    "id": "verb-12",
+    "de": "trinken",
+    "ar": "يشرب",
+    "present": [
+      "trinke",
+      "trinkst",
+      "trinkt",
+      "trinken",
+      "trinkt",
+      "trinken"
+    ],
+    "past": "trank",
+    "participle": "getrunken",
+    "aux": "haben",
+    "example": "Ich habe Wasser getrunken.",
+    "translation": "شربت الماء."
+  },
+  {
+    "id": "verb-13",
+    "de": "schreiben",
+    "ar": "يكتب",
+    "present": [
+      "schreibe",
+      "schreibst",
+      "schreibt",
+      "schreiben",
+      "schreibt",
+      "schreiben"
+    ],
+    "past": "schrieb",
+    "participle": "geschrieben",
+    "aux": "haben",
+    "example": "Er schreibt eine E-Mail.",
+    "translation": "يكتب رسالة إلكترونية."
+  },
+  {
+    "id": "verb-14",
+    "de": "finden",
+    "ar": "يجد",
+    "present": [
+      "finde",
+      "findest",
+      "findet",
+      "finden",
+      "findet",
+      "finden"
+    ],
+    "past": "fand",
+    "participle": "gefunden",
+    "aux": "haben",
+    "example": "Ich habe den Schlüssel gefunden.",
+    "translation": "وجدت المفتاح."
+  },
+  {
+    "id": "verb-15",
+    "de": "helfen",
+    "ar": "يساعد",
+    "present": [
+      "helfe",
+      "hilfst",
+      "hilft",
+      "helfen",
+      "helft",
+      "helfen"
+    ],
+    "past": "half",
+    "participle": "geholfen",
+    "aux": "haben",
+    "example": "Sie hilft dem Nachbarn.",
+    "translation": "تساعد الجار."
+  },
+  {
+    "id": "verb-16",
+    "de": "bleiben",
+    "ar": "يبقى",
+    "present": [
+      "bleibe",
+      "bleibst",
+      "bleibt",
+      "bleiben",
+      "bleibt",
+      "bleiben"
+    ],
+    "past": "blieb",
+    "participle": "geblieben",
+    "aux": "sein",
+    "example": "Wir bleiben zu Hause.",
+    "translation": "نبقى في المنزل."
+  },
+  {
+    "id": "verb-17",
+    "de": "anfangen",
+    "ar": "يبدأ",
+    "present": [
+      "fange an",
+      "fängst an",
+      "fängt an",
+      "fangen an",
+      "fangt an",
+      "fangen an"
+    ],
+    "past": "fing an",
+    "participle": "angefangen",
+    "aux": "haben",
+    "example": "Der Kurs fängt um neun an.",
+    "translation": "تبدأ الدورة في التاسعة."
+  },
+  {
+    "id": "verb-18",
+    "de": "anrufen",
+    "ar": "يتصل هاتفيًا",
+    "present": [
+      "rufe an",
+      "rufst an",
+      "ruft an",
+      "rufen an",
+      "ruft an",
+      "rufen an"
+    ],
+    "past": "rief an",
+    "participle": "angerufen",
+    "aux": "haben",
+    "example": "Ich rufe dich später an.",
+    "translation": "أتصل بك لاحقًا."
+  },
+  {
+    "id": "verb-19",
+    "de": "verstehen",
+    "ar": "يفهم",
+    "present": [
+      "verstehe",
+      "verstehst",
+      "versteht",
+      "verstehen",
+      "versteht",
+      "verstehen"
+    ],
+    "past": "verstand",
+    "participle": "verstanden",
+    "aux": "haben",
+    "example": "Ich habe die Frage verstanden.",
+    "translation": "فهمت السؤال."
+  },
+  {
+    "id": "verb-20",
+    "de": "erklären",
+    "ar": "يشرح",
+    "present": [
+      "erkläre",
+      "erklärst",
+      "erklärt",
+      "erklären",
+      "erklärt",
+      "erklären"
+    ],
+    "past": "erklärte",
+    "participle": "erklärt",
+    "aux": "haben",
+    "example": "Die Lehrerin erklärt die Regel.",
+    "translation": "تشرح المعلمة القاعدة."
+  },
+  {
+    "id": "verb-21",
+    "de": "entscheiden",
+    "ar": "يقرر",
+    "present": [
+      "entscheide",
+      "entscheidest",
+      "entscheidet",
+      "entscheiden",
+      "entscheidet",
+      "entscheiden"
+    ],
+    "past": "entschied",
+    "participle": "entschieden",
+    "aux": "haben",
+    "example": "Wir haben uns dafür entschieden.",
+    "translation": "قررنا اختيار ذلك."
+  },
+  {
+    "id": "verb-22",
+    "de": "unterscheiden",
+    "ar": "يميّز",
+    "present": [
+      "unterscheide",
+      "unterscheidest",
+      "unterscheidet",
+      "unterscheiden",
+      "unterscheidet",
+      "unterscheiden"
+    ],
+    "past": "unterschied",
+    "participle": "unterschieden",
+    "aux": "haben",
+    "example": "Man muss zwischen Ursache und Wirkung unterscheiden.",
+    "translation": "يجب التمييز بين السبب والنتيجة."
+  },
+  {
+    "id": "verb-23",
+    "de": "nachweisen",
+    "ar": "يثبت / يبرهن",
+    "present": [
+      "weise nach",
+      "weist nach",
+      "weist nach",
+      "weisen nach",
+      "weist nach",
+      "weisen nach"
+    ],
+    "past": "wies nach",
+    "participle": "nachgewiesen",
+    "aux": "haben",
+    "example": "Die Studie weist einen Zusammenhang nach.",
+    "translation": "تثبت الدراسة وجود علاقة."
+  },
+  {
+    "id": "verb-24",
+    "de": "widerlegen",
+    "ar": "يدحض",
+    "present": [
+      "widerlege",
+      "widerlegst",
+      "widerlegt",
+      "widerlegen",
+      "widerlegt",
+      "widerlegen"
+    ],
+    "past": "widerlegte",
+    "participle": "widerlegt",
+    "aux": "haben",
+    "example": "Das Argument lässt sich widerlegen.",
+    "translation": "يمكن دحض الحجة."
+  }
+]
