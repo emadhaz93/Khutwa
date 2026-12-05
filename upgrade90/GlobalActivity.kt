@@ -97,6 +97,7 @@ class GlobalActivity : ComponentActivity() {
         var transcript by remember { mutableStateOf(false) }
         var phrasePage by remember { mutableIntStateOf(0) }
         val names=listOf("العربية","English","Français","Türkçe","Українська")
+        val pending=remember(revision,page){phrases.indices.filter{due(it)<=today()}}
         val goBack={stopAudio();if(page=="home")finish() else page="home"}
         androidx.activity.compose.BackHandler { goBack() }
         Surface(Modifier.fillMaxSize(),color=MaterialTheme.colorScheme.background){
@@ -118,7 +119,6 @@ class GlobalActivity : ComponentActivity() {
                             item { Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){OutlinedButton({phrasePage=(phrasePage-1).coerceAtLeast(0)},enabled=phrasePage>0){Text("السابق")};Button({phrasePage++},enabled=(phrasePage+1)*8<phrases.size){Text("التالي")}} }
                         }
                         "memory"->{
-                            val pending=remember(revision){phrases.indices.filter{due(it)<=today()}}
                             val index=if(card in pending) card else pending.firstOrNull()?:-1
                             item { Panel("المراجعة المتباعدة"){Text("مستحق اليوم: "+pending.size+" من "+phrases.size);Text("الكلمات الراسخة: "+phrases.indices.count{stage(it)>=3}+" · مواعيد مراجعة محلية، وليست تنبؤًا بذاكرتك.")} }
                             if(index>=0){
