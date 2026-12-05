@@ -1,0 +1,542 @@
+[
+  {
+    "id": "lesson-31",
+    "kind": "lesson",
+    "level": "A1",
+    "title": "الشراء: المقاسات والألوان",
+    "subtitle": "Kleidung kaufen",
+    "explain": "في المتجر نستخدم dieser/diese/dieses للإشارة إلى قطعة محددة. مع gefallen يكون الشيء هو الفاعل، والشخص في حالة الداتيف. يمكن استخدام zu قبل الصفة للدلالة على تجاوز الحد المناسب، مثل zu groß. في السؤال عن السعر نقول Wie viel kostet ...؟",
+    "pairs": [
+      [
+        "Diese Jacke gefällt mir, aber sie ist zu groß.",
+        "تعجبني هذه السترة، لكنها كبيرة أكثر من اللازم."
+      ],
+      [
+        "Haben Sie die Hose auch in Blau?",
+        "هل لديكم السروال باللون الأزرق أيضًا؟"
+      ],
+      [
+        "Wie viel kostet dieses Hemd?",
+        "كم يكلف هذا القميص؟"
+      ],
+      [
+        "Kann ich die Jacke anprobieren?",
+        "هل يمكنني تجربة السترة؟"
+      ]
+    ],
+    "words": [
+      [
+        "die Jacke",
+        "السترة"
+      ],
+      [
+        "das Hemd",
+        "القميص"
+      ],
+      [
+        "anprobieren",
+        "يجرّب الملابس"
+      ],
+      [
+        "gefallen",
+        "يعجب"
+      ],
+      [
+        "die Größe",
+        "المقاس"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Diese Jacke gefällt ___.",
+        "options": [
+          "mir",
+          "mich",
+          "ich"
+        ],
+        "answer": 0,
+        "why": "الشخص مع gefallen في الداتيف."
+      },
+      {
+        "text": "Wie viel ___ dieses Hemd?",
+        "options": [
+          "kostest",
+          "kostet",
+          "kosten"
+        ],
+        "answer": 1,
+        "why": "الفاعل مفرد محايد."
+      },
+      {
+        "text": "Die Hose ist zu lang. تعني",
+        "options": [
+          "السروال أزرق",
+          "السروال رخيص",
+          "السروال أطول من اللازم"
+        ],
+        "answer": 2,
+        "why": "zu قبل الصفة تدل على تجاوز الحد."
+      },
+      {
+        "text": "Kann ich die Jacke anprobieren? سؤال عن",
+        "options": [
+          "تجربة ارتداء السترة",
+          "مكان محطة القطار",
+          "وقت إغلاق البنك"
+        ],
+        "answer": 0,
+        "why": "anprobieren تعني تجربة الملابس."
+      }
+    ]
+  },
+  {
+    "id": "lesson-32",
+    "kind": "lesson",
+    "level": "A2",
+    "title": "ترتيب موعد لدى الإدارة",
+    "subtitle": "Ein Termin bei der Verwaltung",
+    "explain": "تُستخدم صيغة höfliche Bitte مثل Könnten Sie ...? للطلب المهذب. مع فعل schicken يمكن ذكر متلقي الشيء بالداتيف والشيء المرسَل بالأكوزاتيف: Schicken Sie mir das Formular. عند طلب توضيح شرط، نستعمل ob في السؤال غير المباشر، والفعل يأتي في النهاية.",
+    "pairs": [
+      [
+        "Könnten Sie mir das Formular schicken?",
+        "هل يمكنكم إرسال الاستمارة إلي؟"
+      ],
+      [
+        "Ich möchte wissen, ob ich einen Termin brauche.",
+        "أود معرفة ما إذا كنت بحاجة إلى موعد."
+      ],
+      [
+        "Welche Dokumente muss ich mitbringen?",
+        "ما الوثائق التي يجب علي إحضارها؟"
+      ],
+      [
+        "Ich habe den Antrag bereits ausgefüllt.",
+        "لقد ملأت الطلب بالفعل."
+      ]
+    ],
+    "words": [
+      [
+        "die Verwaltung",
+        "الإدارة"
+      ],
+      [
+        "das Formular",
+        "الاستمارة"
+      ],
+      [
+        "der Antrag",
+        "الطلب"
+      ],
+      [
+        "ausfüllen",
+        "يملأ"
+      ],
+      [
+        "mitbringen",
+        "يحضر معه"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Schicken Sie ___ das Formular.",
+        "options": [
+          "ich",
+          "mir",
+          "mich"
+        ],
+        "answer": 1,
+        "why": "المتلقي في الداتيف."
+      },
+      {
+        "text": "Ich möchte wissen, ob ich einen Termin ___.",
+        "options": [
+          "brauchen",
+          "ich brauche",
+          "brauche"
+        ],
+        "answer": 2,
+        "why": "الفعل المصرف آخر جملة ob."
+      },
+      {
+        "text": "Ich habe den Antrag bereits ___.",
+        "options": [
+          "ausgefüllt",
+          "ausfüllen",
+          "fülle aus"
+        ],
+        "answer": 0,
+        "why": "Perfekt يستخدم Partizip II."
+      },
+      {
+        "text": "Könnten Sie ...? تُستخدم عادةً لـ",
+        "options": [
+          "تحديد لون",
+          "طلب مهذب",
+          "توجيه إهانة"
+        ],
+        "answer": 1,
+        "why": "Konjunktiv II يخفف الطلب."
+      }
+    ]
+  },
+  {
+    "id": "lesson-33",
+    "kind": "lesson",
+    "level": "B1",
+    "title": "توضيح مشكلة في العمل",
+    "subtitle": "Ein Problem am Arbeitsplatz schildern",
+    "explain": "لشرح مشكلة عملية، ابدأ بالموقف ثم الأثر واقترح حلًا. تستخدم weil لذكر السبب، deshalb لذكر النتيجة مع الفعل في الموقع الثاني، وobwohl لتقديم تناقض. استخدم Konjunktiv II عند اقتراح حل غير ملزم، مثل Wir könnten ...",
+    "pairs": [
+      [
+        "Die Lieferung ist verspätet, deshalb müssen wir den Plan ändern.",
+        "تأخر التسليم، لذلك يجب تعديل الخطة."
+      ],
+      [
+        "Obwohl wir früh begonnen haben, sind wir noch nicht fertig.",
+        "رغم أننا بدأنا مبكرًا، لم ننتهِ بعد."
+      ],
+      [
+        "Wir könnten die Aufgaben neu verteilen.",
+        "يمكننا إعادة توزيع المهام."
+      ],
+      [
+        "Ich melde mich, sobald ich mehr weiß.",
+        "سأتواصل معكم بمجرد معرفة المزيد."
+      ]
+    ],
+    "words": [
+      [
+        "die Lieferung",
+        "التسليم"
+      ],
+      [
+        "verspätet",
+        "متأخر"
+      ],
+      [
+        "verteilen",
+        "يوزع"
+      ],
+      [
+        "die Aufgabe",
+        "المهمة"
+      ],
+      [
+        "sobald",
+        "بمجرد أن"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Deshalb ___ wir den Plan ändern.",
+        "options": [
+          "wir müssen",
+          "muss",
+          "müssen"
+        ],
+        "answer": 2,
+        "why": "deshalb في الموقع الأول والفعل ثانيًا."
+      },
+      {
+        "text": "Obwohl wir früh begonnen ___, sind wir nicht fertig.",
+        "options": [
+          "haben",
+          "hat",
+          "haben wir"
+        ],
+        "answer": 0,
+        "why": "الفعل المساعد يأتي في آخر التابعة."
+      },
+      {
+        "text": "Wir könnten ... يعبر عن",
+        "options": [
+          "ماضٍ مؤكد",
+          "اقتراح",
+          "إلزام قاطع"
+        ],
+        "answer": 1,
+        "why": "صيغة احتمالية للعرض."
+      },
+      {
+        "text": "Sobald ich mehr weiß تعني",
+        "options": [
+          "قبل أن أعرف",
+          "رغم عدم معرفتي",
+          "بمجرد أن أعرف المزيد"
+        ],
+        "answer": 2,
+        "why": "sobald تربط حدثًا بآخر عند حصوله."
+      }
+    ]
+  },
+  {
+    "id": "lesson-34",
+    "kind": "lesson",
+    "level": "B2",
+    "title": "التفاوض على حل وسط",
+    "subtitle": "Einen Kompromiss aushandeln",
+    "explain": "في التفاوض ميّز بين الشروط والمواقف. Mit der Voraussetzung, dass تذكر شرطًا صريحًا، بينما zwar ... aber توازن الاعتراف بجانب إيجابي مع تحفظ. يمكن أن تستخدم käme infrage لتقديم احتمال، وwären bereit zu لتقديم استعداد مشروط لا وعد قاطع.",
+    "pairs": [
+      [
+        "Der Vorschlag ist zwar sinnvoll, aber noch zu teuer.",
+        "الاقتراح منطقي، لكنه لا يزال مكلفًا جدًا."
+      ],
+      [
+        "Eine kürzere Laufzeit käme ebenfalls infrage.",
+        "مدة أقصر قد تكون خيارًا أيضًا."
+      ],
+      [
+        "Wir wären bereit, die Kosten zu teilen.",
+        "نحن مستعدون لتقاسم التكاليف."
+      ],
+      [
+        "Unter der Voraussetzung, dass die Qualität stimmt, können wir zustimmen.",
+        "يمكننا الموافقة بشرط أن تكون الجودة مناسبة."
+      ]
+    ],
+    "words": [
+      [
+        "der Kompromiss",
+        "الحل الوسط"
+      ],
+      [
+        "die Laufzeit",
+        "المدة"
+      ],
+      [
+        "infrage kommen",
+        "يكون خيارًا واردًا"
+      ],
+      [
+        "zustimmen",
+        "يوافق"
+      ],
+      [
+        "die Voraussetzung",
+        "الشرط المسبق"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Der Vorschlag ist zwar gut, ___ zu teuer.",
+        "options": [
+          "aber",
+          "denn",
+          "weil"
+        ],
+        "answer": 0,
+        "why": "zwar ... aber تربط اعترافًا بتحفظ."
+      },
+      {
+        "text": "Eine kürzere Laufzeit ___ infrage. (احتمال)",
+        "options": [
+          "kam gestern",
+          "käme",
+          "kommen"
+        ],
+        "answer": 1,
+        "why": "Konjunktiv II يقدم خيارًا ممكنًا."
+      },
+      {
+        "text": "Unter der Voraussetzung, dass die Qualität ___ ...",
+        "options": [
+          "stimmen",
+          "stimmt sie",
+          "stimmt"
+        ],
+        "answer": 2,
+        "why": "الفعل في نهاية dass."
+      },
+      {
+        "text": "Wir wären bereit ... تعني",
+        "options": [
+          "نحن مستعدون على نحو مشروط",
+          "رفضنا كل شيء",
+          "نفذنا الاتفاق أمس"
+        ],
+        "answer": 0,
+        "why": "تعرض استعدادًا للتفاوض."
+      }
+    ]
+  },
+  {
+    "id": "lesson-35",
+    "kind": "lesson",
+    "level": "C1",
+    "title": "تفسير البيانات دون مبالغة",
+    "subtitle": "Daten differenziert interpretieren",
+    "explain": "يجب التفريق بين الارتباط والسببية. تستخدم spricht dafür, dass للتعبير عن قرينة، وlässt offen, ob لما لم تحسمه البيانات. صيغة keineswegs zwingend تقلل من قوة الاستنتاج، وangesichts تحدد السياق الذي يستند إليه الحكم. في الكتابة الأكاديمية، اذكر القيود والمقارنة المطلوبة.",
+    "pairs": [
+      [
+        "Der Befund spricht dafür, dass weitere Untersuchungen sinnvoll wären.",
+        "تشير النتيجة إلى أن دراسات إضافية قد تكون مفيدة."
+      ],
+      [
+        "Die Studie lässt offen, ob der Effekt langfristig anhält.",
+        "تترك الدراسة سؤال استمرار الأثر طويلًا مفتوحًا."
+      ],
+      [
+        "Ein statistischer Zusammenhang ist keineswegs zwingend ein Beleg für Kausalität.",
+        "العلاقة الإحصائية ليست بالضرورة دليلًا على السببية."
+      ],
+      [
+        "Angesichts der kleinen Stichprobe sind die Aussagen vorsichtig zu interpretieren.",
+        "نظرًا لصغر العينة ينبغي تفسير الاستنتاجات بحذر."
+      ]
+    ],
+    "words": [
+      [
+        "der Befund",
+        "النتيجة البحثية"
+      ],
+      [
+        "die Kausalität",
+        "السببية"
+      ],
+      [
+        "die Stichprobe",
+        "العينة"
+      ],
+      [
+        "anhalten",
+        "يستمر"
+      ],
+      [
+        "zwingend",
+        "لازم"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Welche Formulierung ist am vorsichtigsten?",
+        "options": [
+          "Der Effekt gilt immer.",
+          "Die Daten legen einen Zusammenhang nahe.",
+          "Die Daten beweisen jede Ursache."
+        ],
+        "answer": 1,
+        "why": "nahelegen تعني ترجيحًا لا إثباتًا."
+      },
+      {
+        "text": "lässt offen, ob تعني",
+        "options": [
+          "أثبت يقينًا",
+          "رفض السؤال",
+          "لم يحسم ما إذا كان"
+        ],
+        "answer": 2,
+        "why": "تشير إلى سؤال غير محسوم."
+      },
+      {
+        "text": "Was ist angesichts der kleinen Stichprobe angemessen?",
+        "options": [
+          "Vorsicht bei der Interpretation.",
+          "Eine allgemeine Garantie.",
+          "Das Ignorieren der Grenzen."
+        ],
+        "answer": 0,
+        "why": "حجم العينة قيد مهم."
+      },
+      {
+        "text": "Ein Zusammenhang ist nicht zwingend ein Beleg für ...",
+        "options": [
+          "einen Gruß",
+          "Kausalität",
+          "eine Uhrzeit"
+        ],
+        "answer": 1,
+        "why": "الارتباط وحده لا يثبت السببية."
+      }
+    ]
+  },
+  {
+    "id": "lesson-36",
+    "kind": "lesson",
+    "level": "C2",
+    "title": "نقد الافتراضات الضمنية",
+    "subtitle": "Implizite Annahmen kritisch prüfen",
+    "explain": "قد يحمل الخطاب افتراضًا لا يصرح به. عبارة setzt stillschweigend voraus, dass تكشف ذلك الافتراض. وinsofern als تحدد زاوية التقييم، بينما weit davon entfernt, ... zu تعبر عن مسافة بين الواقع والحكم. في النقد الدقيق اذكر الافتراض ثم اشرح أثره دون اتهام النوايا.",
+    "pairs": [
+      [
+        "Die Argumentation setzt stillschweigend voraus, dass alle Beteiligten dieselben Ziele verfolgen.",
+        "تفترض الحجة ضمنيًا أن جميع الأطراف تسعى إلى الأهداف نفسها."
+      ],
+      [
+        "Der Einwand ist insofern berechtigt, als die Vergleichsgruppe fehlt.",
+        "الاعتراض وجيه من ناحية غياب المجموعة المقارنة."
+      ],
+      [
+        "Wir sind weit davon entfernt, die Frage abschließend beantworten zu können.",
+        "ما زلنا بعيدين عن القدرة على الإجابة النهائية عن السؤال."
+      ],
+      [
+        "Die Schlussfolgerung bedarf einer zusätzlichen Begründung.",
+        "يحتاج الاستنتاج إلى تبرير إضافي."
+      ]
+    ],
+    "words": [
+      [
+        "stillschweigend",
+        "ضمنيًا"
+      ],
+      [
+        "die Argumentation",
+        "بناء الحجة"
+      ],
+      [
+        "die Vergleichsgruppe",
+        "المجموعة المقارنة"
+      ],
+      [
+        "abschließend",
+        "نهائيًا"
+      ],
+      [
+        "bedürfen",
+        "يحتاج إلى (Genitiv)"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "stillschweigend voraussetzen يعني",
+        "options": [
+          "نفي كل شيء",
+          "قراءة النص بصوت عال",
+          "افتراض شيء دون التصريح به"
+        ],
+        "answer": 2,
+        "why": "يدل على افتراض ضمني."
+      },
+      {
+        "text": "Der Einwand ist insofern berechtigt, ___ die Daten fehlen.",
+        "options": [
+          "als",
+          "denn",
+          "damit"
+        ],
+        "answer": 0,
+        "why": "insofern ... als يحدد نطاق الحكم."
+      },
+      {
+        "text": "Die Schlussfolgerung bedarf ___ zusätzlichen Begründung.",
+        "options": [
+          "einen",
+          "einer",
+          "eine"
+        ],
+        "answer": 1,
+        "why": "bedürfen يأخذ المضاف إليه Genitiv."
+      },
+      {
+        "text": "weit davon entfernt ... zu تعبر عن",
+        "options": [
+          "تأكيد اكتمال الأمر",
+          "زمن محدد",
+          "مسافة كبيرة عن تحقق أمر"
+        ],
+        "answer": 2,
+        "why": "لا تفيد تحقق الهدف."
+      }
+    ]
+  }
+]
