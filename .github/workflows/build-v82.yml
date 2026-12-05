@@ -1,0 +1,103 @@
+name: Build Khutwa 8.2 Visual APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build-v82.yml', 'upgrade82/**']
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reassemble and verify full project
+        run: |
+          cat khutwa64-01.bin khutwa64-02.bin khutwa64-03.bin khutwa64-04.bin khutwa64-05.bin > project.zip
+          echo 'cc597f18f693c49fe977f2a4e42a5dd2b77586c1aeed7041ac54c2744eef6ecc  project.zip' | sha256sum -c -
+          unzip -q project.zip -d project
+          cd project
+          python3 Tests/check.py
+      - name: Integrate all new tools into full project
+        run: python3 upgrade7/apply.py project
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Import 60 CC0 human voice recordings
+        run: |
+          python3 -m venv "$RUNNER_TEMP/khutwa-audio"
+          "$RUNNER_TEMP/khutwa-audio/bin/pip" install --only-binary=:all: pyarrow==19.0.1 imageio-ffmpeg==0.6.0
+          ln -s "$("$RUNNER_TEMP/khutwa-audio/bin/python" -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" "$RUNNER_TEMP/khutwa-audio/bin/ffmpeg"
+          export PATH="$RUNNER_TEMP/khutwa-audio/bin:$PATH"
+          python upgrade7/import_audio.py project
+      - name: Verify updated project and all audio
+        run: python3 project/Tests/check.py
+      - name: Integrate Academy and check all new learning content
+        run: python3 upgrade8/apply.py project
+      - name: Expand licensed optional speech corpus
+        run: |
+          sed -e 's/target=200/target=400/' -e 's/paths\[:2\]/paths/' upgrade8/audio_pack.py > upgrade81/audio_pack.py
+      - name: Prepare optional verified human audio pack
+        id: voicepack
+        timeout-minutes: 8
+        run: |
+          export PATH="$RUNNER_TEMP/khutwa-audio/bin:$PATH"
+          python -m pip install --only-binary=:all: pyarrow==22.0.0
+          python -X faulthandler upgrade81/audio_pack.py project Academy-Human-Audio.zip
+      - name: Upload optional human audio resource
+        if: steps.voicepack.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Academy-Human-Audio
+          path: Academy-Human-Audio.zip
+          if-no-files-found: error
+      - name: Apply unified brand and additional lessons
+        run: |
+          python -m pip install --only-binary=:all: Pillow==11.3.0
+          python upgrade81/apply.py project
+      - name: Apply native visual redesign
+        run: python upgrade82/apply.py project
+      - name: Check full original content and bundled audio
+        run: python3 project/Tests/check.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Prepare preinstalled Android SDK
+        shell: bash
+        run: |
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          if [[ ! -x "$manager" ]]; then
+            manager="$(find "$sdk/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
+          fi
+          test -x "$manager"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+          (set +o pipefail; yes | "$manager" --sdk_root="$sdk" --licenses > /dev/null)
+          if [[ ! -f "$sdk/platforms/android-36/android.jar" || ! -x "$sdk/build-tools/36.0.0/aapt2" ]]; then
+            "$manager" --sdk_root="$sdk" --install "platforms;android-36" "build-tools;36.0.0"
+          fi
+          test -f "$sdk/platforms/android-36/android.jar"
+          test -x "$sdk/build-tools/36.0.0/aapt2"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Build full debug APK
+        working-directory: project/Android
+        run: gradle --no-daemon :app:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Khutwa-8.2-Visual-APK
+          path: project/Android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+      - name: Archive full updated source
+        run: |
+          cd project
+          zip -qr ../Khutwa-8.2-Full-Projects.zip . -x '*/build/*' '*/.gradle/*' '*/__pycache__/*'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Khutwa-8.2-Full-Projects
+          path: Khutwa-8.2-Full-Projects.zip
+          if-no-files-found: error
