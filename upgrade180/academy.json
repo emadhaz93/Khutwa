@@ -1,0 +1,722 @@
+{
+  "diagnostic": [
+    {
+      "level": "Pre-A1",
+      "questions": [
+        {
+          "id": "p0-0",
+          "skill": "vocab",
+          "text": "أي تحية تقال صباحًا؟",
+          "options": [
+            "Guten Morgen",
+            "Guten Abend",
+            "Auf Wiedersehen"
+          ],
+          "answer": 0,
+          "why": "Morgen تعني الصباح."
+        },
+        {
+          "id": "p0-1",
+          "skill": "grammar",
+          "text": "Ich ___ Lina.",
+          "options": [
+            "sind",
+            "bin",
+            "bist"
+          ],
+          "answer": 1,
+          "why": "sein مع ich: bin."
+        },
+        {
+          "id": "p0-2",
+          "skill": "reading",
+          "text": "Ein Schild: Heute geschlossen. ماذا يعني؟",
+          "options": [
+            "مفتوح الآن",
+            "مفتوح غدًا بالتأكيد",
+            "مغلق اليوم"
+          ],
+          "answer": 2,
+          "why": "geschlossen تعني مغلق."
+        },
+        {
+          "id": "p0-3",
+          "skill": "interaction",
+          "text": "لم تفهم كلامًا. ماذا تقول؟",
+          "options": [
+            "Wie bitte?",
+            "Gute Nacht!",
+            "Ich heiße Paul."
+          ],
+          "answer": 0,
+          "why": "طلب التكرار."
+        }
+      ]
+    },
+    {
+      "level": "A1",
+      "questions": [
+        {
+          "id": "p1-0",
+          "skill": "vocab",
+          "text": "أي كلمة تعني محطة القطار؟",
+          "options": [
+            "der Schlüssel",
+            "der Bahnhof",
+            "die Wohnung"
+          ],
+          "answer": 1,
+          "why": "Bahnhof محطة قطار."
+        },
+        {
+          "id": "p1-1",
+          "skill": "grammar",
+          "text": "Heute ___ ich Deutsch.",
+          "options": [
+            "ich lerne",
+            "lernen",
+            "lerne"
+          ],
+          "answer": 2,
+          "why": "الفعل المصرف في الموقع الثاني."
+        },
+        {
+          "id": "p1-2",
+          "skill": "reading",
+          "text": "Der Laden öffnet um neun Uhr und schließt um achtzehn Uhr. Wann öffnet er?",
+          "options": [
+            "Um neun Uhr.",
+            "Um achtzehn Uhr.",
+            "Um sechs Uhr."
+          ],
+          "answer": 0,
+          "why": "öffnen تعني يفتح."
+        },
+        {
+          "id": "p1-3",
+          "skill": "interaction",
+          "text": "اطلب كوب ماء بأدب.",
+          "options": [
+            "Ich bin Wasser.",
+            "Ein Glas Wasser, bitte.",
+            "Wasser ist gestern."
+          ],
+          "answer": 1,
+          "why": "Bitte تجعل الطلب مهذبًا."
+        }
+      ]
+    },
+    {
+      "level": "A2",
+      "questions": [
+        {
+          "id": "p2-0",
+          "skill": "vocab",
+          "text": "Was ist eine Quittung?",
+          "options": [
+            "جدول مواعيد",
+            "شهادة لغة",
+            "إيصال دفع"
+          ],
+          "answer": 2,
+          "why": "Quittung إيصال."
+        },
+        {
+          "id": "p2-1",
+          "skill": "grammar",
+          "text": "Wir sind gestern nach Berlin ___.",
+          "options": [
+            "gefahren",
+            "fahren",
+            "fährt"
+          ],
+          "answer": 0,
+          "why": "Perfekt مع sein هنا وPartizip II."
+        },
+        {
+          "id": "p2-2",
+          "skill": "reading",
+          "text": "Der Kurs beginnt nicht am Montag, sondern erst am Mittwoch. Wann beginnt er?",
+          "options": [
+            "Am Dienstag.",
+            "Am Mittwoch.",
+            "Am Montag."
+          ],
+          "answer": 1,
+          "why": "sondern تصحح الموعد."
+        },
+        {
+          "id": "p2-3",
+          "skill": "interaction",
+          "text": "اعتذر عن موعد واقترح بديلًا.",
+          "options": [
+            "Morgen war Freitag.",
+            "Ich bin ein Termin.",
+            "Leider kann ich morgen nicht. Geht es am Freitag?"
+          ],
+          "answer": 2,
+          "why": "اذكر عدم التوفر واقترح وقتًا."
+        }
+      ]
+    },
+    {
+      "level": "B1",
+      "questions": [
+        {
+          "id": "p3-0",
+          "skill": "vocab",
+          "text": "Was heißt einen Termin verschieben?",
+          "options": [
+            "تغيير الموعد إلى وقت آخر",
+            "حذف الاسم",
+            "تأكيد السعر"
+          ],
+          "answer": 0,
+          "why": "verschieben تعني يؤجل أو يغير الموعد."
+        },
+        {
+          "id": "p3-1",
+          "skill": "grammar",
+          "text": "Ich bleibe zu Hause, weil ich krank ___.",
+          "options": [
+            "sein",
+            "bin",
+            "ich bin"
+          ],
+          "answer": 1,
+          "why": "الفعل المصرف آخر التابعة."
+        },
+        {
+          "id": "p3-2",
+          "skill": "reading",
+          "text": "Mira wollte mit dem Zug fahren, doch wegen einer Störung nahm sie den Bus. Warum nahm sie den Bus?",
+          "options": [
+            "Weil sie keinen Bus fand.",
+            "Weil sie zu Hause blieb.",
+            "Wegen einer Störung."
+          ],
+          "answer": 2,
+          "why": "سبب مذكور صراحة."
+        },
+        {
+          "id": "p3-3",
+          "skill": "interaction",
+          "text": "لم تفهم تعليمات العمل كاملة. ماذا تقول؟",
+          "options": [
+            "Könnten Sie den letzten Schritt genauer erklären?",
+            "Ich habe alles verstanden, obwohl das nicht stimmt.",
+            "Ihre Aufgabe ist sinnlos."
+          ],
+          "answer": 0,
+          "why": "استيضاح دقيق ومحترم."
+        }
+      ]
+    },
+    {
+      "level": "B2",
+      "questions": [
+        {
+          "id": "p4-0",
+          "skill": "vocab",
+          "text": "Was bedeutet vorläufig in einem Bericht?",
+          "options": [
+            "مستحيل",
+            "أولي غير نهائي",
+            "نهائي ملزم"
+          ],
+          "answer": 1,
+          "why": "vorläufig يحدد حالة مؤقتة."
+        },
+        {
+          "id": "p4-1",
+          "skill": "grammar",
+          "text": "Je sorgfältiger wir prüfen, ___ geringer ist das Risiko.",
+          "options": [
+            "obwohl",
+            "damit",
+            "desto"
+          ],
+          "answer": 2,
+          "why": "je ... desto علاقة تناسب."
+        },
+        {
+          "id": "p4-2",
+          "skill": "reading",
+          "text": "Die Befragung erfasste nur Personen, die den Kurs abgeschlossen hatten. Welche Grenze hat sie?",
+          "options": [
+            "Abbrechende wurden nicht erfasst.",
+            "Niemand hat geantwortet.",
+            "Alle Lernenden waren unzufrieden."
+          ],
+          "answer": 0,
+          "why": "العينة لا تشمل المنسحبين."
+        },
+        {
+          "id": "p4-3",
+          "skill": "interaction",
+          "text": "اعترف بفائدة اقتراح مع تحفظ.",
+          "options": [
+            "Der Vorschlag muss ohne Prüfung angenommen werden.",
+            "Der Vorschlag ist zwar hilfreich, aber noch zu teuer.",
+            "Der Vorschlag ist entweder gestern oder heute."
+          ],
+          "answer": 1,
+          "why": "zwar ... aber يوازن بين الإقرار والتحفظ."
+        }
+      ]
+    },
+    {
+      "level": "C1",
+      "questions": [
+        {
+          "id": "p5-0",
+          "skill": "vocab",
+          "text": "Was bedeutet eine Annahme relativieren?",
+          "options": [
+            "إثباته دون تحفظ",
+            "حذفه آليًا",
+            "تقييد قوة افتراض أو نطاقه"
+          ],
+          "answer": 2,
+          "why": "relativieren يحد من العمومية أو القوة."
+        },
+        {
+          "id": "p5-1",
+          "skill": "grammar",
+          "text": "Die These bedarf ___ weiteren Begründung.",
+          "options": [
+            "einer",
+            "eine",
+            "einen"
+          ],
+          "answer": 0,
+          "why": "bedürfen يأخذ Genitiv."
+        },
+        {
+          "id": "p5-2",
+          "skill": "reading",
+          "text": "Der beobachtete Zusammenhang lässt offen, ob die Maßnahme den Effekt verursacht hat. Welche Aussage stimmt?",
+          "options": [
+            "Es wurde kein Zusammenhang beobachtet.",
+            "Die Kausalität ist nicht geklärt.",
+            "Die Ursache ist zweifelsfrei bewiesen."
+          ],
+          "answer": 1,
+          "why": "الارتباط لا يحسم السببية."
+        },
+        {
+          "id": "p5-3",
+          "skill": "interaction",
+          "text": "قدم خلاصة دقيقة لاتفاق غير نهائي.",
+          "options": [
+            "Die Einigung ist endgültig und ohne Bedingungen.",
+            "Niemand hat irgendeinen Vorschlag gemacht.",
+            "Vorbehaltlich der Prüfung besteht grundsätzlich Einigkeit."
+          ],
+          "answer": 2,
+          "why": "التحفظ يحافظ على الطبيعة المشروطة للاتفاق."
+        }
+      ]
+    },
+    {
+      "level": "C2",
+      "questions": [
+        {
+          "id": "p6-0",
+          "skill": "vocab",
+          "text": "Was bedeutet eine Kritik greift zu kurz?",
+          "options": [
+            "التفسير أو النقد غير كافٍ",
+            "النقد خطأ بالضرورة",
+            "النقد قصير زمنيا"
+          ],
+          "answer": 0,
+          "why": "يشير إلى قصور النطاق أو التفسير."
+        },
+        {
+          "id": "p6-1",
+          "skill": "grammar",
+          "text": "Der Einwand ist insofern berechtigt, ___ die Vergleichsgruppe fehlt.",
+          "options": [
+            "damit",
+            "als",
+            "denn"
+          ],
+          "answer": 1,
+          "why": "insofern ... als تحدد وجه صحة الاعتراض."
+        },
+        {
+          "id": "p6-2",
+          "skill": "reading",
+          "text": "Dass die Gegenposition nicht widerlegt wurde, begründet für sich genommen noch nicht ihre Richtigkeit. Was folgt?",
+          "options": [
+            "Die Gegenposition ist bewiesen.",
+            "Die Gegenposition ist zwingend falsch.",
+            "Fehlende Widerlegung ist kein Beweis der Richtigkeit."
+          ],
+          "answer": 2,
+          "why": "عدم الدحض وحده لا يثبت الصحة."
+        },
+        {
+          "id": "p6-3",
+          "skill": "interaction",
+          "text": "أعد صياغة اعتراض مع الحفاظ على حدوده.",
+          "options": [
+            "Der Einwand betrifft die Reichweite der Schlussfolgerung, nicht zwingend deren gesamten Inhalt.",
+            "Der Einwand widerlegt jede mögliche Aussage.",
+            "Es gibt überhaupt keinen Einwand."
+          ],
+          "answer": 0,
+          "why": "التمييز بين نطاق الاعتراض والحجة كلها."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "level": "Pre-A1",
+      "title": "البدء بالتواصل",
+      "goal": "تحية وتعريف وطلب توضيح",
+      "questions": [
+        {
+          "id": "m0-0",
+          "skill": "grammar",
+          "text": "Ich ___ Omar.",
+          "options": [
+            "heißen",
+            "heiße",
+            "heißt"
+          ],
+          "answer": 1,
+          "why": "ich heiße."
+        },
+        {
+          "id": "m0-1",
+          "skill": "reading",
+          "text": "Wo ist das Hotel?",
+          "options": [
+            "كم الفندق؟",
+            "ما اسمك؟",
+            "أين الفندق؟"
+          ],
+          "answer": 2,
+          "why": "Wo للمكان."
+        },
+        {
+          "id": "m0-2",
+          "skill": "interaction",
+          "text": "اطلب الكلام ببطء.",
+          "options": [
+            "Sprechen Sie bitte langsam.",
+            "Ich spreche gestern.",
+            "Du bist langsam."
+          ],
+          "answer": 0,
+          "why": "طلب رسمي مهذب."
+        }
+      ]
+    },
+    {
+      "level": "A1",
+      "title": "الحياة اليومية",
+      "goal": "الأسماء، الوقت والجمل البسيطة",
+      "questions": [
+        {
+          "id": "m1-0",
+          "skill": "grammar",
+          "text": "Ich habe ___ Auto.",
+          "options": [
+            "keine",
+            "keinen",
+            "kein"
+          ],
+          "answer": 2,
+          "why": "Auto محايد."
+        },
+        {
+          "id": "m1-1",
+          "skill": "reading",
+          "text": "Die Bibliothek ist samstags von zehn bis zwölf Uhr geöffnet. Wie lange?",
+          "options": [
+            "Zwei Stunden.",
+            "Eine Stunde.",
+            "Drei Stunden."
+          ],
+          "answer": 0,
+          "why": "من 10 إلى 12 ساعتان."
+        },
+        {
+          "id": "m1-2",
+          "skill": "interaction",
+          "text": "اسأل عن السعر.",
+          "options": [
+            "Wer ist gestern?",
+            "Wie viel kostet das?",
+            "Wo wohnt das?"
+          ],
+          "answer": 1,
+          "why": "Wie viel kostet للسعر."
+        }
+      ]
+    },
+    {
+      "level": "A2",
+      "title": "المواعيد والطلبات",
+      "goal": "الماضي والاستفسارات والرسائل",
+      "questions": [
+        {
+          "id": "m2-0",
+          "skill": "grammar",
+          "text": "Könnten Sie sagen, wann der Kurs ___?",
+          "options": [
+            "beginnt",
+            "beginnen",
+            "beginnt er"
+          ],
+          "answer": 0,
+          "why": "الفعل في نهاية السؤال التابع."
+        },
+        {
+          "id": "m2-1",
+          "skill": "reading",
+          "text": "Der Termin fällt aus. Sie erhalten morgen einen neuen Vorschlag.",
+          "options": [
+            "البديل أُرسل أمس",
+            "الموعد ملغى وسيُقترح بديل غدًا",
+            "الموعد مؤكد غدًا"
+          ],
+          "answer": 1,
+          "why": "ausfallen = يُلغى."
+        },
+        {
+          "id": "m2-2",
+          "skill": "interaction",
+          "text": "اطلب استبدال سلعة.",
+          "options": [
+            "Ich tausche gestern das.",
+            "Der Umtausch bin ich.",
+            "Ich würde das gern umtauschen."
+          ],
+          "answer": 2,
+          "why": "würde gern + مصدر."
+        }
+      ]
+    },
+    {
+      "level": "B1",
+      "title": "التواصل في العمل",
+      "goal": "شرح الأسباب والاقتراحات",
+      "questions": [
+        {
+          "id": "m3-0",
+          "skill": "grammar",
+          "text": "Obwohl es spät ist, ___ wir weiter.",
+          "options": [
+            "arbeitet",
+            "arbeiten",
+            "wir arbeiten"
+          ],
+          "answer": 1,
+          "why": "فعل الرئيسية مباشرة بعد التابعة."
+        },
+        {
+          "id": "m3-1",
+          "skill": "reading",
+          "text": "Die Unterlagen fehlen noch, deshalb kann die Sitzung nicht vorbereitet werden. Warum?",
+          "options": [
+            "Weil die Sitzung beendet ist.",
+            "Weil alle im Urlaub sind.",
+            "Weil die Unterlagen fehlen."
+          ],
+          "answer": 2,
+          "why": "deshalb تربط النتيجة بالسبب."
+        },
+        {
+          "id": "m3-2",
+          "skill": "interaction",
+          "text": "اقترح توزيع العمل مجددًا.",
+          "options": [
+            "Wir könnten die Aufgaben neu verteilen.",
+            "Ich habe keine Aufgaben und keine Idee.",
+            "Alle müssen ohne Rückfrage zustimmen."
+          ],
+          "answer": 0,
+          "why": "اقتراح عملي باستخدام könnten."
+        }
+      ]
+    },
+    {
+      "level": "B2",
+      "title": "التفاوض والكتابة الرسمية",
+      "goal": "الشروط والبدائل",
+      "questions": [
+        {
+          "id": "m4-0",
+          "skill": "grammar",
+          "text": "Falls die Lieferung später ___, informieren wir das Team.",
+          "options": [
+            "trifft ein",
+            "eintreffen",
+            "eintrifft"
+          ],
+          "answer": 2,
+          "why": "الفعل المنفصل يتصل في التابعة."
+        },
+        {
+          "id": "m4-1",
+          "skill": "reading",
+          "text": "Die Zustimmung gilt nur, wenn die Kosten nicht steigen.",
+          "options": [
+            "الموافقة مشروطة بعدم ارتفاع التكاليف",
+            "الموافقة مطلقة",
+            "ارتفاع التكاليف مؤكد"
+          ],
+          "answer": 0,
+          "why": "nur wenn شرط."
+        },
+        {
+          "id": "m4-2",
+          "skill": "interaction",
+          "text": "اقترح بديلًا دون التزام.",
+          "options": [
+            "Es gibt sicher keinen anderen Weg.",
+            "Eine andere Lösung käme ebenfalls infrage.",
+            "Jede Lösung ist bereits beschlossen."
+          ],
+          "answer": 1,
+          "why": "käme infrage احتمال."
+        }
+      ]
+    },
+    {
+      "level": "C1",
+      "title": "التحليل والتلخيص",
+      "goal": "الأدلة والتحفظات",
+      "questions": [
+        {
+          "id": "m5-0",
+          "skill": "grammar",
+          "text": "Sie erklärte, die Ergebnisse ___ noch nicht endgültig.",
+          "options": [
+            "seien",
+            "sind gestern",
+            "sein"
+          ],
+          "answer": 0,
+          "why": "Konjunktiv I للجمع seien."
+        },
+        {
+          "id": "m5-1",
+          "skill": "reading",
+          "text": "Die Zahl der Teilnehmenden stieg; die langfristige Wirkung wurde jedoch nicht erfasst.",
+          "options": [
+            "انخفض عدد المشاركين",
+            "الأثر طويل الأمد لم يُقَس",
+            "ثبت الأثر طويل الأمد"
+          ],
+          "answer": 1,
+          "why": "jedoch يقدم قيدًا."
+        },
+        {
+          "id": "m5-2",
+          "skill": "interaction",
+          "text": "اعرض دليلًا أوليًا دون جزم.",
+          "options": [
+            "Die Befunde beweisen ausnahmslos alles.",
+            "Eine Prüfung ist für immer unmöglich.",
+            "Die Befunde legen eine weitere Prüfung nahe."
+          ],
+          "answer": 2,
+          "why": "nahelegen يعبّر عن ترجيح."
+        }
+      ]
+    },
+    {
+      "level": "C2",
+      "title": "النقد والوساطة",
+      "goal": "دقة الحجة وحدود الاستنتاج",
+      "questions": [
+        {
+          "id": "m6-0",
+          "skill": "grammar",
+          "text": "Unbeschadet ___ Einwands bleibt die Frage offen.",
+          "options": [
+            "diesem",
+            "dieses",
+            "diesen"
+          ],
+          "answer": 1,
+          "why": "unbeschadet مع Genitiv."
+        },
+        {
+          "id": "m6-1",
+          "skill": "reading",
+          "text": "Die Formulierung erweckt einen Eindruck, ohne dass dieser ausdrücklich beabsichtigt sein muss.",
+          "options": [
+            "النية مؤكدة من الأثر",
+            "لا يمكن لأي عبارة أن تؤثر",
+            "الأثر المحتمل لا يثبت النية"
+          ],
+          "answer": 2,
+          "why": "التمييز بين المقصد والأثر."
+        },
+        {
+          "id": "m6-2",
+          "skill": "interaction",
+          "text": "أقر بجانب من الاعتراض مع الحفاظ على الحجة.",
+          "options": [
+            "Der Einwand ist in diesem Punkt berechtigt, widerlegt die These jedoch nicht insgesamt.",
+            "Jeder Einwand ist zwangsläufig falsch.",
+            "Die These ist vollständig bewiesen, weil niemand antwortet."
+          ],
+          "answer": 0,
+          "why": "تقييد نطاق الإقرار."
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "level": "A1",
+      "title": "وساطة يومية",
+      "de": "Das Geschäft ist heute geschlossen. Es öffnet morgen um neun Uhr.",
+      "task": "اشرح لصديق بالعربية أن المتجر مغلق اليوم ومتى يفتح غدًا.",
+      "example": "المتجر مغلق اليوم، ويفتح غدًا الساعة التاسعة."
+    },
+    {
+      "level": "A2",
+      "title": "نقل موعد",
+      "de": "Der Termin wurde auf Donnerstag um elf Uhr verschoben. Bitte bringen Sie das Formular mit.",
+      "task": "أرسل رسالة عربية واضحة تذكر الموعد الجديد وما يجب إحضاره.",
+      "example": "تغير الموعد إلى الخميس الساعة الحادية عشرة، ويرجى إحضار الاستمارة."
+    },
+    {
+      "level": "B1",
+      "title": "تلخيص تعليمات",
+      "de": "Bitte schicken Sie die Unterlagen bis Freitag. Wenn etwas fehlt, melden Sie sich vor Ablauf der Frist.",
+      "task": "اشرح التعليمات بالعربية دون تغيير الموعد أو الشرط.",
+      "example": "أرسل الوثائق حتى الجمعة، وإذا نقص شيء تواصل قبل انتهاء المهلة."
+    },
+    {
+      "level": "B2",
+      "title": "شرح تحفظ",
+      "de": "Wir stimmen dem Vorschlag grundsätzlich zu, sofern die zusätzlichen Kosten vorher geklärt werden.",
+      "task": "انقل الموقف بالعربية مع الحفاظ على الشرط.",
+      "example": "نوافق مبدئيًا على الاقتراح بشرط توضيح التكاليف الإضافية مسبقًا."
+    },
+    {
+      "level": "C1",
+      "title": "تلخيص دراسة",
+      "de": "Die Studie zeigt einen Zusammenhang. Aufgrund der kleinen Stichprobe lassen sich jedoch keine allgemeinen Aussagen ableiten.",
+      "task": "لخص النتيجة والقيد بالعربية دون ادعاء السببية.",
+      "example": "تشير الدراسة إلى ارتباط، لكن صغر العينة يمنع تعميم النتائج."
+    },
+    {
+      "level": "C2",
+      "title": "وساطة حجاجية",
+      "de": "Der Einwand betrifft weniger die These selbst als vielmehr die Reichweite der daraus gezogenen Schlussfolgerungen.",
+      "task": "اشرح الفرق بين الاعتراض على الأطروحة والاعتراض على نطاق النتائج.",
+      "example": "يركز الاعتراض على مدى الاستنتاجات المستخلصة من الأطروحة أكثر من اعتراضه على الأطروحة نفسها."
+    }
+  ]
+}
