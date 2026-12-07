@@ -30,8 +30,8 @@ final class Aurora {
             c.save();c.translate(b.left,b.top);
             boolean top=mode.equals("home")||mode.equals("study-tools");
             int[] base=dark?new int[]{0xff071d36,0xff132d47,0xff20344d}:top?new int[]{0xff082b50,0xff175568,0xffd9deeb,0xfff8f3f0,0xffeceaf6}:mode.equals("study-path")?new int[]{0xff89cce1,0xffcbe5ed,0xfff1f1f5,0xfff4edf0}:new int[]{0xffe0eaf5,0xfffaf6f1,0xffe9e8f3};
-            float[] stops=dark?null:top?new float[]{0f,.24f,.46f,.70f,1f}:mode.equals("study-path")?new float[]{0f,.19f,.40f,1f}:null;
-            p.setShader(new LinearGradient(0,0,w*.38f,h,base,stops,Shader.TileMode.CLAMP));c.drawRect(0,0,w,h,p);p.setShader(null);
+            float[] stops=dark?null:top?new float[]{0f,.30f,.47f,.70f,1f}:mode.equals("study-path")?new float[]{0f,.19f,.40f,1f}:null;
+            p.setAlpha(255);p.setShader(new LinearGradient(0,0,w*.38f,h,base,stops,Shader.TileMode.CLAMP));c.drawRect(0,0,w,h,p);p.setShader(null);
             glow(c,w*.15f,h*.20f,w*.68f,top?0x505cc4df:0x65ffffff);
             glow(c,w*.92f,h*.53f,w*.75f,0x50ffc99d);
             glow(c,w*.12f,h*.85f,w*.72f,0x549a9fe0);
@@ -39,7 +39,7 @@ final class Aurora {
                 Path bottom=new Path();bottom.moveTo(0,h*.37f);bottom.cubicTo(w*.25f,h*.25f,w*.75f,h*.48f,w,h*.30f);bottom.lineTo(w,h*.51f);bottom.cubicTo(w*.58f,h*.62f,w*.3f,h*.38f,0,h*.55f);bottom.close();p.setColor(0x17ffffff);c.drawPath(bottom,p);}
             c.restore();
         }
-        void glow(Canvas c,float x,float y,float radius,int col){p.setShader(new RadialGradient(x,y,Math.max(1,radius),new int[]{col,0},null,Shader.TileMode.CLAMP));c.drawCircle(x,y,radius,p);p.setShader(null);}
+        void glow(Canvas c,float x,float y,float radius,int col){p.setAlpha(255);p.setShader(new RadialGradient(x,y,Math.max(1,radius),new int[]{col,0},null,Shader.TileMode.CLAMP));c.drawCircle(x,y,radius,p);p.setShader(null);}
         @Override public void setAlpha(int alpha){p.setAlpha(alpha);}
         @Override public void setColorFilter(ColorFilter filter){p.setColorFilter(filter);}
         @Override public int getOpacity(){return PixelFormat.TRANSLUCENT;}
