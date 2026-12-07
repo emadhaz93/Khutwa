@@ -1,0 +1,434 @@
+[
+  {
+    "id": "lesson-43",
+    "kind": "lesson",
+    "level": "A1",
+    "title": "في المنزل: وصف الغرف",
+    "subtitle": "Meine Wohnung beschreiben",
+    "explain": "يأتي الفعل المصرف في الموقع الثاني في الجملة الخبرية. للتعبير عن وجود شيء نستخدم es gibt مع Akkusativ. مع المكان الثابت بعد in أو an نستعمل Dativ. احفظ كل اسم مع أداته وجمعه.",
+    "pairs": [
+      [
+        "In meiner Wohnung gibt es zwei Zimmer.",
+        "في شقتي غرفتان."
+      ],
+      [
+        "Der Tisch steht in der Küche.",
+        "الطاولة في المطبخ."
+      ],
+      [
+        "Ich brauche einen neuen Stuhl.",
+        "أحتاج كرسيًا جديدًا."
+      ]
+    ],
+    "words": [
+      [
+        "das Zimmer",
+        "الغرفة"
+      ],
+      [
+        "die Küche",
+        "المطبخ"
+      ],
+      [
+        "der Stuhl",
+        "الكرسي"
+      ],
+      [
+        "die Wohnung",
+        "الشقة"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Es gibt ___ Tisch.",
+        "options": [
+          "einen",
+          "ein",
+          "einem"
+        ],
+        "answer": 0,
+        "why": "es gibt يأخذ Akkusativ."
+      },
+      {
+        "text": "Der Tisch steht in ___ Küche.",
+        "options": [
+          "den",
+          "der",
+          "die"
+        ],
+        "answer": 1,
+        "why": "المكان ثابت: Dativ."
+      },
+      {
+        "text": "In meiner Wohnung ___ es zwei Zimmer.",
+        "options": [
+          "geben",
+          "es gibt",
+          "gibt"
+        ],
+        "answer": 2,
+        "why": "الفعل في الموقع الثاني."
+      }
+    ]
+  },
+  {
+    "id": "lesson-44",
+    "kind": "lesson",
+    "level": "A2",
+    "title": "المكالمة: الاستفسار عن دورة",
+    "subtitle": "Telefonisch nach einem Kurs fragen",
+    "explain": "ابدأ بتحية وسبب الاتصال، ثم استوضح التفاصيل وأعد ذكرها للتأكد. في السؤال غير المباشر مع wann أو ob يقع الفعل المصرف في النهاية. Auf Wiederhören تحية وداع هاتفية، خلافًا لـ Auf Wiedersehen في اللقاء المباشر عادة.",
+    "pairs": [
+      [
+        "Ich rufe wegen des Deutschkurses an.",
+        "أتصل بخصوص دورة الألمانية."
+      ],
+      [
+        "Könnten Sie mir sagen, wann der Kurs beginnt?",
+        "هل يمكنكم إخباري متى تبدأ الدورة؟"
+      ],
+      [
+        "Habe ich richtig verstanden, dass der Kurs montags stattfindet?",
+        "هل فهمت صحيحًا أن الدورة تقام أيام الاثنين؟"
+      ]
+    ],
+    "words": [
+      [
+        "anrufen",
+        "يتصل"
+      ],
+      [
+        "stattfinden",
+        "يقام"
+      ],
+      [
+        "der Deutschkurs",
+        "دورة الألمانية"
+      ],
+      [
+        "der Beginn",
+        "البداية"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Wann der Kurs ___ ...",
+        "options": [
+          "beginnt er",
+          "beginnt",
+          "beginnen"
+        ],
+        "answer": 1,
+        "why": "الفعل في نهاية السؤال التابع."
+      },
+      {
+        "text": "Auf Wiederhören تستخدم غالبًا عند",
+        "options": [
+          "طلب وجبة",
+          "التعريف باسم شخص",
+          "إنهاء مكالمة"
+        ],
+        "answer": 2,
+        "why": "وداع هاتفي."
+      },
+      {
+        "text": "Ich rufe wegen des Kurses ___.",
+        "options": [
+          "an",
+          "aus",
+          "zu"
+        ],
+        "answer": 0,
+        "why": "anrufen فعل منفصل."
+      }
+    ]
+  },
+  {
+    "id": "lesson-45",
+    "kind": "lesson",
+    "level": "B1",
+    "title": "طلب المساعدة في السكن",
+    "subtitle": "Hilfe in der Wohnung anfragen",
+    "explain": "اشرح المشكلة بصورة محددة دون افتراض سببها، ثم اطلب إجراءً مناسبًا. مع seit نذكر مدة مستمرة غالبًا بالمضارع. مع sobald نحدد بداية حدث مرتبط بحدث آخر؛ الفعل المصرف في نهاية الجملة التابعة.",
+    "pairs": [
+      [
+        "Seit gestern funktioniert das Licht im Flur nicht.",
+        "منذ أمس لا تعمل الإضاءة في الممر."
+      ],
+      [
+        "Könnten Sie jemanden vorbeischicken?",
+        "هل يمكنكم إرسال أحد للمساعدة؟"
+      ],
+      [
+        "Ich bin erreichbar, sobald ich zu Hause bin.",
+        "سأكون متاحًا بمجرد أن أعود إلى البيت."
+      ]
+    ],
+    "words": [
+      [
+        "der Flur",
+        "الممر"
+      ],
+      [
+        "vorbeischicken",
+        "يرسل شخصًا إلى المكان"
+      ],
+      [
+        "erreichbar",
+        "يمكن التواصل معه"
+      ],
+      [
+        "sobald",
+        "بمجرد أن"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Seit gestern ___ das Licht nicht.",
+        "options": [
+          "funktionierte gestern",
+          "funktionieren",
+          "funktioniert"
+        ],
+        "answer": 2,
+        "why": "المشكلة مستمرة في المضارع."
+      },
+      {
+        "text": "Sobald ich zu Hause ___ ...",
+        "options": [
+          "bin",
+          "ich bin",
+          "sein"
+        ],
+        "answer": 0,
+        "why": "الفعل في نهاية التابعة."
+      },
+      {
+        "text": "Könnten Sie jemanden vorbeischicken? هو",
+        "options": [
+          "وعد قطعي",
+          "طلب مهذب",
+          "اتهام"
+        ],
+        "answer": 1,
+        "why": "Konjunktiv II يخفف الطلب."
+      }
+    ]
+  },
+  {
+    "id": "lesson-46",
+    "kind": "lesson",
+    "level": "B2",
+    "title": "توضيح سوء الفهم",
+    "subtitle": "Ein Missverständnis klären",
+    "explain": "ابدأ بإعادة صياغة ما فهمته، ثم وضح الفارق بين قصدك وما استنتجه الطرف الآخر. عبارة es ging mir darum, ... zu توضح الغرض، لا النتيجة بالضرورة. استخدم zwar ... jedoch لتوازن بين جانب مقبول وتحفظ.",
+    "pairs": [
+      [
+        "Ich hatte Ihre Nachricht so verstanden, dass der Termin bestätigt sei.",
+        "فهمت رسالتكم على أن الموعد مؤكد."
+      ],
+      [
+        "Mir ging es lediglich darum, den Zeitrahmen zu klären.",
+        "كنت أقصد فقط توضيح الإطار الزمني."
+      ],
+      [
+        "Der Vorschlag ist zwar hilfreich, jedoch noch nicht vollständig abgestimmt.",
+        "الاقتراح مفيد، لكنه لم يُنسق بالكامل بعد."
+      ]
+    ],
+    "words": [
+      [
+        "das Missverständnis",
+        "سوء الفهم"
+      ],
+      [
+        "der Zeitrahmen",
+        "الإطار الزمني"
+      ],
+      [
+        "abstimmen",
+        "ينسق"
+      ],
+      [
+        "lediglich",
+        "فقط"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Lediglich تعني",
+        "options": [
+          "فقط",
+          "بالضرورة",
+          "أمس"
+        ],
+        "answer": 0,
+        "why": "تحد من نطاق العبارة."
+      },
+      {
+        "text": "Zwar ... jedoch تربط",
+        "options": [
+          "أسماء علم",
+          "اعترافًا وتحفظًا",
+          "تاريخين"
+        ],
+        "answer": 1,
+        "why": "تعرض جانبًا إيجابيًا ثم قيدًا."
+      },
+      {
+        "text": "Mir ging es darum ... توضح",
+        "options": [
+          "لون الشيء",
+          "عدد الأشخاص",
+          "الهدف"
+        ],
+        "answer": 2,
+        "why": "توضح القصد."
+      }
+    ]
+  },
+  {
+    "id": "lesson-47",
+    "kind": "lesson",
+    "level": "C1",
+    "title": "تلخيص محادثة مهنية",
+    "subtitle": "Ein Gespräch präzise zusammenfassen",
+    "explain": "في التلخيص ميّز بين القرارات والاقتراحات والأسئلة المفتوحة. استخدم festhalten, dass لتوثيق ما اتُّفق عليه. تتيح vorbehaltlich صياغة تحفظ مرتبط بتحقق شرط. لا تحوّل احتمالًا إلى قرار نهائي.",
+    "pairs": [
+      [
+        "Als Zwischenergebnis lässt sich festhalten, dass beide Seiten weitere Informationen benötigen.",
+        "يمكن تسجيل نتيجة مرحلية مفادها أن الطرفين يحتاجان معلومات إضافية."
+      ],
+      [
+        "Die Zustimmung gilt vorbehaltlich der abschließenden Prüfung.",
+        "الموافقة مشروطة بالمراجعة النهائية."
+      ],
+      [
+        "Offen blieb, wer die zusätzlichen Aufgaben übernehmen würde.",
+        "بقي سؤال من سيتولى المهام الإضافية مفتوحًا."
+      ]
+    ],
+    "words": [
+      [
+        "das Zwischenergebnis",
+        "النتيجة المرحلية"
+      ],
+      [
+        "vorbehaltlich",
+        "مع التحفظ أو بشرط"
+      ],
+      [
+        "festhalten",
+        "يسجل"
+      ],
+      [
+        "übernehmen",
+        "يتولى"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Vorbehaltlich der Prüfung bedeutet",
+        "options": [
+          "nach einer endgültigen Ablehnung",
+          "unter dem Vorbehalt der Prüfung",
+          "ohne jede Prüfung"
+        ],
+        "answer": 1,
+        "why": "الموافقة ليست مطلقة."
+      },
+      {
+        "text": "Offen blieb ... يشير إلى",
+        "options": [
+          "اتفاق مكتمل",
+          "خطأ إملائي",
+          "سؤال لم يحسم"
+        ],
+        "answer": 2,
+        "why": "يدل على أمر مفتوح."
+      },
+      {
+        "text": "Zwischenergebnis bedeutet",
+        "options": [
+          "vorläufiger Stand",
+          "endgültige Garantie",
+          "persönlicher Angriff"
+        ],
+        "answer": 0,
+        "why": "نتيجة مرحلية."
+      }
+    ]
+  },
+  {
+    "id": "lesson-48",
+    "kind": "lesson",
+    "level": "C2",
+    "title": "التمييز بين المقصد والأثر",
+    "subtitle": "Absicht und Wirkung unterscheiden",
+    "explain": "في النقد الحجاجي لا تساوِ بين قصد المتكلم والأثر المحتمل لعبارته. تستخدم unbeschadet للدلالة على عدم المساس باعتبار قائم، وungeachtet لتقديم نتيجة رغم اعتبار آخر. قد يتطلب وصف الأثر صياغة احتمالية بدل الجزم بالنوايا.",
+    "pairs": [
+      [
+        "Ungeachtet der erklärten Absicht kann die Formulierung missverständlich wirken.",
+        "بصرف النظر عن القصد المعلن قد توحي الصياغة بفهم خاطئ."
+      ],
+      [
+        "Unbeschadet dieses Einwands bleibt die Grundfrage bestehen.",
+        "دون المساس بهذا الاعتراض تبقى المسألة الأساسية قائمة."
+      ],
+      [
+        "Aus der Wirkung allein lässt sich nicht zwingend auf die Absicht schließen.",
+        "لا يمكن استنتاج القصد بالضرورة من الأثر وحده."
+      ]
+    ],
+    "words": [
+      [
+        "ungeachtet",
+        "بصرف النظر عن"
+      ],
+      [
+        "unbeschadet",
+        "دون المساس بـ"
+      ],
+      [
+        "die Wirkung",
+        "الأثر"
+      ],
+      [
+        "schließen auf",
+        "يستنتج"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Aus der Wirkung allein ... bedeutet",
+        "options": [
+          "القصد معروف دائمًا",
+          "الأثر لا وجود له",
+          "الأثر وحده لا يثبت القصد"
+        ],
+        "answer": 2,
+        "why": "العبارة تقيد الاستنتاج."
+      },
+      {
+        "text": "Unbeschadet dieses Einwands ...",
+        "options": [
+          "der Einwand bleibt berücksichtigt",
+          "der Einwand ist verschwunden",
+          "der Einwand ist bewiesen"
+        ],
+        "answer": 0,
+        "why": "لا يلغي الاعتراض."
+      },
+      {
+        "text": "Kann missverständlich wirken تعبر عن",
+        "options": [
+          "غياب كل أثر",
+          "احتمال سوء الفهم",
+          "يقين نية سيئة"
+        ],
+        "answer": 1,
+        "why": "kann تشير إلى الإمكان."
+      }
+    ]
+  }
+]
