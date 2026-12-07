@@ -96,7 +96,8 @@ with manifest.open('a',encoding='utf-8',newline='') as f:
 with manifest.open(encoding='utf-8',newline='') as f:assert list(csv.DictReader(f))==old+new
 assert len(new)==2
 patch(root/'Tests/audio_licenses.py',[('assert len(entries)==len(rows)==99','assert len(entries)==len(rows)==101')])
-allowed={'Android/app/src/main/java/app/khutwa/deutsch/lernen/'+n for n in ['MainActivity.java','PremiumMedia.java','SpeakActivity.java','PhoneActivity.java','LongAudioActivity.java','Academy.java']}|{'Android/app/src/main/AndroidManifest.xml','Android/app/build.gradle','Shared/data/legal/audio-manifest.csv','Tests/audio_licenses.py'}
+patch(root/'Tests/check.py',[('assert not list(D.rglob("*.wav")) and not list(D.rglob("*.ogg"))','assert not list(D.rglob("*.wav")) and {p.relative_to(D).as_posix() for p in D.rglob("*.ogg")}=={"audiobooks222/rotkaeppchen.ogg","audiobooks222/haewelmann.ogg"}'),('99 human MP3 files and 25 device speech references; no bundled original WAV/OGG sources.','99 human MP3 files, two verified CC0 OGG audiobooks and 25 device speech references; no unlisted WAV/OGG sources.')])
+allowed={'Android/app/src/main/java/app/khutwa/deutsch/lernen/'+n for n in ['MainActivity.java','PremiumMedia.java','SpeakActivity.java','PhoneActivity.java','LongAudioActivity.java','Academy.java']}|{'Android/app/src/main/AndroidManifest.xml','Android/app/build.gradle','Shared/data/legal/audio-manifest.csv','Tests/audio_licenses.py','Tests/check.py'}
 for path,h in before.items():
  f=root/path;assert f.is_file(),path
  if path not in allowed:assert hashlib.sha256(f.read_bytes()).hexdigest()==h,path
