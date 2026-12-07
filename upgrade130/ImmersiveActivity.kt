@@ -82,7 +82,7 @@ class ImmersiveActivity : ComponentActivity(){
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr){Text(text,style=MaterialTheme.typography.titleMedium,modifier=Modifier.fillMaxWidth())}
     }
     @Composable private fun Immersion(){
-        var page by rememberSaveable{mutableStateOf("home")}
+        var page by rememberSaveable{mutableStateOf(if(intent.getBooleanExtra("cards",false))"cards" else "home")}
         var chosen by rememberSaveable{mutableStateOf("")}
         var node by rememberSaveable{mutableStateOf("start")}
         var feedback by rememberSaveable{mutableStateOf("")}
@@ -106,10 +106,14 @@ class ImmersiveActivity : ComponentActivity(){
         var revealCard by rememberSaveable{mutableStateOf("")}
         val dialogues=remember{rows("dialogues")};val tasks=remember{rows("sentences")}
         val families=remember{rows("families")};val culture=remember{rows("culture")};val prompts=remember{rows("prompts")}
+        val searchTerm=normalize(query)
+        val hits=remember(index,searchTerm){if(searchTerm.length<2)emptyList() else index.orEmpty().filter{r->searchTerm.split(Regex("\\s+")).all{r.index.contains(it)}}}
+        val savedCards=remember(revision,page){if(page=="cards")prefs.all.keys.filter{it.startsWith("i13card/")}.sorted().mapNotNull{k->try{Pair(k,JSONObject(get(k)))}catch(e:Exception){null}} else emptyList()}
+        val dates=remember(revision,page){if(page=="journal")prefs.all.keys.filter{it.startsWith("i13journal/")&&get(it).isNotBlank()}.map{it.substringAfter("/")}.sortedDescending() else emptyList()}
         val go:(String)->Unit={p->page=p;message=""}
         val back:()->Unit={if(page=="home")finish()else if(page=="dialogue")go("dialogues")else go("home")}
         BackHandler{back()}
-        LaunchedEffect(page){if(page=="search"&&index==null){try{index=loadSearch()}catch(e:Exception){searchError=true}}}
+        LaunchedEffect(page){if(page=="search"&&index==null){try{index=loadSearch()}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){searchError=true}}}
         Surface(Modifier.fillMaxSize(),color=MaterialTheme.colorScheme.background){
             Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal=14.dp)){
                 Row(Modifier.fillMaxWidth().padding(vertical=8.dp),verticalAlignment=Alignment.CenterVertically){
@@ -173,7 +177,7 @@ class ImmersiveActivity : ComponentActivity(){
                             "sentences"->{
                                 val i=sentence.coerceIn(tasks.indices);val t=tasks[i]
                                 val words=t.getString("de").split(" ")
-                                val order=remember(i){words.indices.shuffled(java.util.Random((i+127).toLong()))}
+                                val order=words.indices.shuffled(java.util.Random((i+127).toLong()))
                                 val selectedIndices=selected.split(",").mapNotNull{it.toIntOrNull()}.filter{it in words.indices}.distinct()
                                 val answer=selectedIndices.map{words[it]}.joinToString(" ")
                                 item{Panel("مصنع الجمل · "+t.getString("level")){
@@ -208,7 +212,6 @@ class ImmersiveActivity : ComponentActivity(){
                                 }}
                             }
                             "journal"->{
-                                val dates=remember(revision){prefs.all.keys.filter{it.startsWith("i13journal/")&&get(it).isNotBlank()}.map{it.substringAfter("/")}.sortedDescending()}
                                 item{Panel("مذكراتي بالألمانية"){
                                     Text("تاريخ: "+journalDate)
                                     Text("مسودة محلية خاصة. لا تكتب معلومات سرية؛ لا توجد مزامنة لهذه اليوميات.")
@@ -249,8 +252,7 @@ class ImmersiveActivity : ComponentActivity(){
                                 item{Link("افتح المصحح المحلي"){route("intelligent-writing")}}
                             }
                             "search"->{
-                                val all=index;val q=normalize(query)
-                                val hits=remember(all,q){if(q.length<2)emptyList() else all.orEmpty().filter{r->q.split(Regex("\\s+")).all{r.index.contains(it)}}}
+                                val all=index;val q=searchTerm
                                 item{Panel("البحث الشامل"){
                                     OutlinedTextField(value=query,onValueChange={query=it.take(100);searchPage=0},label={Text("كلمة عربية أو ألمانية")},modifier=Modifier.fillMaxWidth(),singleLine=true)
                                     Text(if(searchError)"تعذر تحميل الفهرس." else if(all==null)"جاري إعداد الفهرس المحلي…" else if(q.length<2)"اكتب حرفين على الأقل. الفهرس: "+all.size+" مدخلًا." else "النتائج: "+hits.size)
@@ -259,7 +261,7 @@ class ImmersiveActivity : ComponentActivity(){
                                 if(hits.isNotEmpty())item{Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){OutlinedButton({searchPage--},enabled=searchPage>0){Text("السابق")};Button({searchPage++},enabled=(searchPage+1)*20<hits.size){Text("التالي")}}}
                             }
                             "cards"->{
-                                val saved=remember(revision){prefs.all.keys.filter{it.startsWith("i13card/")}.sorted().mapNotNull{k->try{Pair(k,JSONObject(get(k)))}catch(e:Exception){null}}}
+                                val saved=savedCards
                                 item{Panel("بطاقاتي الشخصية"){
                                     Text("أضف عبارة أو احفظ النص المترجم من الكاميرا. المراجعة محلية؛ تحقق من دقة الترجمة.")
                                     OutlinedTextField(cardGerman,{cardGerman=it.take(4000)},Modifier.fillMaxWidth(),label={Text("Deutsch")})
@@ -283,7 +285,6 @@ class ImmersiveActivity : ComponentActivity(){
         if(confirmDelete)AlertDialog(onDismissRequest={confirmDelete=false},title={Text("حذف يومية "+journalDate+"؟")},text={Text("سيحذف النص المحفوظ لهذا التاريخ من الهاتف.")},confirmButton={TextButton({prefs.edit().remove("i13journal/"+journalDate).apply();draft="";confirmDelete=false;journalChecked=false;revision++}){Text("حذف")}},dismissButton={TextButton({confirmDelete=false}){Text("إلغاء")}})
     }
     private fun saveCard(de:String,ar:String){
-        val id=java.security.MessageDigest.getInstance("SHA-256").digest(de.trim().toByteArray(Charsets.UTF_8)).joinToString(""){ "%02x".format(it.toInt() and 255) }
-        put("i13card/"+id,JSONObject().put("de",de.take(4000)).put("ar",ar.take(4000)).toString())
+        ImmersionCards.save(prefs,de,ar)
     }
 }
