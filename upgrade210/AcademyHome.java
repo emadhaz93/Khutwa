@@ -108,9 +108,7 @@ final class AcademyHome {
         LinearLayout top=a.stack(0);top.setGravity(Gravity.CENTER_VERTICAL);LinearLayout copy=a.stack(1);
         line(copy,"مسار تعلّمي الألمانية",21,pale(),true,0);line(copy,"من الصفر إلى الاحتراف",12,muted(),false,2);a.share(top,copy);
         top.addView(action(a.level+" ▾","go:levels",false),new LinearLayout.LayoutParams(a.dp(66),-2));a.add(a.body,top,0);
-        try{
-            ImageView scene=a.picture("art/hero.webp",160);scene.setBackground(Aurora.gradient(a,new int[]{0xffb5d7ea,0xffedf3f9},18,0xffe4edf4));scene.setClipToOutline(true);scene.setElevation(0);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,a.dp(74));lp.topMargin=a.dp(3);a.body.addView(scene,lp);
-        }catch(IOException ignored){}
+        Aurora.Landscape scene=new Aurora.Landscape(a);scene.setBackground(Aurora.gradient(a,new int[]{0xffb5d7ea,0xffedf3f9},18,0xffe4edf4));scene.setClipToOutline(true);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,a.dp(83));lp.topMargin=a.dp(3);a.body.addView(scene,lp);
         progress(a.levelScore("done/",a.level),rows.size());
         int groupSize=5;
         for(int start=0;start<rows.size();start+=groupSize){
