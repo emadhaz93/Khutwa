@@ -22,7 +22,7 @@ public final class LongAudioActivity extends Activity {
     static final String[] LEVELS={"تمهيدي","مبتدئ","مبتدئ+","متوسط","متوسط+","متقدم","متقدم+"};
     final Handler ui=new Handler(Looper.getMainLooper());
     LinearLayout body; MediaPlayer player; SeekBar seek;TextView state,clock,play,rate;
-    int generation; boolean ready,dragging; volatile boolean disposed;
+    volatile int generation; boolean ready,dragging; volatile boolean disposed;
     volatile HttpURLConnection connection; float speed=1; int selected=-1;
     File cache; int dp(int i){return Math.round(i*getResources().getDisplayMetrics().density);}
     GradientDrawable bg(int x,int y,int r){GradientDrawable d=new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{x,y});d.setCornerRadius(dp(r));return d;}
