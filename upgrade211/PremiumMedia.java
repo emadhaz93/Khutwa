@@ -20,6 +20,7 @@ final class PremiumMedia {
     MediaPlayer player;boolean ready=false,repeat=false,reveal=true,dragging=false;
     int current=0,offset=0;float speed=1f;String audioQuery="",bookQuery="",category="الكل";
     TextView title,translation,timer,play,status,repeatBtn,speedBtn,revealBtn;
+    final Map<String,TextView> filters=new LinkedHashMap<>();
     SeekBar seek;LinearLayout queue,shelf;
     PremiumMedia(MainActivity a){this.a=a;}
     int fg(){return a.nightMode?0xffeaf2ff:0xff17334e;}
@@ -48,12 +49,12 @@ final class PremiumMedia {
         current=Math.min(Math.max(a.number("p211track"),0),Math.max(0,tracks.size()-1));
     }
     void audio()throws IOException{
-        initAudio();
+        stop();initAudio();
         line(a.body,"استوديو الاستماع",23,fg(),true,false,0);line(a.body,tracks.size()+" تسجيلًا بشريًا · دون اتصال",12,muted(),false,false,2);
         if(tracks.isEmpty()){line(a.body,"لا توجد تسجيلات متاحة.",14,fg(),false,false,5);return;}
         LinearLayout hero=a.stack(1);hero.setPadding(a.dp(13),a.dp(13),a.dp(13),a.dp(13));hero.setBackground(Aurora.gradient(a,new int[]{0xff113455,0xff17636e,0xff274b66},22,0xff80b1c3));Aurora.lift(hero,a,4);a.add(a.body,hero,9);
         LinearLayout heading=a.stack(0);TextView icon=label("",16,0xffd9f4ff,true,false);a.symbol(icon,"headphones",0xffd9f4ff,true);icon.setGravity(Gravity.CENTER);icon.setBackground(Aurora.gradient(a,new int[]{0x6699d9ee,0x2269a7c5},16,0x88d4edff));heading.addView(icon,new LinearLayout.LayoutParams(a.dp(60),a.dp(58)));
-        LinearLayout names=a.stack(1);line(names,"يعمل الآن",11,0xffd6e9fa,true,false,0);title=label("",18,0xffffffff,true,true);a.add(names,title,4);translation=label("",13,0xffe0eef5,false,false);a.add(names,translation,3);a.share(heading,names);a.add(hero,heading,0);
+        LinearLayout names=a.stack(1);line(names,"المقطع المختار",11,0xffd6e9fa,true,false,0);title=label("",18,0xffffffff,true,true);a.add(names,title,4);translation=label("",13,0xffe0eef5,false,false);a.add(names,translation,3);a.share(heading,names);a.add(hero,heading,0);
         seek=new SeekBar(a);seek.setMax(1);seek.setProgressTintList(ColorStateList.valueOf(0xffffc98a));seek.setThumbTintList(ColorStateList.valueOf(0xffffc98a));seek.setEnabled(false);a.add(hero,seek,8);
         seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){public void onStartTrackingTouch(SeekBar s){dragging=true;}public void onStopTrackingTouch(SeekBar s){if(ready&&player!=null)try{player.seekTo(s.getProgress());}catch(Exception ignored){}dragging=false;}public void onProgressChanged(SeekBar s,int p,boolean user){if(user&&ready&&player!=null)timer.setText(time(p)+" / "+time(s.getMax()));}});
         timer=label("0:00 / 0:00",12,0xffe1efff,false,true);timer.setTextDirection(View.TEXT_DIRECTION_LTR);a.add(hero,timer,0);
@@ -64,7 +65,7 @@ final class PremiumMedia {
         LinearLayout settings=a.stack(0);
         speedBtn=control("1×",()->{speed=speed==.75f?1f:speed==1f?1.25f:.75f;speedBtn.setText(speed+"×");if(ready&&player!=null)try{boolean running=player.isPlaying();player.setPlaybackParams(player.getPlaybackParams().setSpeed(speed));if(!running)player.pause();}catch(Exception e){status.setText("السرعة غير متاحة لهذا التسجيل.");}},false);
         repeatBtn=control("تكرار: لا",()->{repeat=!repeat;repeatBtn.setText(repeat?"تكرار: نعم":"تكرار: لا");},false);
-        revealBtn=control("إخفاء المعنى",()->{reveal=!reveal;refresh();},false);a.share(settings,speedBtn);a.share(settings,repeatBtn);a.share(settings,revealBtn);a.add(hero,settings,5);
+        revealBtn=control("إخفاء المعنى",()->{reveal=!reveal;refresh();renderQueue();},false);a.share(settings,speedBtn);a.share(settings,repeatBtn);a.share(settings,revealBtn);a.add(hero,settings,5);
         status=label("",11,0xffe4efff,false,false);a.add(hero,status,3);
         edit(a.body,"ابحث بالألمانية أو العربية",audioQuery,q->{audioQuery=q;offset=0;renderQueue();});
         queue=a.stack(1);a.add(a.body,queue,7);renderQueue();refresh();
@@ -113,7 +114,7 @@ final class PremiumMedia {
     void stop(){
         handler.removeCallbacks(tick);MediaPlayer old=player;player=null;ready=false;dragging=false;
         if(old!=null)try{old.release();}catch(Exception ignored){}
-        if(play!=null){play.setText("تشغيل");seek.setEnabled(false);seek.setProgress(0);timer.setText("0:00 / 0:00");}
+        if(play!=null&&seek!=null&&timer!=null){play.setText("تشغيل");seek.setEnabled(false);seek.setProgress(0);timer.setText("0:00 / 0:00");}
     }
     void initBooks()throws IOException{if(books.isEmpty())for(String[] r:a.load("books"))if(r.length>=3&&r[0].equals("pdf"))books.add(r);}
     String kind(String file){return file.endsWith("-teacher.pdf")?"المعلم":file.endsWith("-student.pdf")?"أوراق العمل":"الكتب";}
@@ -124,11 +125,12 @@ final class PremiumMedia {
         LinearLayout shortcuts=a.stack(0);a.share(shortcuts,control("القصص",()->route("academy:kind:story"),true));a.share(shortcuts,control("المعجم",()->route("go:lex"),false));a.share(shortcuts,control("العبارات",()->route("go:phrases"),false));a.add(banner,shortcuts,6);
         edit(a.body,"ابحث عن كتاب أو مستوى",bookQuery,q->{bookQuery=q;renderShelf();});
         LinearLayout filter=a.stack(0);
-        for(String cat:new String[]{"الكل","الكتب","أوراق العمل","المعلم"})a.share(filter,control(cat,()->{category=cat;renderShelf();},category.equals(cat)));
-        a.add(a.body,filter,6);shelf=a.stack(1);a.add(a.body,shelf,7);renderShelf();
+        filters.clear();for(String cat:new String[]{"الكل","الكتب","أوراق العمل","المعلم"}){TextView chip=control(cat,()->{category=cat;updateFilters();renderShelf();},category.equals(cat));filters.put(cat,chip);a.share(filter,chip);}
+        a.add(a.body,filter,6);updateFilters();shelf=a.stack(1);a.add(a.body,shelf,7);renderShelf();
         LinearLayout extra=panel(a.body,0xffe2e5f7,8);line(extra,"موارد ومهارات",17,fg(),true,false,0);
         for(String[] item:new String[][]{{"كتب الأكاديمية","go:academy-books"},{"مركز المصادر","teaching:library"},{"الحياة في ألمانيا","go:world"},{"مختبر الجمل","go:workshop"},{"كلماتي","go:mywords"},{"المكتبة السابقة · كل الموارد","go:classic-library"}})a.add(extra,control(item[0],()->route(item[1]),false),4);
     }
+    void updateFilters(){for(Map.Entry<String,TextView> e:filters.entrySet()){boolean selected=category.equals(e.getKey());e.getValue().setBackground(selected?Aurora.primary(a):Aurora.glass(a,0xffe3e9f6,13));e.getValue().setTextColor(selected?0xff17334e:fg());e.getValue().setSelected(selected);}}
     void renderShelf(){
         if(shelf==null)return;shelf.removeAllViews();ArrayList<String[]> found=new ArrayList<>();
         for(String[] r:books)if((category.equals("الكل")||category.equals(kind(r[1])))&&SearchText.matches(r[1]+" "+r[2],bookQuery))found.add(r);
