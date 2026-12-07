@@ -1,0 +1,542 @@
+[
+  {
+    "id": "lesson-49",
+    "kind": "lesson",
+    "level": "A1",
+    "title": "الشراء والسؤال عن السعر",
+    "subtitle": "Einkaufen und nach dem Preis fragen",
+    "explain": "في المتجر اسأل Wie viel kostet ...? للمفرد وWie viel kosten ...? للجمع. عند الطلب استخدم Ich hätte gern ... واحفظ أداة الاسم مع حالة Akkusativ. في الدفع يمكنك الاستفسار Kann ich mit Karte bezahlen? دون افتراض أن كل متجر يقبل البطاقة.",
+    "pairs": [
+      [
+        "Wie viel kostet das Brot?",
+        "كم سعر الخبز؟"
+      ],
+      [
+        "Wie viel kosten die Äpfel?",
+        "كم سعر التفاح؟"
+      ],
+      [
+        "Ich hätte gern einen Apfel.",
+        "أود تفاحة."
+      ],
+      [
+        "Kann ich mit Karte bezahlen?",
+        "هل يمكنني الدفع بالبطاقة؟"
+      ]
+    ],
+    "words": [
+      [
+        "der Preis",
+        "السعر"
+      ],
+      [
+        "das Brot",
+        "الخبز"
+      ],
+      [
+        "der Apfel",
+        "التفاحة"
+      ],
+      [
+        "bezahlen",
+        "يدفع"
+      ],
+      [
+        "die Karte",
+        "البطاقة"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Wie viel ___ die Äpfel?",
+        "options": [
+          "kosten",
+          "kostet",
+          "koste"
+        ],
+        "answer": 0,
+        "why": "الجمع مع kosten."
+      },
+      {
+        "text": "Ich hätte gern ___ Apfel.",
+        "options": [
+          "einem",
+          "einen",
+          "ein"
+        ],
+        "answer": 1,
+        "why": "Apfel مذكر في Akkusativ."
+      },
+      {
+        "text": "Was bedeutet bezahlen?",
+        "options": [
+          "ينام",
+          "يقرأ",
+          "يدفع"
+        ],
+        "answer": 2,
+        "why": "bezahlen للدفع."
+      },
+      {
+        "text": "أي سؤال يستفسر عن الدفع؟",
+        "options": [
+          "Kann ich mit Karte bezahlen?",
+          "Wo wohnst du?",
+          "Wie heißt er?"
+        ],
+        "answer": 0,
+        "why": "mit Karte للدفع بالبطاقة."
+      }
+    ]
+  },
+  {
+    "id": "lesson-50",
+    "kind": "lesson",
+    "level": "A2",
+    "title": "في الفندق: الإبلاغ عن مشكلة",
+    "subtitle": "Ein Problem im Hotel melden",
+    "explain": "عند الإبلاغ عن مشكلة صف ما تلاحظه أولًا ثم اطلب مساعدة. استخدم seit مع المدة المستمرة بالمضارع. مع funktionieren نقول funktioniert للمفرد وfunktionieren للجمع. صيغة Könnten Sie bitte ...? تلائم الطلب المهذب.",
+    "pairs": [
+      [
+        "Seit gestern funktioniert die Heizung nicht.",
+        "منذ أمس لا تعمل المدفأة."
+      ],
+      [
+        "Die Lampen funktionieren nicht.",
+        "المصابيح لا تعمل."
+      ],
+      [
+        "Könnten Sie bitte das Zimmer überprüfen?",
+        "هل يمكنكم فحص الغرفة؟"
+      ],
+      [
+        "Falls das nicht möglich ist, hätte ich gern ein anderes Zimmer.",
+        "إن تعذر ذلك أود غرفة أخرى."
+      ]
+    ],
+    "words": [
+      [
+        "die Heizung",
+        "التدفئة"
+      ],
+      [
+        "die Lampe",
+        "المصباح"
+      ],
+      [
+        "überprüfen",
+        "يفحص"
+      ],
+      [
+        "das Zimmer",
+        "الغرفة"
+      ],
+      [
+        "der Empfang",
+        "الاستقبال"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Seit gestern ___ die Heizung nicht.",
+        "options": [
+          "funktioniere",
+          "funktioniert",
+          "funktionieren"
+        ],
+        "answer": 1,
+        "why": "الفاعل مفرد."
+      },
+      {
+        "text": "Könnten Sie bitte ...? تعني",
+        "options": [
+          "رفضًا قاطعًا",
+          "خبرًا في الماضي",
+          "طلبًا مهذبًا"
+        ],
+        "answer": 2,
+        "why": "Konjunktiv II."
+      },
+      {
+        "text": "Falls das nicht möglich ___ ...",
+        "options": [
+          "ist",
+          "es ist",
+          "sein"
+        ],
+        "answer": 0,
+        "why": "الفعل آخر التابعة."
+      },
+      {
+        "text": "أي جملة تصف الملاحظة؟",
+        "options": [
+          "Das Hotel ist immer schlecht.",
+          "Die Lampen funktionieren nicht.",
+          "Alle Mitarbeitenden sind schuld."
+        ],
+        "answer": 1,
+        "why": "الملاحظة المحددة أفضل من التعميم."
+      }
+    ]
+  },
+  {
+    "id": "lesson-51",
+    "kind": "lesson",
+    "level": "B1",
+    "title": "التحضير لمقابلة عمل",
+    "subtitle": "Sich auf ein Vorstellungsgespräch vorbereiten",
+    "explain": "في المقابلة اربط المهارة بمثال محدد من خبرتك. صيغ Ich habe Erfahrung mit ... وIch habe gelernt, ... zu تساعد على وصف المهارة. استخدم zum Beispiel لعرض الدليل، وzunächst/danach لتنظيم الحديث. لا تخترع خبرة لا تملكها.",
+    "pairs": [
+      [
+        "Ich habe Erfahrung mit Kundenanfragen.",
+        "لدي خبرة في استفسارات العملاء."
+      ],
+      [
+        "Zum Beispiel habe ich Termine koordiniert.",
+        "مثلًا نسقت مواعيد."
+      ],
+      [
+        "Ich habe gelernt, Aufgaben selbstständig zu planen.",
+        "تعلمت التخطيط للمهام باستقلالية."
+      ],
+      [
+        "Wenn etwas unklar ist, frage ich nach.",
+        "إذا لم يتضح أمر أستوضح."
+      ]
+    ],
+    "words": [
+      [
+        "die Erfahrung",
+        "الخبرة"
+      ],
+      [
+        "die Anfrage",
+        "الاستفسار"
+      ],
+      [
+        "selbstständig",
+        "باستقلالية"
+      ],
+      [
+        "nachfragen",
+        "يستوضح"
+      ],
+      [
+        "koordinieren",
+        "ينسق"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Erfahrung mit ___ Kundenanfragen",
+        "options": [
+          "die",
+          "der",
+          "den"
+        ],
+        "answer": 2,
+        "why": "mit + Dativ جمع."
+      },
+      {
+        "text": "Ich habe gelernt, Aufgaben ___ planen.",
+        "options": [
+          "zu",
+          "um",
+          "für"
+        ],
+        "answer": 0,
+        "why": "المصدر مع zu بعد gelernt في هذا التركيب."
+      },
+      {
+        "text": "Wenn etwas unklar ___ ...",
+        "options": [
+          "sein",
+          "ist",
+          "es ist"
+        ],
+        "answer": 1,
+        "why": "الفعل في نهاية التابعة."
+      },
+      {
+        "text": "أي جواب يعطي مثالًا؟",
+        "options": [
+          "Alles ist immer gut.",
+          "Ich weiß nichts.",
+          "Ich habe Termine koordiniert."
+        ],
+        "answer": 2,
+        "why": "مثال محدد من خبرة."
+      }
+    ]
+  },
+  {
+    "id": "lesson-52",
+    "kind": "lesson",
+    "level": "B2",
+    "title": "إدارة اجتماع واختلاف الأولويات",
+    "subtitle": "Prioritäten in einer Besprechung abstimmen",
+    "explain": "ابدأ بتحديد الهدف، ثم ميّز بين الأولويات التي لا يمكن تأجيلها والمهام المرنة. استخدم während لعرض تعارض أو تزامن، sofern لصياغة شرط، وließe sich لتقديم إمكانية. اختتم بتحديد المسؤول والموعد دون تحويل الاقتراح إلى قرار قطعي.",
+    "pairs": [
+      [
+        "Während das Team mehr Zeit benötigt, drängt die Leitung auf einen frühen Termin.",
+        "فيما يحتاج الفريق وقتًا أطول، تضغط الإدارة لموعد مبكر."
+      ],
+      [
+        "Eine Zwischenlösung ließe sich prüfen.",
+        "يمكن فحص حل مرحلي."
+      ],
+      [
+        "Wir stimmen zu, sofern die Aufgaben klar verteilt werden.",
+        "نوافق بشرط توزيع المهام بوضوح."
+      ],
+      [
+        "Die endgültige Entscheidung steht noch aus.",
+        "لم يُتخذ القرار النهائي بعد."
+      ]
+    ],
+    "words": [
+      [
+        "die Priorität",
+        "الأولوية"
+      ],
+      [
+        "die Zwischenlösung",
+        "حل مرحلي"
+      ],
+      [
+        "drängen auf",
+        "يلح على"
+      ],
+      [
+        "ausstehen",
+        "يبقى غير محسوم"
+      ],
+      [
+        "verteilen",
+        "يوزع"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Eine Zwischenlösung ___ sich prüfen.",
+        "options": [
+          "ließe",
+          "ließen",
+          "lässt gestern"
+        ],
+        "answer": 0,
+        "why": "إمكان مشروط بصيغة المفرد."
+      },
+      {
+        "text": "Sofern die Aufgaben verteilt ___ ...",
+        "options": [
+          "wird sie",
+          "werden",
+          "sie werden"
+        ],
+        "answer": 1,
+        "why": "الفعل آخر التابعة."
+      },
+      {
+        "text": "Die Entscheidung steht aus. معناها",
+        "options": [
+          "القرار منته",
+          "القرار مستحيل",
+          "القرار لم يُحسم"
+        ],
+        "answer": 2,
+        "why": "ausstehen يدل على أمر لم ينجز."
+      },
+      {
+        "text": "أي جملة تحفظ الشرط؟",
+        "options": [
+          "Wir stimmen zu, sofern die Kosten geklärt werden.",
+          "Wir stimmen ohne Bedingung zu.",
+          "Alle Kosten sind sicher null."
+        ],
+        "answer": 0,
+        "why": "sofern شرط."
+      }
+    ]
+  },
+  {
+    "id": "lesson-53",
+    "kind": "lesson",
+    "level": "C1",
+    "title": "صياغة ملخص أكاديمي أمين",
+    "subtitle": "Eine Quelle sachgerecht zusammenfassen",
+    "explain": "الملخص الأكاديمي ينقل السؤال والمنهج والنتيجة والقيود دون إضافة موقف شخصي غير موسوم. استخدم zufolge أو laut لتحديد المصدر، وKonjunktiv I في الكلام المنقول عندما يلائم السياق. ميّز بين ما تقوله الدراسة وما تستنتجه أنت، وحافظ على نطاق الادعاء.",
+    "pairs": [
+      [
+        "Der Autorin zufolge seien die Befunde vorläufig.",
+        "بحسب الباحثة النتائج أولية."
+      ],
+      [
+        "Die Untersuchung beschränkt sich auf eine kleine Stichprobe.",
+        "تقتصر الدراسة على عينة صغيرة."
+      ],
+      [
+        "Daraus lässt sich keine allgemeine Aussage ableiten.",
+        "لا يمكن اشتقاق حكم عام من ذلك."
+      ],
+      [
+        "Die Frage nach der langfristigen Wirkung bleibt offen.",
+        "يبقى السؤال عن الأثر طويل الأمد مفتوحًا."
+      ]
+    ],
+    "words": [
+      [
+        "die Quelle",
+        "المصدر"
+      ],
+      [
+        "die Stichprobe",
+        "العينة"
+      ],
+      [
+        "ableiten",
+        "يستنتج"
+      ],
+      [
+        "vorläufig",
+        "أولي"
+      ],
+      [
+        "die Einschränkung",
+        "القيد"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Der Autorin zufolge ___ die Befunde vorläufig.",
+        "options": [
+          "sein",
+          "seien",
+          "sei"
+        ],
+        "answer": 1,
+        "why": "Konjunktiv I للجمع."
+      },
+      {
+        "text": "beschränkt sich auf يعني",
+        "options": [
+          "يستغني عن",
+          "يضمن",
+          "يقتصر على"
+        ],
+        "answer": 2,
+        "why": "يحدد النطاق."
+      },
+      {
+        "text": "Keine allgemeine Aussage ableiten تعني",
+        "options": [
+          "لا تعميم مبرر",
+          "إثبات عام",
+          "نفي كل البيانات"
+        ],
+        "answer": 0,
+        "why": "حفظ قيد الاستنتاج."
+      },
+      {
+        "text": "أي عبارة تحدد المصدر؟",
+        "options": [
+          "Niemand hat je geforscht.",
+          "Der Autorin zufolge ...",
+          "Ich weiß immer alles."
+        ],
+        "answer": 1,
+        "why": "zufolge للإسناد."
+      }
+    ]
+  },
+  {
+    "id": "lesson-54",
+    "kind": "lesson",
+    "level": "C2",
+    "title": "تحليل الافتراضات الخفية في النقاش",
+    "subtitle": "Implizite Voraussetzungen offenlegen",
+    "explain": "قد يكون الاستنتاج منطقيًا بشرط صحة مقدمة غير مصرح بها. استخدم voraussetzen, dass لتحديدها، وinsofern ... als لتقييد النقد. فرّق بين قصور دليل وبين دحض النتيجة، واقترح صياغة تحفظ ما تؤيده البيانات دون إسناد نوايا غير مثبتة.",
+    "pairs": [
+      [
+        "Die Schlussfolgerung setzt stillschweigend voraus, dass beide Gruppen vergleichbar sind.",
+        "يفترض الاستنتاج ضمنيًا قابلية المجموعتين للمقارنة."
+      ],
+      [
+        "Der Einwand greift zu kurz, insofern er diese Voraussetzung außer Acht lässt.",
+        "يقصر الاعتراض من ناحية تجاهل هذا الشرط."
+      ],
+      [
+        "Die Annahme ist damit nicht hinreichend belegt, aber auch nicht widerlegt.",
+        "الافتراض ليس مثبتًا بما يكفي لكنه لم يُدحض أيضًا."
+      ],
+      [
+        "Unbeschadet der Kritik bleibt der Befund relevant.",
+        "دون المساس بالنقد تبقى النتيجة ذات صلة."
+      ]
+    ],
+    "words": [
+      [
+        "die Voraussetzung",
+        "الشرط المسبق"
+      ],
+      [
+        "stillschweigend",
+        "ضمنيًا"
+      ],
+      [
+        "außer Acht lassen",
+        "يغفل"
+      ],
+      [
+        "hinreichend",
+        "بما يكفي"
+      ],
+      [
+        "widerlegen",
+        "يدحض"
+      ]
+    ],
+    "questions": [
+      {
+        "text": "Unbeschadet ___ Kritik",
+        "options": [
+          "die",
+          "den",
+          "der"
+        ],
+        "answer": 2,
+        "why": "Genitiv مؤنث."
+      },
+      {
+        "text": "Stillschweigend voraussetzen تعني",
+        "options": [
+          "يفترض ضمنيًا",
+          "يعلن بالتفصيل",
+          "ينفي قطعًا"
+        ],
+        "answer": 0,
+        "why": "الافتراض غير مصرح به."
+      },
+      {
+        "text": "Nicht hinreichend belegt يعني",
+        "options": [
+          "الإثبات كامل",
+          "الدليل غير كاف",
+          "الدحض مؤكد"
+        ],
+        "answer": 1,
+        "why": "قصور الإثبات ليس دحضًا."
+      },
+      {
+        "text": "أي صياغة دقيقة؟",
+        "options": [
+          "Die Verfasser lügen sicher.",
+          "Alle Befunde sind wertlos.",
+          "Die Reichweite der Schlussfolgerung ist begrenzt."
+        ],
+        "answer": 2,
+        "why": "تقييد النطاق لا اتهام النوايا."
+      }
+    ]
+  }
+]
