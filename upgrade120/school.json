@@ -1,0 +1,934 @@
+{
+  "foundations": [
+    {
+      "title": "التحية والتوديع",
+      "goal": "أن تميّز التحية الرسمية وترد عليها",
+      "explain": "Guten Morgen تحية الصباح، Guten Tag في النهار، Guten Abend في المساء. Danke تعني شكرًا. Sie ضمير المخاطبة الرسمية، وIhnen صيغة الداتيف منه.",
+      "pairs": [
+        [
+          "Guten Morgen!",
+          "صباح الخير!"
+        ],
+        [
+          "Guten Tag!",
+          "نهارك سعيد!"
+        ],
+        [
+          "Guten Abend!",
+          "مساء الخير!"
+        ],
+        [
+          "Auf Wiedersehen!",
+          "إلى اللقاء!"
+        ]
+      ],
+      "audio": [
+        "sound/fsi-01-01.mp3",
+        "sound/fsi-01-02.mp3",
+        "sound/fsi-01-03.mp3"
+      ],
+      "write": "اكتب تحية رسمية وجوابًا قصيرًا عن الحال.",
+      "speak": "استمع ثم كرر Guten Morgen مع المحافظة على طول الصوت في Morgen.",
+      "questions": [
+        {
+          "text": "ما تحية الصباح؟",
+          "options": [
+            "Guten Morgen",
+            "Guten Abend",
+            "Auf Wiedersehen"
+          ],
+          "answer": 0,
+          "why": "Guten Morgen تحية صباحية."
+        },
+        {
+          "text": "كيف تشكر شخصًا؟",
+          "options": [
+            "Wo",
+            "Danke",
+            "Nein"
+          ],
+          "answer": 1,
+          "why": "Danke تعني شكرًا."
+        },
+        {
+          "text": "Wie geht es Ihnen? تسأل عن",
+          "options": [
+            "العمر",
+            "عنوان المنزل",
+            "الحال بطريقة رسمية"
+          ],
+          "answer": 2,
+          "why": "Ihnen هنا للمخاطبة الرسمية."
+        }
+      ],
+      "id": "pre-1"
+    },
+    {
+      "title": "الأسماء والتعريف بالنفس",
+      "goal": "أن تقدم اسمك ومكان سكنك بجملة بسيطة",
+      "explain": "ich تعني أنا. الفعل sein مع ich هو bin. في Ich heiße ... نستخدم heiße لذكر الاسم. في Ich wohne in ... نذكر مكان السكن. يبدأ الاسم بحرف كبير.",
+      "pairs": [
+        [
+          "Ich heiße Lina.",
+          "اسمي لينا."
+        ],
+        [
+          "Ich bin Omar.",
+          "أنا عمر."
+        ],
+        [
+          "Ich wohne in Amman.",
+          "أسكن في عمّان."
+        ],
+        [
+          "Wie heißen Sie?",
+          "ما اسمكم؟"
+        ]
+      ],
+      "audio": [],
+      "write": "اكتب اسمك أو اسمًا مستعارًا ومكان سكن افتراضيًا.",
+      "speak": "قدّم نفسك دون قراءة الجمل ثم قارنها بالنموذج.",
+      "questions": [
+        {
+          "text": "Ich ___ Lina.",
+          "options": [
+            "heißt",
+            "heiße",
+            "heißen"
+          ],
+          "answer": 1,
+          "why": "مع ich: heiße."
+        },
+        {
+          "text": "Ich ___ Omar.",
+          "options": [
+            "bist",
+            "sind",
+            "bin"
+          ],
+          "answer": 2,
+          "why": "sein مع ich: bin."
+        },
+        {
+          "text": "Wie heißen Sie? تسأل عن",
+          "options": [
+            "الاسم",
+            "الوقت",
+            "الطعام"
+          ],
+          "answer": 0,
+          "why": "heißen يُستخدم للتعريف بالاسم."
+        }
+      ],
+      "id": "pre-2"
+    },
+    {
+      "title": "الأرقام من صفر إلى عشرة",
+      "goal": "أن تتعرف إلى الأرقام البسيطة وتستخدمها",
+      "explain": "null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn. عند العد منفردًا نقول eins؛ قبل اسم مذكر في حالة الرفع نقول ein Mann. في رقم الهاتف نقول الأرقام واحدة تلو الأخرى.",
+      "pairs": [
+        [
+          "null, eins, zwei",
+          "صفر، واحد، اثنان"
+        ],
+        [
+          "drei, vier, fünf",
+          "ثلاثة، أربعة، خمسة"
+        ],
+        [
+          "sechs, sieben, acht",
+          "ستة، سبعة، ثمانية"
+        ],
+        [
+          "neun, zehn",
+          "تسعة، عشرة"
+        ]
+      ],
+      "audio": [],
+      "write": "اكتب 2، 5، 8، 10 بالكلمات الألمانية.",
+      "speak": "اقرأ الأرقام الأربعة بصوت مرتفع. هذا الدرس لا يتضمن تسجيلًا بشريًا مطابقًا للأرقام بعد.",
+      "questions": [
+        {
+          "text": "ما العدد fünf؟",
+          "options": [
+            "4",
+            "6",
+            "5"
+          ],
+          "answer": 2,
+          "why": "fünf = خمسة."
+        },
+        {
+          "text": "كيف تكتب 8؟",
+          "options": [
+            "acht",
+            "neun",
+            "sieben"
+          ],
+          "answer": 0,
+          "why": "acht = ثمانية."
+        },
+        {
+          "text": "ما العدد null؟",
+          "options": [
+            "10",
+            "0",
+            "1"
+          ],
+          "answer": 1,
+          "why": "null = صفر."
+        }
+      ],
+      "id": "pre-3"
+    },
+    {
+      "title": "طلب التكرار والفهم",
+      "goal": "أن تستوضح عندما لا تفهم",
+      "explain": "Wie bitte? طلب مختصر لإعادة الكلام. Sprechen Sie bitte langsam صيغة طلب مهذبة باستخدام Sie. Ja تعني نعم وNein تعني لا. لا تستخدم نعم إذا لم تفهم.",
+      "pairs": [
+        [
+          "Wie bitte?",
+          "عفوًا، ماذا قلت؟"
+        ],
+        [
+          "Sprechen Sie bitte langsam.",
+          "تحدث ببطء من فضلك."
+        ],
+        [
+          "Ich verstehe nicht.",
+          "لا أفهم."
+        ],
+        [
+          "Ja, ich verstehe.",
+          "نعم، أفهم."
+        ]
+      ],
+      "audio": [
+        "sound/fsi-03-03.mp3",
+        "sound/fsi-03-04.mp3",
+        "sound/fsi-03-06.mp3"
+      ],
+      "write": "اكتب طلبًا لإعادة الكلام وطلبًا للتحدث ببطء.",
+      "speak": "كرر طلب التوضيح ثم استخدمه من الذاكرة.",
+      "questions": [
+        {
+          "text": "كيف تطلب التكرار؟",
+          "options": [
+            "Wie bitte?",
+            "Guten Abend",
+            "Ich bin hier"
+          ],
+          "answer": 0,
+          "why": "Wie bitte? تستوضح الكلام."
+        },
+        {
+          "text": "langsam تعني",
+          "options": [
+            "أمس",
+            "ببطء",
+            "بسرعة"
+          ],
+          "answer": 1,
+          "why": "langsam ضد schnell."
+        },
+        {
+          "text": "ما معنى Ich verstehe nicht؟",
+          "options": [
+            "أفهم جيدًا",
+            "أذهب الآن",
+            "لا أفهم"
+          ],
+          "answer": 2,
+          "why": "nicht تنفي الفعل هنا."
+        }
+      ],
+      "id": "pre-4"
+    },
+    {
+      "title": "الأماكن والاتجاهات",
+      "goal": "أن تسأل عن مكان وتفهم اتجاهًا بسيطًا",
+      "explain": "Wo ist ...? أين ...؟ der Bahnhof محطة القطار، das Hotel الفندق، das Café المقهى. links يسارًا، rechts يمينًا، geradeaus إلى الأمام مباشرة. احتفظ بأداة الاسم معه.",
+      "pairs": [
+        [
+          "Wo ist der Bahnhof?",
+          "أين محطة القطار؟"
+        ],
+        [
+          "Das ist das Hotel.",
+          "هذا هو الفندق."
+        ],
+        [
+          "Dort links.",
+          "هناك إلى اليسار."
+        ],
+        [
+          "Dort, geradeaus.",
+          "هناك إلى الأمام مباشرة."
+        ]
+      ],
+      "audio": [
+        "sound/fsi-04-01.mp3",
+        "sound/fsi-04-03.mp3",
+        "sound/fsi-05-02.mp3",
+        "sound/fsi-06-02.mp3"
+      ],
+      "write": "اكتب سؤالًا عن الفندق وجوابًا يدل على الاتجاه.",
+      "speak": "استمع للمقاطع وأعد السؤال والجواب بصوتك.",
+      "questions": [
+        {
+          "text": "links تعني",
+          "options": [
+            "أمامًا",
+            "يسارًا",
+            "يمينًا"
+          ],
+          "answer": 1,
+          "why": "links = يسارًا."
+        },
+        {
+          "text": "ما أداة Bahnhof؟",
+          "options": [
+            "die",
+            "das",
+            "der"
+          ],
+          "answer": 2,
+          "why": "der Bahnhof اسم مذكر."
+        },
+        {
+          "text": "Wo ist das Hotel? تسأل عن",
+          "options": [
+            "مكان الفندق",
+            "سعر الغرفة",
+            "عدد الغرف"
+          ],
+          "answer": 0,
+          "why": "Wo للسؤال عن المكان."
+        }
+      ],
+      "id": "pre-5"
+    },
+    {
+      "title": "الأشياء وأدوات الأسماء",
+      "goal": "أن تميز أدوات der/die/das وتكوّن سؤالًا",
+      "explain": "الأسماء الألمانية لها جنس نحوي: der للمذكر وdie للمؤنث وdas للمحايد في الرفع المفرد. لا تستنتج الجنس دائمًا من المعنى. Was ist das? سؤال عن هوية الشيء. Ist das ...? سؤال نعم/لا.",
+      "pairs": [
+        [
+          "der Tisch",
+          "الطاولة"
+        ],
+        [
+          "die Tür",
+          "الباب"
+        ],
+        [
+          "das Buch",
+          "الكتاب"
+        ],
+        [
+          "Was ist das? Das ist ein Buch.",
+          "ما هذا؟ هذا كتاب."
+        ]
+      ],
+      "audio": [
+        "sound/fsi-05-01.mp3",
+        "sound/fsi-05-02.mp3"
+      ],
+      "write": "اكتب أسماء ثلاثة أشياء مع أدواتها، وسؤالًا عن أحدها.",
+      "speak": "كوّن سؤالًا عن شيء تراه ثم أجب عنه بصوتك.",
+      "questions": [
+        {
+          "text": "ما أداة Buch؟",
+          "options": [
+            "der",
+            "die",
+            "das"
+          ],
+          "answer": 2,
+          "why": "das Buch اسم محايد."
+        },
+        {
+          "text": "ما أداة Tür؟",
+          "options": [
+            "die",
+            "das",
+            "der"
+          ],
+          "answer": 0,
+          "why": "die Tür اسم مؤنث."
+        },
+        {
+          "text": "Was ist das? معناها",
+          "options": [
+            "كم الساعة؟",
+            "ما هذا؟",
+            "أين المحطة؟"
+          ],
+          "answer": 1,
+          "why": "Was للسؤال عن ماهية الشيء."
+        }
+      ],
+      "id": "pre-6"
+    }
+  ],
+  "grammar": [
+    {
+      "id": "g1",
+      "level": "Pre-A1",
+      "title": "الجنس النحوي",
+      "example": "der Tisch · die Tür · das Buch",
+      "explain": "احفظ الاسم مع أداته. في الرفع المفرد تستخدم der/die/das؛ لا توجد قاعدة عامة تربط الجنس بالمعنى.",
+      "questions": [
+        {
+          "text": "Das ist ___ Buch.",
+          "options": [
+            "ein",
+            "eine",
+            "einen"
+          ],
+          "answer": 0,
+          "why": "Buch محايد في الرفع."
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "level": "A1",
+      "title": "الفعل في الموقع الثاني",
+      "example": "Heute lerne ich Deutsch.",
+      "explain": "في الجملة الخبرية يحتل الفعل المصرف الموقع الثاني، ويمكن تقديم ظرف الزمن. لا يعني ذلك دائمًا ثاني كلمة.",
+      "questions": [
+        {
+          "text": "Heute ___ ich Deutsch.",
+          "options": [
+            "lernen",
+            "lerne",
+            "ich lerne"
+          ],
+          "answer": 1,
+          "why": "بعد الظرف يأتي الفعل المصرف."
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "level": "A1",
+      "title": "النفي",
+      "example": "Ich habe kein Auto. Ich komme nicht.",
+      "explain": "kein ينفي الاسم غير المعرف عادةً، وnicht ينفي الفعل أو الوصف أو عنصرًا محددًا. انتبه لموقع النفي.",
+      "questions": [
+        {
+          "text": "Ich habe ___ Auto.",
+          "options": [
+            "nicht ein",
+            "keine",
+            "kein"
+          ],
+          "answer": 2,
+          "why": "Auto محايد في Akkusativ."
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "level": "A2",
+      "title": "الماضي Perfekt",
+      "example": "Ich habe gearbeitet. Ich bin gefahren.",
+      "explain": "تتكون الصيغة من haben/sein مصرفًا وPartizip II. كثير من أفعال الحركة بتغير مكان الفاعل تأخذ sein، لكن احفظ الفعل مع مساعده.",
+      "questions": [
+        {
+          "text": "Ich ___ nach Hause gefahren.",
+          "options": [
+            "bin",
+            "habe",
+            "werde"
+          ],
+          "answer": 0,
+          "why": "fahren هنا انتقال مكان."
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "level": "A2",
+      "title": "حروف الجر الثنائية",
+      "example": "Ich gehe in die Küche. Ich bin in der Küche.",
+      "explain": "مع حروف الجر المكانية الثنائية نستخدم Akkusativ للوجهة وDativ للمكان الثابت. الحركة وحدها لا تكفي لتحديد الحالة.",
+      "questions": [
+        {
+          "text": "Ich bin in ___ Küche.",
+          "options": [
+            "den",
+            "der",
+            "die"
+          ],
+          "answer": 1,
+          "why": "المكان ثابت: Dativ مؤنث."
+        }
+      ]
+    },
+    {
+      "id": "g6",
+      "level": "B1",
+      "title": "الجمل التابعة",
+      "example": "Ich bleibe zu Hause, weil ich krank bin.",
+      "explain": "weil وdass وobwohl تضع الفعل المصرف في آخر الجملة التابعة في اللغة المعيارية. إذا سبقت التابعة الرئيسية يأتي الفعل المصرف مباشرة بعد الفاصلة.",
+      "questions": [
+        {
+          "text": "Weil ich krank ___, bleibe ich zu Hause.",
+          "options": [
+            "sein",
+            "ich bin",
+            "bin"
+          ],
+          "answer": 2,
+          "why": "bin في نهاية التابعة."
+        }
+      ]
+    },
+    {
+      "id": "g7",
+      "level": "B1",
+      "title": "الجملة النسبية",
+      "example": "Das ist der Mann, dem ich helfe.",
+      "explain": "ضمير الوصل يتوافق في الجنس والعدد مع الاسم السابق، وتحدد وظيفته داخل الجملة النسبية حالته النحوية.",
+      "questions": [
+        {
+          "text": "Das ist die Frau, ___ ich helfe.",
+          "options": [
+            "der",
+            "die",
+            "den"
+          ],
+          "answer": 0,
+          "why": "helfen يتطلب Dativ، وder للمؤنث."
+        }
+      ]
+    },
+    {
+      "id": "g8",
+      "level": "B2",
+      "title": "المبني للمجهول",
+      "example": "Der Bericht wird geschrieben.",
+      "explain": "Vorgangspassiv يستخدم werden + Partizip II للحدث، أما Zustandspassiv فيستخدم sein + Partizip II للحالة الناتجة.",
+      "questions": [
+        {
+          "text": "Der Brief ___ gerade geschrieben.",
+          "options": [
+            "werden",
+            "wird",
+            "hat"
+          ],
+          "answer": 1,
+          "why": "المفرد مع werden: wird."
+        }
+      ]
+    },
+    {
+      "id": "g9",
+      "level": "B2",
+      "title": "Konjunktiv II",
+      "example": "Wenn ich Zeit hätte, würde ich kommen.",
+      "explain": "تستخدم الصيغة للتعبير عن الفرضيات والطلبات المهذبة. würde + المصدر بديل شائع لبعض الصيغ، لكن hätte وwäre شائعتان بصيغتهما الخاصة.",
+      "questions": [
+        {
+          "text": "Wenn ich Zeit ___ ...",
+          "options": [
+            "habe gestern",
+            "haben",
+            "hätte"
+          ],
+          "answer": 2,
+          "why": "فرضية غير واقعية أو غير مؤكدة."
+        }
+      ]
+    },
+    {
+      "id": "g10",
+      "level": "C1",
+      "title": "نقل الكلام",
+      "example": "Sie sagte, sie sei zufrieden.",
+      "explain": "Konjunktiv I يميز الكلام المنقول في الأسلوب الرسمي، دون ضمان صحته أو نفيه. يمكن استخدام Konjunktiv II عند تداخل الصيغ.",
+      "questions": [
+        {
+          "text": "Er sagte, er ___ bereit.",
+          "options": [
+            "sei",
+            "seien",
+            "sein"
+          ],
+          "answer": 0,
+          "why": "Konjunktiv I مع er: sei."
+        }
+      ]
+    },
+    {
+      "id": "g11",
+      "level": "C1",
+      "title": "الأسلوب الاسمي",
+      "example": "Wegen der Verzögerung ...",
+      "explain": "التحويل من الجملة الفعلية إلى عبارة اسمية يغير التركيب ولا ينبغي أن يغير المعنى. wegen يتبعها Genitiv في الأسلوب المعياري، والداتيف شائع في المحكية.",
+      "questions": [
+        {
+          "text": "Wegen ___ Verzögerung ...",
+          "options": [
+            "den",
+            "der",
+            "die"
+          ],
+          "answer": 1,
+          "why": "Genitiv المؤنث: der."
+        }
+      ]
+    },
+    {
+      "id": "g12",
+      "level": "C2",
+      "title": "الربط الحجاجي",
+      "example": "Insofern ist der Einwand berechtigt, als ...",
+      "explain": "تحدد insofern ... als نطاق الاعتراف بصحة حجة؛ ولا تعني قبول الحجة كلها. حافظ على القيود في إعادة الصياغة.",
+      "questions": [
+        {
+          "text": "Der Einwand ist insofern berechtigt, ___ die Daten fehlen.",
+          "options": [
+            "damit",
+            "denn",
+            "als"
+          ],
+          "answer": 2,
+          "why": "insofern ... als تحدد وجه الصواب."
+        }
+      ]
+    }
+  ],
+  "city": [
+    {
+      "id": "station",
+      "title": "محطة القطار",
+      "art": "art/A1-11.webp",
+      "explain": "تريد الوصول إلى محطة القطار.",
+      "questions": [
+        {
+          "text": "اسأل المارّ عن المحطة.",
+          "options": [
+            "Wo ist der Bahnhof?",
+            "Ich bin der Bahnhof.",
+            "Was kostet das Buch?"
+          ],
+          "answer": 0,
+          "why": "سؤال Wo يطلب المكان."
+        },
+        {
+          "text": "يقول: Dort links. ماذا تفعل؟",
+          "options": [
+            "أعود للمنزل",
+            "أتجه يسارًا",
+            "أتجه يمينًا"
+          ],
+          "answer": 1,
+          "why": "links تعني يسارًا."
+        },
+        {
+          "text": "اشكره بأدب.",
+          "options": [
+            "Nein, nie!",
+            "Guten Morgen!",
+            "Danke schön!"
+          ],
+          "answer": 2,
+          "why": "Danke schön شكر مهذب."
+        }
+      ]
+    },
+    {
+      "id": "cafe",
+      "title": "المقهى",
+      "art": "art/A1-04.webp",
+      "explain": "تريد طلب مشروب.",
+      "questions": [
+        {
+          "text": "اطلب قهوة بأدب.",
+          "options": [
+            "Kaffee gehen.",
+            "Ich hätte gern einen Kaffee.",
+            "Ich bin ein Kaffee."
+          ],
+          "answer": 1,
+          "why": "hätte gern صيغة طلب مهذبة."
+        },
+        {
+          "text": "اسأل عن السعر.",
+          "options": [
+            "Wo wohnst du?",
+            "Wie alt ist er?",
+            "Wie viel kostet der Kaffee?"
+          ],
+          "answer": 2,
+          "why": "Wie viel kostet يسأل عن السعر."
+        },
+        {
+          "text": "اطلب الحساب.",
+          "options": [
+            "Die Rechnung, bitte.",
+            "Die Tür, bitte.",
+            "Ich heiße Rechnung."
+          ],
+          "answer": 0,
+          "why": "Rechnung تعني الحساب."
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "title": "مكتب التسجيل",
+      "art": "art/A1-18.webp",
+      "explain": "تريد الاستفسار عن موعد وتقديم طلب.",
+      "questions": [
+        {
+          "text": "اسأل عن الموعد.",
+          "options": [
+            "Ich bin ein Termin.",
+            "Termin trinken.",
+            "Brauche ich einen Termin?"
+          ],
+          "answer": 2,
+          "why": "Brauche ich سؤال عن الحاجة."
+        },
+        {
+          "text": "اسأل عن الوثائق.",
+          "options": [
+            "Welche Unterlagen brauche ich?",
+            "Wann schläfst du?",
+            "Wo ist das Brot?"
+          ],
+          "answer": 0,
+          "why": "Unterlagen تعني الوثائق."
+        },
+        {
+          "text": "اطلب إعادة الشرح.",
+          "options": [
+            "Das ist verboten.",
+            "Könnten Sie das bitte wiederholen?",
+            "Ich verstehe immer alles."
+          ],
+          "answer": 1,
+          "why": "wiederholen تعني يكرر."
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "title": "مكان العمل",
+      "art": "art/A1-13.webp",
+      "explain": "تحتاج توضيح مهمة قبل تنفيذها.",
+      "questions": [
+        {
+          "text": "اطلب توضيحًا.",
+          "options": [
+            "Könnten Sie mir das erklären?",
+            "Ich erkläre Sie.",
+            "Ich habe keine Frage."
+          ],
+          "answer": 0,
+          "why": "طلب مهذب."
+        },
+        {
+          "text": "اسأل عن الموعد النهائي.",
+          "options": [
+            "Wie schmeckt es?",
+            "Bis wann soll ich das erledigen?",
+            "Wo ist die Küche?"
+          ],
+          "answer": 1,
+          "why": "Bis wann يسأل عن نهاية المهلة."
+        },
+        {
+          "text": "اعرض إرسال تحديث.",
+          "options": [
+            "Ich bin gestern morgen.",
+            "Das kann nie sein.",
+            "Ich melde mich, sobald ich fertig bin."
+          ],
+          "answer": 2,
+          "why": "sobald: بمجرد أن."
+        }
+      ]
+    }
+  ],
+  "dict": [
+    [
+      "🚆",
+      "der Bahnhof",
+      "die Bahnhöfe",
+      "محطة القطار",
+      "Wo ist der Bahnhof?",
+      "المحطة"
+    ],
+    [
+      "🚪",
+      "die Tür",
+      "die Türen",
+      "الباب",
+      "Die Tür ist offen.",
+      "الأشياء"
+    ],
+    [
+      "📕",
+      "das Buch",
+      "die Bücher",
+      "الكتاب",
+      "Ich lese ein Buch.",
+      "الأشياء"
+    ],
+    [
+      "☕",
+      "der Kaffee",
+      "die Kaffees (أنواع أو حصص)",
+      "القهوة",
+      "Ich hätte gern einen Kaffee.",
+      "الطعام"
+    ],
+    [
+      "🏨",
+      "das Hotel",
+      "die Hotels",
+      "الفندق",
+      "Das Hotel ist dort.",
+      "المدينة"
+    ],
+    [
+      "🚌",
+      "der Bus",
+      "die Busse",
+      "الحافلة",
+      "Ich fahre mit dem Bus.",
+      "المواصلات"
+    ],
+    [
+      "🚲",
+      "das Fahrrad",
+      "die Fahrräder",
+      "الدراجة",
+      "Mein Fahrrad ist blau.",
+      "المواصلات"
+    ],
+    [
+      "🍎",
+      "der Apfel",
+      "die Äpfel",
+      "التفاحة",
+      "Ich esse einen Apfel.",
+      "الطعام"
+    ],
+    [
+      "🏠",
+      "die Wohnung",
+      "die Wohnungen",
+      "الشقة",
+      "Wir suchen eine Wohnung.",
+      "السكن"
+    ],
+    [
+      "🪑",
+      "der Stuhl",
+      "die Stühle",
+      "الكرسي",
+      "Der Stuhl steht am Tisch.",
+      "الأشياء"
+    ],
+    [
+      "🕒",
+      "die Uhr",
+      "die Uhren",
+      "الساعة",
+      "Die Uhr zeigt drei Uhr.",
+      "الوقت"
+    ],
+    [
+      "🧾",
+      "die Rechnung",
+      "die Rechnungen",
+      "الفاتورة / الحساب",
+      "Die Rechnung, bitte.",
+      "الشراء"
+    ]
+  ],
+  "sounds": [
+    [
+      "ich-Laut /ç/",
+      "ich · nicht · sprechen",
+      "قرّب وسط اللسان من الحنك الصلب دون إغلاق مجرى الهواء. الصوت احتكاكي مهموس، وليس شينًا ولا خاء حلقية.",
+      "sound/fsi-02-01.mp3",
+      "Verstehen Sie mich?"
+    ],
+    [
+      "ach-Laut /x/",
+      "Buch · auch · Nacht",
+      "قرّب مؤخر اللسان من الحنك الرخو مع مرور الهواء. يظهر غالبًا بعد a وo وu وau. تجنب إضافة حركة بعد الصوت.",
+      "sound/fsi-04-05.mp3",
+      "Ja, es ist auch dort."
+    ],
+    [
+      "ü /yː/",
+      "Tür · müde",
+      "ابدأ بوضع اللسان لنطق i ثم دوّر الشفتين مع استمرار الصوت. تختلف عن u التي يكون اللسان فيها خلفيًا.",
+      "",
+      ""
+    ],
+    [
+      "ö /øː/",
+      "schön · hören",
+      "ابدأ بوضع اللسان لنطق e ثم دوّر الشفتين دون إرجاع اللسان.",
+      "sound/fsi-03-06.mp3",
+      "Ja, ich verstehe. Danke schön."
+    ],
+    [
+      "النبر في الكلمة",
+      "Bahnhof · Flughafen",
+      "في هاتين الكلمتين المركبتين يقع النبر الأساسي على العنصر الأول. استمع وقارن من دون ادعاء درجة نطق آلية.",
+      "sound/fsi-03-01.mp3",
+      "Wo ist der Flughafen?"
+    ],
+    [
+      "الحروف النهائية",
+      "Tag · Rad · lieb",
+      "قد يُنطق b أو d أو g في نهاية المقطع بصوت مهموس قريب من p أو t أو k في الألمانية المعيارية. تدرب على الفرق بين الكتابة والصوت.",
+      "",
+      ""
+    ]
+  ],
+  "episodes": [
+    {
+      "title": "التحية الرسمية",
+      "files": [
+        "sound/fsi-01-01.mp3",
+        "sound/fsi-01-02.mp3",
+        "sound/fsi-01-03.mp3",
+        "sound/fsi-01-04.mp3",
+        "sound/fsi-01-05.mp3"
+      ]
+    },
+    {
+      "title": "السؤال عن الاتجاهات",
+      "files": [
+        "sound/fsi-03-01.mp3",
+        "sound/fsi-03-02.mp3",
+        "sound/fsi-03-03.mp3",
+        "sound/fsi-03-04.mp3",
+        "sound/fsi-03-05.mp3",
+        "sound/fsi-03-06.mp3",
+        "sound/fsi-03-07.mp3"
+      ]
+    },
+    {
+      "title": "محطة القطار والمطعم",
+      "files": [
+        "sound/fsi-04-01.mp3",
+        "sound/fsi-04-02.mp3",
+        "sound/fsi-04-03.mp3",
+        "sound/fsi-04-04.mp3",
+        "sound/fsi-04-05.mp3"
+      ]
+    }
+  ]
+}
