@@ -1,0 +1,1529 @@
+[
+  {
+    "level": "Pre-A1",
+    "title": "أول يوم في الصف",
+    "de": "Der erste Kurstag",
+    "goal": [
+      "أحيي المعلم وأودعه.",
+      "أقدم اسمي وأطلب تكرار الكلام.",
+      "أميز أربع عبارات صفية مسموعة."
+    ],
+    "intro": "تخيّل أنك تدخل صفًا جديدًا ولا تعرف أحدًا. هدفك اليوم ليس حفظ كل القواعد، بل النجاح في أول تبادل قصير. ابدأ بسماع التحية، ثم قلها بصوتك، واستخدم اسمًا مستعارًا إن أردت.",
+    "words": [
+      [
+        "Guten Morgen",
+        "صباح الخير",
+        "Guten Morgen, Frau Klein."
+      ],
+      [
+        "Guten Tag",
+        "نهارك سعيد",
+        "Guten Tag, Herr Ali."
+      ],
+      [
+        "heißen",
+        "يُدعى",
+        "Ich heiße Lina."
+      ],
+      [
+        "verstehen",
+        "يفهم",
+        "Ich verstehe nicht."
+      ],
+      [
+        "bitte",
+        "من فضلك / تفضل",
+        "Langsam, bitte."
+      ],
+      [
+        "danke",
+        "شكرًا",
+        "Danke schön."
+      ],
+      [
+        "langsam",
+        "ببطء",
+        "Sprechen Sie langsam."
+      ],
+      [
+        "Auf Wiedersehen",
+        "إلى اللقاء",
+        "Auf Wiedersehen, Frau Klein."
+      ]
+    ],
+    "grammar": [
+      [
+        "Ich و Sie",
+        "Ich تعني أنا، وSie عند المخاطبة الرسمية تعني حضرتك/حضراتكم، وتكتب بحرف كبير. مع ich نقول heiße ومع Sie نقول heißen.",
+        "Ich heiße Lina. / Wie heißen Sie?"
+      ],
+      [
+        "طلب قصير",
+        "عند عدم الفهم يكفي Wie bitte? أو Langsam, bitte. لا تحتاج إلى جملة طويلة منذ اليوم الأول.",
+        "Wie bitte? Sprechen Sie bitte langsam."
+      ]
+    ],
+    "dialog": [
+      [
+        "Frau Klein: Guten Morgen!",
+        "المعلمة كلاين: صباح الخير!"
+      ],
+      [
+        "Lina: Guten Morgen. Ich heiße Lina.",
+        "لينا: صباح الخير. اسمي لينا."
+      ],
+      [
+        "Frau Klein: Herzlich willkommen!",
+        "المعلمة: أهلًا وسهلًا!"
+      ],
+      [
+        "Lina: Wie bitte?",
+        "لينا: عفوًا، ماذا قلتِ؟"
+      ],
+      [
+        "Frau Klein: Willkommen!",
+        "المعلمة: أهلًا بك!"
+      ],
+      [
+        "Lina: Danke schön.",
+        "لينا: شكرًا جزيلًا."
+      ]
+    ],
+    "reading": [
+      "Lina ist neu im Deutschkurs. Sie begrüßt Frau Klein. Sie versteht nicht alles. Sie fragt: Wie bitte? Frau Klein wiederholt langsam. Lina sagt Danke.",
+      "لينا جديدة في دورة الألمانية. تحيي المعلمة. لا تفهم كل شيء. تستوضح فتكرر المعلمة ببطء، ثم تشكرها لينا."
+    ],
+    "listen": "استمع إلى التحية وسؤال الحال والرد، أول مرة دون النص، ثم مع النص. لاحظ أن Ihnen للمخاطبة الرسمية.",
+    "audio": [
+      "sound/fsi-01-01.mp3",
+      "sound/fsi-01-02.mp3",
+      "sound/fsi-01-03.mp3"
+    ],
+    "script": "Guten Morgen. Ich heiße Lina. Wie heißen Sie? Langsam, bitte. Danke schön.",
+    "listenTask": "ما التحية التي سمعتها في البداية؟ هل سؤال الحال رسمي أم غير رسمي؟",
+    "listenAnswer": "Guten Morgen. السؤال Wie geht es Ihnen? رسمي.",
+    "speak": "الطالب أ يؤدي دور طالب جديد، والطالب ب يؤدي دور المعلم. بدّل الدور. استخدم تحية واسمًا وطلب تكرار ووداعًا.",
+    "write": "اكتب 4 عبارات قصيرة: تحية، اسمك، طلب تكرار، شكر.",
+    "model": "Guten Morgen! Ich heiße Lina. Wie bitte? Danke schön.",
+    "errors": [
+      [
+        "Ich heißen Lina.",
+        "Ich heiße Lina.",
+        "مع ich تكون نهاية الفعل هنا -e."
+      ],
+      [
+        "Wie heißt Sie?",
+        "Wie heißen Sie?",
+        "Sie الرسمية تأخذ صيغة heißen."
+      ]
+    ],
+    "teacher": [
+      "اعرض التحية واقرأ الأسماء بصوت واضح؛ لا تبدأ بجدول التصريف الكامل.",
+      "اسمع التسجيلات الثلاثة وأوقف كل مقطع ليقلده الطلاب؛ اكتب العبارات بالترتيب.",
+      "وزع الأدوار بين طالب ومعلم؛ اجعل كل طالب يطلب التكرار مرة واحدة.",
+      "اعرض نص القراءة، واطلب تحديد التحية وطلب التكرار قبل كشف المعنى.",
+      "اجمع أربع عبارات مكتوبة، وقدم ملاحظة واحدة لكل طالب."
+    ],
+    "support": "بطاقات اختيار للكلمات، والتكرار الجماعي قبل الأداء الفردي؛ للمتقدم نسبيًا أضف Wie geht es Ihnen?",
+    "homework": "سجل لنفسك حوارًا قصيرًا من أربع عبارات، ثم استمع إليه وقارن بالنموذج.",
+    "rubric": [
+      "تحية ملائمة",
+      "اسم واضح",
+      "طلب تكرار مفهوم",
+      "شكر أو وداع"
+    ],
+    "id": "studio-1",
+    "minutes": 45,
+    "questions": [
+      {
+        "text": "ما تحية الصباح؟",
+        "options": [
+          "Guten Morgen",
+          "Guten Abend",
+          "Gute Nacht"
+        ],
+        "answer": 0,
+        "why": "Morgen تعني الصباح."
+      },
+      {
+        "text": "Ich ___ Lina.",
+        "options": [
+          "heißt",
+          "heiße",
+          "heißen"
+        ],
+        "answer": 1,
+        "why": "مع ich: heiße."
+      },
+      {
+        "text": "ما معنى Wie bitte?",
+        "options": [
+          "أين تسكن؟",
+          "كم السعر؟",
+          "عفوًا، ماذا قلت؟"
+        ],
+        "answer": 2,
+        "why": "طلب التكرار."
+      },
+      {
+        "text": "ما اسم المعلمة في النص؟",
+        "options": [
+          "Frau Klein",
+          "Lina",
+          "Herr Becker"
+        ],
+        "answer": 0,
+        "why": "لينا هي الطالبة."
+      },
+      {
+        "text": "لماذا تطلب لينا التكرار؟",
+        "options": [
+          "تريد أن تغادر",
+          "لا تفهم كل الكلام",
+          "تبحث عن محطة"
+        ],
+        "answer": 1,
+        "why": "Sie versteht nicht alles."
+      },
+      {
+        "text": "أي عبارة تطلب البطء؟",
+        "options": [
+          "Danke schön.",
+          "Gute Nacht.",
+          "Langsam, bitte."
+        ],
+        "answer": 2,
+        "why": "langsam تعني ببطء."
+      },
+      {
+        "text": "Wie ___ Sie?",
+        "options": [
+          "heißen",
+          "heiße",
+          "heißt"
+        ],
+        "answer": 0,
+        "why": "Sie الرسمية مع heißen."
+      },
+      {
+        "text": "أي عبارة مناسبة للتوديع؟",
+        "options": [
+          "Wie bitte",
+          "Auf Wiedersehen",
+          "Guten Morgen"
+        ],
+        "answer": 1,
+        "why": "إلى اللقاء."
+      }
+    ]
+  },
+  {
+    "level": "A1",
+    "title": "موعد في المكتبة",
+    "de": "Ein Treffen in der Bibliothek",
+    "goal": [
+      "أسأل عن الوقت والمكان.",
+      "أصف برنامجًا يوميًا مستخدمًا الفعل في الموقع الثاني.",
+      "أكتب رسالة قصيرة لتأكيد الموعد."
+    ],
+    "intro": "تريد لقاء صديق في المكتبة. عليك تحديد الساعة، ثم التأكد من المكان وإرسال رسالة تأكيد. انتبه إلى أن الساعة بالألمانية قد تقال رسميًا (um vierzehn Uhr) أو في المحادثة (um zwei Uhr nachmittags).",
+    "words": [
+      [
+        "die Bibliothek, -en",
+        "المكتبة",
+        "Die Bibliothek öffnet um neun."
+      ],
+      [
+        "der Termin, -e",
+        "الموعد",
+        "Ich habe einen Termin."
+      ],
+      [
+        "die Uhrzeit, -en",
+        "الوقت المحدد",
+        "Welche Uhrzeit passt dir?"
+      ],
+      [
+        "der Eingang, Eingänge",
+        "المدخل",
+        "Wir treffen uns am Eingang."
+      ],
+      [
+        "öffnen",
+        "يفتح",
+        "Die Bibliothek öffnet um neun Uhr."
+      ],
+      [
+        "schließen",
+        "يغلق",
+        "Sie schließt um achtzehn Uhr."
+      ],
+      [
+        "warten",
+        "ينتظر",
+        "Ich warte am Eingang."
+      ],
+      [
+        "passen",
+        "يناسب",
+        "Vierzehn Uhr passt mir."
+      ]
+    ],
+    "grammar": [
+      [
+        "الموقع الثاني للفعل",
+        "في الجملة الخبرية يشغل الفعل المصرف الموقع الثاني، وليس بالضرورة الكلمة الثانية. يمكن أن يبدأ الكلام بالفاعل أو بظرف الوقت.",
+        "Ich lerne heute. / Heute lerne ich."
+      ],
+      [
+        "الوقت والمكان",
+        "um للساعة المحددة، am لليوم، in der Bibliothek للمكان الثابت. انتبه إلى ترتيب الجملة بعد تقديم الوقت.",
+        "Am Montag treffen wir uns um zehn Uhr in der Bibliothek."
+      ],
+      [
+        "أسئلة المعلومات",
+        "Wann للسؤال عن الزمن، Wo للمكان. يأتي الفعل بعد كلمة السؤال ثم الفاعل.",
+        "Wann treffen wir uns? Wo wartest du?"
+      ]
+    ],
+    "dialog": [
+      [
+        "Nora: Wann treffen wir uns morgen?",
+        "نورا: متى نلتقي غدًا؟"
+      ],
+      [
+        "Sami: Um vierzehn Uhr. Passt dir das?",
+        "سامي: الساعة الثانية ظهرًا. هل يناسبك؟"
+      ],
+      [
+        "Nora: Ja. Wo treffen wir uns?",
+        "نورا: نعم. أين؟"
+      ],
+      [
+        "Sami: Am Eingang der Bibliothek.",
+        "سامي: عند مدخل المكتبة."
+      ],
+      [
+        "Nora: Gut, ich warte dort.",
+        "نورا: جيد، سأنتظر هناك."
+      ],
+      [
+        "Sami: Bis morgen!",
+        "سامي: إلى الغد!"
+      ]
+    ],
+    "reading": [
+      "Die Stadtbibliothek ist am Dienstag von 9 bis 18 Uhr geöffnet. Nora und Sami treffen sich um 14 Uhr am Eingang. Zuerst lesen sie eine Stunde. Danach trinken sie einen Kaffee. Um 16 Uhr fährt Nora nach Hause.",
+      "تفتح مكتبة المدينة الثلاثاء من التاسعة إلى السادسة مساء. يلتقي الصديقان الساعة الثانية عند المدخل، يقرآن ساعة ثم يشربان القهوة. في الرابعة تعود نورا إلى البيت."
+    ],
+    "listen": "تدريب إضافي على Wo من تسجيلات FSI. اسمع السؤال عن محطة القطار أو المطار؛ لا تخلط بين هذا المقطع وبين نص المكتبة الأصلي.",
+    "audio": [
+      "sound/fsi-03-01.mp3",
+      "sound/fsi-04-01.mp3"
+    ],
+    "script": "Hallo Nora. Wir treffen uns am Dienstag um vierzehn Uhr am Eingang der Bibliothek. Danach trinken wir Kaffee. Bis morgen!",
+    "listenTask": "لنص المعلم: في أي يوم وساعة وأين يتم اللقاء؟",
+    "listenAnswer": "Dienstag, 14 Uhr, am Eingang der Bibliothek.",
+    "speak": "تدريب ثنائي: أحدكما متاح الإثنين صباحًا والآخر الثلاثاء بعد الظهر. تفاوضا على وقت ومكان، ثم أعيدا الاتفاق بصوت واضح.",
+    "write": "اكتب رسالة 25–40 كلمة لصديق تتضمن اليوم والساعة والمكان وسؤالًا للتأكيد.",
+    "model": "Hallo Nora, wir treffen uns am Dienstag um 14 Uhr am Eingang der Bibliothek. Danach können wir Kaffee trinken. Passt dir das? Bis morgen! Sami",
+    "errors": [
+      [
+        "Heute ich lerne Deutsch.",
+        "Heute lerne ich Deutsch.",
+        "ظرف الوقت أولًا ثم الفعل."
+      ],
+      [
+        "Wir treffen uns am 14 Uhr.",
+        "Wir treffen uns um 14 Uhr.",
+        "um مع الساعة."
+      ]
+    ],
+    "teacher": [
+      "اكتب يومًا وساعتين على السبورة واطلب من الطلاب قراءتها.",
+      "قارن الجملتين Ich lerne heute وHeute lerne ich بالبطاقات.",
+      "اقرأ نص الاستماع مرتين، واجعل الطلاب يملؤون اليوم والوقت والمكان.",
+      "اطلب من الثنائيات تغيير الوقت والمكان في الحوار، ثم تبادل الأدوار.",
+      "صحح الرسائل وفق اكتمال المعلومات وموقع الفعل؛ لا تعاقب كل خطأ صغير."
+    ],
+    "support": "استخدم ساعة مرسومة وبطاقات Heute / Am Dienstag / Um zehn Uhr. تحدٍ إضافي: أضف سببًا بسيطًا.",
+    "homework": "اكتب برنامج يوم الغد في خمس جمل، ثلاث منها تبدأ بتعبير زمني.",
+    "rubric": [
+      "اليوم والساعة والمكان",
+      "الفعل في الموقع الثاني",
+      "طلب تأكيد واضح",
+      "رسالة مفهومة"
+    ],
+    "id": "studio-2",
+    "minutes": 45,
+    "questions": [
+      {
+        "text": "Wann للسؤال عن",
+        "options": [
+          "الشخص",
+          "الوقت",
+          "المكان"
+        ],
+        "answer": 1,
+        "why": "Wann = متى."
+      },
+      {
+        "text": "Heute ___ ich in der Bibliothek.",
+        "options": [
+          "ich lerne",
+          "lernen",
+          "lerne"
+        ],
+        "answer": 2,
+        "why": "الفعل ثاني عنصر."
+      },
+      {
+        "text": "Wir treffen uns ___ 14 Uhr.",
+        "options": [
+          "um",
+          "am",
+          "in"
+        ],
+        "answer": 0,
+        "why": "um مع الساعة."
+      },
+      {
+        "text": "متى تفتح المكتبة يوم الثلاثاء؟",
+        "options": [
+          "18 Uhr",
+          "9 Uhr",
+          "14 Uhr"
+        ],
+        "answer": 1,
+        "why": "النص يذكر von 9 bis 18 Uhr."
+      },
+      {
+        "text": "أين يلتقي الصديقان؟",
+        "options": [
+          "Zu Hause",
+          "Am Bahnhof",
+          "Am Eingang"
+        ],
+        "answer": 2,
+        "why": "مكان اللقاء المدخل."
+      },
+      {
+        "text": "ماذا يفعلان أولًا؟",
+        "options": [
+          "Sie lesen.",
+          "Sie fahren nach Hause.",
+          "Sie essen zu Mittag."
+        ],
+        "answer": 0,
+        "why": "Zuerst lesen sie."
+      },
+      {
+        "text": "___ Dienstag treffen wir uns.",
+        "options": [
+          "Seit",
+          "Am",
+          "Um"
+        ],
+        "answer": 1,
+        "why": "am مع اليوم."
+      },
+      {
+        "text": "Passt dir das? تعني",
+        "options": [
+          "أين تعمل؟",
+          "هل تسمعني؟",
+          "هل يناسبك ذلك؟"
+        ],
+        "answer": 2,
+        "why": "passen يعني يناسب."
+      }
+    ]
+  },
+  {
+    "level": "A2",
+    "title": "إعادة ترتيب موعد",
+    "de": "Einen Termin verschieben",
+    "goal": [
+      "أشرح سبب تعذر الحضور.",
+      "أستخدم weil وPerfekt في رسالة.",
+      "أقترح موعدًا بديلًا وأطلب تأكيده."
+    ],
+    "intro": "لديك موعد مع مكتب خدمة، لكنك لا تستطيع الحضور. التواصل الجيد يتضمن الاعتذار، سببًا مختصرًا، بديلًا، وطلب التأكيد. لا تحتاج إلى كشف معلومات خاصة كي تشرح الموقف.",
+    "words": [
+      [
+        "verschieben",
+        "يغيّر موعدًا",
+        "Ich muss den Termin verschieben."
+      ],
+      [
+        "absagen",
+        "يلغي",
+        "Ich sage den Termin ab."
+      ],
+      [
+        "bestätigen",
+        "يؤكد",
+        "Bitte bestätigen Sie den Termin."
+      ],
+      [
+        "der Vorschlag, Vorschläge",
+        "الاقتراح",
+        "Danke für Ihren Vorschlag."
+      ],
+      [
+        "die Rückmeldung, -en",
+        "الرد أو التغذية الراجعة",
+        "Ich warte auf Ihre Rückmeldung."
+      ],
+      [
+        "verhindert sein",
+        "يتعذر حضوره",
+        "Ich bin morgen verhindert."
+      ],
+      [
+        "stattfinden",
+        "يقام",
+        "Der Termin findet am Freitag statt."
+      ],
+      [
+        "rechtzeitig",
+        "في الوقت المناسب",
+        "Bitte melden Sie sich rechtzeitig."
+      ]
+    ],
+    "grammar": [
+      [
+        "weil",
+        "تقدم weil سببًا وتضع الفعل المصرف في آخر التابعة. إذا بدأت بها الجملة فإن الفعل المصرف في الرئيسية يتبع الفاصلة.",
+        "Ich kann nicht kommen, weil ich arbeiten muss. / Weil ich arbeiten muss, kann ich nicht kommen."
+      ],
+      [
+        "Perfekt",
+        "نستخدم haben أو sein مع اسم المفعول Partizip II. مع absagen: hat abgesagt؛ ومع kommen عند الانتقال: ist gekommen.",
+        "Ich habe gestern angerufen. / Der Mitarbeiter ist später gekommen."
+      ],
+      [
+        "الطلب الرسمي",
+        "Könnten Sie ...? طلب مهذب، وIhnen/Ihre للمخاطب الرسمي. لا تنس فاصلة بعد التحية في الرسالة الألمانية.",
+        "Könnten Sie mir einen anderen Termin anbieten?"
+      ]
+    ],
+    "dialog": [
+      [
+        "Mitarbeiter: Guten Tag, Servicebüro.",
+        "الموظف: نهارك سعيد، مكتب الخدمة."
+      ],
+      [
+        "Lina: Guten Tag. Ich muss meinen Termin verschieben.",
+        "لينا: أحتاج إلى تغيير موعدي."
+      ],
+      [
+        "Mitarbeiter: Wann ist Ihr Termin?",
+        "متى موعدك؟"
+      ],
+      [
+        "Lina: Am Mittwoch. Ich kann leider nicht kommen, weil ich arbeiten muss.",
+        "الأربعاء، لكن يتعذر حضوري لأنني سأعمل."
+      ],
+      [
+        "Mitarbeiter: Freitag um zehn Uhr wäre möglich.",
+        "الجمعة الساعة العاشرة ممكنة."
+      ],
+      [
+        "Lina: Das passt mir. Können Sie mir den Termin schriftlich bestätigen?",
+        "يناسبني. هل تؤكدونه كتابة؟"
+      ]
+    ],
+    "reading": [
+      "Sehr geehrte Frau Weber, leider muss ich meinen Termin am 12. Mai um 9 Uhr verschieben, weil ich an diesem Tag arbeiten muss. Wäre ein Termin am Donnerstag oder Freitag möglich? Ich bin an beiden Tagen ab 11 Uhr erreichbar. Vielen Dank für Ihre Rückmeldung. Mit freundlichen Grüßen, Lina Ahmad.",
+      "السيدة فيبر المحترمة، أحتاج إلى تغيير موعدي في 12 مايو الساعة التاسعة بسبب العمل. هل يمكن الخميس أو الجمعة؟ أنا متاحة في اليومين ابتداء من الحادية عشرة. شكرًا على ردكم. مع التحية."
+    ],
+    "listen": "لا يوجد تسجيل بشري مطابق للمكالمة الأصلية؛ يقرأ المعلم أو شريك التدريب النص أدناه مرتين، دون إظهار النص أولًا.",
+    "audio": [],
+    "script": "Guten Tag, Frau Ahmad. Ihr Termin am Mittwoch kann leider nicht stattfinden. Wir können Ihnen Freitag um elf Uhr anbieten. Bitte bestätigen Sie den neuen Termin per E-Mail.",
+    "listenTask": "ما اليوم الملغى؟ وما الموعد المقترح؟ كيف تؤكده؟",
+    "listenAnswer": "Mittwoch. Freitag um elf Uhr. Per E-Mail.",
+    "speak": "أ: لديك موعد الأربعاء لكنك تعمل؛ ب: اقترح الجمعة أو الاثنين. أكدا يومًا وساعة وأنهيا المكالمة.",
+    "write": "اكتب رسالة رسمية 50–70 كلمة: التحية، الموعد القديم، السبب، بديلان، طلب تأكيد، الختام.",
+    "model": "Sehr geehrte Frau Weber,\nleider kann ich am Mittwoch um neun Uhr nicht kommen, weil ich arbeiten muss. Könnten Sie mir einen neuen Termin am Donnerstag oder Freitag anbieten? An beiden Tagen habe ich ab elf Uhr Zeit. Bitte bestätigen Sie mir den neuen Termin per E-Mail. Vielen Dank für Ihre Hilfe.\nMit freundlichen Grüßen\nLina Ahmad",
+    "errors": [
+      [
+        "weil ich muss arbeiten.",
+        "weil ich arbeiten muss.",
+        "الفعل المصرف آخر التابعة."
+      ],
+      [
+        "Ich habe gestern anrufen.",
+        "Ich habe gestern angerufen.",
+        "Perfekt يستخدم Partizip II."
+      ]
+    ],
+    "teacher": [
+      "اعرض نموذج موعد واطلب من الصف تحديد المعلومات الأساسية.",
+      "اعزل weil في مثالين ودرّب ترتيب الأفعال باستخدام بطاقات.",
+      "اقرأ إعلان التغيير مرتين؛ قارن ما كتبه الطلاب في اليوم والساعة.",
+      "نفذ مكالمتين بتبديل الأدوار؛ غيّر الموعد بين الجولات.",
+      "اطلب رسالة قصيرة وقيم عناصرها الستة، ثم اعرض النموذج."
+    ],
+    "support": "اعرض قوالب Ich kann nicht ..., weil ... وWäre ... möglich?؛ للمتقدم استخدم ظرفًا في بداية الرئيسية.",
+    "homework": "اكتب رسالة ثانية لطلب تغيير موعد مختلف، ثم اختصرها إلى جملتين واضحتين.",
+    "rubric": [
+      "ذكر الموعد القديم",
+      "سبب وبديل واضحان",
+      "weil صحيح",
+      "تحية وختام رسميان"
+    ],
+    "id": "studio-3",
+    "minutes": 45,
+    "questions": [
+      {
+        "text": "weil ich arbeiten ___",
+        "options": [
+          "ich muss",
+          "müssen",
+          "muss"
+        ],
+        "answer": 2,
+        "why": "الفعل المصرف آخر التابعة."
+      },
+      {
+        "text": "Ich habe gestern ___.",
+        "options": [
+          "angerufen",
+          "anrufen",
+          "rufe an"
+        ],
+        "answer": 0,
+        "why": "Perfekt: angerufen."
+      },
+      {
+        "text": "verschieben يعني",
+        "options": [
+          "شراء وثيقة",
+          "تغيير وقت الموعد",
+          "تأكيده دون تغيير"
+        ],
+        "answer": 1,
+        "why": "يعني نقل الموعد."
+      },
+      {
+        "text": "لماذا تريد لينا تغيير الموعد؟",
+        "options": [
+          "ستسافر دائمًا",
+          "نسيت اسم المكتب",
+          "لديها عمل"
+        ],
+        "answer": 2,
+        "why": "النص يذكر arbeiten."
+      },
+      {
+        "text": "متى يمكنها الحضور بحسب النص؟",
+        "options": [
+          "الخميس أو الجمعة بعد 11",
+          "الأربعاء الساعة 9 فقط",
+          "السبت الساعة 8"
+        ],
+        "answer": 0,
+        "why": "ab 11 Uhr."
+      },
+      {
+        "text": "Bitte ___ Sie den Termin.",
+        "options": [
+          "bestätige",
+          "bestätigen",
+          "bestätigt"
+        ],
+        "answer": 1,
+        "why": "فعل الأمر الرسمي مع Sie."
+      },
+      {
+        "text": "أي ختام رسمي مناسب؟",
+        "options": [
+          "Gute Nacht, Kumpel",
+          "Wie bitte?",
+          "Mit freundlichen Grüßen"
+        ],
+        "answer": 2,
+        "why": "ختام رسائل رسمي."
+      },
+      {
+        "text": "Weil ich arbeite, ___ ich nicht kommen.",
+        "options": [
+          "kann",
+          "ich kann",
+          "können"
+        ],
+        "answer": 0,
+        "why": "بعد التابعة يأتي فعل الرئيسية."
+      }
+    ]
+  },
+  {
+    "level": "B1",
+    "title": "حل مشكلة في العمل",
+    "de": "Ein Problem im Team lösen",
+    "goal": [
+      "أصف مشكلة وأثرها دون لوم.",
+      "أربط السبب والنتيجة والتنازل.",
+      "أقترح حلًا وألخص قرار الفريق."
+    ],
+    "intro": "في العمل لا يكفي أن تقول Es gibt ein Problem. تحتاج إلى تحديد ما حدث، وما الذي تأثر به، وما يمكن فعله. في هذه الوحدة ستتدرب على فصل الملاحظة عن الافتراض.",
+    "words": [
+      [
+        "die Lieferung, -en",
+        "الشحنة أو التسليم",
+        "Die Lieferung verspätet sich."
+      ],
+      [
+        "die Verzögerung, -en",
+        "التأخير",
+        "Die Verzögerung betrifft zwei Aufgaben."
+      ],
+      [
+        "der Ablauf, Abläufe",
+        "سير العمل",
+        "Wir ändern den Ablauf."
+      ],
+      [
+        "die Rückfrage, -n",
+        "سؤال استيضاحي",
+        "Bei Rückfragen melden Sie sich."
+      ],
+      [
+        "die Aufgabe, -n",
+        "المهمة",
+        "Wir verteilen die Aufgaben neu."
+      ],
+      [
+        "vereinbaren",
+        "يتفق على",
+        "Wir vereinbaren einen Termin."
+      ],
+      [
+        "die Ursache, -n",
+        "السبب",
+        "Die Ursache ist noch unklar."
+      ],
+      [
+        "die Lösung, -en",
+        "الحل",
+        "Wir suchen eine Lösung."
+      ]
+    ],
+    "grammar": [
+      [
+        "weil مقابل deshalb",
+        "weil تقدم السبب في تابعة، وdeshalb تربط النتيجة بجملة رئيسية مع الفعل في الموقع الثاني.",
+        "Die Lieferung ist spät, deshalb ändern wir den Plan. / Wir ändern den Plan, weil die Lieferung spät ist."
+      ],
+      [
+        "obwohl",
+        "تعرض معلومة تتعارض مع المتوقع. يبقى الفعل المصرف في نهاية التابعة.",
+        "Obwohl wir früh begonnen haben, sind wir noch nicht fertig."
+      ],
+      [
+        "اقتراح غير ملزم",
+        "Wir könnten ... تعرض احتمالًا عمليًا، وWir sollten ... تعطي توصية. لا تستخدم صيغة أمر حين تريد فتح نقاش.",
+        "Wir könnten die Aufgaben neu verteilen."
+      ]
+    ],
+    "dialog": [
+      [
+        "Eva: Die Lieferung kommt erst am Nachmittag.",
+        "إيفا: ستصل الشحنة بعد الظهر فقط."
+      ],
+      [
+        "Samir: Welche Aufgaben sind davon betroffen?",
+        "سمير: ما المهام المتأثرة؟"
+      ],
+      [
+        "Eva: Die Vorbereitung im Lager muss warten.",
+        "التحضير في المستودع يجب أن ينتظر."
+      ],
+      [
+        "Samir: Wir könnten zuerst die Listen aktualisieren.",
+        "يمكننا أولًا تحديث القوائم."
+      ],
+      [
+        "Eva: Gute Idee. Danach prüfen wir den neuen Zeitplan.",
+        "فكرة جيدة، وبعدها نراجع الجدول."
+      ],
+      [
+        "Samir: Ich halte die Entscheidung schriftlich fest.",
+        "سأوثق القرار كتابة."
+      ]
+    ],
+    "reading": [
+      "Am Montag erfährt ein Team, dass eine Lieferung erst am Nachmittag ankommt. Die genaue Ursache ist noch unklar. Zwei Mitarbeitende können deshalb ihre geplanten Aufgaben nicht beginnen. Die Teamleiterin schlägt vor, zunächst Bestandslisten zu prüfen. Obwohl der ursprüngliche Zeitplan nicht eingehalten werden kann, sollen die wichtigsten Aufgaben bis zum Abend erledigt sein. Um 14 Uhr will das Team erneut besprechen, ob die Lieferung angekommen ist. Niemand soll eine Ursache behaupten, bevor sie geklärt wurde.",
+      "يعلم الفريق الاثنين أن الشحنة لن تصل قبل بعد الظهر. السبب غير واضح. يتعذر على موظفين البدء بمهامهما. تقترح المديرة مراجعة قوائم المخزون. رغم تعطل الجدول الأصلي، ينبغي إكمال أهم المهام حتى المساء. الساعة الثانية سيتحقق الفريق مجددًا من وصول الشحنة. لا ينبغي الجزم بالسبب قبل توضيحه."
+    ],
+    "listen": "اقرأ النص للطلاب مرتين؛ المرة الأولى لتحديد المشكلة والثانية لخطة العمل. هذا نص استماع للمعلم وليس تسجيلًا جديدًا.",
+    "audio": [],
+    "script": "Die Lieferung ist verspätet. Wir wissen noch nicht, warum. Bitte prüft bis zwölf Uhr die Bestandslisten. Um vierzehn Uhr treffen wir uns erneut. Dann entscheiden wir über den weiteren Ablauf.",
+    "listenTask": "ما المعلومة غير المعروفة؟ ما المهمة حتى الظهر؟ متى الاجتماع التالي؟",
+    "listenAnswer": "Ursache unbekannt; Bestandslisten bis 12 Uhr prüfen; Treffen um 14 Uhr.",
+    "speak": "ثلاثة أدوار: موظف متأثر، منسق، قائد فريق. اقترحوا بديلين وحددوا مسؤولًا ووقت مراجعة. لا تفترضوا سببًا غير معروف.",
+    "write": "اكتب بريدًا 80–100 كلمة يلخص المشكلة والأثر واقتراحين وقرار المتابعة.",
+    "model": "Hallo zusammen,\ndie Lieferung kommt heute später als geplant. Deshalb können wir zwei Aufgaben im Lager noch nicht beginnen. Die Ursache ist bisher unklar. Wir könnten zunächst die Bestandslisten prüfen und danach die offenen Fragen sammeln. Obwohl der Zeitplan angepasst werden muss, sollten wir die wichtigsten Aufgaben bis zum Abend erledigen. Um 14 Uhr treffen wir uns erneut und entscheiden, wie es weitergeht. Bitte meldet euch, falls weitere Schwierigkeiten auftreten.\nViele Grüße\nSamir",
+    "errors": [
+      [
+        "Deshalb wir ändern den Plan.",
+        "Deshalb ändern wir den Plan.",
+        "deshalb يشغل الموقع الأول."
+      ],
+      [
+        "Obwohl wir haben früh begonnen",
+        "Obwohl wir früh begonnen haben",
+        "المساعد آخر التابعة."
+      ]
+    ],
+    "teacher": [
+      "اعرض مشكلة مبهمة واطلب من الصف تمييز الحقيقة من السبب المفترض.",
+      "درّب weil/deshalb/obwohl بإعادة صياغة الجمل.",
+      "اقرأ النص، واطلب ملء جدول المشكلة، الأثر، المسؤول، الموعد.",
+      "نظم اجتماعًا مصغرًا بثلاثة أدوار، وأوقفه عند صياغة قرار واضح.",
+      "قيّم البريد على الدقة والربط والاقتراحات، لا على طول النص وحده."
+    ],
+    "support": "اعطِ جدولًا من أربع خانات؛ للمتمكن اطلب اعتراضًا مهذبًا على أحد الحلول.",
+    "homework": "اختر مشكلة غير شخصية واكتب سببًا معلومًا أو غير معلوم، وأثرًا وبديلين وموعد متابعة.",
+    "rubric": [
+      "الملاحظة منفصلة عن التخمين",
+      "السبب والنتيجة واضحان",
+      "اقتراحان قابلان للفهم",
+      "قرار متابعة محدد"
+    ],
+    "id": "studio-4",
+    "minutes": 45,
+    "questions": [
+      {
+        "text": "Deshalb ___ wir den Plan.",
+        "options": [
+          "ändern",
+          "wir ändern",
+          "ändert"
+        ],
+        "answer": 0,
+        "why": "الفعل في الموقع الثاني."
+      },
+      {
+        "text": "Obwohl wir früh begonnen ___, ...",
+        "options": [
+          "hat",
+          "haben",
+          "haben wir"
+        ],
+        "answer": 1,
+        "why": "الفعل المساعد في نهاية التابعة."
+      },
+      {
+        "text": "Was ist noch unklar?",
+        "options": [
+          "Der Wochentag.",
+          "Die Uhrzeit des Treffens.",
+          "Die Ursache."
+        ],
+        "answer": 2,
+        "why": "السبب لم يتضح."
+      },
+      {
+        "text": "Was prüft das Team zuerst?",
+        "options": [
+          "Die Bestandslisten.",
+          "Die Reisepässe.",
+          "Die Speisekarte."
+        ],
+        "answer": 0,
+        "why": "يقترح مراجعة قوائم المخزون."
+      },
+      {
+        "text": "Wann trifft sich das Team erneut?",
+        "options": [
+          "Morgen.",
+          "Um 14 Uhr.",
+          "Um 9 Uhr."
+        ],
+        "answer": 1,
+        "why": "الساعة الثانية."
+      },
+      {
+        "text": "Wir könnten ... يعبر عن",
+        "options": [
+          "حقيقة منتهية",
+          "إلزام قطعي",
+          "اقتراح"
+        ],
+        "answer": 2,
+        "why": "صيغة احتمال."
+      },
+      {
+        "text": "أي عبارة تفصل المعلومة عن الافتراض؟",
+        "options": [
+          "Die Ursache ist noch unklar.",
+          "Die Ursache ist sicher bekannt.",
+          "Alle sind schuld."
+        ],
+        "answer": 0,
+        "why": "لا تجزم بما لا تعرف."
+      },
+      {
+        "text": "Die Lieferung kommt spät, ___ ändern wir den Plan.",
+        "options": [
+          "obwohl",
+          "deshalb",
+          "weil"
+        ],
+        "answer": 1,
+        "why": "الجملة التالية رئيسية ونتيجة."
+      }
+    ]
+  },
+  {
+    "level": "B2",
+    "title": "التفاوض دون سوء فهم",
+    "de": "Einen Kompromiss aushandeln",
+    "goal": [
+      "أحدد موقفي وشروطي.",
+      "أوازن بين مزايا وتكاليف بديلين.",
+      "أكتب اتفاقًا مشروطًا لا يبالغ في الالتزام."
+    ],
+    "intro": "في التفاوض المهني قد يتفق الطرفان على الهدف ويختلفان على الكلفة أو الزمن. تتيح الصياغة الدقيقة عرض الاستعداد دون وعد نهائي. تدرب على الإقرار بجزء من اقتراح ثم تقديم شرط واضح.",
+    "words": [
+      [
+        "der Kompromiss, -e",
+        "الحل الوسط",
+        "Wir suchen einen Kompromiss."
+      ],
+      [
+        "die Laufzeit, -en",
+        "مدة التنفيذ أو العقد",
+        "Die Laufzeit beträgt drei Monate."
+      ],
+      [
+        "der Aufwand",
+        "الجهد أو الكلفة",
+        "Der Aufwand ist schwer einzuschätzen."
+      ],
+      [
+        "die Voraussetzung, -en",
+        "الشرط المسبق",
+        "Das ist eine wichtige Voraussetzung."
+      ],
+      [
+        "zustimmen",
+        "يوافق",
+        "Wir stimmen dem Vorschlag zu."
+      ],
+      [
+        "infrage kommen",
+        "يكون خيارًا واردًا",
+        "Eine andere Variante käme infrage."
+      ],
+      [
+        "verbindlich",
+        "ملزم",
+        "Die Zusage ist noch nicht verbindlich."
+      ],
+      [
+        "die Nachbesserung, -en",
+        "التحسين أو الإصلاح اللاحق",
+        "Wir vereinbaren eine Nachbesserung."
+      ]
+    ],
+    "grammar": [
+      [
+        "zwar ... aber",
+        "تعترف بجانب إيجابي ثم تضيف تحفظًا. قد يكون التحفظ مرتبطًا بالكلفة أو الأدلة أو الزمن، لا رفضًا كاملًا.",
+        "Der Vorschlag ist zwar sinnvoll, aber zu aufwendig."
+      ],
+      [
+        "Konjunktiv II",
+        "käme infrage وwäre möglich وwir wären bereit تعرض احتمالًا أو استعدادًا، لا قرارًا منجزًا.",
+        "Eine kürzere Laufzeit käme infrage."
+      ],
+      [
+        "sofern / unter der Voraussetzung, dass",
+        "تجعلان الموافقة مرتبطة بشرط. يذهب الفعل المصرف إلى نهاية التابعة. احرص على نقل الشرط في أي تلخيص.",
+        "Wir stimmen zu, sofern die Kosten vorher geklärt werden."
+      ]
+    ],
+    "dialog": [
+      [
+        "A: Wir schlagen eine Laufzeit von sechs Monaten vor.",
+        "أ: نقترح مدة ستة أشهر."
+      ],
+      [
+        "B: Das wäre sinnvoll, aber unser Budget ist begrenzt.",
+        "ب: قد يكون ذلك مناسبًا، لكن ميزانيتنا محدودة."
+      ],
+      [
+        "A: Eine kürzere Pilotphase käme ebenfalls infrage.",
+        "أ: مرحلة تجريبية أقصر قد تكون خيارًا."
+      ],
+      [
+        "B: Wir wären bereit, drei Monate zu testen, sofern die Ergebnisse dokumentiert werden.",
+        "ب: نحن مستعدون لتجربة ثلاثة أشهر شرط توثيق النتائج."
+      ],
+      [
+        "A: Können wir danach gemeinsam entscheiden?",
+        "أ: هل يمكننا اتخاذ القرار بعد ذلك معًا؟"
+      ],
+      [
+        "B: Ja. Eine endgültige Zusage gibt es erst nach der Prüfung.",
+        "ب: نعم. الالتزام النهائي بعد المراجعة فقط."
+      ]
+    ],
+    "reading": [
+      "Ein Weiterbildungsteam muss zwischen zwei Angeboten wählen. Das erste bietet sechs Monate Betreuung, ist aber teurer. Das zweite umfasst eine dreimonatige Pilotphase; nach Ablauf könnten die Leistungen angepasst werden. Die Beschäftigten wünschen sich regelmäßige Rückmeldungen, während die Leitung vor allem verlässliche Kosten benötigt. In der Besprechung zeichnet sich ein Kompromiss ab: Die kürzere Variante soll getestet werden, sofern Kriterien und Kosten vorab schriftlich festgelegt werden. Ein endgültiger Vertrag ist damit noch nicht vereinbart. Die Beteiligten wollen nach drei Monaten gemeinsam prüfen, ob die Fortsetzung sinnvoll ist.",
+      "يختار فريق تدريب بين عرضين. الأول يقدم ستة أشهر من المتابعة لكنه أغلى. الثاني تجربة ثلاثة أشهر قابلة للتعديل بعدها. يرغب العاملون بتغذية راجعة دورية، فيما تحتاج الإدارة إلى تكاليف موثوقة. يظهر حل وسط: اختبار الخيار الأقصر شرط تحديد المعايير والتكاليف مسبقًا كتابة. لم يُبرم عقد نهائي بعد. بعد ثلاثة أشهر سيقرر الأطراف ما إذا كان الاستمرار مناسبًا."
+    ],
+    "listen": "نص أصلي للقراءة الصفية؛ استمع دون رؤية النص ثم دوّن العرض والشرط وما لم يُحسم.",
+    "audio": [],
+    "script": "Wir wären bereit, eine dreimonatige Pilotphase zu beginnen. Voraussetzung ist, dass die Kosten vorher geklärt und die Ergebnisse dokumentiert werden. Über eine Verlängerung entscheiden wir erst nach der gemeinsamen Auswertung.",
+    "listenTask": "ما مدة التجربة؟ ما الشرطان؟ متى يتم قرار التمديد؟",
+    "listenAnswer": "Drei Monate; Kosten vorab klären und Ergebnisse dokumentieren; nach der gemeinsamen Auswertung.",
+    "speak": "ثنائي: طرف يريد جودة أعلى ولو بسعر أكبر، وطرف لديه سقف ميزانية. اتفقا على تجربة مشروطة ومعيار تقييم، ثم لخصا ما بقي غير محسوم.",
+    "write": "اكتب محضرًا 120–150 كلمة يلخص المواقف والبدائل والشرط والقرار المؤجل.",
+    "model": "In der Besprechung wurden zwei Varianten erörtert. Das erste Angebot ist zwar umfangreicher, würde jedoch höhere Kosten verursachen. Eine kürzere Pilotphase käme daher ebenfalls infrage. Die Beschäftigten wünschen sich regelmäßige Rückmeldungen; für die Leitung ist eine verlässliche Kostenplanung entscheidend. Beide Seiten wären bereit, eine dreimonatige Testphase zu beginnen, sofern die Kriterien und die Kosten vorab schriftlich festgelegt werden. Die Ergebnisse sollen dokumentiert und nach Ablauf der Phase gemeinsam ausgewertet werden. Eine endgültige Zusage wurde ausdrücklich noch nicht erteilt. Über eine mögliche Verlängerung wird erst nach der Auswertung entschieden. Bis dahin sollen die Verantwortlichen die offenen Fragen zur Umsetzung klären und einen Termin für die nächste Besprechung vereinbaren.",
+    "errors": [
+      [
+        "Wir stimmen zu, sofern werden die Kosten geklärt.",
+        "Wir stimmen zu, sofern die Kosten geklärt werden.",
+        "الفعل في نهاية التابعة."
+      ],
+      [
+        "Wir haben zugestimmt. (مع أن العرض مشروط)",
+        "Wir wären unter bestimmten Voraussetzungen bereit zuzustimmen.",
+        "لا تحول الاستعداد إلى قرار."
+      ]
+    ],
+    "teacher": [
+      "وزع دورين متعارضين في الأولويات من دون حل جاهز.",
+      "حلل zwar/aber وsofern في الحوار وأبرز الفرق بين Zusage وBereitschaft.",
+      "اقرأ النص المسموع واطلب تدوين الشروط، ثم صحح باستخراج الكلمات المفتاحية.",
+      "نفذ التفاوض ثم بدّل الأدوار؛ راقب التزام المتحدث بحدود الاتفاق.",
+      "اطلب محضرًا مختصرًا وقارن صياغة الشرط في كل محضر."
+    ],
+    "support": "اعرض قوالب صياغة؛ للطلاب الأقوى اطلب ذكر اعتراض مضاد ومقترح ثالث.",
+    "homework": "حوّل محضر الدرس إلى رسالة رسمية تؤكد الشروط دون الادعاء بقرار نهائي.",
+    "rubric": [
+      "عرض موقفين",
+      "شرط دقيق",
+      "تمييز القرار والاستعداد",
+      "ربط لغوي ونبرة مهنية"
+    ],
+    "id": "studio-5",
+    "minutes": 45,
+    "questions": [
+      {
+        "text": "zwar ... aber تستخدم لـ",
+        "options": [
+          "تحديد وقت",
+          "إقرار وتحفظ",
+          "نفي مزدوج"
+        ],
+        "answer": 1,
+        "why": "تعرض جانبًا إيجابيًا ثم قيدًا."
+      },
+      {
+        "text": "Eine kürzere Laufzeit ___ infrage.",
+        "options": [
+          "kommen",
+          "kämen",
+          "käme"
+        ],
+        "answer": 2,
+        "why": "المفرد في Konjunktiv II."
+      },
+      {
+        "text": "Sofern die Kosten geklärt ___ ...",
+        "options": [
+          "werden",
+          "sie werden",
+          "wird sie"
+        ],
+        "answer": 0,
+        "why": "الفعل في آخر التابعة."
+      },
+      {
+        "text": "ما عيب العرض الأول؟",
+        "options": [
+          "لا يتضمن متابعة",
+          "تكلفته أعلى",
+          "ليس له مدة"
+        ],
+        "answer": 1,
+        "why": "النص يذكر teurer."
+      },
+      {
+        "text": "ما مدة الخيار الأقصر؟",
+        "options": [
+          "ستة أشهر",
+          "سنة",
+          "ثلاثة أشهر"
+        ],
+        "answer": 2,
+        "why": "dreimonatige Pilotphase."
+      },
+      {
+        "text": "هل أُبرم عقد نهائي؟",
+        "options": [
+          "لا",
+          "نعم بلا شرط",
+          "انتهى التنفيذ"
+        ],
+        "answer": 0,
+        "why": "noch nicht vereinbart."
+      },
+      {
+        "text": "verbindlich يعني",
+        "options": [
+          "مؤقت دائمًا",
+          "ملزم",
+          "مجهول"
+        ],
+        "answer": 1,
+        "why": "يعني إلزاميًا."
+      },
+      {
+        "text": "أي تلخيص صحيح؟",
+        "options": [
+          "اتفقوا على عقد نهائي فورًا.",
+          "رُفض كل عرض.",
+          "التجربة مشروطة بتحديد المعايير والتكاليف."
+        ],
+        "answer": 2,
+        "why": "sofern تحفظ الشرط."
+      }
+    ]
+  },
+  {
+    "level": "C1",
+    "title": "قراءة البيانات وكتابة تقرير",
+    "de": "Befunde einordnen",
+    "goal": [
+      "أميز النتيجة عن تفسيرها.",
+      "أصوغ قيدًا منهجيًا وتحفظًا.",
+      "ألخص نتائج محدودة دون تعميم."
+    ],
+    "intro": "الكتابة الأكاديمية لا تكتسب قوتها من الجزم، بل من مطابقة العبارة لما تسمح به الأدلة. ستقرأ وصفًا لدراسة افتراضية وتتعلم نقل نتيجة وقيد وسؤال مفتوح بلغة دقيقة.",
+    "words": [
+      [
+        "der Befund, -e",
+        "النتيجة البحثية",
+        "Der Befund ist vorläufig."
+      ],
+      [
+        "die Stichprobe, -n",
+        "العينة",
+        "Die Stichprobe ist klein."
+      ],
+      [
+        "der Zusammenhang, Zusammenhänge",
+        "الارتباط",
+        "Ein Zusammenhang wurde beobachtet."
+      ],
+      [
+        "die Kausalität",
+        "السببية",
+        "Die Kausalität ist nicht geklärt."
+      ],
+      [
+        "nahelegen",
+        "يرجح أو يشير إلى",
+        "Die Daten legen eine Prüfung nahe."
+      ],
+      [
+        "die Einschränkung, -en",
+        "القيد",
+        "Diese Einschränkung ist wesentlich."
+      ],
+      [
+        "aussagekräftig",
+        "ذو دلالة",
+        "Die Daten sind nur bedingt aussagekräftig."
+      ],
+      [
+        "verallgemeinern",
+        "يعمم",
+        "Die Ergebnisse lassen sich nicht verallgemeinern."
+      ]
+    ],
+    "grammar": [
+      [
+        "صياغة التحفظ",
+        "Die Daten legen nahe, dass ... تعبر عن ترجيح، وlassen offen, ob ... تحدد ما لم تحسمه البيانات. لا تستخدم beweisen حين تكون الدراسة وصفية فقط.",
+        "Die Befunde legen nahe, dass weitere Untersuchungen sinnvoll wären."
+      ],
+      [
+        "أسلوب اسمي",
+        "aufgrund + Genitiv يربط القيد بالنتيجة. يمكن إعادة صياغة weil die Stichprobe klein ist إلى aufgrund der kleinen Stichprobe دون تغيير المعنى.",
+        "Aufgrund der kleinen Stichprobe sind die Ergebnisse vorsichtig zu interpretieren."
+      ],
+      [
+        "نقل الكلام",
+        "Konjunktiv I يفصل الكلام المنقول عن موقف الكاتب، ويُستخدم في الأسلوب الرسمي. مع sie جمعًا: seien، ومع er: sei.",
+        "Die Autorin erklärte, die Daten seien vorläufig."
+      ]
+    ],
+    "dialog": [
+      [
+        "A: Die Zufriedenheit ist nach dem Kurs gestiegen.",
+        "أ: ازداد الرضا بعد الدورة."
+      ],
+      [
+        "B: Können wir daraus auf die Wirkung des Kurses schließen?",
+        "ب: هل يمكن استنتاج أثر الدورة؟"
+      ],
+      [
+        "A: Nicht ohne Weiteres. Es gab keine Vergleichsgruppe.",
+        "أ: ليس ببساطة؛ لم توجد مجموعة مقارنة."
+      ],
+      [
+        "B: Dann sollten wir von einem beobachteten Zusammenhang sprechen.",
+        "ب: إذن ينبغي التحدث عن ارتباط ملحوظ."
+      ],
+      [
+        "A: Genau. Außerdem fehlen Daten zur langfristigen Entwicklung.",
+        "أ: بالضبط. كما تغيب بيانات التطور طويل الأمد."
+      ]
+    ],
+    "reading": [
+      "In einer fiktiven Untersuchung wurden 38 Teilnehmende eines Sprachkurses unmittelbar vor und nach dem Kurs nach ihrer subjektiven Sicherheit beim Sprechen gefragt. Die Befragten berichteten im Durchschnitt von größerer Sicherheit nach dem Kurs. Allerdings nahmen ausschließlich Personen teil, die den Kurs abgeschlossen hatten. Es gab keine Vergleichsgruppe; eine spätere Befragung fand nicht statt. Die Beobachtung lässt daher weder eine Aussage über die Wirkung des Kurses bei allen Lernenden noch über deren langfristige Entwicklung zu. Denkbar ist, dass neben dem Unterricht auch andere Faktoren zur Veränderung beitrugen. Für eine belastbarere Einschätzung wären eine breitere Stichprobe und zusätzliche Messzeitpunkte sinnvoll.",
+      "في دراسة خيالية سُئل 38 مشاركًا في دورة لغة قبلها وبعدها مباشرة عن شعورهم بالثقة أثناء التحدث. أبلغوا في المتوسط عن زيادة الثقة. شارك فقط من أنهوا الدورة، ولم توجد مجموعة مقارنة أو متابعة لاحقة. لذلك لا تسمح الملاحظة بحكم عام عن أثر الدورة على كل المتعلمين أو التطور طويل الأمد. ربما ساهمت عوامل أخرى. لتقدير أقوى يُستحسن توسيع العينة وإضافة أوقات للقياس."
+    ],
+    "listen": "استماع صفي لنص المعلم، مع تدوين ثلاثة قيود. لا تسجيل مطابق ضمن هذه الوحدة.",
+    "audio": [],
+    "script": "Die Befragung zeigte eine höhere subjektive Sicherheit. Allerdings wurden Abbrechende nicht einbezogen. Eine Vergleichsgruppe fehlte, und die langfristige Entwicklung wurde nicht erfasst. Die Befunde sollten daher vorsichtig interpretiert werden.",
+    "listenTask": "اذكر القيود الثلاثة، وبيّن لماذا لا يجوز وصف النتيجة بإثبات سببي.",
+    "listenAnswer": "Abbrechende fehlen; keine Vergleichsgruppe; keine Langzeitmessung. Keine ausreichende Grundlage für einen Kausalschluss.",
+    "speak": "ناقش مع شريك: ما الفرق بين الثقة الذاتية والأداء المقاس؟ اقترح تحسينين للدراسة مع بيان ما لا يزال يحتاج إلى اختبار.",
+    "write": "اكتب ملخصًا تحليليًا 150–180 كلمة يتضمن المنهج والنتيجة وثلاثة قيود وتوصية دون اختراع أرقام.",
+    "model": "Die fiktive Untersuchung erfasst die subjektive Sicherheit beim Sprechen vor und unmittelbar nach einem Sprachkurs. Die 38 Befragten berichteten im Durchschnitt von einer größeren Sicherheit nach dem Kurs. Der Befund legt nahe, dass die beobachtete Veränderung näher untersucht werden sollte. Seine Aussagekraft ist jedoch aus mehreren Gründen begrenzt. Erstens wurden ausschließlich Personen befragt, die den Kurs abgeschlossen hatten; die Perspektive der Abbrechenden fehlt somit. Zweitens gab es keine Vergleichsgruppe, sodass alternative Erklärungen nicht ausgeschlossen werden können. Drittens lässt die fehlende spätere Befragung offen, ob die Veränderung langfristig anhält. Darüber hinaus handelt es sich um eine Selbsteinschätzung und nicht um eine unmittelbare Messung sprachlicher Kompetenz. Aufgrund dieser Einschränkungen wäre eine allgemeine Aussage über die kausale Wirkung des Kurses nicht gerechtfertigt. Für eine belastbarere Bewertung sollten weitere Gruppen einbezogen, zusätzliche Messzeitpunkte vorgesehen und die Selbstauskünfte durch geeignete Aufgaben zur sprachlichen Leistung ergänzt werden.",
+    "errors": [
+      [
+        "Die Studie beweist, dass der Kurs bei allen wirkt.",
+        "Die Befunde legen eine Veränderung in der untersuchten Gruppe nahe.",
+        "لا تعميم ولا استنتاج سببي من الوصف وحده."
+      ],
+      [
+        "Aufgrund die kleine Stichprobe",
+        "Aufgrund der kleinen Stichprobe",
+        "aufgrund يتطلب هنا Genitiv."
+      ]
+    ],
+    "teacher": [
+      "اعرض جملتي ارتباط وسببية، واطلب شرح الفرق بلغة الطالب.",
+      "درّب صيغ التحفظ ومفردات المنهجية باستخدام نص الوحدة.",
+      "اقرأ النص المسموع؛ اطلب تدوين القيود دون نسخ كامل الجمل.",
+      "كلف الثنائيات باقتراح تحسينين وتفسير أثرهما، ثم ناقش النتيجة.",
+      "قيّم الملخص وفق حفظ الحقائق والقيود والترابط والأسلوب الأكاديمي."
+    ],
+    "support": "جدول Befund / Einschränkung / offene Frage؛ للمتمكن اطلب إعادة صياغة باستخدام Konjunktiv I.",
+    "homework": "اكتب فقرة نقدية عن دراسة خيالية أخرى، وفصل الملاحظة عن التفسير والقيد.",
+    "rubric": [
+      "المنهج والنتيجة محفوظان",
+      "القيود الثلاثة",
+      "لا استنتاج سببي غير مبرر",
+      "صياغة أكاديمية متماسكة"
+    ],
+    "id": "studio-6",
+    "minutes": 45,
+    "questions": [
+      {
+        "text": "Die Daten legen nahe, dass ... تعني",
+        "options": [
+          "تثبت يقينًا",
+          "تنفي كل نتيجة",
+          "تشير إلى احتمال"
+        ],
+        "answer": 2,
+        "why": "صيغة تحفظ."
+      },
+      {
+        "text": "Aufgrund ___ kleinen Stichprobe",
+        "options": [
+          "der",
+          "die",
+          "den"
+        ],
+        "answer": 0,
+        "why": "Genitiv المؤنث."
+      },
+      {
+        "text": "كم عدد المشاركين؟",
+        "options": [
+          "300",
+          "38",
+          "83"
+        ],
+        "answer": 1,
+        "why": "مذكور 38."
+      },
+      {
+        "text": "ما الذي قاسه الاستبيان؟",
+        "options": [
+          "علامة امتحان نطق معياري",
+          "الدخل الشهري",
+          "الثقة الذاتية بالتحدث"
+        ],
+        "answer": 2,
+        "why": "subjektive Sicherheit."
+      },
+      {
+        "text": "من لم يُدرج؟",
+        "options": [
+          "المنسحبون",
+          "كل من أكمل الدورة",
+          "جميع المعلمين"
+        ],
+        "answer": 0,
+        "why": "فقط من أكملوا شاركوا."
+      },
+      {
+        "text": "هل توجد مجموعة مقارنة؟",
+        "options": [
+          "لم يبدأ البحث",
+          "لا",
+          "نعم"
+        ],
+        "answer": 1,
+        "why": "keine Vergleichsgruppe."
+      },
+      {
+        "text": "Die Autorin erklärte, die Daten ___ vorläufig.",
+        "options": [
+          "sei",
+          "sein",
+          "seien"
+        ],
+        "answer": 2,
+        "why": "Konjunktiv I للجمع."
+      },
+      {
+        "text": "ما التوصية الأنسب؟",
+        "options": [
+          "عينة أوسع ومواعيد قياس إضافية",
+          "تعميم النتيجة فورًا",
+          "إلغاء كل البيانات"
+        ],
+        "answer": 0,
+        "why": "توسيع الأدلة قبل التعميم."
+      }
+    ]
+  },
+  {
+    "level": "C2",
+    "title": "نقد الحجة دون تحريفها",
+    "de": "Argumente präzise vermitteln",
+    "goal": [
+      "أكشف الافتراض الضمني وحدود الاستنتاج.",
+      "أعيد صياغة موقف مخالف بإنصاف.",
+      "أكتب تعليقًا نقديًا يميّز بين القصد والأثر."
+    ],
+    "intro": "في اللغة المتقدمة، ليست الصعوبة في الكلمات الطويلة فقط، بل في الحفاظ على الفروق الدقيقة. قد يكون اعتراض ما صحيحًا دون أن يسقط الحجة كلها، وقد لا يثبت عدم دحض فكرة صحتها. سنحلل مثالًا خياليًا عن تقييم برنامج تدريب.",
+    "words": [
+      [
+        "die Tragweite",
+        "مدى الأثر أو الحجة",
+        "Die Tragweite des Einwands ist begrenzt."
+      ],
+      [
+        "die Prämisse, -n",
+        "المقدمة المفترضة",
+        "Die Prämisse muss geprüft werden."
+      ],
+      [
+        "stillschweigend",
+        "ضمنيًا",
+        "Der Text setzt dies stillschweigend voraus."
+      ],
+      [
+        "die Schlussfolgerung, -en",
+        "الاستنتاج",
+        "Die Schlussfolgerung bedarf einer Begründung."
+      ],
+      [
+        "widerlegen",
+        "يدحض",
+        "Der Einwand widerlegt die These nicht vollständig."
+      ],
+      [
+        "unbeschadet",
+        "دون المساس بـ",
+        "Unbeschadet des Einwands bleibt die Frage offen."
+      ],
+      [
+        "greift zu kurz",
+        "يقصر عن الإحاطة",
+        "Diese Erklärung greift zu kurz."
+      ],
+      [
+        "die Reichweite",
+        "النطاق",
+        "Die Reichweite der Aussage ist begrenzt."
+      ]
+    ],
+    "grammar": [
+      [
+        "insofern ... als",
+        "تحدد وجه صحة الاعتراض أو حدوده، لا تعبر عن موافقة عامة. تأتي الجملة التابعة بعد als مع الفعل في النهاية.",
+        "Der Einwand ist insofern berechtigt, als die Vergleichsgruppe fehlt."
+      ],
+      [
+        "unbeschadet / ungeachtet",
+        "unbeschadet تعني دون المساس باعتبار قائم؛ ungeachtet بمعنى بغض النظر عنه. كلاهما يستخدم مع Genitiv في هذه الأمثلة.",
+        "Unbeschadet dieses Einwands bleibt die Frage offen."
+      ],
+      [
+        "عدم الدحض ليس إثباتًا",
+        "noch nicht widerlegt وnicht hinreichend belegt عبارتان مختلفتان. الأولى تصف غياب الدحض والثانية قصور الإثبات. احفظ هذا التمييز أثناء الوساطة.",
+        "Dass eine These nicht widerlegt ist, bedeutet nicht, dass sie bewiesen ist."
+      ]
+    ],
+    "dialog": [
+      [
+        "A: Das Programm ist erfolgreich, weil die meisten Teilnehmenden zufrieden waren.",
+        "أ: البرنامج ناجح لأن معظم المشاركين راضون."
+      ],
+      [
+        "B: Das setzt voraus, dass Zufriedenheit ein hinreichendes Erfolgskriterium ist.",
+        "ب: يفترض أن الرضا معيار نجاح كافٍ."
+      ],
+      [
+        "A: Ich wollte damit nicht behaupten, dass andere Kriterien unwichtig sind.",
+        "أ: لم أقصد القول إن المعايير الأخرى غير مهمة."
+      ],
+      [
+        "B: Dann betrifft mein Einwand vor allem die Reichweite Ihrer Schlussfolgerung.",
+        "ب: إذن اعتراضي يتعلق أساسًا بنطاق الاستنتاج."
+      ],
+      [
+        "A: Einverstanden. Wir sollten die Aussage entsprechend präzisieren.",
+        "أ: اتفقنا. ينبغي تدقيق الصياغة."
+      ]
+    ],
+    "reading": [
+      "Eine fiktive Kommission bewertet ein Weiterbildungsprogramm. In ihrem Entwurf heißt es, die Fortsetzung sei uneingeschränkt zu empfehlen, da ein großer Teil der Befragten zufrieden gewesen sei. Eine Gegenstimme hält dem entgegen, dass Zufriedenheit für sich genommen keinen Nachweis nachhaltigen Kompetenzerwerbs darstelle. Die Verfasserinnen des Entwurfs erklären daraufhin, ihre Aussage habe sich lediglich auf die Rückmeldungen der Befragten beziehen sollen. Gleichwohl ist der ursprüngliche Wortlaut weiter gefasst: Er empfiehlt die Fortsetzung des Programms ohne Einschränkung. Der Einwand betrifft insofern weniger die Existenz positiver Rückmeldungen als vielmehr den Übergang von diesen Rückmeldungen zu einer allgemeinen Empfehlung. Eine sachgerechte Überarbeitung müsste die Reichweite der Aussage präzisieren und offenlegen, welche weiteren Kriterien für eine abschließende Bewertung herangezogen werden sollen.",
+      "تقيّم لجنة خيالية برنامج تدريب. توصي المسودة باستمراره بلا تحفظ بسبب رضا نسبة كبيرة من المستجيبين. يعترض طرف لأن الرضا وحده لا يثبت اكتساب كفاءة مستدامة. توضح الكاتبات أن المقصود كان فقط آراء المشاركين. لكن الصياغة الأصلية أوسع إذ توصي بالاستمرار دون قيد. الاعتراض لا ينفي وجود الآراء الإيجابية، بل يطال الانتقال منها إلى توصية عامة. ينبغي للمراجعة الدقيقة تحديد النطاق وبيان معايير التقييم النهائي الإضافية."
+    ],
+    "listen": "نص أصلي للقراءة الصفية. استمع أولًا لتحديد الموقفين ثم استخرج موضع الخلاف؛ لا تسجيل بشري مطابق في هذه الوحدة.",
+    "audio": [],
+    "script": "Der Einwand richtet sich nicht gegen die positiven Rückmeldungen an sich. Er betrifft vielmehr die stillschweigende Annahme, diese Rückmeldungen reichten aus, um eine uneingeschränkte Empfehlung zu begründen. Unbeschadet der positiven Befunde bedarf die Empfehlung daher einer Präzisierung.",
+    "listenTask": "هل ينفي المعترض الردود الإيجابية؟ ما الافتراض الضمني؟ ما المطلوب؟",
+    "listenAnswer": "Nein. Zufriedenheit soll als hinreichende Grundlage gelten. Die Empfehlung muss präzisiert werden.",
+    "speak": "ثلاثة أدوار: كاتب التقرير، معترض، وسيط. على الوسيط إعادة صياغة كل موقف بحيث يوافق صاحبه عليه ثم تحديد نقطة الاتفاق والخلاف.",
+    "write": "اكتب تعليقًا 180–220 كلمة يحدد الافتراض الضمني، ويعرض الاعتراض، ويقترح صياغة منقحة دون اتهام النوايا.",
+    "model": "Der Entwurf der Kommission stützt die uneingeschränkte Empfehlung zur Fortsetzung des Programms auf die überwiegend positiven Rückmeldungen der Befragten. Diese Argumentation setzt stillschweigend voraus, dass Zufriedenheit ein hinreichendes Kriterium für den Erfolg des Programms darstellt. Gerade diese Prämisse wird durch den Einwand infrage gestellt. Er ist insofern berechtigt, als die angeführten Rückmeldungen allein keinen Nachweis nachhaltigen Kompetenzerwerbs liefern. Damit sind die positiven Rückmeldungen keineswegs widerlegt; vielmehr wird die Reichweite der aus ihnen gezogenen Schlussfolgerung begrenzt. Die nachträgliche Erläuterung der Verfasserinnen macht zudem deutlich, dass sie offenbar lediglich die Perspektive der Befragten hervorheben wollten. Unbeschadet dieser Erläuterung bleibt festzuhalten, dass die ursprüngliche Formulierung weiter reichte als die von ihnen beschriebene Absicht. Eine überarbeitete Fassung könnte lauten: Die positiven Rückmeldungen sprechen dafür, die Fortsetzung des Programms näher zu prüfen. Eine abschließende Empfehlung setzt jedoch voraus, dass weitere Kriterien, insbesondere der längerfristige Kompetenzerwerb, berücksichtigt werden. Durch diese Präzisierung bliebe der positive Befund erhalten, während der Vorbehalt gegenüber seiner Verallgemeinerung angemessen zum Ausdruck käme. Zugleich würde die Diskussion auf die für die Entscheidung erforderlichen Nachweise gelenkt, statt sich in Vermutungen über die Motive der Beteiligten zu verlieren.",
+    "errors": [
+      [
+        "Der Einwand beweist, dass das Programm erfolglos ist.",
+        "Der Einwand begrenzt die Reichweite der Empfehlung.",
+        "قصور الدليل لا يثبت نقيض الحجة."
+      ],
+      [
+        "Unbeschadet diesen Einwand",
+        "Unbeschadet dieses Einwands",
+        "Genitiv في هذا التركيب."
+      ]
+    ],
+    "teacher": [
+      "اعرض مقدمة واستنتاجًا واطلب تحديد الافتراض الذي يربطهما.",
+      "حلل نطاق insofern ... als وقارن عدم الدحض بقصور الإثبات.",
+      "اقرأ اعتراض الوسيط؛ يكتب الطلاب جملة تحفظ موقف كل طرف.",
+      "نفذ مناقشة ثلاثية؛ لا يُقبل تلخيص يحرف الموقف الأصلي.",
+      "قيّم التعليق على الإنصاف ودقة النطاق وتماسك الاستدلال والصياغة."
+    ],
+    "support": "قسّم الحجة إلى Befund / Prämisse / Schluss؛ تحدٍ إضافي: اعرض حجة مضادة ثم قيّد صلاحيتها.",
+    "homework": "اختر نصًا عامًا غير حساس، واكتب ملخصًا محايدًا ثم نقدًا يفصل بين الحجة وقصد الكاتب.",
+    "rubric": [
+      "الافتراض الضمني محدد",
+      "نقل الموقفين بإنصاف",
+      "نطاق الاعتراض دقيق",
+      "اقتراح بديل يحافظ على القيود"
+    ],
+    "id": "studio-7",
+    "minutes": 45,
+    "questions": [
+      {
+        "text": "stillschweigend تعني",
+        "options": [
+          "ضمنيًا",
+          "بصوت عال",
+          "معلنًا للجميع"
+        ],
+        "answer": 0,
+        "why": "دون تصريح مباشر."
+      },
+      {
+        "text": "Der Einwand ist insofern berechtigt, ___ die Vergleichsgruppe fehlt.",
+        "options": [
+          "damit",
+          "als",
+          "denn"
+        ],
+        "answer": 1,
+        "why": "تركيب insofern ... als."
+      },
+      {
+        "text": "ما أساس التوصية الأصلية؟",
+        "options": [
+          "اختبار متابعة طويل",
+          "قياس الدخل",
+          "الرضا المبلغ عنه"
+        ],
+        "answer": 2,
+        "why": "positive Rückmeldungen."
+      },
+      {
+        "text": "ما الذي ينتقده الطرف الآخر؟",
+        "options": [
+          "الانتقال من الرضا إلى توصية عامة",
+          "وجود أي رد إيجابي",
+          "اسم البرنامج"
+        ],
+        "answer": 0,
+        "why": "نطاق الاستنتاج."
+      },
+      {
+        "text": "ماذا قالت الكاتبات عن مقصدهن؟",
+        "options": [
+          "تأكيد كفاءة الجميع",
+          "وصف آراء المستجيبين فقط",
+          "إلغاء البرنامج"
+        ],
+        "answer": 1,
+        "why": "lediglich Rückmeldungen."
+      },
+      {
+        "text": "Unbeschadet ___ Einwands",
+        "options": [
+          "diesen",
+          "diesem",
+          "dieses"
+        ],
+        "answer": 2,
+        "why": "Genitiv."
+      },
+      {
+        "text": "noch nicht widerlegt يعني",
+        "options": [
+          "لم يُدحض بعد ولا يثبت ذلك صحته",
+          "ثبت نهائيًا",
+          "ثبت خطؤه"
+        ],
+        "answer": 0,
+        "why": "غياب الدحض ليس إثباتًا."
+      },
+      {
+        "text": "أي إعادة صياغة منصفة؟",
+        "options": [
+          "المعترض ينفي كل إيجابية.",
+          "الردود الإيجابية تدعم فحص الاستمرار مع معايير إضافية.",
+          "كل المشاركين اكتسبوا كفاءة مؤكدة."
+        ],
+        "answer": 1,
+        "why": "تحافظ على النتيجة وقيدها."
+      }
+    ]
+  }
+]
