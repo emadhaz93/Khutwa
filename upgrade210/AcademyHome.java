@@ -47,37 +47,37 @@ final class AcademyHome {
         View spacer=new View(a);r.addView(spacer,new LinearLayout.LayoutParams(0,1,1f));
         TextView search=darkButton("","immersion:search","search");search.setContentDescription("البحث الشامل");r.addView(search,new LinearLayout.LayoutParams(a.dp(48),-2));
         TextView settings=darkButton("","go:options","settings");settings.setContentDescription("الإعدادات");r.addView(settings,new LinearLayout.LayoutParams(a.dp(48),-2));a.add(a.body,r,0);
-        line(a.body,"مرحبًا بك في خطوة",23,0xffffffff,true,0);
-        line(a.body,"مستمرون في رحلتك لتعلّم الألمانية",12,0xffe0efff,false,2);
+        line(a.body,"مرحبًا بك في خطوة",20,0xffffffff,true,0);
+        line(a.body,"مستمرون في رحلتك لتعلّم الألمانية",11,0xffe0efff,false,0);
     }
     void hero(String[] lesson,String next)throws IOException{
         LinearLayout p=a.stack(0);p.setGravity(Gravity.CENTER_VERTICAL);p.setBackground(Aurora.gradient(a,new int[]{0xff275671,0xff0d3f5b,0xff526777},21,0xff88b4c9));
         p.setPadding(a.dp(9),a.dp(9),a.dp(9),a.dp(9));Aurora.lift(p,a,5);
-        LinearLayout copy=a.stack(1);line(copy,"مسار "+a.level,11,0xffdbeaf9,true,0);line(copy,"الدرس التالي",12,0xffe4efff,false,2);
-        line(copy,lesson==null?"تابع مسارك":lesson[2],21,0xffffffff,true,3);
-        if(lesson!=null){TextView de=text(lesson[3],12,0xffe5efff,false);de.setTextDirection(View.TEXT_DIRECTION_LTR);a.add(copy,de,2);}
-        TextView go=a.control("▶  تابع التعلّم","go:"+next,a.white,0xff163251,12);go.setBackground(Aurora.primary(a));go.setElevation(0);go.setPadding(a.dp(4),0,a.dp(4),0);go.setMinHeight(a.dp(48));a.add(copy,go,6);a.share(p,copy);
+        LinearLayout copy=a.stack(1);line(copy,"مسار "+a.level+" · الدرس التالي",11,0xffdbeaf9,true,0);
+        line(copy,lesson==null?"تابع مسارك":lesson[2],20,0xffffffff,true,1);
+        if(lesson!=null){TextView de=text(lesson[3],12,0xffe5efff,false);de.setTextDirection(View.TEXT_DIRECTION_LTR);a.add(copy,de,0);}
+        TextView go=a.control("▶  تابع التعلّم","go:"+next,a.white,0xff163251,12);go.setBackground(Aurora.primary(a));go.setElevation(0);go.setPadding(a.dp(4),0,a.dp(4),0);go.setMinHeight(a.dp(48));a.add(copy,go,3);a.share(p,copy);
         if(lesson!=null&&!lesson[4].isEmpty())try{ImageView im=a.picture(lesson[4],128);im.setBackground(Aurora.gradient(a,new int[]{0xff9ad5e3,0xffe8d0a9},16,0xffe8f7ff));im.setClipToOutline(true);im.setElevation(0);
-            p.addView(im,new LinearLayout.LayoutParams(a.dp(122),a.dp(144)));}catch(IOException ignored){}
-        a.add(a.body,p,9);
+            p.addView(im,new LinearLayout.LayoutParams(a.dp(112),a.dp(114)));}catch(IOException ignored){}
+        a.add(a.body,p,6);
     }
     void progress(int done,int total){
-        LinearLayout p=pane(a.body,0xffe5e8f1,20,8,9);
+        LinearLayout p=pane(a.body,0xffe5e8f1,20,6,7);
         LinearLayout r=a.stack(0);r.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout words=a.stack(1);line(words,"تقدّمك في المستوى "+a.level,14,pale(),true,0);line(words,done+" من "+total+" درسًا",12,muted(),false,2);
         ProgressBar b=new ProgressBar(a,null,android.R.attr.progressBarStyleHorizontal);b.setMax(Math.max(total,1));b.setProgress(Math.min(done,total));b.setProgressTintList(android.content.res.ColorStateList.valueOf(Aurora.TEAL));b.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(0xffc9d3e3));a.add(words,b,4);a.share(r,words);
-        r.addView(a.design.new Ring(a,done,total),new LinearLayout.LayoutParams(a.dp(59),a.dp(59)));a.add(p,r,0);a.action(p,"go:progress");
+        r.addView(a.design.new Ring(a,done,total),new LinearLayout.LayoutParams(a.dp(49),a.dp(49)));a.add(p,r,0);a.action(p,"go:progress");
         p.setContentDescription("تقدّمك في المستوى "+a.level+" "+done+" من "+total+" درسًا");
     }
     void mini(LinearLayout row,String val,String title,String ico,String command,int color,int tint){
-        LinearLayout p=a.stack(1);p.setGravity(Gravity.CENTER);p.setPadding(a.dp(4),a.dp(6),a.dp(4),a.dp(6));p.setBackground(Aurora.glass(a,tint,16));Aurora.lift(p,a,3);
+        LinearLayout p=a.stack(1);p.setGravity(Gravity.CENTER);p.setPadding(a.dp(4),a.dp(3),a.dp(4),a.dp(3));p.setBackground(Aurora.glass(a,tint,16));Aurora.lift(p,a,3);
         TextView symbol=text("",12,color,true);symbol.setGravity(Gravity.CENTER);a.symbol(symbol,ico,color,true);a.add(p,symbol,0);
         TextView v=text(val,16,pale(),true);v.setGravity(Gravity.CENTER);v.setTextDirection(View.TEXT_DIRECTION_LTR);a.add(p,v,1);
         TextView t=text(title,10,muted(),false);t.setGravity(Gravity.CENTER);a.add(p,t,0);a.action(p,command);p.setContentDescription(title+" "+val);a.share(row,p);
     }
     void tile(LinearLayout row,String title,String german,String icon,String cmd,int color,int tint,boolean compact){
         LinearLayout p=a.stack(1);p.setGravity(Gravity.CENTER);p.setPadding(a.dp(4),a.dp(compact?5:7),a.dp(4),a.dp(compact?5:7));p.setBackground(Aurora.glass(a,tint,19));Aurora.lift(p,a,4);
-        TextView mark=text("",13,color,true);mark.setGravity(Gravity.CENTER);a.symbol(mark,icon,color,true);mark.setBackground(Aurora.gradient(a,new int[]{0xfffafbff,tint},14,0xfffcfcff));p.addView(mark,new LinearLayout.LayoutParams(a.dp(compact?44:56),a.dp(compact?36:42)));
+        TextView mark=text("",13,color,true);mark.setGravity(Gravity.CENTER);a.symbol(mark,icon,color,true);mark.setBackground(Aurora.gradient(a,new int[]{0xfffafbff,tint},14,0xfffcfcff));p.addView(mark,new LinearLayout.LayoutParams(a.dp(compact?44:56),a.dp(compact?32:42)));
         TextView label=text(title,compact?13:15,pale(),true);label.setGravity(Gravity.CENTER);a.add(p,label,3);
         if(!german.isEmpty()){TextView sub=text(german,11,muted(),false);sub.setGravity(Gravity.CENTER);a.add(p,sub,1);}
         a.action(p,cmd);p.setContentDescription(title+" "+german);p.setMinimumHeight(a.dp(48));a.share(row,p);
@@ -85,8 +85,8 @@ final class AcademyHome {
     int streak(){String recent=a.get("recent");return a.today().equals(recent)||java.time.LocalDate.now().minusDays(1).toString().equals(recent)?a.number("streak"):0;}
     void home()throws IOException{
         ArrayList<String[]> rows=units();String next=a.next();homeHeader();hero(a.lookup(next),next);progress(a.levelScore("done/",a.level),rows.size());
-        LinearLayout stats=a.stack(0);mini(stats,String.valueOf(streak())+" أيام","سلسلة التعلم","flame","go:badges",0xffc36b21,0xffffe5d3);mini(stats,Math.min(a.dailyCount(),a.dailyGoal())+" / "+a.dailyGoal(),"هدف اليوم","target","go:todayHub",0xff5f4bc9,0xffe9e4ff);mini(stats,String.valueOf(a.due()),"للمراجعة","calendar","go:review",0xff078679,0xffd8f3ec);a.add(a.body,stats,8);
-        heading("إجراءات سريعة","","",false);
+        LinearLayout stats=a.stack(0);mini(stats,String.valueOf(streak())+" أيام","سلسلة التعلم","flame","go:badges",0xffc36b21,0xffffe5d3);mini(stats,Math.min(a.dailyCount(),a.dailyGoal())+" / "+a.dailyGoal(),"هدف اليوم","target","go:todayHub",0xff5f4bc9,0xffe9e4ff);mini(stats,String.valueOf(a.due()),"للمراجعة","calendar","go:review",0xff078679,0xffd8f3ec);a.add(a.body,stats,6);
+        line(a.body,"إجراءات سريعة",15,pale(),true,3);
         LinearLayout r=a.stack(0);
         tile(r,"تعلّم","","book","teaching:learn",0xffb5621a,0xffffe7cb,true);
         tile(r,"راجع","","refresh","go:review",0xff5d47c8,0xffe9e3ff,true);
