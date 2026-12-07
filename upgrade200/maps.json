@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "map-1",
+    "level": "Pre-A1",
+    "title": "التحية والتعريف",
+    "de": "Begrüßung",
+    "branches": [
+      {
+        "title": "الوقت",
+        "examples": [
+          "Guten Morgen",
+          "Guten Abend"
+        ],
+        "explain": "الصباح: Guten Morgen؛ المساء: Guten Abend."
+      },
+      {
+        "title": "الاسم",
+        "examples": [
+          "Ich heiße Lina.",
+          "Wie heißen Sie?"
+        ],
+        "explain": "احفظ العبارة Ich heiße ... للتعريف بنفسك."
+      },
+      {
+        "title": "الفهم",
+        "examples": [
+          "Wie bitte?",
+          "Langsam, bitte."
+        ],
+        "explain": "اطلب إعادة الكلام أو إبطاءه بأدب."
+      },
+      {
+        "title": "الشكر والوداع",
+        "examples": [
+          "Danke schön.",
+          "Auf Wiedersehen!"
+        ],
+        "explain": "اشكر ثم ودّع بحسب الموقف."
+      }
+    ],
+    "questions": [
+      {
+        "text": "ما تحية المساء؟",
+        "options": [
+          "Guten Abend",
+          "Guten Morgen",
+          "Wie bitte?"
+        ],
+        "answer": 0,
+        "why": "المساء Abend."
+      },
+      {
+        "text": "Ich ___ Lina.",
+        "options": [
+          "heißen",
+          "heiße",
+          "heißt"
+        ],
+        "answer": 1,
+        "why": "مع ich: heiße."
+      },
+      {
+        "text": "اطلب التكرار.",
+        "options": [
+          "Guten Morgen",
+          "Danke schön",
+          "Wie bitte?"
+        ],
+        "answer": 2,
+        "why": "Wie bitte? طلب استيضاح."
+      }
+    ]
+  },
+  {
+    "id": "map-2",
+    "level": "Pre-A1",
+    "title": "أدوات الأسماء",
+    "de": "Artikel",
+    "branches": [
+      {
+        "title": "مذكر",
+        "examples": [
+          "der Tisch",
+          "ein Tisch"
+        ],
+        "explain": "أداة الاسم المذكر في الرفع der، وغير المحدد ein."
+      },
+      {
+        "title": "مؤنث",
+        "examples": [
+          "die Tür",
+          "eine Tür"
+        ],
+        "explain": "أداة المؤنث die أو eine."
+      },
+      {
+        "title": "محايد",
+        "examples": [
+          "das Buch",
+          "ein Buch"
+        ],
+        "explain": "أداة المحايد das أو ein."
+      },
+      {
+        "title": "استراتيجية الحفظ",
+        "examples": [
+          "der Bus – die Busse",
+          "das Buch – die Bücher"
+        ],
+        "explain": "احفظ أداة الاسم وجمعه معًا؛ الجنس النحوي لا يُستنتج دائمًا من المعنى."
+      }
+    ],
+    "questions": [
+      {
+        "text": "___ Buch",
+        "options": [
+          "die",
+          "das",
+          "der"
+        ],
+        "answer": 1,
+        "why": "Buch محايد."
+      },
+      {
+        "text": "___ Tür",
+        "options": [
+          "ein",
+          "einen",
+          "eine"
+        ],
+        "answer": 2,
+        "why": "Tür مؤنث في الرفع."
+      },
+      {
+        "text": "أي زوج صحيح؟",
+        "options": [
+          "der Bus",
+          "das Bus",
+          "die Bus"
+        ],
+        "answer": 0,
+        "why": "Bus مذكر في المفرد."
+      }
+    ]
+  },
+  {
+    "id": "map-3",
+    "level": "A1",
+    "title": "الفعل في الحاضر",
+    "de": "Präsens",
+    "branches": [
+      {
+        "title": "ich / du",
+        "examples": [
+          "ich lerne",
+          "du lernst"
+        ],
+        "explain": "مع الفعل المنتظم lernen: ich -e وdu -st."
+      },
+      {
+        "title": "er / sie",
+        "examples": [
+          "er lernt",
+          "sie lernt"
+        ],
+        "explain": "المفرد الغائب -t؛ بعض الأفعال تغير حرف العلة."
+      },
+      {
+        "title": "wir / sie",
+        "examples": [
+          "wir lernen",
+          "sie lernen"
+        ],
+        "explain": "الجمع wir/sie ينتهي عادةً بـ-en."
+      },
+      {
+        "title": "موقع الفعل",
+        "examples": [
+          "Heute lerne ich.",
+          "Ich lerne heute."
+        ],
+        "explain": "الفعل المصرف في الموقع الثاني في الخبرية."
+      }
+    ],
+    "questions": [
+      {
+        "text": "Du ___ Deutsch.",
+        "options": [
+          "lerne",
+          "lernen",
+          "lernst"
+        ],
+        "answer": 2,
+        "why": "du مع -st."
+      },
+      {
+        "text": "Heute ___ ich.",
+        "options": [
+          "lerne",
+          "ich lerne",
+          "lernen"
+        ],
+        "answer": 0,
+        "why": "الفعل ثاني عنصر."
+      },
+      {
+        "text": "Wir ___ Deutsch.",
+        "options": [
+          "lernst",
+          "lernen",
+          "lernt"
+        ],
+        "answer": 1,
+        "why": "wir مع -en."
+      }
+    ]
+  },
+  {
+    "id": "map-4",
+    "level": "A1",
+    "title": "حالات الاسم الأساسية",
+    "de": "Kasus",
+    "branches": [
+      {
+        "title": "Nominativ",
+        "examples": [
+          "Der Mann liest.",
+          "Das Kind spielt."
+        ],
+        "explain": "غالبًا الفاعل في حالة الرفع."
+      },
+      {
+        "title": "Akkusativ",
+        "examples": [
+          "Ich sehe den Mann.",
+          "Ich kaufe ein Buch."
+        ],
+        "explain": "المفعول المباشر غالبًا Akkusativ؛ der تصبح den للمذكر."
+      },
+      {
+        "title": "Dativ",
+        "examples": [
+          "Ich helfe dem Mann.",
+          "Ich spreche mit der Frau."
+        ],
+        "explain": "helfen وmit يتطلبان Dativ."
+      },
+      {
+        "title": "Genitiv",
+        "examples": [
+          "das Buch des Mannes",
+          "die Tür der Wohnung"
+        ],
+        "explain": "للملكية أو العلاقة؛ ادرس التفاصيل تدريجيًا."
+      }
+    ],
+    "questions": [
+      {
+        "text": "Ich sehe ___ Mann.",
+        "options": [
+          "den",
+          "dem",
+          "der"
+        ],
+        "answer": 0,
+        "why": "المفعول المذكر Akkusativ."
+      },
+      {
+        "text": "mit ___ Frau",
+        "options": [
+          "den",
+          "der",
+          "die"
+        ],
+        "answer": 1,
+        "why": "mit يأخذ Dativ."
+      },
+      {
+        "text": "___ Kind spielt.",
+        "options": [
+          "Dem",
+          "Den",
+          "Das"
+        ],
+        "answer": 2,
+        "why": "الفاعل المحايد في الرفع das."
+      }
+    ]
+  },
+  {
+    "id": "map-5",
+    "level": "A2",
+    "title": "الماضي القريب",
+    "de": "Perfekt",
+    "branches": [
+      {
+        "title": "haben",
+        "examples": [
+          "Ich habe gelernt.",
+          "Sie hat eingekauft."
+        ],
+        "explain": "كثير من الأفعال تستخدم haben مع Partizip II."
+      },
+      {
+        "title": "sein",
+        "examples": [
+          "Ich bin gefahren.",
+          "Er ist angekommen."
+        ],
+        "explain": "يستخدم sein مع أفعال معينة منها الانتقال وتغير الحالة."
+      },
+      {
+        "title": "Partizip II",
+        "examples": [
+          "machen → gemacht",
+          "besuchen → besucht"
+        ],
+        "explain": "الأفعال غير المنفصلة مثل besuchen لا تضيف ge-."
+      },
+      {
+        "title": "ترتيب الجملة",
+        "examples": [
+          "Heute habe ich gelernt.",
+          "Ich habe gestern angerufen."
+        ],
+        "explain": "المساعد في الموقع الثاني وPartizip II في النهاية عادةً."
+      }
+    ],
+    "questions": [
+      {
+        "text": "Ich ___ nach Hause gegangen.",
+        "options": [
+          "werde",
+          "bin",
+          "habe"
+        ],
+        "answer": 1,
+        "why": "gehen هنا انتقال."
+      },
+      {
+        "text": "Sie hat gestern ___.",
+        "options": [
+          "arbeiten",
+          "arbeitet",
+          "gearbeitet"
+        ],
+        "answer": 2,
+        "why": "Partizip II."
+      },
+      {
+        "text": "Ich habe ihn ___.",
+        "options": [
+          "besucht",
+          "gebesucht",
+          "besuchen"
+        ],
+        "answer": 0,
+        "why": "besuchen غير منفصل."
+      }
+    ]
+  },
+  {
+    "id": "map-6",
+    "level": "A2",
+    "title": "حروف الجر المكانية",
+    "de": "Wechselpräpositionen",
+    "branches": [
+      {
+        "title": "الوجهة",
+        "examples": [
+          "Ich gehe in die Küche.",
+          "Ich stelle das Glas auf den Tisch."
+        ],
+        "explain": "Akkusativ للوجهة في الاستخدام المكاني الثنائي."
+      },
+      {
+        "title": "الموقع",
+        "examples": [
+          "Ich bin in der Küche.",
+          "Das Glas steht auf dem Tisch."
+        ],
+        "explain": "Dativ للموقع الثابت."
+      },
+      {
+        "title": "السؤال",
+        "examples": [
+          "Wohin gehst du?",
+          "Wo bist du?"
+        ],
+        "explain": "Wohin للوجهة، Wo للموقع."
+      },
+      {
+        "title": "تنبيه",
+        "examples": [
+          "Ich laufe im Park.",
+          "Ich laufe in den Park."
+        ],
+        "explain": "الحركة داخل مكان ثابت لا تجعل الحالة Akkusativ تلقائيًا."
+      }
+    ],
+    "questions": [
+      {
+        "text": "Ich bin in ___ Küche.",
+        "options": [
+          "die",
+          "den",
+          "der"
+        ],
+        "answer": 2,
+        "why": "المكان ثابت."
+      },
+      {
+        "text": "Ich gehe in ___ Küche.",
+        "options": [
+          "die",
+          "der",
+          "dem"
+        ],
+        "answer": 0,
+        "why": "وجهة."
+      },
+      {
+        "text": "Ich laufe im Park. im تعني",
+        "options": [
+          "in den",
+          "in dem",
+          "in das"
+        ],
+        "answer": 1,
+        "why": "Dativ لموقع النشاط."
+      }
+    ]
+  },
+  {
+    "id": "map-7",
+    "level": "B1",
+    "title": "السبب والنتيجة",
+    "de": "weil – deshalb",
+    "branches": [
+      {
+        "title": "weil",
+        "examples": [
+          "Ich bleibe zu Hause, weil ich krank bin.",
+          "Weil ich krank bin, bleibe ich zu Hause."
+        ],
+        "explain": "weil تضع الفعل المصرف في آخر التابعة."
+      },
+      {
+        "title": "deshalb",
+        "examples": [
+          "Ich bin krank, deshalb bleibe ich zu Hause.",
+          "Deshalb ändere ich den Plan."
+        ],
+        "explain": "deshalb جزء أول من الرئيسية؛ يليها الفعل."
+      },
+      {
+        "title": "obwohl",
+        "examples": [
+          "Obwohl es regnet, gehe ich raus.",
+          "Ich gehe raus, obwohl es regnet."
+        ],
+        "explain": "obwohl للتنازل أو التعارض مع المتوقع."
+      },
+      {
+        "title": "نقل المعنى",
+        "examples": [
+          "Die Lieferung kommt spät.",
+          "Deshalb ändern wir den Plan."
+        ],
+        "explain": "ميز بين السبب والنتيجة عند إعادة الصياغة."
+      }
+    ],
+    "questions": [
+      {
+        "text": "weil ich krank ___",
+        "options": [
+          "bin",
+          "ich bin",
+          "sein"
+        ],
+        "answer": 0,
+        "why": "الفعل آخر التابعة."
+      },
+      {
+        "text": "Deshalb ___ wir den Plan.",
+        "options": [
+          "ändert",
+          "ändern",
+          "wir ändern"
+        ],
+        "answer": 1,
+        "why": "الفعل ثاني عنصر."
+      },
+      {
+        "text": "___ es regnet, gehen wir raus.",
+        "options": [
+          "Deshalb",
+          "Denn",
+          "Obwohl"
+        ],
+        "answer": 2,
+        "why": "obwohl للتنازل."
+      }
+    ]
+  },
+  {
+    "id": "map-8",
+    "level": "B1",
+    "title": "الجملة النسبية",
+    "de": "Relativsätze",
+    "branches": [
+      {
+        "title": "الرفع",
+        "examples": [
+          "Das ist der Mann, der hier arbeitet.",
+          "Das ist die Frau, die hier arbeitet."
+        ],
+        "explain": "الضمير يطابق الاسم السابق في الجنس والعدد."
+      },
+      {
+        "title": "النصب",
+        "examples": [
+          "Das ist der Mann, den ich sehe.",
+          "Das ist das Buch, das ich lese."
+        ],
+        "explain": "الحالة تحددها وظيفة الضمير داخل التابعة."
+      },
+      {
+        "title": "الداتيف",
+        "examples": [
+          "Das ist der Mann, dem ich helfe.",
+          "Das ist die Frau, der ich helfe."
+        ],
+        "explain": "helfen يأخذ Dativ."
+      },
+      {
+        "title": "الترتيب",
+        "examples": [
+          "Die Frau, die hier wohnt, ist nett.",
+          "Das Buch, das ich lese, ist interessant."
+        ],
+        "explain": "الجملة النسبية بين فواصل، والفعل في نهايتها."
+      }
+    ],
+    "questions": [
+      {
+        "text": "Der Mann, ___ ich sehe",
+        "options": [
+          "dem",
+          "den",
+          "der"
+        ],
+        "answer": 1,
+        "why": "Akkusativ."
+      },
+      {
+        "text": "Die Frau, ___ ich helfe",
+        "options": [
+          "die",
+          "den",
+          "der"
+        ],
+        "answer": 2,
+        "why": "Dativ مؤنث."
+      },
+      {
+        "text": "Das Buch, das ich ___",
+        "options": [
+          "lese",
+          "ich lese",
+          "lesen"
+        ],
+        "answer": 0,
+        "why": "الفعل في النهاية."
+      }
+    ]
+  },
+  {
+    "id": "map-9",
+    "level": "B2",
+    "title": "الشرط والافتراض",
+    "de": "Konjunktiv II",
+    "branches": [
+      {
+        "title": "sein / haben",
+        "examples": [
+          "Wenn ich Zeit hätte ...",
+          "Wenn ich reich wäre ..."
+        ],
+        "explain": "hätte وwäre صيغ شائعة للفرضيات."
+      },
+      {
+        "title": "würde",
+        "examples": [
+          "Ich würde mehr lesen.",
+          "Wir würden kommen."
+        ],
+        "explain": "würde + المصدر بديل شائع."
+      },
+      {
+        "title": "طلب مهذب",
+        "examples": [
+          "Könnten Sie mir helfen?",
+          "Wäre Freitag möglich?"
+        ],
+        "explain": "صيغة مهذبة دون ادعاء توفر الشيء."
+      },
+      {
+        "title": "شرط واقعي",
+        "examples": [
+          "Falls es regnet, bleiben wir hier.",
+          "Wenn ich Zeit habe, komme ich."
+        ],
+        "explain": "ليس كل شرط بحاجة إلى Konjunktiv II."
+      }
+    ],
+    "questions": [
+      {
+        "text": "Wenn ich Zeit ___, würde ich lesen.",
+        "options": [
+          "habe gestern",
+          "haben",
+          "hätte"
+        ],
+        "answer": 2,
+        "why": "فرضية."
+      },
+      {
+        "text": "Ich würde mehr ___.",
+        "options": [
+          "lesen",
+          "lese",
+          "gelesen"
+        ],
+        "answer": 0,
+        "why": "würde + مصدر."
+      },
+      {
+        "text": "طلب مهذب؟",
+        "options": [
+          "Ich bin Hilfe.",
+          "Könnten Sie mir helfen?",
+          "Hilfe sofort!"
+        ],
+        "answer": 1,
+        "why": "Konjunktiv II."
+      }
+    ]
+  },
+  {
+    "id": "map-10",
+    "level": "B2",
+    "title": "المبني للمجهول",
+    "de": "Passiv",
+    "branches": [
+      {
+        "title": "الحدث",
+        "examples": [
+          "Der Brief wird geschrieben.",
+          "Die Briefe werden geschrieben."
+        ],
+        "explain": "werden + Partizip II."
+      },
+      {
+        "title": "الحالة",
+        "examples": [
+          "Die Tür ist geöffnet.",
+          "Das Fenster ist geschlossen."
+        ],
+        "explain": "sein + Partizip II للحالة الناتجة."
+      },
+      {
+        "title": "الفاعل",
+        "examples": [
+          "Der Bericht wird vom Team geprüft.",
+          "Die Tür wird geöffnet."
+        ],
+        "explain": "يمكن ذكر الفاعل بـvon أو تركه."
+      },
+      {
+        "title": "الماضي",
+        "examples": [
+          "Der Brief wurde geschrieben.",
+          "Der Brief ist geschrieben worden."
+        ],
+        "explain": "Präteritum وPerfekt للمبني للمجهول."
+      }
+    ],
+    "questions": [
+      {
+        "text": "Der Brief ___ gerade geschrieben.",
+        "options": [
+          "wird",
+          "hat",
+          "werden"
+        ],
+        "answer": 0,
+        "why": "حدث مستمر."
+      },
+      {
+        "text": "Die Türen ___ geschlossen.",
+        "options": [
+          "hat",
+          "sind",
+          "ist"
+        ],
+        "answer": 1,
+        "why": "الحالة والجمع."
+      },
+      {
+        "text": "Der Brief ist geschrieben ___.",
+        "options": [
+          "geworden",
+          "werden",
+          "worden"
+        ],
+        "answer": 2,
+        "why": "Perfekt للمجهول."
+      }
+    ]
+  },
+  {
+    "id": "map-11",
+    "level": "C1",
+    "title": "الأسلوب البحثي",
+    "de": "Wissenschaftssprache",
+    "branches": [
+      {
+        "title": "نتيجة",
+        "examples": [
+          "Die Befunde zeigen ...",
+          "Die Daten deuten auf ... hin."
+        ],
+        "explain": "صف ما تظهره البيانات بدقة."
+      },
+      {
+        "title": "تحفظ",
+        "examples": [
+          "Die Ergebnisse sind vorläufig.",
+          "Die Stichprobe ist begrenzt."
+        ],
+        "explain": "لا تعمم من أدلة محدودة."
+      },
+      {
+        "title": "سببية",
+        "examples": [
+          "Ein Zusammenhang wurde beobachtet.",
+          "Die Kausalität bleibt offen."
+        ],
+        "explain": "الارتباط وحده لا يثبت السببية."
+      },
+      {
+        "title": "توصية",
+        "examples": [
+          "Weitere Untersuchungen wären sinnvoll.",
+          "Die These bedarf einer Prüfung."
+        ],
+        "explain": "حدد الإجراء الذي يمكن أن يقوي الدليل."
+      }
+    ],
+    "questions": [
+      {
+        "text": "Die These bedarf ___ Prüfung.",
+        "options": [
+          "einen",
+          "einer",
+          "eine"
+        ],
+        "answer": 1,
+        "why": "Genitiv."
+      },
+      {
+        "text": "vorläufig يعني",
+        "options": [
+          "نهائي",
+          "ملزم",
+          "أولي"
+        ],
+        "answer": 2,
+        "why": "لم يحسم بعد."
+      },
+      {
+        "text": "ارتباط ملاحظ يعني",
+        "options": [
+          "السببية غير محسومة من الارتباط وحده",
+          "السببية مثبتة دائمًا",
+          "لا توجد بيانات"
+        ],
+        "answer": 0,
+        "why": "افصل الدليل عن تفسيره."
+      }
+    ]
+  },
+  {
+    "id": "map-12",
+    "level": "C1",
+    "title": "الكلام المنقول",
+    "de": "Konjunktiv I",
+    "branches": [
+      {
+        "title": "المفرد",
+        "examples": [
+          "Er sagte, er sei bereit.",
+          "Sie erklärte, sie habe Zeit."
+        ],
+        "explain": "sei/habe للكلام المنقول بصيغة المفرد."
+      },
+      {
+        "title": "الجمع",
+        "examples": [
+          "Sie sagten, sie seien bereit.",
+          "Die Autoren erklärten, die Daten seien vorläufig."
+        ],
+        "explain": "seien للجمع."
+      },
+      {
+        "title": "تمييز المصدر",
+        "examples": [
+          "Laut dem Bericht ...",
+          "Die Sprecherin erklärte ..."
+        ],
+        "explain": "حدد مصدر المعلومة ولا تنسبها لنفسك."
+      },
+      {
+        "title": "التداخل",
+        "examples": [
+          "Sie sagten, sie hätten Zeit.",
+          "Sie erklärten, sie würden kommen."
+        ],
+        "explain": "يمكن استعمال Konjunktiv II إذا تداخلت الصيغ."
+      }
+    ],
+    "questions": [
+      {
+        "text": "Er sagte, er ___ bereit.",
+        "options": [
+          "seien",
+          "sein",
+          "sei"
+        ],
+        "answer": 2,
+        "why": "مفرد."
+      },
+      {
+        "text": "Die Daten ___ vorläufig, erklärte sie.",
+        "options": [
+          "seien",
+          "sei",
+          "sein"
+        ],
+        "answer": 0,
+        "why": "جمع."
+      },
+      {
+        "text": "نقل كلام يعني",
+        "options": [
+          "نفي الخبر دائمًا",
+          "تمييز المصدر دون ضمان صحة المضمون",
+          "إثبات الخبر دائمًا"
+        ],
+        "answer": 1,
+        "why": "ليس حكمًا على الحقيقة."
+      }
+    ]
+  },
+  {
+    "id": "map-13",
+    "level": "C2",
+    "title": "نطاق الحجة",
+    "de": "Argumentation",
+    "branches": [
+      {
+        "title": "الافتراض",
+        "examples": [
+          "Die These setzt voraus, dass ...",
+          "Die Prämisse ist nicht belegt."
+        ],
+        "explain": "حدد ما تفترضه الحجة قبل تقييمها."
+      },
+      {
+        "title": "التحفظ",
+        "examples": [
+          "Der Einwand ist insofern berechtigt, als ...",
+          "Der Einwand betrifft die Reichweite."
+        ],
+        "explain": "حدد الجانب الذي يصح فيه الاعتراض."
+      },
+      {
+        "title": "عدم الدحض",
+        "examples": [
+          "Die These ist noch nicht widerlegt.",
+          "Das bedeutet nicht, dass sie bewiesen ist."
+        ],
+        "explain": "عدم الدحض ليس إثباتًا."
+      },
+      {
+        "title": "إعادة الصياغة",
+        "examples": [
+          "Unbeschadet dieses Einwands ...",
+          "Die Aussage bedarf einer Präzisierung."
+        ],
+        "explain": "حافظ على الحدود دون تحريف الموقف."
+      }
+    ],
+    "questions": [
+      {
+        "text": "insofern berechtigt, ___ ...",
+        "options": [
+          "als",
+          "denn",
+          "damit"
+        ],
+        "answer": 0,
+        "why": "تركيب محدد للنطاق."
+      },
+      {
+        "text": "Unbeschadet ___ Einwands",
+        "options": [
+          "diesem",
+          "dieses",
+          "diesen"
+        ],
+        "answer": 1,
+        "why": "Genitiv."
+      },
+      {
+        "text": "لم تُدحض الأطروحة يعني",
+        "options": [
+          "ثبتت صحتها نهائيًا",
+          "ثبت خطؤها",
+          "لا يثبت ذلك صحتها"
+        ],
+        "answer": 2,
+        "why": "عدم الدحض ليس إثباتًا."
+      }
+    ]
+  },
+  {
+    "id": "map-14",
+    "level": "C2",
+    "title": "الدقة في الوساطة",
+    "de": "Mediation",
+    "branches": [
+      {
+        "title": "الموقف",
+        "examples": [
+          "Die Autorin vertritt die Ansicht, dass ...",
+          "Ihr zufolge ..."
+        ],
+        "explain": "انقل موقف المصدر دون إضافة موقفك."
+      },
+      {
+        "title": "الشرط",
+        "examples": [
+          "Die Zustimmung gilt nur, sofern ...",
+          "Unter der Voraussetzung, dass ..."
+        ],
+        "explain": "لا تحذف شرطًا يغير المعنى."
+      },
+      {
+        "title": "القصد والأثر",
+        "examples": [
+          "Die Formulierung kann missverständlich wirken.",
+          "Die Absicht ist nicht eindeutig belegt."
+        ],
+        "explain": "لا تستنتج النية يقينًا من الأثر."
+      },
+      {
+        "title": "النتيجة",
+        "examples": [
+          "Die Befunde legen eine Prüfung nahe.",
+          "Eine abschließende Entscheidung steht aus."
+        ],
+        "explain": "لا تحول توصية مشروطة إلى قرار نهائي."
+      }
+    ],
+    "questions": [
+      {
+        "text": "sofern تقدم",
+        "options": [
+          "نفيًا",
+          "شرطًا",
+          "تاريخًا"
+        ],
+        "answer": 1,
+        "why": "شرط."
+      },
+      {
+        "text": "Die Absicht ist nicht eindeutig belegt. يعني",
+        "options": [
+          "النية مثبتة",
+          "الأثر مستحيل",
+          "النية غير مثبتة بوضوح"
+        ],
+        "answer": 2,
+        "why": "حدود المعرفة."
+      },
+      {
+        "text": "Eine Entscheidung steht aus. يعني",
+        "options": [
+          "القرار لم يُتخذ بعد",
+          "تم اتخاذه",
+          "تم رفضه نهائيًا"
+        ],
+        "answer": 0,
+        "why": "ausstehen بمعنى لم يُحسم."
+      }
+    ]
+  }
+]
