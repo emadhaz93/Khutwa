@@ -1,0 +1,130 @@
+[
+  {
+    "title": "Goethe-Institut",
+    "level": "A1–C2",
+    "category": "طالب",
+    "description": "تدريبات مجانية متعددة المهارات من المعهد.",
+    "url": "https://www.goethe.de/de/spr/ueb.html",
+    "rights": "رابط خارجي فقط؛ لا إعادة نشر للمحتوى. راجع شروط المزود، وقد يلزم إنترنت أو حساب."
+  },
+  {
+    "title": "Goethe Amman",
+    "level": "A1–C2",
+    "category": "طالب",
+    "description": "موارد التعلم والاختبارات من بوابة المعهد في الأردن.",
+    "url": "https://www.goethe.de/ins/jo/de/spr/ueb.html",
+    "rights": "رابط خارجي فقط؛ لا إعادة نشر للمحتوى. راجع شروط المزود، وقد يلزم إنترنت أو حساب."
+  },
+  {
+    "title": "Goethe – Übungsmaterialien",
+    "level": "A1–C2",
+    "category": "امتحانات",
+    "description": "نماذج ومصادر التحضير للامتحانات حسب المستوى.",
+    "url": "https://www.goethe.de/ins/de/de/prf/exc.html",
+    "rights": "رابط خارجي فقط؛ لا إعادة نشر للمحتوى. راجع شروط المزود، وقد يلزم إنترنت أو حساب."
+  },
+  {
+    "title": "Deutschstunde – Goethe",
+    "level": "معلم",
+    "category": "معلم",
+    "description": "أفكار للتدريس والتطوير المهني ومواد صفية.",
+    "url": "https://www.goethe.de/de/spr/unt.html",
+    "rights": "رابط خارجي فقط؛ لا إعادة نشر للمحتوى. راجع شروط المزود، وقد يلزم إنترنت أو حساب."
+  },
+  {
+    "title": "Goethe – Unterrichtsszenarien",
+    "level": "معلم",
+    "category": "معلم",
+    "description": "سيناريوهات ومقترحات لتخطيط حصص الألمانية.",
+    "url": "https://www.goethe.de/prj/dlp/de/unterrichtsmaterial/beispielszenarien_fuer_den_dafunterricht",
+    "rights": "رابط خارجي فقط؛ لا إعادة نشر للمحتوى. راجع شروط المزود، وقد يلزم إنترنت أو حساب."
+  },
+  {
+    "title": "Mein Weg nach Deutschland",
+    "level": "A1–B2",
+    "category": "الحياة",
+    "description": "بوابة بالعربية عن الحياة في ألمانيا؛ بعض المواد تعليمية.",
+    "url": "https://www.goethe.de/prj/mwd/ar/",
+    "rights": "رابط خارجي فقط؛ لا إعادة نشر للمحتوى. راجع شروط المزود، وقد يلزم إنترنت أو حساب."
+  },
+  {
+    "title": "vhs-Lernportal",
+    "level": "مبتدئ–متقدم",
+    "category": "طالب",
+    "description": "دورات لغة عامة ومهنية حسب الفئة والمستوى.",
+    "url": "https://www.vhs-lernportal.de/wws/kursangebot-lernende.php",
+    "rights": "رابط خارجي فقط؛ لا إعادة نشر للمحتوى. راجع شروط المزود، وقد يلزم إنترنت أو حساب."
+  },
+  {
+    "title": "deutsch.info",
+    "level": "A1–B2",
+    "category": "طالب",
+    "description": "دورات متعددة اللغات وتمارين تفاعلية.",
+    "url": "https://deutsch.info/courses?hl=ar",
+    "rights": "رابط خارجي فقط؛ لا إعادة نشر للمحتوى. راجع شروط المزود، وقد يلزم إنترنت أو حساب."
+  },
+  {
+    "title": "deutsch.info – Lehrkräfte",
+    "level": "معلم",
+    "category": "معلم",
+    "description": "مواد ومقترحات للمعلمين؛ راجع شروط كل مادة.",
+    "url": "https://deutsch.info/teachers/downloads?hl=ar",
+    "rights": "رابط خارجي فقط؛ لا إعادة نشر للمحتوى. راجع شروط المزود، وقد يلزم إنترنت أو حساب."
+  },
+  {
+    "title": "SCHUBERT-Verlag",
+    "level": "A1–C2",
+    "category": "قواعد",
+    "description": "تمارين ومواد مرتبطة بالكتب؛ بعضها متاح مجانًا.",
+    "url": "https://www.schubert-verlag.de/aufgaben/",
+    "rights": "رابط خارجي فقط؛ لا إعادة نشر للمحتوى. راجع شروط المزود، وقد يلزم إنترنت أو حساب."
+  },
+  {
+    "title": "grammis – Leibniz IDS",
+    "level": "مرجع",
+    "category": "قواعد",
+    "description": "مرجع متخصص لقواعد اللغة الألمانية.",
+    "url": "https://grammis.ids-mannheim.de/",
+    "rights": "رابط خارجي فقط؛ لا إعادة نشر للمحتوى. راجع شروط المزود، وقد يلزم إنترنت أو حساب."
+  },
+  {
+    "title": "telc Deutsch",
+    "level": "امتحانات",
+    "category": "امتحانات",
+    "description": "بوابة نماذج التحضير والاختبارات؛ بعض المواد مدفوعة.",
+    "url": "https://shop.telc.net/de_DE/allgemeinsprache/ubungstests.html",
+    "rights": "رابط خارجي فقط؛ لا إعادة نشر للمحتوى. راجع شروط المزود، وقد يلزم إنترنت أو حساب."
+  },
+  {
+    "title": "telc Beruf",
+    "level": "مهني",
+    "category": "امتحانات",
+    "description": "موارد اختبارات الألمانية المهنية.",
+    "url": "https://shop.telc.net/de_DE/beruf/ubungstests.html",
+    "rights": "رابط خارجي فقط؛ لا إعادة نشر للمحتوى. راجع شروط المزود، وقد يلزم إنترنت أو حساب."
+  },
+  {
+    "title": "Council of Europe – CEFR",
+    "level": "معلم",
+    "category": "معلم",
+    "description": "إطار مرجعي للأهداف والمهارات والوساطة؛ ليس شهادة اعتماد للتطبيق.",
+    "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors",
+    "rights": "رابط خارجي فقط؛ لا إعادة نشر للمحتوى. راجع شروط المزود، وقد يلزم إنترنت أو حساب."
+  },
+  {
+    "title": "deutschland.de",
+    "level": "عام",
+    "category": "الحياة",
+    "description": "مواد ومقالات ومقترحات لتعلم الألمانية وفهم الثقافة.",
+    "url": "https://www.deutschland.de/ar/talum-alalmanyt",
+    "rights": "رابط خارجي فقط؛ لا إعادة نشر للمحتوى. راجع شروط المزود، وقد يلزم إنترنت أو حساب."
+  },
+  {
+    "title": "Deutsche Welle",
+    "level": "A1–متقدم",
+    "category": "استماع",
+    "description": "بوابة تعلم اللغة بالفيديو والصوت؛ التحقق المباشر من صفحاتها محجوب، والرابط الخارجي من أدلة التعلم العامة.",
+    "url": "https://learngerman.dw.com/",
+    "rights": "رابط خارجي فقط؛ لا إعادة نشر للمحتوى. راجع شروط المزود، وقد يلزم إنترنت أو حساب."
+  }
+]
