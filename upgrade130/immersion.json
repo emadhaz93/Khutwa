@@ -1,0 +1,931 @@
+{
+  "dialogues": [
+    {
+      "id": "phone",
+      "title": "مكالمة: موعد في مكتب الخدمة",
+      "level": "A2",
+      "kind": "phone",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "de": "Guten Tag, was kann ich für Sie tun?",
+          "ar": "مرحبًا، كيف يمكنني مساعدتك؟",
+          "choices": [
+            {
+              "de": "Ich möchte einen Termin vereinbaren.",
+              "feedback": "طلب مهذب ومباشر.",
+              "next": "time"
+            },
+            {
+              "de": "Ich brauche Hilfe mit einem Formular.",
+              "feedback": "حددت سبب الاتصال؛ سيستوضح الموظف.",
+              "next": "form"
+            },
+            {
+              "de": "Termin! Sofort!",
+              "feedback": "الطلب مفهوم لكنه غير مهذب؛ حاول إصلاح النبرة.",
+              "next": "repair"
+            }
+          ]
+        },
+        "repair": {
+          "de": "Entschuldigung, worum geht es genau?",
+          "ar": "عفوًا، ما الموضوع بالضبط؟",
+          "choices": [
+            {
+              "de": "Entschuldigung. Ich möchte einen Termin vereinbaren.",
+              "feedback": "أصلحت النبرة وقدمت طلبًا واضحًا.",
+              "next": "time"
+            },
+            {
+              "de": "Ich rufe später noch einmal an.",
+              "feedback": "أنهيت الاتصال دون حجز.",
+              "next": "end-later"
+            }
+          ]
+        },
+        "form": {
+          "de": "Welches Formular meinen Sie?",
+          "ar": "أي استمارة تقصد؟",
+          "choices": [
+            {
+              "de": "Das Anmeldeformular. Können Sie mir helfen?",
+              "feedback": "حددت الوثيقة وطلبت المساعدة.",
+              "next": "time"
+            },
+            {
+              "de": "Ich schicke Ihnen zuerst eine E-Mail.",
+              "feedback": "اخترت قناة بديلة.",
+              "next": "end-later"
+            }
+          ]
+        },
+        "time": {
+          "de": "Am Dienstag um zehn Uhr ist noch ein Termin frei.",
+          "ar": "يوجد موعد شاغر الثلاثاء الساعة العاشرة.",
+          "choices": [
+            {
+              "de": "Das passt mir gut. Vielen Dank.",
+              "feedback": "قبلت الموعد بوضوح.",
+              "next": "end-book"
+            },
+            {
+              "de": "Leider kann ich am Dienstag nicht. Geht es auch am Donnerstag?",
+              "feedback": "اقترحت بديلًا محددًا.",
+              "next": "other"
+            }
+          ]
+        },
+        "other": {
+          "de": "Donnerstag um elf Uhr wäre möglich.",
+          "ar": "يمكن الخميس الساعة الحادية عشرة.",
+          "choices": [
+            {
+              "de": "Dann nehme ich den Termin am Donnerstag.",
+              "feedback": "أكدت اليوم الجديد.",
+              "next": "end-alt"
+            },
+            {
+              "de": "Ich muss erst in meinen Kalender schauen.",
+              "feedback": "لم تؤكد موعدًا بعد.",
+              "next": "end-later"
+            }
+          ]
+        },
+        "end-book": {
+          "de": "Gut, ich habe Dienstag um zehn Uhr notiert. Auf Wiederhören!",
+          "ar": "تم تسجيل الثلاثاء الساعة العاشرة. إلى اللقاء هاتفيًا.",
+          "choices": [],
+          "ending": "حجز الثلاثاء"
+        },
+        "end-alt": {
+          "de": "Gut, Donnerstag um elf Uhr. Auf Wiederhören!",
+          "ar": "الخميس الساعة الحادية عشرة. إلى اللقاء.",
+          "choices": [],
+          "ending": "حجز موعد بديل"
+        },
+        "end-later": {
+          "de": "Alles klar. Melden Sie sich gern wieder.",
+          "ar": "حسنًا، تواصل معنا مجددًا.",
+          "choices": [],
+          "ending": "تأجيل القرار"
+        }
+      }
+    },
+    {
+      "id": "housing",
+      "title": "الحياة في ألمانيا: زيارة شقة",
+      "level": "B1",
+      "kind": "life",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "de": "Willkommen zur Besichtigung. Was möchten Sie wissen?",
+          "ar": "أهلًا بكم في المعاينة. ماذا ترغبون في معرفته؟",
+          "choices": [
+            {
+              "de": "Wie hoch sind die Nebenkosten?",
+              "feedback": "سألت عن المصاريف الإضافية.",
+              "next": "cost"
+            },
+            {
+              "de": "Ist die Wohnung ab nächsten Monat frei?",
+              "feedback": "سألت عن تاريخ التوفر.",
+              "next": "date"
+            }
+          ]
+        },
+        "cost": {
+          "de": "Die Nebenkosten betragen in diesem Übungsfall 150 Euro im Monat.",
+          "ar": "المصاريف الإضافية في هذا السيناريو التدريبي 150 يورو شهريًا.",
+          "choices": [
+            {
+              "de": "Sind die Heizkosten darin enthalten?",
+              "feedback": "استوضحت ما تشمله المصاريف.",
+              "next": "heat"
+            },
+            {
+              "de": "Kann ich die Wohnung noch einmal besichtigen?",
+              "feedback": "طلبت معاينة أخرى.",
+              "next": "end-visit"
+            }
+          ]
+        },
+        "date": {
+          "de": "Ja, sie wäre ab dem ersten des nächsten Monats frei.",
+          "ar": "نعم، قد تتاح من أول الشهر المقبل.",
+          "choices": [
+            {
+              "de": "Welche Unterlagen benötigen Sie?",
+              "feedback": "سألت عن الوثائق.",
+              "next": "docs"
+            },
+            {
+              "de": "Ich muss zuerst meine Möglichkeiten prüfen.",
+              "feedback": "أخذت وقتًا للتفكير.",
+              "next": "end-think"
+            }
+          ]
+        },
+        "heat": {
+          "de": "Das steht in der Aufstellung. Ich kann sie Ihnen zusenden.",
+          "ar": "هذا موجود في الكشف ويمكنني إرساله إليك.",
+          "choices": [
+            {
+              "de": "Bitte schicken Sie mir die Aufstellung per E-Mail.",
+              "feedback": "طلبت نسخة مكتوبة.",
+              "next": "end-info"
+            },
+            {
+              "de": "Danke, ich möchte noch darüber nachdenken.",
+              "feedback": "أجلت القرار.",
+              "next": "end-think"
+            }
+          ]
+        },
+        "docs": {
+          "de": "Ich sende Ihnen eine Liste der erforderlichen Unterlagen.",
+          "ar": "سأرسل لك قائمة الوثائق المطلوبة.",
+          "choices": [
+            {
+              "de": "Vielen Dank. Ich prüfe die Liste.",
+              "feedback": "اتخذت خطوة واضحة دون التزام.",
+              "next": "end-info"
+            },
+            {
+              "de": "Darf ich noch einen Besichtigungstermin vereinbaren?",
+              "feedback": "طلبت زيارة أخرى.",
+              "next": "end-visit"
+            }
+          ]
+        },
+        "end-info": {
+          "de": "Gerne. Sie erhalten die Informationen.",
+          "ar": "بكل سرور، ستتلقى المعلومات.",
+          "choices": [],
+          "ending": "طلب المعلومات"
+        },
+        "end-visit": {
+          "de": "Wir können einen weiteren Termin vereinbaren.",
+          "ar": "يمكن ترتيب موعد آخر.",
+          "choices": [],
+          "ending": "معاينة إضافية"
+        },
+        "end-think": {
+          "de": "Nehmen Sie sich Zeit. Vielen Dank für Ihren Besuch.",
+          "ar": "خذ وقتك، شكرًا لزيارتك.",
+          "choices": [],
+          "ending": "تأجيل الاختيار"
+        }
+      }
+    },
+    {
+      "id": "work",
+      "title": "مقابلة عمل: شرح الخبرة",
+      "level": "B2",
+      "kind": "career",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "de": "Was hat Sie an dieser Stelle besonders interessiert?",
+          "ar": "ما الذي أثار اهتمامك بهذه الوظيفة؟",
+          "choices": [
+            {
+              "de": "Mich interessiert die Verbindung von Teamarbeit und selbstständigen Aufgaben.",
+              "feedback": "ذكرت دافعًا محددًا.",
+              "next": "experience"
+            },
+            {
+              "de": "Ich würde gern mehr über die Aufgaben erfahren.",
+              "feedback": "طلبت معلومات إضافية.",
+              "next": "tasks"
+            }
+          ]
+        },
+        "experience": {
+          "de": "Können Sie ein konkretes Beispiel aus Ihrer bisherigen Arbeit nennen?",
+          "ar": "هل تستطيع ذكر مثال عملي من خبرتك السابقة؟",
+          "choices": [
+            {
+              "de": "In einem Projekt habe ich die Termine koordiniert und Rückmeldungen dokumentiert.",
+              "feedback": "قدمت مثالًا محددًا.",
+              "next": "problem"
+            },
+            {
+              "de": "Dazu müsste ich kurz überlegen.",
+              "feedback": "طلبت وقتًا للتفكير.",
+              "next": "tasks"
+            }
+          ]
+        },
+        "tasks": {
+          "de": "Bei uns geht es vor allem um Planung und Abstimmung im Team.",
+          "ar": "العمل لدينا يتمحور حول التخطيط والتنسيق داخل الفريق.",
+          "choices": [
+            {
+              "de": "Wie werden neue Mitarbeitende eingearbeitet?",
+              "feedback": "سؤال مهني عن التدريب الأولي.",
+              "next": "end-training"
+            },
+            {
+              "de": "Das passt zu meiner Erfahrung. Ich habe schon Termine koordiniert.",
+              "feedback": "ربطت المهام بخبرتك.",
+              "next": "problem"
+            }
+          ]
+        },
+        "problem": {
+          "de": "Wie gehen Sie mit widersprüchlichen Anforderungen um?",
+          "ar": "كيف تتعامل مع متطلبات متعارضة؟",
+          "choices": [
+            {
+              "de": "Ich kläre zunächst die Prioritäten und schlage eine nachvollziehbare Lösung vor.",
+              "feedback": "وصفت طريقة عملية.",
+              "next": "end-good"
+            },
+            {
+              "de": "Ich würde die Anforderungen zunächst genauer besprechen.",
+              "feedback": "حددت الحاجة إلى توضيح.",
+              "next": "end-good"
+            }
+          ]
+        },
+        "end-training": {
+          "de": "Wir bieten eine strukturierte Einarbeitung an. Danke für Ihre Fragen.",
+          "ar": "نقدم تدريبًا أوليًا منظمًا. شكرًا لأسئلتك.",
+          "choices": [],
+          "ending": "استيضاح بيئة العمل"
+        },
+        "end-good": {
+          "de": "Vielen Dank für das Gespräch. Wir melden uns nach der Auswertung.",
+          "ar": "شكرًا على المقابلة. سنتواصل بعد التقييم.",
+          "choices": [],
+          "ending": "إكمال المقابلة دون ضمان قبول"
+        }
+      }
+    },
+    {
+      "id": "story",
+      "title": "حكاية تفاعلية: يوم جديد لداليا",
+      "level": "B1",
+      "kind": "story",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "de": "Dalia findet vor der Bibliothek eine Notiz. Darauf steht: Lesekreis heute um 17 Uhr. Sie hat noch Zeit.",
+          "ar": "وجدت داليا إعلانًا لمجموعة قراءة الساعة الخامسة. لديها وقت قبل الموعد.",
+          "choices": [
+            {
+              "de": "Sie geht hinein und fragt nach dem Lesekreis.",
+              "feedback": "اخترت الاستفسار المباشر.",
+              "next": "inside"
+            },
+            {
+              "de": "Sie liest zuerst die Notiz noch einmal.",
+              "feedback": "اخترت التأكد من التفاصيل.",
+              "next": "note"
+            }
+          ]
+        },
+        "inside": {
+          "de": "Die Mitarbeiterin erklärt, dass sich der Lesekreis heute in einem anderen Raum trifft.",
+          "ar": "توضح الموظفة أن المجموعة ستلتقي اليوم في غرفة مختلفة.",
+          "choices": [
+            {
+              "de": "Könnten Sie mir sagen, wo der Raum ist?",
+              "feedback": "سؤال مناسب للموقف.",
+              "next": "room"
+            },
+            {
+              "de": "Dalia möchte lieber zuerst ein Buch ausleihen.",
+              "feedback": "انتقلت إلى مهمة استعارة.",
+              "next": "book"
+            }
+          ]
+        },
+        "note": {
+          "de": "Auf der Rückseite steht eine Raumnummer, aber die Schrift ist schwer zu lesen.",
+          "ar": "على الخلف رقم غرفة غير واضح.",
+          "choices": [
+            {
+              "de": "Sie fragt an der Information nach.",
+              "feedback": "تحققت من الرقم بدل التخمين.",
+              "next": "room"
+            },
+            {
+              "de": "Sie schreibt eine Nachricht an Eva.",
+              "feedback": "طلبت المساعدة من صديقتها.",
+              "next": "friend"
+            }
+          ]
+        },
+        "room": {
+          "de": "Im Raum sind noch zwei Plätze frei. Die Gruppe diskutiert über eine Geschichte.",
+          "ar": "يوجد مقعدان شاغران والمجموعة تناقش قصة.",
+          "choices": [
+            {
+              "de": "Dalia hört zu und stellt am Ende eine Frage.",
+              "feedback": "شاركت بعد الاستماع.",
+              "next": "end-talk"
+            },
+            {
+              "de": "Sie liest mit und notiert unbekannte Wörter.",
+              "feedback": "اخترت تدريب المفردات.",
+              "next": "end-read"
+            }
+          ]
+        },
+        "book": {
+          "de": "Sie findet ein Buch für Deutschlernende und liest die erste Seite.",
+          "ar": "وجدت كتابًا لمتعلمي الألمانية وقرأت الصفحة الأولى.",
+          "choices": [
+            {
+              "de": "Sie notiert neue Wörter und leiht das Buch aus.",
+              "feedback": "حوّلت القراءة إلى تدريب.",
+              "next": "end-read"
+            },
+            {
+              "de": "Sie geht danach zum Lesekreis.",
+              "feedback": "جمعت بين القراءة والمحادثة.",
+              "next": "room"
+            }
+          ]
+        },
+        "friend": {
+          "de": "Eva antwortet, dass sie den Raum kennt und gleich kommt.",
+          "ar": "أجابت إيفا بأنها تعرف الغرفة وستأتي.",
+          "choices": [
+            {
+              "de": "Dalia wartet auf Eva und geht mit ihr hinein.",
+              "feedback": "طلبت دعمًا ثم تابعت.",
+              "next": "room"
+            },
+            {
+              "de": "Dalia verabredet sich mit Eva für den nächsten Termin.",
+              "feedback": "أجلت المشاركة إلى موعد آخر.",
+              "next": "end-next"
+            }
+          ]
+        },
+        "end-talk": {
+          "de": "Dalia geht nach Hause und schreibt: Heute habe ich eine Frage gestellt.",
+          "ar": "عادت داليا وكتبت: سألت سؤالًا اليوم.",
+          "choices": [],
+          "ending": "مشاركة في الحوار"
+        },
+        "end-read": {
+          "de": "Dalia sammelt fünf neue Wörter für ihr Lernheft.",
+          "ar": "جمعت داليا خمس كلمات جديدة لدفترها.",
+          "choices": [],
+          "ending": "مراجعة وقراءة"
+        },
+        "end-next": {
+          "de": "Dalia trägt den nächsten Termin in ihren Kalender ein.",
+          "ar": "سجلت داليا الموعد المقبل.",
+          "choices": [],
+          "ending": "خطة للزيارة القادمة"
+        }
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "level": "A1",
+      "topic": "الفاعل والفعل",
+      "ar": "أنا أتعلم الألمانية اليوم.",
+      "de": "Ich lerne heute Deutsch.",
+      "why": "مع Ich يأتي lerne؛ الفعل في الموقع الثاني."
+    },
+    {
+      "id": "s2",
+      "level": "A1",
+      "topic": "سؤال المكان",
+      "ar": "أين تسكن؟",
+      "de": "Wo wohnst du?",
+      "why": "كلمة السؤال ثم الفعل ثم الفاعل."
+    },
+    {
+      "id": "s3",
+      "level": "A1",
+      "topic": "Akkusativ",
+      "ar": "أشتري كتابًا.",
+      "de": "Ich kaufe ein Buch.",
+      "why": "Buch محايد، ein في المفعول به."
+    },
+    {
+      "id": "s4",
+      "level": "A2",
+      "topic": "Perfekt",
+      "ar": "لقد عدت إلى المنزل.",
+      "de": "Ich bin nach Hause gegangen.",
+      "why": "مع gehen للانتقال: sein + Partizip II في النهاية."
+    },
+    {
+      "id": "s5",
+      "level": "A2",
+      "topic": "Dativ",
+      "ar": "أتحدث مع صديقي.",
+      "de": "Ich spreche mit meinem Freund.",
+      "why": "mit يأخذ Dativ."
+    },
+    {
+      "id": "s6",
+      "level": "A2",
+      "topic": "فعل منفصل",
+      "ar": "أستيقظ في السابعة.",
+      "de": "Ich stehe um sieben Uhr auf.",
+      "why": "auf في نهاية الجملة."
+    },
+    {
+      "id": "s7",
+      "level": "B1",
+      "topic": "weil",
+      "ar": "أبقى في المنزل لأنني مريض.",
+      "de": "Ich bleibe zu Hause, weil ich krank bin.",
+      "why": "الفعل المصرف آخر التابعة."
+    },
+    {
+      "id": "s8",
+      "level": "B1",
+      "topic": "obwohl",
+      "ar": "أذهب للعمل رغم أن الجو يمطر.",
+      "de": "Obwohl es regnet, gehe ich zur Arbeit.",
+      "why": "بعد التابعة يأتي فعل الرئيسية مباشرة."
+    },
+    {
+      "id": "s9",
+      "level": "B1",
+      "topic": "dass",
+      "ar": "أعتقد أنه سيأتي غدًا.",
+      "de": "Ich glaube, dass er morgen kommt.",
+      "why": "الفعل في نهاية dass."
+    },
+    {
+      "id": "s10",
+      "level": "B2",
+      "topic": "Passiv",
+      "ar": "يُراجع التقرير الآن.",
+      "de": "Der Bericht wird gerade geprüft.",
+      "why": "werden + Partizip II."
+    },
+    {
+      "id": "s11",
+      "level": "B2",
+      "topic": "Konjunktiv II",
+      "ar": "لو توفر لي وقت أكثر لقرأت أكثر.",
+      "de": "Wenn ich mehr Zeit hätte, würde ich mehr lesen.",
+      "why": "hätte في نهاية الشرط، würde + مصدر."
+    },
+    {
+      "id": "s12",
+      "level": "B2",
+      "topic": "Genitiv",
+      "ar": "بسبب التأخير نغير الخطة.",
+      "de": "Wegen der Verzögerung ändern wir den Plan.",
+      "why": "wegen + Genitiv؛ الفعل ثاني عنصر."
+    },
+    {
+      "id": "s13",
+      "level": "C1",
+      "topic": "نقل الكلام",
+      "ar": "قالت إنها لم تتلقَ جوابًا بعد.",
+      "de": "Sie sagte, sie habe noch keine Antwort erhalten.",
+      "why": "habe في Konjunktiv I."
+    },
+    {
+      "id": "s14",
+      "level": "C1",
+      "topic": "صيغة بديلة للمجهول",
+      "ar": "يمكن تفسير النتائج بعدة طرق.",
+      "de": "Die Ergebnisse lassen sich unterschiedlich deuten.",
+      "why": "lassen sich + Infinitiv تعبر عن إمكانية."
+    },
+    {
+      "id": "s15",
+      "level": "C1",
+      "topic": "صياغة تحفظية",
+      "ar": "تشير البيانات إلى علاقة محتملة.",
+      "de": "Die Daten deuten auf einen möglichen Zusammenhang hin.",
+      "why": "hindeuten auf + Akkusativ."
+    },
+    {
+      "id": "s16",
+      "level": "C2",
+      "topic": "تحديد نطاق الحجة",
+      "ar": "الاعتراض مبرر بقدر غياب المقارنة.",
+      "de": "Der Einwand ist insofern berechtigt, als der Vergleich fehlt.",
+      "why": "insofern ... als تحدد وجه الصواب."
+    },
+    {
+      "id": "s17",
+      "level": "C2",
+      "topic": "الأسلوب الأكاديمي",
+      "ar": "تحتاج الأطروحة إلى تبرير إضافي.",
+      "de": "Die These bedarf einer weiteren Begründung.",
+      "why": "bedürfen + Genitiv."
+    },
+    {
+      "id": "s18",
+      "level": "C2",
+      "topic": "تدرج قوة الاستنتاج",
+      "ar": "هذا لا يعني أن الافتراض قد دحض.",
+      "de": "Damit ist die Annahme noch nicht widerlegt.",
+      "why": "نفي الدحض لا يثبت الصحة."
+    }
+  ],
+  "families": [
+    {
+      "word": "lernen",
+      "ar": "يتعلم",
+      "related": [
+        [
+          "das Lernen",
+          "التعلّم"
+        ],
+        [
+          "der Lernende",
+          "المتعلم"
+        ],
+        [
+          "die Lernphase",
+          "مرحلة التعلم"
+        ],
+        [
+          "verlernen",
+          "يفقد مهارة بالتدريج"
+        ]
+      ],
+      "example": "Ich lerne jeden Tag Deutsch."
+    },
+    {
+      "word": "arbeiten",
+      "ar": "يعمل",
+      "related": [
+        [
+          "die Arbeit",
+          "العمل"
+        ],
+        [
+          "der Arbeitsplatz",
+          "مكان العمل"
+        ],
+        [
+          "arbeitslos",
+          "عاطل عن العمل"
+        ],
+        [
+          "bearbeiten",
+          "يعالج مهمة أو نصًا"
+        ]
+      ],
+      "example": "Wir bearbeiten die Anfrage."
+    },
+    {
+      "word": "sprechen",
+      "ar": "يتحدث",
+      "related": [
+        [
+          "die Sprache",
+          "اللغة"
+        ],
+        [
+          "das Gespräch",
+          "الحوار"
+        ],
+        [
+          "besprechen",
+          "يناقش"
+        ],
+        [
+          "die Aussprache",
+          "النطق"
+        ]
+      ],
+      "example": "Wir besprechen den Plan."
+    },
+    {
+      "word": "schreiben",
+      "ar": "يكتب",
+      "related": [
+        [
+          "die Schrift",
+          "الكتابة"
+        ],
+        [
+          "der Schriftsteller",
+          "الكاتب"
+        ],
+        [
+          "beschreiben",
+          "يصف"
+        ],
+        [
+          "die Beschreibung",
+          "الوصف"
+        ]
+      ],
+      "example": "Beschreiben Sie das Bild."
+    },
+    {
+      "word": "lesen",
+      "ar": "يقرأ",
+      "related": [
+        [
+          "das Lesen",
+          "القراءة"
+        ],
+        [
+          "der Leser",
+          "القارئ"
+        ],
+        [
+          "vorlesen",
+          "يقرأ بصوت مرتفع"
+        ],
+        [
+          "lesbar",
+          "مقروء"
+        ]
+      ],
+      "example": "Kannst du den Text vorlesen?"
+    },
+    {
+      "word": "wohnen",
+      "ar": "يسكن",
+      "related": [
+        [
+          "die Wohnung",
+          "الشقة"
+        ],
+        [
+          "der Wohnort",
+          "مكان السكن"
+        ],
+        [
+          "der Bewohner",
+          "الساكن"
+        ],
+        [
+          "bewohnen",
+          "يقطن"
+        ]
+      ],
+      "example": "Sie sucht eine Wohnung."
+    },
+    {
+      "word": "fahren",
+      "ar": "يسافر بمركبة",
+      "related": [
+        [
+          "die Fahrt",
+          "الرحلة"
+        ],
+        [
+          "das Fahrzeug",
+          "المركبة"
+        ],
+        [
+          "der Fahrer",
+          "السائق"
+        ],
+        [
+          "abfahren",
+          "ينطلق"
+        ]
+      ],
+      "example": "Der Zug fährt um acht Uhr ab."
+    },
+    {
+      "word": "denken",
+      "ar": "يفكر",
+      "related": [
+        [
+          "der Gedanke",
+          "الفكرة"
+        ],
+        [
+          "nachdenken",
+          "يتأمل"
+        ],
+        [
+          "bedenken",
+          "يراعي"
+        ],
+        [
+          "denkbar",
+          "قابل للتصور"
+        ]
+      ],
+      "example": "Wir sollten darüber nachdenken."
+    },
+    {
+      "word": "fragen",
+      "ar": "يسأل",
+      "related": [
+        [
+          "die Frage",
+          "السؤال"
+        ],
+        [
+          "die Nachfrage",
+          "الاستفسار أو الطلب الاقتصادي"
+        ],
+        [
+          "nachfragen",
+          "يستوضح"
+        ],
+        [
+          "befragen",
+          "يستطلع"
+        ]
+      ],
+      "example": "Darf ich noch einmal nachfragen?"
+    },
+    {
+      "word": "entscheiden",
+      "ar": "يقرر",
+      "related": [
+        [
+          "die Entscheidung",
+          "القرار"
+        ],
+        [
+          "entscheidend",
+          "حاسم"
+        ],
+        [
+          "unentschieden",
+          "متعادل أو غير حاسم بحسب السياق"
+        ],
+        [
+          "sich entscheiden",
+          "يختار"
+        ]
+      ],
+      "example": "Ich entscheide mich für den Kurs."
+    },
+    {
+      "word": "begründen",
+      "ar": "يبرر",
+      "related": [
+        [
+          "die Begründung",
+          "التبرير"
+        ],
+        [
+          "der Grund",
+          "السبب أو الأساس"
+        ],
+        [
+          "grundsätzlich",
+          "من حيث المبدأ"
+        ],
+        [
+          "unbegründet",
+          "غير مبرر"
+        ]
+      ],
+      "example": "Bitte begründen Sie Ihre Antwort."
+    },
+    {
+      "word": "vergleichen",
+      "ar": "يقارن",
+      "related": [
+        [
+          "der Vergleich",
+          "المقارنة"
+        ],
+        [
+          "vergleichbar",
+          "قابل للمقارنة"
+        ],
+        [
+          "vergleichsweise",
+          "نسبيًا"
+        ],
+        [
+          "die Vergleichsgruppe",
+          "المجموعة المقارنة"
+        ]
+      ],
+      "example": "Die Gruppen sind nur bedingt vergleichbar."
+    }
+  ],
+  "culture": [
+    {
+      "title": "الرسمي وغير الرسمي",
+      "de": "Sie oder du?",
+      "explain": "في أول تواصل مهني يكون Sie خيارًا آمنًا غالبًا، لكن ثقافات المؤسسات تختلف. انتظر الدعوة إلى du أو اسأل بأدب.",
+      "example": "Dürfen wir uns duzen?"
+    },
+    {
+      "title": "المواعيد",
+      "de": "Pünktlichkeit",
+      "explain": "احرص على الاتفاق على الوقت وأبلغ الطرف الآخر عند التأخر. ليست قاعدة تصف كل شخص أو كل بيئة.",
+      "example": "Entschuldigung, ich komme etwa zehn Minuten später."
+    },
+    {
+      "title": "طلبات مكتوبة",
+      "de": "Schriftliche Rückmeldung",
+      "explain": "في المعاملات المهنية اطلب تأكيدًا مكتوبًا عند الحاجة، وحدد الموضوع والطلب بوضوح.",
+      "example": "Könnten Sie mir das schriftlich bestätigen?"
+    },
+    {
+      "title": "تقديم اعتراض",
+      "de": "Sachlich widersprechen",
+      "explain": "يمكن الاختلاف مع الفكرة باحترام، دون تجريح الشخص. اشرح سبب اعتراضك وقدّم بديلًا.",
+      "example": "Ich sehe das anders, weil ..."
+    },
+    {
+      "title": "السكن المشترك",
+      "de": "Wohngemeinschaft",
+      "explain": "اتفق مع الشركاء على التنظيف واستعمال المساحات المشتركة والضيوف. التفاصيل تتفاوت بين البيوت.",
+      "example": "Wie teilen wir die Aufgaben auf?"
+    },
+    {
+      "title": "مراعاة الآخرين",
+      "de": "Rücksicht im Alltag",
+      "explain": "في الأماكن المشتركة راعِ مستوى الصوت واطلب الإذن قبل استخدام أشياء الآخرين؛ لاحظ القواعد المحلية بدل التعميم.",
+      "example": "Ist es in Ordnung, wenn ich das Fenster öffne?"
+    }
+  ],
+  "prompts": [
+    {
+      "level": "A1",
+      "title": "Was machst du heute?",
+      "task": "Schreibe drei kurze Sätze über deinen Tag.",
+      "example": "Ich frühstücke. Dann lerne ich. Am Abend lese ich."
+    },
+    {
+      "level": "A2",
+      "title": "Was hast du gestern gemacht?",
+      "task": "Erzähle mit Perfekt von zwei Ereignissen.",
+      "example": "Ich habe eingekauft. Danach bin ich nach Hause gegangen."
+    },
+    {
+      "level": "B1",
+      "title": "Wie löst du ein Problem?",
+      "task": "Beschreibe eine Schwierigkeit und einen Lösungsvorschlag.",
+      "example": "Ich habe wenig Zeit, deshalb plane ich meine Aufgaben."
+    },
+    {
+      "level": "B2",
+      "title": "Was würdest du verändern?",
+      "task": "Nenne eine Änderung und erkläre ihre Vorteile und Nachteile.",
+      "example": "Ich würde flexiblere Arbeitszeiten vorschlagen, sofern ..."
+    },
+    {
+      "level": "C1",
+      "title": "Wie beurteilst du eine Behauptung?",
+      "task": "Formuliere eine These, eine Einschränkung und eine offene Frage.",
+      "example": "Die Daten legen nahe, dass ...; allerdings bleibt offen, ob ..."
+    },
+    {
+      "level": "C2",
+      "title": "Welche Annahme steckt in einem Argument?",
+      "task": "Formuliere ein Gegenargument und grenze seine Gültigkeit ein.",
+      "example": "Der Einwand ist insofern berechtigt, als ...; er widerlegt jedoch nicht ..."
+    }
+  ]
+}
