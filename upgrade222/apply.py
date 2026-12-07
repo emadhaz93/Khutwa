@@ -56,6 +56,28 @@ patch(j/'PhoneActivity.java',[
  ('scroll.addView(body);setContentView(scroll);','''scroll.addView(body);scroll.setFillViewport(true);scroll.setBackground(bg(navy,0xff0b243a,0));scroll.setOnApplyWindowInsetsListener((v,in)->{
  if(Build.VERSION.SDK_INT>=30){android.graphics.Insets x=in.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());android.graphics.Insets keyboard=in.getInsets(WindowInsets.Type.ime());v.setPadding(x.left,x.top,x.right,Math.max(x.bottom,keyboard.bottom));}else v.setPadding(in.getSystemWindowInsetLeft(),in.getSystemWindowInsetTop(),in.getSystemWindowInsetRight(),in.getSystemWindowInsetBottom());return in;});setContentView(scroll);scroll.requestApplyInsets();''')
 ])
+
+patch(j/'MainActivity.java',[
+ ('button(body,"☎  بدء المكالمة التدريبية","liveStart",brand,white);','button(body,"☎  بدء المكالمة التدريبية","call222Start",brand,white);'),
+ ('        if(cmd.equals("liveStart")||cmd.equals("interruptSpeech")||cmd.equals("echoMic")){saveDraft();requestMic(screen);return true;}','''        if(cmd.equals("call222Start")){
+            new android.app.AlertDialog.Builder(this).setTitle("قبل المكالمة")
+            .setMessage("الرد بصوت مولّد من جهازك، وليس تسجيلًا بشريًا. يعتمد فهم كلامك على خدمة الإملاء في الهاتف وقد تستخدم الإنترنت. يحفظ التطبيق آخر نصوص الحوار على جهازك، ويمكنك مسحها. لا تذكر بيانات خاصة. عند غياب نموذج توليدي يستخدم التطبيق تدريبًا محدد الأسئلة.")
+            .setNegativeButton("إلغاء",null)
+            .setPositiveButton("موافق، ابدأ",(dlg,which)->{
+                saveDraft();rounds=0;notice="";
+                if(checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)!=android.content.pm.PackageManager.PERMISSION_GRANTED){requestMic("free");return;}
+                if(!android.speech.SpeechRecognizer.isRecognitionAvailable(this)){voiceError("خدمة التعرّف على الكلام غير متاحة. يمكنك الكتابة بدلًا من ذلك.");return;}
+                try{liveTalk=true;paint();speakText("Hallo! Schön, dass du da bist. Wie geht es dir heute?",true);}catch(Exception e){stopSession();error(e);}
+            }).show();return true;
+        }
+        if(cmd.equals("liveStart")||cmd.equals("interruptSpeech")||cmd.equals("echoMic")){saveDraft();requestMic(screen);return true;}'''),
+ ('        if(has("spokenHint"))line(c,get("clue"),15,peach,false,false);','''        if(has("spokenHint")){
+            line(c,"تصحيح مقترح",14,peach,true,false);
+            line(c,get("spokenHint"),19,white,true,true);
+            line(c,get("clue"),15,peach,false,false);
+        }'''),
+ ('        line(body,"لإيقاف الجلسة قل Stopp. تتوقف بعد ١٢ ردًا أو عند مغادرة الشاشة.",15,dim,false,false);','''        line(body,"تبادل أدوار صوتية، وليس اتصالًا هاتفيًا حقيقيًا. قل Stopp أو اضغط إنهاء. تتوقف الجلسة بعد ١٢ ردًا أو عند مغادرة الشاشة.",14,dim,false,false);''')
+])
 patch(j/'Academy.java',[('actions/workflows/build-v221.yml','actions/workflows/build-v222.yml')])
 patch(root/'Android/app/src/main/AndroidManifest.xml',[('        <activity android:name=".LongAudioActivity"','        <activity android:name=".AudiobookActivity" android:exported="false"/>\n        <activity android:name=".LongAudioActivity"')])
 patch(root/'Android/app/build.gradle',[('versionCode 33','versionCode 34'),('versionName "22.1"','versionName "22.2"')])
