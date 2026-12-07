@@ -99,7 +99,7 @@
       "sound/fsi-01-02.mp3",
       "sound/fsi-01-03.mp3"
     ],
-    "script": "Guten Morgen. Ich heiße Lina. Wie heißen Sie? Langsam, bitte. Danke schön.",
+    "script": "Guten Morgen, Herr Becker. Wie geht es Ihnen? Danke, sehr gut.",
     "listenTask": "ما التحية التي سمعتها في البداية؟ هل سؤال الحال رسمي أم غير رسمي؟",
     "listenAnswer": "Guten Morgen. السؤال Wie geht es Ihnen? رسمي.",
     "speak": "الطالب أ يؤدي دور طالب جديد، والطالب ب يؤدي دور المعلم. بدّل الدور. استخدم تحية واسمًا وطلب تكرار ووداعًا.",
@@ -120,8 +120,8 @@
     "teacher": [
       "اعرض التحية واقرأ الأسماء بصوت واضح؛ لا تبدأ بجدول التصريف الكامل.",
       "اسمع التسجيلات الثلاثة وأوقف كل مقطع ليقلده الطلاب؛ اكتب العبارات بالترتيب.",
-      "وزع الأدوار بين طالب ومعلم؛ اجعل كل طالب يطلب التكرار مرة واحدة.",
-      "اعرض نص القراءة، واطلب تحديد التحية وطلب التكرار قبل كشف المعنى.",
+      "وزع الأدوار بين طالب ومعلم؛ اجعل كل طالب يطلب التكرار مرة واحدة، بعد تدريب الاستماع في المرحلة السابقة.",
+      "اعرض نص القراءة واطلب تحديد التحية وطلب التكرار، ثم كرّر الحوار بين الثنائيات.",
       "اجمع أربع عبارات مكتوبة، وقدم ملاحظة واحدة لكل طالب."
     ],
     "support": "بطاقات اختيار للكلمات، والتكرار الجماعي قبل الأداء الفردي؛ للمتقدم نسبيًا أضف Wie geht es Ihnen?",
@@ -714,7 +714,7 @@
       [
         "weil مقابل deshalb",
         "weil تقدم السبب في تابعة، وdeshalb تربط النتيجة بجملة رئيسية مع الفعل في الموقع الثاني.",
-        "Die Lieferung ist spät, deshalb ändern wir den Plan. / Wir ändern den Plan, weil die Lieferung spät ist."
+        "Die Lieferung kommt spät, deshalb ändern wir den Plan. / Wir ändern den Plan, weil die Lieferung spät kommt."
       ],
       [
         "obwohl",
