@@ -58,4 +58,26 @@ final class Aurora {
             Path book=new Path();book.moveTo(50,31);book.quadTo(64,22,75,28);book.quadTo(85,17,99,21);book.lineTo(99,43);book.quadTo(85,40,75,51);book.quadTo(63,44,50,52);book.close();book.moveTo(75,28);book.lineTo(75,51);p.setColor(0xfff4faff);c.drawPath(book,p);p.setStyle(Paint.Style.FILL);c.restore();
         }
     }
+
+    /** Compact original vector landscape inspired by the approved mountain/castle scene. */
+    static final class Landscape extends View {
+        final Paint p=new Paint(3);
+        Landscape(MainActivity a){super(a);setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);}
+        void shape(Canvas c,int col,float... xy){Path q=new Path();q.moveTo(xy[0],xy[1]);for(int i=2;i<xy.length;i+=2)q.lineTo(xy[i],xy[i+1]);q.close();p.setColor(col);c.drawPath(q,p);}
+        void rect(Canvas c,int col,float x,float y,float w,float h){p.setColor(col);c.drawRect(x,y,x+w,y+h,p);}
+        @Override protected void onDraw(Canvas c){super.onDraw(c);c.save();c.scale(getWidth()/360f,getHeight()/100f);
+            p.setShader(new LinearGradient(0,0,0,100,new int[]{0xff9bd9ee,0xffe2f0f2},null,Shader.TileMode.CLAMP));c.drawRect(0,0,360,100,p);p.setShader(null);
+            p.setColor(0x70ffffff);c.drawOval(20,10,85,23,p);c.drawOval(230,12,310,23,p);
+            shape(c,0xffa0c1db,0,66,42,36,80,54,124,20,167,52,218,29,257,61,311,22,360,56,360,100,0,100);
+            shape(c,0xff759ebc,0,82,47,57,97,72,154,42,201,76,260,47,312,66,360,43,360,100,0,100);
+            shape(c,0xff437d91,0,82,50,70,108,86,180,63,235,80,286,64,360,83,360,100,0,100);
+            shape(c,0xff367c6c,0,91,44,81,83,84,126,74,177,94,230,84,290,93,360,81,360,100,0,100);
+            rect(c,0xffe7d9b8,37,43,58,34);rect(c,0xffbba993,33,49,10,32);rect(c,0xfff1e6cb,92,37,12,44);
+            rect(c,0xffeedfc4,47,32,14,45);rect(c,0xfff3e4cb,74,26,12,51);
+            shape(c,0xff31566d,29,48,38,32,46,48);shape(c,0xff31566d,44,33,54,16,64,33);shape(c,0xff31566d,70,27,80,10,90,27);shape(c,0xff31566d,89,38,98,20,107,38);
+            for(int i=0;i<4;i++)rect(c,0xff718395,43+i*13,54,4,8);
+            rect(c,0xff64768b,51,41,4,8);rect(c,0xff64768b,78,33,4,8);rect(c,0xff64768b,96,44,4,8);rect(c,0xff657c84,62,64,7,13);
+            for(int i=0;i<20;i++){int x=(i*37)%360,y=87+(i%3)*3;shape(c,i%2==0?0xff3b7166:0xff285f5c,x-5,y+4,x,y-10,x+6,y+4);}
+            c.restore();}
+    }
 }
