@@ -50,7 +50,7 @@ for name,path in icons.items():
 </vector>''',encoding='utf-8')
 patch(java/'MainActivity.java',[
  ('root.setBackgroundColor(paper);\n        dock.setBackground(design.gradient(nightMode?new int[]{0xff252b40,0xff252b40}:new int[]{0xffffffff,0xffffffff},20,nightMode?0x33ffffff:0x22394e9b));','root.setBackground(new Aurora.Backdrop(screen,nightMode));\n        dock.setBackground(Aurora.glass(this,0xffe7e6f1,23));Aurora.lift(dock,this,5);'),
- ('        root.setSystemUiVisibility(0);\n        getWindow().setStatusBarColor(0xff182949);\n        getWindow().setNavigationBarColor(0xff182949);','''        boolean darkTop=nightMode||screen.equals("home")||screen.equals("study-tools")||screen.startsWith("unit-");
+ ('        root.setSystemUiVisibility(0);\n        getWindow().setStatusBarColor(0xff182949);\n        getWindow().setNavigationBarColor(0xff182949);','''        boolean darkTop=nightMode||screen.equals("home")||screen.equals("study-tools");
         root.setSystemUiVisibility((darkTop?0:View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR)|(nightMode?0:View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR));
         getWindow().setStatusBarColor(darkTop?0xff0f2f54:0xffd8e7f3);
         getWindow().setNavigationBarColor(nightMode?0xff172b41:0xffe8e6ef);
