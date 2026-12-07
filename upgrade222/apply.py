@@ -78,6 +78,12 @@ patch(j/'MainActivity.java',[
         }'''),
  ('        line(body,"لإيقاف الجلسة قل Stopp. تتوقف بعد ١٢ ردًا أو عند مغادرة الشاشة.",15,dim,false,false);','''        line(body,"تبادل أدوار صوتية، وليس اتصالًا هاتفيًا حقيقيًا. قل Stopp أو اضغط إنهاء. تتوقف الجلسة بعد ١٢ ردًا أو عند مغادرة الشاشة.",14,dim,false,false);''')
 ])
+patch(j/'PremiumMedia.java',[
+ ('        line(features,"المكالمة التدريبية على الجهاز • البودكاست الطويل يحتاج تنزيلًا",11,muted(),false,false,4);','''        line(features,"المكالمة التدريبية على الجهاز • البودكاست الطويل يحتاج تنزيلًا",11,muted(),false,false,4);
+        TextView help=control("كيف أبدأ؟",()->new android.app.AlertDialog.Builder(a).setTitle("دليلك للتدريب الصوتي")
+            .setMessage("١. استمع: اختر تسجيلًا بشريًا قصيرًا أو كتابًا متاحًا دون إنترنت.\\n\\n٢. شادونق: استخدم سماعات، اختر السرعة المناسبة، ثم سجّل وقارن صوتك.\\n\\n٣. إملاء: أخفِ النص واكتب ما تسمع.\\n\\n٤. مكالمة: اسمح بالميكروفون وتحدث بالألمانية. إذا لم يدعم هاتفك التوليد المحلي ستستخدم أسئلة محددة. قد تتصل خدمة الإملاء بالإنترنت.\\n\\n٥. الدفتر الصوتي: تسجيلاتك الشخصية تبقى على جهازك. احفظها قبل حذف التطبيق.").setPositiveButton("فهمت",null).show(),false);
+        a.add(features,help,5);''')
+])
 patch(j/'Academy.java',[('actions/workflows/build-v221.yml','actions/workflows/build-v222.yml')])
 patch(root/'Android/app/src/main/AndroidManifest.xml',[('        <activity android:name=".LongAudioActivity"','        <activity android:name=".AudiobookActivity" android:exported="false"/>\n        <activity android:name=".LongAudioActivity"')])
 patch(root/'Android/app/build.gradle',[('versionCode 33','versionCode 34'),('versionName "22.1"','versionName "22.2"')])
