@@ -1,0 +1,1050 @@
+{
+  "maps": [
+    {
+      "id": "map-16",
+      "level": "Pre-A1",
+      "title": "أسئلة الصف",
+      "de": "Fragen im Kurs",
+      "branches": [
+        {
+          "title": "الفهم",
+          "examples": [
+            "Ich verstehe nicht.",
+            "Können Sie das wiederholen?"
+          ],
+          "explain": "اطلب إعادة الكلام بدل التخمين."
+        },
+        {
+          "title": "المعنى",
+          "examples": [
+            "Was bedeutet das?",
+            "Was heißt das auf Arabisch?"
+          ],
+          "explain": "Was تسأل عن الشيء أو المعنى."
+        },
+        {
+          "title": "التهجئة",
+          "examples": [
+            "Wie schreibt man das?",
+            "Buchstabieren Sie bitte."
+          ],
+          "explain": "تعلّم تهجئة الكلمات وحروفها."
+        },
+        {
+          "title": "الاستئذان",
+          "examples": [
+            "Darf ich fragen?",
+            "Darf ich kurz hinausgehen?"
+          ],
+          "explain": "darf صيغة السؤال عن الإذن."
+        }
+      ],
+      "questions": [
+        {
+          "text": "Was bedeutet das?",
+          "options": [
+            "ما معنى ذلك؟",
+            "أين ذلك؟",
+            "متى ذلك؟"
+          ],
+          "answer": 0,
+          "why": "bedeuten = يعني."
+        },
+        {
+          "text": "Darf ich ___?",
+          "options": [
+            "gefragt",
+            "fragen",
+            "frage"
+          ],
+          "answer": 1,
+          "why": "المصدر بعد darf."
+        },
+        {
+          "text": "اطلب التهجئة",
+          "options": [
+            "Guten Abend.",
+            "Ich wohne hier.",
+            "Buchstabieren Sie bitte."
+          ],
+          "answer": 2,
+          "why": "buchstabieren = يهجئ."
+        }
+      ]
+    },
+    {
+      "id": "map-17",
+      "level": "A1",
+      "title": "الأسرة والملكية",
+      "de": "Familie und Possessivartikel",
+      "branches": [
+        {
+          "title": "mein / meine",
+          "examples": [
+            "Das ist mein Vater.",
+            "Das ist meine Mutter."
+          ],
+          "explain": "في Nominativ: mein مع المذكر والمحايد، meine مع المؤنث والجمع."
+        },
+        {
+          "title": "dein / deine",
+          "examples": [
+            "Ist das dein Bruder?",
+            "Sind das deine Eltern?"
+          ],
+          "explain": "dein للمخاطب غير الرسمي."
+        },
+        {
+          "title": "sein / ihr",
+          "examples": [
+            "Er besucht seine Schwester.",
+            "Sie besucht ihren Bruder."
+          ],
+          "explain": "sein يعود على مالك مذكر؛ ihr على مالك مؤنث. النهاية بحسب الاسم وحالته."
+        },
+        {
+          "title": "Akkusativ",
+          "examples": [
+            "Ich sehe meinen Vater.",
+            "Ich sehe meine Mutter."
+          ],
+          "explain": "المذكر في النصب meinen، المؤنث meine."
+        }
+      ],
+      "questions": [
+        {
+          "text": "Das ist ___ Mutter.",
+          "options": [
+            "meinen",
+            "meine",
+            "mein"
+          ],
+          "answer": 1,
+          "why": "Mutter مؤنث في الرفع."
+        },
+        {
+          "text": "Ich sehe ___ Bruder.",
+          "options": [
+            "mein",
+            "meinem",
+            "meinen"
+          ],
+          "answer": 2,
+          "why": "Bruder مذكر في النصب."
+        },
+        {
+          "text": "Sie besucht ___ Schwester.",
+          "options": [
+            "ihre",
+            "seinen",
+            "ihr"
+          ],
+          "answer": 0,
+          "why": "ihre هنا للمؤنث في النصب."
+        }
+      ]
+    },
+    {
+      "id": "map-18",
+      "level": "A2",
+      "title": "أفعال قابلة للفصل",
+      "de": "Trennbare Verben",
+      "branches": [
+        {
+          "title": "الحاضر",
+          "examples": [
+            "Ich stehe um sieben Uhr auf.",
+            "Wir kaufen heute ein."
+          ],
+          "explain": "الجزء المنفصل في نهاية الرئيسية."
+        },
+        {
+          "title": "Perfekt",
+          "examples": [
+            "Ich bin früh aufgestanden.",
+            "Wir haben eingekauft."
+          ],
+          "explain": "ge داخل الفعل المنفصل، مع مساعد مناسب."
+        },
+        {
+          "title": "المصدر",
+          "examples": [
+            "Ich muss früh aufstehen.",
+            "Wir wollen einkaufen."
+          ],
+          "explain": "بعد الفعل الناقص يبقى المصدر متصلًا."
+        },
+        {
+          "title": "التابعة",
+          "examples": [
+            "weil ich früh aufstehe",
+            "wenn wir einkaufen"
+          ],
+          "explain": "في التابعة الفعل المصرف المتصل في النهاية."
+        }
+      ],
+      "questions": [
+        {
+          "text": "Ich stehe früh ___.",
+          "options": [
+            "ge",
+            "ein",
+            "auf"
+          ],
+          "answer": 2,
+          "why": "aufstehen ينفصل في الرئيسية."
+        },
+        {
+          "text": "Wir haben ___.",
+          "options": [
+            "eingekauft",
+            "ge einkauft",
+            "einkaufen"
+          ],
+          "answer": 0,
+          "why": "Partizip II."
+        },
+        {
+          "text": "weil ich früh ___",
+          "options": [
+            "aufstehen",
+            "aufstehe",
+            "stehe auf"
+          ],
+          "answer": 1,
+          "why": "فعل تابع متصل ومصرف."
+        }
+      ]
+    },
+    {
+      "id": "map-19",
+      "level": "B1",
+      "title": "التعبير عن الرأي",
+      "de": "Meinung und Begründung",
+      "branches": [
+        {
+          "title": "الرأي",
+          "examples": [
+            "Meiner Meinung nach ...",
+            "Ich bin der Ansicht, dass ..."
+          ],
+          "explain": "قدم موقفك بوضوح مع عدم نسبه للآخرين."
+        },
+        {
+          "title": "السبب",
+          "examples": [
+            "Das halte ich für sinnvoll, weil ...",
+            "Ein Grund dafür ist ..."
+          ],
+          "explain": "اربط الموقف بسبب محدد."
+        },
+        {
+          "title": "الاعتراض",
+          "examples": [
+            "Ich sehe das etwas anders.",
+            "Dem kann ich nur teilweise zustimmen."
+          ],
+          "explain": "اعترض على الفكرة لا الشخص."
+        },
+        {
+          "title": "الخلاصة",
+          "examples": [
+            "Zusammenfassend lässt sich sagen ...",
+            "Wir sind uns darin einig, dass ..."
+          ],
+          "explain": "حدد ما اتُفق عليه وما بقي مفتوحًا."
+        }
+      ],
+      "questions": [
+        {
+          "text": "Meiner Meinung nach ___ das sinnvoll.",
+          "options": [
+            "ist",
+            "das ist",
+            "sein"
+          ],
+          "answer": 0,
+          "why": "الفعل في الموقع الثاني."
+        },
+        {
+          "text": "اعتراض مهذب؟",
+          "options": [
+            "Hör sofort auf.",
+            "Ich sehe das etwas anders.",
+            "Du bist immer falsch."
+          ],
+          "answer": 1,
+          "why": "ينتقد الرأي دون هجوم."
+        },
+        {
+          "text": "teilweise يعني",
+          "options": [
+            "دائمًا",
+            "نهائيًا",
+            "جزئيًا"
+          ],
+          "answer": 2,
+          "why": "Teil = جزء."
+        }
+      ]
+    },
+    {
+      "id": "map-20",
+      "level": "B2",
+      "title": "الربط المتقدم",
+      "de": "Konnektoren",
+      "branches": [
+        {
+          "title": "التنازل",
+          "examples": [
+            "Obwohl die Kosten steigen, ...",
+            "Die Kosten steigen; dennoch ..."
+          ],
+          "explain": "obwohl تابعة؛ dennoch يبدأ رئيسية."
+        },
+        {
+          "title": "المقارنة",
+          "examples": [
+            "Während das Team mehr Zeit braucht, ...",
+            "Im Gegensatz dazu ..."
+          ],
+          "explain": "während قد يقدم مقابلة أو تزامنًا."
+        },
+        {
+          "title": "الغرض",
+          "examples": [
+            "Wir prüfen das, damit Fehler vermieden werden.",
+            "Wir prüfen das, um Fehler zu vermeiden."
+          ],
+          "explain": "um ... zu غالبًا عندما يكون الفاعل نفسه."
+        },
+        {
+          "title": "النتيجة",
+          "examples": [
+            "Die Daten fehlen, sodass wir nicht entscheiden können.",
+            "Folglich bleibt die Frage offen."
+          ],
+          "explain": "sodass تابعة نتيجة، folglich رئيسية."
+        }
+      ],
+      "questions": [
+        {
+          "text": "Die Kosten steigen, dennoch ___ wir fort.",
+          "options": [
+            "fahren wir gestern",
+            "fahren",
+            "wir fahren"
+          ],
+          "answer": 1,
+          "why": "dennoch ثم الفعل."
+        },
+        {
+          "text": "Wir prüfen das, um Fehler zu ___.",
+          "options": [
+            "vermeidet",
+            "vermieden",
+            "vermeiden"
+          ],
+          "answer": 2,
+          "why": "um ... zu + مصدر."
+        },
+        {
+          "text": "sodass يقدم",
+          "options": [
+            "نتيجة",
+            "سؤالًا مباشرًا",
+            "ملكية"
+          ],
+          "answer": 0,
+          "why": "للتعبير عن النتيجة."
+        }
+      ]
+    },
+    {
+      "id": "map-21",
+      "level": "C1",
+      "title": "تحويل الأسلوب",
+      "de": "Nominalstil und Verbalstil",
+      "branches": [
+        {
+          "title": "السبب",
+          "examples": [
+            "weil die Nachfrage steigt",
+            "aufgrund der steigenden Nachfrage"
+          ],
+          "explain": "حوّل السبب مع الحفاظ على المعنى."
+        },
+        {
+          "title": "الزمن",
+          "examples": [
+            "bevor die Sitzung beginnt",
+            "vor Beginn der Sitzung"
+          ],
+          "explain": "الأسلوب الاسمي مختصر؛ الفعلي أوضح أحيانًا."
+        },
+        {
+          "title": "الشرط",
+          "examples": [
+            "wenn die Kosten sinken",
+            "bei sinkenden Kosten"
+          ],
+          "explain": "اختر صيغة لا تفقد معنى الشرط."
+        },
+        {
+          "title": "الوضوح",
+          "examples": [
+            "Die Prüfung der Ergebnisse erfolgt morgen.",
+            "Wir prüfen die Ergebnisse morgen."
+          ],
+          "explain": "لا تجعل كل جملة اسمية؛ قدم الفاعل عندما يفيد."
+        }
+      ],
+      "questions": [
+        {
+          "text": "aufgrund ___ Nachfrage",
+          "options": [
+            "die",
+            "den",
+            "der"
+          ],
+          "answer": 2,
+          "why": "Genitiv للمؤنث."
+        },
+        {
+          "text": "vor Beginn der Sitzung يعني",
+          "options": [
+            "قبل بدء الجلسة",
+            "أثناء الجلسة",
+            "بعدها"
+          ],
+          "answer": 0,
+          "why": "vor قبل."
+        },
+        {
+          "text": "أي صياغة تحدد الفاعل؟",
+          "options": [
+            "Die Durchführung der Prüfung erfolgt.",
+            "Wir prüfen die Ergebnisse morgen.",
+            "Die Prüfung erfolgt morgen."
+          ],
+          "answer": 1,
+          "why": "Wir فاعل محدد."
+        }
+      ]
+    },
+    {
+      "id": "map-22",
+      "level": "C2",
+      "title": "الإنصاف في النقد",
+      "de": "Differenzierte Kritik",
+      "branches": [
+        {
+          "title": "الموقف",
+          "examples": [
+            "Die Autorin vertritt die These, dass ...",
+            "Der Text legt nahe, dass ..."
+          ],
+          "explain": "ميّز التصريح المباشر عن الاستنتاج."
+        },
+        {
+          "title": "حدود الدليل",
+          "examples": [
+            "Die Befunde stützen diese Annahme nur bedingt.",
+            "Die Aussage ist nicht hinreichend belegt."
+          ],
+          "explain": "لا تحول قصور الإثبات إلى دحض."
+        },
+        {
+          "title": "تنازل دقيق",
+          "examples": [
+            "Der Einwand ist insofern berechtigt, als ...",
+            "Ungeachtet dieser Einschränkung ..."
+          ],
+          "explain": "حدد وجه صحة الاعتراض."
+        },
+        {
+          "title": "اقتراح بديل",
+          "examples": [
+            "Eine präzisere Fassung wäre ...",
+            "Die These ließe sich wie folgt eingrenzen."
+          ],
+          "explain": "قدم تعديلًا يحفظ ما تؤيده الأدلة."
+        }
+      ],
+      "questions": [
+        {
+          "text": "insofern berechtigt, ___ ...",
+          "options": [
+            "als",
+            "denn",
+            "damit"
+          ],
+          "answer": 0,
+          "why": "تركيب يحدد النطاق."
+        },
+        {
+          "text": "nur bedingt تعني",
+          "options": [
+            "دائمًا",
+            "بصورة محدودة",
+            "دون أي قيد"
+          ],
+          "answer": 1,
+          "why": "تحفظ على مدى الدعم."
+        },
+        {
+          "text": "أي نقد منصف؟",
+          "options": [
+            "Die Autorin irrt immer.",
+            "Alle Befunde sind wertlos.",
+            "Die Aussage bedarf einer Präzisierung."
+          ],
+          "answer": 2,
+          "why": "ناقش حدود الادعاء."
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "lesson-55",
+      "kind": "lesson",
+      "level": "A1",
+      "title": "الذهاب إلى السوق",
+      "subtitle": "Auf dem Wochenmarkt",
+      "explain": "تعلّم شراء كميات محددة. اسأل Was kostet ein Kilo ...? واستخدم hätte gern مع الاسم في الحالة المناسبة. الأعداد والكميات تأتي قبل اسم السلعة؛ لا تحتاج إلى أداة مع Kilo Äpfel في هذا المثال.",
+      "pairs": [
+        [
+          "Was kostet ein Kilo Äpfel?",
+          "كم سعر كيلو التفاح؟"
+        ],
+        [
+          "Ich hätte gern zwei Birnen.",
+          "أود حبتَي كمثرى."
+        ],
+        [
+          "Haben Sie auch Tomaten?",
+          "هل عندكم طماطم أيضًا؟"
+        ],
+        [
+          "Das macht fünf Euro.",
+          "المجموع خمسة يورو."
+        ]
+      ],
+      "words": [
+        [
+          "der Markt",
+          "السوق"
+        ],
+        [
+          "das Kilo",
+          "الكيلو"
+        ],
+        [
+          "die Birne",
+          "الكمثرى"
+        ],
+        [
+          "die Tomate",
+          "الطماطم"
+        ],
+        [
+          "das Wechselgeld",
+          "الباقي"
+        ]
+      ],
+      "questions": [
+        {
+          "text": "Was ___ ein Kilo Äpfel?",
+          "options": [
+            "kostet",
+            "kosten",
+            "koste"
+          ],
+          "answer": 0,
+          "why": "ein Kilo مفرد."
+        },
+        {
+          "text": "Ich hätte gern zwei ___.",
+          "options": [
+            "Birnes",
+            "Birnen",
+            "Birne"
+          ],
+          "answer": 1,
+          "why": "الجمع Birnen."
+        },
+        {
+          "text": "Das macht fünf Euro. تعني",
+          "options": [
+            "الوقت الخامسة",
+            "المكان الخامس",
+            "المجموع خمسة يورو"
+          ],
+          "answer": 2,
+          "why": "macht للسعر هنا."
+        },
+        {
+          "text": "Haben Sie auch Tomaten? سؤال عن",
+          "options": [
+            "توفر الطماطم",
+            "موعد العمل",
+            "اسم الشخص"
+          ],
+          "answer": 0,
+          "why": "Haben Sie auch للاستفسار عن توفر سلعة."
+        }
+      ]
+    },
+    {
+      "id": "lesson-56",
+      "kind": "lesson",
+      "level": "A2",
+      "title": "رسالة عن عطل في المنزل",
+      "subtitle": "Eine Reparatur anfragen",
+      "explain": "اذكر العطل ومتى بدأ ثم اطلب موعد إصلاح. seit مع الحاضر تصف وضعًا مستمرًا. Könnten Sie ...? طلب مهذب. انتبه إلى ترتيب الفعل بعد wenn وفي الرئيسية بعد التابعة. لا تدّع سبب العطل إذا لم تعرفه.",
+      "pairs": [
+        [
+          "Seit Montag tropft der Wasserhahn.",
+          "منذ الاثنين يقطر الصنبور."
+        ],
+        [
+          "Ich weiß nicht, woran das liegt.",
+          "لا أعرف السبب."
+        ],
+        [
+          "Könnten Sie einen Termin vereinbaren?",
+          "هل يمكنكم تحديد موعد؟"
+        ],
+        [
+          "Wenn Sie morgen kommen, bin ich ab zehn Uhr da.",
+          "إذا أتيتم غدًا سأكون موجودًا من العاشرة."
+        ]
+      ],
+      "words": [
+        [
+          "der Wasserhahn",
+          "الصنبور"
+        ],
+        [
+          "tropfen",
+          "يقطر"
+        ],
+        [
+          "die Reparatur",
+          "الإصلاح"
+        ],
+        [
+          "vereinbaren",
+          "يتفق على"
+        ],
+        [
+          "erreichbar",
+          "متاح للتواصل"
+        ]
+      ],
+      "questions": [
+        {
+          "text": "Seit Montag ___ der Wasserhahn.",
+          "options": [
+            "tropfte gestern",
+            "tropft",
+            "tropfen"
+          ],
+          "answer": 1,
+          "why": "وضع مستمر في الحاضر."
+        },
+        {
+          "text": "Wenn Sie morgen kommen, ___ ich da.",
+          "options": [
+            "ich bin",
+            "sein",
+            "bin"
+          ],
+          "answer": 2,
+          "why": "فعل الرئيسية يلي التابعة."
+        },
+        {
+          "text": "Könnten Sie ...? يدل على",
+          "options": [
+            "طلب مهذب",
+            "خبر في الماضي",
+            "نفي"
+          ],
+          "answer": 0,
+          "why": "صيغة طلب."
+        },
+        {
+          "text": "لا أعرف السبب بالألمانية",
+          "options": [
+            "Der Termin ist vorbei.",
+            "Ich weiß nicht, woran das liegt.",
+            "Ich weiß sicher alles."
+          ],
+          "answer": 1,
+          "why": "تحفظ على المعلومة."
+        }
+      ]
+    },
+    {
+      "id": "lesson-57",
+      "kind": "lesson",
+      "level": "B1",
+      "title": "تنسيق موعد مع الزملاء",
+      "subtitle": "Einen Teamtermin koordinieren",
+      "explain": "في البريد الجماعي اذكر الهدف، اقترح موعدًا وحدد بدائل. استخدم ob في السؤال غير المباشر وfalls للشرط. اختتم بموعد واضح للرد؛ تجنب الإيحاء بأن المقترح مؤكد قبل تلقي الموافقة.",
+      "pairs": [
+        [
+          "Könnt ihr mir sagen, ob Dienstag passt?",
+          "هل تخبرونني إن كان الثلاثاء مناسبًا؟"
+        ],
+        [
+          "Falls jemand verhindert ist, finden wir einen anderen Termin.",
+          "إذا تعذر حضور أحد سنجد موعدًا آخر."
+        ],
+        [
+          "Bitte gebt mir bis morgen Bescheid.",
+          "يرجى إخباري حتى الغد."
+        ],
+        [
+          "Ich bestätige den Termin, sobald alle geantwortet haben.",
+          "سأؤكد الموعد بمجرد رد الجميع."
+        ]
+      ],
+      "words": [
+        [
+          "der Bescheid",
+          "الإبلاغ"
+        ],
+        [
+          "verhindert",
+          "متعذر الحضور"
+        ],
+        [
+          "bestätigen",
+          "يؤكد"
+        ],
+        [
+          "sobald",
+          "بمجرد أن"
+        ],
+        [
+          "die Rückmeldung",
+          "الرد"
+        ]
+      ],
+      "questions": [
+        {
+          "text": "ob Dienstag ___",
+          "options": [
+            "passt er",
+            "passen",
+            "passt"
+          ],
+          "answer": 2,
+          "why": "الفعل نهاية التابعة."
+        },
+        {
+          "text": "Bitte ___ mir Bescheid.",
+          "options": [
+            "gebt",
+            "geben ihr",
+            "gib ihr"
+          ],
+          "answer": 0,
+          "why": "أمر ihr: gebt."
+        },
+        {
+          "text": "sobald يعني",
+          "options": [
+            "لأن",
+            "بمجرد أن",
+            "رغم أن"
+          ],
+          "answer": 1,
+          "why": "ربط زمني."
+        },
+        {
+          "text": "ما التصرف المناسب قبل تلقي الردود؟",
+          "options": [
+            "Alle Zusagen erfinden.",
+            "Den Termin als endgültig bezeichnen.",
+            "Einen Termin vorschlagen."
+          ],
+          "answer": 2,
+          "why": "اقتراح لا تأكيد."
+        }
+      ]
+    },
+    {
+      "id": "lesson-58",
+      "kind": "lesson",
+      "level": "B2",
+      "title": "الرد على شكوى رسمية",
+      "subtitle": "Auf eine Beschwerde reagieren",
+      "explain": "اعترف بالمشكلة دون إقرار بأمور غير مؤكدة. استخدم nachvollziehen للتعبير عن فهم الموقف، وsofern للشرط، وsobald للمتابعة. لا تعد بحل غير متاح؛ حدّد موعدًا للمراجعة ومسؤولية واضحة.",
+      "pairs": [
+        [
+          "Wir können Ihren Ärger nachvollziehen.",
+          "نتفهم انزعاجكم."
+        ],
+        [
+          "Wir prüfen derzeit, wie es dazu kommen konnte.",
+          "نفحص حاليًا كيف حدث ذلك."
+        ],
+        [
+          "Sofern der Fehler bestätigt wird, bieten wir eine Lösung an.",
+          "إذا تأكد الخطأ سنقدم حلًا."
+        ],
+        [
+          "Sobald uns die Ergebnisse vorliegen, melden wir uns.",
+          "سنتواصل بمجرد توفر النتائج."
+        ]
+      ],
+      "words": [
+        [
+          "die Beschwerde",
+          "الشكوى"
+        ],
+        [
+          "nachvollziehen",
+          "يتفهم"
+        ],
+        [
+          "der Ärger",
+          "الانزعاج"
+        ],
+        [
+          "vorliegen",
+          "يتوفر"
+        ],
+        [
+          "der Fehler",
+          "الخطأ"
+        ]
+      ],
+      "questions": [
+        {
+          "text": "Ihren Ärger nachvollziehen يعني",
+          "options": [
+            "نتفهم انزعاجكم",
+            "ننفي الانزعاج",
+            "نزيد الكلفة"
+          ],
+          "answer": 0,
+          "why": "يعني تفهم الموقف."
+        },
+        {
+          "text": "Sofern der Fehler bestätigt ___ ...",
+          "options": [
+            "ist er",
+            "wird",
+            "werden"
+          ],
+          "answer": 1,
+          "why": "Passiv تابع."
+        },
+        {
+          "text": "Sobald uns die Ergebnisse ___, ...",
+          "options": [
+            "liegen vor",
+            "vorliegt",
+            "vorliegen"
+          ],
+          "answer": 2,
+          "why": "جمع وفعل متصل في التابعة."
+        },
+        {
+          "text": "أي رد دقيق؟",
+          "options": [
+            "Wir prüfen den Sachverhalt.",
+            "Wir garantieren alles ohne Prüfung.",
+            "Der Kunde ist immer schuld."
+          ],
+          "answer": 0,
+          "why": "لا تجزم قبل الفحص."
+        }
+      ]
+    },
+    {
+      "id": "lesson-59",
+      "kind": "lesson",
+      "level": "C1",
+      "title": "تقييم تقرير صحفي",
+      "subtitle": "Einen Bericht kritisch lesen",
+      "explain": "ميّز بين الوقائع الموثقة والتفسير والرأي. صيغ laut وzufolge تحدد مصدر الادعاء، وdemnach تربط الاستنتاج بالمعلومة السابقة. عند غياب بيانات مهمة، صف حدود التقرير بدل افتراض النيات.",
+      "pairs": [
+        [
+          "Dem Bericht zufolge ist die Nachfrage gestiegen.",
+          "بحسب التقرير زاد الطلب."
+        ],
+        [
+          "Wie die Zahlen erhoben wurden, bleibt offen.",
+          "تبقى طريقة جمع الأرقام غير واضحة."
+        ],
+        [
+          "Die Schlussfolgerung ist daher nur bedingt nachvollziehbar.",
+          "لذلك يمكن تفهم الاستنتاج بصورة محدودة فقط."
+        ],
+        [
+          "Weitere Quellen wären für eine Einordnung erforderlich.",
+          "يلزم الرجوع إلى مصادر أخرى لتقييم السياق."
+        ]
+      ],
+      "words": [
+        [
+          "die Nachfrage",
+          "الطلب"
+        ],
+        [
+          "erheben",
+          "يجمع بيانات"
+        ],
+        [
+          "einordnen",
+          "يضع في السياق"
+        ],
+        [
+          "erforderlich",
+          "ضروري"
+        ],
+        [
+          "der Bericht",
+          "التقرير"
+        ]
+      ],
+      "questions": [
+        {
+          "text": "zufolge يحدد",
+          "options": [
+            "الجنسية",
+            "المصدر",
+            "وقتًا ثابتًا"
+          ],
+          "answer": 1,
+          "why": "نسبة الادعاء لمصدر."
+        },
+        {
+          "text": "Wie die Zahlen erhoben ___, bleibt offen.",
+          "options": [
+            "werden sie",
+            "wurde",
+            "wurden"
+          ],
+          "answer": 2,
+          "why": "جمع في الماضي."
+        },
+        {
+          "text": "nur bedingt تعني",
+          "options": [
+            "بحدود",
+            "دون قيد",
+            "دائمًا"
+          ],
+          "answer": 0,
+          "why": "تحفظ على مدى الاستنتاج."
+        },
+        {
+          "text": "عند غياب المنهج الأفضل",
+          "options": [
+            "Alle Zahlen verwerfen.",
+            "Weitere Quellen prüfen.",
+            "Eine Absicht erfinden."
+          ],
+          "answer": 1,
+          "why": "تحقق من الأدلة."
+        }
+      ]
+    },
+    {
+      "id": "lesson-60",
+      "kind": "lesson",
+      "level": "C2",
+      "title": "تسوية خلاف حول صياغة قرار",
+      "subtitle": "Eine Beschlussformulierung präzisieren",
+      "explain": "يفصل النص الدقيق بين الموافقة المبدئية والالتزام النهائي. استعمل vorbehaltlich مع Genitiv في السياق الرسمي، وinsofern als لتحديد وجه الاتفاق، وunbeschadet لحفظ اعتبار آخر. راجع ما إذا كانت إعادة الصياغة تضيف وعدًا لم يقرّه الأطراف.",
+      "pairs": [
+        [
+          "Vorbehaltlich der Prüfung besteht grundsätzlich Einigkeit.",
+          "يوجد اتفاق مبدئي رهن المراجعة."
+        ],
+        [
+          "Der Einwand betrifft lediglich die Reichweite der Zusage.",
+          "يتعلق الاعتراض فقط بنطاق الالتزام."
+        ],
+        [
+          "Unbeschadet der offenen Fragen kann die Prüfung beginnen.",
+          "دون المساس بالأسئلة المفتوحة يمكن بدء المراجعة."
+        ],
+        [
+          "Eine endgültige Entscheidung steht jedoch noch aus.",
+          "لكن القرار النهائي ما زال معلقًا."
+        ]
+      ],
+      "words": [
+        [
+          "der Vorbehalt",
+          "التحفظ"
+        ],
+        [
+          "die Einigkeit",
+          "الاتفاق"
+        ],
+        [
+          "die Zusage",
+          "الالتزام"
+        ],
+        [
+          "lediglich",
+          "فقط"
+        ],
+        [
+          "ausstehen",
+          "يبقى معلقًا"
+        ]
+      ],
+      "questions": [
+        {
+          "text": "Vorbehaltlich ___ Prüfung",
+          "options": [
+            "die",
+            "den",
+            "der"
+          ],
+          "answer": 2,
+          "why": "Genitiv مؤنث."
+        },
+        {
+          "text": "lediglich يعني",
+          "options": [
+            "فقط",
+            "دائمًا",
+            "رغم ذلك"
+          ],
+          "answer": 0,
+          "why": "تقييد النطاق."
+        },
+        {
+          "text": "Eine Entscheidung steht aus. تعني",
+          "options": [
+            "القرار رفض",
+            "القرار معلق",
+            "القرار نُفذ"
+          ],
+          "answer": 1,
+          "why": "ausstehen = لم يُحسم."
+        },
+        {
+          "text": "أي تلخيص يحفظ الشرط؟",
+          "options": [
+            "Die Entscheidung ist endgültig.",
+            "Es gibt keinen Konsens.",
+            "Einigkeit besteht vorbehaltlich der Prüfung."
+          ],
+          "answer": 2,
+          "why": "الموافقة مشروطة."
+        }
+      ]
+    }
+  ]
+}
