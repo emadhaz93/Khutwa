@@ -19,7 +19,6 @@ patch(java/'MainActivity.java',[
  ('        if(cmd.equals("master:open")){','        if(cmd.equals("speak22:open")){silence();startActivity(new Intent(this,SpeakActivity.class));return;}\n        if(cmd.equals("master:open")){')
 ])
 patch(java/'PremiumMedia.java',[
- ('        initAudio();','        initAudio();'),
  ('line(a.body,"استوديو الاستماع",23,fg(),true,false,0);','line(a.body,"استوديو الاستماع",23,fg(),true,false,0);\n        a.button(a.body,"Speak & Live · بودكاست وشادونق","speak22:open",a.brand,a.white);'),
  ('m.setPlaybackParams(m.getPlaybackParams().setSpeed(speed));m.start();','m.start();if(speed!=1f)m.setPlaybackParams(m.getPlaybackParams().setSpeed(speed));android.util.Log.i("KhutwaMedia","playback started");')
 ])
