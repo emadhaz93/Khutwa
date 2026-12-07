@@ -35,8 +35,8 @@ public final class SpeakActivity extends Activity {
     LinearLayout box(int a,int b){LinearLayout p=new LinearLayout(this);p.setOrientation(1);p.setPadding(dp(12),dp(10),dp(12),dp(10));p.setBackground(bg(a,b,20));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.topMargin=dp(9);body.addView(p,lp);return p;}
     TextView button(LinearLayout p,String s,Runnable r,boolean main){TextView t=line(p,s,15,main?navy:navy,true,false);t.setGravity(Gravity.CENTER);t.setMinHeight(dp(48));t.setBackground(bg(main?0xffffe0af:0xfff9fcff,main?gold:0xffe0e8f3,13));t.setFocusable(true);t.setOnClickListener(v->r.run());LinearLayout.LayoutParams lp=(LinearLayout.LayoutParams)t.getLayoutParams();lp.topMargin=dp(6);return t;}
     @Override public void onCreate(Bundle b){super.onCreate(b);try(BufferedReader r=new BufferedReader(new InputStreamReader(getAssets().open("data/intelligent-audio.tsv"),java.nio.charset.StandardCharsets.UTF_8))){String s;while((s=r.readLine())!=null){String[] v=s.split("\t",-1);if(v.length>=3&&v[0].matches("sound/[a-zA-Z0-9-]+\\.mp3"))clips.put(v[0],v);}}catch(IOException e){finish();return;}recording=new File(getCacheDir(),"speak22-private.m4a");recording.delete();home();}
-    void page(String title){ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);body=new LinearLayout(this);body.setOrientation(1);body.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);body.setPadding(dp(14),dp(14),dp(14),dp(24));body.setBackground(bg(0xffe0edf6,0xfff7edf0,0));scroll.addView(body);setContentView(scroll);LinearLayout h=box(navy,0xff17636e);line(h,title,24,Color.WHITE,true,false);button(h,"رجوع",()->{if(mode.equals("home"))finish();else home();},false);}
-    void home(){stopAll();mode="home";page("Speak & Live | خطوة");line(body,"استمع · قلّد · تحدّث",16,navy,true,false);
+    void page(String title){getWindow().setStatusBarColor(navy);getWindow().setNavigationBarColor(navy);ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);body=new LinearLayout(this);body.setOrientation(1);body.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);body.setPadding(dp(14),dp(14),dp(14),dp(24));body.setBackground(bg(0xffe0edf6,0xfff7edf0,0));scroll.addView(body);setContentView(scroll);LinearLayout h=box(navy,0xff17636e);line(h,title,24,Color.WHITE,true,false);button(h,"رجوع",()->{if(mode.equals("home"))finish();else home();},false);}
+    void home(){stopAll();mode="home";getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);page("Speak & Live | خطوة");line(body,"استمع · قلّد · تحدّث",16,navy,true,false);
         LinearLayout p=box(0xffffffff,0xffe1edf4);
         button(p,"Podcast · حلقات بشرية قصيرة",()->catalog("podcast"),true);
         button(p,"Shadowing · استمع وسجّل بالتزامن",()->catalog("shadow"),false);
@@ -48,12 +48,12 @@ public final class SpeakActivity extends Activity {
         button(p,"Khutwa Live · خدمة مستقبلية",()->live(),false);
         line(body,"التسجيلات الأصلية FSI، وفق سجل الحقوق الموجود. لا نطق اصطناعي داخل هذه التدريبات.",13,navy,false,false);
     }
-    void catalog(String type){stopAll();mode=type;page(type.equals("podcast")?"Podcast | دروس صوتية قصيرة":type.equals("shadow")?"استوديو Shadowing":type.equals("pronounce")?"مختبر النطق":type.equals("story")?"مشاهد وحوارات صوتية":type.equals("dictation")?"استوديو الإملاء":"وضع المشي");
+    void catalog(String type){stopAll();mode=type;getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);page(type.equals("podcast")?"Podcast | دروس صوتية قصيرة":type.equals("shadow")?"استوديو Shadowing":type.equals("pronounce")?"مختبر النطق":type.equals("story")?"مشاهد وحوارات صوتية":type.equals("dictation")?"استوديو الإملاء":"وضع المشي");
         line(body,type.equals("walk")?"استمع بالتتابع والهاتف مفتوح. يتوقف عند مغادرة التطبيق أو قفل الشاشة. استخدم السماعات وانتبه لمحيطك.":"ست مجموعات صوتية أصلية للمبتدئين، دون إنترنت. ليست حلقات بودكاست طويلة جديدة.",14,navy,false,false);
         for(int i=0;i<titles.length;i++){final int n=i;LinearLayout p=box(0xffffffff,0xffe6eaf5);line(p,titles[i],18,navy,true,false);line(p,lengths[i]+" مقاطع بشرية · A1",12,navy,false,false);button(p,"فتح التدريب",()->open(type,n),true);}
     }
-    void open(String type,int n){stopAll();mode=type;episode=n;sequence.clear();for(int i=1;i<=lengths[n];i++){String k=String.format(Locale.ROOT,"sound/fsi-%02d-%02d.mp3",n+1,i);if(clips.containsKey(k))sequence.add(k);}position=0;reveal=!type.equals("dictation");continuous=type.equals("walk")||type.equals("podcast")||type.equals("story");practice();}
-    void practice(){page(titles[episode]);if(sequence.isEmpty()){line(body,"لا تتوفر المقاطع",15,navy,true,false);return;}
+    void open(String type,int n){stopAll();mode=type;if(type.equals("walk"))getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);episode=n;sequence.clear();for(int i=1;i<=lengths[n];i++){String k=String.format(Locale.ROOT,"sound/fsi-%02d-%02d.mp3",n+1,i);if(clips.containsKey(k))sequence.add(k);}position=0;reveal=!type.equals("dictation");continuous=type.equals("walk")||type.equals("podcast")||type.equals("story");practice();}
+    void practice(){recordButton=null;page(titles[episode]);if(sequence.isEmpty()){line(body,"لا تتوفر المقاطع",15,navy,true,false);return;}
         LinearLayout p=box(navy,0xff17636e);state=line(p,"جاهز للاستماع",13,Color.WHITE,true,false);
         transcript=line(p,"",20,Color.WHITE,true,true);translation=line(p,"",14,0xffdcefff,false,false);
         seek=new SeekBar(this);seek.setMax(1);seek.setEnabled(false);p.addView(seek);clock=line(p,"0:00 / 0:00",12,Color.WHITE,false,true);
@@ -71,7 +71,17 @@ public final class SpeakActivity extends Activity {
             LinearLayout d=box(0xffffffff,0xffe5eaf5);EditText e=new EditText(this);e.setHint("اكتب ما تسمعه بالألمانية");e.setTextDirection(View.TEXT_DIRECTION_LTR);e.setInputType(1);d.addView(e);TextView result=line(d,"",14,navy,true,false);
             button(d,"تحقق من الإملاء",()->{String actual=normalize(e.getText().toString()),expected=normalize(clips.get(sequence.get(position))[1]);if(actual.isEmpty()){result.setText("اكتب إجابتك أولًا.");return;}boolean ok=actual.equals(expected);result.setText(ok?"صحيح!":"راجع النص المرجعي: "+clips.get(sequence.get(position))[1]);if(ok)getSharedPreferences("khutwa-native",0).edit().putString("s22dict/"+sequence.get(position),"1").apply();},true);
         }
-        if(mode.equals("podcast")||mode.equals("story")){LinearLayout d=box(0xffffffff,0xffe2edf6);line(d,"نص الحلقة ومراجعة الفهم",17,navy,true,false);for(String k:sequence){String[] r=clips.get(k);line(d,r[1],15,navy,true,true);line(d,r[2],13,navy,false,false);}line(d,"حاول تلخيص الموقف بالعربية، ثم أعد الحوار بالألمانية دون النظر إلى النص.",13,navy,false,false);}
+        if(mode.equals("podcast")||mode.equals("story")){
+            LinearLayout d=box(0xffffffff,0xffe2edf6);line(d,"نص الحلقة ومراجعة الفهم",17,navy,true,false);
+            LinearLayout full=new LinearLayout(this);full.setOrientation(1);full.setVisibility(View.GONE);
+            button(d,"عرض / إخفاء نص الحلقة بالكامل",()->full.setVisibility(full.getVisibility()==View.VISIBLE?View.GONE:View.VISIBLE),false);
+            for(String k:sequence){String[] r=clips.get(k);line(full,r[1],15,navy,true,true);line(full,r[2],13,navy,false,false);}d.addView(full);
+            String[][] qa={{"بأي عبارة سأل عن الحال؟","Wie geht es Ihnen?","Wo ist der Flughafen?"},{"هل المتحدث الثاني يفهم الأول؟","نعم، يفهمه جيدًا","لا يفهمه"},{"أين المطار؟","Dort drüben.","Hier rechts."},{"أين محطة القطار؟","Dort links.","Dort rechts."},{"أين السفارة؟","Hier rechts.","Dort links."},{"أين المقهى؟","Dort, geradeaus.","Hier links."}};
+            String[] q=qa[episode];line(d,q[0],15,navy,true,false);TextView feedback=line(d,"",14,navy,false,false);
+            button(d,q[1],()->feedback.setText("صحيح · راجع النص للتثبيت."),false);
+            button(d,q[2],()->feedback.setText("أعد الاستماع وحاول مرة أخرى."),false);
+            line(d,"لخّص الموقف بالعربية، ثم أعد الحوار بالألمانية دون النظر إلى النص.",13,navy,false,false);
+        }
         refresh();
     }
     static String normalize(String s){return Normalizer.normalize(s,Normalizer.Form.NFC).toLowerCase(Locale.GERMAN).replaceAll("[\\p{Punct}\\p{P}]"," ").trim().replaceAll("\\s+"," ");}
