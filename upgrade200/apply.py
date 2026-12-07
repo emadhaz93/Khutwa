@@ -79,7 +79,7 @@ patch(java/'TeachingActivity.kt',[
                                 item{Panel("الخريطة الذهنية"){Text("اضغط على أحد الفروع");MemoryMapDiagram(m,branch){branch=it}
                                     if(branch in nodes.indices){val n=nodes[branch];Text(n.getString("title"),style=MaterialTheme.typography.titleMedium);Text(n.getString("explain"));n.getJSONArray("examples").strings().forEach{German(it,true)}}
                                 }}
-                                item{Panel("بطاقات التثبيت"){Text("حاول استرجاع المثال من العنوان ثم اكشفه.");nodes.forEachIndexed{i,n->Link(n.getString("title")){branch=i};if(branch==i){Text(n.getString("explain"));n.getJSONArray("examples").strings().forEach{German(it)}}}}
+                                item{Panel("بطاقات التثبيت"){Text("حاول استرجاع المثال من العنوان ثم اكشفه.");nodes.forEachIndexed{i,n->Link(n.getString("title")){branch=i};if(branch==i){Text(n.getString("explain"));n.getJSONArray("examples").strings().forEach{German(it)}}}}}
                                 items(m.getJSONArray("questions").objects().withIndex().toList(),key={it.index}){(i,q)->Panel("استرجاع "+(i+1)){
                                     revision
                                     Text(q.getString("text"));val k="m20answer/"+m.getString("id")+"/"+i;val v=get(k)
