@@ -28,7 +28,7 @@ final class Aurora {
         @Override public void draw(Canvas c){
             Rect b=getBounds();float w=b.width(),h=b.height();if(w<=0||h<=0)return;
             c.save();c.translate(b.left,b.top);
-            boolean top=mode.equals("home")||mode.equals("study-tools")||mode.startsWith("unit-");
+            boolean top=mode.equals("home")||mode.equals("study-tools");
             int[] base=dark?new int[]{0xff071d36,0xff132d47,0xff20344d}:top?new int[]{0xff082b50,0xff175568,0xffd9deeb,0xfff8f3f0,0xffeceaf6}:mode.equals("study-path")?new int[]{0xff89cce1,0xffcbe5ed,0xfff1f1f5,0xfff4edf0}:new int[]{0xffe0eaf5,0xfffaf6f1,0xffe9e8f3};
             float[] stops=dark?null:top?new float[]{0f,.24f,.46f,.70f,1f}:mode.equals("study-path")?new float[]{0f,.19f,.40f,1f}:null;
             p.setShader(new LinearGradient(0,0,w*.38f,h,base,stops,Shader.TileMode.CLAMP));c.drawRect(0,0,w,h,p);p.setShader(null);
