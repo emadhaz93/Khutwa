@@ -84,8 +84,9 @@ for row in books:
    break
   except Exception as e:
    print('Download attempt failed:',row['id'],str(e)[:160])
+   if isinstance(e,urllib.error.HTTPError) and e.code==429:raise
    if attempt==2:raise
-   time.sleep(2)
+   time.sleep(5)
  row['sha256']=hashlib.sha256(f.read_bytes()).hexdigest()
  new.append(dict(path=f.relative_to(d).as_posix(),sha256=row['sha256'],license='CC0-1.0',creator=row['author']+' / '+row['reader'],license_source=row['source'],origin_from_project='LibriVox via Wikimedia Commons; original unchanged Ogg recording'))
  assert len(f.read_bytes())==row['bytes']
@@ -93,10 +94,10 @@ for row in books:
 with manifest.open('a',encoding='utf-8',newline='') as f:
  writer=csv.DictWriter(f,fieldnames=fields);writer.writerows(new)
 with manifest.open(encoding='utf-8',newline='') as f:assert list(csv.DictReader(f))==old+new
-assert len(new)==3
-patch(root/'Tests/audio_licenses.py',[('assert len(entries)==len(rows)==99','assert len(entries)==len(rows)==102')])
+assert len(new)==2
+patch(root/'Tests/audio_licenses.py',[('assert len(entries)==len(rows)==99','assert len(entries)==len(rows)==101')])
 allowed={'Android/app/src/main/java/app/khutwa/deutsch/lernen/'+n for n in ['MainActivity.java','PremiumMedia.java','SpeakActivity.java','PhoneActivity.java','LongAudioActivity.java','Academy.java']}|{'Android/app/src/main/AndroidManifest.xml','Android/app/build.gradle','Shared/data/legal/audio-manifest.csv','Tests/audio_licenses.py'}
 for path,h in before.items():
  f=root/path;assert f.is_file(),path
  if path not in allowed:assert hashlib.sha256(f.read_bytes()).hexdigest()==h,path
-print('PASS: original content preserved, three original CC0 audiobooks bundled with pinned integrity, fourth available in-app, local call route and separate developer setup.')
+print('PASS: original content preserved, two original CC0 audiobooks bundled with pinned integrity, two available in-app, local call route and separate developer setup.')
