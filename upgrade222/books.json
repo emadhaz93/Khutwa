@@ -46,7 +46,7 @@
     "bytes": 13355634,
     "seconds": 742,
     "level": "C1",
-    "bundle": true,
+    "bundle": false,
     "license": "CC0-1.0",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "source": "https://commons.wikimedia.org/wiki/File:LibriVox_-_Stifter_Eigennutz_und_Vaterland.ogg",
