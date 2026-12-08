@@ -32,7 +32,11 @@ jobs:
           Path('/tmp/khutwa-ui.js').write_text(script[0])
           PY
           node --check /tmp/khutwa-ui.js
-          npm install --no-save --no-package-lock playwright@1.51.1
+          npm install --no-save --no-package-lock playwright@1.51.1 @fontsource/noto-sans-arabic@5.3.0
+          mkdir -p fonts/files
+          font=node_modules/@fontsource/noto-sans-arabic
+          cp "$font/400.css" "$font/700.css" "$font/LICENSE" fonts/
+          cp "$font"/files/*-400-normal.woff* "$font"/files/*-700-normal.woff* fonts/files/
           npx playwright install --with-deps chromium
           python3 -m http.server 8765 > /tmp/khutwa-http.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html >/dev/null && break; sleep 1; done
@@ -53,6 +57,12 @@ jobs:
               assert.equal(response.status(),200);
               await page.locator('[data-start="greetings"]').waitFor();
               assert.deepEqual(errors,[]);
+              await page.evaluate(()=>document.fonts.ready);
+              assert.equal(await page.locator('[data-daily-count]').innerText(),'0 / 1');
+              assert.equal(await page.locator('[data-daily-count]').evaluate(e=>getComputedStyle(e).direction),'ltr');
+              assert.equal(await page.locator('.nav svg').count(),4);
+              assert.equal(await page.evaluate(()=>document.fonts.check('400 16px "Noto Sans Arabic"','مرحبا')),true);
+              assert(await page.locator('.review-card').evaluate(e=>e.getBoundingClientRect().bottom<document.querySelector('.nav').getBoundingClientRect().top));
               await page.screenshot({path:'evidence/home.png',fullPage:true});
               await page.getByRole('button',{name:'ابدأ الدرس'}).click();
               await page.getByRole('button',{name:'مساء الخير',exact:true}).click();
@@ -81,6 +91,7 @@ jobs:
               await page.getByRole('button',{name:'المراجعة',exact:true}).click();
               await page.getByRole('heading',{name:'لا توجد مراجعة مستحقة'}).waitFor();
               await page.getByRole('button',{name:'المحادثة',exact:true}).click();
+              await page.screenshot({path:'evidence/conversations.png',fullPage:true});
               await page.getByRole('button',{name:/التعارف لأول مرة/}).click();
               await page.getByRole('button',{name:'أظهر المعنى بالعربية'}).click();
               await page.getByRole('button',{name:'مرحبًا! ما اسمك؟'}).waitFor();
@@ -127,6 +138,7 @@ jobs:
           mkdir -p preview/app/src/main/java/app/khutwa/next preview/app/src/main/assets
           cp next/MainActivity.java preview/app/src/main/java/app/khutwa/next/
           cp next/index.html next/engine.js preview/app/src/main/assets/
+          cp -r next/fonts preview/app/src/main/assets/
           cat > preview/settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
           dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }
@@ -142,8 +154,8 @@ jobs:
               applicationId 'app.khutwa.next'
               minSdk 23
               targetSdk 34
-              versionCode 1
-              versionName '0.1-preview'
+              versionCode 2
+              versionName '0.2-preview'
             }
           }
           EOF
@@ -163,9 +175,9 @@ jobs:
           gradle --no-daemon :app:assembleDebug
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify app/build/outputs/apk/debug/app-debug.apk
           mkdir -p ../output
-          cp app/build/outputs/apk/debug/app-debug.apk ../output/Khutwa-Next-0.1.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../output/Khutwa-Next-0.2.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Next-0.1-Preview
-          path: output/Khutwa-Next-0.1.apk
+          name: Khutwa-Next-0.2-Preview
+          path: output/Khutwa-Next-0.2.apk
           if-no-files-found: error
