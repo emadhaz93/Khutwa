@@ -42,7 +42,7 @@ const day=(date=new Date())=>{const d=new Date(date);return [d.getFullYear(),Str
 const offset=(date,n)=>{const d=new Date(date+"T12:00:00");d.setDate(d.getDate()+n);return day(d)};
 const normalize=s=>String(s).normalize("NFC").trim().toLocaleLowerCase("de-DE").replace(/[.,!?،؟]/g,"").replace(/\s+/g," ");
 const correct=(step,answer)=>normalize(step.answer)===normalize(answer);
-const fresh=()=>({version:1,done:{},days:{},reviews:{},goal:1,profile:null,attempts:{},conversations:{},cards:{}});
+const fresh=()=>({version:1,done:{},days:{},reviews:{},goal:1,profile:null,attempts:{},conversations:{},cards:{},challenges:{},favorites:{}});
 function load(raw){try{const s=JSON.parse(raw);if(s.version===1&&s.done&&s.days&&s.reviews)return {...fresh(),...s,goal:[1,2,3].includes(s.goal)?s.goal:1}}catch(e){}return fresh()}
 function record(s,lesson,index,isCorrect,date=day()){
  const id=lesson.id+":"+index, old=s.reviews[id];const a=s.attempts[id]||{total:0,correct:0};a.total++;a.correct+=Number(isCorrect);s.attempts[id]=a;if(!isCorrect)s.reviews[id]={lesson:lesson.id,index,stage:0,due:date};
@@ -59,6 +59,21 @@ const learnedWords=s=>lessons.filter(l=>s.done[l.id]).flatMap(l=>l.words.map((w,
 const vocabulary=s=>learnedWords(s).filter(w=>!s.cards[w.id]||s.cards[w.id].due<=day());
 function rateCard(s,id,known,date=day()){if(!learnedWords(s).some(w=>w.id===id))return false;const old=s.cards[id];const stage=known?Math.min(4,(old?.stage||0)+1):0;s.cards[id]={stage,due:offset(date,[0,1,3,7,14][stage])};return true}
 function metrics(s){const attempts=Object.values(s.attempts);const total=attempts.reduce((n,x)=>n+x.total,0),right=attempts.reduce((n,x)=>n+x.correct,0);return {total,right,accuracy:total?Math.round(right/total*100):null,completed:Object.keys(s.done).length,words:learnedWords(s).length,conversations:Object.keys(s.conversations).length}}
-const api={lessons,day,offset,correct,fresh,load,record,finish,due,streak,next,learnedWords,vocabulary,rateCard,metrics,levels,levelLessons,mastery,listening:pack.listening};
+// Deterministic daily mix: prioritize due mistakes in the chosen level, then previously studied questions, then a rotating sample of the level.
+function dailyChallenge(s,date=day(),level=s.profile?.level||"A1"){
+ if(!levels.includes(level))level="A1";
+ const pool=levelLessons(level,"lesson").flatMap(l=>l.steps.map((_,index)=>({lesson:l.id,index})));
+ const key=x=>x.lesson+":"+x.index;
+ const seed=Array.from(date+"-"+level).reduce((n,c)=>(Math.imul(n,31)+c.charCodeAt(0))>>>0,2166136261);
+ const rotate=a=>a.length?a.slice(seed%a.length).concat(a.slice(0,seed%a.length)):[];
+ const prioritized=due(s,date).filter(x=>pool.some(y=>key(y)===key(x)));
+ const studied=rotate(pool.filter(x=>s.done[x.lesson]));
+ const candidates=prioritized.concat(studied,rotate(pool)),seen=new Set(),items=[];
+ for(const x of candidates){if(seen.has(key(x)))continue;seen.add(key(x));items.push({lesson:x.lesson,index:x.index});if(items.length===5)break}
+ return {key:date+":"+level,level,date,items};
+}
+function finishChallenge(s,c,score){if(!c||!Array.isArray(c.items)||c.items.length!==5||!Number.isInteger(score)||score<0||score>c.items.length)return false;if(Object.prototype.hasOwnProperty.call(s.challenges,c.key))return false;s.challenges[c.key]={score,total:c.items.length};return true}
+function toggleFavorite(s,id){if(typeof id!=="string"||id.length>100)return false;if(s.favorites[id]){delete s.favorites[id];return false}s.favorites[id]=true;return true}
+const api={lessons,day,offset,correct,fresh,load,record,finish,due,streak,next,learnedWords,vocabulary,rateCard,metrics,levels,levelLessons,mastery,listening:pack.listening,dailyChallenge,finishChallenge,toggleFavorite};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else global.Khutwa=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
