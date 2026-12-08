@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: khutwa-next-preview-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   preview:
     runs-on: ubuntu-24.04
@@ -32,15 +35,25 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.51.1
           npx playwright install --with-deps chromium
           python3 -m http.server 8765 > /tmp/khutwa-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8765/engine.js >/dev/null
+          mkdir -p evidence
           node <<'JS'
           const {chromium}=require('playwright');
           const assert=require('node:assert/strict');
           (async()=>{
             const browser=await chromium.launch({headless:true});
+            const page=await browser.newPage({viewport:{width:390,height:844},locale:'ar-JO'});
+            const errors=[];
+            page.on('pageerror',e=>{errors.push(e.message);console.error('PAGE ERROR:',e.stack)});
+            page.on('console',m=>{if(m.type()==='error')console.error('BROWSER:',m.text())});
+            page.on('requestfailed',r=>console.error('REQUEST FAILED:',r.url(),r.failure()));
             try{
-              const page=await browser.newPage({viewport:{width:390,height:844},locale:'ar-JO'});
-              const errors=[];page.on('pageerror',e=>errors.push(e.message));
-              await page.goto('http://127.0.0.1:8765');
+              const response=await page.goto('http://127.0.0.1:8765/index.html');
+              assert.equal(response.status(),200);
+              await page.locator('[data-start="greetings"]').waitFor();
+              assert.deepEqual(errors,[]);
+              await page.screenshot({path:'evidence/home.png',fullPage:true});
               await page.getByRole('button',{name:'ابدأ الدرس'}).click();
               await page.getByRole('button',{name:'مساء الخير',exact:true}).click();
               await page.getByRole('button',{name:'تحقق من الإجابة'}).click();
@@ -84,9 +97,20 @@ jobs:
               console.log('PASS: guided conversation, translation hint, response feedback, score');
               assert.deepEqual(errors,[]);
               console.log('PASS: entire lesson, mistake feedback, progress after reload, and spaced review');
+            }catch(error){
+              console.error('PAGE CONTENT:',await page.locator('body').innerText());
+              console.error('JS ERRORS:',errors);
+              await page.screenshot({path:'evidence/failure.png',fullPage:true}).catch(()=>{});
+              throw error;
             }finally{await browser.close()}
           })().catch(e=>{console.error(e);process.exit(1)})
           JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Khutwa-Next-browser-evidence
+          path: next/evidence/
+          if-no-files-found: ignore
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
