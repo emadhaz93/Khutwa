@@ -10,15 +10,54 @@ adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
 adb shell am start -W -n app.khutwa.deutsch.lernen/.MainActivity
 sleep 3
+# An accessibility tree from a system overlay is not evidence that the app
+# is ready. Only recover the specific external launcher ANR seen in CI;
+# a Khutwa crash/ANR or any other dialog must remain a test failure.
+inspect_tree(){
+ python3 - "$1" "$2" <<'PY'
+import re,sys,xml.etree.ElementTree as E
+nodes=list(E.parse(sys.argv[1]).iter('node'))
+pkg='app.khutwa.deutsch.lernen'
+app=[n for n in nodes if n.get('package')==pkg]
+labels=' '.join(n.get('text','')+' '+n.get('content-desc','') for n in app)
+if app and (sys.argv[2]!='home' or all(q in labels for q in ('درس اليوم','المكتبة','تابع التعلّم'))):
+    print('ready')
+elif sys.argv[2]=='home' and any(n.get('package')=='android' and n.get('text')=="Pixel Launcher isn't responding" for n in nodes):
+    close=next((n for n in nodes if n.get('package')=='android' and n.get('resource-id')=='android:id/aerr_close'),None)
+    if close is not None:
+        b=list(map(int,re.findall(r'\d+',close.get('bounds',''))))
+        if len(b)==4 and b[2]>b[0] and b[3]>b[1]:
+            print('launcher', (b[0]+b[2])//2, (b[1]+b[3])//2)
+            sys.exit(0)
+    print('blocked')
+else:
+    print('blocked')
+PY
+}
 capture(){
- local out="$1"
- adb exec-out screencap -p > "ui-results/$out.png"
- for i in $(seq 1 5); do
+ local out="$1" state recovery=0 attempts=5 i
+ if [[ "$out" == home ]];then attempts=12;fi
+ for i in $(seq 1 "$attempts"); do
    adb shell rm -f /sdcard/khutwa.xml
-   if adb shell uiautomator dump /sdcard/khutwa.xml >"ui-results/$out-dump.log" 2>&1 && adb pull /sdcard/khutwa.xml "ui-results/$out.xml" >/dev/null 2>&1 && python3 -c 'import xml.etree.ElementTree as E,sys; assert len(list(E.parse(sys.argv[1]).iter("node")))>0' "ui-results/$out.xml";then return 0;fi
+   if adb shell uiautomator dump /sdcard/khutwa.xml >"ui-results/$out-dump.log" 2>&1 && adb pull /sdcard/khutwa.xml "ui-results/$out.xml" >/dev/null 2>&1;then
+     adb exec-out screencap -p > "ui-results/$out.png"
+     state="$(inspect_tree "ui-results/$out.xml" "$out")" || state=blocked
+     if [[ "$state" == ready ]];then return 0;fi
+     cp "ui-results/$out.xml" "ui-results/$out-blocked-$i.xml"
+     cp "ui-results/$out.png" "ui-results/$out-blocked-$i.png"
+     if [[ "$state" == launcher\ * && "$recovery" -lt 2 ]];then
+       recovery=$((recovery+1))
+       echo "External Pixel Launcher ANR at startup; recovery $recovery/2 (not a Khutwa test pass)"
+       adb shell input tap ${state#launcher }
+       sleep 2
+       adb shell am start -W -n app.khutwa.deutsch.lernen/.MainActivity
+     fi
+   fi
    sleep 2
  done
+ adb exec-out screencap -p > "ui-results/$out-final.png"
  adb shell dumpsys activity activities > "ui-results/$out-activity.log"
+ echo "FAIL: Khutwa UI not ready for $out after $attempts attempts" >&2
  return 1
 }
 tap(){
