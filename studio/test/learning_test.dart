@@ -24,6 +24,20 @@ void main(){
     l.name='Test';l.started=true;await l.save();
     final restored=await Learning.load();
     expect(restored.name,'Test');expect(restored.completed[u.id],4);expect(restored.attempted,2);expect(restored.correct,1);expect(restored.next.id,isNot(u.id));
+    expect(restored.wordsDue(d).length,u.words.length);
+    final word=restored.wordsDue(d).first;
+    restored.rate(word,true,now:d);
+    expect(restored.wordsDue(d).any((w)=>w.id==word.id),isFalse);
+    expect(restored.wordsDue(DateTime(2026,12,10)).any((w)=>w.id==word.id),isTrue);
+    restored.finishConversation('intro',2);restored.finishConversation('intro',1);
+    await restored.save();
+    final again=await Learning.load();
+    expect(again.conversations['intro'],2);
+    expect(again.cards[word.id]?['stage'],1);
+    expect(again.completed.length,1);
+    expect(scenarios.length,8);
+    for(final scene in scenarios){expect(scene.turns.length,3);for(final turn in scene.turns){expect(turn.correct,inInclusiveRange(0,turn.options.length-1));}}
+
   });
   testWidgets('first-run setup, path, a real answer and due review', (tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!;
@@ -33,7 +47,7 @@ void main(){
     await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField),'أحمد');
     tester.testTextInput.hide();await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('ابدأ رحلتي'),180);await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('ابدأ رحلتي'),180,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();
     expect(find.text('أهلًا أحمد'),findsOneWidget);
     await tester.ensureVisible(find.text('ابدأ التعلم'));await tester.tap(find.text('ابدأ التعلم'));await tester.pumpAndSettle();
     expect(find.text('مفردات الجلسة'),findsOneWidget);
