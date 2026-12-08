@@ -118,6 +118,8 @@ jobs:
               await page.getByRole('heading',{name:'قاعدة صغيرة تساعدك'}).waitFor();
               await page.screenshot({path:'evidence/briefing.png',fullPage:true});
               await page.getByRole('button',{name:'ابدأ التمارين'}).click();
+              assert.equal(await page.locator('.study-header .step-track span').count(),5);
+              assert.equal(await page.locator('.workbook').count(),1);
               await page.getByText('أظهر النص الألماني',{exact:true}).click();
               await page.getByText('Guten Morgen!',{exact:true}).waitFor();
               await page.getByText('أظهر النص الألماني',{exact:true}).click();
@@ -128,7 +130,10 @@ jobs:
               await page.reload();
               await page.getByRole('button',{name:'تابع الدرس من حيث توقفت'}).click();
               await page.getByRole('status').getByText('لا بأس، نتعلّم من الخطأ').waitFor();
-              console.log('PASS: unfinished lesson and checked answer restored after reload');
+              await page.locator('.journal summary').click();
+              await page.locator('.journal-row.bad').getByText('صباح الخير',{exact:true}).waitFor();
+              await page.screenshot({path:'evidence/studio-journal.png',fullPage:true});
+              console.log('PASS: unfinished lesson, checked answer and learning journal restored after reload');
               const next=async()=>page.getByRole('button',{name:'متابعة',exact:true}).click();
               const check=async()=>page.getByRole('button',{name:'تحقق من الإجابة'}).click();
               await next();
@@ -178,6 +183,9 @@ jobs:
               await page.getByRole('button',{name:'Ich wohne in Berlin.',exact:true}).click();
               await page.getByRole('status').getByText('جرّب هذا الرد').waitFor();
               await next();
+              await page.locator('.chat-history summary').click();
+              await page.locator('.chat-history').getByText('Ich wohne in Berlin.',{exact:true}).waitFor();
+              await page.screenshot({path:'evidence/studio-dialogue.png',fullPage:true});
               await page.getByRole('button',{name:'Ich komme aus Jordanien.',exact:true}).click();
               await page.getByRole('status').getByText('رد مناسب!').waitFor();
               await page.getByRole('button',{name:/سجّل صوتك/}).waitFor();
@@ -268,7 +276,7 @@ jobs:
           "$manager" "platforms;android-35" "build-tools;35.0.0"
           mkdir -p preview/app/src/main/java/app/khutwa/next preview/app/src/main/assets preview/app/src/main/res/drawable
           cp next/MainActivity.java preview/app/src/main/java/app/khutwa/next/
-          cp next/index.html next/engine.js next/academy-pack.js preview/app/src/main/assets/
+          cp next/index.html next/studio.css next/engine.js next/academy-pack.js preview/app/src/main/assets/
           cp -r next/media preview/app/src/main/assets/
           cp -r next/fonts preview/app/src/main/assets/
           cat > preview/settings.gradle <<'EOF'
@@ -286,8 +294,8 @@ jobs:
               applicationId 'app.khutwa.next'
               minSdk 23
               targetSdk 34
-              versionCode 8
-              versionName '0.8-phone-preview'
+              versionCode 9
+              versionName '0.9-studio-preview'
             }
           }
           EOF
@@ -317,9 +325,9 @@ jobs:
           KHUTWA_KEY_ALIAS: ${{ secrets.KHUTWA_KEY_ALIAS }}
           KHUTWA_KEY_PASSWORD: ${{ secrets.KHUTWA_KEY_PASSWORD }}
         run: |
-          bash next/build-apk.sh preview/app/src/main output/Khutwa-Next-0.8.apk 8 0.8-phone-preview
+          bash next/build-apk.sh preview/app/src/main output/Khutwa-Next-0.9.apk 9 0.9-studio-preview
       - uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Next-0.8-Preview
-          path: output/Khutwa-Next-0.8.apk
+          name: Khutwa-Next-0.9-Preview
+          path: output/Khutwa-Next-0.9.apk
           if-no-files-found: error
