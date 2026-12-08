@@ -44,7 +44,8 @@ final class RebornHome {
    LinearLayout r=a.stack(0);tile(r,"Podcast","أشرطة طويلة · تنزيل","headphones","speak22:long",0xffdce8f7);tile(r,"Shadowing","استمع وسجّل","refresh","speak22:shadow",0xffe9e1f8);a.add(a.body,r,8);
    r=a.stack(0);tile(r,"مكالمة تدريبية","حسب إمكانات الهاتف","mic","speak22:phone",0xffd7efe8);tile(r,"كتب مسموعة","تشغيل داخل خطوة","book","speak22:books",0xffffe7d0);a.add(a.body,r,8);
    r=a.stack(0);tile(r,"دفتر صوتي","تسجيلاتك المحلية","notebook","speak22:notebook",0xffe6e9f7);tile(r,"الإملاء وأكثر","تدريبات الصوت","grid","speak22:open",0xffe1eee9);a.add(a.body,r,8);
-   line(a.body,"المكالمة الحرة السحابية غير متاحة؛ التدريب يعتمد على خدمات الهاتف. لا نعرض صوتًا مولدًا على أنه تسجيل بشري.",12,muted(),false,8);
+   a.add(a.body,btn("كيف أبدأ التدريب الصوتي؟","go:audio-guide",false),8);
+   line(a.body,"المكالمة الحرة السحابية غير متاحة؛ التدريب يعتمد على خدمات الهاتف. لا نعرض صوتًا مولدًا على أنه تسجيل بشري.",12,muted(),false,5);
  }
  void tools(){
    line(a.body,"أدواتي",25,ink(),true,0);line(a.body,"اختر ما تحتاجه، دون تكرار القوائم.",13,muted(),false,2);
