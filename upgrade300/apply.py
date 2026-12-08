@@ -13,7 +13,7 @@ patch(p,'else if(screen.equals("home"))academyHome.home();','else if(screen.equa
 patch(p,'else if(screen.equals("study-tools"))academyHome.tools();','else if(screen.equals("study-tools"))reborn.tools();\n        else if(screen.equals("aurora-tools"))academyHome.tools();')
 patch(p,'else if(screen.equals("humanAudio"))activeTab=2;','else if(screen.equals("humanAudio")||screen.equals("audio-player"))activeTab=2;')
 patch(p,'if(!trail.isEmpty()&&!screen.equals("home")&&!screen.startsWith("unit-")){','if(!trail.isEmpty()&&!java.util.Arrays.asList("home","humanAudio","study-path","library","study-tools").contains(screen)&&!screen.startsWith("unit-")){')
-patch(p,'root.setBackground(new Aurora.Backdrop(screen,nightMode));','''boolean redesigned=java.util.Arrays.asList("home","humanAudio","study-tools","audio-player","library").contains(screen);
+patch(p,'root.setBackground(new Aurora.Backdrop(screen.equals("aurora-home")?"home":screen.equals("aurora-tools")?"study-tools":screen,nightMode));','''boolean redesigned=java.util.Arrays.asList("home","humanAudio","study-tools","audio-player","library").contains(screen);
         root.setBackground(redesigned?new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,nightMode?new int[]{0xff0d2135,0xff1c3446}:new int[]{0xfff7f8f6,0xffeaf1f0}):new Aurora.Backdrop(screen,nightMode));''')
 patch(p,'boolean darkTop=nightMode||screen.equals("home")||screen.equals("study-tools");','boolean darkTop=nightMode||screen.equals("aurora-home")||screen.equals("aurora-tools");')
 patch(p,'int fg=selected?0xffffffff:dim;','int fg=selected?(nightMode?0xffc4eee5:0xff096d67):dim;')
