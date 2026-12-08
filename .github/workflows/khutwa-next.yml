@@ -64,7 +64,17 @@ jobs:
               assert.equal(await page.evaluate(()=>document.fonts.check('400 16px "Noto Sans Arabic"','مرحبا')),true);
               assert(await page.locator('.review-card').evaluate(e=>e.getBoundingClientRect().bottom<document.querySelector('.nav').getBoundingClientRect().top));
               await page.screenshot({path:'evidence/home.png',fullPage:true});
+              await page.getByRole('button',{name:'المسار',exact:true}).click();
+              assert.equal(await page.locator('.level-node').count(),4);
+              assert.equal(await page.locator('.level-node.active').count(),1);
+              assert.equal(await page.locator('.award.earned').count(),0);
+              await page.screenshot({path:'evidence/path.png',fullPage:true});
+              await page.getByRole('button',{name:'الرئيسية',exact:true}).click();
               await page.getByRole('button',{name:'ابدأ الدرس'}).click();
+              await page.getByText('أظهر النص الألماني',{exact:true}).click();
+              await page.getByText('Guten Morgen!',{exact:true}).waitFor();
+              await page.getByText('أظهر النص الألماني',{exact:true}).click();
+              await page.screenshot({path:'evidence/lesson.png',fullPage:true});
               await page.getByRole('button',{name:'مساء الخير',exact:true}).click();
               await page.getByRole('button',{name:'تحقق من الإجابة'}).click();
               await page.getByRole('status').getByText('لا بأس، نتعلّم من الخطأ').waitFor();
@@ -83,6 +93,10 @@ jobs:
               await page.getByText('خطوة ناجحة!',{exact:true}).waitFor();
               await page.getByRole('button',{name:'العودة للرئيسية'}).click();
               await page.getByRole('heading',{name:'في المقهى'}).waitFor();
+              await page.getByRole('button',{name:'المسار',exact:true}).click();
+              assert.equal(await page.locator('.award.earned').count(),1);
+              assert.equal(await page.locator('[data-complete="true"]').count(),1);
+              await page.getByRole('button',{name:'الرئيسية',exact:true}).click();
               await page.reload();
               await page.getByRole('heading',{name:'في المقهى'}).waitFor();
               await page.getByRole('button',{name:'المراجعة',exact:true}).click();
@@ -93,6 +107,8 @@ jobs:
               await page.getByRole('button',{name:'المحادثة',exact:true}).click();
               await page.screenshot({path:'evidence/conversations.png',fullPage:true});
               await page.getByRole('button',{name:/التعارف لأول مرة/}).click();
+              await page.locator('.coach-intro .portrait svg').waitFor();
+              await page.screenshot({path:'evidence/coach.png',fullPage:true});
               await page.getByRole('button',{name:'أظهر المعنى بالعربية'}).click();
               await page.getByRole('button',{name:'مرحبًا! ما اسمك؟'}).waitFor();
               await page.getByRole('button',{name:'Ich wohne in Berlin.',exact:true}).click();
@@ -154,8 +170,8 @@ jobs:
               applicationId 'app.khutwa.next'
               minSdk 23
               targetSdk 34
-              versionCode 2
-              versionName '0.2-preview'
+              versionCode 3
+              versionName '0.3-preview'
             }
           }
           EOF
@@ -175,9 +191,9 @@ jobs:
           gradle --no-daemon :app:assembleDebug
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify app/build/outputs/apk/debug/app-debug.apk
           mkdir -p ../output
-          cp app/build/outputs/apk/debug/app-debug.apk ../output/Khutwa-Next-0.2.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../output/Khutwa-Next-0.3.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Next-0.2-Preview
-          path: output/Khutwa-Next-0.2.apk
+          name: Khutwa-Next-0.3-Preview
+          path: output/Khutwa-Next-0.3.apk
           if-no-files-found: error
