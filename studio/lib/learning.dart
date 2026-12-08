@@ -1,0 +1,68 @@
+import 'dart:convert';
+import 'dart:math' as math;
+import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class Exercise {
+  Exercise(Map<String,dynamic> m): kind=m['kind'],question=m['q'],german=m['de'],answer=m['answer'],why=m['why'],options=List<String>.from(m['opts']??[]);
+  final String kind,question,answer,why;
+  final String? german;
+  final List<String> options;
+  static String normalize(String value)=>value.trim().toLowerCase().replaceAll(RegExp(r'[.,!?،؟]'),'').replaceAll(RegExp(r'\s+'),' ');
+  bool accepts(String value)=>normalize(answer)==normalize(value);
+}
+class Unit {
+  Unit(Map<String,dynamic> m): id=m['id'],level=m['level'],kind=m['kind'],title=m['title'],subtitle=m['subtitle'],goal=m['goal'],art=m['art'],grammar=m['grammar']??'',words=(m['words'] as List).map((w)=>List<String>.from(w)).toList(),pairs=(m['pairs'] as List? ?? []).map((w)=>List<String>.from(w)).toList(),steps=(m['steps'] as List).map((e)=>Exercise(Map<String,dynamic>.from(e))).toList();
+  final String id,level,kind,title,subtitle,goal,grammar;
+  final String? art;
+  final List<List<String>> words,pairs;
+  final List<Exercise> steps;
+  int get threshold=>(steps.length*.8).ceil();
+  String get image=>'assets/art/${art??'$level-01.webp'}';
+}
+class DueItem {
+  const DueItem(this.unit,this.index,this.stage,this.due);
+  final String unit;
+  final int index,stage;
+  final String due;
+  String get key=>'$unit:$index';
+  Map<String,dynamic> toJson()=>{'unit':unit,'index':index,'stage':stage,'due':due};
+  factory DueItem.fromJson(Map<String,dynamic> m)=>DueItem(m['unit'],m['index'],m['stage'],m['due']);
+}
+class Learning {
+  Learning(this.units,this.prefs){
+    try{
+      final raw=jsonDecode(prefs.getString('studio.learning.v1')??'{}') as Map<String,dynamic>;
+      completed.addAll(Map<String,int>.from(raw['completed']??{}));
+      days.addAll((raw['days'] as Map? ?? {}).map((k,v)=>MapEntry(k.toString(),Set<String>.from(v))));
+      reviews.addAll((raw['reviews'] as Map? ?? {}).map((k,v)=>MapEntry(k.toString(),DueItem.fromJson(Map<String,dynamic>.from(v)))));
+      name=raw['name'] as String? ?? '';level=levels.contains(raw['level'])?raw['level']:'A1';
+      goal=(raw['goal'] is int && [1,2,3].contains(raw['goal']))?raw['goal']:1;
+      started=raw['started']==true;attempted=raw['attempted'] as int? ?? 0;correct=raw['correct'] as int? ?? 0;
+    }catch(_){completed.clear();days.clear();reviews.clear();}
+  }
+  static const levels=['A1','A2','B1','B2','C1','C2'];
+  final List<Unit> units;
+  final SharedPreferences prefs;
+  final completed=<String,int>{};
+  final days=<String,Set<String>>{};
+  final reviews=<String,DueItem>{};
+  String name='',level='A1';
+  int goal=1,attempted=0,correct=0;
+  bool started=false;
+  static Future<Learning> load() async {
+    final content=await rootBundle.loadString('assets/curriculum.json');
+    final data=jsonDecode(content) as List;
+    return Learning(data.map((m)=>Unit(Map<String,dynamic>.from(m))).toList(),await SharedPreferences.getInstance());
+  }
+  static String date(DateTime d)=>'${d.year.toString().padLeft(4,'0')}-${d.month.toString().padLeft(2,'0')}-${d.day.toString().padLeft(2,'0')}';
+  List<Unit> forLevel(String l,{bool reading=false})=>units.where((u)=>u.level==l&&(reading?u.kind!='lesson':u.kind=='lesson')).toList();
+  Unit? byId(String id){for(final u in units){if(u.id==id)return u;}return null;}
+  Unit get next {final list=forLevel(level);return list.firstWhere((u)=>!completed.containsKey(u.id),orElse:()=>list.first);}
+  int get today=>days[date(DateTime.now())]?.length??0;
+  int get streak {var d=DateTime.now();if(!days.containsKey(date(d)))d=DateTime(d.year,d.month,d.day-1);var n=0;while((days[date(d)]?.isNotEmpty??false)&&n<3650){n++;d=DateTime(d.year,d.month,d.day-1);}return n;}
+  List<DueItem> due([DateTime? now]) {final today=date(now??DateTime.now());return reviews.values.where((r)=>r.due.compareTo(today)<=0&&(byId(r.unit)?.steps.length??0)>r.index&&r.index>=0).toList()..sort((a,b)=>a.due.compareTo(b.due));}
+  Future<void> save() async {final success=await prefs.setString('studio.learning.v1',jsonEncode({'completed':completed,'days':days.map((k,v)=>MapEntry(k,v.toList())),'reviews':reviews.map((k,v)=>MapEntry(k,v.toJson())),'name':name,'level':level,'goal':goal,'started':started,'attempted':attempted,'correct':correct}));if(!success)throw StateError('Could not save progress');}
+  void record(Unit u,int index,bool right,{DateTime? now}) {attempted++;if(right)correct++;final key='${u.id}:$index';final old=reviews[key];final d=now??DateTime.now();if(!right){reviews[key]=DueItem(u.id,index,0,date(d));}else if(old!=null){final stage=math.min(4,old.stage+1);reviews[key]=DueItem(u.id,index,stage,date(DateTime(d.year,d.month,d.day+[0,1,3,7,14][stage])));}}
+  bool finish(Unit u,int score,{DateTime? now}){if(score<u.threshold)return false;completed[u.id]=math.max(completed[u.id]??0,score);(days[date(now??DateTime.now())]??=<String>{}).add(u.id);return true;}
+}
