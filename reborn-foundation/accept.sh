@@ -91,11 +91,47 @@ case "${1:-}" in
     expect home 'درس اليوم' 'تابع التعلّم' 'خطتك اليوم' 'مهارة اليوم'
     tap home 'تابع التعلّم'
     capture lesson
-    expect lesson 'التعارف'
+    expect lesson 'التعارف' 'الخطوة 1 من 4'
+    tap lesson 'الشرح'
+    capture explanation
+    expect explanation 'الخطوة 2 من 4'
     adb shell input keyevent 4
     sleep 1
     capture home2
-    tap home2 'استمع'
+    # The new daily quiz is real: navigate to it, answer, and verify feedback
+    # and the next question, not just the presence of a decorative button.
+    adb shell input swipe 350 1120 350 420 350
+    capture daily_entry
+    expect daily_entry 'اختبار اليوم'
+    tap daily_entry 'اختبار اليوم'
+    capture daily_first
+    expect daily_first 'اختبار اليوم الفردي' 'السؤال 1 من 5'
+    answer="$(python3 - <<'PY'
+import xml.etree.ElementTree as E,re
+nodes=list(E.parse('ui-results/daily_first.xml').iter('node'))
+marker=next(i for i,n in enumerate(nodes) if 'السؤال 1 من 5' in n.get('text',''))
+nav={'الرئيسية','مساري','استمع','المكتبة','الأدوات'}
+opts=[n for n in nodes[marker+1:] if n.get('package')=='app.khutwa.deutsch.lernen' and n.get('clickable')=='true' and n.get('text') and n.get('text') not in nav]
+assert len(opts)>=2,'daily question answer options missing'
+b=list(map(int,re.findall(r'\d+',opts[0].get('bounds',''))))
+assert len(b)==4 and b[2]>b[0] and b[3]>b[1]
+print((b[0]+b[2])//2,(b[1]+b[3])//2)
+PY
+)"
+    adb shell input tap $answer
+    sleep 1
+    capture daily_second
+    expect daily_second 'السؤال 2 من 5'
+    python3 - <<'PY'
+import xml.etree.ElementTree as E
+s=' '.join(n.get('text','') for n in E.parse('ui-results/daily_second.xml').iter('node'))
+assert 'إجابة صحيحة' in s or 'الإجابة الصحيحة:' in s,'no answer feedback'
+print('PASS: real level-specific quiz answer and feedback')
+PY
+    adb shell input keyevent 4
+    sleep 1
+    capture after_daily
+    tap after_daily 'استمع'
     capture hub
     expect hub 'استمع وتحدّث' 'افتح المشغل' 'Podcast' 'Shadowing' 'كتب مسموعة'
     tap hub 'افتح المشغل'
