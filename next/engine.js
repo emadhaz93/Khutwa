@@ -31,6 +31,13 @@ const lessons=[
 {"id":"work","title":"العمل والدراسة","subtitle":"Ich lerne Deutsch.","goal":"صف ما تعمل وتدرس","grammar":"مع ich تنتهي أفعال كثيرة بـ e: lerne، arbeite.","words":[["die Arbeit","العمل"],["die Schule","المدرسة"],["lernen","يتعلّم"]],"steps":[{"kind":"listen","q":"استمع واختر المعنى الصحيح","de":"Ich lerne Deutsch.","opts":["أدرّس الإنجليزية.","أعمل اليوم.","أتعلم الألمانية."],"answer":"أتعلم الألمانية.","why":"Ich lerne Deutsch. = أتعلم الألمانية."},{"kind":"choose","q":"ما معنى die Schule؟","opts":["المدرسة","الجامعة","العمل"],"answer":"المدرسة","why":"die Schule = المدرسة"},{"kind":"order","q":"رتّب: أعمل في برلين.","opts":["Berlin","in","Ich","arbeite"],"answer":"Ich arbeite in Berlin","why":"مع ich تنتهي أفعال كثيرة بـ e: lerne، arbeite."},{"kind":"write","q":"اكتب بالألمانية: يتعلم","answer":"lernen","why":"lernen = يتعلم"},{"kind":"choose","q":"اختر الرد المناسب","de":"Was machst du beruflich?","opts":["Ein Wasser, bitte.","Ich bin Lehrer.","Es ist acht Uhr."],"answer":"Ich bin Lehrer.","why":"beruflich تعني من الناحية المهنية."}]},
 {"id":"health","title":"الصحة والطبيب","subtitle":"Ich habe Kopfschmerzen.","goal":"صف أعراضًا بسيطة عند الطبيب","grammar":"Ich habe … تستخدم للتعبير عن الأعراض، مثل Ich habe Fieber.","words":[["der Arzt","الطبيب"],["das Fieber","الحمّى"],["die Schmerzen","الألم"]],"steps":[{"kind":"listen","q":"استمع واختر المعنى الصحيح","de":"Ich habe Kopfschmerzen.","opts":["لدي صداع.","لدي حمى.","لدي ألم في البطن."],"answer":"لدي صداع.","why":"Ich habe Kopfschmerzen. = لدي صداع."},{"kind":"choose","q":"ما معنى das Fieber؟","opts":["الصداع","الحمّى","الدواء"],"answer":"الحمّى","why":"das Fieber = الحمّى"},{"kind":"order","q":"رتّب: أحتاج إلى طبيب.","opts":["Arzt","brauche","Ich","einen"],"answer":"Ich brauche einen Arzt","why":"Ich habe … تستخدم للتعبير عن الأعراض، مثل Ich habe Fieber."},{"kind":"write","q":"اكتب بالألمانية: الطبيب دون أداة التعريف","answer":"Arzt","why":"Arzt = الطبيب دون أداة التعريف"},{"kind":"choose","q":"اختر الرد المناسب","de":"Was fehlt Ihnen?","opts":["Ich habe Fieber.","Ich komme aus Jordanien.","Eine Fahrkarte, bitte."],"answer":"Ich habe Fieber.","why":"Was fehlt Ihnen? سؤال عن المشكلة الصحية."}]}
 ];
+const pack=typeof module!=="undefined"&&module.exports?require("./academy-pack.js"):global.KhutwaPack;
+if(!pack||!Array.isArray(pack.modules)||pack.modules.length!==94)throw Error("Missing academy pack");
+const levels=["A1","A2","B1","B2","C1","C2"];
+const starterArt={greetings:"A1-01.webp",cafe:"A1-04.webp",station:"A1-11.webp",introduce:"A1-01.webp",family:"A1-03.webp",numbers:"A1-02.webp",time:"A1-05.webp",food:"A1-10.webp",shopping:"A1-08.webp",directions:"A1-06.webp",routine:"A1-07.webp",work:"A1-13.webp",health:"A1-12.webp"};
+for(const l of lessons){l.level="A1";l.kind="lesson";l.art=starterArt[l.id]}
+lessons.push(...pack.modules);
+const mastery=l=>Math.ceil(l.steps.length*.8);
 const day=(date=new Date())=>{const d=new Date(date);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
 const offset=(date,n)=>{const d=new Date(date+"T12:00:00");d.setDate(d.getDate()+n);return day(d)};
 const normalize=s=>String(s).normalize("NFC").trim().toLocaleLowerCase("de-DE").replace(/[.,!?،؟]/g,"").replace(/\s+/g," ");
@@ -42,15 +49,16 @@ function record(s,lesson,index,isCorrect,date=day()){
  else if(old){const stage=Math.min(4,old.stage+1);s.reviews[id]={lesson:lesson.id,index,stage,due:offset(date,[0,1,3,7,14][stage])}}
 }
 function finish(s,lesson,score,date=day()){
- if(score>=4){s.done[lesson.id]=Math.max(score,s.done[lesson.id]||0);s.days[date]=s.days[date]||[];if(!s.days[date].includes(lesson.id))s.days[date].push(lesson.id);return true}return false;
+ if(score>=mastery(lesson)){s.done[lesson.id]=Math.max(score,s.done[lesson.id]||0);s.days[date]=s.days[date]||[];if(!s.days[date].includes(lesson.id))s.days[date].push(lesson.id);return true}return false;
 }
 const due=(s,date=day())=>Object.entries(s.reviews).filter(([id,r])=>r.due<=date&&lessons.some(l=>l.id===r.lesson&&l.steps[r.index])).map(([id,r])=>({id,...r})).sort((a,b)=>a.due.localeCompare(b.due));
 function streak(s,date=day()){let n=0,d=s.days[date]?.length?date:offset(date,-1);while(s.days[d]?.length&&n<3650){n++;d=offset(d,-1)}return n}
-const next=s=>lessons.find(l=>!s.done[l.id])||lessons[0];
+const levelLessons=(level,kind)=>lessons.filter(l=>l.level===level&&(!kind||l.kind===kind));
+const next=(s,level=s.profile?.level||'A1')=>levelLessons(level,'lesson').find(l=>!s.done[l.id])||levelLessons(level,'lesson')[0]||lessons[0];
 const learnedWords=s=>lessons.filter(l=>s.done[l.id]).flatMap(l=>l.words.map((w,i)=>({id:l.id+":"+i,de:w[0],ar:w[1],lesson:l.title})));
 const vocabulary=s=>learnedWords(s).filter(w=>!s.cards[w.id]||s.cards[w.id].due<=day());
 function rateCard(s,id,known,date=day()){if(!learnedWords(s).some(w=>w.id===id))return false;const old=s.cards[id];const stage=known?Math.min(4,(old?.stage||0)+1):0;s.cards[id]={stage,due:offset(date,[0,1,3,7,14][stage])};return true}
 function metrics(s){const attempts=Object.values(s.attempts);const total=attempts.reduce((n,x)=>n+x.total,0),right=attempts.reduce((n,x)=>n+x.correct,0);return {total,right,accuracy:total?Math.round(right/total*100):null,completed:Object.keys(s.done).length,words:learnedWords(s).length,conversations:Object.keys(s.conversations).length}}
-const api={lessons,day,offset,correct,fresh,load,record,finish,due,streak,next,learnedWords,vocabulary,rateCard,metrics};
+const api={lessons,day,offset,correct,fresh,load,record,finish,due,streak,next,learnedWords,vocabulary,rateCard,metrics,levels,levelLessons,mastery,listening:pack.listening};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else global.Khutwa=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
