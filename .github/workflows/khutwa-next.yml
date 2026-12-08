@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   preview:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -45,6 +45,10 @@ jobs:
               await page.getByRole('button',{name:'مساء الخير',exact:true}).click();
               await page.getByRole('button',{name:'تحقق من الإجابة'}).click();
               await page.getByRole('status').getByText('لا بأس، نتعلّم من الخطأ').waitFor();
+              await page.reload();
+              await page.getByRole('button',{name:'تابع الدرس من حيث توقفت'}).click();
+              await page.getByRole('status').getByText('لا بأس، نتعلّم من الخطأ').waitFor();
+              console.log('PASS: unfinished lesson and checked answer restored after reload');
               const next=async()=>page.getByRole('button',{name:'متابعة',exact:true}).click();
               const check=async()=>page.getByRole('button',{name:'تحقق من الإجابة'}).click();
               await next();
