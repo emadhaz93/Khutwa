@@ -67,10 +67,17 @@ void main(){
     tester.view.devicePixelRatio=1;
     addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    expect(find.byType(WelcomePage),findsOneWidget);
+    await tester.scrollUntilVisible(find.text('ابدأ الآن'),140);
+    await tester.tap(find.text('ابدأ الآن'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.enterText(find.byType(TextField),'أحمد');
     tester.testTextInput.hide();await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.scrollUntilVisible(find.text('ابدأ رحلتي'),180,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     expect(find.text('أهلًا أحمد'),findsOneWidget);
+    await tester.tap(find.text('المسار'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    expect(find.byType(LessonRoad),findsOneWidget);
+    await tester.tap(find.text('الرئيسية'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+
     await tester.ensureVisible(find.text('ابدأ التعلم'));await tester.tap(find.text('ابدأ التعلم'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     expect(find.text('مفردات الجلسة'),findsOneWidget);
     await tester.tap(find.text('ابدأ التمارين'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
