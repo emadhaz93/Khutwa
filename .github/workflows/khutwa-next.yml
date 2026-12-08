@@ -91,6 +91,18 @@ jobs:
               assert(await page.locator('.path-track [data-start]:visible').count()<23);
               await page.locator('#lesson-search').fill('');
               await page.screenshot({path:'evidence/path.png',fullPage:true});
+              await page.setViewportSize({width:360,height:740});
+              assert(await page.locator('.path-track [data-start]').first().evaluate(e=>e.getBoundingClientRect().bottom<document.querySelector('.nav').getBoundingClientRect().top));
+              assert(await page.locator('.path-track [data-start]').first().evaluate(e=>e.getBoundingClientRect().top<document.querySelector('.path-overview').getBoundingClientRect().top));
+              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+              await page.screenshot({path:'evidence/phone-path.png'});
+              await page.getByRole('button',{name:'الرئيسية',exact:true}).click();
+              assert(await page.locator('.dash-action').evaluate(e=>e.getBoundingClientRect().bottom<document.querySelector('.nav').getBoundingClientRect().top));
+              await page.locator('.daily-cover img').evaluate(e=>e.decode());
+              assert(await page.locator('.daily-cover img').evaluate(e=>e.complete&&e.naturalWidth>0));
+              await page.screenshot({path:'evidence/phone-home.png'});
+              await page.setViewportSize({width:390,height:844});
+              await page.getByRole('button',{name:'المسار',exact:true}).click();
               await page.locator('[data-level="B2"]').click();
               assert.equal(await page.locator('.path-track [data-start]').count(),10);
               await page.locator('[data-kind="reading"]').click();
@@ -248,9 +260,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.13'
       - name: Prepare Android project
         run: |
           sdk="$ANDROID_HOME"
@@ -277,8 +286,8 @@ jobs:
               applicationId 'app.khutwa.next'
               minSdk 23
               targetSdk 34
-              versionCode 7
-              versionName '0.7-practical-preview'
+              versionCode 8
+              versionName '0.8-phone-preview'
             }
           }
           EOF
@@ -301,15 +310,16 @@ jobs:
             </application>
           </manifest>
           EOF
-      - name: Build and verify internal APK
+      - name: Build and verify internal APK using Android SDK tools
+        env:
+          KHUTWA_KS_B64: ${{ secrets.KHUTWA_SIGNING_KEY_B64 }}
+          KHUTWA_KS_PASSWORD: ${{ secrets.KHUTWA_KEYSTORE_PASSWORD }}
+          KHUTWA_KEY_ALIAS: ${{ secrets.KHUTWA_KEY_ALIAS }}
+          KHUTWA_KEY_PASSWORD: ${{ secrets.KHUTWA_KEY_PASSWORD }}
         run: |
-          cd preview
-          gradle --no-daemon :app:assembleDebug
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify app/build/outputs/apk/debug/app-debug.apk
-          mkdir -p ../output
-          cp app/build/outputs/apk/debug/app-debug.apk ../output/Khutwa-Next-0.7.apk
+          bash next/build-apk.sh preview/app/src/main output/Khutwa-Next-0.8.apk 8 0.8-phone-preview
       - uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Next-0.7-Preview
-          path: output/Khutwa-Next-0.7.apk
+          name: Khutwa-Next-0.8-Preview
+          path: output/Khutwa-Next-0.8.apk
           if-no-files-found: error
