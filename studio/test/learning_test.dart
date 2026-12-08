@@ -1,0 +1,54 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:studio/learning.dart';
+import 'package:studio/main.dart';
+
+void main(){
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(()=>SharedPreferences.setMockInitialValues({}));
+  test('all source-backed units, all levels, mastery and review scheduling',()async{
+    final l=await Learning.load();
+    expect(l.units.length,107);
+    expect(l.units.fold<int>(0,(n,u)=>n+u.steps.length),513);
+    for(final level in Learning.levels){expect(l.forLevel(level),isNotEmpty);}
+    for(final u in l.units){
+      expect(u.steps,isNotEmpty);
+      for(final q in u.steps){expect(q.accepts(q.answer),isTrue);expect(q.accepts('not an answer'),isFalse);}
+    }
+    final u=l.next,d=DateTime(2026,12,9);
+    expect(l.finish(u,3,now:d),isFalse);
+    l.record(u,0,false,now:d);expect(l.due(d).length,1);
+    l.record(u,0,true,now:d);expect(l.due(d),isEmpty);expect(l.due(DateTime(2026,12,10)).length,1);
+    expect(l.finish(u,4,now:d),isTrue);
+    l.name='Test';l.started=true;await l.save();
+    final restored=await Learning.load();
+    expect(restored.name,'Test');expect(restored.completed[u.id],4);expect(restored.attempted,2);expect(restored.correct,1);expect(restored.next.id,isNot(u.id));
+  });
+  testWidgets('first-run setup, path, a real answer and due review', (tester)async{
+    final l=await Learning.load();
+    tester.view.physicalSize=const Size(390,844);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField),'أحمد');
+    await tester.ensureVisible(find.text('ابدأ رحلتي'));await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();
+    expect(find.text('أهلًا أحمد'),findsOneWidget);
+    await tester.ensureVisible(find.text('ابدأ التعلم'));await tester.tap(find.text('ابدأ التعلم'));await tester.pumpAndSettle();
+    expect(find.text('مفردات الجلسة'),findsOneWidget);
+    await tester.tap(find.text('ابدأ التمارين'));await tester.pumpAndSettle();
+    await tester.tap(find.text('مساء الخير'));await tester.pumpAndSettle();
+    await tester.tap(find.text('تحقق من الإجابة'));await tester.pumpAndSettle();
+    expect(find.text('تعلّم من الخطأ'),findsOneWidget);expect(l.due().length,1);
+    await tester.tap(find.byIcon(Icons.close_rounded));await tester.pumpAndSettle();
+    await tester.tap(find.text('المراجعة'));await tester.pumpAndSettle();
+    expect(find.text('ابدأ المراجعة'),findsOneWidget);
+    await tester.tap(find.text('ابدأ المراجعة'));await tester.pumpAndSettle();
+    await tester.tap(find.text('صباح الخير'));await tester.pumpAndSettle();
+    await tester.tap(find.text('تحقق من الإجابة'));await tester.pumpAndSettle();
+    await tester.tap(find.text('متابعة'));await tester.pumpAndSettle();
+    expect(l.due(),isEmpty);
+    expect(find.text('خطوة رائعة!'),findsOneWidget);
+    expect(tester.takeException(),isNull);
+  });
+}
