@@ -78,11 +78,18 @@ jobs:
               assert.equal(await page.locator('.nav svg').count(),5);
               assert.equal(await page.evaluate(()=>document.fonts.check('400 16px "Noto Sans Arabic"','مرحبا')),true);
               assert(await page.locator('.review-card').evaluate(e=>e.getBoundingClientRect().bottom<document.querySelector('.nav').getBoundingClientRect().top));
+              assert.equal(await page.locator('.daily-cover .daily-overlay').count(),1);
+              assert(await page.locator('.dash-action').evaluate(e=>e.getBoundingClientRect().bottom<document.querySelector('.nav').getBoundingClientRect().top));
               await page.screenshot({path:'evidence/home.png',fullPage:true});
               await page.getByRole('button',{name:'المسار',exact:true}).click();
               assert.equal(await page.locator('.level-node').count(),6);
               assert.equal(await page.locator('.level-node.active').count(),1);
               assert.equal(await page.locator('.award.earned').count(),0);
+              assert.equal(await page.locator('.path-overview .review-row').count(),2);
+              await page.locator('#lesson-search').fill('Hallo');
+              assert(await page.locator('.path-track [data-start]:visible').count()>0);
+              assert(await page.locator('.path-track [data-start]:visible').count()<23);
+              await page.locator('#lesson-search').fill('');
               await page.screenshot({path:'evidence/path.png',fullPage:true});
               await page.locator('[data-level="B2"]').click();
               assert.equal(await page.locator('.path-track [data-start]').count(),10);
@@ -149,6 +156,7 @@ jobs:
               await page.screenshot({path:'evidence/profile.png',fullPage:true});
               console.log('PASS: learner onboarding, actual vocabulary review and learner profile');
               await page.getByRole('button',{name:'المحادثة',exact:true}).click();
+              assert.equal(await page.locator('[data-scene]').count(),8);
               await page.screenshot({path:'evidence/conversations.png',fullPage:true});
               await page.getByRole('button',{name:/التعارف لأول مرة/}).click();
               await page.locator('.coach-intro .portrait img').waitFor();
@@ -163,6 +171,7 @@ jobs:
               await page.getByRole('button',{name:/سجّل صوتك/}).waitFor();
               assert.equal(await page.locator('[data-play-record]').isDisabled(),true);
               await page.evaluate(()=>{window.NativePractice={start(){window.khRecording('recording')},stop(){window.khRecording('recorded')},play(){window.khRecording('playing')},clear(){window.khRecording('idle')}}});
+              assert.equal(await page.locator('[data-record] svg').count(),1);
               await page.locator('[data-record]').click();
               await page.getByText('جارٍ التسجيل (15 ثانية كحد أقصى)',{exact:true}).waitFor();
               await page.locator('[data-record]').click();
@@ -237,8 +246,8 @@ jobs:
               applicationId 'app.khutwa.next'
               minSdk 23
               targetSdk 34
-              versionCode 5
-              versionName '0.5-integrated-preview'
+              versionCode 6
+              versionName '0.6-product-preview'
             }
           }
           EOF
@@ -267,9 +276,9 @@ jobs:
           gradle --no-daemon :app:assembleDebug
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify app/build/outputs/apk/debug/app-debug.apk
           mkdir -p ../output
-          cp app/build/outputs/apk/debug/app-debug.apk ../output/Khutwa-Next-0.5.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../output/Khutwa-Next-0.6.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Next-0.5-Preview
-          path: output/Khutwa-Next-0.5.apk
+          name: Khutwa-Next-0.6-Preview
+          path: output/Khutwa-Next-0.6.apk
           if-no-files-found: error
