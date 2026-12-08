@@ -38,10 +38,11 @@ class Learning {
       reviews.addAll((raw['reviews'] as Map? ?? {}).map((k,v)=>MapEntry(k.toString(),DueItem.fromJson(Map<String,dynamic>.from(v)))));
       conversations.addAll(Map<String,int>.from(raw['conversations']??{}));
       cards.addAll((raw['cards'] as Map? ?? {}).map((k,v)=>MapEntry(k.toString(),Map<String,dynamic>.from(v))));
+      drafts.addAll((raw['drafts'] as Map? ?? {}).map((k,v)=>MapEntry(k.toString(),Map<String,dynamic>.from(v))));
       name=raw['name'] as String? ?? '';level=levels.contains(raw['level'])?raw['level']:'A1';
       goal=(raw['goal'] is int && [1,2,3].contains(raw['goal']))?raw['goal']:1;
       started=raw['started']==true;attempted=raw['attempted'] as int? ?? 0;correct=raw['correct'] as int? ?? 0;
-    }catch(_){completed.clear();days.clear();reviews.clear();}
+    }catch(_){completed.clear();days.clear();reviews.clear();conversations.clear();cards.clear();drafts.clear();}
   }
   static const levels=['A1','A2','B1','B2','C1','C2'];
   final List<Unit> units;
@@ -51,6 +52,7 @@ class Learning {
   final reviews=<String,DueItem>{};
   final conversations=<String,int>{};
   final cards=<String,Map<String,dynamic>>{};
+  final drafts=<String,Map<String,dynamic>>{};
   String name='',level='A1';
   int goal=1,attempted=0,correct=0;
   bool started=false;
@@ -66,7 +68,7 @@ class Learning {
   int get today=>days[date(DateTime.now())]?.length??0;
   int get streak {var d=DateTime.now();if(!days.containsKey(date(d)))d=DateTime(d.year,d.month,d.day-1);var n=0;while((days[date(d)]?.isNotEmpty??false)&&n<3650){n++;d=DateTime(d.year,d.month,d.day-1);}return n;}
   List<DueItem> due([DateTime? now]) {final today=date(now??DateTime.now());return reviews.values.where((r)=>r.due.compareTo(today)<=0&&(byId(r.unit)?.steps.length??0)>r.index&&r.index>=0).toList()..sort((a,b)=>a.due.compareTo(b.due));}
-  Future<void> save() async {final success=await prefs.setString('studio.learning.v1',jsonEncode({'completed':completed,'days':days.map((k,v)=>MapEntry(k,v.toList())),'reviews':reviews.map((k,v)=>MapEntry(k,v.toJson())),'conversations':conversations,'cards':cards,'name':name,'level':level,'goal':goal,'started':started,'attempted':attempted,'correct':correct}));if(!success)throw StateError('Could not save progress');}
+  Future<void> save() async {final success=await prefs.setString('studio.learning.v1',jsonEncode({'completed':completed,'days':days.map((k,v)=>MapEntry(k,v.toList())),'reviews':reviews.map((k,v)=>MapEntry(k,v.toJson())),'conversations':conversations,'cards':cards,'drafts':drafts,'name':name,'level':level,'goal':goal,'started':started,'attempted':attempted,'correct':correct}));if(!success)throw StateError('Could not save progress');}
   void record(Unit u,int index,bool right,{DateTime? now}) {attempted++;if(right)correct++;final key='${u.id}:$index';final old=reviews[key];final d=now??DateTime.now();if(!right){reviews[key]=DueItem(u.id,index,0,date(d));}else if(old!=null){final stage=math.min(4,old.stage+1);reviews[key]=DueItem(u.id,index,stage,date(DateTime(d.year,d.month,d.day+[0,1,3,7,14][stage])));}}
   List<WordCard> wordsDue([DateTime? now]){
     final today=date(now??DateTime.now());
@@ -78,6 +80,15 @@ class Learning {
     cards[word.id]={'stage':stage,'due':date(DateTime(d.year,d.month,d.day+[0,1,3,7,14][stage]))};
   }
   void finishConversation(String id,int score){conversations[id]=math.max(conversations[id]??0,score);}
+  Map<String,dynamic>? draft(Unit u){
+    final d=drafts[u.id];if(d==null)return null;
+    final at=d['at'],score=d['score'],checked=d['checked'];
+    if(at is! int||at<0||at>=u.steps.length||score is! int||checked is! bool||score<0||score>at+(checked?1:0))return null;
+    final j=d['journal'];if(j is! List||j.length!=at+(checked?1:0))return null;
+    if(j.any((v)=>v is! Map||['answer','expected','why','right'].any((k)=>v[k] is! String)))return null;
+    if(j.where((v)=>v['right']=='yes').length!=score)return null;
+    return d;
+  }
   bool finish(Unit u,int score,{DateTime? now}){if(score<u.threshold)return false;completed[u.id]=math.max(completed[u.id]??0,score);(days[date(now??DateTime.now())]??=<String>{}).add(u.id);return true;}
 }
 
