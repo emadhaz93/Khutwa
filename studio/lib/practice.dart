@@ -88,14 +88,14 @@ class _DialoguePageState extends State<DialoguePage>{
         if(replies[i]!=scene.turns[i].correct)panel(Text('الرد المناسب: ${scene.turns[i].options[scene.turns[i].correct]}'),color:const Color(0xffffeee4)),const SizedBox(height:12)],
       fullButton('موقف آخر',()=>Navigator.pop(context))]));
     return Scaffold(appBar:AppBar(title:Text(scene.title)),body:ListView(padding:const EdgeInsets.all(18),children:[
-      Stack(children:[sceneArt(scene,height:156),Positioned(bottom:9,right:9,child:badge('${scene.level} · ${scene.role}',color:Colors.white))]),
+      ClipRRect(borderRadius:BorderRadius.circular(20),child:Stack(children:[scene.id=='order'?Image.memory(cafeBytes,height:230,width:double.infinity,fit:BoxFit.cover):sceneArt(scene,height:230),Positioned(top:9,right:9,child:badge('${scene.level} · ${scene.role}',color:Colors.white)),Positioned(bottom:10,left:10,right:10,child:panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[Expanded(child:german(turn.question,size:16)),IconButton(onPressed:()=>speak(context,turn.question),icon:const Icon(Icons.volume_up_outlined,color:teal),tooltip:'استمع')]),if(hint)Text(turn.translation)]),padding:const EdgeInsets.all(10))) ])),
       const SizedBox(height:12),Row(children:[Expanded(child:progress((at+(chosen!=null?1:0))/scene.turns.length)),const SizedBox(width:10),caption('${at+1} / ${scene.turns.length}')]),
       if(at>0)ExpansionTile(title:Text('المحادثة السابقة · $at'),children:[for(int i=0;i<at;i++)...[
         bubble(scene.role,scene.turns[i].question),const SizedBox(height:7),bubble('أنت',scene.turns[i].options[replies[i]],user:true),const SizedBox(height:7)]]),
-      const SizedBox(height:15),bubble(scene.role,turn.question),
+      const SizedBox(height:6),
       Row(children:[TextButton.icon(onPressed:()=>speak(context,turn.question),icon:const Icon(Icons.volume_up_rounded),label:const Text('استمع')),const Spacer(),TextButton(onPressed:()=>setState(()=>hint=!hint),child:Text(hint?'أخفِ الترجمة':'أظهر المعنى'))]),
-      if(hint)panel(Text(turn.translation),color:mint),
-      const SizedBox(height:12),heading('كيف سترد؟'),const SizedBox(height:10),
+      
+      const SizedBox(height:12),heading('اختر ردك:'),const SizedBox(height:10),
       for(int i=0;i<turn.options.length;i++)Padding(padding:const EdgeInsets.only(bottom:9),child:InkWell(onTap:chosen==null?()=>choose(i):null,borderRadius:BorderRadius.circular(18),child:panel(Row(children:[Icon(chosen==i?Icons.radio_button_checked:Icons.radio_button_unchecked,color:teal),const SizedBox(width:9),Expanded(child:german(turn.options[i],size:16))]),color:chosen!=null&&i==turn.correct?mint:chosen==i?const Color(0xffffeee4):Colors.white))),
       if(chosen!=null)...[
         bubble('أنت',turn.options[chosen!],user:true),const SizedBox(height:10),
