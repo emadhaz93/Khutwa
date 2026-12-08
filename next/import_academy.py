@@ -55,6 +55,6 @@ assert listening,"No verified audio sessions"
 # Include existing attribution alongside the reused audio and artwork.
 for name in ("credits.tsv",):
     shutil.copy2(source/name,media/name)
-payload={"modules":modules,"listening":listening}
+payload={"modules":modules,"listening":listening,"credits":(source/"credits.tsv").read_text(encoding="utf-8")}
 (out/"academy-pack.js").write_text("(function(g){const pack="+json.dumps(payload,ensure_ascii=False,separators=(",",":"))+";if(typeof module!=='undefined'&&module.exports)module.exports=pack;else g.KhutwaPack=pack;})(globalThis);\n",encoding="utf-8")
 print("PASS:",len(modules),"source-backed modules,",sum(len(m["steps"]) for m in modules),"exercises,",len(listening),"offline audio sessions,",len(list(art.glob("*.webp"))),"illustrations")
