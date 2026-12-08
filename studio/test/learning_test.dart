@@ -7,6 +7,12 @@ import 'package:studio/main.dart';
 
 void main(){
   TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
+    final font=FontLoader('NotoSansArabic');
+    font.addFont(rootBundle.load('assets/fonts/NotoSansArabic-Regular.ttf'));
+    font.addFont(rootBundle.load('assets/fonts/NotoSansArabic-Bold.ttf'));
+    await font.load();
+  });
   setUp(()=>SharedPreferences.setMockInitialValues({}));
   test('all source-backed units, all levels, mastery and review scheduling',()async{
     final l=await Learning.load();
@@ -60,24 +66,30 @@ void main(){
     tester.view.physicalSize=const Size(390,844);
     tester.view.devicePixelRatio=1;
     addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();
+    await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.enterText(find.byType(TextField),'أحمد');
-    tester.testTextInput.hide();await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('ابدأ رحلتي'),180,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();
+    tester.testTextInput.hide();await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    await tester.scrollUntilVisible(find.text('ابدأ رحلتي'),180,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     expect(find.text('أهلًا أحمد'),findsOneWidget);
-    await tester.ensureVisible(find.text('ابدأ التعلم'));await tester.tap(find.text('ابدأ التعلم'));await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('ابدأ التعلم'));await tester.tap(find.text('ابدأ التعلم'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     expect(find.text('مفردات الجلسة'),findsOneWidget);
-    await tester.tap(find.text('ابدأ التمارين'));await tester.pumpAndSettle();
-    await tester.tap(find.text('مساء الخير'));await tester.pumpAndSettle();
-    await tester.tap(find.text('تحقق من الإجابة'));await tester.pumpAndSettle();
+    await tester.tap(find.text('ابدأ التمارين'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    await tester.tap(find.text('مساء الخير'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    await tester.tap(find.text('تحقق من الإجابة'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     expect(find.text('تعلّم من الخطأ'),findsOneWidget);expect(l.due().length,1);
-    await tester.tap(find.byIcon(Icons.close_rounded));await tester.pumpAndSettle();
-    await tester.tap(find.text('المراجعة'));await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.close_rounded));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    expect(l.draft(l.next)?['checked'],true);
+    await tester.tap(find.text('تابع من حيث توقفت'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    await tester.tap(find.text('استكمل التمارين'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    expect(find.text('تعلّم من الخطأ'),findsOneWidget);
+    expect(l.attempted,1);
+    await tester.tap(find.byIcon(Icons.close_rounded));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    await tester.tap(find.text('المراجعة'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     expect(find.text('ابدأ المراجعة'),findsOneWidget);
-    await tester.tap(find.text('ابدأ المراجعة'));await tester.pumpAndSettle();
-    await tester.tap(find.text('صباح الخير'));await tester.pumpAndSettle();
-    await tester.tap(find.text('تحقق من الإجابة'));await tester.pumpAndSettle();
-    await tester.tap(find.text('متابعة'));await tester.pumpAndSettle();
+    await tester.tap(find.text('ابدأ المراجعة'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    await tester.tap(find.text('صباح الخير'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    await tester.tap(find.text('تحقق من الإجابة'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    await tester.tap(find.text('متابعة'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     expect(l.due(),isEmpty);
     expect(find.text('خطوة رائعة!'),findsOneWidget);
     expect(tester.takeException(),isNull);
