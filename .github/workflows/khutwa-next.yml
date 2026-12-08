@@ -1,0 +1,128 @@
+name: Khutwa Next - independent Android preview
+on:
+  push:
+    branches: [reborn-next]
+    paths: ['next/**','.github/workflows/khutwa-next.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify learning engine
+        run: node next/engine.test.cjs
+      - name: Validate JavaScript and exercise browser journey
+        run: |
+          cd next
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path('index.html').read_text()
+          script=re.findall(r'<script>(.*?)</script>',s,re.S)
+          assert len(script)==1
+          Path('/tmp/khutwa-ui.js').write_text(script[0])
+          PY
+          node --check /tmp/khutwa-ui.js
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 > /tmp/khutwa-http.log 2>&1 &
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try{
+              const page=await browser.newPage({viewport:{width:390,height:844},locale:'ar-JO'});
+              const errors=[];page.on('pageerror',e=>errors.push(e.message));
+              await page.goto('http://127.0.0.1:8765');
+              await page.getByRole('button',{name:'ابدأ الدرس'}).click();
+              await page.getByRole('button',{name:'مساء الخير',exact:true}).click();
+              await page.getByRole('button',{name:'تحقق من الإجابة'}).click();
+              await page.getByRole('status').getByText('لا بأس، نتعلّم من الخطأ').waitFor();
+              const next=async()=>page.getByRole('button',{name:'متابعة',exact:true}).click();
+              const check=async()=>page.getByRole('button',{name:'تحقق من الإجابة'}).click();
+              await next();
+              await page.getByRole('button',{name:'Hallo',exact:true}).click();await check();await next();
+              for(const w of ['Ich','heiße','Lina']) await page.getByRole('button',{name:w,exact:true}).click();
+              await check();await next();
+              await page.locator('#write').fill('Danke');await check();await next();
+              await page.getByRole('button',{name:'Ich heiße Lina.',exact:true}).click();await check();await next();
+              await page.getByText('خطوة ناجحة!',{exact:true}).waitFor();
+              await page.getByRole('button',{name:'العودة للرئيسية'}).click();
+              await page.getByRole('heading',{name:'في المقهى'}).waitFor();
+              await page.reload();
+              await page.getByRole('heading',{name:'في المقهى'}).waitFor();
+              await page.getByRole('button',{name:'المراجعة',exact:true}).click();
+              await page.getByRole('button',{name:'ابدأ المراجعة'}).click();
+              await page.getByRole('button',{name:'صباح الخير',exact:true}).click();await check();await next();
+              await page.getByRole('button',{name:'المراجعة',exact:true}).click();
+              await page.getByRole('heading',{name:'لا توجد مراجعة مستحقة'}).waitFor();
+              assert.deepEqual(errors,[]);
+              console.log('PASS: entire lesson, mistake feedback, progress after reload, and spaced review');
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)})
+          JS
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Prepare Android project
+        run: |
+          sdk="$ANDROID_HOME"
+          manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          (set +o pipefail; yes | "$manager" --licenses >/dev/null)
+          "$manager" "platforms;android-35" "build-tools;35.0.0"
+          mkdir -p preview/app/src/main/java/app/khutwa/next preview/app/src/main/assets
+          cp next/MainActivity.java preview/app/src/main/java/app/khutwa/next/
+          cp next/index.html next/engine.js preview/app/src/main/assets/
+          cat > preview/settings.gradle <<'EOF'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }
+          rootProject.name = 'KhutwaNext'
+          include ':app'
+          EOF
+          cat > preview/app/build.gradle <<'EOF'
+          plugins { id 'com.android.application' version '8.9.2' }
+          android {
+            namespace 'app.khutwa.next'
+            compileSdk 35
+            defaultConfig {
+              applicationId 'app.khutwa.next'
+              minSdk 23
+              targetSdk 34
+              versionCode 1
+              versionName '0.1-preview'
+            }
+          }
+          EOF
+          cat > preview/app/src/main/AndroidManifest.xml <<'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
+            <application android:label="خطوة Next" android:allowBackup="false" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:usesCleartextTraffic="false">
+              <activity android:name=".MainActivity" android:exported="true">
+                <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          EOF
+      - name: Build and verify internal APK
+        run: |
+          cd preview
+          gradle --no-daemon :app:assembleDebug
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify app/build/outputs/apk/debug/app-debug.apk
+          mkdir -p ../output
+          cp app/build/outputs/apk/debug/app-debug.apk ../output/Khutwa-Next-0.1.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Khutwa-Next-0.1-Preview
+          path: output/Khutwa-Next-0.1.apk
+          if-no-files-found: error
