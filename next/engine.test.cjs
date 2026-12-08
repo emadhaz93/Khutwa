@@ -48,3 +48,15 @@ assert.equal(K.metrics(integrated).completed,107);
 assert.equal(K.metrics(integrated).words,433);
 assert.equal(K.load(JSON.stringify(integrated)).done["academy-lesson-1"],K.lessons.find(l=>l.id==="academy-lesson-1").steps.length);
 console.log("PASS: six accessible levels, integrated reading and correct mastery thresholds");
+
+const daily=K.fresh();K.record(daily,K.lessons[0],0,false,d);
+const c=K.dailyChallenge(daily,d,"A1");
+assert.equal(c.items.length,5);assert.equal(c.items[0].lesson,"greetings");assert.equal(c.items[0].index,0);
+assert.equal(new Set(c.items.map(x=>x.lesson+":"+x.index)).size,5);
+assert.deepEqual(K.dailyChallenge(daily,d,"A1"),c);
+assert(K.finishChallenge(daily,c,3));assert(!K.finishChallenge(daily,c,5));assert.equal(daily.challenges[c.key].score,3);
+assert.equal(K.metrics(daily).completed,0);
+assert(K.dailyChallenge(daily,d,"B2").items.every(x=>K.lessons.find(l=>l.id===x.lesson).level==="B2"));
+assert(K.toggleFavorite(daily,"phrase-travel-0"));assert(K.load(JSON.stringify(daily)).favorites["phrase-travel-0"]);
+assert(!K.toggleFavorite(daily,"phrase-travel-0"));
+console.log("PASS: adaptive challenge selection, unique questions, first result protection, no fake mastery and saved phrases");
