@@ -1,8 +1,12 @@
+import 'dart:convert';
+import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'learning.dart';
 part 'practice.dart';
+part 'listening.dart';
 
 const ink=Color(0xff193b43), teal=Color(0xff087c68), cream=Color(0xfff8f7f1), mint=Color(0xffe2f1e7), line=Color(0xffdce7e0), muted=Color(0xff536c6b), gold=Color(0xfff9d48d), navy=Color(0xff183f4a);
 
@@ -114,7 +118,7 @@ class _ShellState extends State<Shell>{
   List<Widget> conversations()=>[
     title('تحدث بالألمانية','تدرّب على مواقف ستحتاجها في الحياة.'),const SizedBox(height:13),
     panel(Row(children:[SizedBox(width:92,child:sceneArt(scenarios.first,height:110)),const SizedBox(width:12),const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('تدرّب مع لينا',style:TextStyle(fontSize:21,fontWeight:FontWeight.w800,color:Colors.white)),SizedBox(height:5),Text('استمع إلى السؤال واختر الرد، ثم كرّره بصوتك.',style:TextStyle(color:Color(0xffd6ece3),fontSize:13))]))]),color:navy),
-    const SizedBox(height:15),heading('اختر موقفك'),const SizedBox(height:9),
+    const SizedBox(height:13),InkWell(onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const ListeningLibrary())),borderRadius:BorderRadius.circular(20),child:panel(Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.headphones_rounded,color:teal)),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('استماع بتسجيلات بشرية'),caption('حوارات مترجمة دون إنترنت')])),const Icon(Icons.chevron_left,color:teal)]))),const SizedBox(height:15),heading('اختر موقفك'),const SizedBox(height:9),
     ...scenarios.map((scene)=>Padding(padding:const EdgeInsets.only(bottom:10),child:InkWell(onTap:()=>openScenario(scene),borderRadius:BorderRadius.circular(20),child:panel(Row(children:[SizedBox(width:72,child:sceneArt(scene,height:76)),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(scene.title),caption('${scene.level} · ${scene.turns.length} أدوار'),if(l.conversations.containsKey(scene.id))Text('أفضل نتيجة: ${l.conversations[scene.id]} / ${scene.turns.length}',style:const TextStyle(color:teal,fontSize:12,fontWeight:FontWeight.bold))else const Text('ابدأ التدريب',style:TextStyle(color:teal,fontSize:12,fontWeight:FontWeight.bold))])),const Icon(Icons.chevron_left,color:teal)]),padding:const EdgeInsets.all(11))))),
     caption('محادثات موجّهة للتدريب، وليست مدرّبًا حرًا بالذكاء الاصطناعي.')
   ];
