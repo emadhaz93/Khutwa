@@ -44,7 +44,7 @@ class _SpeakingPageState extends State<SpeakingPage>{
         const SizedBox(height:9),if(translation)Text(phrase[1],textAlign:TextAlign.center,style:const TextStyle(color:muted,fontSize:16)),
         const SizedBox(height:28),
         Center(child:Stack(alignment:Alignment.center,children:[
-          for(final diameter in [150.0,126.0,102.0])Container(width:diameter,height:diameter,decoration:BoxDecoration(shape:BoxShape.circle,border:Border.all(color:teal.withValues(alpha:listening?.27:.12),width:3))),
+          for(final diameter in [150.0,126.0,102.0])Container(width:diameter,height:diameter,decoration:BoxDecoration(shape:BoxShape.circle,border:Border.all(color:teal.withValues(alpha:listening ? 0.27 : 0.12),width:3))),
           Semantics(button:true,label:listening?'إيقاف التسجيل':'اضغط وتحدث',child:Material(color:teal,shape:const CircleBorder(),elevation:4,child:InkWell(customBorder:const CircleBorder(),onTap:busy?null:toggle,child:SizedBox(width:86,height:86,child:Icon(listening?Icons.stop_rounded:Icons.mic_rounded,size:43,color:Colors.white))))),
         ])),
         const SizedBox(height:12),Text(listening?'استمع إليك…':'اضغط وتحدث',textAlign:TextAlign.center,style:const TextStyle(color:teal,fontWeight:FontWeight.w700,fontSize:16)),
