@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: khutwa-next-preview-${{ github.ref }}
   cancel-in-progress: true
@@ -18,6 +19,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Import frozen source-backed curriculum and offline media
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p original-pack original-source
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/16135368215/zip" > original.zip
+          unzip -q original.zip -d original-pack
+          unzip -q original-pack/Khutwa-Reborn-Foundation-Full-Projects.zip -d original-source
+          python3 next/import_academy.py original-source/Shared/data next
       - name: Verify learning engine
         run: node next/engine.test.cjs
       - name: Validate JavaScript and exercise browser journey
@@ -70,10 +80,19 @@ jobs:
               assert(await page.locator('.review-card').evaluate(e=>e.getBoundingClientRect().bottom<document.querySelector('.nav').getBoundingClientRect().top));
               await page.screenshot({path:'evidence/home.png',fullPage:true});
               await page.getByRole('button',{name:'المسار',exact:true}).click();
-              assert.equal(await page.locator('.level-node').count(),4);
+              assert.equal(await page.locator('.level-node').count(),6);
               assert.equal(await page.locator('.level-node.active').count(),1);
               assert.equal(await page.locator('.award.earned').count(),0);
               await page.screenshot({path:'evidence/path.png',fullPage:true});
+              await page.locator('[data-level="B2"]').click();
+              assert.equal(await page.locator('.path-track [data-start]').count(),10);
+              await page.locator('[data-kind="reading"]').click();
+              assert.equal(await page.locator('.path-track [data-start]').count(),6);
+              await page.locator('.path-track [data-start]').first().click();
+              await page.getByRole('heading',{name:'النص والترجمة',exact:true}).waitFor();
+              await page.screenshot({path:'evidence/reading.png',fullPage:true});
+              await page.getByRole('button',{name:'العودة',exact:true}).click();
+              await page.locator('[data-kind="lesson"]').click();
               await page.getByRole('button',{name:'الرئيسية',exact:true}).click();
               await page.getByRole('button',{name:'ابدأ الدرس'}).click();
               await page.getByRole('heading',{name:'تعلّم الكلمات أولًا'}).waitFor();
@@ -132,7 +151,7 @@ jobs:
               await page.getByRole('button',{name:'المحادثة',exact:true}).click();
               await page.screenshot({path:'evidence/conversations.png',fullPage:true});
               await page.getByRole('button',{name:/التعارف لأول مرة/}).click();
-              await page.locator('.coach-intro .portrait svg').waitFor();
+              await page.locator('.coach-intro .portrait img').waitFor();
               await page.screenshot({path:'evidence/coach.png',fullPage:true});
               await page.getByRole('button',{name:'أظهر المعنى بالعربية'}).click();
               await page.getByRole('button',{name:'مرحبًا! ما اسمك؟'}).waitFor();
@@ -158,6 +177,16 @@ jobs:
               await next();
               await page.getByRole('heading',{name:'أكملت المحادثة!'}).waitFor();
               assert.equal(await page.locator('.score').innerText(),'2 / 3');
+              await page.getByRole('button',{name:'اختر موقفًا آخر'}).click();
+              await page.getByRole('button',{name:/استماع بتسجيلات بشرية/}).click();
+              assert.equal(await page.locator('[data-listen]').count(),6);
+              await page.locator('[data-listen]').first().click();
+              await page.locator('audio.audio-native').first().waitFor();
+              const media=await page.locator('audio.audio-native').first().getAttribute('src');
+              const res=await page.request.get('http://127.0.0.1:8765/'+media);
+              assert.equal(res.status(),200);
+              assert((await res.body()).length>1000);
+              await page.screenshot({path:'evidence/listening.png',fullPage:true});
               console.log('PASS: guided conversation, translation hint, response feedback, score');
               assert.deepEqual(errors,[]);
               console.log('PASS: entire lesson, mistake feedback, progress after reload, and spaced review');
@@ -190,7 +219,8 @@ jobs:
           "$manager" "platforms;android-35" "build-tools;35.0.0"
           mkdir -p preview/app/src/main/java/app/khutwa/next preview/app/src/main/assets preview/app/src/main/res/drawable
           cp next/MainActivity.java preview/app/src/main/java/app/khutwa/next/
-          cp next/index.html next/engine.js preview/app/src/main/assets/
+          cp next/index.html next/engine.js next/academy-pack.js preview/app/src/main/assets/
+          cp -r next/media preview/app/src/main/assets/
           cp -r next/fonts preview/app/src/main/assets/
           cat > preview/settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
@@ -207,8 +237,8 @@ jobs:
               applicationId 'app.khutwa.next'
               minSdk 23
               targetSdk 34
-              versionCode 4
-              versionName '0.4-preview'
+              versionCode 5
+              versionName '0.5-integrated-preview'
             }
           }
           EOF
@@ -237,9 +267,9 @@ jobs:
           gradle --no-daemon :app:assembleDebug
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify app/build/outputs/apk/debug/app-debug.apk
           mkdir -p ../output
-          cp app/build/outputs/apk/debug/app-debug.apk ../output/Khutwa-Next-0.4.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../output/Khutwa-Next-0.5.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Next-0.4-Preview
-          path: output/Khutwa-Next-0.4.apk
+          name: Khutwa-Next-0.5-Preview
+          path: output/Khutwa-Next-0.5.apk
           if-no-files-found: error
