@@ -67,6 +67,21 @@ jobs:
               await page.getByRole('button',{name:'صباح الخير',exact:true}).click();await check();await next();
               await page.getByRole('button',{name:'المراجعة',exact:true}).click();
               await page.getByRole('heading',{name:'لا توجد مراجعة مستحقة'}).waitFor();
+              await page.getByRole('button',{name:'المحادثة',exact:true}).click();
+              await page.getByRole('button',{name:/التعارف لأول مرة/}).click();
+              await page.getByRole('button',{name:'أظهر المعنى بالعربية'}).click();
+              await page.getByRole('button',{name:'مرحبًا! ما اسمك؟'}).waitFor();
+              await page.getByRole('button',{name:'Ich wohne in Berlin.',exact:true}).click();
+              await page.getByRole('status').getByText('جرّب هذا الرد').waitFor();
+              await next();
+              await page.getByRole('button',{name:'Ich komme aus Jordanien.',exact:true}).click();
+              await page.getByRole('status').getByText('رد مناسب!').waitFor();
+              await next();
+              await page.getByRole('button',{name:'Mich auch!',exact:true}).click();
+              await next();
+              await page.getByRole('heading',{name:'أكملت المحادثة!'}).waitFor();
+              assert.equal(await page.locator('.score').innerText(),'2 / 3');
+              console.log('PASS: guided conversation, translation hint, response feedback, score');
               assert.deepEqual(errors,[]);
               console.log('PASS: entire lesson, mistake feedback, progress after reload, and spaced review');
             }finally{await browser.close()}
