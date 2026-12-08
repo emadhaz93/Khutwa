@@ -79,7 +79,7 @@ class _ShellState extends State<Shell>{
       const SizedBox(height:19),
       Container(decoration:BoxDecoration(borderRadius:BorderRadius.circular(25),color:Colors.white,boxShadow:[BoxShadow(color:ink.withValues(alpha:.08),blurRadius:22,offset:const Offset(0,7))]),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
         Stack(children:[art(u,height:180),Positioned(top:12,right:12,child:badge('رحلتك اليوم',color:Colors.white))]),
-        Padding(padding:const EdgeInsets.fromLTRB(17,13,17,17),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[const Icon(Icons.timer_outlined,color:teal,size:18),const SizedBox(width:5),caption('جلسة قصيرة · ${u.level}'),const Spacer(),badge('${u.steps.length} تمارين')]),const SizedBox(height:6),Text(u.title,style:const TextStyle(fontSize:24,fontWeight:FontWeight.w800,color:ink)),caption(u.goal),const SizedBox(height:14),fullButton(l.completed.containsKey(u.id)?'أعد التدريب':'ابدأ التعلم',()=>open(u),icon:Icons.play_arrow_rounded)]))
+        Padding(padding:const EdgeInsets.fromLTRB(17,13,17,17),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[const Icon(Icons.timer_outlined,color:teal,size:18),const SizedBox(width:5),caption('جلسة قصيرة · ${u.level}'),const Spacer(),badge('${u.steps.length} تمارين')]),const SizedBox(height:6),Text(u.title,style:const TextStyle(fontSize:24,fontWeight:FontWeight.w800,color:ink)),caption(u.goal),const SizedBox(height:14),fullButton(l.draft(u)!=null?'تابع من حيث توقفت':l.completed.containsKey(u.id)?'أعد التدريب':'ابدأ التعلم',()=>open(u),icon:Icons.play_arrow_rounded)]))
       ])),
       const SizedBox(height:13),
       Row(children:[Expanded(child:stat(Icons.local_fire_department_rounded,'أيام متتالية','${l.streak}',const Color(0xfffff0d8),const Color(0xffa96822))),const SizedBox(width:9),Expanded(child:stat(Icons.flag_rounded,'هدف اليوم','${l.today.clamp(0,l.goal)} / ${l.goal}',mint,teal))]),
@@ -134,7 +134,7 @@ class _SetupPageState extends State<SetupPage>{
 }
 class BriefPage extends StatelessWidget{
   const BriefPage({super.key,required this.l,required this.unit});final Learning l;final Unit unit;
-  @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('قبل الدرس')),body:ListView(padding:const EdgeInsets.all(18),children:[art(unit,height:180),const SizedBox(height:13),badge(unit.level),const SizedBox(height:8),Text(unit.title,style:Theme.of(context).textTheme.headlineMedium),caption(unit.goal),const SizedBox(height:17),if(unit.pairs.isNotEmpty)...[heading('الأمثلة والنص المترجم'),const SizedBox(height:10),...unit.pairs.map((p)=>Padding(padding:const EdgeInsets.only(bottom:8),child:panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[german(p[0],size:16),const SizedBox(height:4),Text(p[1])]))))],heading('مفردات الجلسة'),const SizedBox(height:8),...unit.words.map((w)=>Padding(padding:const EdgeInsets.only(bottom:8),child:panel(Row(children:[IconButton.filledTonal(onPressed:()=>speak(context,w[0]),icon:const Icon(Icons.volume_up_outlined),tooltip:'استمع'),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[german(w[0]),caption(w[1])]))])))),if(unit.grammar.isNotEmpty)panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('قاعدة صغيرة'),Text(unit.grammar)]),color:mint),const SizedBox(height:14),caption('${unit.steps.length} تمارين · تحتاج ${unit.threshold} إجابات صحيحة لإكمال الدرس.')]),bottomNavigationBar:SafeArea(child:Padding(padding:const EdgeInsets.all(16),child:fullButton('ابدأ التمارين',()=>Navigator.pushReplacement(context,MaterialPageRoute(builder:(_)=>ExercisePage(l:l,items:List.generate(unit.steps.length,(i)=>QuestionRef(unit,i)),unit:unit))),icon:Icons.arrow_back_rounded))));
+  @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('قبل الدرس')),body:ListView(padding:const EdgeInsets.all(18),children:[art(unit,height:180),const SizedBox(height:13),badge(unit.level),const SizedBox(height:8),Text(unit.title,style:Theme.of(context).textTheme.headlineMedium),caption(unit.goal),const SizedBox(height:17),if(unit.pairs.isNotEmpty)...[heading('الأمثلة والنص المترجم'),const SizedBox(height:10),...unit.pairs.map((p)=>Padding(padding:const EdgeInsets.only(bottom:8),child:panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[german(p[0],size:16),const SizedBox(height:4),Text(p[1])]))))],heading('مفردات الجلسة'),const SizedBox(height:8),...unit.words.map((w)=>Padding(padding:const EdgeInsets.only(bottom:8),child:panel(Row(children:[IconButton.filledTonal(onPressed:()=>speak(context,w[0]),icon:const Icon(Icons.volume_up_outlined),tooltip:'استمع'),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[german(w[0]),caption(w[1])]))])))),if(unit.grammar.isNotEmpty)panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('قاعدة صغيرة'),Text(unit.grammar)]),color:mint),const SizedBox(height:14),caption('${unit.steps.length} تمارين · تحتاج ${unit.threshold} إجابات صحيحة لإكمال الدرس.')]),bottomNavigationBar:SafeArea(child:Padding(padding:const EdgeInsets.all(16),child:fullButton(l.draft(unit)!=null?'استكمل التمارين':'ابدأ التمارين',()=>Navigator.pushReplacement(context,MaterialPageRoute(builder:(_)=>ExercisePage(l:l,items:List.generate(unit.steps.length,(i)=>QuestionRef(unit,i)),unit:unit))),icon:Icons.arrow_back_rounded))));
 }
 class QuestionRef{const QuestionRef(this.unit,this.index);final Unit unit;final int index;Exercise get exercise=>unit.steps[index];}
 class ExercisePage extends StatefulWidget{
@@ -146,16 +146,38 @@ class _ExercisePageState extends State<ExercisePage>{
   QuestionRef get ref=>widget.items[at];Exercise get e=>ref.exercise;
   String get answer=>e.kind=='order'?order.map((i)=>e.options[i]).join(' '):e.kind=='write'?controller.text:selected;
   bool get ready=>e.kind=='order'?order.length==e.options.length:answer.trim().isNotEmpty;
+  @override void initState(){
+    super.initState();
+    final u=widget.unit,d=widget.unit==null?null:widget.l.draft(widget.unit!);
+    if(u==null||d==null)return;
+    at=d['at'] as int;score=d['score'] as int;checked=d['checked'] as bool;
+    journal.addAll((d['journal'] as List).map((v)=>Map<String,String>.from(v)));
+    if(checked){
+      right=journal.last['right']=='yes';
+      final saved=journal.last['answer']!;
+      if(e.kind=='write'){controller.text=saved;}
+      else if(e.kind=='order'){
+        final raw=d['order'];
+        if(raw is List&&raw.every((v)=>v is int&&v>=0&&v<e.options.length)){
+          order.addAll(raw.cast<int>());
+        }
+      }else{selected=saved;}
+    }
+  }
+  void checkpoint(){
+    final u=widget.unit;if(u==null)return;
+    widget.l.drafts[u.id]={'at':at,'score':score,'checked':checked,'order':List<int>.of(order),'journal':journal.map((v)=>Map<String,String>.of(v)).toList()};
+  }
   @override void dispose(){controller.dispose();super.dispose();}
   Future<void> persist()async{try{await widget.l.save();}catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذر حفظ التقدم.')));}}
   Future<void> check() async{
     if(saving||checked||!ready)return;
-    setState((){right=e.accepts(answer);checked=true;saving=true;if(right)score++;journal.add({'answer':answer,'expected':e.answer,'why':e.why,'right':right?'yes':'no'});widget.l.record(ref.unit,ref.index,right);});await persist();if(mounted)setState(()=>saving=false);
+    setState((){right=e.accepts(answer);checked=true;saving=true;if(right)score++;journal.add({'answer':answer,'expected':e.answer,'why':e.why,'right':right?'yes':'no'});widget.l.record(ref.unit,ref.index,right);checkpoint();});await persist();if(mounted)setState(()=>saving=false);
   }
   Future<void> next()async{
     if(!checked||saving)return;
-    if(at+1==widget.items.length){setState(()=>saving=true);if(widget.unit!=null)widget.l.finish(widget.unit!,score);await persist();if(mounted)setState((){finished=true;saving=false;});return;}
-    setState((){at++;checked=false;right=false;selected='';order.clear();controller.clear();});
+    if(at+1==widget.items.length){setState(()=>saving=true);if(widget.unit!=null){widget.l.finish(widget.unit!,score);widget.l.drafts.remove(widget.unit!.id);}await persist();if(mounted)setState((){finished=true;saving=false;});return;}
+    setState((){at++;checked=false;right=false;selected='';order.clear();controller.clear();saving=true;checkpoint();});await persist();if(mounted)setState(()=>saving=false);
   }
   @override Widget build(BuildContext context){
     if(finished)return result();
