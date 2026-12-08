@@ -32,7 +32,7 @@ class LessonRoad extends StatelessWidget{
     final next=units.indexWhere((u)=>!learning.completed.containsKey(u.id));
     return LayoutBuilder(builder:(context,c){
       final w=c.maxWidth;const rowHeight=112.0;
-      final centers=List.generate(units.length,(i)=>Offset(w*(i.isEven?.27:.73),rowHeight*(i+.5)));
+      final centers=List.generate(units.length,(i)=>Offset(w*(i.isEven ? 0.27 : 0.73),rowHeight*(i+.5)));
       return Stack(children:[
         Positioned.fill(child:CustomPaint(painter:RoadPainter(centers,learning,units))),
         Column(children:List.generate(units.length,(i){
