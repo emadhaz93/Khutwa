@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:studio/learning.dart';
 import 'package:studio/main.dart';
@@ -35,6 +36,21 @@ void main(){
     expect(again.conversations['intro'],2);
     expect(again.cards[word.id]?['stage'],1);
     expect(again.completed.length,1);
+    again.drafts[u.id]={'at':0,'score':0,'checked':true,'order':[],'journal':[{'answer':'wrong','expected':u.steps[0].answer,'why':u.steps[0].why,'right':'no'}]};
+    await again.save();
+    final resumed=await Learning.load();
+    expect(resumed.draft(u)?['checked'],true);
+    expect(resumed.draft(u)?['at'],0);
+    expect(resumed.draft(u)?['score'],0);
+    resumed.drafts[u.id]!['score']=1;
+    expect(resumed.draft(u),isNull);
+    final listening=await const ListeningLibrary().load();
+    expect(listening.length,6);
+    for(final s in listening){
+      expect((await rootBundle.load('assets/'+s.audio)).lengthInBytes,greaterThan(1000));
+      for(final p in s.pairs){if(p['audio'] is String){expect((await rootBundle.load('assets/'+(p['audio'] as String))).lengthInBytes,greaterThan(1000));}}
+    }
+
     expect(scenarios.length,8);
     for(final scene in scenarios){expect(scene.turns.length,3);for(final turn in scene.turns){expect(turn.correct,inInclusiveRange(0,turn.options.length-1));}}
 
