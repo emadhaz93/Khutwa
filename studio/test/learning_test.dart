@@ -26,13 +26,14 @@ void main(){
     expect(restored.name,'Test');expect(restored.completed[u.id],4);expect(restored.attempted,2);expect(restored.correct,1);expect(restored.next.id,isNot(u.id));
   });
   testWidgets('first-run setup, path, a real answer and due review', (tester)async{
-    final l=await Learning.load();
+    final l=(await tester.runAsync(()=>Learning.load()))!;
     tester.view.physicalSize=const Size(390,844);
     tester.view.devicePixelRatio=1;
     addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField),'أحمد');
-    await tester.ensureVisible(find.text('ابدأ رحلتي'));await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();
+    tester.testTextInput.hide();await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('ابدأ رحلتي'),180);await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();
     expect(find.text('أهلًا أحمد'),findsOneWidget);
     await tester.ensureVisible(find.text('ابدأ التعلم'));await tester.tap(find.text('ابدأ التعلم'));await tester.pumpAndSettle();
     expect(find.text('مفردات الجلسة'),findsOneWidget);
