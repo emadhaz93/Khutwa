@@ -1,12 +1,11 @@
 name: Khutwa Flutter Studio
 on:
   push:
-    branches: [flutter-studio]
-    paths: ['studio/**','.github/workflows/khutwa-studio.yml']
+    branches: [flutter-studio, 'codex/khutwa-lina']
+    paths: ['studio/**', 'next/engine*', 'next/import_academy.py', 'upgrade*/*.json', 'khutwa64-*.bin', '.github/workflows/khutwa-studio.yml']
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
 concurrency:
   group: khutwa-studio-${{ github.ref }}
   cancel-in-progress: true
@@ -28,17 +27,8 @@ jobs:
           flutter-version: '3.29.3'
           channel: stable
           cache: true
-      - name: Import existing verified learning content
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p original-pack original-source
-          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/16135368215/zip" > original.zip
-          unzip -q original.zip -d original-pack
-          unzip -q original-pack/Khutwa-Reborn-Foundation-Full-Projects.zip -d original-source
-          python3 next/import_academy.py original-source/Shared/data next
-          node next/engine.test.cjs
-          node studio/export.cjs
+      - name: Verify and assemble offline curriculum from the checkout
+        run: python3 studio/prepare.py
       - name: Prepare licensed offline Arabic typeface
         run: |
           sudo apt-get update -qq
@@ -82,7 +72,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.3-Screens
+          name: Khutwa-Studio-0.4-Screens
           path: build/studio/evidence/*.png
           if-no-files-found: warn
       - name: Build optimized native Flutter Android preview
@@ -93,9 +83,9 @@ jobs:
           tool=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
           "$tool" verify --verbose build/studio/build/app/outputs/flutter-apk/app-release.apk
           mkdir -p output
-          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-Studio-0.3.apk
+          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-Studio-0.4.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.3-Preview
-          path: output/Khutwa-Studio-0.3.apk
+          name: Khutwa-Studio-0.4-Preview
+          path: output/Khutwa-Studio-0.4.apk
           if-no-files-found: error
