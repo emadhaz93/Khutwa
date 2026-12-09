@@ -40,12 +40,12 @@ jobs:
       - name: Generate separate native Android host
         run: |
           # Hosted runners have different preview signing keys. Let a learner
-          # try this branch beside Studio 0.3 without uninstalling or erasing it.
+          # try this branch beside Studio 0.3 and Lina 0.4 without uninstalling or erasing it.
           org=app.khutwa
           export KHUTWA_LABEL="خطوة Studio"
           if [ "$GITHUB_REF_NAME" = "codex/khutwa-lina" ]; then
-            org=app.khutwa.lina
-            export KHUTWA_LABEL="خطوة لينا"
+            org=app.khutwa.lina.v05
+            export KHUTWA_LABEL="خطوة لينا 0.5"
           fi
           echo "STUDIO_PACKAGE=$org.studio" >> "$GITHUB_ENV"
           flutter create --no-pub --platforms android --org "$org" --project-name studio build/studio
@@ -83,7 +83,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.4-Screens
+          name: Khutwa-Studio-0.5-Screens
           path: build/studio/evidence/*.png
           if-no-files-found: warn
       - name: Build optimized native Flutter Android preview
@@ -97,9 +97,9 @@ jobs:
           "$(dirname "$tool")/aapt" dump badging "$apk" > "$RUNNER_TEMP/khutwa-manifest.txt"
           grep -F "package: name='$STUDIO_PACKAGE' " "$RUNNER_TEMP/khutwa-manifest.txt"
           mkdir -p output
-          cp "$apk" output/Khutwa-Studio-0.4.apk
+          cp "$apk" output/Khutwa-Studio-0.5.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.4-Preview
-          path: output/Khutwa-Studio-0.4.apk
+          name: Khutwa-Studio-0.5-Preview
+          path: output/Khutwa-Studio-0.5.apk
           if-no-files-found: error

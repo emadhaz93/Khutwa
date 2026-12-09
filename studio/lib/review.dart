@@ -1,0 +1,200 @@
+part of 'main.dart';
+
+String reviewDate(String value) {
+  final now = DateTime.now();
+  if (value.compareTo(Learning.date(now))<=0) return 'اليوم';
+  if (value == Learning.date(DateTime(now.year,now.month,now.day+1))) return 'غدًا';
+  final d = DateTime.parse(value);
+  const months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  return '${d.day} ${months[d.month-1]}';
+}
+
+class ReviewHome extends StatelessWidget {
+  const ReviewHome({super.key, required this.learning, required this.questions,
+    required this.words, required this.notebook, required this.learn, required this.guide});
+  final Learning learning;
+  final VoidCallback questions, words, notebook, learn, guide;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = learning;
+    final due = l.due().length;
+    final cards = l.wordsDue().length;
+    final total = due + cards;
+    final all = l.scheduled;
+    final today = Learning.date(DateTime.now());
+    final future = <String>[
+      for (final r in all) if (r.due.compareTo(today)>0) r.due,
+      for (final w in l.allWords) if (l.cardDate(w).compareTo(today)>0) l.cardDate(w),
+    ]..sort();
+    final next = future.isEmpty ? null : future.first;
+    final hasActivity = l.attempted>0 || l.allWords.isNotEmpty;
+    return Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+      Text('مراجعة اليوم',style:Theme.of(context).textTheme.headlineMedium),
+      const SizedBox(height:5),
+      caption('راجع ما صعب عليك قبل أن تنتقل إلى درس جديد.'),
+      const SizedBox(height:16),
+      Container(padding:const EdgeInsets.all(18),
+        decoration:BoxDecoration(borderRadius:BorderRadius.circular(22),
+          gradient:const LinearGradient(colors:[navy,Color(0xff006553)],
+            begin:Alignment.topRight,end:Alignment.bottomLeft)),
+        child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          Row(children:[
+            Icon(total==0?Icons.check_circle_outline_rounded:Icons.history_rounded,color:gold,size:31),
+            const SizedBox(width:9),
+            Expanded(child:Text(total==0?(hasActivity?'أنهيت مراجعة اليوم':'ابدأ أول درس'):
+                'جاهز للمراجعة',style:const TextStyle(fontWeight:FontWeight.bold,fontSize:20,color:Colors.white))),
+          ]),
+          const SizedBox(height:13),
+          if(total>0)
+            Row(children:[
+              Expanded(child:metric(due,'أسئلة سابقة')),
+              const SizedBox(height:38, child:VerticalDivider(color:Colors.white30)),
+              Expanded(child:metric(cards,'بطاقات')),
+            ])
+          else Text(next == null?'عندما تخطئ في سؤال أو تحفظ عبارة، ستجدها هنا.':
+              'تعود البطاقات والأسئلة في مواعيدها. يمكنك الآن متابعة تعلّمك.',
+              style:const TextStyle(fontSize:14,height:1.6,color:Colors.white)),
+          const SizedBox(height:18),
+          FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:Colors.white,foregroundColor:teal),
+            onPressed:due>0?questions:cards>0?words:learn,icon:const Icon(Icons.play_arrow_rounded),
+            label:Text(due>0?'ابدأ المراجعة':cards>0?'راجع البطاقات':'تابع تعلّمك')),
+        ])),
+      const SizedBox(height:16),
+      tile(Icons.menu_book_rounded,'دفتر أخطائي',
+        all.isEmpty?'سيظهر هنا كل سؤال يحتاج إلى تصحيح.':'اطّلع على إجابتك والتصحيح وموعد التكرار.',
+        '${all.length}',notebook),
+      const SizedBox(height:10),
+      tile(Icons.style_outlined,'بطاقات الكلمات والعبارات',
+        cards==0?'أضف عبارة من دليل الحياة إلى مفضّلتك.':'من دروسك ومحادثاتك وعباراتك المفضلة',
+        '$cards',cards>0?words:guide),
+      if(next != null)...[
+        const SizedBox(height:20),
+        panel(Row(children:[
+          const Icon(Icons.event_available_outlined,color:teal),
+          const SizedBox(width:12),
+          Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+            Text('المراجعة التالية ${reviewDate(next)}',style:const TextStyle(fontSize:16,color:ink,fontWeight:FontWeight.w700)),
+            caption('عدد الأسئلة والبطاقات المتوقعة ${future.where((d)=>d==next).length}'),
+          ])),
+        ]),color:mint),
+      ],
+      const SizedBox(height:14),
+      caption('بعد الإجابة الصحيحة تتباعد المراجعات تدريجيًا إلى يوم، ثم 3 أيام، ثم 7، ثم 14 يومًا.'),
+    ]);
+  }
+
+  Widget metric(int n,String title)=>Column(children:[
+    Text('$n',style:const TextStyle(fontSize:29,color:Colors.white,fontWeight:FontWeight.w800,height:1.4)),
+    Text(title,style:const TextStyle(fontSize:13,color:Colors.white)),
+  ]);
+
+  Widget tile(IconData icon,String name,String text,String count,VoidCallback tap)=>
+    Material(color:Colors.white,shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(18),
+      side:const BorderSide(color:line)),child:InkWell(onTap:tap,borderRadius:BorderRadius.circular(18),
+        child:Padding(padding:const EdgeInsets.symmetric(horizontal:12,vertical:15),child:Row(children:[
+          CircleAvatar(radius:21,backgroundColor:mint,child:Icon(icon,color:teal,size:23)),
+          const SizedBox(width:10),
+          Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+            Text(name,style:const TextStyle(fontSize:16,fontWeight:FontWeight.w800,color:ink)),
+            const SizedBox(height:3),caption(text),
+          ])),
+          const SizedBox(width:6),badge(count),const Icon(Icons.chevron_left,color:teal,size:19),
+        ]))));
+}
+
+class ErrorNotebook extends StatefulWidget {
+  const ErrorNotebook({super.key,required this.l});
+  final Learning l;
+  @override State<ErrorNotebook> createState()=>_ErrorNotebookState();
+}
+
+class _ErrorNotebookState extends State<ErrorNotebook> {
+  int filter=0;
+  String query='';
+  Learning get l=>widget.l;
+
+  Future<void> retry(DueItem row) async {
+    final ref = QuestionRef(l.byId(row.unit)!,row.index);
+    await Navigator.push(context,MaterialPageRoute(builder:(_)=>ExercisePage(l:l,items:[ref])));
+    if (mounted) setState((){});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final today=Learning.date(DateTime.now());
+    final all=l.scheduled;
+    final results=all.where((r) {
+      final due = r.due.compareTo(today)<=0;
+      if ((filter==1 && !due)||(filter==2 && due)) return false;
+      final unit=l.byId(r.unit)!;
+      final ex=unit.steps[r.index];
+      return [unit.title, unit.level, ex.question,ex.answer,ex.german??'',l.lastWrong[r.key]??'']
+          .join(' ').toLowerCase().contains(query);
+    }).toList();
+    return Scaffold(appBar:AppBar(title:const Text('دفتر أخطائي')),
+      body:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),
+        child:ListView.builder(padding:const EdgeInsets.fromLTRB(16,4,16,24),
+          itemCount:results.length+1,
+          itemBuilder:(context,i) {
+            if(i==0) return Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+              if(all.isNotEmpty)...[
+                TextField(onChanged:(s)=>setState(()=>query=s.trim().toLowerCase()),
+                  decoration:InputDecoration(hintText:'ابحث بالعربية أو الألمانية',prefixIcon:const Icon(Icons.search),
+                  filled:true,fillColor:Colors.white,border:OutlineInputBorder(borderRadius:BorderRadius.circular(16)))),
+                const SizedBox(height:8),
+                Wrap(spacing:7,children:[
+                  for(final f in const [(0,'الكل'),(1,'اليوم'),(2,'لاحقًا')])
+                    ChoiceChip(label:Text(f.$2),selected:filter==f.$1,onSelected:(_)=>setState(()=>filter=f.$1)),
+                ]),
+                const SizedBox(height:12),
+              ],
+              if(results.isEmpty) panel(Column(children:[
+                const Icon(Icons.menu_book_rounded,color:teal,size:45),const SizedBox(height:14),
+                heading(all.isEmpty?'دفترك فارغ':'لا توجد أسئلة مطابقة'),
+                const SizedBox(height:8),
+                caption(all.isEmpty?'عند الإجابة بشكل غير صحيح، يظهر السؤال هنا مع الشرح.':'جرّب تغيير البحث أو موعد المراجعة.'),
+              ])),
+            ]);
+            final row=results[i-1];
+            final unit=l.byId(row.unit)!;
+            final e=unit.steps[row.index];
+            final wrong=l.lastWrong[row.key];
+            final due=row.due.compareTo(today)<=0;
+            return Padding(key:ValueKey(row.key),padding:const EdgeInsets.only(bottom:14),
+              child:panel(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+                Row(children:[badge(unit.level),const SizedBox(width:7),Expanded(child:caption(unit.title)),
+                  Text(reviewDate(row.due),style:const TextStyle(color:teal,fontWeight:FontWeight.w700,fontSize:13))]),
+                const SizedBox(height:14),heading(e.question),
+                if(e.german!=null)Row(children:[
+                  Expanded(child:german(e.german!,size:17)),
+                  IconButton(tooltip:'استمع',onPressed:()=>speak(context,e.german!),icon:const Icon(Icons.volume_up_rounded,color:teal)),
+                ]),
+                const SizedBox(height:10),
+                if(wrong!=null)answer('آخر إجابة خاطئة',wrong,const Color(0xff98451f),const Color(0xfffff1e8)),
+                answer('الإجابة الصحيحة',e.answer,teal,mint),
+                const SizedBox(height:6),Text(e.why,style:const TextStyle(fontSize:14,height:1.6)),
+                if(due)...[
+                  const SizedBox(height:15),
+                  fullButton('أعد المحاولة',()=>retry(row),icon:Icons.refresh_rounded),
+                ]else ...[
+                  const Divider(height:24),
+                  Row(children:[const Icon(Icons.event_available_outlined,color:teal,size:20),const SizedBox(width:8),
+                    Expanded(child:caption('المراجعة التالية ${reviewDate(row.due)}'))]),
+                ],
+              ])));
+          })))));
+  }
+
+  Widget answer(String label,String value,Color color,Color bg) {
+    final latin=RegExp(r'^[^a-zA-Zء-ي]*[a-zA-ZÄÖÜäöüß]').hasMatch(value);
+    return Padding(padding:const EdgeInsets.only(bottom:8),child:DecoratedBox(
+      decoration:BoxDecoration(color:bg,borderRadius:BorderRadius.circular(13)),
+      child:Padding(padding:const EdgeInsets.symmetric(horizontal:12,vertical:9),
+        child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          Text(label,style:TextStyle(color:color,fontWeight:FontWeight.w600,fontSize:12)),
+          Text(value,textDirection:latin?TextDirection.ltr:TextDirection.rtl,
+            style:TextStyle(color:ink,fontFamily:latin?'NotoSans':'NotoSansArabic',fontSize:16,fontWeight:FontWeight.w700)),
+        ]))));
+  }
+}

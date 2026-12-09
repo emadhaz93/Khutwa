@@ -7,6 +7,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 import 'learning.dart';
 part 'practice.dart';
+part 'review.dart';
 part 'library.dart';
 part 'listening.dart';
 part 'reference_art.dart';
@@ -68,6 +69,9 @@ class _ShellState extends State<Shell>{
     await Navigator.push(context,MaterialPageRoute(builder:(_)=>BriefPage(l:l,unit:unit)));
     if(mounted)setState((){});
   }
+  void resume(Unit unit) => openExtra(ExercisePage(
+    l:l, unit:unit, items:List.generate(unit.steps.length,(i)=>QuestionRef(unit,i)),
+  ));
   Future<void> review()async{
     final items=l.due().map((e)=>QuestionRef(l.byId(e.unit)!,e.index)).toList();
     if(items.isEmpty)return;
@@ -99,6 +103,7 @@ class _ShellState extends State<Shell>{
     final goalMet = l.today >= l.goal;
     final draft = l.draft(u);
     final due = l.due().length + l.wordsDue().length;
+    final pending = l.activeChallenge(l.challengeKey());
     return [
       Row(children: [
         brandLogo(size: 42), const SizedBox(width: 10),
@@ -137,7 +142,7 @@ class _ShellState extends State<Shell>{
               caption(draft == null ? u.goal : 'التمرين ${(draft["at"] as int) + 1} من ${u.steps.length}'),
               const SizedBox(height: 12),
               fullButton(draft != null ? 'تابع من حيث توقفت' : l.completed.containsKey(u.id) ? 'أعد التدريب' : 'ابدأ التعلم',
-                () => open(u), icon: Icons.arrow_back_rounded),
+                () => draft != null ? resume(u) : open(u), icon: Icons.arrow_forward_rounded),
             ])),
         ])),
       const SizedBox(height: 14),
@@ -149,7 +154,7 @@ class _ShellState extends State<Shell>{
         Expanded(child: shortcut(Icons.forum_rounded, 'محادثة', mint, teal,
           () => openScenario(scenarioFor(u) ?? scenarios.first))),
         const SizedBox(width: 8),
-        Expanded(child: shortcut(Icons.bolt_rounded, 'تحدي اليوم', const Color(0xffffedcd), const Color(0xff9b610c),
+        Expanded(child: shortcut(Icons.bolt_rounded, pending==null?'تحدي اليوم':'تابع التحدّي', const Color(0xffffedcd), const Color(0xff9b610c),
           () => openExtra(DailyHub(l: l)), done: l.challenges.containsKey(l.challengeKey()))),
         const SizedBox(width: 8),
         Expanded(child: shortcut(Icons.map_rounded, 'دليل الحياة', const Color(0xffe1eaf8), const Color(0xff375e93),
@@ -159,7 +164,7 @@ class _ShellState extends State<Shell>{
         const SizedBox(height: 16),
         ListTile(tileColor: mint, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           leading: const Icon(Icons.refresh, color: teal), title: const Text('مراجعة اليوم'),
-          subtitle: Text('${l.due().length} تمارين · ${l.wordsDue().length} مفردات'),
+          subtitle: Text('${l.due().length} تمارين · ${l.wordsDue().length} بطاقات'),
           trailing: const Icon(Icons.chevron_left), onTap: () => setState(() => tab = 2)),
       ],
       const SizedBox(height: 14),
@@ -229,7 +234,12 @@ class _ShellState extends State<Shell>{
     ...scenarios.map((scene)=>Padding(padding:const EdgeInsets.only(bottom:10),child:InkWell(onTap:()=>openScenario(scene),borderRadius:BorderRadius.circular(20),child:panel(Row(children:[SizedBox(width:72,child:sceneArt(scene,height:76,thumbnail:true)),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(scene.title),caption('${scene.level} · ${scene.turns.length} أدوار'),if(l.dialogueDrafts.containsKey(scene.id))const Text('تابع المحادثة',style:TextStyle(color:teal,fontWeight:FontWeight.bold))else if(l.conversations.containsKey(scene.id))Text('أفضل نتيجة: ${l.conversations[scene.id]} / ${scene.turns.length}',style:const TextStyle(color:teal,fontSize:12,fontWeight:FontWeight.bold))else const Text('ابدأ التدريب',style:TextStyle(color:teal,fontSize:12,fontWeight:FontWeight.bold))])),const Icon(Icons.chevron_left,color:teal)]),padding:const EdgeInsets.all(11))))),
     caption('محادثات موجّهة للتدريب، وليست مدرّبًا حرًا بالذكاء الاصطناعي.')
   ];
-  List<Widget> reviews(){final due=l.due();return [title('مراجعتك الذكية','كل خطأ فرصة للتعلم.'),const SizedBox(height:15),panel(Column(children:[const CircleAvatar(radius:34,backgroundColor:mint,child:Icon(Icons.refresh_rounded,size:40,color:teal)),const SizedBox(height:10),heading(due.isEmpty?'أنت على المسار الصحيح':'${due.length} سؤالًا جاهزًا للمراجعة'),const SizedBox(height:6),caption(due.isEmpty?'ستظهر أخطاؤك هنا بعد ممارسة الدروس.':'تتباعد مواعيد التكرار عند الإجابة الصحيحة.'),const SizedBox(height:15),fullButton(due.isEmpty?'تعلّم درسًا جديدًا':'ابدأ المراجعة',due.isEmpty?()=>open(l.next):review)])),const SizedBox(height:14),panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.style_rounded,color:teal)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('بطاقات المفردات'),caption('${l.wordsDue().length} كلمات للمراجعة')]))]),const SizedBox(height:12),fullButton('راجع الكلمات',l.wordsDue().isEmpty?null:openWords)])),const SizedBox(height:14),heading('تمارين تحتاج انتباهك'),const SizedBox(height:8),...due.take(25).map((r)=>Padding(padding:const EdgeInsets.only(bottom:8),child:panel(Row(children:[const Icon(Icons.auto_stories,color:teal),const SizedBox(width:10),Expanded(child:Text(l.byId(r.unit)!.steps[r.index].question))]))))];}
+  List<Widget> reviews()=>[
+    ReviewHome(learning:l, questions:review, words:openWords,
+      notebook:()=>openExtra(ErrorNotebook(l:l)),
+      learn:()=>l.draft(l.next)==null?open(l.next):resume(l.next),
+      guide:()=>openExtra(LifeGuide(l:l))),
+  ];
   List<Widget> profile(){
     final all=l.forLevel(l.level),done=all.where((u)=>l.completed.containsKey(u.id)).length,points=l.completed.values.fold<int>(0,(n,v)=>n+v*10)+l.conversations.values.fold<int>(0,(n,v)=>n+v*5);
     final weekly=List.generate(7,(i){final now=DateTime.now(),d=DateTime(now.year,now.month,now.day+i-6),n=l.lessonsOn(d);return Expanded(child:Column(children:[caption(['','ن','ث','ر','خ','ج','س','ح'][d.weekday]),const SizedBox(height:5),CircleAvatar(radius:14,backgroundColor:n>0?teal:line,child:Text(n>0?'$n':'–',style:TextStyle(color:n>0?Colors.white:muted,fontSize:11)))]));});
@@ -281,8 +291,9 @@ class _ExercisePageState extends State<ExercisePage>{
   bool get ready=>e.kind=='order'?order.length==e.options.length:answer.trim().isNotEmpty;
   @override void initState(){
     super.initState();
-    final u=widget.unit,d=widget.unit==null?null:widget.l.draft(widget.unit!);
-    if(u==null||d==null)return;
+    final u=widget.unit, key=widget.challengeKey;
+    final d = u!=null ? widget.l.draft(u) : key==null ? null : widget.l.activeChallenge(key);
+    if(d==null)return;
     at=d['at'] as int;score=d['score'] as int;checked=d['checked'] as bool;
     journal.addAll((d['journal'] as List).map((v)=>Map<String,String>.from(v)));
     if(checked){
@@ -297,16 +308,44 @@ class _ExercisePageState extends State<ExercisePage>{
       }else{selected=saved;}
     }
   }
-  void checkpoint(){
-    final u=widget.unit;if(u==null)return;
-    widget.l.drafts.remove(u.id);
-    widget.l.drafts[u.id]={'at':at,'score':score,'checked':checked,'order':List<int>.of(order),'journal':journal.map((v)=>Map<String,String>.of(v)).toList()};
+  void checkpoint() {
+    final state = <String,dynamic>{
+      'at':at,'score':score,'checked':checked,'order':List<int>.of(order),
+      'journal':journal.map((v)=>Map<String,String>.of(v)).toList(),
+    };
+    final u=widget.unit, key=widget.challengeKey;
+    if (u!=null) {
+      widget.l.drafts.remove(u.id);
+      widget.l.drafts[u.id] = state;
+    } else if (key!=null && !widget.l.challenges.containsKey(key)) {
+      widget.l.challengeDrafts[key] = {
+        ...state,
+        'refs':[for(final r in widget.items) {'unit':r.unit.id,'index':r.index}],
+      };
+    }
   }
   @override void dispose(){controller.dispose();super.dispose();}
-  Future<void> persist()async{try{await widget.l.save();}catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذر حفظ التقدم.')));}}
+  bool saveFailed=false;
+  Future<void> persist() async {
+    try {
+      await widget.l.save();
+      saveFailed=false;
+    } catch (_) {
+      saveFailed=true;
+      if(mounted) ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content:Text('تعذّر حفظ التقدّم على الجهاز. حاول مرة أخرى.')));
+    }
+  }
+  Future<void> retrySave() async {
+    if (saving) return;
+    setState(()=>saving=true);
+    await persist();
+    if(mounted) setState(()=>saving=false);
+  }
   Future<void> check() async{
     if(saving||checked||!ready)return;
-    setState((){right=e.accepts(answer);checked=true;saving=true;if(right)score++;journal.add({'answer':answer,'expected':e.answer,'why':e.why,'right':right?'yes':'no'});widget.l.record(ref.unit,ref.index,right);checkpoint();});if(right){HapticFeedback.lightImpact();}await persist();if(mounted)setState(()=>saving=false);
+    FocusScope.of(context).unfocus();
+    setState((){right=e.accepts(answer);checked=true;saving=true;if(right)score++;journal.add({'answer':answer,'expected':e.answer,'why':e.why,'right':right?'yes':'no'});widget.l.record(ref.unit,ref.index,right,answer:answer);checkpoint();});if(right){HapticFeedback.lightImpact();}await persist();if(mounted)setState(()=>saving=false);
   }
   Future<void> next()async{
     if(!checked||saving)return;
@@ -328,5 +367,12 @@ class _ExercisePageState extends State<ExercisePage>{
     ]),bottomNavigationBar:SafeArea(child:Padding(padding:const EdgeInsets.all(16),child:fullButton(checked?'متابعة':'تحقق من الإجابة',saving?null:checked?next:ready?check:null))));
   }
   Widget option(String o){final yes=o==e.answer,chosen=selected==o;final Color bg=checked&&yes?mint:checked&&chosen?const Color(0xffffe9dc):chosen?mint:Colors.white;return InkWell(onTap:checked?null:()=>setState(()=>selected=o),borderRadius:BorderRadius.circular(16),child:Container(padding:const EdgeInsets.symmetric(vertical:15,horizontal:13),decoration:BoxDecoration(color:bg,borderRadius:BorderRadius.circular(16),border:Border.all(color:chosen||checked&&yes?teal:line,width:chosen?1.8:1)),child:Row(children:[Icon(chosen?Icons.radio_button_checked:Icons.radio_button_unchecked,color:chosen?teal:muted,size:21),const SizedBox(width:10),Expanded(child:Text(o,style:const TextStyle(fontSize:16,fontWeight:FontWeight.w600)))])));}
-  Widget result(){final passed=widget.unit==null||score>=widget.unit!.threshold;return Scaffold(body:SafeArea(child:ListView(padding:const EdgeInsets.all(22),children:[const SizedBox(height:24),CircleAvatar(radius:55,backgroundColor:passed?mint:gold,child:Icon(passed?Icons.emoji_events_rounded:Icons.refresh_rounded,color:teal,size:55)),const SizedBox(height:18),Text(passed?'خطوة رائعة!':'حاول مجددًا',textAlign:TextAlign.center,style:Theme.of(context).textTheme.headlineMedium),const SizedBox(height:12),panel(Column(children:[Text('$score / ${widget.items.length}',textDirection:TextDirection.ltr,style:const TextStyle(fontSize:38,fontWeight:FontWeight.w800,color:teal)),progress(score/widget.items.length),const SizedBox(height:9),caption(widget.challengeKey!=null?'تم تسجيل نتيجتك في تحدي اليوم.':widget.unit==null?'تم تحديث مواعيد المراجعة.':passed?'تم حفظ إكمال الدرس.':'أخطاؤك محفوظة للمراجعة.') ])),const SizedBox(height:18),heading('دفتر الجلسة'),const SizedBox(height:8),...journal.map((j)=>Padding(padding:const EdgeInsets.only(bottom:8),child:panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(j['expected']!,style:const TextStyle(fontWeight:FontWeight.bold)),caption(j['why']!),if(j['right']=='no')caption('إجابتك: ${j['answer']}')]),color:j['right']=='yes'?mint:const Color(0xffffeee4)))),const SizedBox(height:16),fullButton('العودة إلى المسار',()=>Navigator.pop(context))])));}
+  Widget result(){
+    final passed=widget.unit==null?score==widget.items.length:score>=widget.unit!.threshold;
+    final title=widget.challengeKey!=null?'نتيجة التحدّي':passed?'خطوة رائعة!':widget.unit==null?'انتهت المراجعة':'حاول مجددًا';
+    final returnText=widget.challengeKey!=null?'العودة إلى التحدّي':widget.unit==null?'العودة للمراجعة':'العودة إلى المسار';
+    return Scaffold(body:SafeArea(child:ListView(padding:const EdgeInsets.all(22),children:[const SizedBox(height:24),CircleAvatar(radius:55,backgroundColor:passed?mint:gold,child:Icon(passed?Icons.emoji_events_rounded:Icons.refresh_rounded,color:teal,size:55)),const SizedBox(height:18),Text(title,textAlign:TextAlign.center,style:Theme.of(context).textTheme.headlineMedium),const SizedBox(height:12),panel(Column(children:[Text('$score / ${widget.items.length}',textDirection:TextDirection.ltr,style:const TextStyle(fontSize:38,fontWeight:FontWeight.w800,color:teal)),progress(score/widget.items.length),const SizedBox(height:9),caption(saveFailed?'لم تُحفظ النتيجة على الجهاز.':widget.challengeKey!=null?'تم تسجيل نتيجتك في تحدي اليوم.':widget.unit==null?'تم تحديث مواعيد المراجعة.':passed?'تم حفظ إكمال الدرس.':'أخطاؤك محفوظة للمراجعة.') ])),const SizedBox(height:18),if(saveFailed)...[
+      fullButton('أعد محاولة الحفظ',saving?null:retrySave),
+      const SizedBox(height:14),
+    ],heading('دفتر الجلسة'),const SizedBox(height:8),...journal.map((j)=>Padding(padding:const EdgeInsets.only(bottom:8),child:panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(j['expected']!,style:const TextStyle(fontWeight:FontWeight.bold)),caption(j['why']!),if(j['right']=='no')caption('إجابتك: ${j['answer']}')]),color:j['right']=='yes'?mint:const Color(0xffffeee4)))),const SizedBox(height:16),fullButton(returnText,()=>Navigator.pop(context))])));}
 }

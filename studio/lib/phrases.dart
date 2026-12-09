@@ -1,0 +1,16 @@
+part of 'learning.dart';
+
+class PhraseGroup {
+  const PhraseGroup(this.id,this.name,this.phrases);
+  final String id,name;final List<List<String>> phrases;
+}
+const phraseGroups=<PhraseGroup>[
+  PhraseGroup('first','التعارف',[['Guten Tag, ich heiße …','مرحبًا، اسمي …'],['Ich komme aus Jordanien.','أنا من الأردن.'],['Ich lerne Deutsch.','أنا أتعلم الألمانية.'],['Können Sie bitte langsamer sprechen?','هل يمكنك التحدث ببطء أكثر؟'],['Ich habe das nicht verstanden.','لم أفهم ذلك.'],['Können Sie das bitte wiederholen?','هل يمكنك تكرار ذلك من فضلك؟']]),
+  PhraseGroup('travel','المواصلات',[['Wo ist der nächste Bahnhof?','أين أقرب محطة قطار؟'],['Eine Fahrkarte nach Berlin, bitte.','تذكرة إلى برلين من فضلك.'],['Von welchem Gleis fährt der Zug ab?','من أي رصيف يغادر القطار؟'],['Muss ich umsteigen?','هل يجب أن أبدّل القطار؟'],['Wann kommt der nächste Bus?','متى تصل الحافلة التالية؟'],['Ist dieser Platz frei?','هل هذا المقعد شاغر؟']]),
+  PhraseGroup('shop','التسوق',[['Wie viel kostet das?','كم سعر هذا؟'],['Kann ich mit Karte bezahlen?','هل يمكنني الدفع بالبطاقة؟'],['Haben Sie das in einer anderen Größe?','هل لديكم هذا بمقاس آخر؟'],['Kann ich das anprobieren?','هل يمكنني تجربته؟'],['Ich suche Brot und Milch.','أبحث عن الخبز والحليب.'],['Kann ich bitte den Kassenbon haben?','هل يمكنني الحصول على الإيصال؟']]),
+  PhraseGroup('housing','السكن',[['Ich suche eine Wohnung.','أبحث عن شقة.'],['Wie hoch ist die Warmmiete?','كم الإيجار شامل التكاليف الإضافية؟'],['Sind Strom und Internet inbegriffen?','هل الكهرباء والإنترنت مشمولان؟'],['Wie hoch ist die Kaution?','كم مبلغ التأمين؟'],['Wann kann ich die Wohnung besichtigen?','متى يمكنني معاينة الشقة؟'],['Ab wann ist die Wohnung frei?','من أي تاريخ تتوفر الشقة؟']]),
+  PhraseGroup('work','العمل والدراسة',[['Ich möchte mich bewerben.','أرغب في التقدم بطلب.'],['Ich habe Erfahrung in diesem Bereich.','لدي خبرة في هذا المجال.'],['Welche Unterlagen brauchen Sie?','ما الوثائق التي تحتاجونها؟'],['Wann beginnt der Kurs?','متى تبدأ الدورة؟'],['Ich möchte einen Termin vereinbaren.','أرغب في حجز موعد.'],['Können Sie mir das schriftlich geben?','هل يمكنك إعطائي ذلك كتابيًا؟']]),
+  PhraseGroup('doctor','الصحة',[['Ich brauche einen Arzt.','أحتاج إلى طبيب.'],['Ich habe seit gestern Fieber.','لدي حمى منذ الأمس.'],['Ich habe hier Schmerzen.','لدي ألم هنا.'],['Ich bin gegen Penicillin allergisch.','لدي حساسية من البنسلين.'],['Ich nehme diese Medikamente.','أتناول هذه الأدوية.'],['Bitte rufen Sie einen Krankenwagen.','اتصلوا بالإسعاف من فضلكم.']]),
+  PhraseGroup('office','المواعيد والدوائر',[['Ich habe einen Termin um zehn Uhr.','لدي موعد الساعة العاشرة.'],['Wo muss ich dieses Formular abgeben?','أين يجب أن أسلّم هذا النموذج؟'],['Ich brauche Hilfe beim Ausfüllen.','أحتاج مساعدة في تعبئة النموذج.'],['Welche Dokumente fehlen noch?','ما الوثائق التي لا تزال ناقصة؟'],['Kann ich einen neuen Termin bekommen?','هل يمكنني الحصول على موعد جديد؟'],['Vielen Dank für Ihre Hilfe.','شكرًا جزيلًا على مساعدتك.']]),
+  PhraseGroup('food','المطعم',[['Ich hätte gern die Speisekarte.','أود قائمة الطعام.'],['Ich esse kein Schweinefleisch.','لا آكل لحم الخنزير.'],['Ist das vegetarisch?','هل هذا نباتي؟'],['Ein Glas Wasser, bitte.','كأس ماء من فضلك.'],['Die Rechnung, bitte.','الحساب من فضلك.'],['Kann ich das zum Mitnehmen haben?','هل يمكنني أخذه معي؟']])
+];

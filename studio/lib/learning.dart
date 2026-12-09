@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+part 'phrases.dart';
+
 class Exercise {
   Exercise(Map<String,dynamic> m): kind=m['kind'],question=m['q'],german=m['de'],answer=m['answer'],why=m['why'],options=List<String>.from(m['opts']??[]);
   final String kind,question,answer,why;
@@ -45,6 +47,23 @@ class Learning {
       drafts.addAll((raw['drafts'] as Map? ?? {}).map((k,v)=>MapEntry(k.toString(),Map<String,dynamic>.from(v))));
       challenges.addAll(Map<String,int>.from(raw['challenges']??{}));
       favorites.addAll(List<String>.from(raw['favorites']??[]));
+      // A damaged optional session must never erase an otherwise valid profile.
+      final pending = raw['challengeDrafts'];
+      if (pending is Map) {
+        for (final entry in pending.entries) {
+          if (entry.key is String && entry.value is Map<String, dynamic>) {
+            challengeDrafts[entry.key as String] = entry.value as Map<String, dynamic>;
+          }
+        }
+      }
+      final wrong = raw['lastWrong'];
+      if (wrong is Map) {
+        for (final entry in wrong.entries) {
+          if (entry.key is String && entry.value is String && reviews.containsKey(entry.key)) {
+            lastWrong[entry.key as String] = entry.value as String;
+          }
+        }
+      }
       final inProgress = raw['dialogueDrafts'];
       if (inProgress is Map) {
         for (final entry in inProgress.entries) {
@@ -66,7 +85,7 @@ class Learning {
       name=raw['name'] as String? ?? '';level=levels.contains(raw['level'])?raw['level']:'A1';
       goal=(raw['goal'] is int && [1,2,3].contains(raw['goal']))?raw['goal']:1;
       started=raw['started']==true;attempted=raw['attempted'] as int? ?? 0;correct=raw['correct'] as int? ?? 0;
-    }catch(_){completed.clear();days.clear();reviews.clear();dialogueDrafts.clear();replyCards.clear();conversations.clear();cards.clear();drafts.clear();challenges.clear();favorites.clear();}
+    }catch(_){challengeDrafts.clear();lastWrong.clear();completed.clear();days.clear();reviews.clear();dialogueDrafts.clear();replyCards.clear();conversations.clear();cards.clear();drafts.clear();challenges.clear();favorites.clear();}
   }
   static const levels=['A1','A2','B1','B2','C1','C2'];
   final List<Unit> units;
@@ -81,6 +100,8 @@ class Learning {
   final cards=<String,Map<String,dynamic>>{};
   final drafts=<String,Map<String,dynamic>>{};
   final challenges=<String,int>{};
+  final challengeDrafts = <String,Map<String,dynamic>>{};
+  final lastWrong = <String,String>{};
   final favorites=<String>{};
   String name='',level='A1';
   int goal=1,attempted=0,correct=0;
@@ -110,14 +131,65 @@ class Learning {
 
   int get today => lessonsOn(DateTime.now());
   int get streak {var d=DateTime.now();if(!days.containsKey(date(d)))d=DateTime(d.year,d.month,d.day-1);var n=0;while((days[date(d)]?.isNotEmpty??false)&&n<3650){n++;d=DateTime(d.year,d.month,d.day-1);}return n;}
-  List<DueItem> due([DateTime? now]) {final today=date(now??DateTime.now());return reviews.values.where((r)=>r.due.compareTo(today)<=0&&(byId(r.unit)?.steps.length??0)>r.index&&r.index>=0).toList()..sort((a,b)=>a.due.compareTo(b.due));}
-  Future<void> save() async {final success=await prefs.setString('studio.learning.v1',jsonEncode({'completed':completed,'days':days.map((k,v)=>MapEntry(k,v.toList())),'reviews':reviews.map((k,v)=>MapEntry(k,v.toJson())),'conversations':conversations,'dialogueDrafts':dialogueDrafts,'replyCards':replyCards,'cards':cards,'drafts':drafts,'challenges':challenges,'favorites':favorites.toList(),'name':name,'level':level,'goal':goal,'started':started,'attempted':attempted,'correct':correct}));if(!success)throw StateError('Could not save progress');}
-  void record(Unit u,int index,bool right,{DateTime? now}) {attempted++;if(right)correct++;final key='${u.id}:$index';final old=reviews[key];final d=now??DateTime.now();if(!right){reviews[key]=DueItem(u.id,index,0,date(d));}else if(old!=null){final stage=math.min(4,old.stage+1);reviews[key]=DueItem(u.id,index,stage,date(DateTime(d.year,d.month,d.day+[0,1,3,7,14][stage])));}}
+  List<DueItem> get scheduled {
+    final valid = reviews.values.where((r) =>
+      r.index >= 0 && r.index < (byId(r.unit)?.steps.length ?? 0) &&
+      r.stage >= 0 && r.stage <= 4 && DateTime.tryParse(r.due) != null).toList();
+    valid.sort((a,b) {
+      final day = a.due.compareTo(b.due);
+      return day != 0 ? day : a.key.compareTo(b.key);
+    });
+    return valid;
+  }
+
+  List<DueItem> due([DateTime? now]) {
+    final today = date(now ?? DateTime.now());
+    return scheduled.where((r) => r.due.compareTo(today) <= 0).toList();
+  }
+  Future<void> save() async {final success=await prefs.setString('studio.learning.v1',jsonEncode({'completed':completed,'days':days.map((k,v)=>MapEntry(k,v.toList())),'reviews':reviews.map((k,v)=>MapEntry(k,v.toJson())),'conversations':conversations,'dialogueDrafts':dialogueDrafts,'replyCards':replyCards,'cards':cards,'drafts':drafts,'challenges':challenges,'challengeDrafts':challengeDrafts,'lastWrong':lastWrong,'favorites':favorites.toList(),'name':name,'level':level,'goal':goal,'started':started,'attempted':attempted,'correct':correct}));if(!success)throw StateError('Could not save progress');}
+  void record(Unit u, int index, bool right, {DateTime? now, String? answer}) {
+    attempted++;
+    if (right) correct++;
+    final key = '${u.id}:$index';
+    final old = reviews[key];
+    final d = now ?? DateTime.now();
+    if (!right) {
+      reviews[key] = DueItem(u.id,index,0,date(d));
+      if (answer != null && answer.trim().isNotEmpty) {
+        lastWrong[key] = String.fromCharCodes(answer.trim().runes.take(180));
+      } else {
+        lastWrong.remove(key);
+      }
+    } else if (old != null) {
+      final stage = math.min(4, math.max(0,old.stage) + 1);
+      final next = DateTime(d.year,d.month,d.day + [0,1,3,7,14][stage]);
+      reviews[key] = DueItem(u.id,index,stage,date(next));
+    }
+  }
+
+  List<WordCard> get allWords {
+    final lessonWords = units.where((u)=>completed.containsKey(u.id))
+        .expand((u)=>List.generate(u.words.length,(i)=>WordCard('${u.id}:$i',u.words[i][0],u.words[i][1])));
+    final replies = replyCards.entries.map((r)=>WordCard(r.key,r.value[0],r.value[1]));
+    final guide = <WordCard>[];
+    for (final group in phraseGroups) {
+      for (final p in group.phrases.asMap().entries) {
+        final id = '${group.id}:${p.key}';
+        if (favorites.contains(id)) {
+          guide.add(WordCard('guide:$id', p.value.first, p.value.last));
+        }
+      }
+    }
+    return [...replies, ...guide, ...lessonWords];
+  }
+
+  String cardDate(WordCard word) {
+    final due = cards[word.id]?['due'];
+    return due is String && DateTime.tryParse(due) != null ? due : '';
+  }
   List<WordCard> wordsDue([DateTime? now]){
     final today=date(now??DateTime.now());
-    final lessonWords = units.where((u)=>completed.containsKey(u.id)).expand((u)=>List.generate(u.words.length,(i)=>WordCard('${u.id}:$i',u.words[i][0],u.words[i][1])));
-    final replies = replyCards.entries.map((r)=>WordCard(r.key,r.value[0],r.value[1]));
-    return replies.followedBy(lessonWords).where((w)=>(cards[w.id]?['due'] as String? ?? '').compareTo(today)<=0).toList();
+    return allWords.where((w)=>cardDate(w).compareTo(today)<=0).toList();
   }
   void rate(WordCard word,bool known,{DateTime? now}){
     final stage=known?math.min(4,(cards[word.id]?['stage'] as int? ?? 0)+1):0;
@@ -125,17 +197,76 @@ class Learning {
     cards[word.id]={'stage':stage,'due':date(DateTime(d.year,d.month,d.day+[0,1,3,7,14][stage]))};
   }
   void finishConversation(String id,int score){conversations[id]=math.max(conversations[id]??0,score);}
-  Map<String,dynamic>? draft(Unit u){
-    final d=drafts[u.id];if(d==null)return null;
+  Map<String,dynamic>? draft(Unit u) =>
+      _validated(drafts[u.id], u.steps, requireMatch:false);
+
+  Map<String,dynamic>? _validated(Map<String,dynamic>? d, List<Exercise> steps,
+      {bool requireMatch=true}) {
+    if (d==null) return null;
     final at=d['at'],score=d['score'],checked=d['checked'];
-    if(at is! int||at<0||at>=u.steps.length||score is! int||checked is! bool||score<0||score>at+(checked?1:0))return null;
-    final j=d['journal'];if(j is! List||j.length!=at+(checked?1:0))return null;
+    if(at is! int||at<0||at>=steps.length||score is! int||checked is! bool||score<0||score>at+(checked?1:0))return null;
+    final j=d['journal'];
+    if(j is! List||j.length!=at+(checked?1:0))return null;
     if(j.any((v)=>v is! Map||['answer','expected','why','right'].any((k)=>v[k] is! String)))return null;
     if(j.where((v)=>v['right']=='yes').length!=score)return null;
+    if (requireMatch) {
+      for (int i=0; i<j.length; i++) {
+        final step=steps[i],row=j[i] as Map;
+        if (row['expected']!=step.answer || row['right']!=(step.accepts(row['answer'] as String)?'yes':'no')) {
+          return null;
+        }
+      }
+    }
     return d;
   }
+
+  // Store the chosen questions as well as the answers. Solving a due item
+  // changes the priority queue and must not change an unfinished challenge.
+  List<DueItem>? pinnedQuestions(String key) {
+    if (challenges.containsKey(key)) return null;
+    final draft = challengeDrafts[key];
+    final refs = draft?['refs'];
+    if (refs is! List || refs.length != 5) return null;
+    final band = key.split(':').last;
+    final items = <DueItem>[];
+    final steps = <Exercise>[];
+    final seen = <String>{};
+    for (final ref in refs) {
+      if (ref is! Map || ref['unit'] is! String || ref['index'] is! int) return null;
+      final unit = byId(ref['unit'] as String);
+      final index = ref['index'] as int;
+      if (unit == null || unit.level != band || index < 0 || index >= unit.steps.length) return null;
+      final item = DueItem(unit.id,index,0,key.split(':').first);
+      if (!seen.add(item.key)) return null;
+      items.add(item);
+      steps.add(unit.steps[index]);
+    }
+    return _validated(draft,steps)==null ? null : items;
+  }
+
+  Map<String,dynamic>? activeChallenge(String key) =>
+      pinnedQuestions(key) == null ? null : challengeDrafts[key];
+
+  List<DueItem> startChallenge([DateTime? now]) {
+    final day = now ?? DateTime.now();
+    final key = challengeKey(day);
+    challengeDrafts.removeWhere((k,_) => !k.startsWith('${date(day)}:'));
+    if (challenges.containsKey(key)) return [];
+    final resumed = pinnedQuestions(key);
+    if (resumed != null) return resumed;
+    final items = dailyChallenge(day);
+    if (items.length != 5) return [];
+    challengeDrafts[key] = {
+      'at':0, 'checked':false, 'score':0, 'journal':[], 'order':[],
+      'refs':[for (final item in items) {'unit':item.unit,'index':item.index}],
+    };
+    return items;
+  }
+
   String challengeKey([DateTime? now])=>'${date(now??DateTime.now())}:$level';
   List<DueItem> dailyChallenge([DateTime? now]){
+    final pinned = pinnedQuestions(challengeKey(now));
+    if (pinned != null) return pinned;
     final d=date(now??DateTime.now());
     final pool=forLevel(level).expand((u)=>List.generate(u.steps.length,(i)=>DueItem(u.id,i,0,d))).toList();
     if(pool.isEmpty)return [];
@@ -148,7 +279,7 @@ class Learning {
   }
   bool finishChallenge(String key,int score){
     if(challenges.containsKey(key)||score<0||score>5)return false;
-    challenges[key]=score;return true;
+    challenges[key]=score;challengeDrafts.remove(key);return true;
   }
   bool finish(Unit u,int score,{DateTime? now}){if(score<u.threshold)return false;completed[u.id]=math.max(completed[u.id]??0,score);(days[date(now??DateTime.now())]??=<String>{}).add(u.id);return true;}
 }
