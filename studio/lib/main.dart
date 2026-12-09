@@ -27,13 +27,13 @@ class KhutwaApp extends StatelessWidget{
     title:'خطوة',debugShowCheckedModeBanner:false,locale:const Locale('ar'),
     supportedLocales:const [Locale('ar'),Locale('en')],
     localizationsDelegates:GlobalMaterialLocalizations.delegates,
-    theme:ThemeData(useMaterial3:true,colorScheme:ColorScheme.fromSeed(seedColor:teal,surface:cream),scaffoldBackgroundColor:cream,fontFamily:'NotoSansArabic',
+    theme:ThemeData(useMaterial3:true,colorScheme:ColorScheme.fromSeed(seedColor:teal,surface:cream),scaffoldBackgroundColor:cream,fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans'],
       textTheme:const TextTheme(headlineMedium:TextStyle(fontSize:27,fontWeight:FontWeight.w800,color:ink),titleLarge:TextStyle(fontSize:20,fontWeight:FontWeight.w700,color:ink),bodyMedium:TextStyle(fontSize:15,color:ink,height:1.5)),
-      filledButtonTheme:FilledButtonThemeData(style:FilledButton.styleFrom(backgroundColor:teal,foregroundColor:Colors.white,minimumSize:const Size.fromHeight(53),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(16)),textStyle:const TextStyle(fontWeight:FontWeight.bold,fontSize:16))),
+      filledButtonTheme:FilledButtonThemeData(style:FilledButton.styleFrom(backgroundColor:teal,foregroundColor:Colors.white,minimumSize:const Size.fromHeight(53),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(16)),textStyle:const TextStyle(fontFamily:'NotoSansArabic',fontFamilyFallback:['NotoSans'],fontWeight:FontWeight.bold,fontSize:16))),
       navigationBarTheme:NavigationBarThemeData(backgroundColor:Colors.white,indicatorColor:mint,height:70,labelTextStyle:WidgetStateProperty.all(const TextStyle(fontSize:10,fontWeight:FontWeight.w600)))),
     home:Shell(learning:learning));
 }
-Widget german(String text,{double size=18,FontWeight weight=FontWeight.w600})=>Text(text,textDirection:TextDirection.ltr,textAlign:TextAlign.left,style:TextStyle(fontFamily:'sans-serif',fontSize:size,fontWeight:weight,color:ink,height:1.45));
+Widget german(String text,{double size=18,FontWeight weight=FontWeight.w600})=>Text(text,textDirection:TextDirection.ltr,textAlign:TextAlign.left,style:TextStyle(fontFamily:'NotoSans',fontSize:size,fontWeight:weight,color:ink,height:1.45));
 Widget caption(String text)=>Text(text,style:const TextStyle(color:muted,fontSize:12,height:1.5));
 Widget heading(String text)=>Text(text,style:const TextStyle(fontSize:19,fontWeight:FontWeight.w800,color:ink));
 Widget art(Unit u,{double height=160})=>ClipRRect(borderRadius:BorderRadius.circular(18),child:Image.asset(u.image,height:height,width:double.infinity,fit:BoxFit.cover,errorBuilder:(_,__,___)=>Container(height:height,color:mint,child:const Center(child:Icon(Icons.auto_stories_rounded,color:teal,size:54)))));
