@@ -10,7 +10,7 @@ import 'package:studio/main.dart';
 
 Future<void> capture(WidgetTester tester,GlobalKey key,String name)async{
   await tester.runAsync(()async{
-    final context=key.currentContext!;
+    final context=tester.element(find.byType(Scaffold).first);
     await precacheImage(MemoryImage(logoBytes),context);
     await precacheImage(MemoryImage(berlinBytes),context);
     await precacheImage(MemoryImage(cafeBytes),context);
@@ -40,7 +40,7 @@ void main(){
     latin.addFont(rootBundle.load('assets/fonts/NotoSans-Bold.ttf'));
     await latin.load();
     final material=FontLoader('MaterialIcons');
-    material.addFont(rootBundle.load('assets/fonts/MaterialIcons-Regular.otf'));
+    material.addFont(File('assets/fonts/MaterialIcons-Regular.otf').readAsBytes().then(ByteData.sublistView));
     await material.load();
   });
   setUp(()=>SharedPreferences.setMockInitialValues({}));
