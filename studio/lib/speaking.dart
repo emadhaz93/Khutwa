@@ -86,6 +86,6 @@ class _SpeakingPageState extends State<SpeakingPage>{
         if(message.isNotEmpty)...[const SizedBox(height:12),panel(Text(message),color:const Color(0xffffeee4))],
         const SizedBox(height:16),Row(children:[Expanded(child:OutlinedButton.icon(onPressed:listening?null:()=>speak(context,phrase[0]),icon:const Icon(Icons.volume_up_outlined),label:const Text('استمع'))),const SizedBox(width:9),Expanded(child:OutlinedButton.icon(onPressed:()=>setState(()=>translation=!translation),icon:const Icon(Icons.translate),label:const Text('ترجمة')))]),
         const SizedBox(height:15),caption('التعرّف على النص يعتمد على خدمة الكلام في جهازك وقد يحتاج إلى اتصال. ليس تقييمًا علميًا لدقة النطق ولا يمنح نقاطًا للدرس.')
-      ]),bottomNavigationBar:SafeArea(child:Padding(padding:const EdgeInsets.all(16),child:fullButton(at+1==widget.phrases.length?'إنهاء التدريب':'التالي',busy?null:next,icon:Icons.arrow_back_rounded))));
+      ]),bottomNavigationBar:SafeArea(child:Padding(padding:const EdgeInsets.all(16),child:fullButton(at+1==widget.phrases.length?'إنهاء التدريب':'التالي',busy?null:next,icon:Icons.arrow_forward_rounded))));
   }
 }

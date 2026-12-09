@@ -79,9 +79,9 @@ const replyMeanings = {
 Widget sceneArt(Scenario s, {double height=100, bool thumbnail=false}) => ClipRRect(
   borderRadius: BorderRadius.circular(18),
   child: Image.asset(
-    s.id == 'order' ? cafeArt : s.id == 'intro' ? berlinArt : 'assets/art/${s.image}',
+    s.id == 'order' ? cafeArt : 'assets/art/${s.image}',
     height: height, width: double.infinity, fit: BoxFit.cover,
-    alignment: thumbnail && (s.id=='intro'||s.id=='order') ? Alignment.centerLeft : const Alignment(0,-.4),
+    alignment: thumbnail && s.id=='order' ? Alignment.centerLeft : const Alignment(0,-.4),
     excludeFromSemantics: true,
   ),
 );

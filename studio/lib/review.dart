@@ -40,9 +40,9 @@ class ReviewHome extends StatelessWidget {
             begin:Alignment.topRight,end:Alignment.bottomLeft)),
         child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           Row(children:[
-            Icon(total==0?Icons.check_circle_outline_rounded:Icons.history_rounded,color:gold,size:31),
+            Icon(!hasActivity?Icons.auto_stories_rounded:total==0?Icons.check_circle_outline_rounded:Icons.history_rounded,color:gold,size:31),
             const SizedBox(width:9),
-            Expanded(child:Text(total==0?(hasActivity?'أنهيت مراجعة اليوم':'ابدأ أول درس'):
+            Expanded(child:Text(total==0?(hasActivity?'أنهيت مراجعة اليوم':'مراجعتك تبدأ بدرس'):
                 'جاهز للمراجعة',style:const TextStyle(fontWeight:FontWeight.bold,fontSize:20,color:Colors.white))),
           ]),
           const SizedBox(height:13),
@@ -58,16 +58,16 @@ class ReviewHome extends StatelessWidget {
           const SizedBox(height:18),
           FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:Colors.white,foregroundColor:teal),
             onPressed:due>0?questions:cards>0?words:learn,icon:const Icon(Icons.play_arrow_rounded),
-            label:Text(due>0?'ابدأ المراجعة':cards>0?'راجع البطاقات':'تابع تعلّمك')),
+            label:Text(due>0?'ابدأ المراجعة':cards>0?'راجع البطاقات':hasActivity?'تابع تعلّمك':'ابدأ الدرس الأول')),
         ])),
       const SizedBox(height:16),
       tile(Icons.menu_book_rounded,'دفتر أخطائي',
-        all.isEmpty?'سيظهر هنا كل سؤال يحتاج إلى تصحيح.':'اطّلع على إجابتك والتصحيح وموعد التكرار.',
-        '${all.length}',notebook),
+        all.isEmpty?'هنا تجد السؤال والتصحيح معًا.':'اطّلع على إجابتك والتصحيح وموعد التكرار.',
+        all.isEmpty?'':'${all.length}',notebook),
       const SizedBox(height:10),
       tile(Icons.style_outlined,'بطاقات الكلمات والعبارات',
         cards==0?'أضف عبارة من دليل الحياة إلى مفضّلتك.':'من دروسك ومحادثاتك وعباراتك المفضلة',
-        '$cards',cards>0?words:guide),
+        cards==0?'':'$cards',cards>0?words:guide),
       if(next != null)...[
         const SizedBox(height:20),
         panel(Row(children:[
@@ -99,7 +99,7 @@ class ReviewHome extends StatelessWidget {
             Text(name,style:const TextStyle(fontSize:16,fontWeight:FontWeight.w800,color:ink)),
             const SizedBox(height:3),caption(text),
           ])),
-          const SizedBox(width:6),badge(count),const Icon(Icons.chevron_left,color:teal,size:19),
+          const SizedBox(width:6),if(count.isNotEmpty)badge(count),const Icon(Icons.chevron_left,color:teal,size:19),
         ]))));
 }
 

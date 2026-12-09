@@ -22,7 +22,7 @@ class Unit {
   int get threshold=>(steps.length*.8).ceil();
   String get image {
     if (id == 'cafe') return 'assets/art/lina-cafe.webp';
-    if (id == 'greetings') return 'assets/art/lina-berlin.webp';
+    if (id == 'greetings') return 'assets/art/lina-greetings.webp';
     return 'assets/art/${art ?? '$level-01.webp'}';
   }
 }

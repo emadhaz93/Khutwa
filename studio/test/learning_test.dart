@@ -111,6 +111,7 @@ void main(){
     expect(find.byType(WelcomePage),findsOneWidget);await capture(tester,shot,'01-welcome');
     await tester.scrollUntilVisible(find.text('ابدأ الآن'),140);
     await tester.tap(find.text('ابدأ الآن'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    await capture(tester,shot,'20-setup');
     await tester.enterText(find.byType(TextField),'أحمد');
     tester.testTextInput.hide();await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.scrollUntilVisible(find.text('ابدأ رحلتي'),180,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
@@ -423,5 +424,72 @@ void main(){
     expect(end.wordsDue(),isEmpty);
     expect(end.reviews.values.single.stage,1);
     expect(end.lastWrong['greetings:0'],'مساء الخير');
+  });
+
+  testWidgets('balanced level grid on a narrow Arabic phone, readable goals and persistent settings', (tester) async {
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    tester.view.physicalSize=const Size(360,768);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey();
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));
+    await tester.pumpAndSettle();
+    Future<void> tap(String value) async {
+      final item=find.text(value).first;
+      await tester.ensureVisible(item);
+      await tester.pumpAndSettle();
+      await tester.tap(item);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(),isNull);
+    }
+    await tap('ابدأ الآن');
+    final cells=Learning.levels.map((v)=>tester.getCenter(find.text(v))).toList();
+    expect(cells[0].dy,closeTo(cells[1].dy,1));
+    expect(cells[0].dy,closeTo(cells[2].dy,1));
+    expect(cells[3].dy,closeTo(cells[5].dy,1));
+    expect(cells[0].dx,closeTo(cells[3].dx,1));
+    expect(cells[1].dx,closeTo(cells[4].dx,1));
+    expect(cells[2].dx,closeTo(cells[5].dx,1));
+    expect(cells[0].dx,greaterThan(cells[1].dx));
+    expect(find.text('درسان'),findsOneWidget);
+    await tap('C2');
+    await tap('ثلاثة دروس');
+    await capture(tester,shot,'21-setup-compact');
+    await tap('ابدأ رحلتي');
+    final saved=(await tester.runAsync(()=>Learning.load()))!;
+    expect(saved.level,'C2');
+    expect(saved.goal,3);
+    expect(saved.started,isTrue);
+    await tap('المراجعة');
+    await capture(tester,shot,'22-first-review');
+    await tap('ملفي');
+    await tester.tap(find.byTooltip('الإعدادات'));
+    await tester.pumpAndSettle();
+    await tap('B1');
+    await tap('درسان');
+    await tap('حفظ التغييرات');
+    expect(l.level,'B1');
+    expect(l.goal,2);
+  });
+
+  testWidgets('setup stays usable at 320 logical pixels and a larger font', (tester) async {
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    tester.view.physicalSize=const Size(320,640);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(theme:ThemeData(fontFamily:'NotoSansArabic',
+      fontFamilyFallback:const ['NotoSans']),
+      home:MediaQuery(data:const MediaQueryData(size:Size(320,640),textScaler:TextScaler.linear(1.3)),
+        child:Directionality(textDirection:TextDirection.rtl,child:SetupPage(l:l,onDone:(){})))));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(),isNull);
+    await tester.ensureVisible(find.text('C2'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('C2'));await tester.pumpAndSettle();
+    expect(find.text(bandHints.last),findsOneWidget);
+    expect(find.text('ابدأ رحلتي'),findsOneWidget);
+    expect(tester.takeException(),isNull);
   });
 }

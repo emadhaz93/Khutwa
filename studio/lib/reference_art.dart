@@ -13,5 +13,5 @@ Widget brandLogo({double size = 64}) => ClipRRect(
 
 Widget berlinPicture({double height = 180}) => Image.asset(
   berlinArt, width: double.infinity, height: height, fit: BoxFit.cover,
-  alignment: const Alignment(-.42, -.35), excludeFromSemantics: true,
+  alignment: const Alignment(-.49, -.35), excludeFromSemantics: true,
 );
