@@ -1,3 +1,6 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -5,6 +8,17 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:studio/learning.dart';
 import 'package:studio/main.dart';
 
+Future<void> capture(WidgetTester tester,GlobalKey key,String name)async{
+  await tester.pumpAndSettle();
+  final boundary=key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+  await tester.runAsync(()async{
+    final image=await boundary.toImage(pixelRatio:2);
+    final png=await image.toByteData(format:ui.ImageByteFormat.png);
+    final dir=Directory('evidence');await dir.create(recursive:true);
+    await File('evidence/$name.png').writeAsBytes(png!.buffer.asUint8List());
+    image.dispose();
+  });
+}
 void main(){
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
@@ -57,6 +71,17 @@ void main(){
       for(final p in s.pairs){if(p['audio'] is String){expect((await rootBundle.load('assets/'+(p['audio'] as String))).lengthInBytes,greaterThan(1000));}}
     }
 
+    final items=resumed.dailyChallenge(d);
+    expect(items.length,5);expect(items.map((r)=>r.key).toSet().length,5);
+    expect(items.every((r)=>resumed.byId(r.unit)!.level==resumed.level),isTrue);
+    expect(resumed.finishChallenge(resumed.challengeKey(d),3),isTrue);
+    expect(resumed.finishChallenge(resumed.challengeKey(d),5),isFalse);
+    resumed.favorites.add('first:0');await resumed.save();
+    final latest=await Learning.load();
+    expect(latest.challenges[resumed.challengeKey(d)],3);
+    expect(latest.favorites,contains('first:0'));
+    expect(latest.completed.length,1);
+    expect(phraseGroups.fold<int>(0,(n,g)=>n+g.phrases.length),48);
     expect(scenarios.length,8);
     for(final scene in scenarios){expect(scene.turns.length,3);for(final turn in scene.turns){expect(turn.correct,inInclusiveRange(0,turn.options.length-1));}}
 
@@ -66,24 +91,24 @@ void main(){
     tester.view.physicalSize=const Size(390,844);
     tester.view.devicePixelRatio=1;
     addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
-    expect(find.byType(WelcomePage),findsOneWidget);
+    final shot=GlobalKey();await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    expect(find.byType(WelcomePage),findsOneWidget);await capture(tester,shot,'01-welcome');
     await tester.scrollUntilVisible(find.text('ابدأ الآن'),140);
     await tester.tap(find.text('ابدأ الآن'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.enterText(find.byType(TextField),'أحمد');
     tester.testTextInput.hide();await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.scrollUntilVisible(find.text('ابدأ رحلتي'),180,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
-    expect(find.text('أهلًا أحمد'),findsOneWidget);
+    expect(find.text('أهلًا أحمد'),findsOneWidget);await capture(tester,shot,'02-home');
     await tester.tap(find.text('المسار'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
-    expect(find.byType(LessonRoad),findsOneWidget);
+    expect(find.byType(LessonRoad),findsOneWidget);await capture(tester,shot,'03-path');
     await tester.tap(find.text('الرئيسية'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
 
     await tester.ensureVisible(find.text('ابدأ التعلم'));await tester.tap(find.text('ابدأ التعلم'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
-    expect(find.text('مفردات الجلسة'),findsOneWidget);
+    expect(find.text('مفردات الجلسة'),findsOneWidget);await capture(tester,shot,'04-brief');
     await tester.tap(find.text('ابدأ التمارين'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.tap(find.text('مساء الخير'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.tap(find.text('تحقق من الإجابة'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
-    expect(find.text('تعلّم من الخطأ'),findsOneWidget);expect(l.due().length,1);
+    expect(find.text('تعلّم من الخطأ'),findsOneWidget);expect(l.due().length,1);await capture(tester,shot,'05-exercise');
     await tester.tap(find.byIcon(Icons.close_rounded));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     expect(l.draft(l.next)?['checked'],true);
     await tester.tap(find.text('تابع من حيث توقفت'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
@@ -98,7 +123,30 @@ void main(){
     await tester.tap(find.text('تحقق من الإجابة'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.tap(find.text('متابعة'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     expect(l.due(),isEmpty);
-    expect(find.text('خطوة رائعة!'),findsOneWidget);
+    expect(find.text('خطوة رائعة!'),findsOneWidget);await capture(tester,shot,'06-result');
     expect(tester.takeException(),isNull);
+  });
+
+  testWidgets('practical tools, real phrase filtering and profile at 360px', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;l.started=true;l.name='أحمد';
+    tester.view.physicalSize=const Size(360,740);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey();await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));await tester.pumpAndSettle();
+    expect(tester.takeException(),isNull);
+    await tester.ensureVisible(find.text('دليل الحياة'));await tester.tap(find.text('دليل الحياة'));await tester.pumpAndSettle();
+    expect(find.byType(LifeGuide),findsOneWidget);
+    await tester.enterText(find.byType(TextField),'Kaution');await tester.pumpAndSettle();
+    expect(find.text('Wie hoch ist die Kaution?'),findsOneWidget);
+    await tester.scrollUntilVisible(find.byTooltip('حفظ العبارة'),130,scrollable:find.byType(Scrollable).first);
+    await tester.tap(find.byTooltip('حفظ العبارة'));await tester.pumpAndSettle();expect(l.favorites.length,1);
+    await capture(tester,shot,'07-life-guide');expect(tester.takeException(),isNull);
+    await tester.pageBack();await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('تحدي اليوم'));await tester.tap(find.text('تحدي اليوم'));await tester.pumpAndSettle();expect(find.byType(DailyHub),findsOneWidget);
+    await capture(tester,shot,'08-daily');expect(tester.takeException(),isNull);
+    await tester.pageBack();await tester.pumpAndSettle();
+    await tester.tap(find.text('المحادثة'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    await capture(tester,shot,'09-conversations');
+    await tester.tap(find.text('ملفي').last);await tester.pumpAndSettle();expect(find.text('إنجازاتي'),findsOneWidget);
+    await capture(tester,shot,'10-profile');expect(tester.takeException(),isNull);
   });
 }
