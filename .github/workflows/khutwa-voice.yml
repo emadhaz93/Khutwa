@@ -1,0 +1,26 @@
+name: Khutwa voice
+on:
+  push:
+    branches: ['codex/khutwa-lina']
+    paths: ['addons/voice/**','.github/workflows/khutwa-voice.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  call:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash addons/voice/bundle.sh
+      - run: npm install --no-save --ignore-scripts --no-audit peer@1.0.2 playwright-core@1.52.0
+      - run: node addons/voice/test.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-client
+          path: voice-build/

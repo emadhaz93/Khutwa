@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; media-src 'self' blob:; connect-src https://0.peerjs.com wss://0.peerjs.com; base-uri 'none'; form-action 'none'">
+<title>مكالمة مع شريك</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#132e45;font:16px/1.65 sans-serif}
+main{max-width:490px;margin:auto;padding:20px}h1{font-size:23px;margin:0 0 15px}p{margin:8px 0}
+section{background:white;border:1px solid #dce7e0;border-radius:22px;padding:18px;margin-bottom:16px}
+.dark{background:#153f48;color:white;border:none;text-align:center;padding:21px}
+.eyebrow{color:#a8e5d6;font-size:14px}#status{font-size:18px;font-weight:bold}
+[hidden]{display:none!important}button,input{border-radius:16px;width:100%;min-height:51px;padding:10px 12px;font:inherit;font-weight:700;margin:6px 0;border:0}
+button{background:#007b66;color:white;cursor:pointer}button:disabled{opacity:.55}button:active{transform:scale(.98)}
+input{background:#f3f8fb;color:#12394a;letter-spacing:2px;text-align:center;border:1px solid #bad6d4;font:600 18px monospace}
+.light{color:#126358;background:#dff5ec}.red{background:#b33238}small{display:block;color:#50676b;line-height:1.8;font-size:13px}
+#code{font:700 26px monospace;letter-spacing:1.5px;margin:14px auto;user-select:all}
+#clock{color:#94e3cd;font:600 26px monospace;padding:8px}#prompt{font-weight:bold;font-size:19px}
+#ring{display:flex;gap:10px;align-items:center}#remote{display:none}
+</style>
+<main>
+<h1>مكالمة مع شريك</h1>
+<section class="dark">
+<div class="eyebrow">صوت فقط  ·  لشخصين</div>
+<div id="status" role="status">تدرّب مع شخص تعرفه</div>
+<div id="clock" dir="ltr" hidden></div>
+<div id="invite" hidden><div id="code" dir="ltr"></div><button class="light" id="copy">انسخ رمز الدعوة</button>
+<p>أرسله لشريكك وابقَ في هذه الشاشة.</p></div>
+<div id="ring" hidden><button id="accept">قبول</button><button class="red" id="reject">رفض</button></div>
+<button class="light" id="mute" hidden>كتم الميكروفون</button>
+<button id="end" class="red" hidden>إنهاء</button>
+</section>
+<div id="setup">
+<section><strong>ابدأ مكالمة</strong>
+<p>أنشئ رمزًا جديدًا وشاركه مع شريك واحد.</p><button id="host">أنشئ رمز دعوة</button></section>
+<section><label for="join"><strong>معك رمز من شريكك؟</strong></label>
+<input id="join" dir="ltr" placeholder="XXXX-XXXX-XXXX" maxlength="18" autocomplete="off" spellcheck="false">
+<button id="dial" class="light">اتصل بالشريك</button></section>
+<small>تحتاجان إلى الإنترنت والسماح بالميكروفون. نستخدم PeerJS للتوصيل وGoogle STUN للعثور على مسار مباشر. قد يظهر عنوان الشبكة للطرف الآخر. قد تمنع بعض الشبكات الاتصال. لا يسجّل التطبيق المكالمة. تنتهي عند مغادرة الشاشة.</small>
+</div>
+<section id="topic" hidden><small>تبادلا الأدوار في هذا السؤال</small>
+<p id="prompt" dir="ltr"></p><p id="meaning"></p><button class="light" id="next">سؤال آخر</button></section>
+<audio autoplay playsinline id="remote"></audio>
+</main>
+<script src="peer.min.js"></script><script src="call.js"></script>
+</html>
