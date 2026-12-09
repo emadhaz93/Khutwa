@@ -40,7 +40,7 @@ class _SpeakingPageState extends State<SpeakingPage>{
       body:ListView(padding:const EdgeInsets.all(20),children:[
         progress((at+1)/widget.phrases.length),const SizedBox(height:35),
         Center(child:IconButton.filledTonal(onPressed:listening?null:()=>speak(context,phrase[0]),icon:const Icon(Icons.volume_up_rounded,size:29),tooltip:'استمع إلى الجملة')),
-        const SizedBox(height:20),Text(phrase[0],textDirection:TextDirection.ltr,textAlign:TextAlign.center,style:const TextStyle(fontFamily:'sans-serif',fontSize:27,fontWeight:FontWeight.w800,color:ink)),
+        const SizedBox(height:20),Text(phrase[0],textDirection:TextDirection.ltr,textAlign:TextAlign.center,style:const TextStyle(fontFamily:'NotoSans',fontSize:27,fontWeight:FontWeight.w800,color:ink)),
         const SizedBox(height:9),if(translation)Text(phrase[1],textAlign:TextAlign.center,style:const TextStyle(color:muted,fontSize:16)),
         const SizedBox(height:28),
         Center(child:Stack(alignment:Alignment.center,children:[
