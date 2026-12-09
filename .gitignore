@@ -1,0 +1,10 @@
+# Local outputs of studio/prepare.py, Flutter and its screenshot tests
+/next/academy-pack.js
+/next/media/
+/studio/assets/
+/studio/build/
+/studio/.dart_tool/
+/studio/evidence/
+/studio/.flutter-plugins*
+/studio/android/
+/build/

@@ -1,0 +1,153 @@
+@greetings
+في أول يوم من دورة اللغة تلتقي لينا بزميلة جديدة. استمع للتحية ثم لاحظ كيف تسأل كل واحدة عن اسم الأخرى.
+مع صديق تقول «Wie heißt du?» ومع شخص تخاطبه رسميًا تقول «Wie heißen Sie?». الفعل heißen يعني «يُدعى»، وتتغير نهايته بحسب من تتحدث عنه. في جوابك قل «Ich heiße …» ثم اسمك مباشرة.
+في heißen تُقرأ ei كصوت واحد يبدأ مفتوحًا ثم ينزلق نحو الياء، وß صوته س مهموسة. جرّب نطق heißen ثم heiße.
+Wie heißt du?=ما اسمك؟ (غير رسمي)|Wie heißen Sie?=ما اسم حضرتك؟|Danke=شكرًا|Freut mich!=تشرّفت بلقائك!|Guten Abend=مساء الخير|Tschüss!=إلى اللقاء!
+Guten Morgen! Ich heiße Lina.|صباح الخير! اسمي لينا.
+Hallo, Lina! Ich bin Sara.|مرحبًا يا لينا! أنا سارة.
+Freut mich, Sara. Wie heißt du mit Nachnamen?|تشرّفت بلقائك يا سارة. ما اسم عائلتك؟
+Ich heiße Klein. Und du?|اسم عائلتي كلاين. وأنتِ؟
+Mein Nachname ist Ali.|اسم عائلتي علي.
+Danke, Lina. Bis später!|شكرًا يا لينا. أراكِ لاحقًا!
+!كلمة Morgen هنا تعني الصباح. أمّا Guten Abend فهي تحية المساء.|تبدأ اللقاء بكلمة Hallo. وعند المغادرة يمكنك قول Tschüss.|ابدأ بالضمير Ich، ثم الفعل heiße، ثم الاسم. لا تضف bin قبل heiße.|تقول Danke لشكر شخص ساعدك. وجوابه المعتاد Bitte.|السؤال عن اسمك، فابدأ بـ Ich heiße ثم أضف اسمك. التحية وحدها لا تعرّف بك.
+@cafe
+أنت في مقهى وتريد مشروبًا. حدّد المشروب أولًا ثم أضف كلمة واحدة تجعل الطلب ألطف.
+يمكن اختصار «Ich möchte einen Kaffee» إلى «Einen Kaffee, bitte». كلمة Kaffee مذكّرة، لذلك تصبح أداة النكرة ein في موقع المفعول به einen. أمّا Wasser فمحايدة، وتبقى الأداة ein.
+قارن بين ein وeinen. استمع إلى آخر الكلمة ولا تُسقط المقطع الأخير عند طلب القهوة. حرف W في Wasser يُنطق مثل v الإنجليزية.
+der Tee=الشاي|die Milch=الحليب|ohne=من دون|mit=مع|Ich möchte …=أودّ …|zum Mitnehmen=للسفري
+Guten Tag! Was möchten Sie trinken?|مرحبًا! ماذا تودّ أن تشرب؟
+Einen Kaffee, bitte.|قهوة من فضلك.
+Mit Milch oder ohne Milch?|مع الحليب أم من دونه؟
+Ohne Milch, bitte. Und ein Wasser dazu.|من دون حليب من فضلك. ومعها ماء أيضًا.
+Hier oder zum Mitnehmen?|هنا أم للسفري؟
+Hier, danke.|هنا، شكرًا.
+!المشروب المطلوب هو الماء. كلمة bitte تلطف الطلب ولا تغيّر نوعه.|احفظ الاسم مع أداته. نقول der Kaffee، لكننا نطلب einen Kaffee.|في الطلب المختصر نحذف Ich möchte ونُبقي المفعول به. لذلك تبدأ الجملة بـ Einen.|الكلمة المطلوبة هي الاسم وحده. اكتب Wasser بحرف كبير لأنها اسم ألماني.|النادل يسأل عمّا ترغب فيه، فاذكر المشروب وأضف bitte.
+@station
+تحتاج تذكرة إلى برلين. فرّق بين سؤال عن مكان المحطة وطلب يحدد وجهة الرحلة.
+اسأل عن مكان ثابت بـ wo. مع اسم مدينة نتجه إليها نستخدم nach، مثل nach Berlin. أمّا in Berlin فتصف مكان وجودك. نقول eine Fahrkarte لأن التذكرة مؤنثة.
+في Bahnhof يُطيل حرف h بعد a صوتها ولا تبدأ به مقطعًا جديدًا. اسمع الفرق بين Bahn وHof ثم صلهما.
+das Gleis=مسار القطار في المحطة|der Zug=القطار|nach Berlin=إلى برلين|einfach=ذهاب فقط|hin und zurück=ذهاب وإياب|die Abfahrt=المغادرة
+Entschuldigung, wo ist der Bahnhof?|عذرًا، أين محطة القطار؟
+Gleich hier rechts.|هنا على اليمين مباشرة.
+Eine Fahrkarte nach Berlin, bitte.|تذكرة إلى برلين من فضلك.
+Einfach oder hin und zurück?|ذهاب فقط أم ذهاب وإياب؟
+Einfach, bitte. Von welchem Gleis fährt der Zug ab?|ذهاب فقط، من فضلك. من أي مسار يغادر القطار؟
+Von Gleis vier.|من المسار الرابع.
+!تبدأ الجملة بـ Wo للسؤال عن المكان، وBahnhof هو المحطة لا القطار.|تُبرز Fahrkarte عند فحص التذاكر. أمّا Gleis فهو مكان انطلاق القطار.|ترتيب السؤال هنا أداة الاستفهام ثم الفعل ist ثم الاسم مع أداته der Bahnhof.|اكتب Bahnhof كلمة واحدة. تجمع بين Bahn وHof.|تأتي وجهة الرحلة بعد nach، وتسبقها التذكرة التي تطلبها.
+@introduce
+تسألك زميلة عن بلدك ومدينة إقامتك. أخبرها بمعلومتين مختلفتين حتى لو كنت تعيش بعيدًا عن بلدك.
+استخدم aus مع بلد المنشأ وin مع مكان السكن. «Ich komme aus Jordanien» تصف الأصل، و«Ich wohne in Berlin» تصف عنوانك الحالي. مع ich تنتهي الصيغتان بـ e.
+في wohnen يُنطق w بصوت مجهور قريب من v الإنجليزية. أطل صوت o قليلًا ثم انتقل مباشرة إلى n.
+woher=من أين|aus=من، للدلالة على الأصل|in=في|kommen=يأتي|jetzt=الآن
+Woher kommst du?|من أين أنت؟
+Ich komme aus Jordanien.|أنا من الأردن.
+Und wo wohnst du jetzt?|وأين تسكن الآن؟
+Ich wohne in Berlin. Und du?|أسكن في برلين. وأنت؟
+Ich wohne in Potsdam.|أسكن في بوتسدام.
+!وجود wohne وin يشير إلى مكان الإقامة، حتى لو كان المتحدث من بلد آخر.|المدينة Stadt أصغر من البلد Land. احفظ die Stadt مع أداتها.|بعد Ich تأتي komme، ويأتي البلد بعد aus.|المطلوب المصدر wohnen. مع المتكلم تصبح الصيغة ich wohne.|Woher تطلب معرفة الأصل، لذلك يبدأ الجواب بـ Ich komme aus.
+@family
+تُري زميلك صورة عائلية. قدّم شخصين في الصورة ثم اسأله عن إخوته.
+في جملة «Das ist …» استخدم mein مع Vater وBruder وmeine مع Mutter وSchwester. الاختيار يتبع جنس الاسم الذي يأتي بعدها، سواء كان صاحب الصورة رجلًا أم امرأة.
+تُقرأ sch في Schwester بصوت ش واحد. عند نطق mein ثم meine أضف صوتًا خفيفًا في نهاية الكلمة الثانية.
+der Bruder=الأخ|die Eltern=الوالدان|die Geschwister=الإخوة والأخوات|mein=لي، قبل اسم مذكّر أو محايد هنا|meine=لي، قبل اسم مؤنث أو جمع هنا
+Wer ist das auf dem Foto?|من هذا في الصورة؟
+Das ist mein Vater. Und das ist meine Mutter.|هذا أبي. وهذه أمي.
+Hast du Geschwister?|هل لديك إخوة أو أخوات؟
+Ja, eine Schwester und einen Bruder.|نعم، أخت وأخ.
+Wie heißt deine Schwester?|ما اسم أختك؟
+Sie heißt Jana.|اسمها يانا.
+!الاسم Vater يعني الأب. تربطه mein بالمتحدث، فيصبح المعنى «أبي».|Schwester أخت وBruder أخ، وتجمعهما كلمة Geschwister.|نقول die Schwester. لذلك في جملة التعريف هذه تحتاج إلى meine المنتهية بحرف e.|المطلوب اسم الأم Mutter دون أداة. انتبه لتكرار حرف t.|يسأل عن الإخوة والأخوات. يمكنك الإجابة باختصار بتحديد عددهم أو صلتهم بك.
+@numbers
+أمامك دفتر وبطاقة سعر. اسأل عن الثمن وميّز بين مبلغين قد يتشابهان عند السماع.
+للتفريق بين 14 و40 لاحظ نهايتي vierzehn وvierzig. وفي 24 نقول الوحدة قبل العشرات ونصل بينهما بـ und، فتُكتب vierundzwanzig كلمة واحدة.
+يبدأ العددان zwei وzwanzig بصوت يجمع ت ثم س. ميّز بين الصوت المتحرّك في نهاية zwei والمقطع الثاني من zwanzig. اقرأ vierzehn ثم vierzig ببطء وميّز بين النهايتين.
+null=صفر|eins=واحد|zwei=اثنان|drei=ثلاثة|vier=أربعة|fünf=خمسة|sechs=ستة|sieben=سبعة|acht=ثمانية|neun=تسعة|elf=أحد عشر|zwölf=اثنا عشر|vierzehn=أربعة عشر|fünfzehn=خمسة عشر|vierundzwanzig=أربعة وعشرون|vierzig=أربعون|fünfzig=خمسون|kosten=يكلّف
+Wie viel kostet das Heft?|كم ثمن الدفتر؟
+Das kostet fünf Euro.|ثمنه خمسة يورو.
+Und zwei Hefte?|ودفتران؟
+Zwei Hefte kosten zehn Euro.|ثمن دفترين عشرة يورو.
+Hier sind zwanzig Euro.|تفضّل عشرين يورو.
+Danke. Zehn Euro zurück.|شكرًا. والباقي عشرة يورو.
+!الكلمة التي تسبق Euro هي المبلغ. zehn تعني عشرة، وzwanzig تعني عشرين.|لا تخلط بين zwei أي اثنين وzwanzig أي عشرين.|مع Das يأتي kostet بصيغة المفرد، ثم تذكر المبلغ فالعملة.|اكتب العدد بالحروف. يبدأ zehn بحرف z وينتهي بـ hn.|Wie viel مع kostet تستدعي ثمنًا، لذلك اختر الرد الذي يذكر مبلغًا باليورو.
+@time
+تريد الاتفاق على ساعة اللقاء. حدّد وقت وصولك ثم تأكد من فهم تعبير النصف في الألمانية.
+لوصف الوقت الآن نقول «Es ist neun Uhr». لتحديد وقت الموعد نضيف um. في التعبير «halb neun» نتجه نحو التاسعة، فنقصد الثامنة والنصف.
+نطق Uhr يبدأ بحركة طويلة. لا تحوّل h إلى مقطع مستقل. قارن بين acht Uhr وhalb neun مع الصوت الألماني.
+acht=ثمانية|neun=تسعة|um=عند الساعة|halb=نصف|der Termin=الموعد
+Wie spät ist es?|كم الساعة؟
+Es ist neun Uhr.|الساعة التاسعة.
+Wann kommst du morgen?|متى تأتي غدًا؟
+Um halb neun.|الساعة الثامنة والنصف.
+Also um acht Uhr dreißig?|تقصدين الثامنة والنصف؟
+Ja, genau.|نعم، بالضبط.
+!تصف Es ist الوقت الآن، ويأتي العدد قبل Uhr.|heute يشير إلى اليوم، وmorgen إلى اليوم التالي.|بعد Ich komme نضع وقت الوصول مسبوقًا بـ um.|كلمة morgen الصغيرة تعني غدًا. أمّا der Morgen فهو الصباح.|السؤال Wann يطلب وقت الوصول، ويكفي أن تجيب بـ um ثم الساعة.
+@food
+تطلب طبقًا مع الخبز ثم تنهي الوجبة. جرّب الانتقال من طلب الطعام إلى طلب الحساب.
+اطلب شيئًا بلطف بـ «Ich möchte …». تقول eine Suppe مع الاسم المؤنث. ولطلب الحساب المعروف بينكما استعمل الأداة المحددة die في «Die Rechnung, bitte».
+في Brot يبدأ الصوتان b وr متجاورين. وفي Rechnung يأتي ch بعد e بصوت خفيف قريب من صوت ch في ich.
+die Speisekarte=قائمة الطعام|noch etwas=شيء آخر|dazu=مع ذلك|zahlen=يدفع|Nein, danke.=لا، شكرًا.
+Was möchten Sie essen?|ماذا تود أن تأكل؟
+Ich möchte eine Suppe, bitte.|أودّ طبق حساء، من فضلك.
+Möchten Sie Brot dazu?|هل تريد خبزًا معها؟
+Ja, gern.|نعم، بكل سرور.
+Möchten Sie noch etwas?|هل ترغب في شيء آخر؟
+Nein, danke. Die Rechnung, bitte.|لا، شكرًا. الحساب من فضلك.
+!المتحدث يطلب حساءً. صيغة möchte تعبّر عن الرغبة بطريقة مهذبة.|يقدّم النادل Brot مع الحساء، والمقصود الخبز.|الحساب محدد في هذا السياق، لذا تبدأ بـ Die ثم Rechnung وتختم بـ bitte.|Suppe اسم مؤنث، ويكتب بحرف كبير وحرفي p.|إذا انتهيت من الطلب فارفض بأدب بقول Nein, danke.
+@shopping
+أعجبتك سترة لكنك غير متأكد من مقاسها. اسأل عن مقاس آخر واطلب الإذن بتجربتها.
+في السؤال الذي يُجاب عنه بنعم أو لا يسبق الفعلُ الفاعلَ. قارن «Sie haben die Jacke» مع «Haben Sie die Jacke?». في المتجر استعمل Sie مع البائع.
+في Größe تُنطق ö بضم الشفتين مع محاولة نطق صوت e. تدرب على قول groß ثم Größe ولا تستبدل ö بصوت o.
+anprobieren=يجرّب قطعة ملابس|klein=صغير|groß=كبير|günstig=معتدل الثمن|passen=يناسب المقاس
+Haben Sie die Jacke in Größe M?|هل تتوفر السترة بمقاس M؟
+Ja, hier ist sie.|نعم، ها هي.
+Kann ich sie anprobieren?|هل يمكنني تجربتها؟
+Natürlich. Passt sie?|بالطبع. هل يناسبك مقاسها؟
+Ja, aber die Jacke ist teuer.|نعم، لكن السترة غالية.
+!تصف teuer السعر المرتفع، ولا تعطينا أي معلومة عن المقاس.|المقاس هو Größe، في حين أن Preis يعني السعر.|في السؤال الرسمي ابدأ بـ Haben ثم Sie. وضّح بعدهما مقاس القطعة المطلوبة.|تسبق eu صوت الراء في teuer. اكتب الصفة دون نهاية إضافية.|من يطلب الإذن بتجربة الملابس يمكن أن تسمح له بقول Ja, natürlich.
+@directions
+يسألك عابر عن صيدلية قريبة. أعطه تعليمات مرتبة على خطوتين حتى يعرف متى ينعطف.
+في الخطاب الرسمي تبدأ التعليمات بالفعل ثم Sie. الفعل abbiegen ينفصل، فنقول «Biegen Sie links ab». الجزء ab ينتظر في نهاية الجملة.
+يُنطق حرف s في آخر links وrechts بوضوح. في rechts انتقل من صوت ch الخفيف إلى ts دون إضافة حركة جديدة.
+die Kreuzung=التقاطع|die Apotheke=الصيدلية|abbiegen=ينعطف|die Ampel=إشارة المرور|dann=ثم
+Entschuldigung, wo ist die Apotheke?|عذرًا، أين الصيدلية؟
+Gehen Sie geradeaus bis zur Ampel.|اذهب مباشرة حتى الإشارة.
+Und dann?|ثم ماذا؟
+Biegen Sie rechts ab.|انعطف يمينًا.
+Ist die Apotheke auf der linken Seite?|هل الصيدلية على الجهة اليسرى؟
+Ja, genau.|نعم، بالضبط.
+!تدل geradeaus على الاستمرار في الاتجاه نفسه من دون انعطاف.|links لليسار وrechts لليمين. اربط كل كلمة بحركة يدك الموافقة.|الفعل الأصلي abbiegen. في الأمر الرسمي نقول Biegen Sie ثم الاتجاه ونختم بـ ab.|انتبه إلى نهاية الكلمة. اليمين rechts واليسار links.|من يسأل عن مكان الصيدلية يحتاج إلى توجيه، فيناسبه الأمر Gehen Sie geradeaus.
+@routine
+صِف ما تفعله من لحظة النهوض حتى الخروج إلى العمل. ابدأ إحدى جملك بالوقت بدل الضمير.
+في «Ich stehe um sieben Uhr auf» انفصل الفعل aufstehen. إذا بدأت الجملة بالوقت، يظل الفعل المصرف ثاني عنصر، فتقول «Um sieben Uhr stehe ich auf».
+تُقرأ st في بداية المقطع الألماني في stehe بصوت ش ثم ت. وau في auf حركة واحدة مركّبة.
+frühstücken=يتناول الفطور|morgens=في الصباح عادةً|abends=في المساء عادةً|um sieben Uhr=الساعة السابعة|nach Hause=إلى البيت
+Wann stehst du auf?|متى تنهض؟
+Ich stehe um sieben Uhr auf.|أنهض الساعة السابعة.
+Was machst du dann?|وماذا تفعل بعد ذلك؟
+Ich frühstücke. Heute arbeite ich zu Hause.|أتناول الفطور. أعمل اليوم من المنزل.
+Wann gehst du schlafen?|متى تذهب للنوم؟
+Um elf Uhr.|الساعة الحادية عشرة.
+!تسمع جزأي الفعل stehe وauf. ما بينهما يحدد وقت النهوض.|schlafen يصف النوم، أما aufstehen فيصف النهوض من الفراش.|يمكن البدء بـ Ich أو Heute. في الحالتين يأتي arbeite في الموقع الثاني.|المطلوب المصدر schlafen. في جملة عن نفسك تستعمل ich schlafe.|يسألك عما تفعله عادة في الصباح، لذا يناسبه فعل مثل frühstücke.
+@work
+تلتقي شخصًا في دورة ألمانية. أخبره بمِهنتك ومكان عملك وما تتعلّمه حاليًا.
+عند ذكر المهنة مباشرة بعد sein نستغني عادة عن أداة النكرة، فنقول «Ich bin Lehrer». أمّا مكان العمل فنقدمه بحرف جر، مثل «Ich arbeite in Berlin».
+في Schule تُقرأ sch حرفًا واحدًا بصوت ش، أما في Deutsch فتُقرأ النهاية tsch بصوت تش.
+der Lehrer=المعلّم|die Lehrerin=المعلّمة|der Beruf=المهنة|arbeiten=يعمل|der Kurs=الدورة
+Was machst du beruflich?|ما مهنتك؟
+Ich bin Lehrer. Und du?|أنا معلّم. وأنتِ؟
+Ich bin Ingenieurin.|أنا مهندسة.
+Wo arbeitest du?|أين تعملين؟
+Ich arbeite in Berlin und lerne Deutsch.|أعمل في برلين وأتعلّم الألمانية.
+!بعد lerne يأتي الشيء الذي أتعلمه. Deutsch هي اللغة الألمانية.|مكان التعلّم هو die Schule. فرّق بينه وبين die Arbeit أي العمل.|مع Ich نستخدم arbeite ثم نذكر المكان بعد in. ويجوز تقديم المكان مع بقاء الفعل ثانيًا.|المطلوب المصدر lernen. مع ich نحذف n الأخيرة فنقول lerne.|كلمة beruflich توجّه السؤال إلى المهنة، لا إلى المدينة أو وقت العمل.
+@health
+في عيادة تتحدث الألمانية، تُسأل عمّا يزعجك ومنذ متى. صف ما تشعر به ووقت بدايته.
+نستعمل «Ich habe …» مع أعراض مثل Fieber أو Kopfschmerzen. ومع seit للدلالة على حالة بدأت في الماضي وما زالت قائمة نستخدم المضارع، مثل «Seit gestern habe ich Kopfschmerzen».
+حرف z في Schmerzen يُنطق تس، وحروف sch في أولها تُعطي صوت ش. قسّم الكلمة عند التدرّب إلى Schmer-zen.
+die Kopfschmerzen=الصداع|seit gestern=منذ أمس|die Ärztin=الطبيبة|der Termin=الموعد|der Hals=الحلق
+Guten Tag. Was fehlt Ihnen?|مرحبًا. ما الذي يزعجك؟
+Ich habe Kopfschmerzen.|أشعر بصداع.
+Seit wann haben Sie die Schmerzen?|منذ متى تشعر بالألم؟
+Seit gestern Abend.|منذ مساء أمس.
+Haben Sie auch Fieber?|هل لديك حمّى أيضًا؟
+Nein, ich habe kein Fieber.|لا، ليست لديّ حمّى.
+!Kopf هو الرأس وSchmerzen آلام. عند جمعهما في كلمة واحدة يصبح المعنى صداعًا.|Fieber حمّى. أمّا Schmerzen فتدل على الآلام.|الفعل brauchen يأخذ مفعولًا به. نقول der Arzt في الرفع وeinen Arzt هنا.|المطلوب Arzt دون أداة. لاحظ ترتيب الحرفين z ثم t.|هذا السؤال في العيادة يُستعمل للاستفسار عن الأعراض. اذكر ما تشعر به بقول Ich habe …

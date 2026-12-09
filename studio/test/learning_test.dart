@@ -12,8 +12,8 @@ Future<void> capture(WidgetTester tester,GlobalKey key,String name)async{
   await tester.runAsync(()async{
     final context=tester.element(find.byType(Scaffold).first);
     await precacheImage(MemoryImage(logoBytes),context);
-    await precacheImage(MemoryImage(berlinBytes),context);
-    await precacheImage(MemoryImage(cafeBytes),context);
+    await precacheImage(const AssetImage(berlinArt),context);
+    await precacheImage(const AssetImage(cafeArt),context);
     for(final widget in tester.widgetList<Image>(find.byType(Image))){
       await precacheImage(widget.image,context);
     }
@@ -47,7 +47,7 @@ void main(){
   test('all source-backed units, all levels, mastery and review scheduling',()async{
     final l=await Learning.load();
     expect(l.units.length,107);
-    expect(l.units.fold<int>(0,(n,u)=>n+u.steps.length),513);
+    expect(l.units.fold<int>(0,(n,u)=>n+u.steps.length),693);
     for(final level in Learning.levels){expect(l.forLevel(level),isNotEmpty);}
     for(final u in l.units){
       expect(u.steps,isNotEmpty);
@@ -57,10 +57,10 @@ void main(){
     expect(l.finish(u,3,now:d),isFalse);
     l.record(u,0,false,now:d);expect(l.due(d).length,1);
     l.record(u,0,true,now:d);expect(l.due(d),isEmpty);expect(l.due(DateTime(2026,12,10)).length,1);
-    expect(l.finish(u,4,now:d),isTrue);
+    expect(l.finish(u,u.threshold,now:d),isTrue);
     l.name='Test';l.started=true;await l.save();
     final restored=await Learning.load();
-    expect(restored.name,'Test');expect(restored.completed[u.id],4);expect(restored.attempted,2);expect(restored.correct,1);expect(restored.next.id,isNot(u.id));
+    expect(restored.name,'Test');expect(restored.completed[u.id],u.threshold);expect(restored.attempted,2);expect(restored.correct,1);expect(restored.next.id,isNot(u.id));
     expect(restored.wordsDue(d).length,u.words.length);
     final word=restored.wordsDue(d).first;
     restored.rate(word,true,now:d);
@@ -111,6 +111,7 @@ void main(){
     expect(find.byType(WelcomePage),findsOneWidget);await capture(tester,shot,'01-welcome');
     await tester.scrollUntilVisible(find.text('ابدأ الآن'),140);
     await tester.tap(find.text('ابدأ الآن'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    await capture(tester,shot,'20-setup');
     await tester.enterText(find.byType(TextField),'أحمد');
     tester.testTextInput.hide();await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.scrollUntilVisible(find.text('ابدأ رحلتي'),180,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
@@ -120,7 +121,7 @@ void main(){
     await tester.tap(find.text('الرئيسية'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
 
     await tester.ensureVisible(find.text('ابدأ التعلم'));await tester.tap(find.text('ابدأ التعلم'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
-    expect(find.text('مفردات الجلسة'),findsOneWidget);await capture(tester,shot,'04-brief');
+    expect(find.text('Guten Morgen! Ich heiße Lina.'),findsOneWidget);await capture(tester,shot,'04-brief');
     await tester.tap(find.text('ابدأ التمارين'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.tap(find.text('مساء الخير'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.tap(find.text('تحقق من الإجابة'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
@@ -128,7 +129,7 @@ void main(){
     await tester.tap(find.byIcon(Icons.close_rounded));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     expect(l.draft(l.next)?['checked'],true);
     await tester.tap(find.text('تابع من حيث توقفت'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
-    await tester.tap(find.text('استكمل التمارين'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    expect(find.byType(ExercisePage),findsOneWidget);
     expect(find.text('تعلّم من الخطأ'),findsOneWidget);
     expect(l.attempted,1);
     await tester.tap(find.byIcon(Icons.close_rounded));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
@@ -164,5 +165,454 @@ void main(){
     await capture(tester,shot,'09-conversations');
     await tester.tap(find.text('ملفي').last);await tester.pumpAndSettle();expect(find.text('إنجازاتي'),findsOneWidget);
     await capture(tester,shot,'10-profile');expect(tester.takeException(),isNull);
+  });
+
+  test('resume a later lesson without moving the whole course or the goal', () async {
+    final l = await Learning.load();
+    final cafe = l.byId('cafe')!;
+    l.drafts[cafe.id] = {'at':0,'score':0,'checked':false,'order':[],'journal':[]};
+    await l.save();
+    final reloaded = await Learning.load();
+    expect(reloaded.next.id, 'cafe');
+    expect(reloaded.nextIn('B1').level,'B1');
+    reloaded.drafts.clear();
+    expect(reloaded.next.id,'greetings');
+    final day = DateTime(2026,12,9);
+    reloaded.finish(cafe, cafe.steps.length, now:day);
+    reloaded.finish(cafe, cafe.steps.length, now:day);
+    final reading = reloaded.forLevel('A1',reading:true).first;
+    reloaded.finish(reading,reading.steps.length,now:day);
+    expect(reloaded.lessonsOn(day),1);
+    expect(reloaded.lessonCount,1);
+    final tomorrow=DateTime(2026,12,10);
+    reloaded.finish(cafe, cafe.steps.length, now:tomorrow);
+    expect(reloaded.lessonsOn(tomorrow),1);
+    for(final s in scenarios) {
+      expect(replyMeanings[s.id]?.length,s.turns.length);
+    }
+    for (final unit in l.units) {
+      expect((await rootBundle.load(unit.image)).lengthInBytes, greaterThan(1000));
+    }
+  });
+
+  testWidgets('cafe feedback, speech screen, saved reply, restart and actual score', (tester) async {
+    final l = (await tester.runAsync(()=>Learning.load()))!;
+    l.started = true;
+    l.name = 'أحمد';
+    final cafe = scenarios.firstWhere((s)=>s.id=='order');
+    tester.view.physicalSize = const Size(360,740);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize); addTearDown(tester.view.resetDevicePixelRatio);
+    final shot = GlobalKey();
+    Future<void> tap(String text) async {
+      final item = find.text(text).first;
+      if (item.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(item, 180,
+          scrollable: find.byType(Scrollable).first, maxScrolls: 10);
+      }
+      await tester.ensureVisible(item);
+      await tester.pumpAndSettle();
+      await tester.tap(item);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(),isNull);
+    }
+    Future<void> back() async {
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+    }
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));
+    await tester.pumpAndSettle();
+    await tap('المكتبة');
+    expect(find.byType(StudioLibrary), findsOneWidget);
+    await capture(tester,shot,'11-library');
+    await back();
+    await tap('المسار');
+    await tap('في المقهى');
+    await tap('تدرّب على المحادثة · طلب مشروب في المقهى');
+    await tap('أظهر المعنى');
+    expect(find.text('ماذا تود أن تشرب؟'), findsOneWidget);
+    await capture(tester,shot,'12-cafe');
+    await tap('Ein Wasser, bitte.');
+    expect(find.text('طلبت ماءً. المطلوب هنا قهوة.'),findsOneWidget);
+    await tap('احفظ للمراجعة');
+    expect(l.wordsDue().single.german, 'Einen Kaffee, bitte.');
+    await capture(tester,shot,'13-correction');
+    await tap('تدرّب على الرد');
+    expect(find.byType(SpeakingPage),findsOneWidget);
+    await capture(tester,shot,'14-speak');
+    await tap('تدرّب بالكتابة');
+    await tester.enterText(find.byType(TextField),'Ein Kaffee, bitte.');
+    tester.testTextInput.hide(); await tester.pumpAndSettle();
+    await tap('قارن إجابتي');
+    expect(find.textContaining('نقول einen Kaffee'),findsOneWidget);
+    await back();
+    await tap('متابعة');
+    await back();
+    final restored = (await tester.runAsync(()=>Learning.load()))!;
+    expect(restored.dialogueDrafts['order'],[1,1]);
+    expect(restored.wordsDue().single.arabic,'قهوة من فضلك.');
+    await tester.pumpWidget(MaterialApp(home:DialoguePage(l:restored,scene:cafe)));
+    await tester.pumpAndSettle();
+    expect(find.text('Mit Milch oder ohne Milch?'),findsOneWidget);
+    await tap('Mit Milch, bitte.');
+    await tap('متابعة');
+    await tap('Hier, bitte. Danke!');
+    await tap('متابعة');
+    expect(find.text('أكملت المحادثة!'),findsOneWidget);
+    final done=(await tester.runAsync(()=>Learning.load()))!;
+    expect(done.conversations['order'],2);
+    expect(done.dialogueDrafts, isEmpty);
+    expect(done.today,0);
+    done.rate(done.wordsDue().single,true);
+    await done.save();
+    expect((await tester.runAsync(()=>Learning.load()))!.wordsDue(),isEmpty);
+  });
+  test('saved guide phrases become scheduled cards and do not duplicate or leak after removal', () async {
+    final l = await Learning.load();
+    l.favorites.add('housing:3');
+    l.favorites.add('housing:3');
+    final day = DateTime(2026,12,9);
+    final card = l.wordsDue(day).single;
+    expect(card.german,'Wie hoch ist die Kaution?');
+    expect(card.arabic,'كم مبلغ التأمين؟');
+    l.rate(card,true,now:day);
+    await l.save();
+    final restored=await Learning.load();
+    expect(restored.wordsDue(day),isEmpty);
+    expect(restored.wordsDue(DateTime(2026,12,10)).single.id,card.id);
+    restored.favorites.remove('housing:3');
+    expect(restored.allWords,isEmpty);
+  });
+
+  test('daily questions stay pinned per level and expire on a new day; reject a damaged list', () async {
+    final l=await Learning.load();
+    final day=DateTime(2026,12,9);
+    final key=l.challengeKey(day);
+    final a=l.startChallenge(day);
+    expect(a.length,5);
+    final aIds=a.map((e)=>e.key).toList();
+    l.level='B1';
+    expect(l.startChallenge(day).every((r)=>l.byId(r.unit)!.level=='B1'),isTrue);
+    expect(l.challengeDrafts.length,2);
+    l.level='A1';
+    expect(l.dailyChallenge(day).map((e)=>e.key),aIds);
+    await l.save();
+    final reload=await Learning.load();
+    expect(reload.startChallenge(day).map((e)=>e.key),aIds);
+    final refs=reload.challengeDrafts[key]!['refs'] as List;
+    refs[1]=refs.first;
+    expect(reload.activeChallenge(key),isNull);
+    expect(reload.startChallenge(day).map((e)=>e.key).toSet().length,5);
+    final tomorrow=DateTime(2026,12,10);
+    reload.startChallenge(tomorrow);
+    expect(reload.challengeDrafts.keys, [reload.challengeKey(tomorrow)]);
+    expect(reload.activeChallenge(key),isNull);
+  });
+
+  testWidgets('daily challenge survives a restart after checking, scores only once and closes', (tester) async {
+    final l=(await tester.runAsync(()=>Learning.load()))!..started=true;
+    final key=l.challengeKey();
+    for(final id in ['greetings','cafe','station']){
+      final u=l.byId(id)!;
+      for(final index in [0,1]) {
+        if (l.reviews.length<5) l.record(u,index,false);
+      }
+    }
+    final pinned=l.dailyChallenge();
+    final shot=GlobalKey();
+    tester.view.physicalSize=const Size(360,740);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    Future<void> tap(String value) async {
+      final item=find.text(value).first;
+      await tester.ensureVisible(item);
+      await tester.pumpAndSettle();
+      await tester.tap(item);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(),isNull);
+    }
+    Future<void> mount(Learning data) async {
+      await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:data)));
+      await tester.pumpAndSettle();
+    }
+    await mount(l);
+    await tap('تحدي اليوم');
+    await tap('ابدأ التحدي');
+    final r=pinned.first;
+    await tap(l.byId(r.unit)!.steps[r.index].answer);
+    await tap('تحقق من الإجابة');
+    expect(l.attempted,6);
+    expect(l.due().length,4);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    final restored = (await tester.runAsync(()=>Learning.load()))!;
+    expect(restored.dailyChallenge().map((r)=>r.key),pinned.map((r)=>r.key));
+    await mount(restored);
+    await tap('تابع التحدّي');
+    await capture(tester,shot,'15-daily-resume');
+    await tap('استكمل التحدي');
+    expect(find.text('أحسنت!'),findsOneWidget);
+    expect(restored.attempted,6);
+    await tap('متابعة');
+    for (final q in pinned.skip(1)) {
+      await tap(restored.byId(q.unit)!.steps[q.index].answer);
+      await tap('تحقق من الإجابة');
+      await tap('متابعة');
+    }
+    expect(find.text('نتيجة التحدّي'),findsOneWidget);
+    expect(restored.attempted,10);
+    expect(restored.today,0);
+    expect(restored.challengeDrafts,isEmpty);
+    expect(restored.challenges[key],5);
+    expect(restored.startChallenge(),isEmpty);
+    expect(restored.finishChallenge(key,0),isFalse);
+    expect((await tester.runAsync(()=>Learning.load()))!.challenges[key],5);
+  });
+
+  testWidgets('review notebook shows last wrong answer and moves a corrected question to tomorrow', (tester) async {
+    final l=(await tester.runAsync(()=>Learning.load()))!..started=true;
+    final unit=l.byId('greetings')!;
+    l.record(unit,0,false,answer:'مساء الخير');
+    l.favorites.add('housing:3');
+    await l.save();
+    final restored=(await tester.runAsync(()=>Learning.load()))!;
+    tester.view.physicalSize=const Size(360,740);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey();
+    Future<void> tap(String value) async {
+      final item=find.text(value).first;
+      await tester.ensureVisible(item);
+      await tester.pumpAndSettle();
+      await tester.tap(item);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(),isNull);
+    }
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:restored)));
+    await tester.pumpAndSettle();
+    await tap('المراجعة');
+    await capture(tester,shot,'16-reviews');
+    await tap('دفتر أخطائي');
+    expect(find.text('مساء الخير'),findsOneWidget);
+    expect(find.text('صباح الخير'),findsOneWidget);
+    await capture(tester,shot,'17-notebook');
+    await tester.enterText(find.byType(TextField),'morgen');
+    tester.testTextInput.hide();
+    await tester.pumpAndSettle();
+    expect(find.text('Guten Morgen!'),findsOneWidget);
+    await tap('أعد المحاولة');
+    await tap('صباح الخير');
+    await tap('تحقق من الإجابة');
+    await tap('متابعة');
+    await tap('العودة للمراجعة');
+    expect(find.text('أعد المحاولة'),findsNothing);
+    expect(find.text('المراجعة التالية غدًا'),findsOneWidget);
+    await tap('لاحقًا');
+    expect(find.text('صباح الخير'),findsOneWidget);
+    await capture(tester,shot,'18-next-review');
+    expect(restored.due(),isEmpty);
+    await tester.tap(find.byType(BackButton));await tester.pumpAndSettle();
+    await tap('راجع البطاقات');
+    expect(find.text('Wie hoch ist die Kaution?'),findsOneWidget);
+    await tap('اكشف المعنى');
+    expect(find.text('كم مبلغ التأمين؟'),findsOneWidget);
+    await capture(tester,shot,'19-phrase-card');
+    await tap('تذكرتها');
+    final end=(await tester.runAsync(()=>Learning.load()))!;
+    expect(end.wordsDue(),isEmpty);
+    expect(end.reviews.values.single.stage,1);
+    expect(end.lastWrong['greetings:0'],'مساء الخير');
+  });
+
+  testWidgets('balanced level grid on a narrow Arabic phone, readable goals and persistent settings', (tester) async {
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    tester.view.physicalSize=const Size(360,768);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey();
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));
+    await tester.pumpAndSettle();
+    Future<void> tap(String value) async {
+      final item=find.text(value).first;
+      await tester.ensureVisible(item);
+      await tester.pumpAndSettle();
+      await tester.tap(item);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(),isNull);
+    }
+    await tap('ابدأ الآن');
+    final cells=Learning.levels.map((v)=>tester.getCenter(find.text(v))).toList();
+    expect(cells[0].dy,closeTo(cells[1].dy,1));
+    expect(cells[0].dy,closeTo(cells[2].dy,1));
+    expect(cells[3].dy,closeTo(cells[5].dy,1));
+    expect(cells[0].dx,closeTo(cells[3].dx,1));
+    expect(cells[1].dx,closeTo(cells[4].dx,1));
+    expect(cells[2].dx,closeTo(cells[5].dx,1));
+    expect(cells[0].dx,greaterThan(cells[1].dx));
+    expect(find.text('درسان'),findsOneWidget);
+    await tap('C2');
+    await tap('ثلاثة دروس');
+    await capture(tester,shot,'21-setup-compact');
+    await tap('ابدأ رحلتي');
+    final saved=(await tester.runAsync(()=>Learning.load()))!;
+    expect(saved.level,'C2');
+    expect(saved.goal,3);
+    expect(saved.started,isTrue);
+    await tap('المراجعة');
+    await capture(tester,shot,'22-first-review');
+    await tap('ملفي');
+    await tester.tap(find.byTooltip('الإعدادات'));
+    await tester.pumpAndSettle();
+    await tap('B1');
+    await tap('درسان');
+    await tap('حفظ التغييرات');
+    expect(l.level,'B1');
+    expect(l.goal,2);
+  });
+
+  testWidgets('setup stays usable at 320 logical pixels and a larger font', (tester) async {
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    tester.view.physicalSize=const Size(320,640);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(theme:ThemeData(fontFamily:'NotoSansArabic',
+      fontFamilyFallback:const ['NotoSans']),
+      home:MediaQuery(data:const MediaQueryData(size:Size(320,640),textScaler:TextScaler.linear(1.3)),
+        child:Directionality(textDirection:TextDirection.rtl,child:SetupPage(l:l,onDone:(){})))));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(),isNull);
+    await tester.ensureVisible(find.text('C2'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('C2'));await tester.pumpAndSettle();
+    expect(find.text(bandHints.last),findsOneWidget);
+    expect(find.text('ابدأ رحلتي'),findsOneWidget);
+    expect(tester.takeException(),isNull);
+  });
+
+  test('unique learning goals, complete tasks and evidence anchored in each reading',()async{
+    final l=await Learning.load();
+    expect(l.units.expand((u)=>u.steps).where((s)=>s.usage!=null).length,94);
+    expect(l.units.expand((u)=>u.steps).every((s)=>RegExp('[ء-ي]').hasMatch(s.why)),isTrue);
+    expect(l.units.map((u)=>u.goal).toSet().length,107);
+    expect(l.units.where((u)=>u.context.isNotEmpty).length,13);
+    for(final u in l.units) {
+      expect(u.pairs,isNotEmpty);
+      if(u.kind=='lesson') {
+        final gap=u.steps.last;
+        expect(gap.kind,'write');
+        expect(gap.solution,u.mission.model);
+        expect(gap.german!.replaceFirst('___',gap.answer),u.mission.model);
+        expect(u.steps[u.steps.length-2].accepts(u.mission.other),isFalse);
+        expect(u.mission.translation,isNotEmpty);
+        expect(u.steps.first.why, isNot(contains(' = ')));
+        if(u.context.isNotEmpty){
+          expect(u.pairs.length,greaterThanOrEqualTo(5));
+          expect(u.words.length,greaterThanOrEqualTo(7));
+          expect(u.soundTip,isNotEmpty);
+        }
+      }else{
+        for(final quote in u.steps.last.options) {
+          expect(u.pairs.first.first,contains(quote));
+        }
+        expect(u.readingLines.join(' '),u.pairs.first.first.replaceAll(RegExp(r'\s+'),' '));
+        expect(u.steps.last.answer,u.mission.model);
+      }
+    }
+    expect(l.byId('routine')!.steps[2].accepts('Heute arbeite ich.'),isTrue);
+    expect(l.byId('routine')!.steps[2].accepts('Heute ich arbeite.'),isFalse);
+    final q=l.byId('greetings')!.steps.last;
+    expect(q.accepts('HEISSEN'),isTrue);
+    expect(q.accepts('heißt'),isFalse);
+    final word=Exercise({'kind':'write','q':'','answer':'schön','why':''});
+    expect(word.accepts('schoen'),isTrue);
+    expect(word.accepts('schon'),isFalse);
+  });
+
+  testWidgets('dialogue, grammar, retrieval, reading evidence and a C2 qualification on a phone', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    tester.view.physicalSize=const Size(360,760);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey();
+    Future<void> mount(Widget page)async{
+      await tester.pumpWidget(RepaintBoundary(key:shot,child:MaterialApp(key:UniqueKey(),debugShowCheckedModeBanner:false,
+        theme:ThemeData(useMaterial3:true,fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans'],
+          colorScheme:ColorScheme.fromSeed(seedColor:teal,surface:cream),scaffoldBackgroundColor:cream,
+          textTheme:const TextTheme(bodyMedium:TextStyle(fontSize:15,color:ink,height:1.5))),
+        builder:(_,child)=>Directionality(textDirection:TextDirection.rtl,child:child!),home:page)));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(),isNull);
+    }
+    Future<void> tap(String label)async{
+      final item=find.text(label).first;
+      await tester.ensureVisible(item);
+      await tester.pumpAndSettle();
+      await tester.tap(item);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(),isNull);
+    }
+    final u=l.byId('time')!;
+    await mount(BriefPage(l:l,unit:u));
+    await tap('نطق بطيء');
+    await tap('إخفاء الترجمة');
+    expect(find.text(u.pairs.first[1]),findsNothing);
+    await tap('عرض الترجمة');
+    expect(find.text(u.pairs.first[1]),findsOneWidget);
+    await capture(tester,shot,'23-dialogue');
+    await tap('الشرح');
+    expect(find.text(u.grammar),findsOneWidget);
+    await capture(tester,shot,'24-explain');
+    await tap('دورك');
+    expect(find.text(u.mission.model),findsNothing);
+    await tap('اعرض نموذج الإجابة');
+    expect(find.text(u.mission.model),findsOneWidget);
+    await capture(tester,shot,'25-task');
+    expect(l.attempted,0);
+    await mount(ExercisePage(l:l,items:[QuestionRef(u,u.steps.length-1)]));
+    expect(find.text(u.mission.model),findsNothing);
+    await tap('أحتاج تلميحًا');
+    expect(find.textContaining('الحرف الأول'),findsOneWidget);
+    await tester.enterText(find.byType(TextField),'acht');
+    tester.testTextInput.hide();
+    await tester.pumpAndSettle();
+    await tap('تحقق من الإجابة');
+    expect(find.text(u.mission.model),findsOneWidget);
+    expect(find.text('تعلّم من الخطأ'),findsOneWidget);
+    await capture(tester,shot,'26-gap');
+    expect(l.due().single.unit,u.id);
+    final story=l.byId('academy-story-9')!;
+    await mount(BriefPage(l:l,unit:story));
+    await tap('دليل الفهم');
+    await tap('اعرض الدليل');
+    expect(find.text(story.mission.model),findsOneWidget);
+    await capture(tester,shot,'27-reading');
+    await mount(ExercisePage(l:l,items:[QuestionRef(story,story.steps.length-1)]));
+    await tap('ارجع إلى النص');
+    expect(find.text(story.readingLines.first),findsOneWidget);
+    await tester.tap(find.byTooltip('إغلاق النص'));
+    await tester.pumpAndSettle();
+    await tap(story.mission.model);
+    await tap('تحقق من الإجابة');
+    expect(find.text('أحسنت!'),findsOneWidget);
+    final words=l.byId('academy-story-14')!;
+    await mount(ExercisePage(l:l,items:[QuestionRef(words,words.steps.length-2)]));
+    final word=words.steps[words.steps.length-2];
+    expect(find.text(word.usage!),findsNothing);
+    await tap(word.answer);
+    await tap('تحقق من الإجابة');
+    expect(find.text(word.usage!),findsOneWidget);
+    await capture(tester,shot,'29-usage');
+    final c2=l.byId('academy-lesson-60')!;
+    await mount(BriefPage(l:l,unit:c2));
+    await tap('دورك');
+    await tap('اعرض نموذج الإجابة');
+    expect(find.text(c2.mission.model),findsOneWidget);
+    await capture(tester,shot,'28-c2');
+    expect(tester.takeException(),isNull);
   });
 }

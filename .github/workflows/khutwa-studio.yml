@@ -1,12 +1,11 @@
 name: Khutwa Flutter Studio
 on:
   push:
-    branches: [flutter-studio]
-    paths: ['studio/**','.github/workflows/khutwa-studio.yml']
+    branches: [flutter-studio, 'codex/khutwa-lina']
+    paths: ['studio/**', 'next/engine*', 'next/import_academy.py', 'upgrade*/*.json', 'khutwa64-*.bin', '.github/workflows/khutwa-studio.yml']
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
 concurrency:
   group: khutwa-studio-${{ github.ref }}
   cancel-in-progress: true
@@ -28,17 +27,8 @@ jobs:
           flutter-version: '3.29.3'
           channel: stable
           cache: true
-      - name: Import existing verified learning content
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p original-pack original-source
-          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/16135368215/zip" > original.zip
-          unzip -q original.zip -d original-pack
-          unzip -q original-pack/Khutwa-Reborn-Foundation-Full-Projects.zip -d original-source
-          python3 next/import_academy.py original-source/Shared/data next
-          node next/engine.test.cjs
-          node studio/export.cjs
+      - name: Verify and assemble offline curriculum from the checkout
+        run: python3 studio/prepare.py
       - name: Prepare licensed offline Arabic typeface
         run: |
           sudo apt-get update -qq
@@ -49,14 +39,25 @@ jobs:
           cp /usr/share/doc/fonts-noto-core/copyright studio/assets/font-license.txt
       - name: Generate separate native Android host
         run: |
-          flutter create --no-pub --platforms android --org app.khutwa --project-name studio build/studio
+          # Hosted runners have different preview signing keys. Let a learner
+          # try this branch beside earlier previews without uninstalling or erasing it.
+          org=app.khutwa
+          export KHUTWA_LABEL="خطوة Studio"
+          if [ "$GITHUB_REF_NAME" = "codex/khutwa-lina" ]; then
+            org=app.khutwa.lina.v07
+            export KHUTWA_LABEL="خطوة لينا 0.7"
+          fi
+          echo "STUDIO_PACKAGE=$org.studio" >> "$GITHUB_ENV"
+          flutter create --no-pub --platforms android --org "$org" --project-name studio build/studio
           rm -rf build/studio/lib build/studio/test
           cp -r studio/lib studio/test studio/assets build/studio/
           cp studio/pubspec.yaml build/studio/pubspec.yaml
           python3 - <<'PY'
           from pathlib import Path
+          import os
           p=Path('build/studio/android/app/src/main/AndroidManifest.xml')
-          s=p.read_text().replace('android:label="studio"','android:label="خطوة Studio"')
+          label=os.environ['KHUTWA_LABEL']
+          s=p.read_text().replace('android:label="studio"',f'android:label="{label}"')
           s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>')
           s=s.replace('<application','<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.INTERNET" />\n    <application',1)
           s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.speech.RecognitionService" /></intent>',1)
@@ -82,20 +83,47 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.3-Screens
+          name: Khutwa-Studio-0.7-Screens
           path: build/studio/evidence/*.png
           if-no-files-found: warn
       - name: Build optimized native Flutter Android preview
         working-directory: build/studio
-        run: flutter build apk --release
+        run: |
+          set -o pipefail
+          # Hosted IPs can hit a Central rate limit, even for the Flutter Gradle loader.
+          # Only use the Google-hosted Central mirror after that specific failure.
+          log="$RUNNER_TEMP/khutwa-gradle.log"
+          if ! flutter build apk --release 2>&1 | tee "$log"; then
+            grep -qE 'repo.maven.apache.org.*(429|Too Many Requests)' "$log" || exit 1
+            init="${GRADLE_USER_HOME:-$HOME/.gradle}/init.d"
+            mkdir -p "$init"
+            cat > "$init/khutwa-central.gradle" <<'GRADLE'
+          def centralMirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          beforeSettings { settings ->
+              settings.pluginManagement.repositories {
+                  maven { url = centralMirror }
+                  google()
+                  gradlePluginPortal()
+              }
+          }
+          allprojects {
+              buildscript.repositories { maven { url = centralMirror } }
+              repositories { maven { url = centralMirror } }
+          }
+          GRADLE
+            flutter build apk --release
+          fi
       - name: Check APK signature
         run: |
           tool=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
-          "$tool" verify --verbose build/studio/build/app/outputs/flutter-apk/app-release.apk
+          apk=build/studio/build/app/outputs/flutter-apk/app-release.apk
+          "$tool" verify --verbose "$apk"
+          "$(dirname "$tool")/aapt" dump badging "$apk" > "$RUNNER_TEMP/khutwa-manifest.txt"
+          grep -F "package: name='$STUDIO_PACKAGE' " "$RUNNER_TEMP/khutwa-manifest.txt"
           mkdir -p output
-          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-Studio-0.3.apk
+          cp "$apk" output/Khutwa-Studio-0.7.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.3-Preview
-          path: output/Khutwa-Studio-0.3.apk
+          name: Khutwa-Studio-0.7-Preview
+          path: output/Khutwa-Studio-0.7.apk
           if-no-files-found: error
