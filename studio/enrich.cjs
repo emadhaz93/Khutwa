@@ -99,9 +99,44 @@ function readings(units) {
     u.steps.push(exercise(u.mission,index++));
   }
 }
+// Each row covers the original items in order except the separate listening
+// and word-in-context items. Check the term so a changed source fails loudly.
+function revision(units) {
+  const usage = table('usage',4);
+  const seen = new Set();
+  for (const source of ['feedback','comprehension']) {
+    for (const line of read(source + '.psv').split(/\r?\n/)) {
+      const [raw,...notes] = line.split('|');
+      const k = source === 'feedback' ? 'l'+raw : raw;
+      const kind = {l:'lesson',s:'story',a:'article'}[k[0]];
+      const u = units.get('academy-' + kind + '-' + k.slice(1));
+      const exercises = u.steps.slice(kind === 'lesson' ? 1 : 0, -1);
+      assert.ok(!seen.has(k) && exercises.length === notes.length, k);
+      seen.add(k);
+      notes.forEach((why,i) => exercises[i].why = why);
+      const [term,example,translation] = usage.get(k);
+      const last = u.steps.at(-1);
+      assert.ok(last.q.includes(term), k);
+      last.usage = example;
+      last.why = translation;
+    }
+  }
+  assert.equal(seen.size,94);
+  assert.equal(usage.size,seen.size);
+  // These items also occur outside of the pre-lesson sequence in daily review.
+  const nuance = units.get('academy-lesson-11');
+  nuance.pairs[2][0]='„Das ist ja eine bemerkenswerte Pünktlichkeit!“, sagte sie nach einer Stunde Wartezeit.';
+  nuance.steps[2].q='ما الذي يجعل هذه العبارة ساخرة؟';
+  for (const [n,i,j] of [[11,2,2],[11,3,0],[16,2,0],[18,2,1],[23,2,1],[24,1,1],[30,1,0]]) {
+    const u = units.get('academy-lesson-' + n);
+    u.steps[i].de=u.pairs[j][0];
+  }
+}
+
 module.exports = function enrich(source) {
   const units = new Map(source.map(u => [u.id,structuredClone(u)]));
   firstSteps(units);
+  revision(units);
   lessons(units);
   readings(units);
   const result = [...units.values()];
@@ -114,16 +149,7 @@ module.exports = function enrich(source) {
       if (step.opts) assert.equal(new Set(step.opts).size, step.opts.length, u.id);
       if (step.kind === 'choose' || step.kind === 'listen') assert.ok(step.opts.includes(step.answer), u.id);
       if (step.solution) assert.equal(step.de.replace('___', step.answer), step.solution);
-      if (step.kind === 'listen' && step.why.includes(' = ')) {
-        step.why = 'المعنى بالعربية «' + step.answer + '»';
-      }
-      if (step.kind === 'choose' && step.why.includes(' = ') && step.q.startsWith('ما معنى')) {
-        const term = step.why.split(' = ')[0];
-        const example = u.pairs.find(([de]) => de.toLowerCase().includes(term.replace(/^(der|die|das) /,'').toLowerCase()));
-        if (example && u.kind === 'lesson') {
-          step.why = example[0] + '\n' + example[1];
-        } else step.why = 'معنى «' + term + '» هنا «' + step.answer + '».';
-      }
+      assert.ok(/[ء-ي]/.test(step.why) && step.why.length >= 12, u.id + ' ' + step.why);
     }
   }
   assert.equal(count,693);

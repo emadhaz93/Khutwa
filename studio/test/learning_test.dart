@@ -495,6 +495,8 @@ void main(){
 
   test('unique learning goals, complete tasks and evidence anchored in each reading',()async{
     final l=await Learning.load();
+    expect(l.units.expand((u)=>u.steps).where((s)=>s.usage!=null).length,94);
+    expect(l.units.expand((u)=>u.steps).every((s)=>RegExp('[ء-ي]').hasMatch(s.why)),isTrue);
     expect(l.units.map((u)=>u.goal).toSet().length,107);
     expect(l.units.where((u)=>u.context.isNotEmpty).length,13);
     for(final u in l.units) {
@@ -538,7 +540,7 @@ void main(){
     addTearDown(tester.view.resetDevicePixelRatio);
     final shot=GlobalKey();
     Future<void> mount(Widget page)async{
-      await tester.pumpWidget(RepaintBoundary(key:shot,child:MaterialApp(key:UniqueKey(),
+      await tester.pumpWidget(RepaintBoundary(key:shot,child:MaterialApp(key:UniqueKey(),debugShowCheckedModeBanner:false,
         theme:ThemeData(useMaterial3:true,fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans'],
           colorScheme:ColorScheme.fromSeed(seedColor:teal,surface:cream),scaffoldBackgroundColor:cream,
           textTheme:const TextTheme(bodyMedium:TextStyle(fontSize:15,color:ink,height:1.5))),
@@ -597,6 +599,14 @@ void main(){
     await tap(story.mission.model);
     await tap('تحقق من الإجابة');
     expect(find.text('أحسنت!'),findsOneWidget);
+    final words=l.byId('academy-story-14')!;
+    await mount(ExercisePage(l:l,items:[QuestionRef(words,words.steps.length-2)]));
+    final word=words.steps[words.steps.length-2];
+    expect(find.text(word.usage!),findsNothing);
+    await tap(word.answer);
+    await tap('تحقق من الإجابة');
+    expect(find.text(word.usage!),findsOneWidget);
+    await capture(tester,shot,'29-usage');
     final c2=l.byId('academy-lesson-60')!;
     await mount(BriefPage(l:l,unit:c2));
     await tap('دورك');

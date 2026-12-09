@@ -173,6 +173,7 @@ class _ErrorNotebookState extends State<ErrorNotebook> {
                 const SizedBox(height:10),
                 if(wrong!=null)answer('آخر إجابة خاطئة',wrong,const Color(0xff98451f),const Color(0xfffff1e8)),
                 answer('الإجابة الصحيحة',e.answer,teal,mint),
+                if(e.usage!=null)usageExample(context,e.usage!),
                 const SizedBox(height:6),Text(e.why,style:const TextStyle(fontSize:14,height:1.6)),
                 if(due)...[
                   const SizedBox(height:15),

@@ -434,7 +434,7 @@ class _ExercisePageState extends State<ExercisePage>{
   Future<void> check() async{
     if(saving||checked||!ready)return;
     FocusScope.of(context).unfocus();
-    setState((){right=e.accepts(answer);checked=true;saving=true;if(right)score++;journal.add({'answer':answer,'expected':e.solution??e.answer,'why':e.why,'right':right?'yes':'no'});widget.l.record(ref.unit,ref.index,right,answer:answer);checkpoint();});revealFeedback();if(right){HapticFeedback.lightImpact();}await persist();if(mounted)setState(()=>saving=false);
+    setState((){right=e.accepts(answer);checked=true;saving=true;if(right)score++;journal.add({'answer':answer,'expected':e.solution??e.answer,'why':e.usage==null?e.why:'${e.usage}\n${e.why}','right':right?'yes':'no'});widget.l.record(ref.unit,ref.index,right,answer:answer);checkpoint();});revealFeedback();if(right){HapticFeedback.lightImpact();}await persist();if(mounted)setState(()=>saving=false);
   }
   Future<void> next()async{
     if(!checked||saving)return;
@@ -486,6 +486,7 @@ class _ExercisePageState extends State<ExercisePage>{
             if(!right)...[const SizedBox(height:6),Text('الصحيح: ${e.answer}')],
             if(right&&e.kind=='write'&&answer.trim()!=e.answer)Text('الكتابة القياسية «${e.answer}»'),
             if(right&&e.kind=='order'&&answer!=e.answer)Text('ترتيب آخر صحيح «${e.answer}»'),
+            if(e.usage!=null)usageExample(context,e.usage!),
             const SizedBox(height:5),Text(e.why,style:const TextStyle(height:1.65)),
           ]),color:right?mint:const Color(0xffffeee4))),
       ],

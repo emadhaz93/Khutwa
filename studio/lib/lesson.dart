@@ -175,3 +175,11 @@ void showReading(BuildContext context, Unit unit) {
       ])),
     ])));
 }
+
+Widget usageExample(BuildContext context, String text) => Padding(
+  padding:const EdgeInsets.only(top:8),
+  child:Row(children:[
+    Expanded(child:german(text,size:16)),
+    IconButton(tooltip:'استمع إلى المثال',onPressed:()=>speak(context,text),
+      icon:const Icon(Icons.volume_up_outlined,color:teal)),
+  ]));

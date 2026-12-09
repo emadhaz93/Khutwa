@@ -7,10 +7,10 @@ part 'phrases.dart';
 
 class Exercise {
   Exercise(Map<String,dynamic> m):kind=m['kind'],question=m['q'],german=m['de'],
-    answer=m['answer'],why=m['why'],solution=m['solution'],
+    answer=m['answer'],why=m['why'],solution=m['solution'],usage=m['usage'],
     options=List<String>.from(m['opts']??[]),aliases=List<String>.from(m['aliases']??[]);
   final String kind,question,answer,why;
-  final String? german, solution;
+  final String? german, solution, usage;
   final List<String> options,aliases;
   static String normalize(String value)=>value.trim().toLowerCase()
     .replaceAll(RegExp(r'[.,!?،؟]'),'').replaceAll(RegExp(r'\s+'),' ');

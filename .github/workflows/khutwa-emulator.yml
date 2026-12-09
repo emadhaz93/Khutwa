@@ -83,7 +83,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for _ in {1..60}; do
+          for _ in {1..105}; do
             status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$APK_RUN" --jq '.conclusion // .status')
             case "$status" in
               success) break ;;

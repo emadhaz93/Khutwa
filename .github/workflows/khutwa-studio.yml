@@ -88,7 +88,31 @@ jobs:
           if-no-files-found: warn
       - name: Build optimized native Flutter Android preview
         working-directory: build/studio
-        run: flutter build apk --release
+        run: |
+          set -o pipefail
+          # Hosted IPs can hit a Central rate limit, even for the Flutter Gradle loader.
+          # Only use the Google-hosted Central mirror after that specific failure.
+          log="$RUNNER_TEMP/khutwa-gradle.log"
+          if ! flutter build apk --release 2>&1 | tee "$log"; then
+            grep -qE 'repo.maven.apache.org.*(429|Too Many Requests)' "$log" || exit 1
+            init="${GRADLE_USER_HOME:-$HOME/.gradle}/init.d"
+            mkdir -p "$init"
+            cat > "$init/khutwa-central.gradle" <<'GRADLE'
+          def centralMirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          beforeSettings { settings ->
+              settings.pluginManagement.repositories {
+                  maven { url = centralMirror }
+                  google()
+                  gradlePluginPortal()
+              }
+          }
+          allprojects {
+              buildscript.repositories { maven { url = centralMirror } }
+              repositories { maven { url = centralMirror } }
+          }
+          GRADLE
+            flutter build apk --release
+          fi
       - name: Check APK signature
         run: |
           tool=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
