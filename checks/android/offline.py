@@ -1,0 +1,123 @@
+"""Drive only the isolated CI emulator. The installed release contains no test hooks."""
+from pathlib import Path
+import re
+import subprocess
+import time
+import unicodedata
+import xml.etree.ElementTree as ET
+
+PACKAGE = 'app.khutwa.lina.v05.studio'
+OUT = Path('evidence')
+OUT.mkdir(exist_ok=True)
+
+
+def adb(*args):
+    return subprocess.check_output(['adb', *map(str, args)], timeout=24)
+
+
+def shell(*args):
+    return adb('shell', *args).decode().strip()
+
+
+def capture(name):
+    raw = adb('exec-out', 'screencap', '-p')
+    assert raw.startswith(b'\x89PNG') and len(raw) > 4000
+    (OUT / (name + '.png')).write_bytes(raw)
+
+
+def clean(text):
+    return ''.join(c for c in unicodedata.normalize('NFC', text)
+                   if unicodedata.category(c) not in {'Mn', 'Cf'}).strip()
+
+
+def nodes():
+    shell('uiautomator', 'dump', '/sdcard/view.xml')
+    raw = adb('exec-out', 'cat', '/sdcard/view.xml')
+    root = ET.fromstring(raw)
+    result = []
+    for element in root.iter('node'):
+        attrs = element.attrib
+        if attrs.get('package') != PACKAGE:
+            continue
+        label = clean(attrs.get('content-desc') or attrs.get('text') or '')
+        bounds = [int(x) for x in re.findall(r'\d+', attrs['bounds'])]
+        if label and len(bounds) == 4:
+            result.append((label, bounds))
+    return result
+
+
+def locate(needle, *, scroll=False, attempts=4):
+    target = clean(needle)
+    items = []
+    for attempt in range(attempts):
+        try:
+            items = nodes()
+        except (subprocess.CalledProcessError, ET.ParseError):
+            time.sleep(1)
+            continue
+        for label, (x, y, right, bottom) in sorted(items, key=lambda v: len(v[0])):
+            if target in label and bottom > y and right > x:
+                print('Found', needle, flush=True)
+                return (x + right) // 2, (y + bottom) // 2
+        if scroll and items and attempt >= 1:
+            shell('input', 'swipe', 370, 1190, 370, 550, 420)
+        time.sleep(.6)
+    raise AssertionError(f'Cannot locate {needle!r}. Visible controls: {items!r}')
+
+
+def tap(needle, *, scroll=False):
+    shell('input', 'tap', *locate(needle, scroll=scroll))
+    time.sleep(.65)
+
+
+def launch():
+    shell('am', 'start', '-W', '-n', PACKAGE + '/.MainActivity')
+    time.sleep(2)
+
+
+def run():
+    assert shell('getprop', 'ro.kernel.qemu') == '1'
+    assert shell('settings', 'get', 'global', 'airplane_mode_on') == '1'
+    launch()
+    locate('ابدأ الآن', scroll=True)
+    capture('01-welcome')
+    tap('ابدأ الآن')
+    tap('ابدأ رحلتي', scroll=True)
+    locate('ابدأ التعلم')
+    capture('02-home')
+    tap('ابدأ التعلم')
+    tap('ابدأ التمارين')
+    tap('مساء الخير')
+    tap('تحقق من الإجابة')
+    locate('متابعة')
+    capture('03-feedback')
+    shell('am', 'force-stop', PACKAGE)
+    launch()
+    tap('تابع من حيث توقفت')
+    locate('متابعة')
+    capture('04-resumed')
+    shell('input', 'keyevent', 'BACK')
+    tap('المراجعة')
+    tap('دفتر أخطائي')
+    locate('صباح الخير')
+    locate('مساء الخير')
+    capture('05-notebook')
+    shell('input', 'keyevent', 'BACK')
+    tap('الرئيسية')
+    tap('المكتبة')
+    tap('حوارات مسموعة')
+    tap('التحية والسؤال عن الحال')
+    tap('استمع')
+    locate('إيقاف مؤقت', attempts=2)
+    capture('06-local-audio')
+    assert shell('settings', 'get', 'global', 'airplane_mode_on') == '1'
+    print('Offline install, restart, notebook and playback state verified.')
+
+
+if __name__ == '__main__':
+    try:
+        run()
+    except Exception:
+        capture('failure')
+        print(shell('logcat', '-d', '-t', 80, 'AndroidRuntime:E', 'flutter:E', '*:S'))
+        raise
