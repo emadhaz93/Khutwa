@@ -7,7 +7,7 @@ class WelcomePage extends StatelessWidget{
     Container(width:double.infinity,decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xffd7eafa),Color(0xfff6f8fb)])),child:Column(children:[
       const SizedBox(height:28),brandLogo(size:88),const SizedBox(height:8),
       const Text('خطوة',style:TextStyle(fontSize:36,fontWeight:FontWeight.w800,color:ink,height:1.1)),
-      const Text('Khutwa',textDirection:TextDirection.ltr,style:TextStyle(fontSize:23,fontWeight:FontWeight.w700,color:ink,fontFamily:'sans-serif')),
+      const Text('Khutwa',textDirection:TextDirection.ltr,style:TextStyle(fontSize:23,fontWeight:FontWeight.w700,color:ink,fontFamily:'NotoSans')),
       const SizedBox(height:14),
       Stack(children:[berlinPicture(height:230),Positioned.fill(child:DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Colors.transparent,Colors.transparent,const Color(0xfff6f8fb)],stops:const [0,.72,1]))))]),
       const Padding(padding:EdgeInsets.fromLTRB(18,0,18,15),child:Text('تعلّم الألمانية\nبأسلوب عملي وممتع',textAlign:TextAlign.center,style:TextStyle(color:ink,fontSize:25,fontWeight:FontWeight.w800,height:1.45))),
