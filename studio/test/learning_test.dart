@@ -135,15 +135,15 @@ void main(){
     expect(tester.takeException(),isNull);
     await tester.ensureVisible(find.text('دليل الحياة'));await tester.tap(find.text('دليل الحياة'));await tester.pumpAndSettle();
     expect(find.byType(LifeGuide),findsOneWidget);
-    await tester.enterText(find.byType(TextField),'Kaution');await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField),'Kaution');tester.testTextInput.hide();await tester.pumpAndSettle();
     expect(find.text('Wie hoch ist die Kaution?'),findsOneWidget);
     await tester.scrollUntilVisible(find.byTooltip('حفظ العبارة'),130,scrollable:find.byType(Scrollable).first);
     await tester.tap(find.byTooltip('حفظ العبارة'));await tester.pumpAndSettle();expect(l.favorites.length,1);
     await capture(tester,shot,'07-life-guide');expect(tester.takeException(),isNull);
-    await tester.pageBack();await tester.pumpAndSettle();
+    await tester.tap(find.byType(BackButton));await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('تحدي اليوم'));await tester.tap(find.text('تحدي اليوم'));await tester.pumpAndSettle();expect(find.byType(DailyHub),findsOneWidget);
     await capture(tester,shot,'08-daily');expect(tester.takeException(),isNull);
-    await tester.pageBack();await tester.pumpAndSettle();
+    await tester.tap(find.byType(BackButton));await tester.pumpAndSettle();
     await tester.tap(find.text('المحادثة'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await capture(tester,shot,'09-conversations');
     await tester.tap(find.text('ملفي').last);await tester.pumpAndSettle();expect(find.text('إنجازاتي'),findsOneWidget);
