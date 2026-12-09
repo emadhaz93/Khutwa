@@ -9,6 +9,15 @@ import 'package:studio/learning.dart';
 import 'package:studio/main.dart';
 
 Future<void> capture(WidgetTester tester,GlobalKey key,String name)async{
+  await tester.runAsync(()async{
+    final context=key.currentContext!;
+    await precacheImage(MemoryImage(logoBytes),context);
+    await precacheImage(MemoryImage(berlinBytes),context);
+    await precacheImage(MemoryImage(cafeBytes),context);
+    for(final widget in tester.widgetList<Image>(find.byType(Image))){
+      await precacheImage(widget.image,context);
+    }
+  });
   await tester.pumpAndSettle();
   final boundary=key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   await tester.runAsync(()async{
@@ -26,6 +35,13 @@ void main(){
     font.addFont(rootBundle.load('assets/fonts/NotoSansArabic-Regular.ttf'));
     font.addFont(rootBundle.load('assets/fonts/NotoSansArabic-Bold.ttf'));
     await font.load();
+    final latin=FontLoader('NotoSans');
+    latin.addFont(rootBundle.load('assets/fonts/NotoSans-Regular.ttf'));
+    latin.addFont(rootBundle.load('assets/fonts/NotoSans-Bold.ttf'));
+    await latin.load();
+    final material=FontLoader('MaterialIcons');
+    material.addFont(rootBundle.load('assets/fonts/MaterialIcons-Regular.otf'));
+    await material.load();
   });
   setUp(()=>SharedPreferences.setMockInitialValues({}));
   test('all source-backed units, all levels, mastery and review scheduling',()async{
