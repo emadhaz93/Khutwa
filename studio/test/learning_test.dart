@@ -12,8 +12,8 @@ Future<void> capture(WidgetTester tester,GlobalKey key,String name)async{
   await tester.runAsync(()async{
     final context=tester.element(find.byType(Scaffold).first);
     await precacheImage(MemoryImage(logoBytes),context);
-    await precacheImage(MemoryImage(berlinBytes),context);
-    await precacheImage(MemoryImage(cafeBytes),context);
+    await precacheImage(const AssetImage(berlinArt),context);
+    await precacheImage(const AssetImage(cafeArt),context);
     for(final widget in tester.widgetList<Image>(find.byType(Image))){
       await precacheImage(widget.image,context);
     }
@@ -164,5 +164,101 @@ void main(){
     await capture(tester,shot,'09-conversations');
     await tester.tap(find.text('ملفي').last);await tester.pumpAndSettle();expect(find.text('إنجازاتي'),findsOneWidget);
     await capture(tester,shot,'10-profile');expect(tester.takeException(),isNull);
+  });
+
+  test('resume a later lesson without moving the whole course or the goal', () async {
+    final l = await Learning.load();
+    final cafe = l.byId('cafe')!;
+    l.drafts[cafe.id] = {'at':0,'score':0,'checked':false,'order':[],'journal':[]};
+    await l.save();
+    final reloaded = await Learning.load();
+    expect(reloaded.next.id, 'cafe');
+    expect(reloaded.nextIn('B1').level,'B1');
+    reloaded.drafts.clear();
+    expect(reloaded.next.id,'greetings');
+    final day = DateTime(2026,12,9);
+    reloaded.finish(cafe, cafe.steps.length, now:day);
+    reloaded.finish(cafe, cafe.steps.length, now:day);
+    final reading = reloaded.forLevel('A1',reading:true).first;
+    reloaded.finish(reading,reading.steps.length,now:day);
+    expect(reloaded.lessonsOn(day),1);
+    expect(reloaded.lessonCount,1);
+    final tomorrow=DateTime(2026,12,10);
+    reloaded.finish(cafe, cafe.steps.length, now:tomorrow);
+    expect(reloaded.lessonsOn(tomorrow),1);
+    for(final s in scenarios) {
+      expect(replyMeanings[s.id]?.length,s.turns.length);
+    }
+    for (final unit in l.units) {
+      expect((await rootBundle.load(unit.image)).lengthInBytes, greaterThan(1000));
+    }
+  });
+
+  testWidgets('cafe feedback, speech screen, saved reply, restart and actual score', (tester) async {
+    final l = (await tester.runAsync(()=>Learning.load()))!;
+    l.started = true;
+    l.name = 'أحمد';
+    final cafe = scenarios.firstWhere((s)=>s.id=='order');
+    tester.view.physicalSize = const Size(360,740);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize); addTearDown(tester.view.resetDevicePixelRatio);
+    final shot = GlobalKey();
+    Future<void> tap(String text) async {
+      final item = find.text(text).first;
+      await tester.ensureVisible(item);
+      await tester.pumpAndSettle();
+      await tester.tap(item);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(),isNull);
+    }
+    Future<void> back() async {
+      await tester.pageBack(); await tester.pumpAndSettle();
+    }
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));
+    await tester.pumpAndSettle();
+    await tap('المكتبة');
+    expect(find.byType(StudioLibrary), findsOneWidget);
+    await capture(tester,shot,'11-library');
+    await back();
+    await tap('المسار');
+    await tap('في المقهى');
+    await tap('تدرّب على المحادثة · طلب مشروب في المقهى');
+    await tap('أظهر المعنى');
+    expect(find.text('ماذا تود أن تشرب؟'), findsOneWidget);
+    await capture(tester,shot,'12-cafe');
+    await tap('Ein Wasser, bitte.');
+    expect(find.text('طلبت ماءً. المطلوب هنا قهوة.'),findsOneWidget);
+    await tap('احفظ للمراجعة');
+    expect(l.wordsDue().single.german, 'Einen Kaffee, bitte.');
+    await capture(tester,shot,'13-correction');
+    await tap('تدرّب على الرد');
+    expect(find.byType(SpeakingPage),findsOneWidget);
+    await capture(tester,shot,'14-speak');
+    await tap('تدرّب بالكتابة');
+    await tester.enterText(find.byType(TextField),'Ein Kaffee, bitte.');
+    tester.testTextInput.hide(); await tester.pumpAndSettle();
+    await tap('قارن إجابتي');
+    expect(find.textContaining('نقول einen Kaffee'),findsOneWidget);
+    await back();
+    await tap('متابعة');
+    await back();
+    final restored = (await tester.runAsync(()=>Learning.load()))!;
+    expect(restored.dialogueDrafts['order'],[1,1]);
+    expect(restored.wordsDue().single.arabic,'قهوة من فضلك.');
+    await tester.pumpWidget(MaterialApp(home:DialoguePage(l:restored,scene:cafe)));
+    await tester.pumpAndSettle();
+    expect(find.text('Mit Milch oder ohne Milch?'),findsOneWidget);
+    await tap('Mit Milch, bitte.');
+    await tap('متابعة');
+    await tap('Hier, bitte. Danke!');
+    await tap('متابعة');
+    expect(find.text('أكملت المحادثة!'),findsOneWidget);
+    final done=(await tester.runAsync(()=>Learning.load()))!;
+    expect(done.conversations['order'],2);
+    expect(done.dialogueDrafts, isEmpty);
+    expect(done.today,0);
+    done.rate(done.wordsDue().single,true);
+    await done.save();
+    expect((await tester.runAsync(()=>Learning.load()))!.wordsDue(),isEmpty);
   });
 }
