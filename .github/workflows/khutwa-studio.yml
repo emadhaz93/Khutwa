@@ -39,14 +39,25 @@ jobs:
           cp /usr/share/doc/fonts-noto-core/copyright studio/assets/font-license.txt
       - name: Generate separate native Android host
         run: |
-          flutter create --no-pub --platforms android --org app.khutwa --project-name studio build/studio
+          # Hosted runners have different preview signing keys. Let a learner
+          # try this branch beside Studio 0.3 without uninstalling or erasing it.
+          org=app.khutwa
+          export KHUTWA_LABEL="خطوة Studio"
+          if [ "$GITHUB_REF_NAME" = "codex/khutwa-lina" ]; then
+            org=app.khutwa.lina
+            export KHUTWA_LABEL="خطوة لينا"
+          fi
+          echo "STUDIO_PACKAGE=$org.studio" >> "$GITHUB_ENV"
+          flutter create --no-pub --platforms android --org "$org" --project-name studio build/studio
           rm -rf build/studio/lib build/studio/test
           cp -r studio/lib studio/test studio/assets build/studio/
           cp studio/pubspec.yaml build/studio/pubspec.yaml
           python3 - <<'PY'
           from pathlib import Path
+          import os
           p=Path('build/studio/android/app/src/main/AndroidManifest.xml')
-          s=p.read_text().replace('android:label="studio"','android:label="خطوة Studio"')
+          label=os.environ['KHUTWA_LABEL']
+          s=p.read_text().replace('android:label="studio"',f'android:label="{label}"')
           s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>')
           s=s.replace('<application','<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.INTERNET" />\n    <application',1)
           s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.speech.RecognitionService" /></intent>',1)
@@ -81,9 +92,12 @@ jobs:
       - name: Check APK signature
         run: |
           tool=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
-          "$tool" verify --verbose build/studio/build/app/outputs/flutter-apk/app-release.apk
+          apk=build/studio/build/app/outputs/flutter-apk/app-release.apk
+          "$tool" verify --verbose "$apk"
+          "$(dirname "$tool")/aapt" dump badging "$apk" > "$RUNNER_TEMP/khutwa-manifest.txt"
+          grep -F "package: name='$STUDIO_PACKAGE' " "$RUNNER_TEMP/khutwa-manifest.txt"
           mkdir -p output
-          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-Studio-0.4.apk
+          cp "$apk" output/Khutwa-Studio-0.4.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Khutwa-Studio-0.4-Preview
