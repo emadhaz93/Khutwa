@@ -6,16 +6,41 @@ import 'package:shared_preferences/shared_preferences.dart';
 part 'phrases.dart';
 
 class Exercise {
-  Exercise(Map<String,dynamic> m): kind=m['kind'],question=m['q'],german=m['de'],answer=m['answer'],why=m['why'],options=List<String>.from(m['opts']??[]);
+  Exercise(Map<String,dynamic> m):kind=m['kind'],question=m['q'],german=m['de'],
+    answer=m['answer'],why=m['why'],solution=m['solution'],
+    options=List<String>.from(m['opts']??[]),aliases=List<String>.from(m['aliases']??[]);
   final String kind,question,answer,why;
-  final String? german;
-  final List<String> options;
-  static String normalize(String value)=>value.trim().toLowerCase().replaceAll(RegExp(r'[.,!?،؟]'),'').replaceAll(RegExp(r'\s+'),' ');
-  bool accepts(String value)=>normalize(answer)==normalize(value);
+  final String? german, solution;
+  final List<String> options,aliases;
+  static String normalize(String value)=>value.trim().toLowerCase()
+    .replaceAll(RegExp(r'[.,!?،؟]'),'').replaceAll(RegExp(r'\s+'),' ');
+  // Keyboard substitutions are one-way. In particular, schon is not schön.
+  bool accepts(String value) {
+    final input=normalize(value);
+    for(final allowed in [answer,...aliases]) {
+      final target=normalize(allowed);
+      if(input==target) return true;
+      if(kind=='write') {
+        final pattern=RegExp.escape(target).replaceAll('ä','(?:ä|ae)').replaceAll('ö','(?:ö|oe)')
+          .replaceAll('ü','(?:ü|ue)').replaceAll('ß','(?:ß|ss)');
+        if(RegExp('^$pattern\$').hasMatch(input)) return true;
+      }
+    }
+    return false;
+  }
+}
+
+class Mission {
+  Mission(Map<String,dynamic> m):task=m['task'],model=m['model'],other=m['other'],
+    translation=m['translation']??'',why=m['why'];
+  final String task,model,other,translation,why;
 }
 class Unit {
-  Unit(Map<String,dynamic> m): id=m['id'],level=m['level'],kind=m['kind'],title=m['title'],subtitle=m['subtitle'],goal=m['goal'],art=m['art'],grammar=m['grammar']??'',words=(m['words'] as List).map((w)=>List<String>.from(w)).toList(),pairs=(m['pairs'] as List? ?? []).map((w)=>List<String>.from(w)).toList(),steps=(m['steps'] as List).map((e)=>Exercise(Map<String,dynamic>.from(e))).toList();
-  final String id,level,kind,title,subtitle,goal,grammar;
+  Unit(Map<String,dynamic> m): id=m['id'],context=m['context']??'',soundTip=m['soundTip']??'',mission=Mission(m['mission']),level=m['level'],kind=m['kind'],title=m['title'],subtitle=m['subtitle'],goal=m['goal'],art=m['art'],grammar=m['grammar']??'',words=(m['words'] as List).map((w)=>List<String>.from(w)).toList(),pairs=(m['pairs'] as List? ?? []).map((w)=>List<String>.from(w)).toList(),steps=(m['steps'] as List).map((e)=>Exercise(Map<String,dynamic>.from(e))).toList();
+  final String id,level,kind,title,subtitle,goal,grammar,context,soundTip;
+  final Mission mission;
+  List<String> get readingLines => pairs.first.first.split(
+    RegExp(r'(?<=[.!?])\s+|(?<=[.!?]“)\s+'));
   final String? art;
   final List<List<String>> words,pairs;
   final List<Exercise> steps;
@@ -212,7 +237,7 @@ class Learning {
     if (requireMatch) {
       for (int i=0; i<j.length; i++) {
         final step=steps[i],row=j[i] as Map;
-        if (row['expected']!=step.answer || row['right']!=(step.accepts(row['answer'] as String)?'yes':'no')) {
+        if (row['expected']!=(step.solution??step.answer) || row['right']!=(step.accepts(row['answer'] as String)?'yes':'no')) {
           return null;
         }
       }

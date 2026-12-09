@@ -6,7 +6,7 @@ import time
 import unicodedata
 import xml.etree.ElementTree as ET
 
-PACKAGE = 'app.khutwa.lina.v06.studio'
+PACKAGE = 'app.khutwa.lina.v07.studio'
 OUT = Path('evidence')
 OUT.mkdir(exist_ok=True)
 
@@ -101,6 +101,15 @@ def run():
     capture('07-profile')
     tap('الرئيسية')
     tap('ابدأ التعلم')
+    locate('الحوار')
+    capture('12-dialogue')
+    tap('الشرح')
+    locate('انتبه للنطق')
+    capture('13-language')
+    tap('دورك')
+    tap('اعرض نموذج الإجابة')
+    locate('Wie heißen Sie?')
+    capture('14-application')
     tap('ابدأ التمارين')
     tap('مساء الخير')
     tap('تحقق من الإجابة')

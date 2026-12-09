@@ -167,8 +167,8 @@ class _ErrorNotebookState extends State<ErrorNotebook> {
                   Text(reviewDate(row.due),style:const TextStyle(color:teal,fontWeight:FontWeight.w700,fontSize:13))]),
                 const SizedBox(height:14),heading(e.question),
                 if(e.german!=null)Row(children:[
-                  Expanded(child:german(e.german!,size:17)),
-                  IconButton(tooltip:'استمع',onPressed:()=>speak(context,e.german!),icon:const Icon(Icons.volume_up_rounded,color:teal)),
+                  Expanded(child:german(e.solution??e.german!,size:17)),
+                  IconButton(tooltip:'استمع',onPressed:()=>speak(context,e.solution??e.german!),icon:const Icon(Icons.volume_up_rounded,color:teal)),
                 ]),
                 const SizedBox(height:10),
                 if(wrong!=null)answer('آخر إجابة خاطئة',wrong,const Color(0xff98451f),const Color(0xfffff1e8)),

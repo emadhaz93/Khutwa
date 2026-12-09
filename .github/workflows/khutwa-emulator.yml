@@ -92,11 +92,11 @@ jobs:
             esac
           done
           test "$status" = success
-          gh run download "$APK_RUN" --name Khutwa-Studio-0.6-Preview --dir apk
+          gh run download "$APK_RUN" --name Khutwa-Studio-0.7-Preview --dir apk
           sha256sum apk/*.apk
       - name: Install the release APK and verify the offline learning journey
         run: |
-          adb install apk/Khutwa-Studio-0.6.apk
+          adb install apk/Khutwa-Studio-0.7.apk
           python3 checks/android/offline.py
       - name: Preserve emulator screenshots
         if: always()
