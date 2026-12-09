@@ -205,6 +205,10 @@ void main(){
     final shot = GlobalKey();
     Future<void> tap(String text) async {
       final item = find.text(text).first;
+      if (item.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(item, 180,
+          scrollable: find.byType(Scrollable).first, maxScrolls: 10);
+      }
       await tester.ensureVisible(item);
       await tester.pumpAndSettle();
       await tester.tap(item);
@@ -212,7 +216,8 @@ void main(){
       expect(tester.takeException(),isNull);
     }
     Future<void> back() async {
-      await tester.pageBack(); await tester.pumpAndSettle();
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
     }
     await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));
     await tester.pumpAndSettle();
