@@ -114,9 +114,14 @@ void main(){
     await tester.enterText(find.byType(TextField),'أحمد');
     tester.testTextInput.hide();await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.scrollUntilVisible(find.text('ابدأ رحلتي'),180,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
-    expect(find.text('أهلًا أحمد'),findsOneWidget);await capture(tester,shot,'02-home');
+    expect(find.text('أهلًا أحمد'),findsOneWidget);expect(find.byType(RingProgress),findsOneWidget);await capture(tester,shot,'02-home');
     await tester.tap(find.text('المسار'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
-    expect(find.byType(LessonRoad),findsOneWidget);await capture(tester,shot,'03-path');
+    expect(find.byType(LevelWorld),findsOneWidget);await capture(tester,shot,'03-path');
+    await tester.tap(find.descendant(of:find.byType(LevelWorld),matching:find.text('B1')));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    expect(tester.widget<LevelWorld>(find.byType(LevelWorld)).selected,'B1');
+    await tester.tap(find.descendant(of:find.byType(LevelWorld),matching:find.text('A1')));await tester.pumpAndSettle();
+    expect(tester.widget<LevelWorld>(find.byType(LevelWorld)).selected,'A1');
+    await tester.scrollUntilVisible(find.byType(LessonRoad),250);expect(find.byType(LessonRoad),findsOneWidget);await capture(tester,shot,'03b-level-lessons');
     await tester.tap(find.text('الرئيسية'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
 
     await tester.ensureVisible(find.text('ابدأ التعلم'));await tester.tap(find.text('ابدأ التعلم'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
@@ -162,6 +167,19 @@ void main(){
     await tester.tap(find.byType(BackButton));await tester.pumpAndSettle();
     await tester.tap(find.text('المحادثة'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await capture(tester,shot,'09-conversations');
+    await tester.scrollUntilVisible(find.text('طلب مشروب في المقهى'),180);
+    await tester.tap(find.text('طلب مشروب في المقهى'));await tester.pumpAndSettle();
+    expect(find.byType(DialoguePage),findsOneWidget);expect(tester.takeException(),isNull);
+    await capture(tester,shot,'09b-practical-dialogue');
+    await tester.scrollUntilVisible(find.text('Einen Kaffee, bitte.'),160);
+    await tester.tap(find.text('Einen Kaffee, bitte.'));await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.byTooltip('تدرّب على نطق الرد'),180);
+    await tester.tap(find.byTooltip('تدرّب على نطق الرد'));await tester.pumpAndSettle();
+    expect(find.byType(SpeakingPage),findsOneWidget);expect(tester.takeException(),isNull);
+    await capture(tester,shot,'09c-speaking');
+    await tester.tap(find.byType(BackButton));await tester.pumpAndSettle();
+    await tester.tap(find.byType(BackButton));await tester.pumpAndSettle();
+
     await tester.tap(find.text('ملفي').last);await tester.pumpAndSettle();expect(find.text('إنجازاتي'),findsOneWidget);
     await capture(tester,shot,'10-profile');expect(tester.takeException(),isNull);
   });
