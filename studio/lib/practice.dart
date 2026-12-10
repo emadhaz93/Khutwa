@@ -64,7 +64,7 @@ class DialoguePage extends StatefulWidget{
   @override State<DialoguePage> createState()=>_DialoguePageState();
 }
 class _DialoguePageState extends State<DialoguePage>{
-  int at=0,score=0;int? chosen;bool hint=false,finished=false,saving=false;
+  int at=0,score=0;int? chosen;bool hint=true,finished=false,saving=false;
   final replies=<int>[];
   Scenario get scene=>widget.scene;
   Turn get turn=>scene.turns[at];
@@ -76,7 +76,7 @@ class _DialoguePageState extends State<DialoguePage>{
       try{await widget.l.save();}catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذر حفظ النتيجة.'))); }
       if(mounted)setState((){finished=true;saving=false;});return;
     }
-    setState((){at++;chosen=null;hint=false;});
+    setState((){at++;chosen=null;hint=true;});
   }
   Widget bubble(String name,String text,{bool user=false})=>Align(alignment:user?AlignmentDirectional.centerEnd:AlignmentDirectional.centerStart,child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:300),child:Container(padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:user?mint:Colors.white,border:Border.all(color:line),borderRadius:BorderRadius.circular(16)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[caption(name),const SizedBox(height:4),german(text,size:17)]))));
   @override Widget build(BuildContext context){
@@ -87,8 +87,8 @@ class _DialoguePageState extends State<DialoguePage>{
         bubble(scene.role,scene.turns[i].question),const SizedBox(height:6),bubble('أنت',scene.turns[i].options[replies[i]],user:true),const SizedBox(height:6),
         if(replies[i]!=scene.turns[i].correct)panel(Text('الرد المناسب: ${scene.turns[i].options[scene.turns[i].correct]}'),color:const Color(0xffffeee4)),const SizedBox(height:12)],
       fullButton('موقف آخر',()=>Navigator.pop(context))]));
-    return Scaffold(appBar:AppBar(title:Text(scene.title)),body:ListView(padding:const EdgeInsets.all(18),children:[
-      ClipRRect(borderRadius:BorderRadius.circular(20),child:Stack(children:[scene.id=='order'?Image.memory(cafeBytes,height:230,width:double.infinity,fit:BoxFit.cover):sceneArt(scene,height:230),Positioned(top:9,right:9,child:badge('${scene.level} · ${scene.role}',color:Colors.white)),Positioned(bottom:10,left:10,right:10,child:panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[Expanded(child:german(turn.question,size:16)),IconButton(onPressed:()=>speak(context,turn.question),icon:const Icon(Icons.volume_up_outlined,color:teal),tooltip:'استمع')]),if(hint)Text(turn.translation)]),padding:const EdgeInsets.all(10))) ])),
+    return Scaffold(appBar:AppBar(title:const Text('محادثة عملية')),body:ListView(padding:const EdgeInsets.all(18),children:[
+      ClipRRect(borderRadius:BorderRadius.circular(20),child:Stack(children:[scene.id=='order'?Image.memory(cafeBytes,height:246,width:double.infinity,fit:BoxFit.cover):sceneArt(scene,height:246),Positioned(top:9,right:9,child:badge('${scene.level} · ${scene.role}',color:Colors.white)),Positioned(bottom:10,left:10,right:10,child:panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[Expanded(child:german(turn.question,size:16)),IconButton(onPressed:()=>speak(context,turn.question),icon:const Icon(Icons.volume_up_outlined,color:teal),tooltip:'استمع')]),if(hint)Text(turn.translation)]),padding:const EdgeInsets.all(10))) ])),
       const SizedBox(height:12),Row(children:[Expanded(child:progress((at+(chosen!=null?1:0))/scene.turns.length)),const SizedBox(width:10),caption('${at+1} / ${scene.turns.length}')]),
       if(at>0)ExpansionTile(title:Text('المحادثة السابقة · $at'),children:[for(int i=0;i<at;i++)...[
         bubble(scene.role,scene.turns[i].question),const SizedBox(height:7),bubble('أنت',scene.turns[i].options[replies[i]],user:true),const SizedBox(height:7)]]),
@@ -100,7 +100,10 @@ class _DialoguePageState extends State<DialoguePage>{
       if(chosen!=null)...[
         bubble('أنت',turn.options[chosen!],user:true),const SizedBox(height:10),
         panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(chosen==turn.correct?'رد مناسب!':'جرّب هذا الرد'),german(turn.options[turn.correct]),const SizedBox(height:5),Text(turn.explanation),TextButton.icon(onPressed:()=>speak(context,turn.options[turn.correct]),icon:const Icon(Icons.volume_up_rounded),label:const Text('استمع وكرّر بصوتك'))]),color:chosen==turn.correct?mint:const Color(0xffffeee4))],
-      const SizedBox(height:9),caption('محادثة موجّهة. لا يوجد تحليل آلي للنطق أو تسجيل صوت في هذا الإصدار.')]),bottomNavigationBar:SafeArea(child:Padding(padding:const EdgeInsets.all(16),child:fullButton('متابعة',chosen==null||saving?null:advance))));
+      const SizedBox(height:14),Center(child:Column(children:[
+        Container(padding:const EdgeInsets.all(8),decoration:BoxDecoration(shape:BoxShape.circle,color:const Color(0xffd7f1ec),border:Border.all(color:Colors.white,width:2)),child:IconButton.filled(style:IconButton.styleFrom(backgroundColor:deepTeal,foregroundColor:Colors.white,minimumSize:const Size(66,66)),onPressed:chosen==null?null:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>SpeakingPage(unit:widget.l.byId('cafe')??widget.l.next,phrases:[[turn.options[turn.correct],turn.explanation]]))),icon:const Icon(Icons.mic_rounded,size:32),tooltip:'تدرّب على نطق الرد')),
+        const SizedBox(height:5),caption(chosen==null?'اختر الرد أولًا لتتدرّب على نطقه':'اضغط وتدرّب على الرد الصحيح')
+      ])),const SizedBox(height:9),caption('محادثة موجّهة. التعرّف على النص المنطوق يعتمد على خدمة الكلام في جهازك.')]),bottomNavigationBar:SafeArea(child:Padding(padding:const EdgeInsets.all(16),child:fullButton('متابعة',chosen==null||saving?null:advance))));
   }
 }
 class VocabularyPage extends StatefulWidget{
