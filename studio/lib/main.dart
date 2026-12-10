@@ -12,8 +12,9 @@ part 'reference_art.dart';
 part 'reference_ui.dart';
 part 'speaking.dart';
 part 'daily_life.dart';
+part 'journey_design.dart';
 
-const ink=Color(0xff193b43), teal=Color(0xff087c68), cream=Color(0xfff5f7fa), mint=Color(0xffe2f1e7), line=Color(0xffdce7e0), muted=Color(0xff536c6b), gold=Color(0xfff9d48d), navy=Color(0xff183f4a);
+const ink=Color(0xff193b43), teal=Color(0xff087c68), cream=Color(0xffeaf4f8), mint=Color(0xffe2f1e7), line=Color(0xffdce7e0), muted=Color(0xff536c6b), gold=Color(0xfff9d48d), navy=Color(0xff183f4a);
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -72,7 +73,7 @@ class _ShellState extends State<Shell>{
   @override Widget build(BuildContext context){
     if(!l.started){if(!welcomed)return WelcomePage(onStart:()=>setState(()=>welcomed=true));return SetupPage(l:l,onDone:()=>setState((){}));}
     return Scaffold(
-      body:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:ListView(key:ValueKey(tab),padding:const EdgeInsets.fromLTRB(18,16,18,22),children: switch(tab){0=>home(),1=>path(),2=>reviews(),3=>conversations(),_=>profile()})))),
+      body:DecoratedBox(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xffd1e8f2),Color(0xfff1f8fa),Color(0xffe4f3f4)])),child:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:ListView(key:ValueKey(tab),padding:const EdgeInsets.fromLTRB(16,14,16,22),children: switch(tab){0=>home(),1=>path(),2=>reviews(),3=>conversations(),_=>profile()}))))),
       bottomNavigationBar:NavigationBar(selectedIndex:tab,onDestinationSelected:(v)=>setState(()=>tab=v),destinations:const [
         NavigationDestination(icon:Icon(Icons.home_outlined),selectedIcon:Icon(Icons.home_rounded),label:'الرئيسية'),
         NavigationDestination(icon:Icon(Icons.route_outlined),selectedIcon:Icon(Icons.route_rounded),label:'المسار'),
@@ -86,52 +87,40 @@ class _ShellState extends State<Shell>{
     if(mounted)setState((){});
   }
   List<Widget> home(){
-    final u=l.next, all=l.forLevel(l.level),done=all.where((x)=>l.completed.containsKey(x.id)).length;
-    final doneToday=l.challenges[l.challengeKey()];
-    final ratio=(l.today/l.goal).clamp(0.0,1.0).toDouble();
+    final u=l.next, all=l.forLevel(l.level),done=all.where((x)=>l.completed.containsKey(x.id)).length,doneToday=l.challenges[l.challengeKey()];
     return [
-      Row(children:[brandLogo(size:43),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('KHUTWA  /  خطوة',style:TextStyle(color:teal,fontSize:11,fontWeight:FontWeight.w800,letterSpacing:1)),Text(l.name.isEmpty?'أهلًا بك':'أهلًا ${l.name}',style:const TextStyle(fontSize:23,fontWeight:FontWeight.w800,color:ink))])),IconButton.filledTonal(onPressed:()=>setState(()=>tab=4),icon:const Icon(Icons.person_outline_rounded),tooltip:'ملفي')]),
-      const SizedBox(height:13),
-      Row(children:[const Icon(Icons.local_fire_department_rounded,color:Color(0xffd78028),size:25),const SizedBox(width:5),Expanded(child:Text('${l.streak} أيام متتالية',style:const TextStyle(fontSize:13,fontWeight:FontWeight.w700,color:ink))),const SizedBox(width:7),badge(l.level),const SizedBox(width:10),SizedBox(width:31,height:31,child:Stack(alignment:Alignment.center,children:[CircularProgressIndicator(value:ratio,color:teal,backgroundColor:line,strokeWidth:3),Icon(ratio==1?Icons.check:Icons.flag_rounded,color:teal,size:17)]))]),
-      const SizedBox(height:15),
-      ClipRRect(borderRadius:BorderRadius.circular(26),child:Container(decoration:const BoxDecoration(color:navy),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-        Stack(children:[
-          u.id=='greetings'?berlinPicture(height:165):art(u,height:165),
-          Positioned.fill(child:DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Colors.transparent,navy.withValues(alpha:.14),navy],stops:const [0,.55,1])))),
-          Positioned(top:12,right:12,child:badge('رحلتك اليوم',color:Colors.white)),
-          Positioned(bottom:9,right:16,left:16,child:Text(u.title,style:const TextStyle(color:Colors.white,fontSize:25,fontWeight:FontWeight.w800,height:1.25)))
-        ]),
-        Padding(padding:const EdgeInsets.fromLTRB(16,0,16,17),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-          Text(u.goal,style:const TextStyle(color:Colors.white70,fontSize:13,height:1.4),maxLines:2,overflow:TextOverflow.ellipsis),
-          const SizedBox(height:11),Row(children:[const Icon(Icons.timer_outlined,size:17,color:Color(0xffb9e8d5)),const SizedBox(width:5),Expanded(child:Text('${u.steps.length} تمارين · ${u.level}',style:const TextStyle(color:Color(0xffb9e8d5),fontSize:12))),Text('${l.today.clamp(0,l.goal)} / ${l.goal} هدف اليوم',style:const TextStyle(color:Colors.white70,fontSize:11))]),
-          const SizedBox(height:10),SizedBox(width:double.infinity,child:FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:const Color(0xffd3f6df),foregroundColor:navy,minimumSize:const Size.fromHeight(50)),onPressed:()=>open(u),icon:const Icon(Icons.play_arrow_rounded),label:Text(l.draft(u)!=null?'تابع من حيث توقفت':l.completed.containsKey(u.id)?'أعد التدريب':'ابدأ التعلم')))
-        ]))
+      Row(children:[IconButton.filledTonal(onPressed:()=>setState(()=>tab=4),icon:const Icon(Icons.person_rounded),tooltip:'ملفي'),const SizedBox(width:7),Expanded(child:Text(l.name.isEmpty?'أهلًا بك':'أهلًا ${l.name}',style:const TextStyle(fontSize:23,fontWeight:FontWeight.w800,color:ink))),IconButton(onPressed:()=>openExtra(DailyHub(l:l)),icon:const Icon(Icons.notifications_none_rounded,color:ink),tooltip:'تحدي اليوم')]),
+      const SizedBox(height:12),
+      Container(clipBehavior:Clip.antiAlias,decoration:BoxDecoration(borderRadius:BorderRadius.circular(24),gradient:const LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:[Color(0xff23b9a4),Color(0xff075e59)]),boxShadow:const [BoxShadow(color:Color(0x29365e66),blurRadius:13,offset:Offset(0,4))]),child:Padding(padding:const EdgeInsets.all(13),child:Row(children:[
+        Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+          const Text('مهمتك اليوم',style:TextStyle(color:Colors.white,fontSize:19,fontWeight:FontWeight.w800)),const SizedBox(height:4),Text(u.title,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w700,fontSize:15)),Text(u.goal,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Color(0xffdcfff4),fontSize:11,height:1.4)),const SizedBox(height:9),
+          SizedBox(width:double.infinity,child:FilledButton(style:FilledButton.styleFrom(backgroundColor:Colors.white,foregroundColor:deepTeal,minimumSize:const Size.fromHeight(41),padding:const EdgeInsets.symmetric(horizontal:5)),onPressed:()=>open(u),child:Text(l.draft(u)!=null?'تابع من حيث توقفت':l.completed.containsKey(u.id)?'أعد التدريب':'ابدأ التعلم',style:const TextStyle(fontSize:12,fontWeight:FontWeight.w800))))
+        ])),const SizedBox(width:10),SizedBox(width:104,child:ClipRRect(borderRadius:BorderRadius.circular(19),child:u.id=='greetings'?berlinPicture(height:115):art(u,height:115)))
       ]))),
-      const SizedBox(height:15),
-      Row(children:[Expanded(child:heading('تعلّم بطريقتك')),TextButton(onPressed:()=>setState(()=>tab=1),child:const Text('كل الدروس'))]),
+      const SizedBox(height:13),
+      glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+        Row(children:[Expanded(child:heading('تقدّمك')),TextButton(onPressed:()=>setState(()=>tab=1),child:const Text('مساري',style:TextStyle(fontSize:12))) ]),
+        Row(children:[Expanded(flex:6,child:RingProgress(value:done/all.length,level:l.level)),const SizedBox(width:13),Expanded(flex:5,child:glass(Column(children:[const Icon(Icons.local_fire_department_rounded,color:Color(0xffed782e),size:33),Text('${l.streak}',style:const TextStyle(fontFamily:'NotoSans',fontSize:32,fontWeight:FontWeight.w800,color:ink)),caption('أيام متتالية'),const SizedBox(height:8),progress(l.today/l.goal),const SizedBox(height:5),caption('${l.today.clamp(0,l.goal)} / ${l.goal} هدف اليوم')]),padding:const EdgeInsets.all(9),color:Colors.white))]),
+      ])),
+      const SizedBox(height:13),heading('إجراءات سريعة'),const SizedBox(height:8),
       Row(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        Expanded(child:shortcut(Icons.forum_rounded,'محادثة',const Color(0xffdff3e9),teal,()=>setState(()=>tab=3))),
-        const SizedBox(width:8),
-        Expanded(child:shortcut(Icons.bolt_rounded,'تحدي اليوم',const Color(0xffffedcd),const Color(0xffb57526),()=>openExtra(DailyHub(l:l)),done:doneToday!=null)),
-        const SizedBox(width:8),
-        Expanded(child:shortcut(Icons.map_rounded,'دليل الحياة',const Color(0xffe1eaf8),const Color(0xff375e93),()=>openExtra(LifeGuide(l:l)))),
+        Expanded(child:shortcut(Icons.forum_outlined,'محادثة',const Color(0xffffe9e2),coral,()=>setState(()=>tab=3))),const SizedBox(width:7),
+        Expanded(child:shortcut(Icons.refresh_rounded,'مراجعة',const Color(0xffdaf0eb),teal,()=>setState(()=>tab=2))),const SizedBox(width:7),
+        Expanded(child:shortcut(Icons.map_outlined,'دليل الحياة',const Color(0xffffeed5),const Color(0xffcb8523),()=>openExtra(LifeGuide(l:l)))),
       ]),
-      const SizedBox(height:15),
-      InkWell(onTap:()=>setState(()=>tab=1),borderRadius:BorderRadius.circular(20),child:panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[Expanded(child:heading('تقدّمك في ${l.level}')),badge('${(100*done/all.length).round()}%')]),const SizedBox(height:10),progress(done/all.length),const SizedBox(height:6),caption('$done من ${all.length} دروس مكتملة')]))),
-      const SizedBox(height:10),
-      InkWell(borderRadius:BorderRadius.circular(21),onTap:()=>setState(()=>tab=2),child:panel(Row(children:[const CircleAvatar(backgroundColor:gold,child:Icon(Icons.refresh,color:ink)),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('ثبّت ما تعلمته'),caption('${l.due().length} تمارين · ${l.wordsDue().length} مفردات')])),const Icon(Icons.chevron_left,color:teal)]),color:const Color(0xfffff3df))),
+      const SizedBox(height:11),
+      InkWell(onTap:()=>openExtra(DailyHub(l:l)),borderRadius:BorderRadius.circular(21),child:glass(Row(children:[const CircleAvatar(backgroundColor:Color(0xffffe7b9),child:Icon(Icons.bolt_rounded,color:Color(0xffb57923))),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('تحدي اليوم'),caption(doneToday==null?'خمس أسئلة تتكيف مع مستواك':'أكملت التحدي · $doneToday / 5')])),Icon(doneToday==null?Icons.chevron_left:Icons.check_circle,color:teal)]))),
+      const SizedBox(height:10),caption('${l.due().length} تمارين و${l.wordsDue().length} مفردات مستحقة للمراجعة'),
     ];
   }
-  Widget shortcut(IconData icon,String label,Color bg,Color color,VoidCallback tap,{bool done=false})=>InkWell(onTap:tap,borderRadius:BorderRadius.circular(18),child:Column(children:[
-    Container(height:65,width:double.infinity,decoration:BoxDecoration(color:bg,borderRadius:BorderRadius.circular(18)),child:Stack(alignment:Alignment.center,children:[Icon(icon,color:color,size:31),if(done)const Positioned(top:6,right:6,child:Icon(Icons.check_circle,color:teal,size:15))])),
-    const SizedBox(height:6),Text(label,textAlign:TextAlign.center,style:const TextStyle(color:ink,fontSize:12,fontWeight:FontWeight.w700))
-  ]));
+  Widget shortcut(IconData icon,String label,Color bg,Color color,VoidCallback tap)=>InkWell(onTap:tap,borderRadius:BorderRadius.circular(20),child:glass(Column(children:[Icon(icon,color:color,size:31),const SizedBox(height:5),Text(label,textAlign:TextAlign.center,style:const TextStyle(color:ink,fontSize:12,fontWeight:FontWeight.w700))]),color:bg,padding:const EdgeInsets.symmetric(vertical:12,horizontal:4)));
   Widget stat(IconData icon,String title,String value,Color background,Color accent)=>panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[Icon(icon,color:accent,size:21),const SizedBox(width:5),Expanded(child:caption(title))]),const SizedBox(height:7),FittedBox(fit:BoxFit.scaleDown,alignment:AlignmentDirectional.centerStart,child:Text(value,textDirection:TextDirection.ltr,style:TextStyle(fontSize:25,fontWeight:FontWeight.w800,color:accent)))]),color:background,padding:const EdgeInsets.all(12));
   List<Widget> path(){
     final level=browseLevel??l.level,all=l.forLevel(level),done=all.where((x)=>l.completed.containsKey(x.id)).length;
     final list=l.forLevel(level,reading:reading).where((u)=>[u.title,u.subtitle,...u.words.expand((x)=>x)].join(' ').toLowerCase().contains(query.toLowerCase())).toList();
-    return [title('مسارك التعليمي','اختر المستوى وتعلّم بالترتيب.'),const SizedBox(height:14),
-      Wrap(spacing:6,runSpacing:6,children:Learning.levels.map((v)=>ChoiceChip(label:Text(v,textDirection:TextDirection.ltr),selected:v==level,onSelected:(_)=>setState(()=>browseLevel=v))).toList()),
+    return [title('مسار التعلّم','اختر محطتك في رحلة الألمانية.'),const SizedBox(height:12),
+      LevelWorld(learning:l,selected:level,onSelect:(v)=>setState(()=>browseLevel=v)),const SizedBox(height:12),
+      Row(children:[JourneyMedal(title:'أول درس',icon:Icons.star_rounded,earned:l.completed.isNotEmpty,color:coral),JourneyMedal(title:'المحادثة',icon:Icons.forum_rounded,earned:l.conversations.isNotEmpty,color:const Color(0xffe4a321)),JourneyMedal(title:'المفردات',icon:Icons.menu_book_rounded,earned:l.cards.isNotEmpty,color:teal)]),
       const SizedBox(height:12),panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('مستوى $level'),const SizedBox(height:8),progress(done/all.length),const SizedBox(height:6),caption('$done من ${all.length} دروس')]),color:mint),
       const SizedBox(height:13),SegmentedButton<bool>(segments:const [ButtonSegment(value:false,label:Text('الدروس'),icon:Icon(Icons.school_outlined)),ButtonSegment(value:true,label:Text('القراءة'),icon:Icon(Icons.menu_book_outlined))],selected:{reading},onSelectionChanged:(v)=>setState(()=>reading=v.first)),
       const SizedBox(height:12),TextField(onChanged:(v)=>setState(()=>query=v),decoration:InputDecoration(prefixIcon:const Icon(Icons.search),hintText:'ابحث عن درس أو مفردة',filled:true,fillColor:Colors.white,border:OutlineInputBorder(borderRadius:BorderRadius.circular(15),borderSide:const BorderSide(color:line)))),
@@ -157,24 +146,22 @@ class _ShellState extends State<Shell>{
   ];
   List<Widget> reviews(){final due=l.due();return [title('مراجعتك الذكية','كل خطأ فرصة للتعلم.'),const SizedBox(height:15),panel(Column(children:[const CircleAvatar(radius:34,backgroundColor:mint,child:Icon(Icons.refresh_rounded,size:40,color:teal)),const SizedBox(height:10),heading(due.isEmpty?'أنت على المسار الصحيح':'${due.length} سؤالًا جاهزًا للمراجعة'),const SizedBox(height:6),caption(due.isEmpty?'ستظهر أخطاؤك هنا بعد ممارسة الدروس.':'تتباعد مواعيد التكرار عند الإجابة الصحيحة.'),const SizedBox(height:15),fullButton(due.isEmpty?'تعلّم درسًا جديدًا':'ابدأ المراجعة',due.isEmpty?()=>open(l.next):review)])),const SizedBox(height:14),panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.style_rounded,color:teal)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('بطاقات المفردات'),caption('${l.wordsDue().length} كلمات للمراجعة')]))]),const SizedBox(height:12),fullButton('راجع الكلمات',l.wordsDue().isEmpty?null:openWords)])),const SizedBox(height:14),heading('تمارين تحتاج انتباهك'),const SizedBox(height:8),...due.take(25).map((r)=>Padding(padding:const EdgeInsets.only(bottom:8),child:panel(Row(children:[const Icon(Icons.auto_stories,color:teal),const SizedBox(width:10),Expanded(child:Text(l.byId(r.unit)!.steps[r.index].question))]))))];}
   List<Widget> profile(){
-    final all=l.forLevel(l.level),done=all.where((u)=>l.completed.containsKey(u.id)).length,points=l.completed.values.fold<int>(0,(n,v)=>n+v*10)+l.conversations.values.fold<int>(0,(n,v)=>n+v*5);
-    final weekly=List.generate(7,(i){final now=DateTime.now(),d=DateTime(now.year,now.month,now.day+i-6),n=l.days[Learning.date(d)]?.length??0;return Expanded(child:Column(children:[caption(['','ن','ث','ر','خ','ج','س','ح'][d.weekday]),const SizedBox(height:5),CircleAvatar(radius:14,backgroundColor:n>0?teal:line,child:Text(n>0?'$n':'–',style:TextStyle(color:n>0?Colors.white:muted,fontSize:11)))]));});
+    final all=l.forLevel(l.level),done=all.where((u)=>l.completed.containsKey(u.id)).length;
+    final learned=l.units.where((u)=>l.completed.containsKey(u.id)).expand((u)=>u.words.map((w)=>w.first.toLowerCase())).toSet().length;
+    final now=DateTime.now();
+    final week=List.generate(7,(i){final d=DateTime(now.year,now.month,now.day+i-6);return (d.weekday,l.days[Learning.date(d)]?.length??0);});
+    final active=week.where((v)=>v.$2>0).length;
     return [
       Row(children:[Expanded(child:Text('ملفي',style:Theme.of(context).textTheme.headlineMedium)),IconButton(onPressed:setup,tooltip:'الإعدادات',icon:const Icon(Icons.settings_outlined))]),
-      const SizedBox(height:15),Row(children:[const CircleAvatar(radius:31,backgroundColor:mint,child:Icon(Icons.person_rounded,color:teal,size:35)),const SizedBox(width:10),Expanded(child:heading(l.name.isEmpty?'متعلم خطوة':l.name))]),
-      const SizedBox(height:13),panel(Row(children:[const Icon(Icons.workspace_premium_rounded,color:Color(0xffe3a523),size:39),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[caption('المستوى الحالي'),heading('${l.level} · ${['مبتدئ','أساسي','متوسط','متقدم','متقدم+','إتقان'][Learning.levels.indexOf(l.level)]}')]))])),
-      const SizedBox(height:15),heading('تقدمي'),const SizedBox(height:8),panel(Column(children:[Row(children:[badge('${(100*done/all.length).round()}%'),const SizedBox(width:10),Expanded(child:progress(done/all.length))]),const SizedBox(height:7),caption('$done من ${all.length} دروس مكتملة')])),
-      const SizedBox(height:12),Row(children:[
-        Expanded(child:profileMetric(Icons.local_fire_department_rounded,'${l.streak}','أيام متتالية',const Color(0xffe88823))),const SizedBox(width:6),
-        Expanded(child:profileMetric(Icons.track_changes_rounded,'${l.completed.length}','درس مكتمل',const Color(0xffcd4847))),const SizedBox(width:6),
-        Expanded(child:profileMetric(Icons.star_rounded,'$points','نقطة',const Color(0xffe5ae2c)))]),
-      const SizedBox(height:16),heading('إنجازاتي'),const SizedBox(height:10),panel(Row(children:[trophyTile('أول درس',Icons.star_rounded,l.completed.isNotEmpty),trophyTile('3 أيام',Icons.local_fire_department_rounded,l.streak>=3),trophyTile('أول محادثة',Icons.forum_rounded,l.conversations.isNotEmpty)])),
-      const SizedBox(height:16),panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('نشاطك هذا الأسبوع'),const SizedBox(height:12),Row(children:weekly)])),
-      const SizedBox(height:12),caption('النقاط: 10 لكل إجابة صحيحة في أفضل نتيجة درس مكتمل، و5 لكل رد صحيح في أفضل نتيجة محادثة.'),const SizedBox(height:8),
-      caption('بياناتك محفوظة على هذا الجهاز. الإصدار التجريبي لا يتضمن حسابًا سحابيًا.')
+      const SizedBox(height:9),glass(Row(children:[const CircleAvatar(radius:36,backgroundColor:Color(0xffb9e5ec),child:Icon(Icons.person_rounded,color:deepTeal,size:43)),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(l.name.isEmpty?'متعلم خطوة':l.name),const SizedBox(height:5),badge('مستوى ${l.level}'),caption('كل خطوة تقرّبك من هدفك')]))]),color:const Color(0xffd3edf0)),
+      const SizedBox(height:10),glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('تقدّم الرحلة'),const SizedBox(height:7),Row(children:[Expanded(child:progress(done/all.length)),const SizedBox(width:8),Text('${(100*done/all.length).round()}%',textDirection:TextDirection.ltr,style:const TextStyle(fontFamily:'NotoSans',fontWeight:FontWeight.w800,color:ink))]),const SizedBox(height:6),caption('$done من ${all.length} دروس مكتملة')])),
+      const SizedBox(height:10),Row(children:[Expanded(child:profileMetric(Icons.menu_book_outlined,'$learned','مفردة',teal)),const SizedBox(width:6),Expanded(child:profileMetric(Icons.school_outlined,'${l.completed.length}','درس مكتمل',const Color(0xffde8b2d))),const SizedBox(width:6),Expanded(child:profileMetric(Icons.calendar_month_outlined,'${l.days.length}','يوم تعلم',coral))]),
+      const SizedBox(height:12),glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('إنجازاتي'),const SizedBox(height:13),Row(children:[JourneyMedal(title:'أول درس',icon:Icons.star_rounded,earned:l.completed.isNotEmpty,color:coral),JourneyMedal(title:'3 أيام',icon:Icons.local_fire_department_rounded,earned:l.streak>=3,color:const Color(0xffe2a321)),JourneyMedal(title:'أول محادثة',icon:Icons.forum_rounded,earned:l.conversations.isNotEmpty,color:teal)])])),
+      const SizedBox(height:10),glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('نشاطي الأسبوعي'),const SizedBox(height:8),Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('$active أيام',style:const TextStyle(fontSize:19,fontWeight:FontWeight.w800,color:teal)),caption('من أصل 7 أيام')])),Expanded(flex:2,child:Row(crossAxisAlignment:CrossAxisAlignment.end,children:week.map((v)=>Expanded(child:Column(mainAxisAlignment:MainAxisAlignment.end,children:[Container(width:13,height:v.$2==0?12:20+v.$2.clamp(0,5)*7.0,decoration:BoxDecoration(color:v.$2>0?teal:const Color(0xffbcdce0),borderRadius:BorderRadius.circular(5))),const SizedBox(height:4),caption(['','ن','ث','ر','خ','ج','س','ح'][v.$1])]))).toList()))])])),
+      const SizedBox(height:12),caption('التقدم والإنجازات حسب نشاطك الفعلي. بياناتك محفوظة على هذا الجهاز.')
     ];
   }
-  Widget profileMetric(IconData icon,String number,String label,Color color)=>panel(Column(children:[Icon(icon,color:color,size:26),const SizedBox(height:4),FittedBox(fit:BoxFit.scaleDown,child:Text(number,textDirection:TextDirection.ltr,style:const TextStyle(color:ink,fontSize:23,fontWeight:FontWeight.w800))),Text(label,textAlign:TextAlign.center,style:const TextStyle(color:muted,fontSize:10))]),padding:const EdgeInsets.symmetric(horizontal:5,vertical:12));
+  Widget profileMetric(IconData icon,String number,String label,Color color)=>glass(Column(children:[Icon(icon,color:color,size:25),const SizedBox(height:4),FittedBox(fit:BoxFit.scaleDown,child:Text(number,textDirection:TextDirection.ltr,style:const TextStyle(fontFamily:'NotoSans',color:ink,fontSize:24,fontWeight:FontWeight.w800))),Text(label,textAlign:TextAlign.center,style:const TextStyle(color:muted,fontSize:10))]),padding:const EdgeInsets.symmetric(horizontal:4,vertical:10));
 
 }
 class SetupPage extends StatefulWidget{
