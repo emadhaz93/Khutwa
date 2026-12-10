@@ -4,19 +4,20 @@ class WelcomePage extends StatelessWidget{
   const WelcomePage({super.key,required this.onStart});
   final VoidCallback onStart;
   @override Widget build(BuildContext context)=>Scaffold(body:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:520),child:LayoutBuilder(builder:(context,limits)=>SingleChildScrollView(child:ConstrainedBox(constraints:BoxConstraints(minHeight:limits.maxHeight),child:Column(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[
-    Container(width:double.infinity,decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xffd7eafa),Color(0xfff6f8fb)])),child:Column(children:[
-      const SizedBox(height:28),brandLogo(size:88),const SizedBox(height:8),
-      const Text('خطوة',style:TextStyle(fontSize:36,fontWeight:FontWeight.w800,color:ink,height:1.1)),
-      const Text('Khutwa',textDirection:TextDirection.ltr,style:TextStyle(fontSize:23,fontWeight:FontWeight.w700,color:ink,fontFamily:'NotoSans')),
-      const SizedBox(height:14),
-      Stack(children:[berlinPicture(height:230),Positioned.fill(child:DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Colors.transparent,Colors.transparent,const Color(0xfff6f8fb)],stops:const [0,.72,1]))))]),
-      const Padding(padding:EdgeInsets.fromLTRB(18,0,18,15),child:Text('تعلّم الألمانية\nبأسلوب عملي وممتع',textAlign:TextAlign.center,style:TextStyle(color:ink,fontSize:25,fontWeight:FontWeight.w800,height:1.45))),
+    Container(width:double.infinity,decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xffb8dfed),Color(0xfff2f8fa),Color(0xffffebd9)])),child:Column(children:[
+      const SizedBox(height:28),brandLogo(size:82),const SizedBox(height:9),
+      const Text('خطوة',style:TextStyle(fontSize:33,fontWeight:FontWeight.w800,color:ink,height:1.2)),
+      const Text('Khutwa',textDirection:TextDirection.ltr,style:TextStyle(fontSize:22,fontWeight:FontWeight.w700,color:ink,fontFamily:'NotoSans')),
+      const SizedBox(height:18),
+      const Padding(padding:EdgeInsets.symmetric(horizontal:17),child:Text('ابدأ الألمانية\nبطريقة تعيشها',textAlign:TextAlign.center,style:TextStyle(color:ink,fontSize:31,fontWeight:FontWeight.w800,height:1.35))),
+      const SizedBox(height:7),Container(width:73,height:4,decoration:BoxDecoration(color:const Color(0xffe9aa35),borderRadius:BorderRadius.circular(9))),
+      const SizedBox(height:14),const Padding(padding:EdgeInsets.symmetric(horizontal:24),child:Text('تعلّم اللغة في مواقف حقيقية\nمن الحياة اليومية في ألمانيا',textAlign:TextAlign.center,style:TextStyle(color:ink,fontSize:15,height:1.5))),
+      const SizedBox(height:18),
+      SizedBox(height:190,child:Stack(children:[const Positioned.fill(child:CustomPaint(painter:JourneyLandscape(road:false))),Positioned(left:0,right:0,top:0,bottom:35,child:berlinPicture(height:155)),Positioned.fill(child:DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[const Color(0xffffebd9),Colors.transparent,Colors.transparent,const Color(0xff5fb8b0)],stops:const [0,.23,.62,1]))))])),
     ])),
-    Padding(padding:const EdgeInsets.fromLTRB(22,15,22,18),child:Column(children:[
-      fullButton('ابدأ الآن',onStart,icon:Icons.arrow_back_rounded),const SizedBox(height:10),
-      caption('أنشئ ملفك التعليمي على هذا الجهاز.'),
-      const SizedBox(height:12),
-      const GermanRibbon(),
+    Padding(padding:const EdgeInsets.fromLTRB(22,14,22,19),child:Column(children:[
+      SizedBox(width:double.infinity,child:FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:coral,foregroundColor:Colors.white,minimumSize:const Size.fromHeight(54),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(25))),onPressed:onStart,icon:const Icon(Icons.arrow_back_rounded),label:const Text('ابدأ الآن'))),
+      const SizedBox(height:12),caption('رحلتك الشخصية تبدأ هنا.'),
     ]))
   ]))))))));
 }
