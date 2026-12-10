@@ -25,7 +25,7 @@ class _RingPainter extends CustomPainter{
 }
 
 class JourneyLandscape extends CustomPainter{
-  const JourneyLandscape({this.road=true});final bool road;
+  const JourneyLandscape({this.road=true,this.nodes=const []});final bool road;final List<Offset> nodes;
   @override void paint(Canvas canvas,Size size){
     final w=size.width,h=size.height;
     canvas.drawRect(Offset.zero&size,Paint()..shader=const LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xffb6ddeb),Color(0xffedf7f5)]).createShader(Offset.zero&size));
@@ -38,7 +38,9 @@ class JourneyLandscape extends CustomPainter{
     for(int i=0;i<12;i++){final x=w*(i/12),bh=h*(.035+(i%4)*.012);canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(x,h*.32-bh,w*.064,bh),const Radius.circular(2)),buildings);}
     hill(const Color(0xffa8dad1),.32,.13);hill(const Color(0xff83c7bf),.49,.15);hill(const Color(0xff5fb8b0),.72,.14);
     if(road){
-      final p=Path()..moveTo(w*.28,h*.32)..cubicTo(w*.83,h*.35,w*.83,h*.45,w*.65,h*.49)..cubicTo(w*.1,h*.53,w*.1,h*.64,w*.35,h*.68)..cubicTo(w*.85,h*.71,w*.92,h*.82,w*.66,h*.87)..quadraticBezierTo(w*.39,h*.93,w*.46,h);
+      final p=Path();
+      if(nodes.isNotEmpty){p.moveTo(nodes.first.dx,nodes.first.dy);for(int i=1;i<nodes.length;i++){final a=nodes[i-1],b=nodes[i],mid=(a.dy+b.dy)/2;p.cubicTo(a.dx,mid,b.dx,mid,b.dx,b.dy);}}
+      else {p.moveTo(w*.28,h*.32);p.cubicTo(w*.83,h*.35,w*.83,h*.45,w*.65,h*.49);p.cubicTo(w*.1,h*.53,w*.1,h*.64,w*.35,h*.68);p.cubicTo(w*.85,h*.71,w*.92,h*.82,w*.66,h*.87);}
       canvas.drawPath(p,Paint()..style=PaintingStyle.stroke..strokeWidth=21..strokeCap=StrokeCap.round..color=const Color(0xffbcebe5));
       canvas.drawPath(p,Paint()..style=PaintingStyle.stroke..strokeWidth=14..strokeCap=StrokeCap.round..color=const Color(0xff238d88));
       final dash=Paint()..style=PaintingStyle.stroke..strokeWidth=2..strokeCap=StrokeCap.round..color=Colors.white;
@@ -51,16 +53,16 @@ class JourneyLandscape extends CustomPainter{
       canvas.drawOval(Rect.fromCenter(center:Offset(x-4,y-29*t.$3),width:r,height:r*1.4),Paint()..color=const Color(0xff53b79b));
     }
   }
-  @override bool shouldRepaint(covariant JourneyLandscape oldDelegate)=>oldDelegate.road!=road;
+  @override bool shouldRepaint(covariant JourneyLandscape oldDelegate)=>oldDelegate.road!=road||oldDelegate.nodes!=nodes;
 }
 class LevelWorld extends StatelessWidget{
   const LevelWorld({super.key,required this.learning,required this.selected,required this.onSelect});
   final Learning learning;final String selected;final ValueChanged<String> onSelect;
-  @override Widget build(BuildContext context)=>ClipRRect(borderRadius:BorderRadius.circular(24),child:SizedBox(height:340,child:LayoutBuilder(builder:(context,c){
+  @override Widget build(BuildContext context)=>ClipRRect(borderRadius:BorderRadius.circular(24),child:SizedBox(height:408,child:LayoutBuilder(builder:(context,c){
     final w=c.maxWidth;
-    final locations=<Offset>[Offset(w*.28,107),Offset(w*.69,160),Offset(w*.31,215),Offset(w*.70,266),Offset(w*.34,302),Offset(w*.83,311)];
+    final locations=List.generate(6,(i)=>Offset(w*(i.isEven?0.30:0.70),108.0+i*53));
     return Stack(children:[
-      const Positioned.fill(child:CustomPaint(painter:JourneyLandscape())),
+      Positioned.fill(child:CustomPaint(painter:JourneyLandscape(nodes:locations))),
       Positioned(top:13,right:14,left:14,child:Row(children:[Expanded(child:Text('الألمانية من البداية\nإلى الاحتراف',style:const TextStyle(fontSize:18,fontWeight:FontWeight.w800,color:ink,height:1.35))),ClipRRect(borderRadius:BorderRadius.circular(13),child:SizedBox(width:94,child:berlinPicture(height:70)))])),
       for(int i=0;i<Learning.levels.length;i++)Positioned(left:locations[i].dx-25,top:locations[i].dy-25,child:levelNode(Learning.levels[i])),
     ]);
