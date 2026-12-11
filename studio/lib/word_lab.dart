@@ -86,7 +86,7 @@ class _GamesHubState extends State<GamesHub>{
   Widget gameTile(String title,String desc,IconData icon,Color bg,VoidCallback tap)=>glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[CircleAvatar(radius:28,backgroundColor:bg,child:Icon(icon,size:30,color:ink)),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(title),caption(desc)]))]),const SizedBox(height:12),fullButton('العب الآن',tap,icon:Icons.play_arrow_rounded)]));
 }
 class WordMatchGame extends StatefulWidget {
-  const WordMatchGame({super.key,required this.words});final List<Lexeme> words;
+  const WordMatchGame({super.key,required this.words,this.sessionMode=false});final List<Lexeme> words;final bool sessionMode;
   @override State<WordMatchGame> createState()=>_WordMatchGameState();
 }
 class _WordMatchGameState extends State<WordMatchGame>{
@@ -111,7 +111,7 @@ class _WordMatchGameState extends State<WordMatchGame>{
         const SizedBox(width:9),
         Expanded(child:Column(children:[for(final i in rightOrder)tile(widget.words[i].ar,matched.contains(i),false,()=>choose(i),false)]))
       ]),
-      if(done)...[const SizedBox(height:18),fullButton('جولة أخرى',()=>Navigator.pop(context))]
+      if(done)...[const SizedBox(height:18),fullButton(widget.sessionMode?'أكمل المغامرة':'جولة أخرى',()=>Navigator.pop(context,true))]
     ]));
   }
   Widget tile(String label,bool done,bool active,VoidCallback tap,bool germanSide)=>Padding(padding:const EdgeInsets.only(bottom:9),child:InkWell(onTap:done?null:tap,borderRadius:BorderRadius.circular(16),child:AnimatedContainer(duration:const Duration(milliseconds:160),constraints:const BoxConstraints(minHeight:80),width:double.infinity,padding:const EdgeInsets.all(9),decoration:BoxDecoration(color:done?mint:active?const Color(0xffc7e7f4):Colors.white,borderRadius:BorderRadius.circular(16),border:Border.all(color:active?teal:line,width:active?2:1)),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[if(done)const Icon(Icons.check_circle,color:teal,size:18),Text(label,textDirection:germanSide?TextDirection.ltr:TextDirection.rtl,textAlign:TextAlign.center,style:const TextStyle(fontSize:15,fontWeight:FontWeight.w700))]))));
