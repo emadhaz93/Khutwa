@@ -47,15 +47,15 @@ void main(){
   setUp(()=>SharedPreferences.setMockInitialValues({}));
   test('all source-backed units, all levels, mastery and review scheduling',()async{
     final l=await Learning.load();
-    expect(l.units.length,167);
+    expect(l.units.length,174);
     final grammar=l.units.where((u)=>u.id.startsWith('studio-grammar-')).toList();
     expect(grammar.length,42);expect(grammar.fold<int>(0,(n,u)=>n+u.steps.length),252);
     expect(grammar.fold<int>(0,(n,u)=>n+u.pairs.length),168);
     expect(grammar.fold<int>(0,(n,u)=>n+u.words.length),168);
-    expect(l.units.map((u)=>u.id).toSet().length,167);
+    expect(l.units.map((u)=>u.id).toSet().length,174);
     for(final level in Learning.levels){expect(grammar.where((u)=>u.level==level).length,7);}
     for(final u in grammar){expect(u.grammar.length,greaterThan(100));for(final q in u.steps){if(q.kind!='write'){expect(q.options.where((o)=>o==q.answer).length,1);}}}
-    expect(l.units.fold<int>(0,(n,u)=>n+u.steps.length),873);
+    expect(l.units.fold<int>(0,(n,u)=>n+u.steps.length),915);
     for(final level in Learning.levels){expect(l.forLevel(level),isNotEmpty);}
     for(final u in l.units){
       expect(u.steps,isNotEmpty);
@@ -779,5 +779,37 @@ void main(){
     expect(find.text('0 / 1'),findsOneWidget);expect(l.attempted,0);
     await tester.ensureVisible(find.text('تدرّب على أخطائك في الجولة'));await tester.tap(find.text('تدرّب على أخطائك في الجولة'));await tester.pumpAndSettle();
     expect(find.byType(BrainRound),findsOneWidget);expect(find.text(q.prompt),findsOneWidget);expect(tester.takeException(),isNull);
+  });
+
+  test('original chapter has seven stable lessons and eight independent assessment questions',()async{
+    final l=await Learning.load(),units=methodChapterUnits(await Learning.load());
+    expect(units.length,7);expect(units.map((u)=>u.id).toSet().length,7);
+    expect(units.fold<int>(0,(n,u)=>n+u.steps.length),42);
+    final exam=methodExamItems();
+    expect(exam.length,8);expect(exam.where((i)=>i.question.kind=='listen').length,2);
+    final prompts=units.expand((u)=>u.steps.map((q)=>q.question)).toSet();
+    for(final i in exam){expect(prompts.contains(i.question.question),isFalse);expect(i.question.options.where((o)=>o==i.question.answer).length,1);}
+    await l.saveMethod('de-a1-01',7);await l.saveMethod('de-a1-01',3);
+    expect(l.methodScores['de-a1-01'],7);expect(l.completed,isEmpty);expect(l.examScores,isEmpty);
+    expect((await Learning.load()).methodScores,l.methodScores);
+    expect(l.inspectProgress(l.exportProgress()).methodScores,l.methodScores);
+    await expectLater(l.saveMethod('de-a1-02',7),throwsArgumentError);
+  });
+  testWidgets('method chapter opens actual lesson and separate assessment', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey();
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:MaterialApp(home:MethodChapterPage(l:l))));
+    await tester.pumpAndSettle();expect(find.text('محادثتي الأولى'),findsOneWidget);
+    await capture(tester,shot,'33-method-chapter');
+    await tester.ensureVisible(find.text('1. التحية والوداع'));await tester.tap(find.text('1. التحية والوداع'));await tester.pumpAndSettle();
+    expect(find.byType(BriefPage),findsOneWidget);
+    await tester.pageBack();await tester.pumpAndSettle();
+    final target=find.text('امتحان الفصل الأول');
+    await tester.scrollUntilVisible(target,200,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);
+    await tester.ensureVisible(target);await tester.tap(target);await tester.pumpAndSettle();
+    expect(find.byType(ExamPage),findsOneWidget);expect(tester.widget<ExamPage>(find.byType(ExamPage)).methodChapter,'de-a1-01');
+    expect(tester.takeException(),isNull);
   });
 }
