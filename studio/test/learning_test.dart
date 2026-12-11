@@ -424,12 +424,12 @@ void main(){
     await tester.tap(find.text(wrong));await tester.pumpAndSettle();
     await tester.tap(find.text('تحقق من الإجابة'));await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('افهم الخطأ مع لينا'),130,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);
-    await tester.tap(find.text('افهم الخطأ مع لينا'));await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('افهم الخطأ مع لينا'));await tester.pumpAndSettle();await tester.tap(find.text('افهم الخطأ مع لينا'));await tester.pumpAndSettle();
     expect(find.byType(LessonHelp),findsOneWidget);expect(find.text('لماذا هذه الإجابة؟'),findsOneWidget);
     Navigator.of(tester.element(find.byType(LessonHelp))).pop();await tester.pumpAndSettle();
     await tester.tap(find.text('متابعة'));await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('تدرّب على أخطائك الآن'),130,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);
-    await tester.tap(find.text('تدرّب على أخطائك الآن'));await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('تدرّب على أخطائك الآن'));await tester.pumpAndSettle();await tester.tap(find.text('تدرّب على أخطائك الآن'));await tester.pumpAndSettle();
     expect(tester.widget<ExercisePage>(find.byType(ExercisePage).last).practiceOnly,isTrue);
     expect(l.attempted,1);expect(l.reviews.length,1);
     expect(tester.takeException(),isNull);
