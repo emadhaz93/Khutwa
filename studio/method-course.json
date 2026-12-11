@@ -1,0 +1,781 @@
+[
+  {
+    "id": "method-de-a1-01-greetings",
+    "level": "A1",
+    "kind": "lesson",
+    "title": "التحية والوداع",
+    "subtitle": "Begrüßung und Abschied",
+    "goal": "أختار التحية المناسبة للوقت والموقف",
+    "grammar": "Hallo تحية عامة وغير رسمية غالبًا. Guten Morgen صباحًا، Guten Tag نهارًا، Guten Abend مساءً. عند الوداع استخدم Tschüss في موقف ودي، وAuf Wiedersehen في موقف رسمي. Guten Nacht ليست تحية لقاء؛ الصيغة Gute Nacht للوداع قبل النوم.",
+    "words": [
+      [
+        "Hallo",
+        "مرحبًا"
+      ],
+      [
+        "Guten Morgen",
+        "صباح الخير"
+      ],
+      [
+        "Guten Abend",
+        "مساء الخير"
+      ],
+      [
+        "Auf Wiedersehen",
+        "إلى اللقاء"
+      ]
+    ],
+    "pairs": [
+      [
+        "Guten Morgen, Frau Weber!",
+        "صباح الخير، سيدة فيبر!"
+      ],
+      [
+        "Hallo, Sami!",
+        "مرحبًا، سامي!"
+      ],
+      [
+        "Guten Abend, Herr Klein!",
+        "مساء الخير، سيد كلاين!"
+      ],
+      [
+        "Auf Wiedersehen!",
+        "إلى اللقاء!"
+      ]
+    ],
+    "art": "A1-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "تلتقي بمدرّستك صباحًا. ماذا تقول؟",
+        "answer": "Guten Morgen!",
+        "opts": [
+          "Guten Morgen!",
+          "Gute Nacht!",
+          "Auf Wiedersehen!"
+        ],
+        "why": "Hallo تحية عامة وغير رسمية غالبًا. Guten Morgen صباحًا، Guten Tag نهارًا، Guten Abend مساءً. عند الوداع استخدم Tschüss في موقف ودي، وAuf Wiedersehen في موقف رسمي. Guten Nacht ليست تحية لقاء؛ الصيغة Gute Nacht للوداع قبل النوم."
+      },
+      {
+        "kind": "choose",
+        "q": "تودّع موظفًا في مكتب رسمي.",
+        "answer": "Auf Wiedersehen!",
+        "opts": [
+          "Guten Morgen!",
+          "Guten Abend!",
+          "Auf Wiedersehen!"
+        ],
+        "why": "Hallo تحية عامة وغير رسمية غالبًا. Guten Morgen صباحًا، Guten Tag نهارًا، Guten Abend مساءً. عند الوداع استخدم Tschüss في موقف ودي، وAuf Wiedersehen في موقف رسمي. Guten Nacht ليست تحية لقاء؛ الصيغة Gute Nacht للوداع قبل النوم."
+      },
+      {
+        "kind": "choose",
+        "q": "تكمل التحية المسائية: Guten ___.",
+        "answer": "Abend",
+        "opts": [
+          "Morgens",
+          "Abend",
+          "Nacht"
+        ],
+        "why": "Hallo تحية عامة وغير رسمية غالبًا. Guten Morgen صباحًا، Guten Tag نهارًا، Guten Abend مساءً. عند الوداع استخدم Tschüss في موقف ودي، وAuf Wiedersehen في موقف رسمي. Guten Nacht ليست تحية لقاء؛ الصيغة Gute Nacht للوداع قبل النوم."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع واختر الترجمة.",
+        "de": "Guten Morgen, Frau Weber!",
+        "answer": "صباح الخير، سيدة فيبر!",
+        "opts": [
+          "إلى اللقاء!",
+          "صباح الخير، سيدة فيبر!",
+          "مساء الخير، سيد كلاين!"
+        ],
+        "why": "Guten Morgen, Frau Weber! — صباح الخير، سيدة فيبر!"
+      },
+      {
+        "kind": "choose",
+        "q": "اختر معنى Hallo, Sami!",
+        "answer": "مرحبًا، سامي!",
+        "opts": [
+          "مرحبًا، سامي!",
+          "إلى اللقاء!",
+          "صباح الخير، سيدة فيبر!"
+        ],
+        "why": "Hallo, Sami! — مرحبًا، سامي!"
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: مساء الخير، سيد كلاين!",
+        "answer": "Guten Abend, Herr Klein!",
+        "opts": [],
+        "why": "Guten Abend, Herr Klein! — مساء الخير، سيد كلاين!"
+      }
+    ]
+  },
+  {
+    "id": "method-de-a1-01-name",
+    "level": "A1",
+    "kind": "lesson",
+    "title": "اسمي وكيف أتهجاه",
+    "subtitle": "Name und Buchstabieren",
+    "goal": "أقول اسمي وأسأل عن اسم شخص آخر",
+    "grammar": "نقول Ich heiße ... أو Mein Name ist ... للتعريف بالنفس. السؤال غير الرسمي Wie heißt du? والرسمي Wie heißen Sie? عند تهجئة الاسم يمكن قول Ich buchstabiere: L – I – N – A. انتبه إلى الفرق بين كتابة heiße مع ich وheißt مع du.",
+    "words": [
+      [
+        "heißen",
+        "يُدعى"
+      ],
+      [
+        "der Name",
+        "الاسم"
+      ],
+      [
+        "buchstabieren",
+        "يتهجى"
+      ],
+      [
+        "Wie bitte?",
+        "عفوًا، ماذا قلت؟"
+      ]
+    ],
+    "pairs": [
+      [
+        "Ich heiße Mira.",
+        "اسمي ميرا."
+      ],
+      [
+        "Wie heißt du?",
+        "ما اسمك؟"
+      ],
+      [
+        "Mein Name ist Karim.",
+        "اسمي كريم."
+      ],
+      [
+        "Wie heißen Sie?",
+        "ما اسم حضرتك؟"
+      ]
+    ],
+    "art": "A1-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "Ich ___ Nabil.",
+        "answer": "heiße",
+        "opts": [
+          "heißt",
+          "heißen",
+          "heiße"
+        ],
+        "why": "نقول Ich heiße ... أو Mein Name ist ... للتعريف بالنفس. السؤال غير الرسمي Wie heißt du? والرسمي Wie heißen Sie? عند تهجئة الاسم يمكن قول Ich buchstabiere: L – I – N – A. انتبه إلى الفرق بين كتابة heiße مع ich وheißt مع du."
+      },
+      {
+        "kind": "choose",
+        "q": "Wie ___ du?",
+        "answer": "heißt",
+        "opts": [
+          "heißen",
+          "heißt",
+          "heiße"
+        ],
+        "why": "نقول Ich heiße ... أو Mein Name ist ... للتعريف بالنفس. السؤال غير الرسمي Wie heißt du? والرسمي Wie heißen Sie? عند تهجئة الاسم يمكن قول Ich buchstabiere: L – I – N – A. انتبه إلى الفرق بين كتابة heiße مع ich وheißt مع du."
+      },
+      {
+        "kind": "choose",
+        "q": "السؤال الرسمي: Wie ___ Sie?",
+        "answer": "heißen",
+        "opts": [
+          "heißen",
+          "heißt",
+          "heiße"
+        ],
+        "why": "نقول Ich heiße ... أو Mein Name ist ... للتعريف بالنفس. السؤال غير الرسمي Wie heißt du? والرسمي Wie heißen Sie? عند تهجئة الاسم يمكن قول Ich buchstabiere: L – I – N – A. انتبه إلى الفرق بين كتابة heiße مع ich وheißt مع du."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع واختر الترجمة.",
+        "de": "Ich heiße Mira.",
+        "answer": "اسمي ميرا.",
+        "opts": [
+          "ما اسم حضرتك؟",
+          "اسمي ميرا.",
+          "اسمي كريم."
+        ],
+        "why": "Ich heiße Mira. — اسمي ميرا."
+      },
+      {
+        "kind": "choose",
+        "q": "اختر معنى Wie heißt du?",
+        "answer": "ما اسمك؟",
+        "opts": [
+          "ما اسمك؟",
+          "ما اسم حضرتك؟",
+          "اسمي ميرا."
+        ],
+        "why": "Wie heißt du? — ما اسمك؟"
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: اسمي كريم.",
+        "answer": "Mein Name ist Karim.",
+        "opts": [],
+        "why": "Mein Name ist Karim. — اسمي كريم."
+      }
+    ]
+  },
+  {
+    "id": "method-de-a1-01-origin",
+    "level": "A1",
+    "kind": "lesson",
+    "title": "من أين أنت؟",
+    "subtitle": "Herkunft",
+    "goal": "أذكر بلدي وأسأل عن بلد شخص",
+    "grammar": "نستعمل aus مع البلد أو المدينة لبيان المنشأ: Ich komme aus Jordanien. السؤال Woher kommst du? يعني من أين أنت؟ ومع Sie نقول Woher kommen Sie? بعض أسماء البلدان لها أداة مثل die Schweiz، فنقول aus der Schweiz. أسماء كثيرة مثل Deutschland لا تأخذ أداة في هذا السياق.",
+    "words": [
+      [
+        "Jordanien",
+        "الأردن"
+      ],
+      [
+        "Deutschland",
+        "ألمانيا"
+      ],
+      [
+        "die Schweiz",
+        "سويسرا"
+      ],
+      [
+        "woher",
+        "من أين"
+      ]
+    ],
+    "pairs": [
+      [
+        "Ich komme aus Jordanien.",
+        "أنا من الأردن."
+      ],
+      [
+        "Woher kommst du?",
+        "من أين أنت؟"
+      ],
+      [
+        "Sie kommt aus der Schweiz.",
+        "هي من سويسرا."
+      ],
+      [
+        "Er kommt aus Deutschland.",
+        "هو من ألمانيا."
+      ]
+    ],
+    "art": "A1-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "Ich komme ___ Jordanien.",
+        "answer": "aus",
+        "opts": [
+          "am",
+          "aus",
+          "um"
+        ],
+        "why": "نستعمل aus مع البلد أو المدينة لبيان المنشأ: Ich komme aus Jordanien. السؤال Woher kommst du? يعني من أين أنت؟ ومع Sie نقول Woher kommen Sie? بعض أسماء البلدان لها أداة مثل die Schweiz، فنقول aus der Schweiz. أسماء كثيرة مثل Deutschland لا تأخذ أداة في هذا السياق."
+      },
+      {
+        "kind": "choose",
+        "q": "___ kommst du? (من أين؟)",
+        "answer": "Woher",
+        "opts": [
+          "Woher",
+          "Wann",
+          "Wie alt"
+        ],
+        "why": "نستعمل aus مع البلد أو المدينة لبيان المنشأ: Ich komme aus Jordanien. السؤال Woher kommst du? يعني من أين أنت؟ ومع Sie نقول Woher kommen Sie? بعض أسماء البلدان لها أداة مثل die Schweiz، فنقول aus der Schweiz. أسماء كثيرة مثل Deutschland لا تأخذ أداة في هذا السياق."
+      },
+      {
+        "kind": "choose",
+        "q": "Sie kommt aus ___ Schweiz.",
+        "answer": "der",
+        "opts": [
+          "die",
+          "das",
+          "der"
+        ],
+        "why": "نستعمل aus مع البلد أو المدينة لبيان المنشأ: Ich komme aus Jordanien. السؤال Woher kommst du? يعني من أين أنت؟ ومع Sie نقول Woher kommen Sie? بعض أسماء البلدان لها أداة مثل die Schweiz، فنقول aus der Schweiz. أسماء كثيرة مثل Deutschland لا تأخذ أداة في هذا السياق."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع واختر الترجمة.",
+        "de": "Ich komme aus Jordanien.",
+        "answer": "أنا من الأردن.",
+        "opts": [
+          "هو من ألمانيا.",
+          "أنا من الأردن.",
+          "هي من سويسرا."
+        ],
+        "why": "Ich komme aus Jordanien. — أنا من الأردن."
+      },
+      {
+        "kind": "choose",
+        "q": "اختر معنى Woher kommst du?",
+        "answer": "من أين أنت؟",
+        "opts": [
+          "من أين أنت؟",
+          "هو من ألمانيا.",
+          "أنا من الأردن."
+        ],
+        "why": "Woher kommst du? — من أين أنت؟"
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: هي من سويسرا.",
+        "answer": "Sie kommt aus der Schweiz.",
+        "opts": [],
+        "why": "Sie kommt aus der Schweiz. — هي من سويسرا."
+      }
+    ]
+  },
+  {
+    "id": "method-de-a1-01-residence",
+    "level": "A1",
+    "kind": "lesson",
+    "title": "أين أسكن؟",
+    "subtitle": "Wohnort",
+    "goal": "أميّز بين المنشأ والسكن",
+    "grammar": "نستخدم wohnen للإقامة: Ich wohne in Amman. السؤال Wo wohnst du? عن مكان السكن، بينما Woher kommst du? عن المنشأ. في المضارع ich wohne، du wohnst، er/sie wohnt، wir wohnen. يمكن للشخص أن يأتي من بلد ويسكن في بلد آخر.",
+    "words": [
+      [
+        "wohnen",
+        "يسكن"
+      ],
+      [
+        "die Stadt",
+        "المدينة"
+      ],
+      [
+        "in",
+        "في"
+      ],
+      [
+        "jetzt",
+        "الآن"
+      ]
+    ],
+    "pairs": [
+      [
+        "Ich wohne in Amman.",
+        "أسكن في عمّان."
+      ],
+      [
+        "Wo wohnst du?",
+        "أين تسكن؟"
+      ],
+      [
+        "Wir wohnen in Berlin.",
+        "نسكن في برلين."
+      ],
+      [
+        "Er kommt aus Syrien und wohnt in Bonn.",
+        "هو من سوريا ويسكن في بون."
+      ]
+    ],
+    "art": "A1-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "Ich ___ in Amman.",
+        "answer": "wohne",
+        "opts": [
+          "wohne",
+          "wohnst",
+          "wohnen"
+        ],
+        "why": "نستخدم wohnen للإقامة: Ich wohne in Amman. السؤال Wo wohnst du? عن مكان السكن، بينما Woher kommst du? عن المنشأ. في المضارع ich wohne، du wohnst، er/sie wohnt، wir wohnen. يمكن للشخص أن يأتي من بلد ويسكن في بلد آخر."
+      },
+      {
+        "kind": "choose",
+        "q": "Wo ___ du?",
+        "answer": "wohnst",
+        "opts": [
+          "wohnt",
+          "wohne",
+          "wohnst"
+        ],
+        "why": "نستخدم wohnen للإقامة: Ich wohne in Amman. السؤال Wo wohnst du? عن مكان السكن، بينما Woher kommst du? عن المنشأ. في المضارع ich wohne، du wohnst، er/sie wohnt، wir wohnen. يمكن للشخص أن يأتي من بلد ويسكن في بلد آخر."
+      },
+      {
+        "kind": "choose",
+        "q": "Wir wohnen ___ Berlin.",
+        "answer": "in",
+        "opts": [
+          "um",
+          "in",
+          "aus"
+        ],
+        "why": "نستخدم wohnen للإقامة: Ich wohne in Amman. السؤال Wo wohnst du? عن مكان السكن، بينما Woher kommst du? عن المنشأ. في المضارع ich wohne، du wohnst، er/sie wohnt، wir wohnen. يمكن للشخص أن يأتي من بلد ويسكن في بلد آخر."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع واختر الترجمة.",
+        "de": "Ich wohne in Amman.",
+        "answer": "أسكن في عمّان.",
+        "opts": [
+          "هو من سوريا ويسكن في بون.",
+          "أسكن في عمّان.",
+          "نسكن في برلين."
+        ],
+        "why": "Ich wohne in Amman. — أسكن في عمّان."
+      },
+      {
+        "kind": "choose",
+        "q": "اختر معنى Wo wohnst du?",
+        "answer": "أين تسكن؟",
+        "opts": [
+          "أين تسكن؟",
+          "هو من سوريا ويسكن في بون.",
+          "أسكن في عمّان."
+        ],
+        "why": "Wo wohnst du? — أين تسكن؟"
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: نسكن في برلين.",
+        "answer": "Wir wohnen in Berlin.",
+        "opts": [],
+        "why": "Wir wohnen in Berlin. — نسكن في برلين."
+      }
+    ]
+  },
+  {
+    "id": "method-de-a1-01-register",
+    "level": "A1",
+    "kind": "lesson",
+    "title": "أنت أم حضرتك؟",
+    "subtitle": "Du und Sie",
+    "goal": "أختار صيغة المخاطب الملائمة",
+    "grammar": "نستعمل du عادةً مع الأصدقاء أو عندما نتفق على التخاطب غير الرسمي. Sie صيغة احترام رسمية تكتب بحرف كبير، وتأخذ تصريف الجمع: Sie sind، Sie kommen، Sie wohnen. لا نفترض أن العمر وحده يحدد الصيغة؛ اتبع السياق وطريقة المخاطب.",
+    "words": [
+      [
+        "du",
+        "أنت"
+      ],
+      [
+        "Sie",
+        "حضرتك"
+      ],
+      [
+        "neu",
+        "جديد"
+      ],
+      [
+        "bitte",
+        "من فضلك"
+      ]
+    ],
+    "pairs": [
+      [
+        "Bist du neu hier?",
+        "هل أنت جديد هنا؟"
+      ],
+      [
+        "Sind Sie neu hier?",
+        "هل حضرتك جديد هنا؟"
+      ],
+      [
+        "Woher kommen Sie?",
+        "من أين حضرتك؟"
+      ],
+      [
+        "Wie geht es dir?",
+        "كيف حالك؟"
+      ]
+    ],
+    "art": "A1-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "مخاطبة موظف بصيغة رسمية: ___ Sie neu hier?",
+        "answer": "Sind",
+        "opts": [
+          "Bist",
+          "Bin",
+          "Sind"
+        ],
+        "why": "نستعمل du عادةً مع الأصدقاء أو عندما نتفق على التخاطب غير الرسمي. Sie صيغة احترام رسمية تكتب بحرف كبير، وتأخذ تصريف الجمع: Sie sind، Sie kommen، Sie wohnen. لا نفترض أن العمر وحده يحدد الصيغة؛ اتبع السياق وطريقة المخاطب."
+      },
+      {
+        "kind": "choose",
+        "q": "مع صديق: ___ du neu hier?",
+        "answer": "Bist",
+        "opts": [
+          "Ist",
+          "Bist",
+          "Sind"
+        ],
+        "why": "نستعمل du عادةً مع الأصدقاء أو عندما نتفق على التخاطب غير الرسمي. Sie صيغة احترام رسمية تكتب بحرف كبير، وتأخذ تصريف الجمع: Sie sind، Sie kommen، Sie wohnen. لا نفترض أن العمر وحده يحدد الصيغة؛ اتبع السياق وطريقة المخاطب."
+      },
+      {
+        "kind": "choose",
+        "q": "اختر الكتابة الرسمية الصحيحة.",
+        "answer": "Wie heißen Sie?",
+        "opts": [
+          "Wie heißen Sie?",
+          "Wie heißt Sie?",
+          "Wie heißen du?"
+        ],
+        "why": "نستعمل du عادةً مع الأصدقاء أو عندما نتفق على التخاطب غير الرسمي. Sie صيغة احترام رسمية تكتب بحرف كبير، وتأخذ تصريف الجمع: Sie sind، Sie kommen، Sie wohnen. لا نفترض أن العمر وحده يحدد الصيغة؛ اتبع السياق وطريقة المخاطب."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع واختر الترجمة.",
+        "de": "Bist du neu hier?",
+        "answer": "هل أنت جديد هنا؟",
+        "opts": [
+          "كيف حالك؟",
+          "هل أنت جديد هنا؟",
+          "من أين حضرتك؟"
+        ],
+        "why": "Bist du neu hier? — هل أنت جديد هنا؟"
+      },
+      {
+        "kind": "choose",
+        "q": "اختر معنى Sind Sie neu hier?",
+        "answer": "هل حضرتك جديد هنا؟",
+        "opts": [
+          "هل حضرتك جديد هنا؟",
+          "كيف حالك؟",
+          "هل أنت جديد هنا؟"
+        ],
+        "why": "Sind Sie neu hier? — هل حضرتك جديد هنا؟"
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: من أين حضرتك؟",
+        "answer": "Woher kommen Sie?",
+        "opts": [],
+        "why": "Woher kommen Sie? — من أين حضرتك؟"
+      }
+    ]
+  },
+  {
+    "id": "method-de-a1-01-listening",
+    "level": "A1",
+    "kind": "lesson",
+    "title": "أسمع وأفهم التعارف",
+    "subtitle": "Hören und Nachfragen",
+    "goal": "ألتقط الاسم والبلد والسكن من حوار قصير",
+    "grammar": "في الاستماع الأول ركّز على الكلمات المفتاحية مثل heiße وkomme aus وwohne in. في الاستماع الثاني تحقق من الاسم والمكان. إذا لم تفهم قل Wie bitte? أو Können Sie das bitte wiederholen? لا يلزم فهم كل كلمة حتى تستخرج المعلومات الأساسية.",
+    "words": [
+      [
+        "wiederholen",
+        "يكرر"
+      ],
+      [
+        "langsam",
+        "ببطء"
+      ],
+      [
+        "verstehen",
+        "يفهم"
+      ],
+      [
+        "noch einmal",
+        "مرة أخرى"
+      ]
+    ],
+    "pairs": [
+      [
+        "Hallo! Ich heiße Rana.",
+        "مرحبًا! اسمي رنا."
+      ],
+      [
+        "Ich komme aus Tunesien.",
+        "أنا من تونس."
+      ],
+      [
+        "Jetzt wohne ich in Leipzig.",
+        "الآن أسكن في لايبزيغ."
+      ],
+      [
+        "Können Sie das bitte wiederholen?",
+        "هل يمكنك تكرار ذلك من فضلك؟"
+      ]
+    ],
+    "art": "A1-01.webp",
+    "steps": [
+      {
+        "kind": "listen",
+        "q": "استمع إلى التعريف. ما الاسم؟",
+        "de": "Guten Tag! Ich heiße Rana. Ich komme aus Tunesien.",
+        "answer": "Rana",
+        "opts": [
+          "Lina",
+          "Rana",
+          "Mira"
+        ],
+        "why": "Ich heiße Rana. اسمي رنا."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع. ما البلد الأصلي؟",
+        "de": "Ich komme aus Tunesien und wohne in Leipzig.",
+        "answer": "Tunesien",
+        "opts": [
+          "Deutschland",
+          "Jordanien",
+          "Tunesien"
+        ],
+        "why": "aus Tunesien تعني من تونس."
+      },
+      {
+        "kind": "choose",
+        "q": "اطلب إعادة الكلام بأدب.",
+        "answer": "Können Sie das bitte wiederholen?",
+        "opts": [
+          "Ich komme aus Berlin.",
+          "Auf Wiedersehen!",
+          "Können Sie das bitte wiederholen?"
+        ],
+        "why": "في الاستماع الأول ركّز على الكلمات المفتاحية مثل heiße وkomme aus وwohne in. في الاستماع الثاني تحقق من الاسم والمكان. إذا لم تفهم قل Wie bitte? أو Können Sie das bitte wiederholen? لا يلزم فهم كل كلمة حتى تستخرج المعلومات الأساسية."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع واختر الترجمة.",
+        "de": "Hallo! Ich heiße Rana.",
+        "answer": "مرحبًا! اسمي رنا.",
+        "opts": [
+          "هل يمكنك تكرار ذلك من فضلك؟",
+          "مرحبًا! اسمي رنا.",
+          "الآن أسكن في لايبزيغ."
+        ],
+        "why": "Hallo! Ich heiße Rana. — مرحبًا! اسمي رنا."
+      },
+      {
+        "kind": "choose",
+        "q": "اختر معنى Ich komme aus Tunesien.",
+        "answer": "أنا من تونس.",
+        "opts": [
+          "أنا من تونس.",
+          "هل يمكنك تكرار ذلك من فضلك؟",
+          "مرحبًا! اسمي رنا."
+        ],
+        "why": "Ich komme aus Tunesien. — أنا من تونس."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: الآن أسكن في لايبزيغ.",
+        "answer": "Jetzt wohne ich in Leipzig.",
+        "opts": [],
+        "why": "Jetzt wohne ich in Leipzig. — الآن أسكن في لايبزيغ."
+      }
+    ]
+  },
+  {
+    "id": "method-de-a1-01-reading",
+    "level": "A1",
+    "kind": "lesson",
+    "title": "أقرأ وأكتب تعريفًا بنفسي",
+    "subtitle": "Lesen und Schreiben",
+    "goal": "أفهم تعريفًا قصيرًا وأكتب نموذجًا من أربع معلومات",
+    "grammar": "اقرأ النص: Hallo! Ich heiße Omar. Ich komme aus Ägypten. Ich wohne in Hamburg. Ich lerne Deutsch. استخرج الاسم والبلد والسكن والهدف. اكتب تعريفك الحقيقي أو تعريفًا لشخصية خيالية باستخدام النموذج. يمكنك تبديل ترتيب المعلومات بشرط بقاء الجمل مفهومة.",
+    "words": [
+      [
+        "Ägypten",
+        "مصر"
+      ],
+      [
+        "Hamburg",
+        "هامبورغ"
+      ],
+      [
+        "Deutsch lernen",
+        "تعلّم الألمانية"
+      ],
+      [
+        "sich vorstellen",
+        "يعرّف بنفسه"
+      ]
+    ],
+    "pairs": [
+      [
+        "Ich heiße Omar.",
+        "اسمي عمر."
+      ],
+      [
+        "Ich komme aus Ägypten.",
+        "أنا من مصر."
+      ],
+      [
+        "Ich wohne in Hamburg.",
+        "أسكن في هامبورغ."
+      ],
+      [
+        "Ich lerne Deutsch.",
+        "أتعلم الألمانية."
+      ]
+    ],
+    "art": "A1-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "في النص، من أين عمر؟",
+        "answer": "Ägypten",
+        "opts": [
+          "Ägypten",
+          "Jordanien",
+          "Tunesien"
+        ],
+        "why": "اقرأ النص: Hallo! Ich heiße Omar. Ich komme aus Ägypten. Ich wohne in Hamburg. Ich lerne Deutsch. استخرج الاسم والبلد والسكن والهدف. اكتب تعريفك الحقيقي أو تعريفًا لشخصية خيالية باستخدام النموذج. يمكنك تبديل ترتيب المعلومات بشرط بقاء الجمل مفهومة."
+      },
+      {
+        "kind": "choose",
+        "q": "في النص، أين يسكن؟",
+        "answer": "Hamburg",
+        "opts": [
+          "Berlin",
+          "Amman",
+          "Hamburg"
+        ],
+        "why": "اقرأ النص: Hallo! Ich heiße Omar. Ich komme aus Ägypten. Ich wohne in Hamburg. Ich lerne Deutsch. استخرج الاسم والبلد والسكن والهدف. اكتب تعريفك الحقيقي أو تعريفًا لشخصية خيالية باستخدام النموذج. يمكنك تبديل ترتيب المعلومات بشرط بقاء الجمل مفهومة."
+      },
+      {
+        "kind": "choose",
+        "q": "في النص، ماذا يفعل؟",
+        "answer": "Er lernt Deutsch.",
+        "opts": [
+          "Er heißt Nabil.",
+          "Er lernt Deutsch.",
+          "Er wohnt in Kairo."
+        ],
+        "why": "اقرأ النص: Hallo! Ich heiße Omar. Ich komme aus Ägypten. Ich wohne in Hamburg. Ich lerne Deutsch. استخرج الاسم والبلد والسكن والهدف. اكتب تعريفك الحقيقي أو تعريفًا لشخصية خيالية باستخدام النموذج. يمكنك تبديل ترتيب المعلومات بشرط بقاء الجمل مفهومة."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع واختر الترجمة.",
+        "de": "Ich heiße Omar.",
+        "answer": "اسمي عمر.",
+        "opts": [
+          "أتعلم الألمانية.",
+          "اسمي عمر.",
+          "أسكن في هامبورغ."
+        ],
+        "why": "Ich heiße Omar. — اسمي عمر."
+      },
+      {
+        "kind": "choose",
+        "q": "اختر معنى Ich komme aus Ägypten.",
+        "answer": "أنا من مصر.",
+        "opts": [
+          "أنا من مصر.",
+          "أتعلم الألمانية.",
+          "اسمي عمر."
+        ],
+        "why": "Ich komme aus Ägypten. — أنا من مصر."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: أسكن في هامبورغ.",
+        "answer": "Ich wohne in Hamburg.",
+        "opts": [],
+        "why": "Ich wohne in Hamburg. — أسكن في هامبورغ."
+      }
+    ]
+  }
+]
