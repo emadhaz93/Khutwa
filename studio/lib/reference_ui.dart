@@ -9,13 +9,12 @@ class _WelcomePageState extends State<WelcomePage>{
   late String lang=widget.l?.uiLang??'ar';
   String t(String a,String e,String f)=>tr(lang,a,e,f);
   @override Widget build(BuildContext context)=>Directionality(textDirection:lang=='ar'?TextDirection.rtl:TextDirection.ltr,child:Scaffold(backgroundColor:const Color(0xff141f35),body:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:500),child:ListView(padding:const EdgeInsets.fromLTRB(22,20,22,24),children:[
-    Row(children:[const Text('KHUTWA',style:TextStyle(fontFamily:'NotoSans',fontSize:26,letterSpacing:2,color:Colors.white,fontWeight:FontWeight.w800)),const Spacer(),Container(padding:const EdgeInsets.symmetric(horizontal:12,vertical:5),decoration:BoxDecoration(color:const Color(0xffd6f969),borderRadius:BorderRadius.circular(18)),child:const Text('DE',style:TextStyle(fontWeight:FontWeight.w800,color:Color(0xff141f35))))]),
-    const SizedBox(height:16),Wrap(spacing:6,children:languageNames.entries.map((v)=>ChoiceChip(label:Text(v.value),selected:lang==v.key,onSelected:(_)=>setState((){lang=v.key;widget.l?.uiLang=lang;}),selectedColor:const Color(0xffd6f969),backgroundColor:Colors.white)).toList()),
-    const SizedBox(height:22),Text(t('الألمانية.\nخطوة تغيّر رحلتك.','German.\nOne step changes everything.','L’allemand.\nUn pas change tout.'),style:const TextStyle(color:Colors.white,fontSize:31,height:1.24,fontWeight:FontWeight.w800)),
+    Row(children:[const Text('KHUTWA',style:TextStyle(fontFamily:'NotoSans',fontSize:26,letterSpacing:2,color:Colors.white,fontWeight:FontWeight.w800)),const Spacer(),const SizedBox(width:42,height:42,child:CustomPaint(painter:WelcomePoster()))]),
+    const SizedBox(height:30),Text(t('كل لغة عالم جديد.\nابدأ بخطوة.','Every language opens a world.\nTake the first step.','Chaque langue ouvre un monde.\nFaites le premier pas.'),style:const TextStyle(color:Colors.white,fontSize:32,height:1.3,fontWeight:FontWeight.w800)),
     const SizedBox(height:10),Text(t('ابدأ من مستواك، وتعلّم بلغتك وبإيقاعك.','Start at your level. Learn in your language, at your pace.','Commencez à votre niveau, dans votre langue, à votre rythme.'),style:const TextStyle(color:Color(0xffb9c7df),fontSize:15,height:1.5)),
     const SizedBox(height:20),WelcomeFilm(lang:lang),
     const SizedBox(height:22),SizedBox(width:double.infinity,child:FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:const Color(0xffd6f969),foregroundColor:const Color(0xff141f35),minimumSize:const Size.fromHeight(54)),onPressed:widget.onStart,icon:const Icon(Icons.arrow_forward_rounded),label:Text(t('ابدأ الآن','Get started','Commencer')))),
-    const SizedBox(height:10),Text(t('مسارك الخاص · A1–C2','Your own path · A1–C2','Votre parcours · A1–C2'),textAlign:TextAlign.center,style:const TextStyle(color:Color(0xffb9c7df),fontSize:12))
+    const SizedBox(height:10),Text(t('تعلّم على طريقتك','Learn your way','Apprenez à votre rythme'),textAlign:TextAlign.center,style:const TextStyle(color:Color(0xffb9c7df),fontSize:12))
   ]))))));
 }
 
