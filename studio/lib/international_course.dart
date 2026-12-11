@@ -20,7 +20,7 @@ const internationalUnits=<InternationalUnit>[
 ];
 
 class InternationalHome extends StatefulWidget{
-  const InternationalHome({super.key,required this.l,required this.onSettings,required this.onBackup});final Learning l;final VoidCallback onSettings,onBackup;
+  const InternationalHome({super.key,required this.l,required this.onSettings,required this.onBackup,required this.onLanguages});final Learning l;final VoidCallback onSettings,onBackup,onLanguages;
   @override State<InternationalHome> createState()=>_InternationalHomeState();
 }
 class _InternationalHomeState extends State<InternationalHome>{
@@ -30,18 +30,19 @@ class _InternationalHomeState extends State<InternationalHome>{
     if(mounted)setState((){});
   }
   @override Widget build(BuildContext context){
-    final l=widget.l,done=internationalUnits.where((u)=>(l.internationalScores[u.id]??0)==3).length;
-    final active=internationalUnits.firstWhere((u)=>u.level==l.level);
+    final l=widget.l,course=courseFor(l.targetLang);
+    final done=course.where((u)=>(l.internationalScores[u.id]??0)==3).length;
+    final active=course.firstWhere((u)=>u.level==l.targetLevel&&(l.internationalScores[u.id]??0)<3,orElse:()=>course.firstWhere((u)=>u.level==l.targetLevel,orElse:()=>course.first));
     return Directionality(textDirection:l.uiLang=='ar'?TextDirection.rtl:TextDirection.ltr,child:Scaffold(
-      appBar:AppBar(title:const Text('KHUTWA'),actions:[IconButton(onPressed:widget.onSettings,icon:const Icon(Icons.tune),tooltip:t('الإعدادات','Settings','Paramètres'))]),
+      appBar:AppBar(title:const Text('KHUTWA'),actions:[IconButton(onPressed:widget.onLanguages,icon:const Icon(Icons.language),tooltip:t('اللغات','Languages','Langues')),IconButton(onPressed:widget.onSettings,icon:const Icon(Icons.tune),tooltip:t('الإعدادات','Settings','Paramètres'))]),
       body:ListView(padding:const EdgeInsets.all(18),children:[
         Container(padding:const EdgeInsets.all(22),decoration:BoxDecoration(color:const Color(0xff141f35),borderRadius:BorderRadius.circular(26)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-          Text(t('رحلتك تبدأ هنا','Your German journey','Votre parcours allemand'),style:const TextStyle(color:Colors.white,fontSize:28,fontWeight:FontWeight.w800)),
-          const SizedBox(height:8),Text('${l.level} · ${purposeText(l.uiLang,l.purpose)} · ${l.minutes} min',style:const TextStyle(color:Color(0xffd6f969))),
+          Text(l.targetLang=='de'?t('رحلتك تبدأ هنا','Your German journey','Votre parcours allemand'):t('تعلّم ${targetName(l.targetLang,l.uiLang)}','Learn ${targetName(l.targetLang,l.uiLang)}','Apprendre : ${targetName(l.targetLang,l.uiLang)}'),style:const TextStyle(color:Colors.white,fontSize:28,fontWeight:FontWeight.w800)),
+          const SizedBox(height:8),Text('${l.targetLevel} · ${purposeText(l.uiLang,l.purpose)} · ${l.minutes} min',style:const TextStyle(color:Color(0xffd6f969))),
           const SizedBox(height:16),fullButton(t('ابدأ درسك','Start your lesson','Commencer la leçon'),()=>open(active),icon:Icons.play_arrow_rounded)
         ])),
-        const SizedBox(height:12),glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(t('المسار متعدد اللغات','Multilingual starter course','Parcours multilingue initial')),caption(t('6 وحدات مترجمة بالكامل، وحدة لكل مستوى. المنهج الموسع العربي منفصل حاليًا.','6 fully translated starter units, one per level. The full Arabic course is currently separate.','6 unités initiales traduites, une par niveau. Le parcours arabe complet est actuellement séparé.')),const SizedBox(height:10),progress(done/6),caption('$done / 6')])),
-        const SizedBox(height:12),for(final u in internationalUnits)Padding(padding:const EdgeInsets.only(bottom:8),child:InkWell(onTap:()=>open(u),borderRadius:BorderRadius.circular(16),child:glass(Row(children:[CircleAvatar(backgroundColor:mint,child:Text(u.level)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(localText(u.titles,l.teachLang)),caption('${l.internationalScores[u.id]??0} / 3')])),Icon((l.internationalScores[u.id]??0)==3?Icons.check_circle:Icons.chevron_right,color:teal)])))),
+        const SizedBox(height:12),glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(t('المسار متعدد اللغات','Multilingual starter course','Parcours multilingue initial')),caption(l.targetLang=='de'?t('6 وحدات مترجمة بالكامل، وحدة لكل مستوى. المنهج الموسع العربي منفصل حاليًا.','6 fully translated starter units, one per level. The full Arabic course is currently separate.','6 unités initiales traduites, une par niveau. Le parcours arabe complet est actuellement séparé.'):t('3 وحدات أولية من A1.','3 introductory A1 units.','3 unités d’introduction A1.')),const SizedBox(height:10),progress(done/course.length),caption('$done / ${course.length}')])),
+        const SizedBox(height:12),for(final u in course)Padding(padding:const EdgeInsets.only(bottom:8),child:InkWell(onTap:()=>open(u),borderRadius:BorderRadius.circular(16),child:glass(Row(children:[CircleAvatar(backgroundColor:mint,child:Text(u.level)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(localText(u.titles,l.teachLang)),caption('${l.internationalScores[u.id]??0} / 3')])),Icon((l.internationalScores[u.id]??0)==3?Icons.check_circle:Icons.chevron_right,color:teal)])))),
         OutlinedButton.icon(onPressed:widget.onBackup,icon:const Icon(Icons.shield_outlined),label:Text(t('نسخ التقدم (واجهة عربية)','Progress backup (Arabic screen)','Sauvegarde (écran arabe)')))
       ])
     ));
@@ -67,7 +68,7 @@ class _InternationalLessonState extends State<InternationalLesson>{
       badge(u.level),const SizedBox(height:10),heading(t('افهم القاعدة','Understand the rule','Comprendre la règle')),
       const SizedBox(height:8),glass(Text(localText(u.explanations,l.teachLang),textDirection:l.teachLang=='ar'?TextDirection.rtl:TextDirection.ltr,style:const TextStyle(height:1.7)),color:mint),
       const SizedBox(height:14),heading(t('أمثلة','Examples','Exemples')),
-      for(final e in u.examples)Padding(padding:const EdgeInsets.only(top:8),child:glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[Expanded(child:german(e[0])),IconButton(onPressed:()=>speak(context,e[0]),icon:const Icon(Icons.volume_up_outlined))]),Text(localText(e.sublist(1),l.teachLang),textDirection:l.teachLang=='ar'?TextDirection.rtl:TextDirection.ltr)]))),
+      for(final e in u.examples)Padding(padding:const EdgeInsets.only(top:8),child:glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[Expanded(child:german(e[0])),IconButton(onPressed:()=>speak(context,e[0],locale:l.targetLang=='en'?'en-US':l.targetLang=='fr'?'fr-FR':'de-DE'),icon:const Icon(Icons.volume_up_outlined))]),Text(localText(e.sublist(1),l.teachLang),textDirection:l.teachLang=='ar'?TextDirection.rtl:TextDirection.ltr)]))),
       const SizedBox(height:16),heading(t('تدرّب','Practice','Entraînement')),
       for(int i=0;i<u.questions.length;i++)Padding(padding:const EdgeInsets.only(top:10),child:glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[german(u.questions[i].prompt),const SizedBox(height:8),
         for(int j=0;j<u.questions[i].options.length;j++)Padding(padding:const EdgeInsets.only(bottom:6),child:InkWell(onTap:finished||busy?null:()=>setState(()=>answers[i]=j),child:panel(Row(children:[Icon(answers[i]==j?Icons.radio_button_checked:Icons.radio_button_unchecked,color:teal),const SizedBox(width:8),Expanded(child:german(u.questions[i].options[j],size:15))]),color:finished&&j==u.questions[i].correct?mint:answers[i]==j?const Color(0xffeee9fc):Colors.white,padding:const EdgeInsets.all(10))))
