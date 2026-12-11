@@ -20,7 +20,7 @@ const internationalUnits=<InternationalUnit>[
 ];
 
 class InternationalHome extends StatefulWidget{
-  const InternationalHome({super.key,required this.l,required this.onSettings,required this.onBackup,required this.onAccount,required this.onLanguages});final Learning l;final VoidCallback onSettings,onBackup,onAccount,onLanguages;
+  const InternationalHome({super.key,required this.l,required this.onSettings,required this.onBackup,required this.onAccount,required this.onLanguages,this.onFullGerman});final Learning l;final VoidCallback onSettings,onBackup,onAccount,onLanguages;final VoidCallback? onFullGerman;
   @override State<InternationalHome> createState()=>_InternationalHomeState();
 }
 class _InternationalHomeState extends State<InternationalHome>{
@@ -41,6 +41,7 @@ class _InternationalHomeState extends State<InternationalHome>{
           const SizedBox(height:8),Text('${l.targetLevel} · ${purposeText(l.uiLang,l.purpose)} · ${l.minutes} min',style:const TextStyle(color:Color(0xffd6f969))),
           const SizedBox(height:16),fullButton(t('ابدأ درسك','Start your lesson','Commencer la leçon'),()=>open(active),icon:Icons.play_arrow_rounded)
         ])),
+        if(widget.onFullGerman!=null)...[const SizedBox(height:12),glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(t('الأكاديمية الألمانية الكاملة','Full German academy','Académie allemande complète')),caption(t('الرئيسية والمناهج والقصص والألعاب والامتحانات · الشرح العربي حاليًا','Home, courses, stories, games and exams · Arabic explanations for now','Accueil, cours, histoires, jeux et examens · explications en arabe pour le moment')),const SizedBox(height:9),fullButton(t('افتح الرئيسية الكاملة','Open full academy','Ouvrir l’académie complète'),widget.onFullGerman,icon:Icons.home_rounded)]))],
         const SizedBox(height:12),glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(t('المسار متعدد اللغات','Multilingual starter course','Parcours multilingue initial')),caption(l.targetLang=='de'?t('6 وحدات مترجمة بالكامل، وحدة لكل مستوى. المنهج الموسع العربي منفصل حاليًا.','6 fully translated starter units, one per level. The full Arabic course is currently separate.','6 unités initiales traduites, une par niveau. Le parcours arabe complet est actuellement séparé.'):t('3 وحدات أولية من A1.','3 introductory A1 units.','3 unités d’introduction A1.')),const SizedBox(height:10),progress(done/course.length),caption('$done / ${course.length}')])),
         const SizedBox(height:12),for(final u in course)Padding(padding:const EdgeInsets.only(bottom:8),child:InkWell(onTap:()=>open(u),borderRadius:BorderRadius.circular(16),child:glass(Row(children:[CircleAvatar(backgroundColor:mint,child:Text(u.level)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(localText(u.titles,l.teachLang)),caption('${l.internationalScores[u.id]??0} / 3')])),Icon((l.internationalScores[u.id]??0)==3?Icons.check_circle:Icons.chevron_right,color:teal)])))),
         OutlinedButton.icon(onPressed:widget.onAccount,icon:const Icon(Icons.account_circle_outlined),label:Text(t('حساب المشترك','Learner account','Compte apprenant'))),
