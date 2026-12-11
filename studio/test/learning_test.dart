@@ -301,4 +301,30 @@ void main(){
     expect(tester.widget<BriefPage>(find.byType(BriefPage)).unit.id,'studio-grammar-perfect');
     expect(tester.takeException(),isNull);
   });
+
+  test('training pack integrity',()async{
+    expect(trainingPacks.length,12);
+    expect(trainingPacks.map((p)=>p.id).toSet().length,12);
+    for(final level in Learning.levels){expect(trainingPacks.where((p)=>p.level==level).length,2);}
+    for(final p in trainingPacks){expect(p.questions.length,3);expect(p.checks.length,4);expect(p.model,isNotEmpty);for(final q in p.questions){expect(q.correct,inInclusiveRange(0,2));expect(q.options.toSet().length,3);}}
+  });
+  testWidgets('reading scores persist and writing can save a draft', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!,p=trainingPacks.first;
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey();
+    final theme=ThemeData(fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans']);
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:MaterialApp(theme:theme,home:ReadingLab(l:l,pack:p))));
+    await tester.pumpAndSettle();await capture(tester,shot,'15-reading');
+    for(final q in p.questions){final target=find.text(q.options[q.correct]);await tester.scrollUntilVisible(target,140,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.tap(target);await tester.pumpAndSettle();}
+    await tester.scrollUntilVisible(find.text('اعرض نتيجتي'),140,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);
+    await tester.tap(find.text('اعرض نتيجتي'));await tester.pumpAndSettle();
+    expect(l.prefs.getInt(p.readKey),3);expect(l.completed,isEmpty);expect(tester.takeException(),isNull);
+    await tester.pumpWidget(const SizedBox.shrink());await tester.pumpAndSettle();
+    await tester.pumpWidget(MaterialApp(theme:theme,home:WritingLab(l:l,pack:p)));await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField),'Hallo Ali!');await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('احفظ مسودتي'));await tester.tap(find.text('احفظ مسودتي'));await tester.pumpAndSettle();
+    expect(l.prefs.getString(p.draftKey),'Hallo Ali!');
+    expect(tester.takeException(),isNull);
+  });
 }
