@@ -46,8 +46,15 @@ void main(){
   setUp(()=>SharedPreferences.setMockInitialValues({}));
   test('all source-backed units, all levels, mastery and review scheduling',()async{
     final l=await Learning.load();
-    expect(l.units.length,107);
-    expect(l.units.fold<int>(0,(n,u)=>n+u.steps.length),513);
+    expect(l.units.length,131);
+    final grammar=l.units.where((u)=>u.id.startsWith('studio-grammar-')).toList();
+    expect(grammar.length,24);expect(grammar.fold<int>(0,(n,u)=>n+u.steps.length),144);
+    expect(grammar.fold<int>(0,(n,u)=>n+u.pairs.length),96);
+    expect(grammar.fold<int>(0,(n,u)=>n+u.words.length),96);
+    expect(l.units.map((u)=>u.id).toSet().length,131);
+    for(final level in Learning.levels){expect(grammar.where((u)=>u.level==level).length,4);}
+    for(final u in grammar){expect(u.grammar.length,greaterThan(100));for(final q in u.steps){if(q.kind!='write'){expect(q.options.where((o)=>o==q.answer).length,1);}}}
+    expect(l.units.fold<int>(0,(n,u)=>n+u.steps.length),657);
     for(final level in Learning.levels){expect(l.forLevel(level),isNotEmpty);}
     for(final u in l.units){
       expect(u.steps,isNotEmpty);
@@ -125,7 +132,7 @@ void main(){
     await tester.tap(find.text('الرئيسية'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
 
     await tester.ensureVisible(find.text('ابدأ التعلم'));await tester.tap(find.text('ابدأ التعلم'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
-    expect(find.text('مفردات الجلسة'),findsOneWidget);await capture(tester,shot,'04-brief');
+    await tester.scrollUntilVisible(find.text('مفردات الجلسة'),150,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);expect(find.text('مفردات الجلسة'),findsOneWidget);await capture(tester,shot,'04-brief');
     await tester.tap(find.text('ابدأ التمارين'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.tap(find.text('مساء الخير'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.tap(find.text('تحقق من الإجابة'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
@@ -205,6 +212,21 @@ void main(){
     expect(l.attempted,attempts);expect(l.correct,correct);
     expect(l.completed[u.id],mastery);expect(l.reviews.values.single.due,due);
     expect(find.text('تدريب إضافي دون تغيير التقدم أو مواعيد المراجعة.'),findsOneWidget);
+    expect(tester.takeException(),isNull);
+  });
+
+  testWidgets('grammar academy filters levels and opens original explanation', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey();await tester.pumpWidget(RepaintBoundary(key:shot,child:MaterialApp(theme:ThemeData(fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans']),home:Directionality(textDirection:TextDirection.rtl,child:GrammarLibrary(l:l)))));
+    await tester.pumpAndSettle();await capture(tester,shot,'11-grammar-library');
+    await tester.tap(find.widgetWithText(ChoiceChip,'A2'));await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField),'Perfekt');await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('الماضي القريب Perfekt'),120,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);
+    await tester.tap(find.text('الماضي القريب Perfekt'));await tester.pumpAndSettle();
+    expect(find.byType(BriefPage),findsOneWidget);expect(find.text('شرح القاعدة'),findsOneWidget);
+    await capture(tester,shot,'12-grammar-lesson');
     expect(tester.takeException(),isNull);
   });
 }
