@@ -65,7 +65,7 @@ Scenario recommendedScenario(Learning l){
   final pool=matched.isEmpty?candidates:matched;
   return pool.firstWhere((s)=>(l.conversations[s.id]??0)<s.turns.length,orElse:()=>pool.first);
 }
-int learningXp(Learning l)=>l.completed.length*30+scenarios.where((s)=>(l.conversations[s.id]??0)>=s.turns.length).length*20+l.internationalScores.values.where((v)=>v==3).length*30;
+int learningXp(Learning l)=>l.completed.length*30+scenarios.where((s)=>(l.conversations[s.id]??0)>=s.turns.length).length*20+l.internationalScores.values.where((v)=>v==3).length*30+storyEpisodes.where((s)=>l.storyScores[s.id]==s.steps.length).length*20;
 String coachMessage(Learning l){
   if(l.due().isNotEmpty)return 'في تمارين جاهزة للمراجعة. نثبّت اللي تعلمته قبل ما نكمل.';
   if(l.completed.isEmpty)return 'أنا لينا! سنبدأ من مستواك، ونتدرّب على موقف يناسب هدفك.';
