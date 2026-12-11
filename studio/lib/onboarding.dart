@@ -14,33 +14,19 @@ class WelcomeFilm extends StatefulWidget {
   const WelcomeFilm({super.key,required this.lang});final String lang;
   @override State<WelcomeFilm> createState()=>_WelcomeFilmState();
 }
-class _WelcomeFilmState extends State<WelcomeFilm>{
-  VideoPlayerController? controller;bool loading=false,failed=false;
-  @override void dispose(){controller?.dispose();super.dispose();}
-  Future<void> play()async{
-    if(loading)return;
-    if(controller!=null&&controller!.value.isInitialized){
-      if(controller!.value.isPlaying){await controller!.pause();}
-      else {if(controller!.value.position>=controller!.value.duration)await controller!.seekTo(Duration.zero);await controller!.play();}
-      if(mounted)setState((){});return;
-    }
-    setState(()=>loading=true);
+class _WelcomeFilmState extends State<WelcomeFilm> with WidgetsBindingObserver{
+  VideoPlayerController? controller;
+  @override void initState(){super.initState();WidgetsBinding.instance.addObserver(this);WidgetsBinding.instance.addPostFrameCallback((_){if(mounted&&!MediaQuery.of(context).disableAnimations)start();});}
+  Future<void> start()async{
     final c=VideoPlayerController.asset('assets/welcome.mp4');controller=c;
-    try{await c.initialize();if(!mounted)return;await c.setLooping(false);await c.play();c.addListener(refresh);}
-    catch(_){if(mounted)setState(()=>failed=true);}
-    finally{if(mounted)setState(()=>loading=false);}
+    try{await c.initialize();if(!mounted)return;await c.setVolume(0);await c.setLooping(false);await c.play();if(mounted)setState((){});}
+    catch(_){if(mounted)setState((){});}
   }
-  void refresh(){if(mounted)setState((){});}
+  @override void didChangeAppLifecycleState(AppLifecycleState state){if(state!=AppLifecycleState.resumed)controller?.pause();}
+  @override void dispose(){WidgetsBinding.instance.removeObserver(this);controller?.dispose();super.dispose();}
   @override Widget build(BuildContext context){
-    final c=controller,ready=c?.value.isInitialized==true;
-    return Column(children:[
-      ClipRRect(borderRadius:BorderRadius.circular(24),child:AspectRatio(aspectRatio:4/3,child:Stack(fit:StackFit.expand,children:[
-        if(ready)VideoPlayer(c!)else Container(color:const Color(0xff141f35),child:const CustomPaint(painter:WelcomePoster())),
-        Center(child:IconButton.filled(style:IconButton.styleFrom(backgroundColor:const Color(0xffd6f969),foregroundColor:const Color(0xff141f35),minimumSize:const Size(54,54)),onPressed:loading||failed?null:play,icon:loading?const SizedBox(width:20,height:20,child:CircularProgressIndicator(strokeWidth:2)):Icon(ready&&c!.value.isPlaying?Icons.pause_rounded:Icons.play_arrow_rounded),tooltip:tr(widget.lang,'شغّل الفيديو','Play welcome film','Voir la vidéo'))),
-        Positioned(left:12,bottom:10,right:12,child:Text(tr(widget.lang,'فيلم ترحيبي · 12 ثانية','Welcome film · 12 seconds','Film de bienvenue · 12 secondes'),textAlign:TextAlign.center,style:const TextStyle(color:Colors.white,fontSize:11)))
-      ]))),
-      if(failed)caption(tr(widget.lang,'تعذر تشغيل الفيديو. يمكنك متابعة التسجيل.','Video unavailable. You can continue.','Vidéo indisponible. Vous pouvez continuer.'))
-    ]);
+    final c=controller;
+    return Semantics(image:true,label:tr(widget.lang,'فيلم خطوة الترحيبي','Khutwa welcome film','Film de bienvenue Khutwa'),child:ClipRRect(borderRadius:BorderRadius.circular(24),child:AspectRatio(aspectRatio:4/3,child:c?.value.isInitialized==true?VideoPlayer(c!):const ColoredBox(color:navy,child:CustomPaint(painter:WelcomePoster())))));
   }
 }
 class WelcomePoster extends CustomPainter{
