@@ -48,6 +48,8 @@ jobs:
           icon=$(find "$FLUTTER_ROOT/bin/cache/artifacts" -name MaterialIcons-Regular.otf -print -quit); test -n "$icon"; cp "$icon" studio/assets/fonts/
           cp /usr/share/doc/fonts-noto-core/copyright studio/assets/font-license.txt
       - name: Generate separate native Android host
+        env:
+          HAS_STABLE_SIGNING: ${{ secrets.KHUTWA_PREVIEW_KEYSTORE_B64 != '' }}
         run: |
           flutter create --no-pub --platforms android --org app.khutwa --project-name studio build/studio
           rm -rf build/studio/lib build/studio/test
@@ -55,13 +57,18 @@ jobs:
           cp studio/pubspec.yaml build/studio/pubspec.yaml
           python3 - <<'PY'
           from pathlib import Path
+          import os
+          stable=os.environ.get('HAS_STABLE_SIGNING')=='true'
+          package='app.khutwa.studio.preview' if stable else 'app.khutwa.studio.preview.r'+os.environ['GITHUB_RUN_ID']+'a'+os.environ['GITHUB_RUN_ATTEMPT']
+          with open(os.environ['GITHUB_ENV'],'a') as env:
+              env.write('KHUTWA_PACKAGE='+package+'\n')
           gradle=Path('build/studio/android/app/build.gradle.kts')
           g=gradle.read_text()
           old='applicationId = "app.khutwa.studio"'
           assert old in g, 'Unexpected application ID'
-          gradle.write_text(g.replace(old,'applicationId = "app.khutwa.studio.preview"'))
+          gradle.write_text(g.replace(old,'applicationId = "'+package+'"'))
           p=Path('build/studio/android/app/src/main/AndroidManifest.xml')
-          s=p.read_text().replace('android:label="studio"','android:label="خطوة الجديدة"')
+          s=p.read_text().replace('android:label="studio"','android:label="خطوة 0.13"')
           s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>')
           s=s.replace('<application','<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.INTERNET" />\n    <application',1)
           s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.speech.RecognitionService" /></intent>',1)
@@ -87,7 +94,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.12-Coexist-Screens
+          name: Khutwa-Studio-0.13-Coexist-Screens
           path: build/studio/evidence/*.png
           if-no-files-found: warn
       - name: Build optimized native Flutter Android preview
@@ -126,11 +133,11 @@ jobs:
           "$tool" verify --verbose --print-certs build/studio/build/app/outputs/flutter-apk/app-release.apk
           aapt=$(find "$ANDROID_HOME/build-tools" -name aapt | sort -V | tail -1)
           "$aapt" dump badging build/studio/build/app/outputs/flutter-apk/app-release.apk > /tmp/khutwa-badging.txt
-          grep -F "package: name='app.khutwa.studio.preview'" /tmp/khutwa-badging.txt
+          grep -F "package: name='$KHUTWA_PACKAGE'" /tmp/khutwa-badging.txt
           mkdir -p output
-          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-Studio-0.12-Coexist.apk
+          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-Studio-0.13-Coexist.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.12-Coexist-Preview
-          path: output/Khutwa-Studio-0.12-Coexist.apk
+          name: Khutwa-Studio-0.13-Coexist-Preview
+          path: output/Khutwa-Studio-0.13-Coexist.apk
           if-no-files-found: error
