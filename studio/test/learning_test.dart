@@ -229,4 +229,50 @@ void main(){
     await capture(tester,shot,'12-grammar-lesson');
     expect(tester.takeException(),isNull);
   });
+
+  test('dictionary entries and game pool integrity',()async{
+    final l=await Learning.load(),entries=lexicon(l);
+    expect(nounLexicon.length,60);
+    expect(entries.length,greaterThan(400));
+    expect(entries.map((e)=>e.key).toSet().length,entries.length);
+    final noun=entries.firstWhere((e)=>e.de=='der Bahnhof'&&e.plural.isNotEmpty);
+    expect(noun.plural,'Bahnhöfe');expect(noun.example,isNotEmpty);
+    for(final level in Learning.levels){
+      final words=gameWords(l,level,count:6);
+      expect(words.length,6);
+      expect(words.map((w)=>w.ar).toSet().length,6);
+      expect(words.map((w)=>w.de.toLowerCase()).toSet().length,6);
+    }
+    l.favorites.add(noun.key);await l.save();
+    expect((await Learning.load()).favorites,contains(noun.key));
+  });
+  testWidgets('match four actual word pairs and finish game', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    final words=gameWords(l,'A1');
+    tester.view.physicalSize=const Size(360,740);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey();
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:MaterialApp(theme:ThemeData(fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans']),home:WordMatchGame(words:words))));
+    await tester.pumpAndSettle();await capture(tester,shot,'13-matching-game');
+    for(final w in words){await tester.tap(find.text(w.de));await tester.pumpAndSettle();await tester.tap(find.text(w.ar));await tester.pumpAndSettle();}
+    expect(find.text('أكملت الجولة!'),findsOneWidget);
+    expect(l.completed,isEmpty);expect(l.reviews,isEmpty);
+    expect(tester.takeException(),isNull);
+  });
+  testWidgets('dictionary search and bookmark', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey();
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:MaterialApp(theme:ThemeData(fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans']),home:LexiconPage(l:l))));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField),'Bahnhöfe');await tester.pumpAndSettle();
+    expect(find.text('der Bahnhof'),findsOneWidget);
+    await tester.tap(find.byTooltip('حفظ الكلمة'));await tester.pumpAndSettle();
+    expect(l.favorites.any((v)=>v.startsWith('lex:der bahnhof')),isTrue);
+    await tester.tap(find.text('der Bahnhof'));await tester.pumpAndSettle();
+    expect(find.text('Plural: Bahnhöfe'),findsOneWidget);
+    await capture(tester,shot,'14-dictionary');
+    expect(tester.takeException(),isNull);
+  });
 }
