@@ -627,4 +627,56 @@ void main(){
     expect(l.storyScores[episode.id],2);expect(find.text('أكملت القصة'),findsOneWidget);
     await capture(tester,shot,'25-story-ending');expect(tester.takeException(),isNull);
   });
+
+  test('memory deck contains all pairs and mismatch requires closing before next choice',()async{
+    final l=await Learning.load(),words=gameWords(await Learning.load(),'A1',count:4);
+    expect(words.length,4);
+    final board=MemoryBoard(words,seed:41);
+    expect(board.deck.toSet().length,8);
+    board.reveal(0);
+    final mismatch=List.generate(8,(i)=>i).firstWhere((i)=>board.deck[i]~/2!=board.deck[0]~/2);
+    board.reveal(mismatch);expect(board.awaiting,isTrue);expect(board.matched,isEmpty);
+    board.closePair();expect(board.awaiting,isFalse);
+    for(int i=0;i<4;i++){board.reveal(board.deck.indexOf(2*i));board.reveal(board.deck.indexOf(2*i+1));}
+    expect(board.complete,isTrue);expect(board.attempts,5);expect(l.completed,isEmpty);
+    final puzzles=Learning.levels.expand((level)=>sentencePuzzles(l,level)).toList();
+    expect(puzzles,isNotEmpty);
+    for(final p in puzzles){expect(p.question.kind,'order');expect(p.question.options.length,inInclusiveRange(3,10));}
+  });
+  testWidgets('memory game reveals real terms and completes all pairs', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    final words=gameWords(l,'A1',count:4),board=MemoryBoard(words,seed:41);
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey();
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:MaterialApp(theme:ThemeData(fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans']),home:MemoryGame(words:words,seed:41))));
+    await tester.pumpAndSettle();await capture(tester,shot,'26-memory-board');
+    for(int i=0;i<4;i++){
+      for(final index in [board.deck.indexOf(i*2),board.deck.indexOf(i*2+1)]){
+        final card=find.byKey(ValueKey('hidden-$index'));
+        await tester.ensureVisible(card);await tester.tap(card);await tester.pumpAndSettle();
+      }
+    }
+    expect(find.text('رائع! وجدت كل الأزواج.'),findsOneWidget);expect(l.completed,isEmpty);
+    await capture(tester,shot,'27-memory-complete');expect(tester.takeException(),isNull);
+  });
+  testWidgets('sentence game opens a curriculum puzzle and checks selected words', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    final puzzle=Learning.levels.expand((v)=>sentencePuzzles(l,v,count:1)).first;
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey();
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:MaterialApp(theme:ThemeData(fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans']),home:SentenceGame(puzzles:[puzzle]))));
+    await tester.pumpAndSettle();
+    expect(find.text('ابنِ الجملة الألمانية'),findsOneWidget);
+    await capture(tester,shot,'28-sentence-puzzle');
+    for(final option in puzzle.question.options){
+      final enabled=find.byWidgetPredicate((w)=>w is ActionChip&&w.onPressed!=null&&w.label is Text&&(w.label as Text).data==option);
+      await tester.ensureVisible(enabled.first);await tester.tap(enabled.first);await tester.pumpAndSettle();
+    }
+    await tester.tap(find.text('تحقق من الجملة'));await tester.pumpAndSettle();
+    expect(find.text(puzzle.question.why),findsOneWidget);
+    await tester.tap(find.text('متابعة'));await tester.pumpAndSettle();
+    expect(find.text('أكملت بناء الجمل!'),findsOneWidget);expect(l.attempted,0);expect(l.completed,isEmpty);expect(tester.takeException(),isNull);
+  });
 }
