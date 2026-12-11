@@ -125,8 +125,14 @@ void main(){
     await tester.tap(find.text('المسار'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     expect(find.byType(LevelWorld),findsOneWidget);await capture(tester,shot,'03-path');
     await tester.tap(find.descendant(of:find.byType(LevelWorld),matching:find.text('B1')));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
-    expect(tester.widget<LevelWorld>(find.byType(LevelWorld)).selected,'B1');
+    expect(find.byType(LevelAcademy),findsOneWidget);
+    expect(tester.widget<LevelAcademy>(find.byType(LevelAcademy)).level,'B1');
+    expect(l.level,'A1');
+    await capture(tester,shot,'03a-level-academy');
+    await tester.tap(find.byType(BackButton));await tester.pumpAndSettle();
     await tester.tap(find.descendant(of:find.byType(LevelWorld),matching:find.text('A1')));await tester.pumpAndSettle();
+    expect(tester.widget<LevelAcademy>(find.byType(LevelAcademy)).level,'A1');
+    await tester.tap(find.byType(BackButton));await tester.pumpAndSettle();
     expect(tester.widget<LevelWorld>(find.byType(LevelWorld)).selected,'A1');
     await tester.scrollUntilVisible(find.byType(LessonRoad),250,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);expect(find.byType(LessonRoad),findsOneWidget);await capture(tester,shot,'03b-level-lessons');
     await tester.tap(find.text('الرئيسية'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
@@ -273,6 +279,26 @@ void main(){
     await tester.tap(find.text('der Bahnhof'));await tester.pumpAndSettle();
     expect(find.text('Plural: Bahnhöfe'),findsOneWidget);
     await capture(tester,shot,'14-dictionary');
+    expect(tester.takeException(),isNull);
+  });
+
+  testWidgets('level academy filters grammar and activates a level explicitly', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    l.started=true;final previous=l.level;
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(theme:ThemeData(fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans']),home:LevelAcademy(l:l,level:'A2')));
+    await tester.pumpAndSettle();
+    expect(l.level,previous);
+    await tester.tap(find.text('اجعل هذا مستواي'));await tester.pumpAndSettle();
+    expect(l.level,'A2');
+    expect((await tester.runAsync(()=>Learning.load()))!.level,'A2');
+    await tester.scrollUntilVisible(find.text('القواعد (4)'),150,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);
+    await tester.tap(find.text('القواعد (4)'));await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('الماضي القريب Perfekt'),140,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);
+    await tester.tap(find.text('الماضي القريب Perfekt'));await tester.pumpAndSettle();
+    expect(find.byType(BriefPage),findsOneWidget);
+    expect(tester.widget<BriefPage>(find.byType(BriefPage)).unit.id,'studio-grammar-perfect');
     expect(tester.takeException(),isNull);
   });
 }
