@@ -1,0 +1,51 @@
+name: Khutwa APK installation verification
+on:
+  push:
+    branches: [flutter-studio]
+    paths: [.github/workflows/khutwa-install-check.yml]
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Khutwa-Studio-0.17-Coexist-Preview
+          run-id: 48791696371
+          github-token: ${{ github.token }}
+          path: apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install exact delivered APK and launch on Android 15
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            mkdir -p evidence
+            sha256sum apk/*.apk | tee evidence/sha256.txt
+            adb shell getprop ro.build.version.release | tee evidence/android.txt
+            adb shell getprop ro.product.cpu.abilist | tee -a evidence/android.txt
+            adb install apk/Khutwa-Studio-0.17-Coexist.apk 2>&1 | tee evidence/install.txt
+            grep -Fx Success evidence/install.txt
+            adb shell am start -W -n app.khutwa.studio.preview.r48791696371a1/app.khutwa.studio.MainActivity | tee evidence/launch.txt
+            adb shell sleep 5
+            adb shell pidof app.khutwa.studio.preview.r48791696371a1 | tee evidence/pid.txt
+            test -s evidence/pid.txt
+            adb shell screencap -p /sdcard/khutwa.png
+            adb pull /sdcard/khutwa.png evidence/launch.png
+            adb logcat -d -t 500 > evidence/logcat.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Khutwa-0.17-install-evidence
+          path: evidence
