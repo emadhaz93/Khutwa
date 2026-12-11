@@ -110,7 +110,7 @@ void main(){
     expect(extraScenarios.fold<int>(0,(n,v)=>n+v.turns.length),40);
     for(final level in Learning.levels){expect(scenarios.any((v)=>v.level==level),isTrue);}
     for(final scene in scenarios){for(final turn in scene.turns){expect(turn.correct,inInclusiveRange(0,turn.options.length-1));expect(turn.options.toSet().length,turn.options.length);}}
-    for(final scene in scenarios){expect(scene.turns.length,3);for(final turn in scene.turns){expect(turn.correct,inInclusiveRange(0,turn.options.length-1));}}
+    for(final scene in scenarios){expect(scene.turns.length,extraScenarios.any((s)=>s.id==scene.id)?4:3);for(final turn in scene.turns){expect(turn.correct,inInclusiveRange(0,turn.options.length-1));}}
 
   });
   testWidgets('first-run setup, path, a real answer and due review', (tester)async{
@@ -323,19 +323,19 @@ void main(){
     for(final q in p.questions){final target=find.text(q.options[q.correct]);await tester.scrollUntilVisible(target,140,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.tap(target);await tester.pumpAndSettle();}
     await tester.scrollUntilVisible(find.text('اعرض نتيجتي'),140,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);
     await tester.tap(find.text('اعرض نتيجتي'));await tester.pumpAndSettle();
-    expect(l.prefs.getInt(p.readKey),3);expect(l.completed,isEmpty);expect(tester.takeException(),isNull);
+    expect(l.readingScores[p.id],3);expect(l.completed,isEmpty);expect(tester.takeException(),isNull);
     await tester.pumpWidget(const SizedBox.shrink());await tester.pumpAndSettle();
     await tester.pumpWidget(MaterialApp(theme:theme,home:WritingLab(l:l,pack:p)));await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField),'Hallo Ali!');await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('احفظ مسودتي'));await tester.tap(find.text('احفظ مسودتي'));await tester.pumpAndSettle();
-    expect(l.prefs.getString(p.draftKey),'Hallo Ali!');
+    expect(l.writingDrafts[p.id],'Hallo Ali!');
     expect(tester.takeException(),isNull);
   });
 
   test('progress backup roundtrip and malformed backup rejection',()async{
     final l=await Learning.load(),u=l.next;
     l.name='أحمد';l.started=true;l.finish(u,u.steps.length);l.record(u,0,false);
-    l.favorites.add('lex:example');final code=l.exportProgress();
+    l.favorites.add('lex:example');await l.saveReading('cafe',3);await l.saveWriting('cafe','Hallo!');final code=l.exportProgress();
     final preview=l.inspectProgress(code);
     expect(preview.name,'أحمد');expect(preview.completed[u.id],u.steps.length);
     expect(()=>l.inspectProgress('{}'),throwsFormatException);
@@ -344,7 +344,7 @@ void main(){
     await l.restoreProgress(code);
     final restored=await Learning.load();
     expect(restored.name,'أحمد');expect(restored.completed[u.id],u.steps.length);
-    expect(restored.reviews.length,1);expect(restored.favorites,contains('lex:example'));
+    expect(restored.reviews.length,1);expect(restored.favorites,contains('lex:example'));expect(restored.readingScores['cafe'],3);expect(restored.writingDrafts['cafe'],'Hallo!');
     await expectLater(l.restoreProgress('invalid'),throwsFormatException);
     expect((await Learning.load()).completed[u.id],u.steps.length);
   });
