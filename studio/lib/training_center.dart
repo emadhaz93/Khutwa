@@ -12,11 +12,11 @@ class TrainingPack {
   String get draftKey=>'studio.training.write.$id';
 }
 class TrainingCenter extends StatefulWidget{
-  const TrainingCenter({super.key,required this.l});final Learning l;
+  const TrainingCenter({super.key,required this.l,this.initialLevel});final Learning l;final String? initialLevel;
   @override State<TrainingCenter> createState()=>_TrainingCenterState();
 }
 class _TrainingCenterState extends State<TrainingCenter>{
-  late String level=widget.l.level;
+  late String level=widget.initialLevel??widget.l.level;
   Future<void> open(TrainingPack p,bool writing)async{
     await Navigator.push(context,MaterialPageRoute(builder:(_)=>writing?WritingLab(l:widget.l,pack:p):ReadingLab(l:widget.l,pack:p)));
     if(mounted)setState((){});
