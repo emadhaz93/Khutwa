@@ -13,6 +13,10 @@ class _SpeakingPageState extends State<SpeakingPage>{
   Future<void> toggle()async{
     if(busy)return;
     if(speech.isListening){await speech.stop();if(mounted)setState((){});return;}
+    if(!ready){
+      final accepted=await showDialog<bool>(context:context,builder:(context)=>AlertDialog(title:const Text('استخدام الميكروفون'),content:const Text('عند بدء التدريب، تلتقط خدمة التعرّف على الكلام في جهازك صوتك وتحوله إلى نص. قد ترسل الخدمة الصوت إلى خوادم مزودها حسب إعدادات الجهاز. لا يحفظ خطوة تسجيلًا صوتيًا، ويمكنك استخدام باقي الدروس دون الميكروفون.'),actions:[TextButton(onPressed:()=>Navigator.pop(context,false),child:const Text('ليس الآن')),FilledButton(onPressed:()=>Navigator.pop(context,true),child:const Text('أوافق وأتابع'))]));
+      if(accepted!=true||!mounted)return;
+    }
     setState((){busy=true;heard='';message='';finalResult=false;});
     try{
       if(!ready){
