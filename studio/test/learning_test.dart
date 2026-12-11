@@ -194,7 +194,7 @@ void main(){
     addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
     final shot=GlobalKey();await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));await tester.pumpAndSettle();
     expect(tester.takeException(),isNull);
-    await tester.ensureVisible(find.text('دليل الحياة'));await tester.tap(find.text('دليل الحياة'));await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('دليل الحياة'),180,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.tap(find.text('دليل الحياة'));await tester.pumpAndSettle();
     expect(find.byType(LifeGuide),findsOneWidget);
     await tester.enterText(find.byType(TextField),'Kaution');tester.testTextInput.hide();await tester.pumpAndSettle();
     expect(find.text('Wie hoch ist die Kaution?'),findsOneWidget);
