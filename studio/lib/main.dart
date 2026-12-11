@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:video_player/video_player.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 import 'learning.dart';
 part 'practice.dart';
@@ -23,8 +24,10 @@ part 'progress_vault.dart';
 part 'study_plan.dart';
 part 'conversation_course.dart';
 part 'city_world.dart';
+part 'onboarding.dart';
+part 'international_course.dart';
 
-const ink=Color(0xff193b43), teal=Color(0xff087c68), cream=Color(0xffeaf4f8), mint=Color(0xffe2f1e7), line=Color(0xffdce7e0), muted=Color(0xff536c6b), gold=Color(0xfff9d48d), navy=Color(0xff183f4a);
+const ink=Color(0xff141f35), teal=Color(0xff31765c), cream=Color(0xfff5f6fa), mint=Color(0xffe5f6c8), line=Color(0xffdfe3ed), muted=Color(0xff56647a), gold=Color(0xffd6f969), navy=Color(0xff141f35);
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -36,7 +39,7 @@ class KhutwaApp extends StatelessWidget{
   final Learning learning;
   @override Widget build(BuildContext context)=>MaterialApp(
     title:'خطوة',debugShowCheckedModeBanner:false,locale:const Locale('ar'),
-    supportedLocales:const [Locale('ar'),Locale('en')],
+    supportedLocales:const [Locale('ar'),Locale('en'),Locale('fr')],
     localizationsDelegates:GlobalMaterialLocalizations.delegates,
     theme:ThemeData(useMaterial3:true,colorScheme:ColorScheme.fromSeed(seedColor:teal,surface:cream),scaffoldBackgroundColor:cream,fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans'],
       textTheme:const TextTheme(headlineMedium:TextStyle(fontSize:27,fontWeight:FontWeight.w800,color:ink),titleLarge:TextStyle(fontSize:20,fontWeight:FontWeight.w700,color:ink),bodyMedium:TextStyle(fontSize:15,color:ink,height:1.5)),
@@ -81,9 +84,10 @@ class _ShellState extends State<Shell>{
     if(mounted)setState((){});
   }
   @override Widget build(BuildContext context){
-    if(!l.started){if(!welcomed)return WelcomePage(onStart:()=>setState(()=>welcomed=true));return SetupPage(l:l,onDone:()=>setState((){}));}
+    if(!l.started){if(!welcomed)return WelcomePage(l:l,onStart:()=>setState(()=>welcomed=true));return SetupPage(l:l,onDone:()=>setState((){}));}
+    if(l.international)return InternationalHome(l:l,onSettings:setup,onBackup:()=>openExtra(ProgressVault(l:l)));
     return Scaffold(
-      body:DecoratedBox(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xffd1e8f2),Color(0xfff1f8fa),Color(0xffe4f3f4)])),child:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:ListView(key:ValueKey(tab),padding:const EdgeInsets.fromLTRB(16,14,16,22),children: switch(tab){0=>home(),1=>path(),2=>reviews(),3=>conversations(),_=>profile()}))))),
+      body:DecoratedBox(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xfff5f6fa),Color(0xfff9f9fc),Color(0xffedf0f7)])),child:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:ListView(key:ValueKey(tab),padding:const EdgeInsets.fromLTRB(16,14,16,22),children: switch(tab){0=>home(),1=>path(),2=>reviews(),3=>conversations(),_=>profile()}))))),
       bottomNavigationBar:NavigationBar(selectedIndex:tab,onDestinationSelected:(v)=>setState(()=>tab=v),destinations:const [
         NavigationDestination(icon:Icon(Icons.home_outlined),selectedIcon:Icon(Icons.home_rounded),label:'الرئيسية'),
         NavigationDestination(icon:Icon(Icons.route_outlined),selectedIcon:Icon(Icons.route_rounded),label:'المسار'),
@@ -101,11 +105,11 @@ class _ShellState extends State<Shell>{
     return [
       Row(children:[InkWell(onTap:()=>setState(()=>tab=4),customBorder:const CircleBorder(),child:Semantics(button:true,label:'فتح الملف الشخصي',child:learnerAvatar(44))),const SizedBox(width:7),Expanded(child:Text(l.name.isEmpty?'أهلًا بك':'أهلًا ${l.name}',style:const TextStyle(fontSize:23,fontWeight:FontWeight.w800,color:ink))),IconButton(onPressed:()=>openExtra(DailyHub(l:l)),icon:const Icon(Icons.notifications_none_rounded,color:ink),tooltip:'تحدي اليوم')]),
       const SizedBox(height:12),
-      Container(clipBehavior:Clip.antiAlias,decoration:BoxDecoration(borderRadius:BorderRadius.circular(24),gradient:const LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:[Color(0xff23b9a4),Color(0xff075e59)]),boxShadow:const [BoxShadow(color:Color(0x29365e66),blurRadius:13,offset:Offset(0,4))]),child:Padding(padding:const EdgeInsets.all(13),child:Row(children:[
+      Container(clipBehavior:Clip.antiAlias,decoration:BoxDecoration(borderRadius:BorderRadius.circular(24),gradient:const LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:[Color(0xff263653),Color(0xff141f35)]),boxShadow:const [BoxShadow(color:Color(0x29365e66),blurRadius:13,offset:Offset(0,4))]),child:Padding(padding:const EdgeInsets.all(13),child:Row(children:[
         Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
           const Text('مهمتك اليوم',style:TextStyle(color:Colors.white,fontSize:19,fontWeight:FontWeight.w800)),const SizedBox(height:4),Text(u.title,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w700,fontSize:15)),Text(u.goal,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Color(0xffdcfff4),fontSize:11,height:1.4)),const SizedBox(height:9),
-          SizedBox(width:double.infinity,child:FilledButton(style:FilledButton.styleFrom(backgroundColor:Colors.white,foregroundColor:deepTeal,minimumSize:const Size.fromHeight(41),padding:const EdgeInsets.symmetric(horizontal:5)),onPressed:()=>open(u),child:Text(l.draft(u)!=null?'تابع من حيث توقفت':l.completed.containsKey(u.id)?'أعد التدريب':'ابدأ التعلم',style:const TextStyle(fontSize:12,fontWeight:FontWeight.w800))))
-        ])),const SizedBox(width:10),SizedBox(width:104,child:ClipRRect(borderRadius:BorderRadius.circular(19),child:u.id=='greetings'?berlinPicture(height:115):u.id=='cafe'?Image.memory(journeyCup,height:115,width:104,fit:BoxFit.contain):art(u,height:115)))
+          SizedBox(width:double.infinity,child:FilledButton(style:FilledButton.styleFrom(backgroundColor:gold,foregroundColor:navy,minimumSize:const Size.fromHeight(41),padding:const EdgeInsets.symmetric(horizontal:5)),onPressed:()=>open(u),child:Text(l.draft(u)!=null?'تابع من حيث توقفت':l.completed.containsKey(u.id)?'أعد التدريب':'ابدأ التعلم',style:const TextStyle(fontSize:12,fontWeight:FontWeight.w800))))
+        ])),const SizedBox(width:10),SizedBox(width:104,child:ClipRRect(borderRadius:BorderRadius.circular(19),child:const SizedBox(height:115,child:CustomPaint(painter:WelcomePoster()))))
       ]))),
       const SizedBox(height:13),
       glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
@@ -218,10 +222,41 @@ class SetupPage extends StatefulWidget{
   @override State<SetupPage> createState()=>_SetupPageState();
 }
 class _SetupPageState extends State<SetupPage>{
-  late final TextEditingController name=TextEditingController(text:widget.l.name);late String level=widget.l.level;late int goal=widget.l.goal;
+  late final TextEditingController name=TextEditingController(text:widget.l.name);
+  late String level=widget.l.level,lang=widget.l.uiLang,teach=widget.l.started?widget.l.teachLang:widget.l.uiLang,purpose=widget.l.purpose;
+  late int minutes=widget.l.minutes;
+  bool busy=false;
+  String t(String a,String e,String f)=>tr(lang,a,e,f);
   @override void dispose(){name.dispose();super.dispose();}
-  Future<void> done()async{widget.l.name=name.text.trim();widget.l.level=level;widget.l.goal=goal;widget.l.started=true;try{await widget.l.save();}catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذر حفظ الإعدادات.')));return;}if(!mounted)return;if(widget.onDone!=null){widget.onDone!();}else{Navigator.pop(context,true);}}
-  @override Widget build(BuildContext context)=>Scaffold(body:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:560),child:ListView(padding:const EdgeInsets.all(20),children:[art(widget.l.next,height:180),const SizedBox(height:18),Text('أهلاً بك في خطوة',style:Theme.of(context).textTheme.headlineMedium),caption('الألمانية التي تحتاجها في الحياة، خطوة بخطوة.'),const SizedBox(height:18),heading('كيف نناديك؟'),const SizedBox(height:8),TextField(controller:name,maxLength:30,decoration:const InputDecoration(labelText:'الاسم (اختياري)',border:OutlineInputBorder())),heading('اختر مستواك'),const SizedBox(height:8),Wrap(spacing:8,runSpacing:5,children:Learning.levels.map((v)=>ChoiceChip(label:Text(v),selected:level==v,onSelected:(_)=>setState(()=>level=v))).toList()),const SizedBox(height:14),heading('هدفك اليومي'),const SizedBox(height:9),Wrap(spacing:7,children:[1,2,3].map((v)=>ChoiceChip(label:Text('$v درس'),selected:goal==v,onSelected:(_)=>setState(()=>goal=v))).toList()),const SizedBox(height:20),fullButton('ابدأ رحلتي',done)])))));
+  Future<void> placement()async{
+    final result=await Navigator.push<String>(context,MaterialPageRoute(builder:(_)=>LanguageQuiz(lang:lang)));
+    if(mounted&&result!=null)setState(()=>level=result);
+  }
+  Future<void> done()async{
+    if(busy)return;setState(()=>busy=true);
+    final l=widget.l,old=(l.name,l.level,l.goal,l.started,l.uiLang,l.teachLang,l.purpose,l.minutes);
+    l.name=name.text.trim();l.level=level;l.goal=minutes<=5?1:minutes<=15?2:3;l.started=true;l.uiLang=lang;l.teachLang=teach;l.purpose=purpose;l.minutes=minutes;
+    try{await l.save();}
+    catch(_){l.name=old.$1;l.level=old.$2;l.goal=old.$3;l.started=old.$4;l.uiLang=old.$5;l.teachLang=old.$6;l.purpose=old.$7;l.minutes=old.$8;if(mounted){setState(()=>busy=false);ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(t('تعذر الحفظ','Save failed','Échec de l’enregistrement'))));}return;}
+    if(!mounted)return;if(widget.onDone!=null){widget.onDone!();}else{Navigator.pop(context,true);}
+  }
+  Widget section(String number,String title,Widget child)=>Padding(padding:const EdgeInsets.only(bottom:14),child:glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[CircleAvatar(radius:15,backgroundColor:navy,child:Text(number,style:const TextStyle(color:gold,fontSize:12,fontWeight:FontWeight.bold))),const SizedBox(width:8),Expanded(child:heading(title))]),const SizedBox(height:10),child])));
+  Widget languages(String value,ValueChanged<String> update)=>Wrap(spacing:7,runSpacing:5,children:languageNames.entries.map((v)=>ChoiceChip(label:Text(v.value),selected:value==v.key,onSelected:(_)=>setState(()=>update(v.key)))).toList());
+  @override Widget build(BuildContext context)=>Directionality(textDirection:lang=='ar'?TextDirection.rtl:TextDirection.ltr,child:Scaffold(body:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:560),child:ListView(padding:const EdgeInsets.all(18),children:[
+    if(widget.l.started)Align(alignment:AlignmentDirectional.centerStart,child:BackButton(onPressed:()=>Navigator.pop(context))),
+    Container(padding:const EdgeInsets.all(20),decoration:BoxDecoration(color:navy,borderRadius:BorderRadius.circular(24)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+      const Text('KHUTWA / 01',style:TextStyle(color:gold,fontWeight:FontWeight.bold,letterSpacing:2)),const SizedBox(height:8),
+      Text(t('لنصمم رحلتك','Make it your journey','Créez votre parcours'),style:const TextStyle(color:Colors.white,fontSize:28,fontWeight:FontWeight.w800)),
+      const SizedBox(height:4),Text(t('أخبرنا عنك لنبدأ من المكان المناسب.','Tell us a little about yourself.','Parlez-nous de vous.'),style:const TextStyle(color:Colors.white70))
+    ])),
+    const SizedBox(height:13),section('01',t('كيف نناديك؟','What should we call you?','Comment vous appeler ?'),TextField(controller:name,maxLength:30,decoration:InputDecoration(labelText:t('الاسم (اختياري)','Name (optional)','Nom (facultatif)'),border:const OutlineInputBorder()))),
+    section('02',t('لغة التطبيق','Interface language','Langue de l’interface'),languages(lang,(v)=>lang=v)),
+    section('03',t('لغة الشرح والتدريس','Teaching language','Langue d’apprentissage'),Column(crossAxisAlignment:CrossAxisAlignment.start,children:[languages(teach,(v)=>teach=v),const SizedBox(height:7),caption(lang=='ar'&&teach=='ar'?'المسار العربي الكامل الحالي.':t('المسار الدولي الآن 6 وحدات مترجمة؛ باقي المنهج العربي قيد الترجمة.','The international starter course has 6 translated units; the full Arabic course is separate for now.','Le parcours international comprend 6 unités traduites ; le parcours arabe complet reste distinct.'))])),
+    section('04',t('لماذا تتعلم الألمانية؟','Why are you learning German?','Pourquoi apprenez-vous l’allemand ?'),Wrap(spacing:7,runSpacing:5,children:Learning.purposes.map((v)=>ChoiceChip(label:Text(purposeText(lang,v)),selected:purpose==v,onSelected:(_)=>setState(()=>purpose=v))).toList())),
+    section('05',t('اختر مستواك','Choose your level','Choisissez votre niveau'),Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Wrap(spacing:7,runSpacing:5,children:Learning.levels.map((v)=>ChoiceChip(label:Text(v),selected:level==v,onSelected:(_)=>setState(()=>level=v))).toList()),const SizedBox(height:10),OutlinedButton.icon(onPressed:placement,icon:const Icon(Icons.fact_check_outlined),label:Text(t('لست متأكدًا؟ اختبر مستواك','Not sure? Take a level quiz','Un doute ? Faites le test')))])),
+    section('06',t('كم دقيقة يوميًا؟','Minutes per day?','Combien de minutes par jour ?'),Wrap(spacing:7,children:[5,10,15,20].map((v)=>ChoiceChip(label:Text('$v min'),selected:minutes==v,onSelected:(_)=>setState(()=>minutes=v))).toList())),
+    fullButton(t('ابدأ رحلتي','Start my journey','Commencer mon parcours'),busy?null:done,icon:Icons.arrow_forward_rounded)
+  ]))))));
 }
 class BriefPage extends StatelessWidget{
   const BriefPage({super.key,required this.l,required this.unit});final Learning l;final Unit unit;
