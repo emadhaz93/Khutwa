@@ -370,4 +370,23 @@ void main(){
     expect(l.level,'A1');expect(l.completed,isEmpty);
     expect(tester.takeException(),isNull);
   });
+
+  testWidgets('recall mode reveals choices after a written reply without grading free text', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!,scene=extraScenarios.first;
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(theme:ThemeData(fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans']),home:DialoguePage(l:l,scene:scene)));
+    await tester.pumpAndSettle();
+    final scrollable=find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first;
+    await tester.scrollUntilVisible(find.byType(SwitchListTile),140,scrollable:scrollable);
+    await tester.tap(find.byType(SwitchListTile));await tester.pumpAndSettle();
+    expect(find.text(scene.turns.first.options.first),findsNothing);
+    await tester.scrollUntilVisible(find.byType(TextField),130,scrollable:scrollable);
+    await tester.enterText(find.byType(TextField),'Guten Morgen!');await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('قارن بالردود'),130,scrollable:scrollable);
+    await tester.tap(find.text('قارن بالردود'));await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text(scene.turns.first.options.first),130,scrollable:scrollable);
+    expect(find.text(scene.turns.first.options.first),findsOneWidget);
+    expect(l.conversations,isEmpty);expect(tester.takeException(),isNull);
+  });
 }
