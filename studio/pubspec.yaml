@@ -1,7 +1,7 @@
 name: studio
 description: Khutwa native Flutter learning experience.
 publish_to: none
-version: 0.14.0+14
+version: 0.15.0+15
 environment:
   sdk: '>=3.7.0 <4.0.0'
 dependencies:
@@ -13,6 +13,7 @@ dependencies:
   flutter_tts: 4.2.2
   speech_to_text: 7.0.0
   audioplayers: 6.1.0
+  video_player: 2.9.5
 dev_dependencies:
   flutter_lints: 5.0.0
   flutter_test:
@@ -20,6 +21,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/welcome.mp4
     - assets/curriculum.json
     - assets/art/
     - assets/listening.json
