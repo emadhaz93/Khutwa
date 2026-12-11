@@ -183,4 +183,28 @@ void main(){
     await tester.tap(find.text('ملفي').last);await tester.pumpAndSettle();expect(find.text('إنجازاتي'),findsOneWidget);
     await capture(tester,shot,'10-profile');expect(tester.takeException(),isNull);
   });
+
+  testWidgets('free practice preserves mastery and future review dates', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    final u=l.next;
+    l.finish(u,u.steps.length);
+    final d=DateTime(2026,12,11);
+    l.record(u,0,false,now:d);
+    l.record(u,0,true,now:d);
+    expect(l.scheduledReviews(d).single.due,'2026-12-12');
+    expect(l.practiceQuestions(now:d).length,5);
+    expect(l.practiceQuestions(now:d).every((r)=>r.unit==u.id),isTrue);
+    final attempts=l.attempted,correct=l.correct,mastery=l.completed[u.id],due=l.reviews.values.single.due;
+    tester.view.physicalSize=const Size(360,740);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(theme:ThemeData(fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans']),home:Directionality(textDirection:TextDirection.rtl,child:ExercisePage(l:l,items:[QuestionRef(u,0)],practiceOnly:true))));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(u.steps[0].answer));await tester.pumpAndSettle();
+    await tester.tap(find.text('تحقق من الإجابة'));await tester.pumpAndSettle();
+    await tester.tap(find.text('متابعة'));await tester.pumpAndSettle();
+    expect(l.attempted,attempts);expect(l.correct,correct);
+    expect(l.completed[u.id],mastery);expect(l.reviews.values.single.due,due);
+    expect(find.text('تدريب إضافي دون تغيير التقدم أو مواعيد المراجعة.'),findsOneWidget);
+    expect(tester.takeException(),isNull);
+  });
 }
