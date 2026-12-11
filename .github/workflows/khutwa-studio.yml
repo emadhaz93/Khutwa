@@ -55,8 +55,13 @@ jobs:
           cp studio/pubspec.yaml build/studio/pubspec.yaml
           python3 - <<'PY'
           from pathlib import Path
+          gradle=Path('build/studio/android/app/build.gradle.kts')
+          g=gradle.read_text()
+          old='applicationId = "app.khutwa.studio"'
+          assert old in g, 'Unexpected application ID'
+          gradle.write_text(g.replace(old,'applicationId = "app.khutwa.studio.preview"'))
           p=Path('build/studio/android/app/src/main/AndroidManifest.xml')
-          s=p.read_text().replace('android:label="studio"','android:label="خطوة Studio"')
+          s=p.read_text().replace('android:label="studio"','android:label="خطوة الجديدة"')
           s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>')
           s=s.replace('<application','<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.INTERNET" />\n    <application',1)
           s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.speech.RecognitionService" /></intent>',1)
@@ -82,20 +87,44 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.8-Screens
+          name: Khutwa-Studio-0.8-Coexist-Screens
           path: build/studio/evidence/*.png
           if-no-files-found: warn
       - name: Build optimized native Flutter Android preview
         working-directory: build/studio
         run: flutter build apk --release
+      - name: Apply protected persistent preview signature when configured
+        env:
+          KEYSTORE_B64: ${{ secrets.KHUTWA_PREVIEW_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KHUTWA_PREVIEW_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KHUTWA_PREVIEW_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KHUTWA_PREVIEW_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            if [ -n "$KEYSTORE_PASSWORD$KEY_ALIAS$KEY_PASSWORD" ]; then
+              echo "::error::Incomplete protected signing configuration"
+              exit 1
+            fi
+            echo "::warning::Internal coexistence preview only: ephemeral signing key. Do not distribute as an update."
+            exit 0
+          fi
+          test -n "$KEYSTORE_PASSWORD" && test -n "$KEY_ALIAS" && test -n "$KEY_PASSWORD"
+          umask 077
+          ks=$(mktemp)
+          trap 'rm -f "$ks"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$ks"
+          tool=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$tool" sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD build/studio/build/app/outputs/flutter-apk/app-release.apk
       - name: Check APK signature
         run: |
           tool=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
-          "$tool" verify --verbose build/studio/build/app/outputs/flutter-apk/app-release.apk
+          "$tool" verify --verbose --print-certs build/studio/build/app/outputs/flutter-apk/app-release.apk
+          aapt=$(find "$ANDROID_HOME/build-tools" -name aapt | sort -V | tail -1)
+          "$aapt" dump badging build/studio/build/app/outputs/flutter-apk/app-release.apk | grep -F "package: name=\'app.khutwa.studio.preview\'"
           mkdir -p output
-          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-Studio-0.8.apk
+          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-Studio-0.8-Coexist.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.8-Preview
-          path: output/Khutwa-Studio-0.8.apk
+          name: Khutwa-Studio-0.8-Coexist-Preview
+          path: output/Khutwa-Studio-0.8-Coexist.apk
           if-no-files-found: error
