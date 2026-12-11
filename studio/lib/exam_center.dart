@@ -8,7 +8,7 @@ class ExamItem{
 List<ExamItem> examItems(Learning l,String level,int form){
   if(!Learning.levels.contains(level)||form<1||form>2)return [];
   final grammar=<ExamItem>[],meaning=<ExamItem>[],audio=<ExamItem>[];
-  for(final u in l.forLevel(level)){
+  for(final u in l.forLevel(level).where((u)=>!u.id.startsWith('method-'))){
     for(int i=0;i<u.steps.length;i++){
       final q=u.steps[i];
       if(q.options.length<2||q.options.where((o)=>o==q.answer).length!=1)continue;
@@ -50,8 +50,8 @@ class _ExamCenterState extends State<ExamCenter>{
   ]));
 }
 class ExamPage extends StatefulWidget{
-  const ExamPage({super.key,required this.l,required this.level,required this.form,required this.items});
-  final Learning l;final String level;final int form;final List<ExamItem> items;
+  const ExamPage({super.key,required this.l,required this.level,required this.form,required this.items,this.methodChapter);
+  final Learning l;final String level;final int form;final List<ExamItem> items;final String? methodChapter;
   @override State<ExamPage> createState()=>_ExamPageState();
 }
 class _ExamPageState extends State<ExamPage>{
@@ -62,7 +62,7 @@ class _ExamPageState extends State<ExamPage>{
   Future<void> finish()async{
     if(busy||answers.length!=widget.items.length)return;
     setState(()=>busy=true);
-    try{await widget.l.saveExam('${widget.level}-${widget.form}',score);if(mounted)setState(()=>done=true);}
+    try{if(widget.methodChapter!=null){await widget.l.saveMethod(widget.methodChapter!,score);}else{await widget.l.saveExam('${widget.level}-${widget.form}',score);}if(mounted)setState(()=>done=true);}
     catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذر حفظ النتيجة. حاول مرة أخرى.')));}
     finally{if(mounted)setState(()=>busy=false);}
   }
@@ -73,10 +73,10 @@ class _ExamPageState extends State<ExamPage>{
       glass(Column(children:[heading('نتيجتك التدريبية'),Text('$score / $n',style:const TextStyle(fontSize:36,fontWeight:FontWeight.w800,color:teal)),progress(score/n),caption('هذه النتيجة لا تغيّر مستواك أو إتقان الدروس تلقائيًا.')])),
       const SizedBox(height:14),heading('التصحيح والتفسيرات'),const SizedBox(height:8),
       for(int i=0;i<n;i++)Padding(padding:const EdgeInsets.only(bottom:8),child:glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('${i+1}. ${widget.items[i].question.question}'),if(widget.items[i].question.kind=='listen')german(widget.items[i].question.german??''),caption('إجابتك: ${answers[i]}'),Text('الصحيح: ${widget.items[i].question.answer}'),caption(widget.items[i].question.why)]),color:answers[i]==widget.items[i].question.answer?mint:const Color(0xffffeadc))),
-      fullButton('العودة للنماذج',()=>Navigator.pop(context,true))
+      fullButton(widget.methodChapter==null?'العودة للنماذج':'العودة للفصل',()=>Navigator.pop(context,true))
     ]));
     final options=[...q.options]..shuffle(math.Random(791+at+widget.form*13));
-    return Scaffold(appBar:AppBar(title:Text('${widget.level} · نموذج ${widget.form}')),body:ListView(padding:const EdgeInsets.all(16),children:[
+    return Scaffold(appBar:AppBar(title:Text(widget.methodChapter==null?'${widget.level} · نموذج ${widget.form}':'امتحان الفصل A1.01')),body:ListView(padding:const EdgeInsets.all(16),children:[
       Row(children:[Expanded(child:progress(answers.length/n)),const SizedBox(width:10),caption('أجبت ${answers.length} من $n')]),const SizedBox(height:15),badge(q.kind=='listen'?'استماع':widget.items[at].unit.id.startsWith('studio-grammar-')?'قواعد وفهم':'مفردات وفهم'),const SizedBox(height:10),heading('السؤال ${at+1} من $n'),const SizedBox(height:10),Text(q.question,style:const TextStyle(fontSize:18,fontWeight:FontWeight.w700)),
       if(q.german!=null)...[const SizedBox(height:12),glass(Column(children:[IconButton.filled(onPressed:()=>speak(context,q.german!),icon:const Icon(Icons.volume_up_rounded),tooltip:'استمع'),if(q.kind!='listen'||showText)german(q.german!),if(q.kind=='listen')TextButton(onPressed:()=>setState(()=>showText=!showText),child:Text(showText?'أخفِ النص':'بديل نصي للاستماع'))]))],
       const SizedBox(height:12),
