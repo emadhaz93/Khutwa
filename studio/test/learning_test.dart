@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:studio/learning.dart';
+import 'package:studio/story_content.dart';
 import 'package:studio/main.dart';
 
 Future<void> capture(WidgetTester tester,GlobalKey key,String name)async{
@@ -583,5 +584,47 @@ void main(){
     for(final w in words){await tester.ensureVisible(find.text(w.de));await tester.tap(find.text(w.de));await tester.pumpAndSettle();await tester.ensureVisible(find.text(w.ar));await tester.tap(find.text(w.ar));await tester.pumpAndSettle();}
     await tester.ensureVisible(find.text('أكمل المغامرة'));await tester.tap(find.text('أكمل المغامرة'));await tester.pumpAndSettle();
     expect(find.text('1 / 3 مهام متقنة في هذه الجلسة'),findsOneWidget);expect(tester.takeException(),isNull);
+  });
+
+  test('stories have real distinct consequences and validated mastery saved in backups',()async{
+    final l=await Learning.load();
+    expect(storyEpisodes.map((s)=>s.level).toSet(),Learning.levels.toSet());
+    expect(storyEpisodes.map((s)=>s.id).toSet().length,6);
+    for(final episode in storyEpisodes){
+      final good=StoryRun(episode),bad=StoryRun(episode);
+      for(final step in episode.steps){
+        expect(step.options.length,2);expect(step.consequences.toSet().length,2);
+        expect(step.correct,inInclusiveRange(0,1));
+        good.choose(step.correct);bad.choose(1-step.correct);
+        expect(good.lastConsequence,isNot(bad.lastConsequence));
+      }
+      expect(good.complete,isTrue);expect(good.score,3);expect(bad.score,0);
+      expect(good.ending,isNot(bad.ending));
+      await l.saveStory(episode.id,good.score);await l.saveStory(episode.id,0);
+      expect(l.storyScores[episode.id],3);
+    }
+    expect(learningXp(l),120);expect(learningXp(await Learning.load()),120);
+    final restored=l.inspectProgress(l.exportProgress());expect(restored.storyScores,l.storyScores);
+    await expectLater(l.saveStory('not-a-story',3),throwsArgumentError);
+    await expectLater(l.saveStory(storyEpisodes.first.id,4),throwsArgumentError);
+  });
+  testWidgets('story choice changes the narrative and persists a completed result', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey(),episode=storyEpisodes.first;
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:MaterialApp(theme:ThemeData(fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans']),home:StoryLibrary(l:l))));
+    await tester.pumpAndSettle();await capture(tester,shot,'23-story-library');
+    await tester.ensureVisible(find.text(episode.title));await tester.tap(find.text(episode.title));await tester.pumpAndSettle();
+    for(int i=0;i<episode.steps.length;i++){
+      final step=episode.steps[i],pick=i==0?1-step.correct:step.correct;
+      await tester.ensureVisible(find.text(step.options[pick]));await tester.tap(find.text(step.options[pick]));await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(find.text(step.consequences[pick]),120,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);
+      expect(find.text(step.consequences[pick]),findsOneWidget);
+      if(i==0)await capture(tester,shot,'24-story-consequence');
+      await tester.tap(find.text(i==2?'شاهد النهاية':'تابع القصة'));await tester.pumpAndSettle();
+    }
+    expect(l.storyScores[episode.id],2);expect(find.text('أكملت القصة'),findsOneWidget);
+    await capture(tester,shot,'25-story-ending');expect(tester.takeException(),isNull);
   });
 }
