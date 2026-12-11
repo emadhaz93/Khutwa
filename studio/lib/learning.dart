@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'story_content.dart';
 
 class Exercise {
   Exercise(Map<String,dynamic> m): kind=m['kind'],question=m['q'],german=m['de'],answer=m['answer'],why=m['why'],options=List<String>.from(m['opts']??[]);
@@ -57,11 +58,12 @@ class Learning {
       }
       uiLang=languages.contains(raw['uiLang'])?raw['uiLang']:'ar';teachLang=languages.contains(raw['teachLang'])?raw['teachLang']:'ar';purpose=purposes.contains(raw['purpose'])?raw['purpose']:'daily';minutes=[5,10,15,20].contains(raw['minutes'])?raw['minutes']:10;
       internationalScores.addAll(Map<String,int>.from(raw['internationalScores']??{}));
+      storyScores.addAll(Map<String,int>.from(raw['storyScores']??{}));
       targetLang=targets.contains(raw['targetLang'])?raw['targetLang']:'de';
       name=raw['name'] as String? ?? '';level=levels.contains(raw['level'])?raw['level']:'A1';
       goal=(raw['goal'] is int && [1,2,3].contains(raw['goal']))?raw['goal']:1;
       started=raw['started']==true;attempted=raw['attempted'] as int? ?? 0;correct=raw['correct'] as int? ?? 0;
-    }catch(_){if(backup!=null)rethrow;completed.clear();days.clear();reviews.clear();conversations.clear();cards.clear();drafts.clear();challenges.clear();favorites.clear();readingScores.clear();writingDrafts.clear();internationalScores.clear();}
+    }catch(_){if(backup!=null)rethrow;completed.clear();days.clear();reviews.clear();conversations.clear();cards.clear();drafts.clear();challenges.clear();favorites.clear();readingScores.clear();writingDrafts.clear();internationalScores.clear();storyScores.clear();}
   }
   static const languages=['ar','en','fr'];
   static const targets=['de','en','fr'];
@@ -71,6 +73,7 @@ class Learning {
   static const purposes=['daily','work','study','exam','travel'];
   String uiLang='ar',teachLang='ar',purpose='daily';int minutes=10;
   final internationalScores=<String,int>{};
+  final storyScores=<String,int>{};
   bool get international=>targetLang!='de'||uiLang!='ar'||teachLang!='ar';
   static const levels=['A1','A2','B1','B2','C1','C2'];
   final List<Unit> units;
@@ -100,7 +103,7 @@ class Learning {
   int get today=>days[date(DateTime.now())]?.length??0;
   int get streak {var d=DateTime.now();if(!days.containsKey(date(d)))d=DateTime(d.year,d.month,d.day-1);var n=0;while((days[date(d)]?.isNotEmpty??false)&&n<3650){n++;d=DateTime(d.year,d.month,d.day-1);}return n;}
   List<DueItem> due([DateTime? now]) {final today=date(now??DateTime.now());return reviews.values.where((r)=>r.due.compareTo(today)<=0&&(byId(r.unit)?.steps.length??0)>r.index&&r.index>=0).toList()..sort((a,b)=>a.due.compareTo(b.due));}
-  Map<String,dynamic> snapshot()=>{'completed':completed,'days':days.map((k,v)=>MapEntry(k,v.toList())),'reviews':reviews.map((k,v)=>MapEntry(k,v.toJson())),'conversations':conversations,'cards':cards,'drafts':drafts,'challenges':challenges,'favorites':favorites.toList(),'readingScores':readingScores,'writingDrafts':writingDrafts,'uiLang':uiLang,'teachLang':teachLang,'targetLang':targetLang,'purpose':purpose,'minutes':minutes,'internationalScores':internationalScores,'name':name,'level':level,'goal':goal,'started':started,'attempted':attempted,'correct':correct};
+  Map<String,dynamic> snapshot()=>{'completed':completed,'days':days.map((k,v)=>MapEntry(k,v.toList())),'reviews':reviews.map((k,v)=>MapEntry(k,v.toJson())),'conversations':conversations,'cards':cards,'drafts':drafts,'challenges':challenges,'favorites':favorites.toList(),'readingScores':readingScores,'writingDrafts':writingDrafts,'uiLang':uiLang,'teachLang':teachLang,'targetLang':targetLang,'purpose':purpose,'minutes':minutes,'internationalScores':internationalScores,'storyScores':storyScores,'name':name,'level':level,'goal':goal,'started':started,'attempted':attempted,'correct':correct};
   Future<void> save() async {final success=await prefs.setString('studio.learning.v1',jsonEncode(snapshot()));if(!success)throw StateError('Could not save progress');}
   Future<void> saveReading(String id,int score)async{
     final old=readingScores[id];readingScores[id]=math.max(old??0,score);
@@ -111,6 +114,7 @@ class Learning {
     try{await save();}catch(_){if(old==null){writingDrafts.remove(id);}else{writingDrafts[id]=old;}rethrow;}
   }
   Future<void> saveInternational(String id,int score)async{final previous=internationalScores[id];internationalScores[id]=math.max(previous??0,score);try{await save();}catch(_){if(previous==null){internationalScores.remove(id);}else{internationalScores[id]=previous;}rethrow;}}
+  Future<void> saveStory(String id,int score)async{final episode=storyById(id);if(episode==null||score<0||score>episode.steps.length)throw ArgumentError('Story score');final old=storyScores[id];storyScores[id]=math.max(old??0,score);try{await save();}catch(_){if(old==null){storyScores.remove(id);}else{storyScores[id]=old;}rethrow;}}
   String exportProgress()=>jsonEncode({'format':'khutwa-progress','version':2,'data':snapshot()});
   Learning inspectProgress(String code){
     if(code.length>2000000)throw const FormatException('Backup too large');
@@ -128,7 +132,10 @@ class Learning {
     if(!languages.contains(raw['uiLang'])||!languages.contains(raw['teachLang'])||!purposes.contains(raw['purpose'])||![5,10,15,20].contains(raw['minutes'])||raw['internationalScores'] is! Map)throw const FormatException('Language profile');
     raw.putIfAbsent('targetLang',()=>targetLang);
     if(!targets.contains(raw['targetLang']))throw const FormatException('Target language');
+    raw.putIfAbsent('storyScores',()=>Map<String,int>.of(storyScores));
+    if(raw['storyScores'] is! Map)throw const FormatException('Story scores');
     final candidate=Learning(units,prefs,backup:raw);
+    for(final e in candidate.storyScores.entries){final episode=storyById(e.key);if(episode==null||e.value<0||e.value>episode.steps.length)throw const FormatException('Story score');}
     if(candidate.internationalScores.entries.any((e)=>!e.key.startsWith('intl-')||e.value<0||e.value>3))throw const FormatException('International scores');
     final idPattern=RegExp(r'^[a-z0-9-]{1,80}$');
     if(candidate.readingScores.entries.any((e)=>!idPattern.hasMatch(e.key)||e.value<0||e.value>3)||candidate.writingDrafts.entries.any((e)=>!idPattern.hasMatch(e.key)||e.value.length>3000))throw const FormatException('Skills');
@@ -150,6 +157,7 @@ class Learning {
     conversations..clear()..addAll(c.conversations);cards..clear()..addAll(c.cards);drafts..clear()..addAll(c.drafts);
     challenges..clear()..addAll(c.challenges);favorites..clear()..addAll(c.favorites);
     readingScores..clear()..addAll(c.readingScores);writingDrafts..clear()..addAll(c.writingDrafts);
+    storyScores..clear()..addAll(c.storyScores);
     internationalScores..clear()..addAll(c.internationalScores);uiLang=c.uiLang;teachLang=c.teachLang;targetLang=c.targetLang;purpose=c.purpose;minutes=c.minutes;
     name=c.name;level=c.level;goal=c.goal;started=c.started;attempted=c.attempted;correct=c.correct;
   }
