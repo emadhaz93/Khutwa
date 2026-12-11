@@ -225,15 +225,16 @@ class SetupPage extends StatefulWidget{
 }
 class _SetupPageState extends State<SetupPage>{
   late final TextEditingController name=TextEditingController(text:widget.l.name);
-  late String level=widget.l.level,lang=widget.l.uiLang,teach=widget.l.started?widget.l.teachLang:widget.l.uiLang,purpose=widget.l.purpose;
+  late String level=widget.l.level,lang=widget.l.uiLang,teach=widget.l.started?widget.l.teachLang:widget.l.uiLang,purpose=widget.l.purpose,target=widget.l.targetLang;
   late int minutes=widget.l.minutes;
-  late String target=widget.l.targetLang;
-  bool busy=false;
+  int step=0;bool busy=false;
   String t(String a,String e,String f)=>tr(lang,a,e,f);
   @override void dispose(){name.dispose();super.dispose();}
+  void next(){if(!busy&&step<7){FocusScope.of(context).unfocus();setState(()=>step=target!='de'&&step==3?5:step+1);}}
+  void back(){if(busy)return;if(step>0)setState(()=>step=target!='de'&&step==5?3:step-1);else if(widget.onDone==null)Navigator.pop(context);}
   Future<void> placement()async{
     final result=await Navigator.push<String>(context,MaterialPageRoute(builder:(_)=>LanguageQuiz(lang:lang)));
-    if(mounted&&result!=null)setState(()=>level=result);
+    if(mounted&&result!=null){setState(()=>level=result);next();}
   }
   Future<void> done()async{
     if(busy)return;setState(()=>busy=true);
@@ -243,24 +244,41 @@ class _SetupPageState extends State<SetupPage>{
     catch(_){l.name=old.$1;l.level=old.$2;l.goal=old.$3;l.started=old.$4;l.uiLang=old.$5;l.teachLang=old.$6;l.purpose=old.$7;l.minutes=old.$8;l.targetLang=old.$9;if(mounted){setState(()=>busy=false);ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(t('تعذر الحفظ','Save failed','Échec de l’enregistrement'))));}return;}
     if(!mounted)return;if(widget.onDone!=null){widget.onDone!();}else{Navigator.pop(context,true);}
   }
-  Widget section(String number,String title,Widget child)=>Padding(padding:const EdgeInsets.only(bottom:14),child:glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[CircleAvatar(radius:15,backgroundColor:navy,child:Text(number,style:const TextStyle(color:gold,fontSize:12,fontWeight:FontWeight.bold))),const SizedBox(width:8),Expanded(child:heading(title))]),const SizedBox(height:10),child])));
-  Widget languages(String value,ValueChanged<String> update)=>Wrap(spacing:7,runSpacing:5,children:languageNames.entries.map((v)=>ChoiceChip(label:Text(v.value),selected:value==v.key,onSelected:(_)=>setState(()=>update(v.key)))).toList());
-  @override Widget build(BuildContext context)=>Directionality(textDirection:lang=='ar'?TextDirection.rtl:TextDirection.ltr,child:Scaffold(body:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:560),child:ListView(padding:const EdgeInsets.all(18),children:[
-    if(widget.l.started)Align(alignment:AlignmentDirectional.centerStart,child:BackButton(onPressed:()=>Navigator.pop(context))),
-    Container(padding:const EdgeInsets.all(20),decoration:BoxDecoration(color:navy,borderRadius:BorderRadius.circular(24)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-      const Text('KHUTWA / 01',style:TextStyle(color:gold,fontWeight:FontWeight.bold,letterSpacing:2)),const SizedBox(height:8),
-      Text(t('لنصمم رحلتك','Make it your journey','Créez votre parcours'),style:const TextStyle(color:Colors.white,fontSize:28,fontWeight:FontWeight.w800)),
-      const SizedBox(height:4),Text(t('أخبرنا عنك لنبدأ من المكان المناسب.','Tell us a little about yourself.','Parlez-nous de vous.'),style:const TextStyle(color:Colors.white70))
-    ])),
-    const SizedBox(height:13),section('01',t('كيف نناديك؟','What should we call you?','Comment vous appeler ?'),TextField(controller:name,maxLength:30,decoration:InputDecoration(labelText:t('الاسم (اختياري)','Name (optional)','Nom (facultatif)'),border:const OutlineInputBorder()))),
-    section('02',t('لغة التطبيق','Interface language','Langue de l’interface'),languages(lang,(v)=>lang=v)),
-    section('03',t('لغة الشرح والتدريس','Teaching language','Langue d’apprentissage'),Column(crossAxisAlignment:CrossAxisAlignment.start,children:[languages(teach,(v)=>teach=v),const SizedBox(height:7),caption(lang=='ar'&&teach=='ar'?'المسار العربي الكامل الحالي.':t('المسار الدولي الآن 6 وحدات مترجمة؛ باقي المنهج العربي قيد الترجمة.','The international starter course has 6 translated units; the full Arabic course is separate for now.','Le parcours international comprend 6 unités traduites ; le parcours arabe complet reste distinct.'))])),
-    section('04',t('أي لغة تريد تعلمها؟','Which language do you want to learn?','Quelle langue souhaitez-vous apprendre ?'),Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Wrap(spacing:7,runSpacing:5,children:Learning.targets.map((v)=>ChoiceChip(label:Text(targetName(v,lang)),selected:target==v,onSelected:(_)=>setState(()=>target=v))).toList()),if(target!='de')caption(t('مسار أولي من ثلاث وحدات A1.','Starter preview: three A1 units.','Aperçu initial : trois unités A1.'))])),
-    section('05',t('لماذا تتعلم هذه اللغة؟','Why are you learning this language?','Pourquoi apprenez-vous cette langue ?'),Wrap(spacing:7,runSpacing:5,children:Learning.purposes.map((v)=>ChoiceChip(label:Text(purposeText(lang,v)),selected:purpose==v,onSelected:(_)=>setState(()=>purpose=v))).toList())),
-    if(target=='de')section('06',t('اختر مستواك','Choose your level','Choisissez votre niveau'),Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Wrap(spacing:7,runSpacing:5,children:Learning.levels.map((v)=>ChoiceChip(label:Text(v),selected:level==v,onSelected:(_)=>setState(()=>level=v))).toList()),const SizedBox(height:10),OutlinedButton.icon(onPressed:placement,icon:const Icon(Icons.fact_check_outlined),label:Text(t('لست متأكدًا؟ اختبر مستواك','Not sure? Take a level quiz','Un doute ? Faites le test')))])),
-    section('07',t('كم دقيقة يوميًا؟','Minutes per day?','Combien de minutes par jour ?'),Wrap(spacing:7,children:[5,10,15,20].map((v)=>ChoiceChip(label:Text('$v min'),selected:minutes==v,onSelected:(_)=>setState(()=>minutes=v))).toList())),
-    fullButton(t('ابدأ رحلتي','Start my journey','Commencer mon parcours'),busy?null:done,icon:Icons.arrow_forward_rounded)
-  ]))))));
+  Widget dropdown(String key,Map<String,String> options,ValueChanged<String> choose)=>DropdownButtonFormField<String>(
+    key:ValueKey(key),isExpanded:true,decoration:InputDecoration(filled:true,fillColor:Colors.white,contentPadding:const EdgeInsets.all(18),border:OutlineInputBorder(borderRadius:BorderRadius.circular(18),borderSide:const BorderSide(color:line))),
+    hint:Text(t('اختر من القائمة','Choose from the list','Choisir dans la liste')),items:options.entries.map((e)=>DropdownMenuItem(value:e.key,child:Text(e.value))).toList(),
+    onChanged:(v){if(v!=null){choose(v);next();}});
+  Widget choice(String title,IconData icon,VoidCallback choose,{String? sub,bool selected=false})=>Padding(padding:const EdgeInsets.only(bottom:10),child:Material(color:selected?mint:Colors.white,borderRadius:BorderRadius.circular(18),child:InkWell(onTap:choose,borderRadius:BorderRadius.circular(18),child:Container(padding:const EdgeInsets.symmetric(horizontal:15,vertical:14),decoration:BoxDecoration(borderRadius:BorderRadius.circular(18),border:Border.all(color:selected?teal:line)),child:Row(children:[
+    CircleAvatar(radius:21,backgroundColor:const Color(0xffeef0f7),child:Icon(icon,color:navy,size:21)),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontSize:16,fontWeight:FontWeight.w700)),if(sub!=null)caption(sub)])),Icon(Icons.chevron_right,color:muted)
+  ])))));
+  Widget titleBlock(String title,String sub,IconData icon)=>Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+    Container(width:60,height:60,decoration:BoxDecoration(color:navy,borderRadius:BorderRadius.circular(19)),child:Icon(icon,color:gold,size:30)),const SizedBox(height:18),
+    Text(title,style:const TextStyle(fontSize:28,fontWeight:FontWeight.w800,height:1.3,color:ink)),const SizedBox(height:8),Text(sub,style:const TextStyle(color:muted,fontSize:15,height:1.55)),const SizedBox(height:22)
+  ]);
+  Widget summaryRow(String label,String value,int to)=>Padding(padding:const EdgeInsets.only(bottom:9),child:InkWell(onTap:()=>setState(()=>step=to),child:glass(Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[caption(label),Text(value,style:const TextStyle(fontWeight:FontWeight.w700,fontSize:16))])),const Icon(Icons.edit_outlined,color:teal,size:19)]))));
+  Widget screen(){
+    switch(step){
+      case 0:return Column(crossAxisAlignment:CrossAxisAlignment.start,children:[titleBlock(t('لغة التطبيق','Interface language','Langue de l’interface'),t('اختر اللغة التي تريد رؤية التطبيق بها.','Choose the language for your app interface.','Choisissez la langue de votre interface.'),Icons.language_rounded),dropdown('interface',languageNames,(v){lang=v;if(!widget.l.started)teach=v;})]);
+      case 1:return Column(crossAxisAlignment:CrossAxisAlignment.start,children:[titleBlock(t('بأي لغة نعلّمك؟','Teaching language','Langue d’apprentissage'),t('هذه لغة الشرح والترجمة، ويمكن أن تختلف عن لغة التطبيق.','This is the language for explanations and translations.','C’est la langue des explications et des traductions.'),Icons.translate_rounded),dropdown('teaching',languageNames,(v)=>teach=v),const SizedBox(height:12),caption(t('المنهج الألماني الموسع بالعربية؛ الشرح الإنجليزي والفرنسي متاح حاليًا للمسار الأولي.','The extended German course is in Arabic; English and French explanations are currently available in the starter course.','Le parcours allemand étendu est en arabe ; les explications en anglais et français sont disponibles dans le parcours initial.'))]);
+      case 2:return Column(crossAxisAlignment:CrossAxisAlignment.start,children:[titleBlock(t('أي لغة تريد تعلمها؟','Which language do you want to learn?','Quelle langue souhaitez-vous apprendre ?'),t('اختر أكاديميتك. يمكنك تغييرها لاحقًا.','Pick your academy. You can switch later.','Choisissez votre académie. Vous pourrez en changer.'),Icons.public_rounded),for(final v in Learning.targets)choice(targetName(v,lang),Icons.school_outlined,(){target=v;next();},sub:v=='de'?t('A1–C2 · المسار الرئيسي','A1–C2 · Main academy','A1–C2 · Académie principale'):t('ثلاث وحدات أولية · A1','3 starter units · A1','3 unités initiales · A1'),selected:target==v)]);
+      case 3:return Column(crossAxisAlignment:CrossAxisAlignment.start,children:[titleBlock(t('ما هدفك؟','What is your goal?','Quel est votre objectif ?'),t('اختر السبب الأقرب لك.','Choose the reason that fits you.','Choisissez la raison qui vous correspond.'),Icons.flag_outlined),for(final v in Learning.purposes)choice(purposeText(lang,v),{'daily':Icons.chat_bubble_outline,'work':Icons.work_outline,'study':Icons.school_outlined,'exam':Icons.fact_check_outlined,'travel':Icons.flight_takeoff}[v]!,(){purpose=v;next();},selected:purpose==v)]);
+      case 4:return Column(crossAxisAlignment:CrossAxisAlignment.start,children:[titleBlock(t('اختر مستواك','Choose your level','Choisissez votre niveau'),t('ابدأ من المكان المناسب، لا من الصفر بالضرورة.','Start where you belong, not necessarily from scratch.','Commencez à votre niveau, pas forcément de zéro.'),Icons.insights_rounded),Wrap(spacing:8,runSpacing:8,children:[for(final v in Learning.levels)SizedBox(width:92,height:54,child:OutlinedButton(style:OutlinedButton.styleFrom(backgroundColor:v==level?mint:Colors.white),onPressed:(){level=v;next();},child:Text(v,style:const TextStyle(fontWeight:FontWeight.w800,fontSize:18))))]),const SizedBox(height:15),choice(t('لست متأكدًا؟ اختبر مستواك','Not sure? Take a level quiz','Un doute ? Faites le test'),Icons.quiz_outlined,placement,sub:t('اختبار استرشادي قصير','Short advisory quiz','Test indicatif court'))]);
+      case 5:return Column(crossAxisAlignment:CrossAxisAlignment.start,children:[titleBlock(t('كم دقيقة يوميًا؟','Minutes per day?','Combien de minutes par jour ?'),t('اختر وقتًا يناسب يومك.','Choose a pace that fits your day.','Choisissez un rythme adapté à votre journée.'),Icons.timer_outlined),for(final v in [5,10,15,20])choice(t('$v دقائق','$v minutes','$v minutes'),Icons.schedule_rounded,(){minutes=v;next();},selected:minutes==v)]);
+      case 6:return Column(crossAxisAlignment:CrossAxisAlignment.start,children:[titleBlock(t('كيف نناديك؟','What should we call you?','Comment vous appeler ?'),t('اسمك اختياري. لا تحتاج إلى حساب.','Your name is optional. No account needed.','Votre nom est facultatif. Aucun compte nécessaire.'),Icons.person_outline_rounded),TextField(controller:name,maxLength:30,textInputAction:TextInputAction.next,onSubmitted:(_)=>next(),decoration:InputDecoration(labelText:t('الاسم (اختياري)','Name (optional)','Nom (facultatif)'),filled:true,fillColor:Colors.white,border:OutlineInputBorder(borderRadius:BorderRadius.circular(18))))]);
+      default:return Column(crossAxisAlignment:CrossAxisAlignment.start,children:[titleBlock(t('رحلتك جاهزة','Your journey is ready','Votre parcours est prêt'),t('راجع اختياراتك قبل البدء.','Review your choices before starting.','Vérifiez vos choix avant de commencer.'),Icons.rocket_launch_outlined),summaryRow(t('لغة التطبيق','Interface','Interface'),languageNames[lang]!,0),summaryRow(t('لغة التدريس','Teaching language','Langue d’apprentissage'),languageNames[teach]!,1),summaryRow(t('اللغة المستهدفة','Target language','Langue cible'),targetName(target,lang),2),summaryRow(t('الهدف','Goal','Objectif'),purposeText(lang,purpose),3),if(target=='de')summaryRow(t('المستوى','Level','Niveau'),level,4),summaryRow(t('الوقت اليومي','Daily time','Temps quotidien'),t('$minutes دقائق','$minutes min','$minutes min'),5),summaryRow(t('الاسم','Name','Nom'),name.text.trim().isEmpty?t('اختياري','Optional','Facultatif'):name.text.trim(),6)]);
+    }
+  }
+  @override Widget build(BuildContext context){
+    final total=target=='de'?8:7,shown=target!='de'&&step>4?step:step+1;
+    final reduced=MediaQuery.of(context).disableAnimations;
+    return Directionality(textDirection:lang=='ar'?TextDirection.rtl:TextDirection.ltr,child:Scaffold(backgroundColor:cream,body:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:520),child:Padding(padding:const EdgeInsets.fromLTRB(20,10,20,16),child:Column(children:[
+      Row(children:[IconButton(onPressed:step>0||widget.onDone==null?back:null,icon:const Icon(Icons.arrow_back_rounded),tooltip:t('رجوع','Back','Retour')),const SizedBox(width:8),Expanded(child:progress(shown/total)),const SizedBox(width:12),Text('$shown / $total',textDirection:TextDirection.ltr,style:const TextStyle(color:muted,fontWeight:FontWeight.w700))]),
+      const SizedBox(height:18),
+      Expanded(child:AnimatedSwitcher(duration:Duration(milliseconds:reduced?0:240),transitionBuilder:(child,animation)=>FadeTransition(opacity:animation,child:SlideTransition(position:Tween<Offset>(begin:const Offset(.035,0),end:Offset.zero).animate(animation),child:child)),child:SingleChildScrollView(key:ValueKey(step),padding:const EdgeInsets.only(bottom:12),child:screen()))),
+      if(step==6)fullButton(t('متابعة','Continue','Continuer'),next,icon:Icons.arrow_forward_rounded),
+      if(step==7)fullButton(t('ابدأ رحلتي','Start my journey','Commencer mon parcours'),busy?null:done,icon:Icons.arrow_forward_rounded)
+    ]))))));
+  }
 }
 class BriefPage extends StatelessWidget{
   const BriefPage({super.key,required this.l,required this.unit});final Learning l;final Unit unit;
