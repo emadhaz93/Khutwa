@@ -466,4 +466,38 @@ void main(){
     await capture(tester,shot,'19-french-lesson');
     expect(tester.takeException(),isNull);
   });
+
+  test('target languages preserve German level and independent scores across backup and reload',()async{
+    final l=await Learning.load();
+    l.level='B2';l.started=true;
+    final ids=Learning.targets.expand((target)=>courseFor(target).map((u)=>u.id)).toList();
+    expect(ids.length,12);expect(ids.toSet().length,12);
+    for(final target in ['en','fr']){
+      await l.selectTarget(target);expect(l.targetLevel,'A1');expect(l.level,'B2');
+      expect(courseFor(target).length,3);
+      for(final u in courseFor(target)){expect(u.explanations.length,3);expect(u.examples.every((e)=>e.length==4),isTrue);expect(u.questions.length,3);for(final q in u.questions){expect(q.correct,inInclusiveRange(0,2));expect(q.options.toSet().length,3);}}
+      await l.saveInternational(courseFor(target).first.id,3);
+    }
+    final restored=await Learning.load();
+    expect(restored.targetLang,'fr');expect(restored.level,'B2');
+    expect(restored.internationalScores['intl-en-hello'],3);expect(restored.internationalScores['intl-fr-hello'],3);
+    expect(restored.inspectProgress(restored.exportProgress()).targetLang,'fr');
+    await restored.selectTarget('de');expect(restored.targetLevel,'B2');
+    expect(restored.internationalScores.length,2);
+  });
+  testWidgets('language library switches actual learning content and retains previous German level', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    l.started=true;l.level='B1';l.uiLang='en';l.teachLang='ar';
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey();
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Languages'));await tester.pumpAndSettle();
+    expect(find.byType(LanguageLibrary),findsOneWidget);await capture(tester,shot,'20-language-library');
+    await tester.tap(find.text('French'));await tester.pumpAndSettle();
+    expect(l.targetLang,'fr');expect(l.level,'B1');
+    expect(find.text('Learn French'),findsOneWidget);await capture(tester,shot,'21-french-academy');
+    await tester.tap(find.text('Start your lesson'));await tester.pumpAndSettle();
+    expect(find.text('Je m’appelle Lina.'),findsOneWidget);expect(tester.takeException(),isNull);
+  });
 }
