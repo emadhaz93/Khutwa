@@ -30,9 +30,9 @@ class DueItem {
   factory DueItem.fromJson(Map<String,dynamic> m)=>DueItem(m['unit'],m['index'],m['stage'],m['due']);
 }
 class Learning {
-  Learning(this.units,this.prefs){
+  Learning(this.units,this.prefs,{Map<String,dynamic>? backup}){
     try{
-      final raw=jsonDecode(prefs.getString('studio.learning.v1')??'{}') as Map<String,dynamic>;
+      final raw=backup??(jsonDecode(prefs.getString('studio.learning.v1')??'{}') as Map<String,dynamic>);
       completed.addAll(Map<String,int>.from(raw['completed']??{}));
       days.addAll((raw['days'] as Map? ?? {}).map((k,v)=>MapEntry(k.toString(),Set<String>.from(v))));
       reviews.addAll((raw['reviews'] as Map? ?? {}).map((k,v)=>MapEntry(k.toString(),DueItem.fromJson(Map<String,dynamic>.from(v)))));
@@ -44,7 +44,7 @@ class Learning {
       name=raw['name'] as String? ?? '';level=levels.contains(raw['level'])?raw['level']:'A1';
       goal=(raw['goal'] is int && [1,2,3].contains(raw['goal']))?raw['goal']:1;
       started=raw['started']==true;attempted=raw['attempted'] as int? ?? 0;correct=raw['correct'] as int? ?? 0;
-    }catch(_){completed.clear();days.clear();reviews.clear();conversations.clear();cards.clear();drafts.clear();challenges.clear();favorites.clear();}
+    }catch(_){if(backup!=null)rethrow;completed.clear();days.clear();reviews.clear();conversations.clear();cards.clear();drafts.clear();challenges.clear();favorites.clear();}
   }
   static const levels=['A1','A2','B1','B2','C1','C2'];
   final List<Unit> units;
@@ -72,7 +72,35 @@ class Learning {
   int get today=>days[date(DateTime.now())]?.length??0;
   int get streak {var d=DateTime.now();if(!days.containsKey(date(d)))d=DateTime(d.year,d.month,d.day-1);var n=0;while((days[date(d)]?.isNotEmpty??false)&&n<3650){n++;d=DateTime(d.year,d.month,d.day-1);}return n;}
   List<DueItem> due([DateTime? now]) {final today=date(now??DateTime.now());return reviews.values.where((r)=>r.due.compareTo(today)<=0&&(byId(r.unit)?.steps.length??0)>r.index&&r.index>=0).toList()..sort((a,b)=>a.due.compareTo(b.due));}
-  Future<void> save() async {final success=await prefs.setString('studio.learning.v1',jsonEncode({'completed':completed,'days':days.map((k,v)=>MapEntry(k,v.toList())),'reviews':reviews.map((k,v)=>MapEntry(k,v.toJson())),'conversations':conversations,'cards':cards,'drafts':drafts,'challenges':challenges,'favorites':favorites.toList(),'name':name,'level':level,'goal':goal,'started':started,'attempted':attempted,'correct':correct}));if(!success)throw StateError('Could not save progress');}
+  Map<String,dynamic> snapshot()=>{'completed':completed,'days':days.map((k,v)=>MapEntry(k,v.toList())),'reviews':reviews.map((k,v)=>MapEntry(k,v.toJson())),'conversations':conversations,'cards':cards,'drafts':drafts,'challenges':challenges,'favorites':favorites.toList(),'name':name,'level':level,'goal':goal,'started':started,'attempted':attempted,'correct':correct};
+  Future<void> save() async {final success=await prefs.setString('studio.learning.v1',jsonEncode(snapshot()));if(!success)throw StateError('Could not save progress');}
+  String exportProgress()=>jsonEncode({'format':'khutwa-progress','version':1,'data':snapshot()});
+  Learning inspectProgress(String code){
+    if(code.length>2000000)throw const FormatException('Backup too large');
+    final root=jsonDecode(code);
+    if(root is! Map||root['format']!='khutwa-progress'||root['version']!=1||root['data'] is! Map)throw const FormatException('Unknown backup');
+    final raw=Map<String,dynamic>.from(root['data']);
+    if(!levels.contains(raw['level'])||![1,2,3].contains(raw['goal'])||raw['name'] is! String||raw['started'] is! bool)throw const FormatException('Profile');
+    final candidate=Learning(units,prefs,backup:raw);
+    bool validDate(String s)=>RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(s)&&DateTime.tryParse(s)!=null;
+    if(candidate.attempted<0||candidate.correct<0||candidate.correct>candidate.attempted||candidate.name.length>200)throw const FormatException('Stats');
+    for(final e in candidate.completed.entries){final u=byId(e.key);if(u==null||e.value<u.threshold||e.value>u.steps.length)throw const FormatException('Lesson');}
+    for(final e in candidate.days.entries){if(!validDate(e.key)||e.value.any((id)=>!candidate.completed.containsKey(id)))throw const FormatException('Days');}
+    for(final e in candidate.reviews.entries){final r=e.value,u=byId(r.unit);if(e.key!=r.key||u==null||r.index<0||r.index>=u.steps.length||r.stage<0||r.stage>4||!validDate(r.due))throw const FormatException('Review');}
+    for(final e in candidate.cards.entries){final d=e.value['due'],stage=e.value['stage'];if(d is! String||!validDate(d)||stage is! int||stage<0||stage>4)throw const FormatException('Card');}
+    for(final id in candidate.drafts.keys){final u=byId(id);if(u==null||candidate.draft(u)==null)throw const FormatException('Draft');}
+    if(candidate.challenges.values.any((v)=>v<0||v>5)||candidate.conversations.values.any((v)=>v<0||v>100))throw const FormatException('Score');
+    return candidate;
+  }
+  Future<void> restoreProgress(String code)async{
+    final c=inspectProgress(code);
+    // Store the full replacement before changing the active in-memory state.
+    await c.save();
+    completed..clear()..addAll(c.completed);days..clear()..addAll(c.days);reviews..clear()..addAll(c.reviews);
+    conversations..clear()..addAll(c.conversations);cards..clear()..addAll(c.cards);drafts..clear()..addAll(c.drafts);
+    challenges..clear()..addAll(c.challenges);favorites..clear()..addAll(c.favorites);
+    name=c.name;level=c.level;goal=c.goal;started=c.started;attempted=c.attempted;correct=c.correct;
+  }
   void record(Unit u,int index,bool right,{DateTime? now}) {attempted++;if(right)correct++;final key='${u.id}:$index';final old=reviews[key];final d=now??DateTime.now();if(!right){reviews[key]=DueItem(u.id,index,0,date(d));}else if(old!=null){final stage=math.min(4,old.stage+1);reviews[key]=DueItem(u.id,index,stage,date(DateTime(d.year,d.month,d.day+[0,1,3,7,14][stage])));}}
   // Extra practice uses only already completed lessons. It is intentionally
   // independent of spaced-repetition scheduling and completion statistics.
