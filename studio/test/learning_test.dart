@@ -327,4 +327,43 @@ void main(){
     expect(l.prefs.getString(p.draftKey),'Hallo Ali!');
     expect(tester.takeException(),isNull);
   });
+
+  test('progress backup roundtrip and malformed backup rejection',()async{
+    final l=await Learning.load(),u=l.next;
+    l.name='أحمد';l.started=true;l.finish(u,u.steps.length);l.record(u,0,false);
+    l.favorites.add('lex:example');final code=l.exportProgress();
+    final preview=l.inspectProgress(code);
+    expect(preview.name,'أحمد');expect(preview.completed[u.id],u.steps.length);
+    expect(()=>l.inspectProgress('{}'),throwsFormatException);
+    expect(()=>l.inspectProgress('{"format":"khutwa-progress","version":1,"data":{}}'),throwsFormatException);
+    l.completed.clear();l.days.clear();l.name='اسم آخر';await l.save();
+    await l.restoreProgress(code);
+    final restored=await Learning.load();
+    expect(restored.name,'أحمد');expect(restored.completed[u.id],u.steps.length);
+    expect(restored.reviews.length,1);expect(restored.favorites,contains('lex:example'));
+    await expectLater(l.restoreProgress('invalid'),throwsFormatException);
+    expect((await Learning.load()).completed[u.id],u.steps.length);
+  });
+  test('placement recommendation is cautious and never claims a certified level',(){
+    expect(placementItems.length,12);
+    expect(placementRecommendation(List.filled(12,-1)),'A1');
+    final correct=placementItems.map((q)=>q.correct).toList();
+    expect(placementRecommendation(correct),'C2');
+    correct[4]=-1;expect(placementRecommendation(correct),'B1');
+  });
+  testWidgets('advisory quiz leaves active level untouched until explicitly accepted', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(theme:ThemeData(fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans']),home:PlacementPage(l:l)));
+    await tester.pumpAndSettle();
+    for(final q in placementItems){
+      await tester.tap(find.text(q.options[q.correct]));await tester.pumpAndSettle();
+      await tester.tap(find.text('التالي'));await tester.pumpAndSettle();
+    }
+    expect(find.text('محطة البداية المقترحة'),findsOneWidget);
+    expect(find.text('12 / 12 إجابة صحيحة'),findsOneWidget);
+    expect(l.level,'A1');expect(l.completed,isEmpty);
+    expect(tester.takeException(),isNull);
+  });
 }
