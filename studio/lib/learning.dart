@@ -111,82 +111,7 @@ class Learning {
     // Old backup codes never included these fields; preserve local skills.
     if(root['version']==1){raw['readingScores']=Map<String,int>.of(readingScores);raw['writingDrafts']=Map<String,String>.of(writingDrafts);}
     final candidate=Learning(units,prefs,backup:raw);
-    final idPattern=RegExp(r'^[a-z0-9-]{1,80}
-    bool validDate(String s)=>RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(s)&&DateTime.tryParse(s)!=null;
-    if(candidate.attempted<0||candidate.correct<0||candidate.correct>candidate.attempted||candidate.name.length>200)throw const FormatException('Stats');
-    for(final e in candidate.completed.entries){final u=byId(e.key);if(u==null||e.value<u.threshold||e.value>u.steps.length)throw const FormatException('Lesson');}
-    for(final e in candidate.days.entries){if(!validDate(e.key)||e.value.any((id)=>!candidate.completed.containsKey(id)))throw const FormatException('Days');}
-    for(final e in candidate.reviews.entries){final r=e.value,u=byId(r.unit);if(e.key!=r.key||u==null||r.index<0||r.index>=u.steps.length||r.stage<0||r.stage>4||!validDate(r.due))throw const FormatException('Review');}
-    for(final e in candidate.cards.entries){final d=e.value['due'],stage=e.value['stage'];if(d is! String||!validDate(d)||stage is! int||stage<0||stage>4)throw const FormatException('Card');}
-    for(final id in candidate.drafts.keys){final u=byId(id);if(u==null||candidate.draft(u)==null)throw const FormatException('Draft');}
-    if(candidate.challenges.values.any((v)=>v<0||v>5)||candidate.conversations.values.any((v)=>v<0||v>100))throw const FormatException('Score');
-    return candidate;
-  }
-  Future<void> restoreProgress(String code)async{
-    final c=inspectProgress(code);
-    // Store the full replacement before changing the active in-memory state.
-    await c.save();
-    completed..clear()..addAll(c.completed);days..clear()..addAll(c.days);reviews..clear()..addAll(c.reviews);
-    conversations..clear()..addAll(c.conversations);cards..clear()..addAll(c.cards);drafts..clear()..addAll(c.drafts);
-    challenges..clear()..addAll(c.challenges);favorites..clear()..addAll(c.favorites);
-    readingScores..clear()..addAll(c.readingScores);writingDrafts..clear()..addAll(c.writingDrafts);
-    name=c.name;level=c.level;goal=c.goal;started=c.started;attempted=c.attempted;correct=c.correct;
-  }
-  void record(Unit u,int index,bool right,{DateTime? now}) {attempted++;if(right)correct++;final key='${u.id}:$index';final old=reviews[key];final d=now??DateTime.now();if(!right){reviews[key]=DueItem(u.id,index,0,date(d));}else if(old!=null){final stage=math.min(4,old.stage+1);reviews[key]=DueItem(u.id,index,stage,date(DateTime(d.year,d.month,d.day+[0,1,3,7,14][stage])));}}
-  // Extra practice uses only already completed lessons. It is intentionally
-  // independent of spaced-repetition scheduling and completion statistics.
-  List<DueItem> practiceQuestions({int limit=5,DateTime? now}){
-    final pool=forLevel(level).where((u)=>completed.containsKey(u.id)).expand((u)=>List.generate(u.steps.length,(i)=>DueItem(u.id,i,0,date(now??DateTime.now())))).toList();
-    if(pool.isEmpty||limit<=0)return [];
-    final today=date(now??DateTime.now());
-    final seed=('$today:$level:practice').codeUnits.fold<int>(0,(a,b)=>(a*31+b)&0x7fffffff);
-    final start=seed%pool.length;
-    return [...pool.skip(start),...pool.take(start)].take(limit).toList();
-  }
-  List<DueItem> scheduledReviews([DateTime? now]){
-    final today=date(now??DateTime.now());
-    return reviews.values.where((r)=>r.due.compareTo(today)>0&&r.index>=0&&r.index<(byId(r.unit)?.steps.length??0)).toList()..sort((a,b)=>a.due.compareTo(b.due));
-  }
-  List<WordCard> wordsDue([DateTime? now]){
-    final today=date(now??DateTime.now());
-    return units.where((u)=>completed.containsKey(u.id)).expand((u)=>List.generate(u.words.length,(i)=>WordCard('${u.id}:$i',u.words[i][0],u.words[i][1]))).where((w)=>(cards[w.id]?['due'] as String? ?? '').compareTo(today)<=0).toList();
-  }
-  void rate(WordCard word,bool known,{DateTime? now}){
-    final stage=known?math.min(4,(cards[word.id]?['stage'] as int? ?? 0)+1):0;
-    final d=now??DateTime.now();
-    cards[word.id]={'stage':stage,'due':date(DateTime(d.year,d.month,d.day+[0,1,3,7,14][stage]))};
-  }
-  void finishConversation(String id,int score){conversations[id]=math.max(conversations[id]??0,score);}
-  Map<String,dynamic>? draft(Unit u){
-    final d=drafts[u.id];if(d==null)return null;
-    final at=d['at'],score=d['score'],checked=d['checked'];
-    if(at is! int||at<0||at>=u.steps.length||score is! int||checked is! bool||score<0||score>at+(checked?1:0))return null;
-    final j=d['journal'];if(j is! List||j.length!=at+(checked?1:0))return null;
-    if(j.any((v)=>v is! Map||['answer','expected','why','right'].any((k)=>v[k] is! String)))return null;
-    if(j.where((v)=>v['right']=='yes').length!=score)return null;
-    return d;
-  }
-  String challengeKey([DateTime? now])=>'${date(now??DateTime.now())}:$level';
-  List<DueItem> dailyChallenge([DateTime? now]){
-    final d=date(now??DateTime.now());
-    final pool=forLevel(level).expand((u)=>List.generate(u.steps.length,(i)=>DueItem(u.id,i,0,d))).toList();
-    if(pool.isEmpty)return [];
-    final seed=('$d:$level').codeUnits.fold<int>(0,(a,b)=>(a*31+b)&0x7fffffff);
-    final start=seed%pool.length;
-    final rotated=[...pool.skip(start),...pool.take(start)];
-    final prioritized=due(now).where((r)=>byId(r.unit)?.level==level);
-    final seen=<String>{};
-    return [...prioritized,...rotated.where((r)=>completed.containsKey(r.unit)),...rotated].where((r)=>seen.add(r.key)).take(5).toList();
-  }
-  bool finishChallenge(String key,int score){
-    if(challenges.containsKey(key)||score<0||score>5)return false;
-    challenges[key]=score;return true;
-  }
-  bool finish(Unit u,int score,{DateTime? now}){if(score<u.threshold)return false;completed[u.id]=math.max(completed[u.id]??0,score);(days[date(now??DateTime.now())]??=<String>{}).add(u.id);return true;}
-}
-
-class WordCard {const WordCard(this.id,this.german,this.arabic);final String id,german,arabic;}
-);
+    final idPattern=RegExp(r'^[a-z0-9-]{1,80}$');
     if(candidate.readingScores.entries.any((e)=>!idPattern.hasMatch(e.key)||e.value<0||e.value>3)||candidate.writingDrafts.entries.any((e)=>!idPattern.hasMatch(e.key)||e.value.length>3000))throw const FormatException('Skills');
     bool validDate(String s)=>RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(s)&&DateTime.tryParse(s)!=null;
     if(candidate.attempted<0||candidate.correct<0||candidate.correct>candidate.attempted||candidate.name.length>200)throw const FormatException('Stats');
@@ -205,6 +130,7 @@ class WordCard {const WordCard(this.id,this.german,this.arabic);final String id,
     completed..clear()..addAll(c.completed);days..clear()..addAll(c.days);reviews..clear()..addAll(c.reviews);
     conversations..clear()..addAll(c.conversations);cards..clear()..addAll(c.cards);drafts..clear()..addAll(c.drafts);
     challenges..clear()..addAll(c.challenges);favorites..clear()..addAll(c.favorites);
+    readingScores..clear()..addAll(c.readingScores);writingDrafts..clear()..addAll(c.writingDrafts);
     name=c.name;level=c.level;goal=c.goal;started=c.started;attempted=c.attempted;correct=c.correct;
   }
   void record(Unit u,int index,bool right,{DateTime? now}) {attempted++;if(right)correct++;final key='${u.id}:$index';final old=reviews[key];final d=now??DateTime.now();if(!right){reviews[key]=DueItem(u.id,index,0,date(d));}else if(old!=null){final stage=math.min(4,old.stage+1);reviews[key]=DueItem(u.id,index,stage,date(DateTime(d.year,d.month,d.day+[0,1,3,7,14][stage])));}}
