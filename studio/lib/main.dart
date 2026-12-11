@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
@@ -30,6 +31,7 @@ part 'international_course.dart';
 part 'language_library.dart';
 part 'lina_journey.dart';
 part 'story_adventure.dart';
+part 'advanced_games.dart';
 
 const ink=Color(0xff141f35), teal=Color(0xff31765c), cream=Color(0xfff5f6fa), mint=Color(0xffe5f6c8), line=Color(0xffdfe3ed), muted=Color(0xff56647a), gold=Color(0xffd6f969), navy=Color(0xff141f35);
 
