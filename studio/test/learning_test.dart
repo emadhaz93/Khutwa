@@ -679,4 +679,52 @@ void main(){
     await tester.tap(find.text('متابعة'));await tester.pumpAndSettle();
     expect(find.text('أكملت بناء الجمل!'),findsOneWidget);expect(l.attempted,0);expect(l.completed,isEmpty);expect(tester.takeException(),isNull);
   });
+
+  test('two independent balanced practice exams per level preserve grades separately',()async{
+    final l=await Learning.load();
+    for(final level in Learning.levels){
+      final a=examItems(l,level,1),b=examItems(l,level,2);
+      expect(a.length,18,reason:'First form $level');expect(b.length,18,reason:'Second form $level');
+      final keys=a.map((v)=>'${v.unit.id}:${v.index}').toSet();
+      expect(keys.length,18);expect(b.every((v)=>!keys.contains('${v.unit.id}:${v.index}')),isTrue);
+      for(final form in [a,b]){
+        expect(form.where((v)=>v.question.kind=='listen').length,6);
+        expect(form.every((v)=>v.unit.level==level&&v.question.options.where((o)=>o==v.question.answer).length==1),isTrue);
+      }
+      await l.saveExam('$level-1',14);await l.saveExam('$level-1',5);
+      expect(l.examScores['$level-1'],14);
+    }
+    expect(l.completed,isEmpty);expect(l.attempted,0);
+    expect((await Learning.load()).examScores,l.examScores);
+    expect(l.inspectProgress(l.exportProgress()).examScores,l.examScores);
+    await expectLater(l.saveExam('C3-1',14),throwsArgumentError);
+    await expectLater(l.saveExam('A1-1',19),throwsArgumentError);
+  });
+  testWidgets('practice exam withholds correction until all questions submitted', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    final items=examItems(l,'A1',1).take(2).toList();
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey();
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:MaterialApp(home:ExamPage(l:l,level:'A1',form:1,items:items))));
+    await tester.pumpAndSettle();await capture(tester,shot,'29-exam-question');
+    for(int i=0;i<items.length;i++){
+      final answer=find.text(items[i].question.answer).first;
+      await tester.ensureVisible(answer);await tester.tap(answer);await tester.pumpAndSettle();
+      expect(find.text('التصحيح والتفسيرات'),findsNothing);
+      await tester.tap(find.text(i==0?'التالي':'سلّم الامتحان'));await tester.pumpAndSettle();
+    }
+    expect(l.examScores['A1-1'],2);expect(find.text('نتيجتك التدريبية'),findsOneWidget);expect(l.completed,isEmpty);
+    await capture(tester,shot,'30-exam-result');expect(tester.takeException(),isNull);
+  });
+  testWidgets('unconfigured subscriber account shows local progress without requesting credentials', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;l.name='أحمد';l.level='B1';
+    final shot=GlobalKey();
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:MaterialApp(home:CloudAccountPage(l:l))));
+    await tester.pumpAndSettle();
+    expect(find.text('المستوى الحالي: B1'),findsOneWidget);
+    expect(find.text('المزامنة غير مفعلة في هذه النسخة'),findsOneWidget);
+    expect(find.byType(TextField),findsNothing);
+    await capture(tester,shot,'31-learner-account');
+  });
 }
