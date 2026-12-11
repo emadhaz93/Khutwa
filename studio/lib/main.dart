@@ -7,6 +7,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:video_player/video_player.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 import 'learning.dart';
+import 'story_content.dart';
 part 'practice.dart';
 part 'listening.dart';
 part 'reference_art.dart';
@@ -28,6 +29,7 @@ part 'onboarding.dart';
 part 'international_course.dart';
 part 'language_library.dart';
 part 'lina_journey.dart';
+part 'story_adventure.dart';
 
 const ink=Color(0xff141f35), teal=Color(0xff31765c), cream=Color(0xfff5f6fa), mint=Color(0xffe5f6c8), line=Color(0xffdfe3ed), muted=Color(0xff56647a), gold=Color(0xffd6f969), navy=Color(0xff141f35);
 
@@ -124,6 +126,8 @@ class _ShellState extends State<Shell>{
         Expanded(child:FeatureTile(title:'مختبر الألعاب',subtitle:'الذاكرة والاستماع',icon:Icons.sports_esports_rounded,color:const Color(0xffe7e3fb),artwork:const CustomPaint(painter:WordGameIllustration()),onTap:()=>openExtra(GamesHub(l:l))))
       ]),
       const SizedBox(height:10),
+      InkWell(onTap:()=>openExtra(StoryLibrary(l:l)),borderRadius:BorderRadius.circular(22),child:glass(Row(children:[const CircleAvatar(radius:29,backgroundColor:gold,child:Icon(Icons.auto_stories_rounded,color:navy,size:29)),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('قصص خطوة'),caption('6 مغامرات · قرارات ونهايات تتغير حسب ردك')])),const Icon(Icons.chevron_left,color:teal)]))),
+      const SizedBox(height:10),
       InkWell(onTap:()=>openScenario(scene),borderRadius:BorderRadius.circular(20),child:glass(Row(children:[SizedBox(width:73,child:sceneArt(scene,height:73)),const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[caption('محادثة تناسب مستواك وهدفك'),heading(scene.title),caption(scene.level)])),const Icon(Icons.chevron_left,color:teal)]))),
       const SizedBox(height:14),heading('تقدّمك'),const SizedBox(height:8),
       glass(Row(children:[SizedBox(width:108,child:RingProgress(value:all.isEmpty?0:done/all.length,level:l.level)),const SizedBox(width:14),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('${l.today.clamp(0,l.goal)} / ${l.goal} دروس اليوم',style:const TextStyle(fontWeight:FontWeight.w800)),const SizedBox(height:8),progress(l.today/l.goal),const SizedBox(height:7),caption('${l.due().length} تمرينًا مستحقًا للمراجعة'),TextButton(onPressed:()=>setState(()=>tab=2),child:const Text('راجع ما تعلمته'))]))])),
@@ -131,7 +135,7 @@ class _ShellState extends State<Shell>{
       InkWell(onTap:()=>openExtra(DailyHub(l:l)),borderRadius:BorderRadius.circular(21),child:glass(Row(children:[const CircleAvatar(backgroundColor:gold,child:Icon(Icons.bolt_rounded,color:navy)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('تحدي اليوم'),caption(doneToday==null?'خمس أسئلة تتكيف مع مستواك':'أكملت التحدي · $doneToday / 5')])),Icon(doneToday==null?Icons.chevron_left:Icons.check_circle,color:teal)]))),
       const SizedBox(height:13),heading('أدوات التعلّم'),const SizedBox(height:8),planEntry(),const SizedBox(height:9),trainingEntry(),const SizedBox(height:9),grammarEntry(),const SizedBox(height:9),InkWell(onTap:()=>openExtra(LexiconPage(l:l)),borderRadius:BorderRadius.circular(18),child:glass(Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.translate_rounded,color:teal)),const SizedBox(width:10),Expanded(child:heading('قاموس خطوة')),const Icon(Icons.chevron_left,color:teal)]))),const SizedBox(height:9),
       InkWell(onTap:()=>openExtra(LifeGuide(l:l)),borderRadius:BorderRadius.circular(18),child:glass(Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.map_outlined,color:teal)),const SizedBox(width:10),Expanded(child:heading('دليل الحياة')),const Icon(Icons.chevron_left,color:teal)]))),
-      const SizedBox(height:9),languageEntry(),const SizedBox(height:8),caption('نقاط الخبرة: 30 لكل درس متقن و20 لكل محادثة متقنة؛ لا تُضاعَف عند تكرار الإنجاز.')
+      const SizedBox(height:9),languageEntry(),const SizedBox(height:8),caption('نقاط الخبرة: 30 لكل درس متقن و20 لكل محادثة أو قصة متقنة؛ لا تُضاعَف عند تكرار الإنجاز.')
     ];
   }
   Widget shortcut(IconData icon,String label,Color bg,Color color,VoidCallback tap)=>InkWell(onTap:tap,borderRadius:BorderRadius.circular(20),child:glass(Column(children:[Icon(icon,color:color,size:31),const SizedBox(height:5),Text(label,textAlign:TextAlign.center,style:const TextStyle(color:ink,fontSize:12,fontWeight:FontWeight.w700))]),color:bg,padding:const EdgeInsets.symmetric(vertical:12,horizontal:4)));
