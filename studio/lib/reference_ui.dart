@@ -1,26 +1,24 @@
 part of 'main.dart';
 
-class WelcomePage extends StatelessWidget{
-  const WelcomePage({super.key,required this.onStart});
-  final VoidCallback onStart;
-  @override Widget build(BuildContext context)=>Scaffold(body:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:520),child:LayoutBuilder(builder:(context,limits)=>SingleChildScrollView(child:ConstrainedBox(constraints:BoxConstraints(minHeight:limits.maxHeight),child:Column(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[
-    Container(width:double.infinity,decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xffb8dfed),Color(0xfff2f8fa),Color(0xffffebd9)])),child:Column(children:[
-      const SizedBox(height:28),brandLogo(size:82),const SizedBox(height:9),
-      const Text('خطوة',style:TextStyle(fontSize:33,fontWeight:FontWeight.w800,color:ink,height:1.2)),
-      const Text('Khutwa',textDirection:TextDirection.ltr,style:TextStyle(fontSize:22,fontWeight:FontWeight.w700,color:ink,fontFamily:'NotoSans')),
-      const SizedBox(height:18),
-      const Padding(padding:EdgeInsets.symmetric(horizontal:17),child:Text('ابدأ الألمانية\nبطريقة تعيشها',textAlign:TextAlign.center,style:TextStyle(color:ink,fontSize:31,fontWeight:FontWeight.w800,height:1.35))),
-      const SizedBox(height:7),Container(width:73,height:4,decoration:BoxDecoration(color:const Color(0xffe9aa35),borderRadius:BorderRadius.circular(9))),
-      const SizedBox(height:14),const Padding(padding:EdgeInsets.symmetric(horizontal:24),child:Text('تعلّم اللغة في مواقف حقيقية\nمن الحياة اليومية في ألمانيا',textAlign:TextAlign.center,style:TextStyle(color:ink,fontSize:15,height:1.5))),
-      const SizedBox(height:18),
-      SizedBox(height:190,child:Stack(children:[const Positioned.fill(child:CustomPaint(painter:JourneyLandscape(road:false))),Positioned(left:0,right:0,top:0,bottom:35,child:berlinPicture(height:155)),Positioned.fill(child:DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[const Color(0xffffebd9),Colors.transparent,Colors.transparent,const Color(0xff5fb8b0)],stops:const [0,.23,.62,1]))))])),
-    ])),
-    Padding(padding:const EdgeInsets.fromLTRB(22,14,22,19),child:Column(children:[
-      SizedBox(width:double.infinity,child:FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:coral,foregroundColor:Colors.white,minimumSize:const Size.fromHeight(54),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(25))),onPressed:onStart,icon:const Icon(Icons.arrow_back_rounded),label:const Text('ابدأ الآن'))),
-      const SizedBox(height:12),caption('رحلتك الشخصية تبدأ هنا.'),
-    ]))
-  ]))))))));
+class WelcomePage extends StatefulWidget{
+  const WelcomePage({super.key,required this.onStart,this.l});
+  final VoidCallback onStart;final Learning? l;
+  @override State<WelcomePage> createState()=>_WelcomePageState();
 }
+class _WelcomePageState extends State<WelcomePage>{
+  late String lang=widget.l?.uiLang??'ar';
+  String t(String a,String e,String f)=>tr(lang,a,e,f);
+  @override Widget build(BuildContext context)=>Directionality(textDirection:lang=='ar'?TextDirection.rtl:TextDirection.ltr,child:Scaffold(backgroundColor:const Color(0xff141f35),body:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:500),child:ListView(padding:const EdgeInsets.fromLTRB(22,20,22,24),children:[
+    Row(children:[const Text('KHUTWA',style:TextStyle(fontFamily:'NotoSans',fontSize:26,letterSpacing:2,color:Colors.white,fontWeight:FontWeight.w800)),const Spacer(),Container(padding:const EdgeInsets.symmetric(horizontal:12,vertical:5),decoration:BoxDecoration(color:const Color(0xffd6f969),borderRadius:BorderRadius.circular(18)),child:const Text('DE',style:TextStyle(fontWeight:FontWeight.w800,color:Color(0xff141f35))))]),
+    const SizedBox(height:16),Wrap(spacing:6,children:languageNames.entries.map((v)=>ChoiceChip(label:Text(v.value),selected:lang==v.key,onSelected:(_)=>setState((){lang=v.key;widget.l?.uiLang=lang;}),selectedColor:const Color(0xffd6f969),backgroundColor:Colors.white)).toList()),
+    const SizedBox(height:22),Text(t('الألمانية.\nخطوة تغيّر رحلتك.','German.\nOne step changes everything.','L’allemand.\nUn pas change tout.'),style:const TextStyle(color:Colors.white,fontSize:31,height:1.24,fontWeight:FontWeight.w800)),
+    const SizedBox(height:10),Text(t('ابدأ من مستواك، وتعلّم بلغتك وبإيقاعك.','Start at your level. Learn in your language, at your pace.','Commencez à votre niveau, dans votre langue, à votre rythme.'),style:const TextStyle(color:Color(0xffb9c7df),fontSize:15,height:1.5)),
+    const SizedBox(height:20),WelcomeFilm(lang:lang),
+    const SizedBox(height:22),SizedBox(width:double.infinity,child:FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:const Color(0xffd6f969),foregroundColor:const Color(0xff141f35),minimumSize:const Size.fromHeight(54)),onPressed:widget.onStart,icon:const Icon(Icons.arrow_forward_rounded),label:Text(t('ابدأ الآن','Get started','Commencer')))),
+    const SizedBox(height:10),Text(t('مسارك الخاص · A1–C2','Your own path · A1–C2','Votre parcours · A1–C2'),textAlign:TextAlign.center,style:const TextStyle(color:Color(0xffb9c7df),fontSize:12))
+  ]))))));
+}
+
 class GermanRibbon extends StatelessWidget{
   const GermanRibbon({super.key});
   @override Widget build(BuildContext context)=>ClipRRect(borderRadius:BorderRadius.circular(20),child:const SizedBox(height:12,child:Column(children:[Expanded(child:ColoredBox(color:Color(0xff19222a),child:SizedBox(width:double.infinity))),Expanded(child:ColoredBox(color:Color(0xffde343f),child:SizedBox(width:double.infinity))),Expanded(child:ColoredBox(color:Color(0xffffcc42),child:SizedBox(width:double.infinity)))])));
