@@ -277,7 +277,7 @@ class _SetupPageState extends State<SetupPage>{
       Expanded(child:AnimatedSwitcher(duration:Duration(milliseconds:reduced?0:240),transitionBuilder:(child,animation)=>FadeTransition(opacity:animation,child:SlideTransition(position:Tween<Offset>(begin:const Offset(.035,0),end:Offset.zero).animate(animation),child:child)),child:SingleChildScrollView(key:ValueKey(step),padding:const EdgeInsets.only(bottom:12),child:screen()))),
       if(step==6)fullButton(t('متابعة','Continue','Continuer'),next,icon:Icons.arrow_forward_rounded),
       if(step==7)fullButton(t('ابدأ رحلتي','Start my journey','Commencer mon parcours'),busy?null:done,icon:Icons.arrow_forward_rounded)
-    ]))))));
+    ])))))));
   }
 }
 class BriefPage extends StatelessWidget{
