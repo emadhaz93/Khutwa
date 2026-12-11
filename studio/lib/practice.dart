@@ -65,7 +65,9 @@ class DialoguePage extends StatefulWidget{
   @override State<DialoguePage> createState()=>_DialoguePageState();
 }
 class _DialoguePageState extends State<DialoguePage>{
-  int at=0,score=0;int? chosen;bool hint=true,finished=false,saving=false;
+  int at=0,score=0;int? chosen;bool hint=true,finished=false,saving=false,recall=false,revealed=false;
+  final typed=TextEditingController();
+  @override void dispose(){typed.dispose();super.dispose();}
   final replies=<int>[];
   Scenario get scene=>widget.scene;
   Turn get turn=>scene.turns[at];
@@ -77,7 +79,7 @@ class _DialoguePageState extends State<DialoguePage>{
       try{await widget.l.save();}catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذر حفظ النتيجة.'))); }
       if(mounted)setState((){finished=true;saving=false;});return;
     }
-    setState((){at++;chosen=null;hint=true;});
+    setState((){at++;chosen=null;revealed=false;typed.clear();});
   }
   Widget bubble(String name,String text,{bool user=false})=>Align(alignment:user?AlignmentDirectional.centerEnd:AlignmentDirectional.centerStart,child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:300),child:Container(padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:user?mint:Colors.white,border:Border.all(color:line),borderRadius:BorderRadius.circular(16)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[caption(name),const SizedBox(height:4),german(text,size:17)]))));
   @override Widget build(BuildContext context){
@@ -96,8 +98,16 @@ class _DialoguePageState extends State<DialoguePage>{
       const SizedBox(height:6),
       Row(children:[TextButton.icon(onPressed:()=>speak(context,turn.question),icon:const Icon(Icons.volume_up_rounded),label:const Text('استمع')),const Spacer(),TextButton(onPressed:()=>setState(()=>hint=!hint),child:Text(hint?'أخفِ الترجمة':'أظهر المعنى'))]),
       
-      const SizedBox(height:12),heading('اختر ردك:'),const SizedBox(height:10),
+      const SizedBox(height:9),SwitchListTile(contentPadding:EdgeInsets.zero,title:const Text('تحدّي الرد من الذاكرة'),subtitle:const Text('اكتب أولًا، ثم قارن بالخيارات.'),value:recall,onChanged:chosen!=null?null:(v)=>setState((){recall=v;revealed=false;})),
+      if(recall&&chosen==null)...[
+        TextField(controller:typed,textDirection:TextDirection.ltr,decoration:const InputDecoration(labelText:'Deine Antwort',border:OutlineInputBorder()),minLines:2,maxLines:4,onChanged:(_)=>setState((){})),
+        const SizedBox(height:8),if(!revealed)fullButton('قارن بالردود',typed.text.trim().isEmpty?null:()=>setState(()=>revealed=true))
+        else panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[caption('ردك المكتوب للتدريب'),german(typed.text,size:15),caption('قد تكون هناك صياغات صحيحة أخرى. اختر الرد الأنسب من الخيارات أدناه؛ لا يُقيّم النص الحر آليًا.')]),color:mint),
+        const SizedBox(height:10)
+      ],
+      if(!recall||revealed||chosen!=null)...[heading('اختر ردك:'),const SizedBox(height:10),
       for(int i=0;i<turn.options.length;i++)Padding(padding:const EdgeInsets.only(bottom:9),child:InkWell(onTap:chosen==null?()=>choose(i):null,borderRadius:BorderRadius.circular(18),child:panel(Row(children:[Icon(chosen==i?Icons.radio_button_checked:Icons.radio_button_unchecked,color:teal),const SizedBox(width:9),Expanded(child:german(turn.options[i],size:16))]),color:chosen!=null&&i==turn.correct?mint:chosen==i?const Color(0xffffeee4):Colors.white))),
+      ],
       if(chosen!=null)...[
         bubble('أنت',turn.options[chosen!],user:true),const SizedBox(height:10),
         panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(chosen==turn.correct?'رد مناسب!':'جرّب هذا الرد'),german(turn.options[turn.correct]),const SizedBox(height:5),Text(turn.explanation),TextButton.icon(onPressed:()=>speak(context,turn.options[turn.correct]),icon:const Icon(Icons.volume_up_rounded),label:const Text('استمع وكرّر بصوتك'))]),color:chosen==turn.correct?mint:const Color(0xffffeee4))],
