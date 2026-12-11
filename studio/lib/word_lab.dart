@@ -76,11 +76,15 @@ class _GamesHubState extends State<GamesHub>{
     if(words.length<4)return;
     await Navigator.push(context,MaterialPageRoute(builder:(_)=>audio?WordSoundGame(words:words):WordMatchGame(words:words.take(4).toList())));
   }
+  Future<void> memory()async{final words=gameWords(widget.l,level,seed:DateTime.now().millisecondsSinceEpoch+round++,count:4);if(words.length<4)return;await Navigator.push(context,MaterialPageRoute(builder:(_)=>MemoryGame(words:words,seed:round)));}
+  Future<void> sentences()async{final puzzles=sentencePuzzles(widget.l,level,seed:DateTime.now().millisecondsSinceEpoch+round++);if(puzzles.isEmpty){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('لا توجد جمل ترتيب مناسبة في هذا المستوى حاليًا.')));return;}await Navigator.push(context,MaterialPageRoute(builder:(_)=>SentenceGame(puzzles:puzzles)));}
   @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('مختبر الألعاب')),body:ListView(padding:const EdgeInsets.all(18),children:[
     Container(padding:const EdgeInsets.all(22),decoration:BoxDecoration(borderRadius:BorderRadius.circular(24),gradient:const LinearGradient(colors:[navy,deepTeal])),child:const Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Icon(Icons.sports_esports_rounded,color:gold,size:43),SizedBox(height:10),Text('تعلّم، العب، وتذكّر!',style:TextStyle(fontSize:26,fontWeight:FontWeight.w800,color:Colors.white)),SizedBox(height:7),Text('جولات قصيرة بكلمات من أكاديمية خطوة.',style:TextStyle(color:Colors.white70))])),
     const SizedBox(height:13),heading('اختر المستوى'),Wrap(spacing:6,children:Learning.levels.map((v)=>ChoiceChip(label:Text(v),selected:v==level,onSelected:(_)=>setState(()=>level=v))).toList()),const SizedBox(height:14),
     gameTile('جسر الكلمات','طابق الكلمات الألمانية مع معانيها العربية.',Icons.extension_rounded,const Color(0xffe0f3ea),()=>play(false)),
     const SizedBox(height:10),gameTile('أذن ألمانية','استمع للكلمة واختر معناها الصحيح.',Icons.headphones_rounded,const Color(0xffffebd2),()=>play(true)),
+    const SizedBox(height:10),gameTile('ذاكرة الكلمات','اقلب البطاقات المخفية واعثر على الأزواج.',Icons.style_rounded,const Color(0xffe7e3fb),memory),
+    const SizedBox(height:10),gameTile('مهندس الجمل','رتّب الكلمات لبناء جملة من منهجك.',Icons.construction_rounded,const Color(0xffe0f3ea),sentences),
     const SizedBox(height:13),caption('هذه جولات تدريب مستقلة؛ لا تغيّر نتائج الدروس أو مواعيد المراجعة.')
   ]));
   Widget gameTile(String title,String desc,IconData icon,Color bg,VoidCallback tap)=>glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[CircleAvatar(radius:28,backgroundColor:bg,child:Icon(icon,size:30,color:ink)),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(title),caption(desc)]))]),const SizedBox(height:12),fullButton('العب الآن',tap,icon:Icons.play_arrow_rounded)]));
