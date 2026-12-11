@@ -411,4 +411,33 @@ void main(){
     expect(l.attempted,1);expect(l.reviews.length,1);
     expect(tester.takeException(),isNull);
   });
+
+  test('city districts cover every real conversation exactly once and mastery is earned',()async{
+    final l=await Learning.load();
+    final ids=cityDistricts.expand((d)=>d.ids).toList();
+    expect(cityDistricts.length,6);expect(ids.length,scenarios.length);
+    expect(ids.toSet(),scenarios.map((s)=>s.id).toSet());
+    final d=cityDistricts.first,s=d.missions.first;
+    expect(d.mastered(l),0);
+    l.finishConversation(s.id,s.turns.length-1);expect(d.mastered(l),0);
+    l.finishConversation(s.id,s.turns.length);expect(d.mastered(l),1);
+    await l.save();expect(d.mastered(await Learning.load()),1);
+  });
+  testWidgets('interactive city building opens its actual district and conversation', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey();
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:MaterialApp(theme:ThemeData(fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans']),home:CityWorld(l:l))));
+    await tester.pumpAndSettle();expect(find.byType(DistrictBuilding),findsNWidgets(6));expect(tester.takeException(),isNull);
+    await capture(tester,shot,'16-city');
+    await tester.tap(find.text(cityDistricts.first.name));await tester.pumpAndSettle();
+    expect(find.byType(DistrictPage),findsOneWidget);
+    await capture(tester,shot,'17-city-district');
+    final s=cityDistricts.first.missions.first;
+    await tester.scrollUntilVisible(find.text(s.title),130,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);
+    await tester.tap(find.text(s.title));await tester.pumpAndSettle();
+    expect(tester.widget<DialoguePage>(find.byType(DialoguePage)).scene.id,s.id);
+    expect(l.conversations,isEmpty);expect(tester.takeException(),isNull);
+  });
 }
