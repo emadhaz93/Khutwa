@@ -1,7 +1,15 @@
 part of 'main.dart';
 
-class StudyPlan extends StatelessWidget{
+class StudyPlan extends StatefulWidget{
   const StudyPlan({super.key,required this.l});final Learning l;
+  @override State<StudyPlan> createState()=>_StudyPlanState();
+}
+class _StudyPlanState extends State<StudyPlan>{
+  Learning get l=>widget.l;
+  Future<void> open(Widget page)async{
+    await Navigator.push(context,MaterialPageRoute(builder:(_)=>page));
+    if(mounted)setState((){});
+  }
   @override Widget build(BuildContext context){
     final due=l.due(),words=l.wordsDue(),next=l.next;
     final all=l.forLevel(l.level),done=all.where((u)=>l.completed.containsKey(u.id)).length;
@@ -12,12 +20,12 @@ class StudyPlan extends StatelessWidget{
         const Icon(Icons.explore_rounded,color:gold,size:39),const SizedBox(height:8),const Text('تعلّم بتركيز',style:TextStyle(color:Colors.white,fontSize:26,fontWeight:FontWeight.w800)),
         const SizedBox(height:6),Text('${l.level} · هدفك ${l.goal} درس يوميًا',style:const TextStyle(color:Colors.white70)),const SizedBox(height:12),progress(l.today/l.goal),const SizedBox(height:7),Text(remaining==0?'حققت هدف اليوم!':'متبقٍ $remaining من هدف اليوم',style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w700))
       ])),const SizedBox(height:15),heading('ترتيب مقترح لجلسة اليوم'),const SizedBox(height:9),
-      if(draft!=null)...[planTile('أكمل ما بدأت','${next.title} · استكمل المسودة',Icons.play_circle_fill_rounded,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>BriefPage(l:l,unit:next)))),const SizedBox(height:8)],
-      if(due.isNotEmpty)...[planTile('ثبّت أخطاءك','${due.length} تمرينًا مستحقًا',Icons.refresh_rounded,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>ExercisePage(l:l,items:due.take(10).map((r)=>QuestionRef(l.byId(r.unit)!,r.index)).toList())))),const SizedBox(height:8)],
-      if(draft==null)...[planTile('تقدّم في المنهج',next.title,Icons.menu_book_rounded,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>BriefPage(l:l,unit:next)))),const SizedBox(height:8)],
-      if(words.isNotEmpty)...[planTile('مفرداتك المستحقة','${words.length} كلمة للتكرار، راجعها من قسم المراجعة.',Icons.style_rounded,null),const SizedBox(height:8)],
-      planTile('طبّق ما تعلمته','قراءة وكتابة حسب مستواك',Icons.edit_note_rounded,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>TrainingCenter(l:l)))),
-      const SizedBox(height:8),planTile('استكشف مستواك','اختبار استرشادي قصير من 12 سؤالًا',Icons.fact_check_outlined,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>PlacementPage(l:l)))),
+      if(draft!=null)...[planTile('أكمل ما بدأت','${next.title} · استكمل المسودة',Icons.play_circle_fill_rounded,()=>open(BriefPage(l:l,unit:next))),const SizedBox(height:8)],
+      if(due.isNotEmpty)...[planTile('ثبّت أخطاءك','${due.length} تمرينًا مستحقًا',Icons.refresh_rounded,()=>open(ExercisePage(l:l,items:due.take(10).map((r)=>QuestionRef(l.byId(r.unit)!,r.index)).toList()))),const SizedBox(height:8)],
+      if(draft==null)...[planTile('تقدّم في المنهج',next.title,Icons.menu_book_rounded,()=>open(BriefPage(l:l,unit:next))),const SizedBox(height:8)],
+      if(words.isNotEmpty)...[planTile('مفرداتك المستحقة','${words.length} كلمة جاهزة للتكرار.',Icons.style_rounded,()=>open(VocabularyPage(l:l,words:words))),const SizedBox(height:8)],
+      planTile('طبّق ما تعلمته','قراءة وكتابة حسب مستواك',Icons.edit_note_rounded,()=>open(TrainingCenter(l:l))),
+      const SizedBox(height:8),planTile('استكشف مستواك','اختبار استرشادي قصير من 12 سؤالًا',Icons.fact_check_outlined,()=>open(PlacementPage(l:l))),
       const SizedBox(height:15),glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('تقدّم المنهج'),const SizedBox(height:8),progress(done/all.length),caption('$done من ${all.length} دروس مكتملة')])),
       const SizedBox(height:10),caption('الخطة تُرتب حسب المسودة والمراجعات والهدف الفعلي. ليست خطة مدرّب بشري أو ذكاء اصطناعي.')
     ]));
