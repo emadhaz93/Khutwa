@@ -745,4 +745,39 @@ void main(){
     await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();
     expect(find.byType(LinaCoachCard),findsOneWidget);expect(tester.takeException(),isNull);
   });
+
+  test('adaptive gap rounds put due errors first and spelling uses unique options at every level',()async{
+    final l=await Learning.load();
+    final u=l.forLevel('A1').firstWhere((u)=>u.steps.any((q)=>q.kind=='choose'&&q.question.contains('___')&&q.options.toSet().length==q.options.length&&q.options.where((v)=>v==q.answer).length==1));
+    final i=u.steps.indexWhere((q)=>q.kind=='choose'&&q.question.contains('___')&&q.options.toSet().length==q.options.length&&q.options.where((v)=>v==q.answer).length==1);
+    l.record(u,i,false);
+    final gap=gapRound(l,'A1',seed:12);
+    expect(gap.first.source,'مراجعة مستحقة');expect(gap.first.prompt,u.steps[i].question);
+    for(final level in Learning.levels){
+      final questions=spellingRound(l,level,seed:44);
+      expect(questions.length,6);
+      for(final q in [...questions,...gapRound(l,level,seed:44)]){
+        expect(q.options.toSet().length,q.options.length);
+        expect(q.options.where((v)=>v==q.answer).length,1);
+        expect(q.explanation,isNotEmpty);
+      }
+    }
+    expect(l.attempted,1);expect(l.completed,isEmpty);
+  });
+  testWidgets('brain round corrects wrong choice and offers isolated retry', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    final q=spellingRound(l,'A1',seed:12).first;
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey();
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:MaterialApp(home:BrainRound(title:'الكلمة الناقصة',questions:[q]))));
+    await tester.pumpAndSettle();await capture(tester,shot,'32-spelling-game');
+    final wrong=q.options.firstWhere((v)=>v!=q.answer);
+    await tester.ensureVisible(find.text(wrong));await tester.tap(find.text(wrong));await tester.pumpAndSettle();
+    expect(find.text('تعلّم من الخطأ'),findsOneWidget);
+    await tester.tap(find.text('النتيجة'));await tester.pumpAndSettle();
+    expect(find.text('0 / 1'),findsOneWidget);expect(l.attempted,0);
+    await tester.ensureVisible(find.text('تدرّب على أخطائك في الجولة'));await tester.tap(find.text('تدرّب على أخطائك في الجولة'));await tester.pumpAndSettle();
+    expect(find.byType(BrainRound),findsOneWidget);expect(find.text(q.prompt),findsOneWidget);expect(tester.takeException(),isNull);
+  });
 }
