@@ -195,7 +195,7 @@ void main(){
     addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
     final shot=GlobalKey();await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));await tester.pumpAndSettle();
     expect(tester.takeException(),isNull);
-    await tester.scrollUntilVisible(find.text('دليل الحياة'),180,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.tap(find.text('دليل الحياة'));await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('دليل الحياة'),180,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.ensureVisible(find.text('دليل الحياة'));await tester.pumpAndSettle();await tester.tap(find.text('دليل الحياة'));await tester.pumpAndSettle();
     expect(find.byType(LifeGuide),findsOneWidget);
     await tester.enterText(find.byType(TextField),'Kaution');tester.testTextInput.hide();await tester.pumpAndSettle();
     expect(find.text('Wie hoch ist die Kaution?'),findsOneWidget);
@@ -203,7 +203,7 @@ void main(){
     await tester.tap(find.byTooltip('حفظ العبارة'));await tester.pumpAndSettle();expect(l.favorites.length,1);
     await capture(tester,shot,'07-life-guide');expect(tester.takeException(),isNull);
     await tester.tap(find.byType(BackButton));await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('تحدي اليوم'),180,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.tap(find.text('تحدي اليوم'));await tester.pumpAndSettle();expect(find.byType(DailyHub),findsOneWidget);
+    await tester.scrollUntilVisible(find.text('تحدي اليوم'),180,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.ensureVisible(find.text('تحدي اليوم'));await tester.pumpAndSettle();await tester.tap(find.text('تحدي اليوم'));await tester.pumpAndSettle();expect(find.byType(DailyHub),findsOneWidget);
     await capture(tester,shot,'08-daily');expect(tester.takeException(),isNull);
     await tester.tap(find.byType(BackButton));await tester.pumpAndSettle();
     await tester.tap(find.text('المحادثة'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
@@ -258,7 +258,7 @@ void main(){
     await tester.tap(find.widgetWithText(ChoiceChip,'A2'));await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField),'Perfekt');await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('الماضي القريب Perfekt'),120,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);
-    await tester.tap(find.text('الماضي القريب Perfekt'));await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('الماضي القريب Perfekt'));await tester.pumpAndSettle();await tester.tap(find.text('الماضي القريب Perfekt'));await tester.pumpAndSettle();
     expect(find.byType(BriefPage),findsOneWidget);expect(find.text('شرح القاعدة'),findsOneWidget);
     await capture(tester,shot,'12-grammar-lesson');
     expect(tester.takeException(),isNull);
@@ -321,10 +321,10 @@ void main(){
     await tester.tap(find.text('اجعل هذا مستواي'));await tester.pumpAndSettle();
     expect(l.level,'A2');
     expect((await tester.runAsync(()=>Learning.load()))!.level,'A2');
-    await tester.scrollUntilVisible(find.text('القواعد (4)'),150,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);
-    await tester.tap(find.text('القواعد (4)'));await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('القواعد (7)'),150,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);
+    await tester.ensureVisible(find.text('القواعد (7)'));await tester.pumpAndSettle();await tester.tap(find.text('القواعد (7)'));await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('الماضي القريب Perfekt'),140,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);
-    await tester.tap(find.text('الماضي القريب Perfekt'));await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('الماضي القريب Perfekt'));await tester.pumpAndSettle();await tester.tap(find.text('الماضي القريب Perfekt'));await tester.pumpAndSettle();
     expect(find.byType(BriefPage),findsOneWidget);
     expect(tester.widget<BriefPage>(find.byType(BriefPage)).unit.id,'studio-grammar-perfect');
     expect(tester.takeException(),isNull);
