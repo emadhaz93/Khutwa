@@ -81,6 +81,8 @@ class Learning {
     if(root is! Map||root['format']!='khutwa-progress'||root['version']!=1||root['data'] is! Map)throw const FormatException('Unknown backup');
     final raw=Map<String,dynamic>.from(root['data']);
     if(!levels.contains(raw['level'])||![1,2,3].contains(raw['goal'])||raw['name'] is! String||raw['started'] is! bool)throw const FormatException('Profile');
+    for(final k in ['completed','days','reviews','conversations','cards','drafts','challenges']){if(raw[k] is! Map)throw const FormatException('Missing data');}
+    if(raw['favorites'] is! List||raw['attempted'] is! int||raw['correct'] is! int)throw const FormatException('Missing data');
     final candidate=Learning(units,prefs,backup:raw);
     bool validDate(String s)=>RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(s)&&DateTime.tryParse(s)!=null;
     if(candidate.attempted<0||candidate.correct<0||candidate.correct>candidate.attempted||candidate.name.length>200)throw const FormatException('Stats');
