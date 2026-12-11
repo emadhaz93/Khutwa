@@ -389,4 +389,26 @@ void main(){
     expect(find.text(scene.turns.first.options.first),findsOneWidget);
     expect(l.conversations,isEmpty);expect(tester.takeException(),isNull);
   });
+
+  testWidgets('wrong answer opens contextual lesson help and allows independent retry', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;final u=l.next;
+    final q=u.steps.first;
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(theme:ThemeData(fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans']),home:ExercisePage(l:l,items:[QuestionRef(u,0)])));
+    await tester.pumpAndSettle();
+    final wrong=q.options.firstWhere((v)=>!q.accepts(v));
+    await tester.tap(find.text(wrong));await tester.pumpAndSettle();
+    await tester.tap(find.text('تحقق من الإجابة'));await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('افهم الخطأ مع لينا'),130,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);
+    await tester.tap(find.text('افهم الخطأ مع لينا'));await tester.pumpAndSettle();
+    expect(find.byType(LessonHelp),findsOneWidget);expect(find.text('لماذا هذه الإجابة؟'),findsOneWidget);
+    Navigator.of(tester.element(find.byType(LessonHelp))).pop();await tester.pumpAndSettle();
+    await tester.tap(find.text('متابعة'));await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('تدرّب على أخطائك الآن'),130,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);
+    await tester.tap(find.text('تدرّب على أخطائك الآن'));await tester.pumpAndSettle();
+    expect(tester.widget<ExercisePage>(find.byType(ExercisePage).last).practiceOnly,isTrue);
+    expect(l.attempted,1);expect(l.reviews.length,1);
+    expect(tester.takeException(),isNull);
+  });
 }
