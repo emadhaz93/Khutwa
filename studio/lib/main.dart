@@ -14,6 +14,8 @@ part 'speaking.dart';
 part 'daily_life.dart';
 part 'journey_design.dart';
 part 'grammar_library.dart';
+part 'noun_lexicon.dart';
+part 'word_lab.dart';
 
 const ink=Color(0xff193b43), teal=Color(0xff087c68), cream=Color(0xffeaf4f8), mint=Color(0xffe2f1e7), line=Color(0xffdce7e0), muted=Color(0xff536c6b), gold=Color(0xfff9d48d), navy=Color(0xff183f4a);
 
@@ -111,7 +113,7 @@ class _ShellState extends State<Shell>{
       ]),
       const SizedBox(height:11),
       InkWell(onTap:()=>openExtra(DailyHub(l:l)),borderRadius:BorderRadius.circular(21),child:glass(Row(children:[const CircleAvatar(backgroundColor:Color(0xffffe7b9),child:Icon(Icons.bolt_rounded,color:Color(0xffb57923))),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('تحدي اليوم'),caption(doneToday==null?'خمس أسئلة تتكيف مع مستواك':'أكملت التحدي · $doneToday / 5')])),Icon(doneToday==null?Icons.chevron_left:Icons.check_circle,color:teal)]))),
-      const SizedBox(height:10),grammarEntry(),const SizedBox(height:10),caption('${l.due().length} تمارين و${l.wordsDue().length} مفردات مستحقة للمراجعة'),
+      const SizedBox(height:10),grammarEntry(),const SizedBox(height:10),wordLabEntry(),const SizedBox(height:10),caption('${l.due().length} تمارين و${l.wordsDue().length} مفردات مستحقة للمراجعة'),
     ];
   }
   Widget shortcut(IconData icon,String label,Color bg,Color color,VoidCallback tap)=>InkWell(onTap:tap,borderRadius:BorderRadius.circular(20),child:glass(Column(children:[Icon(icon,color:color,size:31),const SizedBox(height:5),Text(label,textAlign:TextAlign.center,style:const TextStyle(color:ink,fontSize:12,fontWeight:FontWeight.w700))]),color:bg,padding:const EdgeInsets.symmetric(vertical:12,horizontal:4)));
@@ -126,9 +128,10 @@ class _ShellState extends State<Shell>{
       const SizedBox(height:13),SegmentedButton<bool>(segments:const [ButtonSegment(value:false,label:Text('الدروس'),icon:Icon(Icons.school_outlined)),ButtonSegment(value:true,label:Text('القراءة'),icon:Icon(Icons.menu_book_outlined))],selected:{reading},onSelectionChanged:(v)=>setState(()=>reading=v.first)),
       const SizedBox(height:12),TextField(onChanged:(v)=>setState(()=>query=v),decoration:InputDecoration(prefixIcon:const Icon(Icons.search),hintText:'ابحث عن درس أو مفردة',filled:true,fillColor:Colors.white,border:OutlineInputBorder(borderRadius:BorderRadius.circular(15),borderSide:const BorderSide(color:line)))),
       const SizedBox(height:14),if(list.isEmpty)caption('لا توجد نتائج. جرّب كلمة أخرى.'),
-      grammarEntry(),const SizedBox(height:12),LessonRoad(units:list,learning:l,onOpen:open),
+      grammarEntry(),const SizedBox(height:10),wordLabEntry(),const SizedBox(height:12),LessonRoad(units:list,learning:l,onOpen:open),
     ];
   }
+  Widget wordLabEntry()=>Row(children:[Expanded(child:InkWell(onTap:()=>openExtra(LexiconPage(l:l)),borderRadius:BorderRadius.circular(20),child:glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Icon(Icons.translate_rounded,color:teal,size:29),const SizedBox(height:7),heading('قاموس خطوة'),caption('${lexicon(l).length} مدخلًا · بحث ونطق')]),padding:const EdgeInsets.all(12)))),const SizedBox(width:8),Expanded(child:InkWell(onTap:()=>openExtra(GamesHub(l:l)),borderRadius:BorderRadius.circular(20),child:glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Icon(Icons.sports_esports_rounded,color:coral,size:29),const SizedBox(height:7),heading('مختبر الألعاب'),caption('تحدّ الذاكرة والاستماع')]),color:const Color(0xffffeedb),padding:const EdgeInsets.all(12))))]);
   Widget grammarEntry()=>InkWell(onTap:()=>openExtra(GrammarLibrary(l:l)),borderRadius:BorderRadius.circular(20),child:glass(Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.auto_stories_rounded,color:teal)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('أكاديمية القواعد'),caption('24 وحدة مشروحة بالعربية · A1–C2')])),const Icon(Icons.chevron_left,color:teal)])));
   Widget pathNext(Unit u)=>InkWell(onTap:()=>open(u),borderRadius:BorderRadius.circular(20),child:glass(Row(children:[SizedBox(width:55,child:art(u,height:55)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[caption('درسك التالي'),Text(u.title,style:const TextStyle(fontSize:15,fontWeight:FontWeight.w800,color:ink)),caption(l.draft(u)!=null?'استكمل جلستك المحفوظة':'ابدأ مباشرة')])),const CircleAvatar(backgroundColor:teal,child:Icon(Icons.play_arrow_rounded,color:Colors.white))]),padding:const EdgeInsets.all(10)));
   Future<void> openScenario(Scenario scene)async{
