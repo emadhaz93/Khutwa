@@ -105,7 +105,11 @@ void main(){
     expect(latest.favorites,contains('first:0'));
     expect(latest.completed.length,1);
     expect(phraseGroups.fold<int>(0,(n,g)=>n+g.phrases.length),48);
-    expect(scenarios.length,8);
+    expect(scenarios.length,18);
+    expect(scenarios.map((v)=>v.id).toSet().length,18);
+    expect(extraScenarios.fold<int>(0,(n,v)=>n+v.turns.length),40);
+    for(final level in Learning.levels){expect(scenarios.any((v)=>v.level==level),isTrue);}
+    for(final scene in scenarios){for(final turn in scene.turns){expect(turn.correct,inInclusiveRange(0,turn.options.length-1));expect(turn.options.toSet().length,turn.options.length);}}
     for(final scene in scenarios){expect(scene.turns.length,3);for(final turn in scene.turns){expect(turn.correct,inInclusiveRange(0,turn.options.length-1));}}
 
   });
