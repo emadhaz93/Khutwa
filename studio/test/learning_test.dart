@@ -132,7 +132,7 @@ void main(){
     await tester.tap(find.text('العربية').last);await tester.pumpAndSettle();
     expect(find.text('أي لغة تريد تعلمها؟'),findsOneWidget);
     await capture(tester,shot,'01c-target-language');
-    await tester.tap(find.text('الألمانية'));await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('target')));await tester.pumpAndSettle();await tester.tap(find.text('الألمانية').last);await tester.pumpAndSettle();
     expect(find.text('ما هدفك؟'),findsOneWidget);
     await capture(tester,shot,'01d-goal');
     await tester.tap(find.text('الحياة اليومية'));await tester.pumpAndSettle();
@@ -538,7 +538,7 @@ void main(){
     await tester.tap(find.byKey(const ValueKey('teaching')));await tester.pumpAndSettle();
     await tester.tap(find.text('Français').last);await tester.pumpAndSettle();
     expect(find.text('Which language do you want to learn?'),findsOneWidget);
-    await tester.tap(find.text('French'));await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('target')));await tester.pumpAndSettle();await tester.tap(find.text('French').last);await tester.pumpAndSettle();
     await tester.tap(find.text('Daily life'));await tester.pumpAndSettle();
     expect(find.text('Minutes per day?'),findsOneWidget);
     await tester.tap(find.byTooltip('Back'));await tester.pumpAndSettle();
