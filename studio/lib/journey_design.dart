@@ -58,22 +58,52 @@ class JourneyLandscape extends CustomPainter{
 class LevelWorld extends StatelessWidget{
   const LevelWorld({super.key,required this.learning,required this.selected,required this.onSelect});
   final Learning learning;final String selected;final ValueChanged<String> onSelect;
-  @override Widget build(BuildContext context)=>ClipRRect(borderRadius:BorderRadius.circular(24),child:SizedBox(height:408,child:LayoutBuilder(builder:(context,c){
+  @override Widget build(BuildContext context)=>ClipRRect(borderRadius:BorderRadius.circular(24),child:SizedBox(height:440,child:LayoutBuilder(builder:(context,c){
     final w=c.maxWidth;
-    final locations=List.generate(6,(i)=>Offset(w*(i.isEven?0.30:0.70),108.0+i*53));
+    final locations=List.generate(6,(i)=>Offset(w*(i.isEven?0.25:0.75),112.0+i*58));
     return Stack(children:[
       Positioned.fill(child:CustomPaint(painter:JourneyLandscape(nodes:locations))),
-      Positioned(top:13,right:14,left:14,child:Row(children:[Expanded(child:Text('الألمانية من البداية\nإلى الاحتراف',style:const TextStyle(fontSize:18,fontWeight:FontWeight.w800,color:ink,height:1.35))),ClipRRect(borderRadius:BorderRadius.circular(13),child:SizedBox(width:94,child:berlinPicture(height:70)))])),
-      for(int i=0;i<Learning.levels.length;i++)Positioned(left:locations[i].dx-25,top:locations[i].dy-25,child:levelNode(Learning.levels[i])),
+      Positioned(top:12,right:13,left:13,child:Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('رحلتك في ألمانيا',style:TextStyle(fontSize:19,fontWeight:FontWeight.w800,color:ink)),caption('اضغط على أي محطة لفتح أكاديميتها.')])),const SizedBox(width:8),const SizedBox(width:72,height:58,child:CustomPaint(painter:BerlinGatePainter()))])),
+      for(int i=0;i<Learning.levels.length;i++)...[
+        Positioned(left:locations[i].dx-27,top:locations[i].dy-27,child:levelNode(Learning.levels[i])),
+        Positioned(left:i.isEven?w*.44:10,right:i.isEven?10:w*.44,top:locations[i].dy-22,child:stationLabel(i)),
+      ],
     ]);
   })));
+  Widget stationLabel(int i){
+    final level=Learning.levels[i],all=learning.units.where((u)=>u.level==level).toList(),done=all.where((u)=>learning.completed.containsKey(u.id)).length;
+    return InkWell(onTap:()=>onSelect(level),borderRadius:BorderRadius.circular(12),child:Container(padding:const EdgeInsets.symmetric(horizontal:7,vertical:5),decoration:BoxDecoration(color:Colors.white.withValues(alpha:.91),borderRadius:BorderRadius.circular(12)),child:Row(children:[
+      Icon(levelLandmarks[i],color:deepTeal,size:20),const SizedBox(width:5),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(levelThemes[i],maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:11,fontWeight:FontWeight.w800,color:ink)),Text('$done / ${all.length} وحدات',style:const TextStyle(fontSize:10,color:muted))]))
+    ])));
+  }
   Widget levelNode(String level){
-    final all=learning.forLevel(level),complete=all.isNotEmpty&&all.every((u)=>learning.completed.containsKey(u.id)),active=selected==level;
-    return Semantics(button:true,selected:active,label:'المستوى $level',child:InkWell(onTap:()=>onSelect(level),customBorder:const CircleBorder(),child:Container(width:50,height:50,decoration:BoxDecoration(shape:BoxShape.circle,color:active?deepTeal:const Color(0xfff1f8fa),border:Border.all(color:complete?gold:Colors.white,width:3),boxShadow:const [BoxShadow(color:Color(0x29315f64),blurRadius:8,offset:Offset(0,3))]),child:Stack(clipBehavior:Clip.none,alignment:Alignment.center,children:[
+    final all=learning.units.where((u)=>u.level==level).toList(),done=all.where((u)=>learning.completed.containsKey(u.id)).length,complete=all.isNotEmpty&&done==all.length,active=learning.level==level;
+    final fraction=all.isEmpty?0.0:done/all.length;
+    return Semantics(button:true,selected:active,label:'افتح المستوى $level، $done من ${all.length} وحدات',child:InkWell(onTap:()=>onSelect(level),customBorder:const CircleBorder(),child:Container(width:54,height:54,decoration:BoxDecoration(shape:BoxShape.circle,color:active?deepTeal:const Color(0xfff1f8fa),border:Border.all(color:complete?gold:Colors.white,width:3),boxShadow:const [BoxShadow(color:Color(0x29315f64),blurRadius:8,offset:Offset(0,3))]),child:Stack(clipBehavior:Clip.none,alignment:Alignment.center,children:[
+      if(fraction>0)Positioned.fill(child:Padding(padding:const EdgeInsets.all(2),child:CircularProgressIndicator(value:fraction,strokeWidth:3,color:active?gold:teal,backgroundColor:Colors.transparent))),
       Text(level,style:TextStyle(fontFamily:'NotoSans',fontSize:17,fontWeight:FontWeight.w800,color:active?Colors.white:ink)),
       if(complete)const Positioned(bottom:-4,right:-5,child:CircleAvatar(radius:10,backgroundColor:teal,child:Icon(Icons.check,color:Colors.white,size:14)))
+      else if(active)const Positioned(bottom:-3,right:-4,child:CircleAvatar(radius:9,backgroundColor:gold,child:Icon(Icons.play_arrow_rounded,color:navy,size:13)))
     ]))));
   }
+}
+class BerlinGatePainter extends CustomPainter{
+  const BerlinGatePainter();
+  @override void paint(Canvas canvas,Size size){
+    canvas.save();canvas.scale(size.width/100,size.height/80);
+    final shadow=Paint()..color=const Color(0x25365e66);
+    canvas.drawOval(const Rect.fromLTWH(4,66,93,12),shadow);
+    void rect(double x,double y,double w,double h,Color c)=>canvas.drawRect(Rect.fromLTWH(x,y,w,h),Paint()..color=c);
+    const sandstone=Color(0xffe4bc77),light=Color(0xffffe2a6),dark=Color(0xffad8148);
+    rect(8,64,84,5,dark);rect(12,59,76,5,sandstone);
+    for(int i=0;i<6;i++){final x=15.0+i*13;rect(x,28,8,31,dark);rect(x,28,5,31,light);rect(x-1,27,10,4,sandstone);rect(x-1,56,10,3,sandstone);}
+    rect(10,22,80,8,sandstone);rect(6,18,88,5,light);rect(14,13,72,5,dark);
+    rect(37,9,26,4,sandstone);rect(43,5,14,5,const Color(0xff367d71));
+    final horse=Paint()..color=const Color(0xff27675d);
+    for(double x=39;x<=60;x+=7){canvas.drawCircle(Offset(x,5),3,horse);}
+    canvas.restore();
+  }
+  @override bool shouldRepaint(covariant BerlinGatePainter oldDelegate)=>false;
 }
 class JourneyMedal extends StatelessWidget{
   const JourneyMedal({super.key,required this.title,required this.icon,required this.earned,required this.color});
