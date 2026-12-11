@@ -20,7 +20,7 @@ const internationalUnits=<InternationalUnit>[
 ];
 
 class InternationalHome extends StatefulWidget{
-  const InternationalHome({super.key,required this.l,required this.onSettings,required this.onBackup,required this.onLanguages});final Learning l;final VoidCallback onSettings,onBackup,onLanguages;
+  const InternationalHome({super.key,required this.l,required this.onSettings,required this.onBackup,required this.onAccount,required this.onLanguages});final Learning l;final VoidCallback onSettings,onBackup,onAccount,onLanguages;
   @override State<InternationalHome> createState()=>_InternationalHomeState();
 }
 class _InternationalHomeState extends State<InternationalHome>{
@@ -43,6 +43,7 @@ class _InternationalHomeState extends State<InternationalHome>{
         ])),
         const SizedBox(height:12),glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(t('المسار متعدد اللغات','Multilingual starter course','Parcours multilingue initial')),caption(l.targetLang=='de'?t('6 وحدات مترجمة بالكامل، وحدة لكل مستوى. المنهج الموسع العربي منفصل حاليًا.','6 fully translated starter units, one per level. The full Arabic course is currently separate.','6 unités initiales traduites, une par niveau. Le parcours arabe complet est actuellement séparé.'):t('3 وحدات أولية من A1.','3 introductory A1 units.','3 unités d’introduction A1.')),const SizedBox(height:10),progress(done/course.length),caption('$done / ${course.length}')])),
         const SizedBox(height:12),for(final u in course)Padding(padding:const EdgeInsets.only(bottom:8),child:InkWell(onTap:()=>open(u),borderRadius:BorderRadius.circular(16),child:glass(Row(children:[CircleAvatar(backgroundColor:mint,child:Text(u.level)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(localText(u.titles,l.teachLang)),caption('${l.internationalScores[u.id]??0} / 3')])),Icon((l.internationalScores[u.id]??0)==3?Icons.check_circle:Icons.chevron_right,color:teal)])))),
+        OutlinedButton.icon(onPressed:widget.onAccount,icon:const Icon(Icons.account_circle_outlined),label:Text(t('حساب المشترك','Learner account','Compte apprenant'))),
         OutlinedButton.icon(onPressed:widget.onBackup,icon:const Icon(Icons.shield_outlined),label:Text(t('نسخ التقدم (واجهة عربية)','Progress backup (Arabic screen)','Sauvegarde (écran arabe)')))
       ])
     ));
