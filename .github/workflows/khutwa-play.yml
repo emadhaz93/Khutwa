@@ -1,0 +1,174 @@
+name: Khutwa Google Play candidate
+on:
+  push:
+    branches: [flutter-studio]
+    paths: ['.github/workflows/khutwa-play.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: khutwa-play-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  play-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.0'
+          channel: stable
+          cache: true
+      - name: Import existing verified learning content
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p original-pack original-source
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/16135368215/zip" > original.zip
+          unzip -q original.zip -d original-pack
+          unzip -q original-pack/Khutwa-Reborn-Foundation-Full-Projects.zip -d original-source
+          python3 next/import_academy.py original-source/Shared/data next
+          node next/engine.test.cjs
+          node studio/export.cjs
+      - name: Prepare licensed offline Arabic typeface
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-core python3-pil
+          mkdir -p studio/assets/fonts
+          for family in NotoSansArabic NotoSans; do for weight in Regular Bold; do font=$(find /usr/share/fonts -name "$family-$weight.ttf" -print -quit); test -n "$font"; cp "$font" studio/assets/fonts/; done; done
+          icon=$(find "$FLUTTER_ROOT/bin/cache/artifacts" -name MaterialIcons-Regular.otf -print -quit); test -n "$icon"; cp "$icon" studio/assets/fonts/
+          cp /usr/share/doc/fonts-noto-core/copyright studio/assets/font-license.txt
+      - name: Generate production Android host
+        run: |
+          flutter create --no-pub --platforms android --org app.khutwa --project-name studio build/studio
+          rm -rf build/studio/lib build/studio/test
+          cp -r studio/lib studio/test studio/assets build/studio/
+          cp studio/pubspec.yaml build/studio/pubspec.yaml
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          gradle=Path('build/studio/android/app/build.gradle.kts')
+          g=gradle.read_text()
+          g,n=re.subn(r'applicationId\s*=\s*"app\.khutwa\.studio"','applicationId = "app.khutwa.learn"',g)
+          assert n==1
+          g,n=re.subn(r'compileSdk\s*=\s*flutter\.compileSdkVersion','compileSdk = 36',g)
+          assert n==1
+          g,n=re.subn(r'targetSdk\s*=\s*flutter\.targetSdkVersion','targetSdk = 36',g)
+          assert n==1
+          g,n=re.subn(r'(?m)^\s*signingConfig\s*=\s*signingConfigs\.getByName\("debug"\)\s*$','',g)
+          assert n==1, 'Unexpected release signing template; refuse debug signing'
+          gradle.write_text(g)
+          p=Path('build/studio/android/app/src/main/AndroidManifest.xml')
+          s=p.read_text().replace('android:label="studio"','android:label="خطوة"')
+          s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>')
+          s=s.replace('<application','<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.INTERNET" />\n    <application',1)
+          s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.speech.RecognitionService" /></intent>',1)
+          p.write_text(s)
+          import base64,re
+          from PIL import Image
+          import io
+          art=Path('studio/lib/reference_art.dart').read_text()
+          raw=base64.b64decode(re.search(r"const referenceLogo='([^']+)'",art).group(1))
+          img=Image.open(io.BytesIO(raw)).convert('RGB')
+          for density,size in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhdpi',192)]:
+              dst=Path('build/studio/android/app/src/main/res/mipmap-'+density+'/ic_launcher.png')
+              img.resize((size,size),Image.Resampling.LANCZOS).save(dst)
+          PY
+      - name: Analyze native Dart and run tests
+        working-directory: build/studio
+        run: |
+          flutter pub get
+          dart format lib test
+          flutter analyze --no-fatal-infos
+          flutter test --reporter expanded
+      - name: Install Android 36 platform
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Build unsigned production candidate
+        working-directory: build/studio
+        run: |
+          for attempt in 1 2 3; do
+            if flutter build appbundle --release --build-name=1.0.0 --build-number=100; then exit 0; fi
+            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 20)); fi
+          done
+          exit 1
+      - name: Validate bundle and native library alignment
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 https://github.com/google/bundletool/releases/download/1.18.2/bundletool-all-1.18.2.jar -o /tmp/bundletool.jar
+          bundle=build/studio/build/app/outputs/bundle/release/app-release.aab
+          test -f "$bundle"
+          java -jar /tmp/bundletool.jar validate --bundle="$bundle"
+          java -jar /tmp/bundletool.jar dump manifest --bundle="$bundle" > /tmp/manifest.xml
+          java -jar /tmp/bundletool.jar dump config --bundle="$bundle" > /tmp/bundle-config.txt
+          grep -q PAGE_ALIGNMENT_16K /tmp/bundle-config.txt
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          import zipfile, struct
+          ns='{http://schemas.android.com/apk/res/android}'
+          m=ET.parse('/tmp/manifest.xml').getroot()
+          assert m.attrib['package']=='app.khutwa.learn'
+          assert int(m.find('uses-sdk').attrib[ns+'targetSdkVersion'])>=36
+          assert m.find('application').attrib.get(ns+'debuggable','false')=='false'
+          with zipfile.ZipFile('build/studio/build/app/outputs/bundle/release/app-release.aab') as z:
+              libs=[n for n in z.namelist() if n.endswith('.so') and ('/arm64-v8a/' in n or '/x86_64/' in n)]
+              assert any('/arm64-v8a/' in n for n in libs)
+              for name in libs:
+                  data=z.read(name)
+                  assert data[:4]==b'\x7fELF' and data[4]==2 and data[5]==1, name
+                  off=struct.unpack_from('<Q',data,32)[0]
+                  size,num=struct.unpack_from('<HH',data,54)
+                  for i in range(num):
+                      typ=struct.unpack_from('<I',data,off+i*size)[0]
+                      if typ==1:
+                          align=struct.unpack_from('<Q',data,off+i*size+48)[0]
+                          assert align>=16384, (name,align)
+              print('Checked native libraries:',len(libs))
+          PY
+      - name: Sign only with owner-provided protected upload key
+        env:
+          KEYSTORE_B64: ${{ secrets.KHUTWA_PLAY_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KHUTWA_PLAY_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KHUTWA_PLAY_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KHUTWA_PLAY_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          bundle=build/studio/build/app/outputs/bundle/release/app-release.aab
+          mkdir -p output
+          if [ -z "$KEYSTORE_B64" ]; then
+            test -z "$KEYSTORE_PASSWORD$KEY_ALIAS$KEY_PASSWORD"
+            cp "$bundle" output/Khutwa-1.0-UNSIGNED-NOT-FOR-UPLOAD.aab
+            echo 'PLAY_ARTIFACT=Khutwa-1.0-Unsigned-Technical-Candidate' >> "$GITHUB_ENV"
+            echo 'No upload key: technical candidate only, not a publishable release.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            test -n "$KEYSTORE_PASSWORD" && test -n "$KEY_ALIAS" && test -n "$KEY_PASSWORD"
+            umask 077
+            ks=$(mktemp)
+            trap 'rm -f "$ks"' EXIT
+            printf '%s' "$KEYSTORE_B64" | base64 --decode > "$ks"
+            jarsigner -keystore "$ks" -storepass:env KEYSTORE_PASSWORD -keypass:env KEY_PASSWORD -signedjar output/Khutwa-1.0-SIGNED-CANDIDATE.aab "$bundle" "$KEY_ALIAS"
+            jarsigner -verify output/Khutwa-1.0-SIGNED-CANDIDATE.aab
+            keytool -printcert -jarfile output/Khutwa-1.0-SIGNED-CANDIDATE.aab
+            echo 'PLAY_ARTIFACT=Khutwa-1.0-Signed-Candidate' >> "$GITHUB_ENV"
+          fi
+          cp /tmp/manifest.xml /tmp/bundle-config.txt output/
+          sha256sum output/*.aab > output/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PLAY_ARTIFACT }}
+          path: output/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Khutwa-Play-Candidate-Screens
+          path: build/studio/evidence/*.png
+          if-no-files-found: warn
