@@ -87,12 +87,17 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.8-Coexist-Screens
+          name: Khutwa-Studio-0.9-Coexist-Screens
           path: build/studio/evidence/*.png
           if-no-files-found: warn
       - name: Build optimized native Flutter Android preview
         working-directory: build/studio
-        run: flutter build apk --release
+        run: |
+          for attempt in 1 2 3; do
+            if flutter build apk --release; then exit 0; fi
+            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 20)); fi
+          done
+          exit 1
       - name: Apply protected persistent preview signature when configured
         env:
           KEYSTORE_B64: ${{ secrets.KHUTWA_PREVIEW_KEYSTORE_B64 }}
@@ -120,11 +125,12 @@ jobs:
           tool=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
           "$tool" verify --verbose --print-certs build/studio/build/app/outputs/flutter-apk/app-release.apk
           aapt=$(find "$ANDROID_HOME/build-tools" -name aapt | sort -V | tail -1)
-          "$aapt" dump badging build/studio/build/app/outputs/flutter-apk/app-release.apk | grep -F "package: name=\'app.khutwa.studio.preview\'"
+          "$aapt" dump badging build/studio/build/app/outputs/flutter-apk/app-release.apk > /tmp/khutwa-badging.txt
+          grep -F "package: name='app.khutwa.studio.preview'" /tmp/khutwa-badging.txt
           mkdir -p output
-          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-Studio-0.8-Coexist.apk
+          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-Studio-0.9-Coexist.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.8-Coexist-Preview
-          path: output/Khutwa-Studio-0.8-Coexist.apk
+          name: Khutwa-Studio-0.9-Coexist-Preview
+          path: output/Khutwa-Studio-0.9-Coexist.apk
           if-no-files-found: error
