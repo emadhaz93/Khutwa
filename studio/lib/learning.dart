@@ -74,6 +74,20 @@ class Learning {
   List<DueItem> due([DateTime? now]) {final today=date(now??DateTime.now());return reviews.values.where((r)=>r.due.compareTo(today)<=0&&(byId(r.unit)?.steps.length??0)>r.index&&r.index>=0).toList()..sort((a,b)=>a.due.compareTo(b.due));}
   Future<void> save() async {final success=await prefs.setString('studio.learning.v1',jsonEncode({'completed':completed,'days':days.map((k,v)=>MapEntry(k,v.toList())),'reviews':reviews.map((k,v)=>MapEntry(k,v.toJson())),'conversations':conversations,'cards':cards,'drafts':drafts,'challenges':challenges,'favorites':favorites.toList(),'name':name,'level':level,'goal':goal,'started':started,'attempted':attempted,'correct':correct}));if(!success)throw StateError('Could not save progress');}
   void record(Unit u,int index,bool right,{DateTime? now}) {attempted++;if(right)correct++;final key='${u.id}:$index';final old=reviews[key];final d=now??DateTime.now();if(!right){reviews[key]=DueItem(u.id,index,0,date(d));}else if(old!=null){final stage=math.min(4,old.stage+1);reviews[key]=DueItem(u.id,index,stage,date(DateTime(d.year,d.month,d.day+[0,1,3,7,14][stage])));}}
+  // Extra practice uses only already completed lessons. It is intentionally
+  // independent of spaced-repetition scheduling and completion statistics.
+  List<DueItem> practiceQuestions({int limit=5,DateTime? now}){
+    final pool=forLevel(level).where((u)=>completed.containsKey(u.id)).expand((u)=>List.generate(u.steps.length,(i)=>DueItem(u.id,i,0,date(now??DateTime.now())))).toList();
+    if(pool.isEmpty||limit<=0)return [];
+    final today=date(now??DateTime.now());
+    final seed=('$today:$level:practice').codeUnits.fold<int>(0,(a,b)=>(a*31+b)&0x7fffffff);
+    final start=seed%pool.length;
+    return [...pool.skip(start),...pool.take(start)].take(limit).toList();
+  }
+  List<DueItem> scheduledReviews([DateTime? now]){
+    final today=date(now??DateTime.now());
+    return reviews.values.where((r)=>r.due.compareTo(today)>0&&r.index>=0&&r.index<(byId(r.unit)?.steps.length??0)).toList()..sort((a,b)=>a.due.compareTo(b.due));
+  }
   List<WordCard> wordsDue([DateTime? now]){
     final today=date(now??DateTime.now());
     return units.where((u)=>completed.containsKey(u.id)).expand((u)=>List.generate(u.words.length,(i)=>WordCard('${u.id}:$i',u.words[i][0],u.words[i][1]))).where((w)=>(cards[w.id]?['due'] as String? ?? '').compareTo(today)<=0).toList();
