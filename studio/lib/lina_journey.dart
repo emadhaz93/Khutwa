@@ -90,16 +90,16 @@ class _FirstSessionPageState extends State<FirstSessionPage>{
   late final Unit unit=l.next;
   late final Scenario scene=recommendedScenario(l);
   bool lessonVisited=false,dialogueVisited=false,gameDone=false;
-  bool get lessonDone=>lessonVisited&&l.completed.containsKey(unit.id);
-  bool get dialogueDone=>dialogueVisited&&(l.conversations[scene.id]??0)>=scene.turns.length;
+  bool get lessonDone=>lessonVisited;
+  bool get dialogueDone=>dialogueVisited;
   int get done= (lessonDone?1:0)+(dialogueDone?1:0)+(gameDone?1:0);
   Future<void> lesson()async{
-    await Navigator.push(context,MaterialPageRoute(builder:(_)=>BriefPage(l:l,unit:unit)));
-    if(mounted)setState(()=>lessonVisited=true);
+    final result=await Navigator.push<bool>(context,MaterialPageRoute(builder:(_)=>BriefPage(l:l,unit:unit)));
+    if(mounted&&result==true)setState(()=>lessonVisited=true);
   }
   Future<void> dialogue()async{
-    await Navigator.push(context,MaterialPageRoute(builder:(_)=>DialoguePage(l:l,scene:scene)));
-    if(mounted)setState(()=>dialogueVisited=true);
+    final result=await Navigator.push<bool>(context,MaterialPageRoute(builder:(_)=>DialoguePage(l:l,scene:scene)));
+    if(mounted&&result==true)setState(()=>dialogueVisited=true);
   }
   Future<void> game()async{
     final words=gameWords(l,l.level,seed:DateTime.now().millisecondsSinceEpoch,count:4);
