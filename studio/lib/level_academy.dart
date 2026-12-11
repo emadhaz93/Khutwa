@@ -13,7 +13,7 @@ class _LevelAcademyState extends State<LevelAcademy>{
     await Navigator.push(context,MaterialPageRoute(builder:(_)=>BriefPage(l:widget.l,unit:u)));
     if(mounted)setState((){});
   }
-  Future<void> activate()async{
+  Future<void> activateLevel()async{
     if(saving)return;
     final previous=widget.l.level;
     setState(()=>saving=true);
@@ -33,7 +33,7 @@ class _LevelAcademyState extends State<LevelAcademy>{
       Container(padding:const EdgeInsets.all(17),decoration:BoxDecoration(borderRadius:BorderRadius.circular(24),gradient:const LinearGradient(colors:[navy,deepTeal])),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(level,style:const TextStyle(fontFamily:'NotoSans',fontSize:32,color:Colors.white,fontWeight:FontWeight.w800)),Text(levelThemes[i],style:const TextStyle(fontSize:19,color:Colors.white,fontWeight:FontWeight.w700))])),CircleAvatar(radius:32,backgroundColor:const Color(0xffc6eee3),child:Icon(levelLandmarks[i],size:33,color:deepTeal))]),
         const SizedBox(height:12),progress(all.isEmpty?0.0:done/all.length),const SizedBox(height:7),Text('$done / ${all.length} وحدات مكتملة · ${all.fold<int>(0,(n,u)=>n+u.steps.length)} تمرينًا',style:const TextStyle(color:Colors.white,fontSize:12)),
-        const SizedBox(height:10),if(l.level==level)const Text('هذا مستواك النشط',style:TextStyle(color:Color(0xffb8f0d8),fontWeight:FontWeight.w700))else SizedBox(width:double.infinity,child:FilledButton(style:FilledButton.styleFrom(backgroundColor:Colors.white,foregroundColor:deepTeal),onPressed:saving?null:activate,child:const Text('اجعل هذا مستواي')))
+        const SizedBox(height:10),if(l.level==level)const Text('هذا مستواك النشط',style:TextStyle(color:Color(0xffb8f0d8),fontWeight:FontWeight.w700))else SizedBox(width:double.infinity,child:FilledButton(style:FilledButton.styleFrom(backgroundColor:Colors.white,foregroundColor:deepTeal),onPressed:saving?null:activateLevel,child:const Text('اجعل هذا مستواي')))
       ])),
       const SizedBox(height:13),
       if(next!=null)...[glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[caption('المحطة التالية'),heading(next.title),caption(next.goal),const SizedBox(height:10),fullButton(l.draft(next)!=null?'استكمل الدرس':'ابدأ الدرس التالي',()=>open(next),icon:Icons.play_arrow_rounded)])),const SizedBox(height:12)],
