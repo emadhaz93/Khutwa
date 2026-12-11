@@ -203,6 +203,7 @@ void main(){
     await tester.tap(find.byTooltip('حفظ العبارة'));await tester.pumpAndSettle();expect(l.favorites.length,1);
     await capture(tester,shot,'07-life-guide');expect(tester.takeException(),isNull);
     await tester.tap(find.byType(BackButton));await tester.pumpAndSettle();
+    tester.state<ScrollableState>(find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first).position.jumpTo(0);await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('تحدي اليوم'),180,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.ensureVisible(find.text('تحدي اليوم'));await tester.pumpAndSettle();await tester.tap(find.text('تحدي اليوم'));await tester.pumpAndSettle();expect(find.byType(DailyHub),findsOneWidget);
     await capture(tester,shot,'08-daily');expect(tester.takeException(),isNull);
     await tester.tap(find.byType(BackButton));await tester.pumpAndSettle();
@@ -726,5 +727,22 @@ void main(){
     expect(find.text('المزامنة غير مفعلة في هذه النسخة'),findsOneWidget);
     expect(find.byType(TextField),findsNothing);
     await capture(tester,shot,'31-learner-account');
+  });
+
+  testWidgets('German learner retains full home with independent translation preferences', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    l.started=true;l.targetLang='de';l.uiLang='ar';l.teachLang='en';l.level='B1';
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();
+    expect(find.byType(LinaCoachCard),findsOneWidget);expect(find.byType(NavigationBar),findsOneWidget);
+    await tester.tap(find.text('العودة للدروس المترجمة'));await tester.pumpAndSettle();
+    expect(find.byType(InternationalHome),findsOneWidget);
+    await tester.ensureVisible(find.text('افتح الرئيسية الكاملة'));await tester.tap(find.text('افتح الرئيسية الكاملة'));await tester.pumpAndSettle();
+    expect(find.byType(LinaCoachCard),findsOneWidget);expect(l.teachLang,'en');expect(l.level,'B1');
+    expect(l.prefs.getBool('studio.fullGerman'),isTrue);
+    await tester.pumpWidget(const SizedBox.shrink());await tester.pumpAndSettle();
+    await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();
+    expect(find.byType(LinaCoachCard),findsOneWidget);expect(tester.takeException(),isNull);
   });
 }
