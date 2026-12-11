@@ -89,7 +89,7 @@ class _DialoguePageState extends State<DialoguePage>{
       for(int i=0;i<scene.turns.length;i++)...[
         bubble(scene.role,scene.turns[i].question),const SizedBox(height:6),bubble('أنت',scene.turns[i].options[replies[i]],user:true),const SizedBox(height:6),
         if(replies[i]!=scene.turns[i].correct)panel(Text('الرد المناسب: ${scene.turns[i].options[scene.turns[i].correct]}'),color:const Color(0xffffeee4)),const SizedBox(height:12)],
-      fullButton('موقف آخر',()=>Navigator.pop(context))]));
+      fullButton('موقف آخر',()=>Navigator.pop(context,score==scene.turns.length))]));
     return Scaffold(appBar:AppBar(title:const Text('محادثة عملية')),body:ListView(padding:const EdgeInsets.all(18),children:[
       ClipRRect(borderRadius:BorderRadius.circular(20),child:Stack(children:[scene.id=='order'?Image.memory(cafeBytes,height:246,width:double.infinity,fit:BoxFit.cover):sceneArt(scene,height:246),Positioned(top:9,right:9,child:badge('${scene.level} · ${scene.role}',color:Colors.white)),Positioned(bottom:10,left:10,right:10,child:panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[Expanded(child:german(turn.question,size:16)),IconButton(onPressed:()=>speak(context,turn.question),icon:const Icon(Icons.volume_up_outlined,color:teal),tooltip:'استمع')]),if(hint)Text(turn.translation)]),padding:const EdgeInsets.all(10))) ])),
       const SizedBox(height:12),Row(children:[Expanded(child:progress((at+(chosen!=null?1:0))/scene.turns.length)),const SizedBox(width:10),caption('${at+1} / ${scene.turns.length}')]),
