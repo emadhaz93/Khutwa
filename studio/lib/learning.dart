@@ -41,10 +41,24 @@ class Learning {
       drafts.addAll((raw['drafts'] as Map? ?? {}).map((k,v)=>MapEntry(k.toString(),Map<String,dynamic>.from(v))));
       challenges.addAll(Map<String,int>.from(raw['challenges']??{}));
       favorites.addAll(List<String>.from(raw['favorites']??[]));
+      readingScores.addAll(Map<String,int>.from(raw['readingScores']??{}));
+      writingDrafts.addAll(Map<String,String>.from(raw['writingDrafts']??{}));
+      // Migrate older standalone preference keys once; the next save records
+      // both maps in the same snapshot as the rest of learning progress.
+      if(backup==null&&(!raw.containsKey('readingScores')||!raw.containsKey('writingDrafts'))){
+        for(final key in prefs.getKeys()){
+          if(!raw.containsKey('readingScores')&&key.startsWith('studio.training.read.')){
+            final v=prefs.get(key);if(v is int&&v>=0&&v<=3)readingScores[key.substring('studio.training.read.'.length)]=v;
+          }
+          if(!raw.containsKey('writingDrafts')&&key.startsWith('studio.training.write.')){
+            final v=prefs.get(key);if(v is String&&v.length<=3000)writingDrafts[key.substring('studio.training.write.'.length)]=v;
+          }
+        }
+      }
       name=raw['name'] as String? ?? '';level=levels.contains(raw['level'])?raw['level']:'A1';
       goal=(raw['goal'] is int && [1,2,3].contains(raw['goal']))?raw['goal']:1;
       started=raw['started']==true;attempted=raw['attempted'] as int? ?? 0;correct=raw['correct'] as int? ?? 0;
-    }catch(_){if(backup!=null)rethrow;completed.clear();days.clear();reviews.clear();conversations.clear();cards.clear();drafts.clear();challenges.clear();favorites.clear();}
+    }catch(_){if(backup!=null)rethrow;completed.clear();days.clear();reviews.clear();conversations.clear();cards.clear();drafts.clear();challenges.clear();favorites.clear();readingScores.clear();writingDrafts.clear();}
   }
   static const levels=['A1','A2','B1','B2','C1','C2'];
   final List<Unit> units;
@@ -57,6 +71,8 @@ class Learning {
   final drafts=<String,Map<String,dynamic>>{};
   final challenges=<String,int>{};
   final favorites=<String>{};
+  final readingScores=<String,int>{};
+  final writingDrafts=<String,String>{};
   String name='',level='A1';
   int goal=1,attempted=0,correct=0;
   bool started=false;
@@ -72,18 +88,106 @@ class Learning {
   int get today=>days[date(DateTime.now())]?.length??0;
   int get streak {var d=DateTime.now();if(!days.containsKey(date(d)))d=DateTime(d.year,d.month,d.day-1);var n=0;while((days[date(d)]?.isNotEmpty??false)&&n<3650){n++;d=DateTime(d.year,d.month,d.day-1);}return n;}
   List<DueItem> due([DateTime? now]) {final today=date(now??DateTime.now());return reviews.values.where((r)=>r.due.compareTo(today)<=0&&(byId(r.unit)?.steps.length??0)>r.index&&r.index>=0).toList()..sort((a,b)=>a.due.compareTo(b.due));}
-  Map<String,dynamic> snapshot()=>{'completed':completed,'days':days.map((k,v)=>MapEntry(k,v.toList())),'reviews':reviews.map((k,v)=>MapEntry(k,v.toJson())),'conversations':conversations,'cards':cards,'drafts':drafts,'challenges':challenges,'favorites':favorites.toList(),'name':name,'level':level,'goal':goal,'started':started,'attempted':attempted,'correct':correct};
+  Map<String,dynamic> snapshot()=>{'completed':completed,'days':days.map((k,v)=>MapEntry(k,v.toList())),'reviews':reviews.map((k,v)=>MapEntry(k,v.toJson())),'conversations':conversations,'cards':cards,'drafts':drafts,'challenges':challenges,'favorites':favorites.toList(),'readingScores':readingScores,'writingDrafts':writingDrafts,'name':name,'level':level,'goal':goal,'started':started,'attempted':attempted,'correct':correct};
   Future<void> save() async {final success=await prefs.setString('studio.learning.v1',jsonEncode(snapshot()));if(!success)throw StateError('Could not save progress');}
-  String exportProgress()=>jsonEncode({'format':'khutwa-progress','version':1,'data':snapshot()});
+  Future<void> saveReading(String id,int score)async{
+    final old=readingScores[id];readingScores[id]=math.max(old??0,score);
+    try{await save();}catch(_){if(old==null){readingScores.remove(id);}else{readingScores[id]=old;}rethrow;}
+  }
+  Future<void> saveWriting(String id,String text)async{
+    final old=writingDrafts[id];writingDrafts[id]=text;
+    try{await save();}catch(_){if(old==null){writingDrafts.remove(id);}else{writingDrafts[id]=old;}rethrow;}
+  }
+  String exportProgress()=>jsonEncode({'format':'khutwa-progress','version':2,'data':snapshot()});
   Learning inspectProgress(String code){
     if(code.length>2000000)throw const FormatException('Backup too large');
     final root=jsonDecode(code);
-    if(root is! Map||root['format']!='khutwa-progress'||root['version']!=1||root['data'] is! Map)throw const FormatException('Unknown backup');
+    if(root is! Map||root['format']!='khutwa-progress'||![1,2].contains(root['version'])||root['data'] is! Map)throw const FormatException('Unknown backup');
     final raw=Map<String,dynamic>.from(root['data']);
     if(!levels.contains(raw['level'])||![1,2,3].contains(raw['goal'])||raw['name'] is! String||raw['started'] is! bool)throw const FormatException('Profile');
     for(final k in ['completed','days','reviews','conversations','cards','drafts','challenges']){if(raw[k] is! Map)throw const FormatException('Missing data');}
     if(raw['favorites'] is! List||raw['attempted'] is! int||raw['correct'] is! int)throw const FormatException('Missing data');
+    if(root['version']==2&&(raw['readingScores'] is! Map||raw['writingDrafts'] is! Map))throw const FormatException('Skills');
+    // Old backup codes never included these fields; preserve local skills.
+    if(root['version']==1){raw['readingScores']=Map<String,int>.of(readingScores);raw['writingDrafts']=Map<String,String>.of(writingDrafts);}
     final candidate=Learning(units,prefs,backup:raw);
+    final idPattern=RegExp(r'^[a-z0-9-]{1,80}
+    bool validDate(String s)=>RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(s)&&DateTime.tryParse(s)!=null;
+    if(candidate.attempted<0||candidate.correct<0||candidate.correct>candidate.attempted||candidate.name.length>200)throw const FormatException('Stats');
+    for(final e in candidate.completed.entries){final u=byId(e.key);if(u==null||e.value<u.threshold||e.value>u.steps.length)throw const FormatException('Lesson');}
+    for(final e in candidate.days.entries){if(!validDate(e.key)||e.value.any((id)=>!candidate.completed.containsKey(id)))throw const FormatException('Days');}
+    for(final e in candidate.reviews.entries){final r=e.value,u=byId(r.unit);if(e.key!=r.key||u==null||r.index<0||r.index>=u.steps.length||r.stage<0||r.stage>4||!validDate(r.due))throw const FormatException('Review');}
+    for(final e in candidate.cards.entries){final d=e.value['due'],stage=e.value['stage'];if(d is! String||!validDate(d)||stage is! int||stage<0||stage>4)throw const FormatException('Card');}
+    for(final id in candidate.drafts.keys){final u=byId(id);if(u==null||candidate.draft(u)==null)throw const FormatException('Draft');}
+    if(candidate.challenges.values.any((v)=>v<0||v>5)||candidate.conversations.values.any((v)=>v<0||v>100))throw const FormatException('Score');
+    return candidate;
+  }
+  Future<void> restoreProgress(String code)async{
+    final c=inspectProgress(code);
+    // Store the full replacement before changing the active in-memory state.
+    await c.save();
+    completed..clear()..addAll(c.completed);days..clear()..addAll(c.days);reviews..clear()..addAll(c.reviews);
+    conversations..clear()..addAll(c.conversations);cards..clear()..addAll(c.cards);drafts..clear()..addAll(c.drafts);
+    challenges..clear()..addAll(c.challenges);favorites..clear()..addAll(c.favorites);
+    readingScores..clear()..addAll(c.readingScores);writingDrafts..clear()..addAll(c.writingDrafts);
+    name=c.name;level=c.level;goal=c.goal;started=c.started;attempted=c.attempted;correct=c.correct;
+  }
+  void record(Unit u,int index,bool right,{DateTime? now}) {attempted++;if(right)correct++;final key='${u.id}:$index';final old=reviews[key];final d=now??DateTime.now();if(!right){reviews[key]=DueItem(u.id,index,0,date(d));}else if(old!=null){final stage=math.min(4,old.stage+1);reviews[key]=DueItem(u.id,index,stage,date(DateTime(d.year,d.month,d.day+[0,1,3,7,14][stage])));}}
+  // Extra practice uses only already completed lessons. It is intentionally
+  // independent of spaced-repetition scheduling and completion statistics.
+  List<DueItem> practiceQuestions({int limit=5,DateTime? now}){
+    final pool=forLevel(level).where((u)=>completed.containsKey(u.id)).expand((u)=>List.generate(u.steps.length,(i)=>DueItem(u.id,i,0,date(now??DateTime.now())))).toList();
+    if(pool.isEmpty||limit<=0)return [];
+    final today=date(now??DateTime.now());
+    final seed=('$today:$level:practice').codeUnits.fold<int>(0,(a,b)=>(a*31+b)&0x7fffffff);
+    final start=seed%pool.length;
+    return [...pool.skip(start),...pool.take(start)].take(limit).toList();
+  }
+  List<DueItem> scheduledReviews([DateTime? now]){
+    final today=date(now??DateTime.now());
+    return reviews.values.where((r)=>r.due.compareTo(today)>0&&r.index>=0&&r.index<(byId(r.unit)?.steps.length??0)).toList()..sort((a,b)=>a.due.compareTo(b.due));
+  }
+  List<WordCard> wordsDue([DateTime? now]){
+    final today=date(now??DateTime.now());
+    return units.where((u)=>completed.containsKey(u.id)).expand((u)=>List.generate(u.words.length,(i)=>WordCard('${u.id}:$i',u.words[i][0],u.words[i][1]))).where((w)=>(cards[w.id]?['due'] as String? ?? '').compareTo(today)<=0).toList();
+  }
+  void rate(WordCard word,bool known,{DateTime? now}){
+    final stage=known?math.min(4,(cards[word.id]?['stage'] as int? ?? 0)+1):0;
+    final d=now??DateTime.now();
+    cards[word.id]={'stage':stage,'due':date(DateTime(d.year,d.month,d.day+[0,1,3,7,14][stage]))};
+  }
+  void finishConversation(String id,int score){conversations[id]=math.max(conversations[id]??0,score);}
+  Map<String,dynamic>? draft(Unit u){
+    final d=drafts[u.id];if(d==null)return null;
+    final at=d['at'],score=d['score'],checked=d['checked'];
+    if(at is! int||at<0||at>=u.steps.length||score is! int||checked is! bool||score<0||score>at+(checked?1:0))return null;
+    final j=d['journal'];if(j is! List||j.length!=at+(checked?1:0))return null;
+    if(j.any((v)=>v is! Map||['answer','expected','why','right'].any((k)=>v[k] is! String)))return null;
+    if(j.where((v)=>v['right']=='yes').length!=score)return null;
+    return d;
+  }
+  String challengeKey([DateTime? now])=>'${date(now??DateTime.now())}:$level';
+  List<DueItem> dailyChallenge([DateTime? now]){
+    final d=date(now??DateTime.now());
+    final pool=forLevel(level).expand((u)=>List.generate(u.steps.length,(i)=>DueItem(u.id,i,0,d))).toList();
+    if(pool.isEmpty)return [];
+    final seed=('$d:$level').codeUnits.fold<int>(0,(a,b)=>(a*31+b)&0x7fffffff);
+    final start=seed%pool.length;
+    final rotated=[...pool.skip(start),...pool.take(start)];
+    final prioritized=due(now).where((r)=>byId(r.unit)?.level==level);
+    final seen=<String>{};
+    return [...prioritized,...rotated.where((r)=>completed.containsKey(r.unit)),...rotated].where((r)=>seen.add(r.key)).take(5).toList();
+  }
+  bool finishChallenge(String key,int score){
+    if(challenges.containsKey(key)||score<0||score>5)return false;
+    challenges[key]=score;return true;
+  }
+  bool finish(Unit u,int score,{DateTime? now}){if(score<u.threshold)return false;completed[u.id]=math.max(completed[u.id]??0,score);(days[date(now??DateTime.now())]??=<String>{}).add(u.id);return true;}
+}
+
+class WordCard {const WordCard(this.id,this.german,this.arabic);final String id,german,arabic;}
+);
+    if(candidate.readingScores.entries.any((e)=>!idPattern.hasMatch(e.key)||e.value<0||e.value>3)||candidate.writingDrafts.entries.any((e)=>!idPattern.hasMatch(e.key)||e.value.length>3000))throw const FormatException('Skills');
     bool validDate(String s)=>RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(s)&&DateTime.tryParse(s)!=null;
     if(candidate.attempted<0||candidate.correct<0||candidate.correct>candidate.attempted||candidate.name.length>200)throw const FormatException('Stats');
     for(final e in candidate.completed.entries){final u=byId(e.key);if(u==null||e.value<u.threshold||e.value>u.steps.length)throw const FormatException('Lesson');}
