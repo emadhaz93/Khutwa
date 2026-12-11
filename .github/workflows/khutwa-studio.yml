@@ -42,11 +42,12 @@ jobs:
       - name: Prepare licensed offline Arabic typeface
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y fonts-noto-core python3-pil
+          sudo apt-get install -y fonts-noto-core python3-pil ffmpeg
           mkdir -p studio/assets/fonts
           for family in NotoSansArabic NotoSans; do for weight in Regular Bold; do font=$(find /usr/share/fonts -name "$family-$weight.ttf" -print -quit); test -n "$font"; cp "$font" studio/assets/fonts/; done; done
           icon=$(find "$FLUTTER_ROOT/bin/cache/artifacts" -name MaterialIcons-Regular.otf -print -quit); test -n "$icon"; cp "$icon" studio/assets/fonts/
           cp /usr/share/doc/fonts-noto-core/copyright studio/assets/font-license.txt
+          python3 studio/welcome_film.py
       - name: Generate separate native Android host
         env:
           HAS_STABLE_SIGNING: ${{ secrets.KHUTWA_PREVIEW_KEYSTORE_B64 != '' }}
@@ -68,17 +69,18 @@ jobs:
           assert old in g, 'Unexpected application ID'
           gradle.write_text(g.replace(old,'applicationId = "'+package+'"'))
           p=Path('build/studio/android/app/src/main/AndroidManifest.xml')
-          s=p.read_text().replace('android:label="studio"','android:label="خطوة 0.14"')
+          s=p.read_text().replace('android:label="studio"','android:label="خطوة 0.15"')
           s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>')
           s=s.replace('<application','<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.INTERNET" />\n    <application',1)
           s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.speech.RecognitionService" /></intent>',1)
           p.write_text(s)
-          import base64,re
-          from PIL import Image
-          import io
-          art=Path('studio/lib/reference_art.dart').read_text()
-          raw=base64.b64decode(re.search(r"const referenceLogo='([^']+)'",art).group(1))
-          img=Image.open(io.BytesIO(raw)).convert('RGB')
+          from PIL import Image, ImageDraw
+          img=Image.new('RGB',(512,512),(20,31,53))
+          draw=ImageDraw.Draw(img)
+          for i,c in enumerate([(104,129,165),(178,170,255),(214,249,105)]):
+              x=89+i*110
+              y=294-i*76
+              draw.rounded_rectangle((x,y,x+100,y+88),radius=22,fill=c)
           for density,size in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhdpi',192)]:
               dst=Path('build/studio/android/app/src/main/res/mipmap-'+density+'/ic_launcher.png')
               img.resize((size,size),Image.Resampling.LANCZOS).save(dst)
@@ -94,7 +96,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.14-Coexist-Screens
+          name: Khutwa-Studio-0.15-Coexist-Screens
           path: build/studio/evidence/*.png
           if-no-files-found: warn
       - name: Build optimized native Flutter Android preview
@@ -135,9 +137,9 @@ jobs:
           "$aapt" dump badging build/studio/build/app/outputs/flutter-apk/app-release.apk > /tmp/khutwa-badging.txt
           grep -F "package: name='$KHUTWA_PACKAGE'" /tmp/khutwa-badging.txt
           mkdir -p output
-          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-Studio-0.14-Coexist.apk
+          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-Studio-0.15-Coexist.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.14-Coexist-Preview
-          path: output/Khutwa-Studio-0.14-Coexist.apk
+          name: Khutwa-Studio-0.15-Coexist-Preview
+          path: output/Khutwa-Studio-0.15-Coexist.apk
           if-no-files-found: error
