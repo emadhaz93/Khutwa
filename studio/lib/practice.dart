@@ -51,7 +51,8 @@ const scenarios=<Scenario>[
     Turn('Guten Tag, was kann ich für Sie tun?','نهارك سعيد، كيف يمكنني مساعدتك؟',['Ich möchte einen Termin vereinbaren.','Ich hätte gern einen Tee.'],0,'einen Termin vereinbaren = يحجز موعدًا.'),
     Turn('Passt Ihnen Dienstag um zehn Uhr?','هل يناسبك الثلاثاء الساعة العاشرة؟',['Die Jacke ist zu groß.','Ja, das passt mir gut.'],1,'Das passt mir gut = هذا يناسبني.'),
     Turn('Bringen Sie bitte Ihren Ausweis mit.','أحضر هويتك من فضلك.',['In Ordnung, vielen Dank.','Ich esse kein Fleisch.'],0,'mitbringen = يحضر معه.')
-  ])
+  ]),
+  ...extraScenarios
 ];
 
 Widget sceneArt(Scenario s,{double height=100})=>ClipRRect(
