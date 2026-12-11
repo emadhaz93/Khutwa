@@ -92,7 +92,7 @@ class _FirstSessionPageState extends State<FirstSessionPage>{
   bool lessonVisited=false,dialogueVisited=false,gameDone=false;
   bool get lessonDone=>lessonVisited;
   bool get dialogueDone=>dialogueVisited;
-  int get done= (lessonDone?1:0)+(dialogueDone?1:0)+(gameDone?1:0);
+  int get done=> (lessonDone?1:0)+(dialogueDone?1:0)+(gameDone?1:0);
   Future<void> lesson()async{
     final result=await Navigator.push<bool>(context,MaterialPageRoute(builder:(_)=>BriefPage(l:l,unit:unit)));
     if(mounted&&result==true)setState(()=>lessonVisited=true);
