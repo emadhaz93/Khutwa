@@ -148,7 +148,7 @@ void main(){
     expect(find.text('رحلتك جاهزة'),findsOneWidget);
     await capture(tester,shot,'01g-confirmation');
     await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
-    expect(find.text('أهلًا أحمد'),findsOneWidget);expect(find.byType(RingProgress),findsOneWidget);await capture(tester,shot,'02-home');
+    expect(find.text('أهلًا أحمد'),findsOneWidget);expect(find.byType(LinaCoachCard),findsOneWidget);await capture(tester,shot,'02-home');
     await tester.tap(find.text('المسار'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     expect(find.byType(LevelWorld),findsOneWidget);await capture(tester,shot,'03-path');
     await tester.tap(find.descendant(of:find.byType(LevelWorld),matching:find.text('B1')));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
@@ -202,7 +202,7 @@ void main(){
     await tester.tap(find.byTooltip('حفظ العبارة'));await tester.pumpAndSettle();expect(l.favorites.length,1);
     await capture(tester,shot,'07-life-guide');expect(tester.takeException(),isNull);
     await tester.tap(find.byType(BackButton));await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('تحدي اليوم'));await tester.tap(find.text('تحدي اليوم'));await tester.pumpAndSettle();expect(find.byType(DailyHub),findsOneWidget);
+    await tester.scrollUntilVisible(find.text('تحدي اليوم'),180,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.tap(find.text('تحدي اليوم'));await tester.pumpAndSettle();expect(find.byType(DailyHub),findsOneWidget);
     await capture(tester,shot,'08-daily');expect(tester.takeException(),isNull);
     await tester.tap(find.byType(BackButton));await tester.pumpAndSettle();
     await tester.tap(find.text('المحادثة'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
@@ -550,5 +550,38 @@ void main(){
     await tester.tap(find.text('Start my journey'));await tester.pumpAndSettle();
     expect(l.uiLang,'en');expect(l.teachLang,'fr');expect(l.targetLang,'fr');expect(l.level,'B2');
     expect(find.text('Learn French'),findsOneWidget);expect(tester.takeException(),isNull);
+  });
+
+  test('coach recommends a goal-specific dialogue at the actual level and XP is mastery-based',()async{
+    final l=await Learning.load();l.level='B2';l.purpose='work';
+    expect(recommendedScenario(l).id,'meeting');expect(learningXp(l),0);
+    l.finishConversation('meeting',3);expect(learningXp(l),0);
+    l.finishConversation('meeting',4);expect(learningXp(l),20);
+    l.finishConversation('meeting',4);expect(learningXp(l),20);
+    final u=l.next;l.finish(u,u.threshold);expect(learningXp(l),50);
+    await l.save();expect(learningXp(await Learning.load()),50);
+  });
+  testWidgets('Lina opens a real personalized session and abandoned activity is not counted', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;l.started=true;l.level='B2';l.purpose='work';
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey();
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));await tester.pumpAndSettle();
+    expect(find.byType(LinaCoachCard),findsOneWidget);
+    await tester.tap(find.byType(LinaCoachCard));await tester.pumpAndSettle();
+    expect(find.byType(FirstSessionPage),findsOneWidget);
+    expect(find.text('اقتراح في اجتماع عمل'),findsOneWidget);
+    expect(find.text('0 / 3 مهام متقنة في هذه الجلسة'),findsOneWidget);
+    await capture(tester,shot,'22-lina-session');
+    await tester.tap(find.text('تعلّم'));await tester.pumpAndSettle();
+    expect(find.byType(BriefPage),findsOneWidget);
+    await tester.tap(find.byType(BackButton));await tester.pumpAndSettle();
+    expect(find.text('0 / 3 مهام متقنة في هذه الجلسة'),findsOneWidget);
+    await tester.ensureVisible(find.text('تحدّي الكلمات'));await tester.tap(find.text('تحدّي الكلمات'));await tester.pumpAndSettle();
+    expect(find.byType(WordMatchGame),findsOneWidget);
+    final words=tester.widget<WordMatchGame>(find.byType(WordMatchGame)).words;
+    for(final w in words){await tester.ensureVisible(find.text(w.de));await tester.tap(find.text(w.de));await tester.pumpAndSettle();await tester.ensureVisible(find.text(w.ar));await tester.tap(find.text(w.ar));await tester.pumpAndSettle();}
+    await tester.ensureVisible(find.text('أكمل المغامرة'));await tester.tap(find.text('أكمل المغامرة'));await tester.pumpAndSettle();
+    expect(find.text('1 / 3 مهام متقنة في هذه الجلسة'),findsOneWidget);expect(tester.takeException(),isNull);
   });
 }
