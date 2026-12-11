@@ -87,7 +87,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.9-Coexist-Screens
+          name: Khutwa-Studio-0.10-Coexist-Screens
           path: build/studio/evidence/*.png
           if-no-files-found: warn
       - name: Build optimized native Flutter Android preview
@@ -128,9 +128,9 @@ jobs:
           "$aapt" dump badging build/studio/build/app/outputs/flutter-apk/app-release.apk > /tmp/khutwa-badging.txt
           grep -F "package: name='app.khutwa.studio.preview'" /tmp/khutwa-badging.txt
           mkdir -p output
-          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-Studio-0.9-Coexist.apk
+          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-Studio-0.10-Coexist.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.9-Coexist-Preview
-          path: output/Khutwa-Studio-0.9-Coexist.apk
+          name: Khutwa-Studio-0.10-Coexist-Preview
+          path: output/Khutwa-Studio-0.10-Coexist.apk
           if-no-files-found: error
