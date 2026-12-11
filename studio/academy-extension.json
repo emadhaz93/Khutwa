@@ -1,0 +1,3998 @@
+[
+  {
+    "id": "studio-grammar-extra-a1-present",
+    "level": "A1",
+    "kind": "lesson",
+    "title": "تصريف الأفعال المنتظمة",
+    "subtitle": "Präsens",
+    "goal": "استعمل المضارع في الحياة اليومية",
+    "grammar": "احذف en من مصدر الفعل المنتظم وأضف النهايات e, st, t, en, t, en بحسب الضمير. مع arbeiten تضاف e قبل بعض النهايات لتسهيل النطق: du arbeitest, er arbeitet. الفعل المصرف يحتل الموقع الثاني في الجملة الخبرية.",
+    "words": [
+      [
+        "lernen",
+        "يتعلم"
+      ],
+      [
+        "arbeiten",
+        "يعمل"
+      ],
+      [
+        "wohnen",
+        "يسكن"
+      ],
+      [
+        "spielen",
+        "يلعب"
+      ]
+    ],
+    "pairs": [
+      [
+        "Ich lerne Deutsch.",
+        "أتعلم الألمانية."
+      ],
+      [
+        "Du arbeitest heute.",
+        "أنت تعمل اليوم."
+      ],
+      [
+        "Er wohnt in Bonn.",
+        "هو يسكن في بون."
+      ],
+      [
+        "Wir spielen Fußball.",
+        "نلعب كرة القدم."
+      ]
+    ],
+    "art": "A1-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ich ___ Deutsch.",
+        "answer": "lerne",
+        "opts": [
+          "lerne",
+          "lernst",
+          "lernen"
+        ],
+        "why": "احذف en من مصدر الفعل المنتظم وأضف النهايات e, st, t, en, t, en بحسب الضمير. مع arbeiten تضاف e قبل بعض النهايات لتسهيل النطق: du arbeitest, er arbeitet. الفعل المصرف يحتل الموقع الثاني في الجملة الخبرية."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Du ___ heute.",
+        "answer": "arbeitest",
+        "opts": [
+          "arbeiten",
+          "arbeitet",
+          "arbeitest"
+        ],
+        "why": "احذف en من مصدر الفعل المنتظم وأضف النهايات e, st, t, en, t, en بحسب الضمير. مع arbeiten تضاف e قبل بعض النهايات لتسهيل النطق: du arbeitest, er arbeitet. الفعل المصرف يحتل الموقع الثاني في الجملة الخبرية."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Er ___ in Bonn.",
+        "answer": "wohnt",
+        "opts": [
+          "wohnst",
+          "wohnt",
+          "wohne"
+        ],
+        "why": "احذف en من مصدر الفعل المنتظم وأضف النهايات e, st, t, en, t, en بحسب الضمير. مع arbeiten تضاف e قبل بعض النهايات لتسهيل النطق: du arbeitest, er arbeitet. الفعل المصرف يحتل الموقع الثاني في الجملة الخبرية."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Ich lerne Deutsch.",
+        "answer": "أتعلم الألمانية.",
+        "opts": [
+          "هو يسكن في بون.",
+          "أتعلم الألمانية.",
+          "نلعب كرة القدم."
+        ],
+        "why": "Ich lerne Deutsch. — أتعلم الألمانية."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Du arbeitest heute.",
+        "answer": "أنت تعمل اليوم.",
+        "opts": [
+          "نلعب كرة القدم.",
+          "هو يسكن في بون.",
+          "أنت تعمل اليوم."
+        ],
+        "why": "Du arbeitest heute. — أنت تعمل اليوم."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: هو يسكن في بون.",
+        "answer": "Er wohnt in Bonn.",
+        "opts": [],
+        "why": "Er wohnt in Bonn. — هو يسكن في بون."
+      }
+    ]
+  },
+  {
+    "id": "studio-grammar-extra-a1-negation",
+    "level": "A1",
+    "kind": "lesson",
+    "title": "النفي بـ nicht وkein",
+    "subtitle": "Negation",
+    "goal": "انفِ الاسم أو الفعل بطريقة صحيحة",
+    "grammar": "kein ينفي الاسم الذي يأتي عادة مع أداة نكرة أو دون أداة: Ich habe kein Auto. أما nicht فينفي الصفة أو الفعل أو جزءًا محددًا: Das ist nicht teuer. تتغير نهاية kein بحسب الجنس والحالة الإعرابية؛ مع المذكر في Akkusativ تصبح keinen.",
+    "words": [
+      [
+        "kein Auto",
+        "لا سيارة"
+      ],
+      [
+        "nicht teuer",
+        "ليس غاليًا"
+      ],
+      [
+        "keine Zeit",
+        "لا وقت"
+      ],
+      [
+        "keinen Hund",
+        "لا كلب"
+      ]
+    ],
+    "pairs": [
+      [
+        "Ich habe kein Auto.",
+        "ليس لدي سيارة."
+      ],
+      [
+        "Das ist nicht teuer.",
+        "هذا ليس غاليًا."
+      ],
+      [
+        "Wir haben keine Zeit.",
+        "ليس لدينا وقت."
+      ],
+      [
+        "Er hat keinen Hund.",
+        "ليس لديه كلب."
+      ]
+    ],
+    "art": "A1-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ich habe ___ Auto.",
+        "answer": "kein",
+        "opts": [
+          "nicht",
+          "keinen",
+          "kein"
+        ],
+        "why": "kein ينفي الاسم الذي يأتي عادة مع أداة نكرة أو دون أداة: Ich habe kein Auto. أما nicht فينفي الصفة أو الفعل أو جزءًا محددًا: Das ist nicht teuer. تتغير نهاية kein بحسب الجنس والحالة الإعرابية؛ مع المذكر في Akkusativ تصبح keinen."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Das ist ___ teuer.",
+        "answer": "nicht",
+        "opts": [
+          "keine",
+          "nicht",
+          "kein"
+        ],
+        "why": "kein ينفي الاسم الذي يأتي عادة مع أداة نكرة أو دون أداة: Ich habe kein Auto. أما nicht فينفي الصفة أو الفعل أو جزءًا محددًا: Das ist nicht teuer. تتغير نهاية kein بحسب الجنس والحالة الإعرابية؛ مع المذكر في Akkusativ تصبح keinen."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Er hat ___ Hund.",
+        "answer": "keinen",
+        "opts": [
+          "keinen",
+          "kein",
+          "nicht"
+        ],
+        "why": "kein ينفي الاسم الذي يأتي عادة مع أداة نكرة أو دون أداة: Ich habe kein Auto. أما nicht فينفي الصفة أو الفعل أو جزءًا محددًا: Das ist nicht teuer. تتغير نهاية kein بحسب الجنس والحالة الإعرابية؛ مع المذكر في Akkusativ تصبح keinen."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Ich habe kein Auto.",
+        "answer": "ليس لدي سيارة.",
+        "opts": [
+          "ليس لدينا وقت.",
+          "ليس لدي سيارة.",
+          "ليس لديه كلب."
+        ],
+        "why": "Ich habe kein Auto. — ليس لدي سيارة."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Das ist nicht teuer.",
+        "answer": "هذا ليس غاليًا.",
+        "opts": [
+          "ليس لديه كلب.",
+          "ليس لدينا وقت.",
+          "هذا ليس غاليًا."
+        ],
+        "why": "Das ist nicht teuer. — هذا ليس غاليًا."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: ليس لدينا وقت.",
+        "answer": "Wir haben keine Zeit.",
+        "opts": [],
+        "why": "Wir haben keine Zeit. — ليس لدينا وقت."
+      }
+    ]
+  },
+  {
+    "id": "studio-grammar-extra-a1-accusative",
+    "level": "A1",
+    "kind": "lesson",
+    "title": "المفعول به المباشر",
+    "subtitle": "Akkusativ",
+    "goal": "اطلب شيئًا وصف ما تملك",
+    "grammar": "المفعول به المباشر يأخذ حالة Akkusativ. تتغير أداة التعريف للمذكر من der إلى den وأداة النكرة من ein إلى einen. تبقى die وdas وeine كما هي في المؤنث والمحايد. تعلّم جنس الاسم مع الكلمة حتى تختار الأداة الصحيحة.",
+    "words": [
+      [
+        "der Apfel",
+        "التفاحة"
+      ],
+      [
+        "die Tasche",
+        "الحقيبة"
+      ],
+      [
+        "das Buch",
+        "الكتاب"
+      ],
+      [
+        "brauchen",
+        "يحتاج"
+      ]
+    ],
+    "pairs": [
+      [
+        "Ich esse einen Apfel.",
+        "آكل تفاحة."
+      ],
+      [
+        "Sie kauft die Tasche.",
+        "هي تشتري الحقيبة."
+      ],
+      [
+        "Wir brauchen das Buch.",
+        "نحتاج الكتاب."
+      ],
+      [
+        "Er sieht den Mann.",
+        "هو يرى الرجل."
+      ]
+    ],
+    "art": "A1-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ich esse ___ Apfel.",
+        "answer": "einen",
+        "opts": [
+          "eine",
+          "einen",
+          "ein"
+        ],
+        "why": "المفعول به المباشر يأخذ حالة Akkusativ. تتغير أداة التعريف للمذكر من der إلى den وأداة النكرة من ein إلى einen. تبقى die وdas وeine كما هي في المؤنث والمحايد. تعلّم جنس الاسم مع الكلمة حتى تختار الأداة الصحيحة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Sie kauft ___ Tasche.",
+        "answer": "die",
+        "opts": [
+          "die",
+          "den",
+          "das"
+        ],
+        "why": "المفعول به المباشر يأخذ حالة Akkusativ. تتغير أداة التعريف للمذكر من der إلى den وأداة النكرة من ein إلى einen. تبقى die وdas وeine كما هي في المؤنث والمحايد. تعلّم جنس الاسم مع الكلمة حتى تختار الأداة الصحيحة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Er sieht ___ Mann.",
+        "answer": "den",
+        "opts": [
+          "der",
+          "das",
+          "den"
+        ],
+        "why": "المفعول به المباشر يأخذ حالة Akkusativ. تتغير أداة التعريف للمذكر من der إلى den وأداة النكرة من ein إلى einen. تبقى die وdas وeine كما هي في المؤنث والمحايد. تعلّم جنس الاسم مع الكلمة حتى تختار الأداة الصحيحة."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Ich esse einen Apfel.",
+        "answer": "آكل تفاحة.",
+        "opts": [
+          "نحتاج الكتاب.",
+          "آكل تفاحة.",
+          "هو يرى الرجل."
+        ],
+        "why": "Ich esse einen Apfel. — آكل تفاحة."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Sie kauft die Tasche.",
+        "answer": "هي تشتري الحقيبة.",
+        "opts": [
+          "هو يرى الرجل.",
+          "نحتاج الكتاب.",
+          "هي تشتري الحقيبة."
+        ],
+        "why": "Sie kauft die Tasche. — هي تشتري الحقيبة."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: نحتاج الكتاب.",
+        "answer": "Wir brauchen das Buch.",
+        "opts": [],
+        "why": "Wir brauchen das Buch. — نحتاج الكتاب."
+      }
+    ]
+  },
+  {
+    "id": "studio-course-extra-a1-clock",
+    "level": "A1",
+    "kind": "lesson",
+    "title": "الوقت والمواعيد",
+    "subtitle": "Uhrzeit und Termine",
+    "goal": "حدّد الساعة وموعد اللقاء",
+    "grammar": "نسأل Wie spät ist es? عن الوقت وUm wie viel Uhr? عن وقت الموعد. تستخدم um قبل الساعة، وam قبل أيام الأسبوع. يمكن التعبير رسميًا بـ acht Uhr dreißig أو يوميًا بـ halb neun، أي الثامنة والنصف وليس التاسعة والنصف.",
+    "words": [
+      [
+        "die Uhr",
+        "الساعة"
+      ],
+      [
+        "der Termin",
+        "الموعد"
+      ],
+      [
+        "halb neun",
+        "الثامنة والنصف"
+      ],
+      [
+        "am Montag",
+        "يوم الاثنين"
+      ]
+    ],
+    "pairs": [
+      [
+        "Es ist acht Uhr.",
+        "الساعة الثامنة."
+      ],
+      [
+        "Der Kurs beginnt um neun Uhr.",
+        "تبدأ الدورة في التاسعة."
+      ],
+      [
+        "Wir treffen uns am Montag.",
+        "نلتقي يوم الاثنين."
+      ],
+      [
+        "Es ist halb neun.",
+        "الساعة الثامنة والنصف."
+      ]
+    ],
+    "art": "A1-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Der Kurs beginnt ___ neun Uhr.",
+        "answer": "um",
+        "opts": [
+          "um",
+          "am",
+          "im"
+        ],
+        "why": "نسأل Wie spät ist es? عن الوقت وUm wie viel Uhr? عن وقت الموعد. تستخدم um قبل الساعة، وam قبل أيام الأسبوع. يمكن التعبير رسميًا بـ acht Uhr dreißig أو يوميًا بـ halb neun، أي الثامنة والنصف وليس التاسعة والنصف."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Wir treffen uns ___ Montag.",
+        "answer": "am",
+        "opts": [
+          "um",
+          "in",
+          "am"
+        ],
+        "why": "نسأل Wie spät ist es? عن الوقت وUm wie viel Uhr? عن وقت الموعد. تستخدم um قبل الساعة، وam قبل أيام الأسبوع. يمكن التعبير رسميًا بـ acht Uhr dreißig أو يوميًا بـ halb neun، أي الثامنة والنصف وليس التاسعة والنصف."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Halb neun bedeutet ___.",
+        "answer": "8:30",
+        "opts": [
+          "9:00",
+          "8:30",
+          "9:30"
+        ],
+        "why": "نسأل Wie spät ist es? عن الوقت وUm wie viel Uhr? عن وقت الموعد. تستخدم um قبل الساعة، وam قبل أيام الأسبوع. يمكن التعبير رسميًا بـ acht Uhr dreißig أو يوميًا بـ halb neun، أي الثامنة والنصف وليس التاسعة والنصف."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Es ist acht Uhr.",
+        "answer": "الساعة الثامنة.",
+        "opts": [
+          "نلتقي يوم الاثنين.",
+          "الساعة الثامنة.",
+          "الساعة الثامنة والنصف."
+        ],
+        "why": "Es ist acht Uhr. — الساعة الثامنة."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Der Kurs beginnt um neun Uhr.",
+        "answer": "تبدأ الدورة في التاسعة.",
+        "opts": [
+          "الساعة الثامنة والنصف.",
+          "نلتقي يوم الاثنين.",
+          "تبدأ الدورة في التاسعة."
+        ],
+        "why": "Der Kurs beginnt um neun Uhr. — تبدأ الدورة في التاسعة."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: نلتقي يوم الاثنين.",
+        "answer": "Wir treffen uns am Montag.",
+        "opts": [],
+        "why": "Wir treffen uns am Montag. — نلتقي يوم الاثنين."
+      }
+    ]
+  },
+  {
+    "id": "studio-course-extra-a1-shopping",
+    "level": "A1",
+    "kind": "lesson",
+    "title": "التسوق والأسعار",
+    "subtitle": "Einkaufen",
+    "goal": "اسأل عن السعر والكمية",
+    "grammar": "في المتجر استخدم Was kostet ...? للمفرد وWas kosten ...? للجمع. Ich möchte عبارة طلب مهذب. مع الكمية استخدم ein Kilo أو zwei Liter. في السؤال عن البطاقة قل Kann ich mit Karte bezahlen? وتعلم أسماء الأشياء مع أدواتها.",
+    "words": [
+      [
+        "der Preis",
+        "السعر"
+      ],
+      [
+        "ein Kilo",
+        "كيلوغرام واحد"
+      ],
+      [
+        "die Karte",
+        "البطاقة"
+      ],
+      [
+        "bezahlen",
+        "يدفع"
+      ]
+    ],
+    "pairs": [
+      [
+        "Was kostet das Brot?",
+        "كم سعر الخبز؟"
+      ],
+      [
+        "Ich möchte ein Kilo Äpfel.",
+        "أريد كيلوغرامًا من التفاح."
+      ],
+      [
+        "Kann ich mit Karte bezahlen?",
+        "هل يمكنني الدفع بالبطاقة؟"
+      ],
+      [
+        "Was kosten die Schuhe?",
+        "كم سعر الحذاء؟"
+      ]
+    ],
+    "art": "A1-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Was ___ das Brot?",
+        "answer": "kostet",
+        "opts": [
+          "kosten",
+          "koste",
+          "kostet"
+        ],
+        "why": "في المتجر استخدم Was kostet ...? للمفرد وWas kosten ...? للجمع. Ich möchte عبارة طلب مهذب. مع الكمية استخدم ein Kilo أو zwei Liter. في السؤال عن البطاقة قل Kann ich mit Karte bezahlen? وتعلم أسماء الأشياء مع أدواتها."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ich ___ ein Kilo Äpfel.",
+        "answer": "möchte",
+        "opts": [
+          "möchten",
+          "möchte",
+          "möchtest"
+        ],
+        "why": "في المتجر استخدم Was kostet ...? للمفرد وWas kosten ...? للجمع. Ich möchte عبارة طلب مهذب. مع الكمية استخدم ein Kilo أو zwei Liter. في السؤال عن البطاقة قل Kann ich mit Karte bezahlen? وتعلم أسماء الأشياء مع أدواتها."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Was ___ die Schuhe?",
+        "answer": "kosten",
+        "opts": [
+          "kosten",
+          "kostet",
+          "koste"
+        ],
+        "why": "في المتجر استخدم Was kostet ...? للمفرد وWas kosten ...? للجمع. Ich möchte عبارة طلب مهذب. مع الكمية استخدم ein Kilo أو zwei Liter. في السؤال عن البطاقة قل Kann ich mit Karte bezahlen? وتعلم أسماء الأشياء مع أدواتها."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Was kostet das Brot?",
+        "answer": "كم سعر الخبز؟",
+        "opts": [
+          "هل يمكنني الدفع بالبطاقة؟",
+          "كم سعر الخبز؟",
+          "كم سعر الحذاء؟"
+        ],
+        "why": "Was kostet das Brot? — كم سعر الخبز؟"
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Ich möchte ein Kilo Äpfel.",
+        "answer": "أريد كيلوغرامًا من التفاح.",
+        "opts": [
+          "كم سعر الحذاء؟",
+          "هل يمكنني الدفع بالبطاقة؟",
+          "أريد كيلوغرامًا من التفاح."
+        ],
+        "why": "Ich möchte ein Kilo Äpfel. — أريد كيلوغرامًا من التفاح."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: هل يمكنني الدفع بالبطاقة؟",
+        "answer": "Kann ich mit Karte bezahlen?",
+        "opts": [],
+        "why": "Kann ich mit Karte bezahlen? — هل يمكنني الدفع بالبطاقة؟"
+      }
+    ]
+  },
+  {
+    "id": "studio-course-extra-a1-directions",
+    "level": "A1",
+    "kind": "lesson",
+    "title": "السؤال عن الاتجاهات",
+    "subtitle": "Wegbeschreibung",
+    "goal": "اسأل عن مكان واتبع الاتجاه",
+    "grammar": "استخدم Wo ist ...? للسؤال عن مكان مفرد وWo sind ...? للجمع. للأوامر المهذبة مع Sie نقول Gehen Sie geradeaus أو Biegen Sie links ab. تعني links يسارًا وrechts يمينًا، وتفيد Entschuldigung في بدء السؤال بأدب.",
+    "words": [
+      [
+        "geradeaus",
+        "مباشرة"
+      ],
+      [
+        "links",
+        "يسارًا"
+      ],
+      [
+        "rechts",
+        "يمينًا"
+      ],
+      [
+        "der Bahnhof",
+        "محطة القطار"
+      ]
+    ],
+    "pairs": [
+      [
+        "Wo ist der Bahnhof?",
+        "أين محطة القطار؟"
+      ],
+      [
+        "Gehen Sie geradeaus.",
+        "اذهب مباشرة."
+      ],
+      [
+        "Biegen Sie links ab.",
+        "انعطف يسارًا."
+      ],
+      [
+        "Wo sind die Toiletten?",
+        "أين دورات المياه؟"
+      ]
+    ],
+    "art": "A1-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Wo ___ der Bahnhof?",
+        "answer": "ist",
+        "opts": [
+          "sein",
+          "ist",
+          "sind"
+        ],
+        "why": "استخدم Wo ist ...? للسؤال عن مكان مفرد وWo sind ...? للجمع. للأوامر المهذبة مع Sie نقول Gehen Sie geradeaus أو Biegen Sie links ab. تعني links يسارًا وrechts يمينًا، وتفيد Entschuldigung في بدء السؤال بأدب."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Biegen Sie links ___.",
+        "answer": "ab",
+        "opts": [
+          "ab",
+          "an",
+          "auf"
+        ],
+        "why": "استخدم Wo ist ...? للسؤال عن مكان مفرد وWo sind ...? للجمع. للأوامر المهذبة مع Sie نقول Gehen Sie geradeaus أو Biegen Sie links ab. تعني links يسارًا وrechts يمينًا، وتفيد Entschuldigung في بدء السؤال بأدب."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Wo ___ die Toiletten?",
+        "answer": "sind",
+        "opts": [
+          "ist",
+          "bin",
+          "sind"
+        ],
+        "why": "استخدم Wo ist ...? للسؤال عن مكان مفرد وWo sind ...? للجمع. للأوامر المهذبة مع Sie نقول Gehen Sie geradeaus أو Biegen Sie links ab. تعني links يسارًا وrechts يمينًا، وتفيد Entschuldigung في بدء السؤال بأدب."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Wo ist der Bahnhof?",
+        "answer": "أين محطة القطار؟",
+        "opts": [
+          "انعطف يسارًا.",
+          "أين محطة القطار؟",
+          "أين دورات المياه؟"
+        ],
+        "why": "Wo ist der Bahnhof? — أين محطة القطار؟"
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Gehen Sie geradeaus.",
+        "answer": "اذهب مباشرة.",
+        "opts": [
+          "أين دورات المياه؟",
+          "انعطف يسارًا.",
+          "اذهب مباشرة."
+        ],
+        "why": "Gehen Sie geradeaus. — اذهب مباشرة."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: انعطف يسارًا.",
+        "answer": "Biegen Sie links ab.",
+        "opts": [],
+        "why": "Biegen Sie links ab. — انعطف يسارًا."
+      }
+    ]
+  },
+  {
+    "id": "studio-grammar-extra-a2-separable",
+    "level": "A2",
+    "kind": "lesson",
+    "title": "الأفعال القابلة للانفصال",
+    "subtitle": "Trennbare Verben",
+    "goal": "صف روتينك اليومي",
+    "grammar": "في الجملة الرئيسية ينفصل الجزء الأول من الفعل القابل للانفصال وينتقل إلى نهاية الجملة: Ich stehe früh auf. مع الفعل الناقص يبقى المصدر متصلًا في النهاية: Ich muss früh aufstehen. وفي الماضي القريب يأتي ge بين السابقة والجذر في كثير من هذه الأفعال.",
+    "words": [
+      [
+        "aufstehen",
+        "ينهض"
+      ],
+      [
+        "anrufen",
+        "يتصل هاتفيًا"
+      ],
+      [
+        "einkaufen",
+        "يتسوق"
+      ],
+      [
+        "mitkommen",
+        "يرافق"
+      ]
+    ],
+    "pairs": [
+      [
+        "Ich stehe früh auf.",
+        "أنهض مبكرًا."
+      ],
+      [
+        "Ruf mich bitte an.",
+        "اتصل بي من فضلك."
+      ],
+      [
+        "Wir kaufen heute ein.",
+        "نتسوق اليوم."
+      ],
+      [
+        "Ich muss früh aufstehen.",
+        "يجب أن أنهض مبكرًا."
+      ]
+    ],
+    "art": "A2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ich stehe früh ___.",
+        "answer": "auf",
+        "opts": [
+          "auf",
+          "an",
+          "ein"
+        ],
+        "why": "في الجملة الرئيسية ينفصل الجزء الأول من الفعل القابل للانفصال وينتقل إلى نهاية الجملة: Ich stehe früh auf. مع الفعل الناقص يبقى المصدر متصلًا في النهاية: Ich muss früh aufstehen. وفي الماضي القريب يأتي ge بين السابقة والجذر في كثير من هذه الأفعال."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Wir kaufen heute ___.",
+        "answer": "ein",
+        "opts": [
+          "mit",
+          "auf",
+          "ein"
+        ],
+        "why": "في الجملة الرئيسية ينفصل الجزء الأول من الفعل القابل للانفصال وينتقل إلى نهاية الجملة: Ich stehe früh auf. مع الفعل الناقص يبقى المصدر متصلًا في النهاية: Ich muss früh aufstehen. وفي الماضي القريب يأتي ge بين السابقة والجذر في كثير من هذه الأفعال."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ich muss früh ___.",
+        "answer": "aufstehen",
+        "opts": [
+          "aufstehe",
+          "aufstehen",
+          "stehe auf"
+        ],
+        "why": "في الجملة الرئيسية ينفصل الجزء الأول من الفعل القابل للانفصال وينتقل إلى نهاية الجملة: Ich stehe früh auf. مع الفعل الناقص يبقى المصدر متصلًا في النهاية: Ich muss früh aufstehen. وفي الماضي القريب يأتي ge بين السابقة والجذر في كثير من هذه الأفعال."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Ich stehe früh auf.",
+        "answer": "أنهض مبكرًا.",
+        "opts": [
+          "نتسوق اليوم.",
+          "أنهض مبكرًا.",
+          "يجب أن أنهض مبكرًا."
+        ],
+        "why": "Ich stehe früh auf. — أنهض مبكرًا."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Ruf mich bitte an.",
+        "answer": "اتصل بي من فضلك.",
+        "opts": [
+          "يجب أن أنهض مبكرًا.",
+          "نتسوق اليوم.",
+          "اتصل بي من فضلك."
+        ],
+        "why": "Ruf mich bitte an. — اتصل بي من فضلك."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: نتسوق اليوم.",
+        "answer": "Wir kaufen heute ein.",
+        "opts": [],
+        "why": "Wir kaufen heute ein. — نتسوق اليوم."
+      }
+    ]
+  },
+  {
+    "id": "studio-grammar-extra-a2-comparative",
+    "level": "A2",
+    "kind": "lesson",
+    "title": "المقارنة والتفضيل",
+    "subtitle": "Komparativ und Superlativ",
+    "goal": "قارن الأشياء والخيارات",
+    "grammar": "تضاف غالبًا er للمقارنة: schnell, schneller، وتستخدم als بعد المقارنة. للتساوي نستخدم so ... wie. للتفضيل في الاستعمال الظرفي نستخدم am ... sten، مثل am schnellsten. بعض الصفات غير منتظمة مثل gut, besser, am besten.",
+    "words": [
+      [
+        "schneller",
+        "أسرع"
+      ],
+      [
+        "günstiger",
+        "أقل كلفة"
+      ],
+      [
+        "besser",
+        "أفضل"
+      ],
+      [
+        "am besten",
+        "الأفضل"
+      ]
+    ],
+    "pairs": [
+      [
+        "Der Zug ist schneller als der Bus.",
+        "القطار أسرع من الحافلة."
+      ],
+      [
+        "Das Hotel ist günstiger.",
+        "الفندق أقل كلفة."
+      ],
+      [
+        "Mein Zimmer ist so groß wie deins.",
+        "غرفتي بحجم غرفتك."
+      ],
+      [
+        "Dieser Plan gefällt mir am besten.",
+        "تعجبني هذه الخطة أكثر شيء."
+      ]
+    ],
+    "art": "A2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Der Zug ist schneller ___ der Bus.",
+        "answer": "als",
+        "opts": [
+          "wie",
+          "von",
+          "als"
+        ],
+        "why": "تضاف غالبًا er للمقارنة: schnell, schneller، وتستخدم als بعد المقارنة. للتساوي نستخدم so ... wie. للتفضيل في الاستعمال الظرفي نستخدم am ... sten، مثل am schnellsten. بعض الصفات غير منتظمة مثل gut, besser, am besten."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: So groß ___ deins.",
+        "answer": "wie",
+        "opts": [
+          "mit",
+          "wie",
+          "als"
+        ],
+        "why": "تضاف غالبًا er للمقارنة: schnell, schneller، وتستخدم als بعد المقارنة. للتساوي نستخدم so ... wie. للتفضيل في الاستعمال الظرفي نستخدم am ... sten، مثل am schnellsten. بعض الصفات غير منتظمة مثل gut, besser, am besten."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Gut – besser – ___.",
+        "answer": "am besten",
+        "opts": [
+          "am besten",
+          "am guter",
+          "am besserten"
+        ],
+        "why": "تضاف غالبًا er للمقارنة: schnell, schneller، وتستخدم als بعد المقارنة. للتساوي نستخدم so ... wie. للتفضيل في الاستعمال الظرفي نستخدم am ... sten، مثل am schnellsten. بعض الصفات غير منتظمة مثل gut, besser, am besten."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Der Zug ist schneller als der Bus.",
+        "answer": "القطار أسرع من الحافلة.",
+        "opts": [
+          "غرفتي بحجم غرفتك.",
+          "القطار أسرع من الحافلة.",
+          "تعجبني هذه الخطة أكثر شيء."
+        ],
+        "why": "Der Zug ist schneller als der Bus. — القطار أسرع من الحافلة."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Das Hotel ist günstiger.",
+        "answer": "الفندق أقل كلفة.",
+        "opts": [
+          "تعجبني هذه الخطة أكثر شيء.",
+          "غرفتي بحجم غرفتك.",
+          "الفندق أقل كلفة."
+        ],
+        "why": "Das Hotel ist günstiger. — الفندق أقل كلفة."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: غرفتي بحجم غرفتك.",
+        "answer": "Mein Zimmer ist so groß wie deins.",
+        "opts": [],
+        "why": "Mein Zimmer ist so groß wie deins. — غرفتي بحجم غرفتك."
+      }
+    ]
+  },
+  {
+    "id": "studio-grammar-extra-a2-reflexive",
+    "level": "A2",
+    "kind": "lesson",
+    "title": "الأفعال الانعكاسية",
+    "subtitle": "Reflexive Verben",
+    "goal": "تحدث عن العادات والمشاعر",
+    "grammar": "تحتاج أفعال مثل sich freuen وsich interessieren إلى ضمير انعكاسي يتوافق مع الفاعل. في Akkusativ نقول mich, dich, sich, uns, euch, sich. مع sich interessieren يأتي für مع Akkusativ، ومع sich freuen auf نتحدث عما نتطلع إليه.",
+    "words": [
+      [
+        "sich freuen",
+        "يفرح"
+      ],
+      [
+        "sich interessieren",
+        "يهتم"
+      ],
+      [
+        "sich beeilen",
+        "يستعجل"
+      ],
+      [
+        "sich erinnern",
+        "يتذكر"
+      ]
+    ],
+    "pairs": [
+      [
+        "Ich freue mich auf den Urlaub.",
+        "أتطلع إلى الإجازة."
+      ],
+      [
+        "Du interessierst dich für Musik.",
+        "أنت مهتم بالموسيقى."
+      ],
+      [
+        "Wir beeilen uns.",
+        "نحن نستعجل."
+      ],
+      [
+        "Sie erinnert sich an den Termin.",
+        "هي تتذكر الموعد."
+      ]
+    ],
+    "art": "A2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ich freue ___ auf den Urlaub.",
+        "answer": "mich",
+        "opts": [
+          "sich",
+          "mich",
+          "mir"
+        ],
+        "why": "تحتاج أفعال مثل sich freuen وsich interessieren إلى ضمير انعكاسي يتوافق مع الفاعل. في Akkusativ نقول mich, dich, sich, uns, euch, sich. مع sich interessieren يأتي für مع Akkusativ، ومع sich freuen auf نتحدث عما نتطلع إليه."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Du interessierst ___ für Musik.",
+        "answer": "dich",
+        "opts": [
+          "dich",
+          "mich",
+          "sich"
+        ],
+        "why": "تحتاج أفعال مثل sich freuen وsich interessieren إلى ضمير انعكاسي يتوافق مع الفاعل. في Akkusativ نقول mich, dich, sich, uns, euch, sich. مع sich interessieren يأتي für مع Akkusativ، ومع sich freuen auf نتحدث عما نتطلع إليه."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Wir beeilen ___.",
+        "answer": "uns",
+        "opts": [
+          "euch",
+          "sich",
+          "uns"
+        ],
+        "why": "تحتاج أفعال مثل sich freuen وsich interessieren إلى ضمير انعكاسي يتوافق مع الفاعل. في Akkusativ نقول mich, dich, sich, uns, euch, sich. مع sich interessieren يأتي für مع Akkusativ، ومع sich freuen auf نتحدث عما نتطلع إليه."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Ich freue mich auf den Urlaub.",
+        "answer": "أتطلع إلى الإجازة.",
+        "opts": [
+          "نحن نستعجل.",
+          "أتطلع إلى الإجازة.",
+          "هي تتذكر الموعد."
+        ],
+        "why": "Ich freue mich auf den Urlaub. — أتطلع إلى الإجازة."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Du interessierst dich für Musik.",
+        "answer": "أنت مهتم بالموسيقى.",
+        "opts": [
+          "هي تتذكر الموعد.",
+          "نحن نستعجل.",
+          "أنت مهتم بالموسيقى."
+        ],
+        "why": "Du interessierst dich für Musik. — أنت مهتم بالموسيقى."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: نحن نستعجل.",
+        "answer": "Wir beeilen uns.",
+        "opts": [],
+        "why": "Wir beeilen uns. — نحن نستعجل."
+      }
+    ]
+  },
+  {
+    "id": "studio-course-extra-a2-appointment",
+    "level": "A2",
+    "kind": "lesson",
+    "title": "تغيير موعد رسمي",
+    "subtitle": "Termin verschieben",
+    "goal": "اعتذر واقترح موعدًا بديلًا",
+    "grammar": "ابدأ بـ Ich möchte meinen Termin verschieben. اذكر السبب باستخدام weil وضع الفعل المصرف في نهاية الجملة التابعة. اقترح وقتًا محددًا بـ Würde ... passen? أو Haben Sie am ... Zeit? اختتم بالتأكيد والشكر.",
+    "words": [
+      [
+        "verschieben",
+        "يؤجل"
+      ],
+      [
+        "absagen",
+        "يلغي"
+      ],
+      [
+        "der Ersatztermin",
+        "موعد بديل"
+      ],
+      [
+        "passen",
+        "يناسب"
+      ]
+    ],
+    "pairs": [
+      [
+        "Ich möchte meinen Termin verschieben.",
+        "أريد تغيير موعدي."
+      ],
+      [
+        "Ich kann nicht kommen, weil ich arbeite.",
+        "لا أستطيع الحضور لأنني أعمل."
+      ],
+      [
+        "Würde Dienstag passen?",
+        "هل يناسب يوم الثلاثاء؟"
+      ],
+      [
+        "Vielen Dank für den Ersatztermin.",
+        "شكرًا للموعد البديل."
+      ]
+    ],
+    "art": "A2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ich möchte meinen Termin ___.",
+        "answer": "verschieben",
+        "opts": [
+          "verschieben",
+          "verschiebe",
+          "verschoben"
+        ],
+        "why": "ابدأ بـ Ich möchte meinen Termin verschieben. اذكر السبب باستخدام weil وضع الفعل المصرف في نهاية الجملة التابعة. اقترح وقتًا محددًا بـ Würde ... passen? أو Haben Sie am ... Zeit? اختتم بالتأكيد والشكر."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Weil ich heute ___.",
+        "answer": "arbeite",
+        "opts": [
+          "ich arbeite",
+          "arbeiten",
+          "arbeite"
+        ],
+        "why": "ابدأ بـ Ich möchte meinen Termin verschieben. اذكر السبب باستخدام weil وضع الفعل المصرف في نهاية الجملة التابعة. اقترح وقتًا محددًا بـ Würde ... passen? أو Haben Sie am ... Zeit? اختتم بالتأكيد والشكر."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: ___ Dienstag passen?",
+        "answer": "Würde",
+        "opts": [
+          "Würden",
+          "Würde",
+          "Würdest"
+        ],
+        "why": "ابدأ بـ Ich möchte meinen Termin verschieben. اذكر السبب باستخدام weil وضع الفعل المصرف في نهاية الجملة التابعة. اقترح وقتًا محددًا بـ Würde ... passen? أو Haben Sie am ... Zeit? اختتم بالتأكيد والشكر."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Ich möchte meinen Termin verschieben.",
+        "answer": "أريد تغيير موعدي.",
+        "opts": [
+          "هل يناسب يوم الثلاثاء؟",
+          "أريد تغيير موعدي.",
+          "شكرًا للموعد البديل."
+        ],
+        "why": "Ich möchte meinen Termin verschieben. — أريد تغيير موعدي."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Ich kann nicht kommen, weil ich arbeite.",
+        "answer": "لا أستطيع الحضور لأنني أعمل.",
+        "opts": [
+          "شكرًا للموعد البديل.",
+          "هل يناسب يوم الثلاثاء؟",
+          "لا أستطيع الحضور لأنني أعمل."
+        ],
+        "why": "Ich kann nicht kommen, weil ich arbeite. — لا أستطيع الحضور لأنني أعمل."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: هل يناسب يوم الثلاثاء؟",
+        "answer": "Würde Dienstag passen?",
+        "opts": [],
+        "why": "Würde Dienstag passen? — هل يناسب يوم الثلاثاء؟"
+      }
+    ]
+  },
+  {
+    "id": "studio-course-extra-a2-housing",
+    "level": "A2",
+    "kind": "lesson",
+    "title": "استئجار شقة",
+    "subtitle": "Wohnungssuche",
+    "goal": "استفسر عن السكن والتكاليف",
+    "grammar": "اسأل Wie hoch ist die Miete? عن الإيجار، وSind die Nebenkosten enthalten? عن التكاليف الإضافية. تستخدم mit مع Dativ في mit Balkon. لطلب معاينة الشقة استخدم Ich würde die Wohnung gern besichtigen. لا تفترض أن كل الإيجارات تشمل الخدمات.",
+    "words": [
+      [
+        "die Miete",
+        "الإيجار"
+      ],
+      [
+        "die Nebenkosten",
+        "التكاليف الإضافية"
+      ],
+      [
+        "der Balkon",
+        "الشرفة"
+      ],
+      [
+        "besichtigen",
+        "يعاين"
+      ]
+    ],
+    "pairs": [
+      [
+        "Wie hoch ist die Miete?",
+        "كم يبلغ الإيجار؟"
+      ],
+      [
+        "Sind die Nebenkosten enthalten?",
+        "هل التكاليف الإضافية مشمولة؟"
+      ],
+      [
+        "Ich suche eine Wohnung mit Balkon.",
+        "أبحث عن شقة بشرفة."
+      ],
+      [
+        "Ich würde die Wohnung gern besichtigen.",
+        "أود معاينة الشقة."
+      ]
+    ],
+    "art": "A2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Wie ___ ist die Miete?",
+        "answer": "hoch",
+        "opts": [
+          "lang",
+          "spät",
+          "hoch"
+        ],
+        "why": "اسأل Wie hoch ist die Miete? عن الإيجار، وSind die Nebenkosten enthalten? عن التكاليف الإضافية. تستخدم mit مع Dativ في mit Balkon. لطلب معاينة الشقة استخدم Ich würde die Wohnung gern besichtigen. لا تفترض أن كل الإيجارات تشمل الخدمات."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: ___ die Nebenkosten enthalten?",
+        "answer": "Sind",
+        "opts": [
+          "Sein",
+          "Sind",
+          "Ist"
+        ],
+        "why": "اسأل Wie hoch ist die Miete? عن الإيجار، وSind die Nebenkosten enthalten? عن التكاليف الإضافية. تستخدم mit مع Dativ في mit Balkon. لطلب معاينة الشقة استخدم Ich würde die Wohnung gern besichtigen. لا تفترض أن كل الإيجارات تشمل الخدمات."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ich würde die Wohnung gern ___.",
+        "answer": "besichtigen",
+        "opts": [
+          "besichtigen",
+          "besichtige",
+          "besichtigt"
+        ],
+        "why": "اسأل Wie hoch ist die Miete? عن الإيجار، وSind die Nebenkosten enthalten? عن التكاليف الإضافية. تستخدم mit مع Dativ في mit Balkon. لطلب معاينة الشقة استخدم Ich würde die Wohnung gern besichtigen. لا تفترض أن كل الإيجارات تشمل الخدمات."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Wie hoch ist die Miete?",
+        "answer": "كم يبلغ الإيجار؟",
+        "opts": [
+          "أبحث عن شقة بشرفة.",
+          "كم يبلغ الإيجار؟",
+          "أود معاينة الشقة."
+        ],
+        "why": "Wie hoch ist die Miete? — كم يبلغ الإيجار؟"
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Sind die Nebenkosten enthalten?",
+        "answer": "هل التكاليف الإضافية مشمولة؟",
+        "opts": [
+          "أود معاينة الشقة.",
+          "أبحث عن شقة بشرفة.",
+          "هل التكاليف الإضافية مشمولة؟"
+        ],
+        "why": "Sind die Nebenkosten enthalten? — هل التكاليف الإضافية مشمولة؟"
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: أبحث عن شقة بشرفة.",
+        "answer": "Ich suche eine Wohnung mit Balkon.",
+        "opts": [],
+        "why": "Ich suche eine Wohnung mit Balkon. — أبحث عن شقة بشرفة."
+      }
+    ]
+  },
+  {
+    "id": "studio-course-extra-a2-health",
+    "level": "A2",
+    "kind": "lesson",
+    "title": "وصف الأعراض للطبيب",
+    "subtitle": "Beim Arzt",
+    "goal": "صف الأعراض ومدتها",
+    "grammar": "تستخدم Ich habe مع أعراض مثل Fieber أو Kopfschmerzen. نسأل Seit wann? عن بداية حالة مستمرة، ونقول Seit gestern habe ich Fieber. عند وصف ألم عضو مفرد نقول Mein Hals tut weh، ومع الجمع Meine Füße tun weh. هذا تدريب لغوي وليس تشخيصًا طبيًا.",
+    "words": [
+      [
+        "das Fieber",
+        "الحمى"
+      ],
+      [
+        "der Hals",
+        "الحلق"
+      ],
+      [
+        "seit gestern",
+        "منذ أمس"
+      ],
+      [
+        "wehtun",
+        "يؤلم"
+      ]
+    ],
+    "pairs": [
+      [
+        "Ich habe Fieber.",
+        "لدي حمى."
+      ],
+      [
+        "Seit gestern habe ich Kopfschmerzen.",
+        "أعاني من صداع منذ أمس."
+      ],
+      [
+        "Mein Hals tut weh.",
+        "حلقي يؤلمني."
+      ],
+      [
+        "Meine Füße tun weh.",
+        "قدماي تؤلمانني."
+      ]
+    ],
+    "art": "A2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: ___ gestern habe ich Fieber.",
+        "answer": "Seit",
+        "opts": [
+          "Am",
+          "Seit",
+          "Um"
+        ],
+        "why": "تستخدم Ich habe مع أعراض مثل Fieber أو Kopfschmerzen. نسأل Seit wann? عن بداية حالة مستمرة، ونقول Seit gestern habe ich Fieber. عند وصف ألم عضو مفرد نقول Mein Hals tut weh، ومع الجمع Meine Füße tun weh. هذا تدريب لغوي وليس تشخيصًا طبيًا."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Mein Hals ___ weh.",
+        "answer": "tut",
+        "opts": [
+          "tut",
+          "tun",
+          "tue"
+        ],
+        "why": "تستخدم Ich habe مع أعراض مثل Fieber أو Kopfschmerzen. نسأل Seit wann? عن بداية حالة مستمرة، ونقول Seit gestern habe ich Fieber. عند وصف ألم عضو مفرد نقول Mein Hals tut weh، ومع الجمع Meine Füße tun weh. هذا تدريب لغوي وليس تشخيصًا طبيًا."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Meine Füße ___ weh.",
+        "answer": "tun",
+        "opts": [
+          "tut",
+          "tust",
+          "tun"
+        ],
+        "why": "تستخدم Ich habe مع أعراض مثل Fieber أو Kopfschmerzen. نسأل Seit wann? عن بداية حالة مستمرة، ونقول Seit gestern habe ich Fieber. عند وصف ألم عضو مفرد نقول Mein Hals tut weh، ومع الجمع Meine Füße tun weh. هذا تدريب لغوي وليس تشخيصًا طبيًا."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Ich habe Fieber.",
+        "answer": "لدي حمى.",
+        "opts": [
+          "حلقي يؤلمني.",
+          "لدي حمى.",
+          "قدماي تؤلمانني."
+        ],
+        "why": "Ich habe Fieber. — لدي حمى."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Seit gestern habe ich Kopfschmerzen.",
+        "answer": "أعاني من صداع منذ أمس.",
+        "opts": [
+          "قدماي تؤلمانني.",
+          "حلقي يؤلمني.",
+          "أعاني من صداع منذ أمس."
+        ],
+        "why": "Seit gestern habe ich Kopfschmerzen. — أعاني من صداع منذ أمس."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: حلقي يؤلمني.",
+        "answer": "Mein Hals tut weh.",
+        "opts": [],
+        "why": "Mein Hals tut weh. — حلقي يؤلمني."
+      }
+    ]
+  },
+  {
+    "id": "studio-grammar-extra-b1-pastnarrative",
+    "level": "B1",
+    "kind": "lesson",
+    "title": "الماضي السردي",
+    "subtitle": "Präteritum und Plusquamperfekt",
+    "goal": "رتب أحداث الماضي",
+    "grammar": "يشيع Präteritum في السرد المكتوب، وخاصة مع sein وhaben والأفعال الناقصة. يُستخدم Plusquamperfekt للتعبير عن حدث سابق لحدث آخر في الماضي، ويتكون من hatte أو war واسم المفعول. مع nachdem يمكن توضيح ترتيب الحدثين.",
+    "words": [
+      [
+        "damals",
+        "آنذاك"
+      ],
+      [
+        "zuvor",
+        "قبل ذلك"
+      ],
+      [
+        "ankommen",
+        "يصل"
+      ],
+      [
+        "verpassen",
+        "يفوّت"
+      ]
+    ],
+    "pairs": [
+      [
+        "Damals wohnte ich in Köln.",
+        "كنت أسكن في كولونيا آنذاك."
+      ],
+      [
+        "Ich hatte den Zug verpasst.",
+        "كنت قد فوّت القطار."
+      ],
+      [
+        "Als ich ankam, war er schon gegangen.",
+        "عندما وصلت كان قد غادر."
+      ],
+      [
+        "Nachdem wir gegessen hatten, gingen wir los.",
+        "بعد أن كنا قد أكلنا انطلقنا."
+      ]
+    ],
+    "art": "A2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Damals ___ ich in Köln.",
+        "answer": "wohnte",
+        "opts": [
+          "wohnte",
+          "wohnst",
+          "wohnen"
+        ],
+        "why": "يشيع Präteritum في السرد المكتوب، وخاصة مع sein وhaben والأفعال الناقصة. يُستخدم Plusquamperfekt للتعبير عن حدث سابق لحدث آخر في الماضي، ويتكون من hatte أو war واسم المفعول. مع nachdem يمكن توضيح ترتيب الحدثين."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ich hatte den Zug ___.",
+        "answer": "verpasst",
+        "opts": [
+          "verpassen",
+          "verpasstet",
+          "verpasst"
+        ],
+        "why": "يشيع Präteritum في السرد المكتوب، وخاصة مع sein وhaben والأفعال الناقصة. يُستخدم Plusquamperfekt للتعبير عن حدث سابق لحدث آخر في الماضي، ويتكون من hatte أو war واسم المفعول. مع nachdem يمكن توضيح ترتيب الحدثين."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Er war schon ___.",
+        "answer": "gegangen",
+        "opts": [
+          "ging",
+          "gegangen",
+          "gehen"
+        ],
+        "why": "يشيع Präteritum في السرد المكتوب، وخاصة مع sein وhaben والأفعال الناقصة. يُستخدم Plusquamperfekt للتعبير عن حدث سابق لحدث آخر في الماضي، ويتكون من hatte أو war واسم المفعول. مع nachdem يمكن توضيح ترتيب الحدثين."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Damals wohnte ich in Köln.",
+        "answer": "كنت أسكن في كولونيا آنذاك.",
+        "opts": [
+          "عندما وصلت كان قد غادر.",
+          "كنت أسكن في كولونيا آنذاك.",
+          "بعد أن كنا قد أكلنا انطلقنا."
+        ],
+        "why": "Damals wohnte ich in Köln. — كنت أسكن في كولونيا آنذاك."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Ich hatte den Zug verpasst.",
+        "answer": "كنت قد فوّت القطار.",
+        "opts": [
+          "بعد أن كنا قد أكلنا انطلقنا.",
+          "عندما وصلت كان قد غادر.",
+          "كنت قد فوّت القطار."
+        ],
+        "why": "Ich hatte den Zug verpasst. — كنت قد فوّت القطار."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: عندما وصلت كان قد غادر.",
+        "answer": "Als ich ankam, war er schon gegangen.",
+        "opts": [],
+        "why": "Als ich ankam, war er schon gegangen. — عندما وصلت كان قد غادر."
+      }
+    ]
+  },
+  {
+    "id": "studio-grammar-extra-b1-connectors",
+    "level": "B1",
+    "kind": "lesson",
+    "title": "الشرط والزمن",
+    "subtitle": "Wenn, als, bevor",
+    "goal": "اربط الأحداث والشروط",
+    "grammar": "wenn تستخدم للشرط وللأحداث المتكررة، وals لحدث وقع مرة في الماضي. bevor تعني قبل أن وتدخل جملة تابعة. في هذه الجمل يأتي الفعل المصرف آخر الجملة التابعة، وإذا سبقت الجملة الرئيسية يأتي فعل الرئيسية مباشرة بعد الفاصلة.",
+    "words": [
+      [
+        "wenn",
+        "إذا/عندما"
+      ],
+      [
+        "als",
+        "عندما في الماضي"
+      ],
+      [
+        "bevor",
+        "قبل أن"
+      ],
+      [
+        "sobald",
+        "حالما"
+      ]
+    ],
+    "pairs": [
+      [
+        "Wenn ich Zeit habe, rufe ich an.",
+        "إذا كان لدي وقت أتصل."
+      ],
+      [
+        "Als ich klein war, lebte ich in Amman.",
+        "عندما كنت صغيرًا عشت في عمّان."
+      ],
+      [
+        "Ich lese, bevor ich schlafe.",
+        "أقرأ قبل أن أنام."
+      ],
+      [
+        "Sobald ich ankomme, melde ich mich.",
+        "حالما أصل أتواصل معك."
+      ]
+    ],
+    "art": "A2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: ___ ich klein war, lebte ich in Amman.",
+        "answer": "Als",
+        "opts": [
+          "Wenn",
+          "Ob",
+          "Als"
+        ],
+        "why": "wenn تستخدم للشرط وللأحداث المتكررة، وals لحدث وقع مرة في الماضي. bevor تعني قبل أن وتدخل جملة تابعة. في هذه الجمل يأتي الفعل المصرف آخر الجملة التابعة، وإذا سبقت الجملة الرئيسية يأتي فعل الرئيسية مباشرة بعد الفاصلة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Wenn ich Zeit ___, rufe ich an.",
+        "answer": "habe",
+        "opts": [
+          "haben",
+          "habe",
+          "ich habe"
+        ],
+        "why": "wenn تستخدم للشرط وللأحداث المتكررة، وals لحدث وقع مرة في الماضي. bevor تعني قبل أن وتدخل جملة تابعة. في هذه الجمل يأتي الفعل المصرف آخر الجملة التابعة، وإذا سبقت الجملة الرئيسية يأتي فعل الرئيسية مباشرة بعد الفاصلة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ich lese, bevor ich ___.",
+        "answer": "schlafe",
+        "opts": [
+          "schlafe",
+          "ich schlafe",
+          "schlafen"
+        ],
+        "why": "wenn تستخدم للشرط وللأحداث المتكررة، وals لحدث وقع مرة في الماضي. bevor تعني قبل أن وتدخل جملة تابعة. في هذه الجمل يأتي الفعل المصرف آخر الجملة التابعة، وإذا سبقت الجملة الرئيسية يأتي فعل الرئيسية مباشرة بعد الفاصلة."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Wenn ich Zeit habe, rufe ich an.",
+        "answer": "إذا كان لدي وقت أتصل.",
+        "opts": [
+          "أقرأ قبل أن أنام.",
+          "إذا كان لدي وقت أتصل.",
+          "حالما أصل أتواصل معك."
+        ],
+        "why": "Wenn ich Zeit habe, rufe ich an. — إذا كان لدي وقت أتصل."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Als ich klein war, lebte ich in Amman.",
+        "answer": "عندما كنت صغيرًا عشت في عمّان.",
+        "opts": [
+          "حالما أصل أتواصل معك.",
+          "أقرأ قبل أن أنام.",
+          "عندما كنت صغيرًا عشت في عمّان."
+        ],
+        "why": "Als ich klein war, lebte ich in Amman. — عندما كنت صغيرًا عشت في عمّان."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: أقرأ قبل أن أنام.",
+        "answer": "Ich lese, bevor ich schlafe.",
+        "opts": [],
+        "why": "Ich lese, bevor ich schlafe. — أقرأ قبل أن أنام."
+      }
+    ]
+  },
+  {
+    "id": "studio-grammar-extra-b1-prepositional",
+    "level": "B1",
+    "kind": "lesson",
+    "title": "الأفعال مع حروف الجر",
+    "subtitle": "Verben mit Präpositionen",
+    "goal": "استعمل التراكيب الثابتة",
+    "grammar": "بعض الأفعال ترتبط بحرف جر ثابت يجب تعلمه معها. warten auf وdenken an يأخذان Akkusativ، teilnehmen an يتطلب Dativ، وsprechen über يأخذ Akkusativ عند الحديث عن موضوع. للسؤال عن شيء غير شخص نستخدم worauf أو woran.",
+    "words": [
+      [
+        "warten auf",
+        "ينتظر"
+      ],
+      [
+        "denken an",
+        "يفكر في"
+      ],
+      [
+        "teilnehmen an",
+        "يشارك في"
+      ],
+      [
+        "sprechen über",
+        "يتحدث عن"
+      ]
+    ],
+    "pairs": [
+      [
+        "Ich warte auf den Bus.",
+        "أنتظر الحافلة."
+      ],
+      [
+        "Sie denkt an den Urlaub.",
+        "هي تفكر في الإجازة."
+      ],
+      [
+        "Wir nehmen an dem Kurs teil.",
+        "نشارك في الدورة."
+      ],
+      [
+        "Worauf wartest du?",
+        "ماذا تنتظر؟"
+      ]
+    ],
+    "art": "A2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ich warte ___ den Bus.",
+        "answer": "auf",
+        "opts": [
+          "bei",
+          "auf",
+          "mit"
+        ],
+        "why": "بعض الأفعال ترتبط بحرف جر ثابت يجب تعلمه معها. warten auf وdenken an يأخذان Akkusativ، teilnehmen an يتطلب Dativ، وsprechen über يأخذ Akkusativ عند الحديث عن موضوع. للسؤال عن شيء غير شخص نستخدم worauf أو woran."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Sie denkt ___ den Urlaub.",
+        "answer": "an",
+        "opts": [
+          "an",
+          "zu",
+          "von"
+        ],
+        "why": "بعض الأفعال ترتبط بحرف جر ثابت يجب تعلمه معها. warten auf وdenken an يأخذان Akkusativ، teilnehmen an يتطلب Dativ، وsprechen über يأخذ Akkusativ عند الحديث عن موضوع. للسؤال عن شيء غير شخص نستخدم worauf أو woran."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Wir nehmen ___ dem Kurs teil.",
+        "answer": "an",
+        "opts": [
+          "auf",
+          "über",
+          "an"
+        ],
+        "why": "بعض الأفعال ترتبط بحرف جر ثابت يجب تعلمه معها. warten auf وdenken an يأخذان Akkusativ، teilnehmen an يتطلب Dativ، وsprechen über يأخذ Akkusativ عند الحديث عن موضوع. للسؤال عن شيء غير شخص نستخدم worauf أو woran."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Ich warte auf den Bus.",
+        "answer": "أنتظر الحافلة.",
+        "opts": [
+          "نشارك في الدورة.",
+          "أنتظر الحافلة.",
+          "ماذا تنتظر؟"
+        ],
+        "why": "Ich warte auf den Bus. — أنتظر الحافلة."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Sie denkt an den Urlaub.",
+        "answer": "هي تفكر في الإجازة.",
+        "opts": [
+          "ماذا تنتظر؟",
+          "نشارك في الدورة.",
+          "هي تفكر في الإجازة."
+        ],
+        "why": "Sie denkt an den Urlaub. — هي تفكر في الإجازة."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: نشارك في الدورة.",
+        "answer": "Wir nehmen an dem Kurs teil.",
+        "opts": [],
+        "why": "Wir nehmen an dem Kurs teil. — نشارك في الدورة."
+      }
+    ]
+  },
+  {
+    "id": "studio-course-extra-b1-complaint",
+    "level": "B1",
+    "kind": "lesson",
+    "title": "كتابة شكوى رسمية",
+    "subtitle": "Eine Beschwerde",
+    "goal": "صف مشكلة واطلب حلًا",
+    "grammar": "ابدأ بتحية رسمية وحدد سبب الرسالة، ثم اذكر المشكلة بأمثلة واضحة. استخدم Leider للتعبير عن مشكلة وIch bitte Sie um ... لطلب إجراء محدد. اختم بطلب رد مهذب دون تهديد. استخدم Perfekt لوصف حدث سابق وPräsens لوصف الوضع الحالي.",
+    "words": [
+      [
+        "die Beschwerde",
+        "الشكوى"
+      ],
+      [
+        "die Lieferung",
+        "التسليم"
+      ],
+      [
+        "die Erstattung",
+        "الاسترداد"
+      ],
+      [
+        "die Rückmeldung",
+        "الرد"
+      ]
+    ],
+    "pairs": [
+      [
+        "Leider ist die Lieferung beschädigt angekommen.",
+        "للأسف وصل الطلب تالفًا."
+      ],
+      [
+        "Ich bitte Sie um eine Erstattung.",
+        "أرجو منكم استرداد المبلغ."
+      ],
+      [
+        "Bitte teilen Sie mir mit, wie es weitergeht.",
+        "يرجى إخباري بما سيحدث لاحقًا."
+      ],
+      [
+        "Ich freue mich auf Ihre Rückmeldung.",
+        "أتطلع إلى ردكم."
+      ]
+    ],
+    "art": "A2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Die Lieferung ist beschädigt ___.",
+        "answer": "angekommen",
+        "opts": [
+          "angekommen",
+          "ankommen",
+          "ankam"
+        ],
+        "why": "ابدأ بتحية رسمية وحدد سبب الرسالة، ثم اذكر المشكلة بأمثلة واضحة. استخدم Leider للتعبير عن مشكلة وIch bitte Sie um ... لطلب إجراء محدد. اختم بطلب رد مهذب دون تهديد. استخدم Perfekt لوصف حدث سابق وPräsens لوصف الوضع الحالي."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ich bitte Sie ___ eine Erstattung.",
+        "answer": "um",
+        "opts": [
+          "auf",
+          "an",
+          "um"
+        ],
+        "why": "ابدأ بتحية رسمية وحدد سبب الرسالة، ثم اذكر المشكلة بأمثلة واضحة. استخدم Leider للتعبير عن مشكلة وIch bitte Sie um ... لطلب إجراء محدد. اختم بطلب رد مهذب دون تهديد. استخدم Perfekt لوصف حدث سابق وPräsens لوصف الوضع الحالي."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ich freue mich ___ Ihre Rückmeldung.",
+        "answer": "auf",
+        "opts": [
+          "von",
+          "auf",
+          "bei"
+        ],
+        "why": "ابدأ بتحية رسمية وحدد سبب الرسالة، ثم اذكر المشكلة بأمثلة واضحة. استخدم Leider للتعبير عن مشكلة وIch bitte Sie um ... لطلب إجراء محدد. اختم بطلب رد مهذب دون تهديد. استخدم Perfekt لوصف حدث سابق وPräsens لوصف الوضع الحالي."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Leider ist die Lieferung beschädigt angekommen.",
+        "answer": "للأسف وصل الطلب تالفًا.",
+        "opts": [
+          "يرجى إخباري بما سيحدث لاحقًا.",
+          "للأسف وصل الطلب تالفًا.",
+          "أتطلع إلى ردكم."
+        ],
+        "why": "Leider ist die Lieferung beschädigt angekommen. — للأسف وصل الطلب تالفًا."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Ich bitte Sie um eine Erstattung.",
+        "answer": "أرجو منكم استرداد المبلغ.",
+        "opts": [
+          "أتطلع إلى ردكم.",
+          "يرجى إخباري بما سيحدث لاحقًا.",
+          "أرجو منكم استرداد المبلغ."
+        ],
+        "why": "Ich bitte Sie um eine Erstattung. — أرجو منكم استرداد المبلغ."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: يرجى إخباري بما سيحدث لاحقًا.",
+        "answer": "Bitte teilen Sie mir mit, wie es weitergeht.",
+        "opts": [],
+        "why": "Bitte teilen Sie mir mit, wie es weitergeht. — يرجى إخباري بما سيحدث لاحقًا."
+      }
+    ]
+  },
+  {
+    "id": "studio-course-extra-b1-job",
+    "level": "B1",
+    "kind": "lesson",
+    "title": "التقديم لوظيفة",
+    "subtitle": "Bewerbung",
+    "goal": "اكتب نبذة مهنية",
+    "grammar": "في رسالة التقديم اذكر الوظيفة التي تتقدم إليها وخبرتك والمهارات ذات الصلة. استخدم sich bewerben um مع Akkusativ، Erfahrung in لوصف الخبرة في مجال، وIch würde mich über ... freuen لطلب مقابلة. حافظ على معلومات صادقة ومحددة.",
+    "words": [
+      [
+        "die Stelle",
+        "الوظيفة الشاغرة"
+      ],
+      [
+        "sich bewerben",
+        "يتقدم بطلب"
+      ],
+      [
+        "die Berufserfahrung",
+        "الخبرة المهنية"
+      ],
+      [
+        "das Vorstellungsgespräch",
+        "المقابلة"
+      ]
+    ],
+    "pairs": [
+      [
+        "Ich bewerbe mich um die Stelle.",
+        "أتقدم لهذه الوظيفة."
+      ],
+      [
+        "Ich habe Erfahrung im Kundenservice.",
+        "لدي خبرة في خدمة العملاء."
+      ],
+      [
+        "Ich kann gut im Team arbeiten.",
+        "أستطيع العمل جيدًا ضمن فريق."
+      ],
+      [
+        "Ich würde mich über ein Gespräch freuen.",
+        "سأكون سعيدًا بإجراء مقابلة."
+      ]
+    ],
+    "art": "A2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ich bewerbe mich ___ die Stelle.",
+        "answer": "um",
+        "opts": [
+          "von",
+          "bei",
+          "um"
+        ],
+        "why": "في رسالة التقديم اذكر الوظيفة التي تتقدم إليها وخبرتك والمهارات ذات الصلة. استخدم sich bewerben um مع Akkusativ، Erfahrung in لوصف الخبرة في مجال، وIch würde mich über ... freuen لطلب مقابلة. حافظ على معلومات صادقة ومحددة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ich kann gut im Team ___.",
+        "answer": "arbeiten",
+        "opts": [
+          "gearbeitet",
+          "arbeiten",
+          "arbeite"
+        ],
+        "why": "في رسالة التقديم اذكر الوظيفة التي تتقدم إليها وخبرتك والمهارات ذات الصلة. استخدم sich bewerben um مع Akkusativ، Erfahrung in لوصف الخبرة في مجال، وIch würde mich über ... freuen لطلب مقابلة. حافظ على معلومات صادقة ومحددة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ich würde ___ über ein Gespräch freuen.",
+        "answer": "mich",
+        "opts": [
+          "mich",
+          "mir",
+          "sich"
+        ],
+        "why": "في رسالة التقديم اذكر الوظيفة التي تتقدم إليها وخبرتك والمهارات ذات الصلة. استخدم sich bewerben um مع Akkusativ، Erfahrung in لوصف الخبرة في مجال، وIch würde mich über ... freuen لطلب مقابلة. حافظ على معلومات صادقة ومحددة."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Ich bewerbe mich um die Stelle.",
+        "answer": "أتقدم لهذه الوظيفة.",
+        "opts": [
+          "أستطيع العمل جيدًا ضمن فريق.",
+          "أتقدم لهذه الوظيفة.",
+          "سأكون سعيدًا بإجراء مقابلة."
+        ],
+        "why": "Ich bewerbe mich um die Stelle. — أتقدم لهذه الوظيفة."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Ich habe Erfahrung im Kundenservice.",
+        "answer": "لدي خبرة في خدمة العملاء.",
+        "opts": [
+          "سأكون سعيدًا بإجراء مقابلة.",
+          "أستطيع العمل جيدًا ضمن فريق.",
+          "لدي خبرة في خدمة العملاء."
+        ],
+        "why": "Ich habe Erfahrung im Kundenservice. — لدي خبرة في خدمة العملاء."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: أستطيع العمل جيدًا ضمن فريق.",
+        "answer": "Ich kann gut im Team arbeiten.",
+        "opts": [],
+        "why": "Ich kann gut im Team arbeiten. — أستطيع العمل جيدًا ضمن فريق."
+      }
+    ]
+  },
+  {
+    "id": "studio-course-extra-b1-planning",
+    "level": "B1",
+    "kind": "lesson",
+    "title": "تنظيم مشروع جماعي",
+    "subtitle": "Gemeinsam planen",
+    "goal": "اقترح واتفق على المهام",
+    "grammar": "تستخدم Ich schlage vor, dass ... للاقتراح، وWie wäre es, wenn ...? لطرح بديل. عند الاتفاق استخدم Wir könnten ...، وعند رفض اقتراح قدم سببًا واقتراحًا بديلًا. حدد المسؤولية والموعد لتجنب اللبس.",
+    "words": [
+      [
+        "vorschlagen",
+        "يقترح"
+      ],
+      [
+        "übernehmen",
+        "يتولى"
+      ],
+      [
+        "die Aufgabe",
+        "المهمة"
+      ],
+      [
+        "vereinbaren",
+        "يتفق"
+      ]
+    ],
+    "pairs": [
+      [
+        "Ich schlage vor, dass wir morgen beginnen.",
+        "أقترح أن نبدأ غدًا."
+      ],
+      [
+        "Wie wäre es, wenn wir uns online treffen?",
+        "ما رأيكم أن نلتقي عبر الإنترنت؟"
+      ],
+      [
+        "Ich übernehme die erste Aufgabe.",
+        "سأتولى المهمة الأولى."
+      ],
+      [
+        "Wir könnten einen Termin vereinbaren.",
+        "يمكننا تحديد موعد."
+      ]
+    ],
+    "art": "A2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ich schlage vor, dass wir morgen ___.",
+        "answer": "beginnen",
+        "opts": [
+          "begann",
+          "beginnen",
+          "wir beginnen"
+        ],
+        "why": "تستخدم Ich schlage vor, dass ... للاقتراح، وWie wäre es, wenn ...? لطرح بديل. عند الاتفاق استخدم Wir könnten ...، وعند رفض اقتراح قدم سببًا واقتراحًا بديلًا. حدد المسؤولية والموعد لتجنب اللبس."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Wie ___ es, wenn wir uns treffen?",
+        "answer": "wäre",
+        "opts": [
+          "wäre",
+          "war",
+          "waren"
+        ],
+        "why": "تستخدم Ich schlage vor, dass ... للاقتراح، وWie wäre es, wenn ...? لطرح بديل. عند الاتفاق استخدم Wir könnten ...، وعند رفض اقتراح قدم سببًا واقتراحًا بديلًا. حدد المسؤولية والموعد لتجنب اللبس."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Wir könnten einen Termin ___.",
+        "answer": "vereinbaren",
+        "opts": [
+          "vereinbart",
+          "vereinbare",
+          "vereinbaren"
+        ],
+        "why": "تستخدم Ich schlage vor, dass ... للاقتراح، وWie wäre es, wenn ...? لطرح بديل. عند الاتفاق استخدم Wir könnten ...، وعند رفض اقتراح قدم سببًا واقتراحًا بديلًا. حدد المسؤولية والموعد لتجنب اللبس."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Ich schlage vor, dass wir morgen beginnen.",
+        "answer": "أقترح أن نبدأ غدًا.",
+        "opts": [
+          "سأتولى المهمة الأولى.",
+          "أقترح أن نبدأ غدًا.",
+          "يمكننا تحديد موعد."
+        ],
+        "why": "Ich schlage vor, dass wir morgen beginnen. — أقترح أن نبدأ غدًا."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Wie wäre es, wenn wir uns online treffen?",
+        "answer": "ما رأيكم أن نلتقي عبر الإنترنت؟",
+        "opts": [
+          "يمكننا تحديد موعد.",
+          "سأتولى المهمة الأولى.",
+          "ما رأيكم أن نلتقي عبر الإنترنت؟"
+        ],
+        "why": "Wie wäre es, wenn wir uns online treffen? — ما رأيكم أن نلتقي عبر الإنترنت؟"
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: سأتولى المهمة الأولى.",
+        "answer": "Ich übernehme die erste Aufgabe.",
+        "opts": [],
+        "why": "Ich übernehme die erste Aufgabe. — سأتولى المهمة الأولى."
+      }
+    ]
+  },
+  {
+    "id": "studio-grammar-extra-b2-passive-modal",
+    "level": "B2",
+    "kind": "lesson",
+    "title": "المبني للمجهول مع الأفعال الناقصة",
+    "subtitle": "Passiv mit Modalverben",
+    "goal": "صف الالتزامات والإجراءات",
+    "grammar": "عند استخدام فعل ناقص مع Vorgangspassiv يأتي الفعل الناقص مصرفًا في الموقع الثاني، ثم Partizip II وwerden في نهاية الجملة. في الجملة التابعة يكون ترتيب النهاية Partizip II + werden + Modalverb. لا تخلط بين وصف عملية وحالة ناتجة عنها.",
+    "words": [
+      [
+        "prüfen",
+        "يفحص"
+      ],
+      [
+        "einreichen",
+        "يقدّم"
+      ],
+      [
+        "genehmigen",
+        "يوافق على"
+      ],
+      [
+        "die Frist",
+        "المهلة"
+      ]
+    ],
+    "pairs": [
+      [
+        "Der Antrag muss geprüft werden.",
+        "يجب فحص الطلب."
+      ],
+      [
+        "Die Unterlagen sollen eingereicht werden.",
+        "ينبغي تقديم المستندات."
+      ],
+      [
+        "Die Frist kann verlängert werden.",
+        "يمكن تمديد المهلة."
+      ],
+      [
+        "Ich weiß, dass der Antrag geprüft werden muss.",
+        "أعلم أن الطلب يجب فحصه."
+      ]
+    ],
+    "art": "B2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Der Antrag muss geprüft ___.",
+        "answer": "werden",
+        "opts": [
+          "werden",
+          "worden",
+          "wird"
+        ],
+        "why": "عند استخدام فعل ناقص مع Vorgangspassiv يأتي الفعل الناقص مصرفًا في الموقع الثاني، ثم Partizip II وwerden في نهاية الجملة. في الجملة التابعة يكون ترتيب النهاية Partizip II + werden + Modalverb. لا تخلط بين وصف عملية وحالة ناتجة عنها."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Die Unterlagen sollen ___ werden.",
+        "answer": "eingereicht",
+        "opts": [
+          "einreichen",
+          "reicht ein",
+          "eingereicht"
+        ],
+        "why": "عند استخدام فعل ناقص مع Vorgangspassiv يأتي الفعل الناقص مصرفًا في الموقع الثاني، ثم Partizip II وwerden في نهاية الجملة. في الجملة التابعة يكون ترتيب النهاية Partizip II + werden + Modalverb. لا تخلط بين وصف عملية وحالة ناتجة عنها."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Dass der Antrag geprüft werden ___.",
+        "answer": "muss",
+        "opts": [
+          "musste werden",
+          "muss",
+          "müssen"
+        ],
+        "why": "عند استخدام فعل ناقص مع Vorgangspassiv يأتي الفعل الناقص مصرفًا في الموقع الثاني، ثم Partizip II وwerden في نهاية الجملة. في الجملة التابعة يكون ترتيب النهاية Partizip II + werden + Modalverb. لا تخلط بين وصف عملية وحالة ناتجة عنها."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Der Antrag muss geprüft werden.",
+        "answer": "يجب فحص الطلب.",
+        "opts": [
+          "يمكن تمديد المهلة.",
+          "يجب فحص الطلب.",
+          "أعلم أن الطلب يجب فحصه."
+        ],
+        "why": "Der Antrag muss geprüft werden. — يجب فحص الطلب."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Die Unterlagen sollen eingereicht werden.",
+        "answer": "ينبغي تقديم المستندات.",
+        "opts": [
+          "أعلم أن الطلب يجب فحصه.",
+          "يمكن تمديد المهلة.",
+          "ينبغي تقديم المستندات."
+        ],
+        "why": "Die Unterlagen sollen eingereicht werden. — ينبغي تقديم المستندات."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: يمكن تمديد المهلة.",
+        "answer": "Die Frist kann verlängert werden.",
+        "opts": [],
+        "why": "Die Frist kann verlängert werden. — يمكن تمديد المهلة."
+      }
+    ]
+  },
+  {
+    "id": "studio-grammar-extra-b2-relative-prep",
+    "level": "B2",
+    "kind": "lesson",
+    "title": "الجمل الموصولة مع حروف الجر",
+    "subtitle": "Relativsätze mit Präposition",
+    "goal": "اربط معلومات الأشخاص والأشياء",
+    "grammar": "يأتي حرف الجر قبل ضمير الوصل إذا تطلبه الفعل داخل الجملة الموصولة. يحدد المرجع جنس الضمير وعدده، ويحدد حرف الجر حالته. مثال der Kollege, mit dem ich arbeite؛ die Stelle, für die ich mich interessiere. يوضع الفعل المصرف في نهاية الجملة الموصولة.",
+    "words": [
+      [
+        "der Kollege",
+        "الزميل"
+      ],
+      [
+        "die Voraussetzung",
+        "الشرط المسبق"
+      ],
+      [
+        "das Thema",
+        "الموضوع"
+      ],
+      [
+        "die Stelle",
+        "الوظيفة"
+      ]
+    ],
+    "pairs": [
+      [
+        "Das ist der Kollege, mit dem ich arbeite.",
+        "هذا هو الزميل الذي أعمل معه."
+      ],
+      [
+        "Das ist die Stelle, für die ich mich interessiere.",
+        "هذه الوظيفة التي أهتم بها."
+      ],
+      [
+        "Das ist das Thema, über das wir sprechen.",
+        "هذا الموضوع الذي نتحدث عنه."
+      ],
+      [
+        "Das sind die Regeln, an die wir uns halten.",
+        "هذه القواعد التي نلتزم بها."
+      ]
+    ],
+    "art": "B2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Der Kollege, mit ___ ich arbeite.",
+        "answer": "dem",
+        "opts": [
+          "den",
+          "der",
+          "dem"
+        ],
+        "why": "يأتي حرف الجر قبل ضمير الوصل إذا تطلبه الفعل داخل الجملة الموصولة. يحدد المرجع جنس الضمير وعدده، ويحدد حرف الجر حالته. مثال der Kollege, mit dem ich arbeite؛ die Stelle, für die ich mich interessiere. يوضع الفعل المصرف في نهاية الجملة الموصولة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Die Stelle, für ___ ich mich interessiere.",
+        "answer": "die",
+        "opts": [
+          "dem",
+          "die",
+          "der"
+        ],
+        "why": "يأتي حرف الجر قبل ضمير الوصل إذا تطلبه الفعل داخل الجملة الموصولة. يحدد المرجع جنس الضمير وعدده، ويحدد حرف الجر حالته. مثال der Kollege, mit dem ich arbeite؛ die Stelle, für die ich mich interessiere. يوضع الفعل المصرف في نهاية الجملة الموصولة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Das Thema, über ___ wir sprechen.",
+        "answer": "das",
+        "opts": [
+          "das",
+          "dem",
+          "den"
+        ],
+        "why": "يأتي حرف الجر قبل ضمير الوصل إذا تطلبه الفعل داخل الجملة الموصولة. يحدد المرجع جنس الضمير وعدده، ويحدد حرف الجر حالته. مثال der Kollege, mit dem ich arbeite؛ die Stelle, für die ich mich interessiere. يوضع الفعل المصرف في نهاية الجملة الموصولة."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Das ist der Kollege, mit dem ich arbeite.",
+        "answer": "هذا هو الزميل الذي أعمل معه.",
+        "opts": [
+          "هذا الموضوع الذي نتحدث عنه.",
+          "هذا هو الزميل الذي أعمل معه.",
+          "هذه القواعد التي نلتزم بها."
+        ],
+        "why": "Das ist der Kollege, mit dem ich arbeite. — هذا هو الزميل الذي أعمل معه."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Das ist die Stelle, für die ich mich interessiere.",
+        "answer": "هذه الوظيفة التي أهتم بها.",
+        "opts": [
+          "هذه القواعد التي نلتزم بها.",
+          "هذا الموضوع الذي نتحدث عنه.",
+          "هذه الوظيفة التي أهتم بها."
+        ],
+        "why": "Das ist die Stelle, für die ich mich interessiere. — هذه الوظيفة التي أهتم بها."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: هذا الموضوع الذي نتحدث عنه.",
+        "answer": "Das ist das Thema, über das wir sprechen.",
+        "opts": [],
+        "why": "Das ist das Thema, über das wir sprechen. — هذا الموضوع الذي نتحدث عنه."
+      }
+    ]
+  },
+  {
+    "id": "studio-grammar-extra-b2-conditional",
+    "level": "B2",
+    "kind": "lesson",
+    "title": "الافتراض غير الواقعي في الماضي",
+    "subtitle": "Konjunktiv II Vergangenheit",
+    "goal": "عبّر عن الندم والبدائل الماضية",
+    "grammar": "للحديث عن حالة ماضية غير واقعة نستخدم hätte أو wäre مع Partizip II. في الشرط التابع يأتي الفعل المساعد في النهاية: Wenn ich früher losgefahren wäre. تتبع الجملة الرئيسية ترتيبها المعتاد: hätte ich den Zug erreicht. يختار المساعد وفق الفعل كما في Perfekt.",
+    "words": [
+      [
+        "hätte",
+        "لكان/لو كان لديه"
+      ],
+      [
+        "wäre",
+        "لكان"
+      ],
+      [
+        "rechtzeitig",
+        "في الوقت المناسب"
+      ],
+      [
+        "vermeiden",
+        "يتجنب"
+      ]
+    ],
+    "pairs": [
+      [
+        "Wenn ich früher losgefahren wäre, hätte ich den Zug erreicht.",
+        "لو انطلقت أبكر للحقت بالقطار."
+      ],
+      [
+        "Ich hätte den Fehler vermeiden können.",
+        "كان بإمكاني تجنب الخطأ."
+      ],
+      [
+        "Wäre ich informiert gewesen, hätte ich anders gehandelt.",
+        "لو كنت على علم لتصرفت بطريقة مختلفة."
+      ],
+      [
+        "Wir hätten rechtzeitig reagieren können.",
+        "كان بإمكاننا التصرف في الوقت المناسب."
+      ]
+    ],
+    "art": "B2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Wenn ich früher losgefahren ___.",
+        "answer": "wäre",
+        "opts": [
+          "wurde",
+          "wäre",
+          "hätte"
+        ],
+        "why": "للحديث عن حالة ماضية غير واقعة نستخدم hätte أو wäre مع Partizip II. في الشرط التابع يأتي الفعل المساعد في النهاية: Wenn ich früher losgefahren wäre. تتبع الجملة الرئيسية ترتيبها المعتاد: hätte ich den Zug erreicht. يختار المساعد وفق الفعل كما في Perfekt."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ich ___ den Zug erreicht.",
+        "answer": "hätte",
+        "opts": [
+          "hätte",
+          "wäre",
+          "sei"
+        ],
+        "why": "للحديث عن حالة ماضية غير واقعة نستخدم hätte أو wäre مع Partizip II. في الشرط التابع يأتي الفعل المساعد في النهاية: Wenn ich früher losgefahren wäre. تتبع الجملة الرئيسية ترتيبها المعتاد: hätte ich den Zug erreicht. يختار المساعد وفق الفعل كما في Perfekt."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Wir hätten reagieren ___.",
+        "answer": "können",
+        "opts": [
+          "gekonnt",
+          "kann",
+          "können"
+        ],
+        "why": "للحديث عن حالة ماضية غير واقعة نستخدم hätte أو wäre مع Partizip II. في الشرط التابع يأتي الفعل المساعد في النهاية: Wenn ich früher losgefahren wäre. تتبع الجملة الرئيسية ترتيبها المعتاد: hätte ich den Zug erreicht. يختار المساعد وفق الفعل كما في Perfekt."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Wenn ich früher losgefahren wäre, hätte ich den Zug erreicht.",
+        "answer": "لو انطلقت أبكر للحقت بالقطار.",
+        "opts": [
+          "لو كنت على علم لتصرفت بطريقة مختلفة.",
+          "لو انطلقت أبكر للحقت بالقطار.",
+          "كان بإمكاننا التصرف في الوقت المناسب."
+        ],
+        "why": "Wenn ich früher losgefahren wäre, hätte ich den Zug erreicht. — لو انطلقت أبكر للحقت بالقطار."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Ich hätte den Fehler vermeiden können.",
+        "answer": "كان بإمكاني تجنب الخطأ.",
+        "opts": [
+          "كان بإمكاننا التصرف في الوقت المناسب.",
+          "لو كنت على علم لتصرفت بطريقة مختلفة.",
+          "كان بإمكاني تجنب الخطأ."
+        ],
+        "why": "Ich hätte den Fehler vermeiden können. — كان بإمكاني تجنب الخطأ."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: لو كنت على علم لتصرفت بطريقة مختلفة.",
+        "answer": "Wäre ich informiert gewesen, hätte ich anders gehandelt.",
+        "opts": [],
+        "why": "Wäre ich informiert gewesen, hätte ich anders gehandelt. — لو كنت على علم لتصرفت بطريقة مختلفة."
+      }
+    ]
+  },
+  {
+    "id": "studio-course-extra-b2-negotiation",
+    "level": "B2",
+    "kind": "lesson",
+    "title": "التفاوض في العمل",
+    "subtitle": "Verhandlung",
+    "goal": "اعرض حلًا مشروطًا",
+    "grammar": "في التفاوض فرّق بين الموقف والمصلحة. استخدم Unter der Voraussetzung, dass ... لشرط واضح وWir wären bereit ... لعرض غير نهائي. اذكر القيود بلغة مهذبة مثل Allerdings müssten wir ... ثم لخص ما تم الاتفاق عليه قبل الالتزام.",
+    "words": [
+      [
+        "die Voraussetzung",
+        "الشرط"
+      ],
+      [
+        "der Spielraum",
+        "هامش المرونة"
+      ],
+      [
+        "das Angebot",
+        "العرض"
+      ],
+      [
+        "die Einigung",
+        "الاتفاق"
+      ]
+    ],
+    "pairs": [
+      [
+        "Wir wären bereit, den Preis anzupassen.",
+        "نحن مستعدون لتعديل السعر."
+      ],
+      [
+        "Allerdings müssten wir die Frist verlängern.",
+        "لكن علينا تمديد المهلة."
+      ],
+      [
+        "Unter der Voraussetzung, dass die Qualität stimmt, stimmen wir zu.",
+        "بشرط أن تكون الجودة مناسبة نوافق."
+      ],
+      [
+        "Wir haben eine Einigung erzielt.",
+        "توصلنا إلى اتفاق."
+      ]
+    ],
+    "art": "B2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Wir wären bereit, den Preis ___.",
+        "answer": "anzupassen",
+        "opts": [
+          "anzupassen",
+          "anpassen",
+          "angepasst"
+        ],
+        "why": "في التفاوض فرّق بين الموقف والمصلحة. استخدم Unter der Voraussetzung, dass ... لشرط واضح وWir wären bereit ... لعرض غير نهائي. اذكر القيود بلغة مهذبة مثل Allerdings müssten wir ... ثم لخص ما تم الاتفاق عليه قبل الالتزام."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Allerdings ___ wir die Frist verlängern.",
+        "answer": "müssten",
+        "opts": [
+          "müsste",
+          "müsst",
+          "müssten"
+        ],
+        "why": "في التفاوض فرّق بين الموقف والمصلحة. استخدم Unter der Voraussetzung, dass ... لشرط واضح وWir wären bereit ... لعرض غير نهائي. اذكر القيود بلغة مهذبة مثل Allerdings müssten wir ... ثم لخص ما تم الاتفاق عليه قبل الالتزام."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Eine Einigung ___.",
+        "answer": "erzielen",
+        "opts": [
+          "ablaufen",
+          "erzielen",
+          "begehen"
+        ],
+        "why": "في التفاوض فرّق بين الموقف والمصلحة. استخدم Unter der Voraussetzung, dass ... لشرط واضح وWir wären bereit ... لعرض غير نهائي. اذكر القيود بلغة مهذبة مثل Allerdings müssten wir ... ثم لخص ما تم الاتفاق عليه قبل الالتزام."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Wir wären bereit, den Preis anzupassen.",
+        "answer": "نحن مستعدون لتعديل السعر.",
+        "opts": [
+          "بشرط أن تكون الجودة مناسبة نوافق.",
+          "نحن مستعدون لتعديل السعر.",
+          "توصلنا إلى اتفاق."
+        ],
+        "why": "Wir wären bereit, den Preis anzupassen. — نحن مستعدون لتعديل السعر."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Allerdings müssten wir die Frist verlängern.",
+        "answer": "لكن علينا تمديد المهلة.",
+        "opts": [
+          "توصلنا إلى اتفاق.",
+          "بشرط أن تكون الجودة مناسبة نوافق.",
+          "لكن علينا تمديد المهلة."
+        ],
+        "why": "Allerdings müssten wir die Frist verlängern. — لكن علينا تمديد المهلة."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: بشرط أن تكون الجودة مناسبة نوافق.",
+        "answer": "Unter der Voraussetzung, dass die Qualität stimmt, stimmen wir zu.",
+        "opts": [],
+        "why": "Unter der Voraussetzung, dass die Qualität stimmt, stimmen wir zu. — بشرط أن تكون الجودة مناسبة نوافق."
+      }
+    ]
+  },
+  {
+    "id": "studio-course-extra-b2-argument",
+    "level": "B2",
+    "kind": "lesson",
+    "title": "عرض رأي متوازن",
+    "subtitle": "Stellungnahme",
+    "goal": "ادعم رأيك بحجة واعتراض",
+    "grammar": "ابدأ بتحديد القضية، ثم اعرض حججًا مدعومة بأمثلة. استخدم Einerseits ... andererseits ... للموازنة وZwar ... aber ... للاعتراف باعتراض ثم تقييده. بعد ظروف الربط مثل Dennoch يأتي الفعل المصرف في الموقع الثاني. اختم باستنتاج متناسب مع الأدلة.",
+    "words": [
+      [
+        "einerseits",
+        "من ناحية"
+      ],
+      [
+        "andererseits",
+        "من ناحية أخرى"
+      ],
+      [
+        "dennoch",
+        "مع ذلك"
+      ],
+      [
+        "der Einwand",
+        "الاعتراض"
+      ]
+    ],
+    "pairs": [
+      [
+        "Einerseits spart das Modell Zeit, andererseits entstehen Kosten.",
+        "من جهة يوفر النموذج الوقت، ومن جهة أخرى تنشأ تكاليف."
+      ],
+      [
+        "Zwar gibt es Vorteile, aber auch Risiken.",
+        "صحيح أن هناك مزايا، لكن هناك مخاطر أيضًا."
+      ],
+      [
+        "Dennoch halte ich den Vorschlag für sinnvoll.",
+        "مع ذلك أرى الاقتراح منطقيًا."
+      ],
+      [
+        "Der Einwand sollte berücksichtigt werden.",
+        "ينبغي أخذ الاعتراض في الحسبان."
+      ]
+    ],
+    "art": "B2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Dennoch ___ ich den Vorschlag für sinnvoll.",
+        "answer": "halte",
+        "opts": [
+          "ich halte",
+          "halten",
+          "halte"
+        ],
+        "why": "ابدأ بتحديد القضية، ثم اعرض حججًا مدعومة بأمثلة. استخدم Einerseits ... andererseits ... للموازنة وZwar ... aber ... للاعتراف باعتراض ثم تقييده. بعد ظروف الربط مثل Dennoch يأتي الفعل المصرف في الموقع الثاني. اختم باستنتاج متناسب مع الأدلة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Zwar gibt es Vorteile, ___ auch Risiken.",
+        "answer": "aber",
+        "opts": [
+          "dass",
+          "aber",
+          "weil"
+        ],
+        "why": "ابدأ بتحديد القضية، ثم اعرض حججًا مدعومة بأمثلة. استخدم Einerseits ... andererseits ... للموازنة وZwar ... aber ... للاعتراف باعتراض ثم تقييده. بعد ظروف الربط مثل Dennoch يأتي الفعل المصرف في الموقع الثاني. اختم باستنتاج متناسب مع الأدلة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Der Einwand sollte berücksichtigt ___.",
+        "answer": "werden",
+        "opts": [
+          "werden",
+          "worden",
+          "wird"
+        ],
+        "why": "ابدأ بتحديد القضية، ثم اعرض حججًا مدعومة بأمثلة. استخدم Einerseits ... andererseits ... للموازنة وZwar ... aber ... للاعتراف باعتراض ثم تقييده. بعد ظروف الربط مثل Dennoch يأتي الفعل المصرف في الموقع الثاني. اختم باستنتاج متناسب مع الأدلة."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Einerseits spart das Modell Zeit, andererseits entstehen Kosten.",
+        "answer": "من جهة يوفر النموذج الوقت، ومن جهة أخرى تنشأ تكاليف.",
+        "opts": [
+          "مع ذلك أرى الاقتراح منطقيًا.",
+          "من جهة يوفر النموذج الوقت، ومن جهة أخرى تنشأ تكاليف.",
+          "ينبغي أخذ الاعتراض في الحسبان."
+        ],
+        "why": "Einerseits spart das Modell Zeit, andererseits entstehen Kosten. — من جهة يوفر النموذج الوقت، ومن جهة أخرى تنشأ تكاليف."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Zwar gibt es Vorteile, aber auch Risiken.",
+        "answer": "صحيح أن هناك مزايا، لكن هناك مخاطر أيضًا.",
+        "opts": [
+          "ينبغي أخذ الاعتراض في الحسبان.",
+          "مع ذلك أرى الاقتراح منطقيًا.",
+          "صحيح أن هناك مزايا، لكن هناك مخاطر أيضًا."
+        ],
+        "why": "Zwar gibt es Vorteile, aber auch Risiken. — صحيح أن هناك مزايا، لكن هناك مخاطر أيضًا."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: مع ذلك أرى الاقتراح منطقيًا.",
+        "answer": "Dennoch halte ich den Vorschlag für sinnvoll.",
+        "opts": [],
+        "why": "Dennoch halte ich den Vorschlag für sinnvoll. — مع ذلك أرى الاقتراح منطقيًا."
+      }
+    ]
+  },
+  {
+    "id": "studio-course-extra-b2-report",
+    "level": "B2",
+    "kind": "lesson",
+    "title": "تقرير مشكلة واقتراح حل",
+    "subtitle": "Sachlicher Bericht",
+    "goal": "اكتب تقريرًا موضوعيًا",
+    "grammar": "افصل الوقائع عن التقييم. استخدم zeitliche Angaben مثل zunächst ثم anschließend لترتيب الأحداث. المبني للمجهول مفيد عندما لا يكون الفاعل مهمًا. اختتم بإجراءات قابلة للتنفيذ وتجنب الجزم بسبب لم تثبته المعلومات المتاحة.",
+    "words": [
+      [
+        "zunächst",
+        "أولًا"
+      ],
+      [
+        "anschließend",
+        "بعد ذلك"
+      ],
+      [
+        "die Ursache",
+        "السبب"
+      ],
+      [
+        "die Maßnahme",
+        "الإجراء"
+      ]
+    ],
+    "pairs": [
+      [
+        "Zunächst wurde der Fehler dokumentiert.",
+        "أولًا تم توثيق الخطأ."
+      ],
+      [
+        "Anschließend wurde das System überprüft.",
+        "بعد ذلك تم فحص النظام."
+      ],
+      [
+        "Die Ursache ist noch nicht eindeutig geklärt.",
+        "لم يُوضّح السبب بشكل قاطع بعد."
+      ],
+      [
+        "Weitere Maßnahmen werden empfohlen.",
+        "يُوصى بإجراءات إضافية."
+      ]
+    ],
+    "art": "B2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Zunächst ___ der Fehler dokumentiert.",
+        "answer": "wurde",
+        "opts": [
+          "ist worden",
+          "wurde",
+          "hat"
+        ],
+        "why": "افصل الوقائع عن التقييم. استخدم zeitliche Angaben مثل zunächst ثم anschließend لترتيب الأحداث. المبني للمجهول مفيد عندما لا يكون الفاعل مهمًا. اختتم بإجراءات قابلة للتنفيذ وتجنب الجزم بسبب لم تثبته المعلومات المتاحة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Anschließend wurde das System ___.",
+        "answer": "überprüft",
+        "opts": [
+          "überprüft",
+          "überprüfen",
+          "überprüfte"
+        ],
+        "why": "افصل الوقائع عن التقييم. استخدم zeitliche Angaben مثل zunächst ثم anschließend لترتيب الأحداث. المبني للمجهول مفيد عندما لا يكون الفاعل مهمًا. اختتم بإجراءات قابلة للتنفيذ وتجنب الجزم بسبب لم تثبته المعلومات المتاحة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Weitere Maßnahmen ___ empfohlen.",
+        "answer": "werden",
+        "opts": [
+          "wird",
+          "hat",
+          "werden"
+        ],
+        "why": "افصل الوقائع عن التقييم. استخدم zeitliche Angaben مثل zunächst ثم anschließend لترتيب الأحداث. المبني للمجهول مفيد عندما لا يكون الفاعل مهمًا. اختتم بإجراءات قابلة للتنفيذ وتجنب الجزم بسبب لم تثبته المعلومات المتاحة."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Zunächst wurde der Fehler dokumentiert.",
+        "answer": "أولًا تم توثيق الخطأ.",
+        "opts": [
+          "لم يُوضّح السبب بشكل قاطع بعد.",
+          "أولًا تم توثيق الخطأ.",
+          "يُوصى بإجراءات إضافية."
+        ],
+        "why": "Zunächst wurde der Fehler dokumentiert. — أولًا تم توثيق الخطأ."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Anschließend wurde das System überprüft.",
+        "answer": "بعد ذلك تم فحص النظام.",
+        "opts": [
+          "يُوصى بإجراءات إضافية.",
+          "لم يُوضّح السبب بشكل قاطع بعد.",
+          "بعد ذلك تم فحص النظام."
+        ],
+        "why": "Anschließend wurde das System überprüft. — بعد ذلك تم فحص النظام."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: لم يُوضّح السبب بشكل قاطع بعد.",
+        "answer": "Die Ursache ist noch nicht eindeutig geklärt.",
+        "opts": [],
+        "why": "Die Ursache ist noch nicht eindeutig geklärt. — لم يُوضّح السبب بشكل قاطع بعد."
+      }
+    ]
+  },
+  {
+    "id": "studio-grammar-extra-c1-nominalprep",
+    "level": "C1",
+    "kind": "lesson",
+    "title": "الروابط الاسمية الرسمية",
+    "subtitle": "Nominale Konnektoren",
+    "goal": "حوّل السبب والشرط إلى تراكيب اسمية",
+    "grammar": "تستعمل aufgrund وinfolge غالبًا مع Genitiv للتعبير عن السبب، وtrotz مع Genitiv للتنازل، وbei مع Dativ للشرط الظرفي. هذه التراكيب تضغط المعلومات في النص الرسمي، لكن الإفراط فيها قد يضعف الوضوح. انتبه إلى تغيير نهاية الاسم والصفة بحسب الحالة.",
+    "words": [
+      [
+        "aufgrund",
+        "بسبب"
+      ],
+      [
+        "infolge",
+        "نتيجة"
+      ],
+      [
+        "trotz",
+        "على الرغم"
+      ],
+      [
+        "bei Bedarf",
+        "عند الحاجة"
+      ]
+    ],
+    "pairs": [
+      [
+        "Aufgrund steigender Kosten wurde das Vorhaben verschoben.",
+        "تأجل المشروع بسبب ارتفاع التكاليف."
+      ],
+      [
+        "Trotz erheblicher Schwierigkeiten gelang der Versuch.",
+        "نجحت المحاولة رغم صعوبات كبيرة."
+      ],
+      [
+        "Bei Bedarf werden weitere Daten erhoben.",
+        "عند الحاجة تُجمع بيانات إضافية."
+      ],
+      [
+        "Infolge des Ausfalls kam es zu Verzögerungen.",
+        "حدث تأخير نتيجة التعطل."
+      ]
+    ],
+    "art": "B2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Aufgrund ___ Kosten.",
+        "answer": "steigender",
+        "opts": [
+          "steigender",
+          "steigende",
+          "steigenden"
+        ],
+        "why": "تستعمل aufgrund وinfolge غالبًا مع Genitiv للتعبير عن السبب، وtrotz مع Genitiv للتنازل، وbei مع Dativ للشرط الظرفي. هذه التراكيب تضغط المعلومات في النص الرسمي، لكن الإفراط فيها قد يضعف الوضوح. انتبه إلى تغيير نهاية الاسم والصفة بحسب الحالة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Trotz ___ Schwierigkeiten.",
+        "answer": "erheblicher",
+        "opts": [
+          "erhebliche",
+          "erheblichem",
+          "erheblicher"
+        ],
+        "why": "تستعمل aufgrund وinfolge غالبًا مع Genitiv للتعبير عن السبب، وtrotz مع Genitiv للتنازل، وbei مع Dativ للشرط الظرفي. هذه التراكيب تضغط المعلومات في النص الرسمي، لكن الإفراط فيها قد يضعف الوضوح. انتبه إلى تغيير نهاية الاسم والصفة بحسب الحالة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Infolge ___ Ausfalls.",
+        "answer": "des",
+        "opts": [
+          "den",
+          "des",
+          "dem"
+        ],
+        "why": "تستعمل aufgrund وinfolge غالبًا مع Genitiv للتعبير عن السبب، وtrotz مع Genitiv للتنازل، وbei مع Dativ للشرط الظرفي. هذه التراكيب تضغط المعلومات في النص الرسمي، لكن الإفراط فيها قد يضعف الوضوح. انتبه إلى تغيير نهاية الاسم والصفة بحسب الحالة."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Aufgrund steigender Kosten wurde das Vorhaben verschoben.",
+        "answer": "تأجل المشروع بسبب ارتفاع التكاليف.",
+        "opts": [
+          "عند الحاجة تُجمع بيانات إضافية.",
+          "تأجل المشروع بسبب ارتفاع التكاليف.",
+          "حدث تأخير نتيجة التعطل."
+        ],
+        "why": "Aufgrund steigender Kosten wurde das Vorhaben verschoben. — تأجل المشروع بسبب ارتفاع التكاليف."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Trotz erheblicher Schwierigkeiten gelang der Versuch.",
+        "answer": "نجحت المحاولة رغم صعوبات كبيرة.",
+        "opts": [
+          "حدث تأخير نتيجة التعطل.",
+          "عند الحاجة تُجمع بيانات إضافية.",
+          "نجحت المحاولة رغم صعوبات كبيرة."
+        ],
+        "why": "Trotz erheblicher Schwierigkeiten gelang der Versuch. — نجحت المحاولة رغم صعوبات كبيرة."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: عند الحاجة تُجمع بيانات إضافية.",
+        "answer": "Bei Bedarf werden weitere Daten erhoben.",
+        "opts": [],
+        "why": "Bei Bedarf werden weitere Daten erhoben. — عند الحاجة تُجمع بيانات إضافية."
+      }
+    ]
+  },
+  {
+    "id": "studio-grammar-extra-c1-indirect",
+    "level": "C1",
+    "kind": "lesson",
+    "title": "نقل الأقوال بدقة",
+    "subtitle": "Konjunktiv I und II",
+    "goal": "ميّز كلام المصدر عن موقف الكاتب",
+    "grammar": "يستخدم Konjunktiv I كثيرًا في نقل الكلام الرسمي لإسناد القول إلى مصدره: Er erklärte, er sei ... . عندما تتطابق صيغة Konjunktiv I مع Indikativ يمكن استعمال Konjunktiv II أو إعادة الصياغة لتجنب الالتباس. النقل لا يثبت صحة الادعاء بذاته.",
+    "words": [
+      [
+        "erklären",
+        "يصرّح"
+      ],
+      [
+        "angeben",
+        "يفيد"
+      ],
+      [
+        "behaupten",
+        "يدّعي"
+      ],
+      [
+        "zufolge",
+        "وفقًا لـ"
+      ]
+    ],
+    "pairs": [
+      [
+        "Die Sprecherin erklärte, sie sei informiert.",
+        "صرحت المتحدثة بأنها على علم."
+      ],
+      [
+        "Er gab an, er habe den Bericht gelesen.",
+        "أفاد بأنه قرأ التقرير."
+      ],
+      [
+        "Sie erklärten, sie hätten keine Hinweise.",
+        "أفادوا بأنه ليست لديهم مؤشرات."
+      ],
+      [
+        "Dem Bericht zufolge ist die Lage stabil.",
+        "وفقًا للتقرير، الوضع مستقر."
+      ]
+    ],
+    "art": "B2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Sie erklärte, sie ___ informiert.",
+        "answer": "sei",
+        "opts": [
+          "seien",
+          "sein",
+          "sei"
+        ],
+        "why": "يستخدم Konjunktiv I كثيرًا في نقل الكلام الرسمي لإسناد القول إلى مصدره: Er erklärte, er sei ... . عندما تتطابق صيغة Konjunktiv I مع Indikativ يمكن استعمال Konjunktiv II أو إعادة الصياغة لتجنب الالتباس. النقل لا يثبت صحة الادعاء بذاته."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Er gab an, er ___ den Bericht gelesen.",
+        "answer": "habe",
+        "opts": [
+          "hättet",
+          "habe",
+          "haben"
+        ],
+        "why": "يستخدم Konjunktiv I كثيرًا في نقل الكلام الرسمي لإسناد القول إلى مصدره: Er erklärte, er sei ... . عندما تتطابق صيغة Konjunktiv I مع Indikativ يمكن استعمال Konjunktiv II أو إعادة الصياغة لتجنب الالتباس. النقل لا يثبت صحة الادعاء بذاته."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Dem Bericht ___ ist die Lage stabil.",
+        "answer": "zufolge",
+        "opts": [
+          "zufolge",
+          "anstatt",
+          "trotz"
+        ],
+        "why": "يستخدم Konjunktiv I كثيرًا في نقل الكلام الرسمي لإسناد القول إلى مصدره: Er erklärte, er sei ... . عندما تتطابق صيغة Konjunktiv I مع Indikativ يمكن استعمال Konjunktiv II أو إعادة الصياغة لتجنب الالتباس. النقل لا يثبت صحة الادعاء بذاته."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Die Sprecherin erklärte, sie sei informiert.",
+        "answer": "صرحت المتحدثة بأنها على علم.",
+        "opts": [
+          "أفادوا بأنه ليست لديهم مؤشرات.",
+          "صرحت المتحدثة بأنها على علم.",
+          "وفقًا للتقرير، الوضع مستقر."
+        ],
+        "why": "Die Sprecherin erklärte, sie sei informiert. — صرحت المتحدثة بأنها على علم."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Er gab an, er habe den Bericht gelesen.",
+        "answer": "أفاد بأنه قرأ التقرير.",
+        "opts": [
+          "وفقًا للتقرير، الوضع مستقر.",
+          "أفادوا بأنه ليست لديهم مؤشرات.",
+          "أفاد بأنه قرأ التقرير."
+        ],
+        "why": "Er gab an, er habe den Bericht gelesen. — أفاد بأنه قرأ التقرير."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: أفادوا بأنه ليست لديهم مؤشرات.",
+        "answer": "Sie erklärten, sie hätten keine Hinweise.",
+        "opts": [],
+        "why": "Sie erklärten, sie hätten keine Hinweise. — أفادوا بأنه ليست لديهم مؤشرات."
+      }
+    ]
+  },
+  {
+    "id": "studio-grammar-extra-c1-substitute-passive",
+    "level": "C1",
+    "kind": "lesson",
+    "title": "بدائل المبني للمجهول",
+    "subtitle": "Passiversatzformen",
+    "goal": "نوّع الصياغة الأكاديمية",
+    "grammar": "تعبّر sich lassen + Infinitiv عن إمكانية تنفيذ إجراء: Das lässt sich prüfen. ويعبّر sein + zu + Infinitiv بحسب السياق عن إمكانية أو ضرورة: Die Frist ist einzuhalten. الصفة المنتهية بـ bar قد تدل على إمكانية، مثل überprüfbar. اختر الصياغة التي لا تغيّر المعنى المقصود.",
+    "words": [
+      [
+        "überprüfbar",
+        "قابل للتحقق"
+      ],
+      [
+        "nachvollziehbar",
+        "قابل للفهم"
+      ],
+      [
+        "einzuhalten",
+        "واجب الالتزام به"
+      ],
+      [
+        "sich lassen",
+        "يمكن أن"
+      ]
+    ],
+    "pairs": [
+      [
+        "Die Ergebnisse lassen sich überprüfen.",
+        "يمكن التحقق من النتائج."
+      ],
+      [
+        "Die Frist ist einzuhalten.",
+        "يجب الالتزام بالمهلة."
+      ],
+      [
+        "Die Aussage ist nachvollziehbar.",
+        "يمكن فهم التصريح."
+      ],
+      [
+        "Der Fehler lässt sich vermeiden.",
+        "يمكن تجنب الخطأ."
+      ]
+    ],
+    "art": "B2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Die Ergebnisse ___ sich überprüfen.",
+        "answer": "lassen",
+        "opts": [
+          "ließ",
+          "lassen",
+          "lässt"
+        ],
+        "why": "تعبّر sich lassen + Infinitiv عن إمكانية تنفيذ إجراء: Das lässt sich prüfen. ويعبّر sein + zu + Infinitiv بحسب السياق عن إمكانية أو ضرورة: Die Frist ist einzuhalten. الصفة المنتهية بـ bar قد تدل على إمكانية، مثل überprüfbar. اختر الصياغة التي لا تغيّر المعنى المقصود."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Die Frist ist ___.",
+        "answer": "einzuhalten",
+        "opts": [
+          "einzuhalten",
+          "einhalten",
+          "eingehalten werden"
+        ],
+        "why": "تعبّر sich lassen + Infinitiv عن إمكانية تنفيذ إجراء: Das lässt sich prüfen. ويعبّر sein + zu + Infinitiv بحسب السياق عن إمكانية أو ضرورة: Die Frist ist einzuhalten. الصفة المنتهية بـ bar قد تدل على إمكانية، مثل überprüfbar. اختر الصياغة التي لا تغيّر المعنى المقصود."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Der Fehler lässt sich ___.",
+        "answer": "vermeiden",
+        "opts": [
+          "vermieden",
+          "vermeidet",
+          "vermeiden"
+        ],
+        "why": "تعبّر sich lassen + Infinitiv عن إمكانية تنفيذ إجراء: Das lässt sich prüfen. ويعبّر sein + zu + Infinitiv بحسب السياق عن إمكانية أو ضرورة: Die Frist ist einzuhalten. الصفة المنتهية بـ bar قد تدل على إمكانية، مثل überprüfbar. اختر الصياغة التي لا تغيّر المعنى المقصود."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Die Ergebnisse lassen sich überprüfen.",
+        "answer": "يمكن التحقق من النتائج.",
+        "opts": [
+          "يمكن فهم التصريح.",
+          "يمكن التحقق من النتائج.",
+          "يمكن تجنب الخطأ."
+        ],
+        "why": "Die Ergebnisse lassen sich überprüfen. — يمكن التحقق من النتائج."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Die Frist ist einzuhalten.",
+        "answer": "يجب الالتزام بالمهلة.",
+        "opts": [
+          "يمكن تجنب الخطأ.",
+          "يمكن فهم التصريح.",
+          "يجب الالتزام بالمهلة."
+        ],
+        "why": "Die Frist ist einzuhalten. — يجب الالتزام بالمهلة."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: يمكن فهم التصريح.",
+        "answer": "Die Aussage ist nachvollziehbar.",
+        "opts": [],
+        "why": "Die Aussage ist nachvollziehbar. — يمكن فهم التصريح."
+      }
+    ]
+  },
+  {
+    "id": "studio-course-extra-c1-abstract",
+    "level": "C1",
+    "kind": "lesson",
+    "title": "كتابة ملخص أكاديمي",
+    "subtitle": "Wissenschaftliche Zusammenfassung",
+    "goal": "لخّص سؤال البحث والمنهج والنتائج",
+    "grammar": "يتضمن الملخص سؤال البحث والمنهج وأبرز النتائج وقيدًا مهمًا. استعمل untersucht, anhand, die Befunde legen nahe. لا تضف نتائج ليست موجودة في النص. ميّز بين ارتباط ومتغير سببي، واستعمل ألفاظ التحفظ حين تكون الأدلة محدودة.",
+    "words": [
+      [
+        "die Fragestellung",
+        "سؤال البحث"
+      ],
+      [
+        "anhand",
+        "استنادًا إلى"
+      ],
+      [
+        "der Befund",
+        "النتيجة"
+      ],
+      [
+        "die Einschränkung",
+        "القيد"
+      ]
+    ],
+    "pairs": [
+      [
+        "Die Studie untersucht den Zusammenhang zwischen zwei Variablen.",
+        "تبحث الدراسة العلاقة بين متغيرين."
+      ],
+      [
+        "Die Analyse erfolgte anhand erhobener Daten.",
+        "أُجري التحليل استنادًا إلى البيانات المجموعة."
+      ],
+      [
+        "Die Befunde legen nahe, dass weitere Forschung nötig ist.",
+        "تشير النتائج إلى ضرورة مزيد من البحث."
+      ],
+      [
+        "Die Aussagekraft bleibt jedoch begrenzt.",
+        "لكن قوة الدلالة تظل محدودة."
+      ]
+    ],
+    "art": "B2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Die Analyse erfolgte anhand ___ Daten.",
+        "answer": "erhobener",
+        "opts": [
+          "erhobener",
+          "erhobene",
+          "erhobenem"
+        ],
+        "why": "يتضمن الملخص سؤال البحث والمنهج وأبرز النتائج وقيدًا مهمًا. استعمل untersucht, anhand, die Befunde legen nahe. لا تضف نتائج ليست موجودة في النص. ميّز بين ارتباط ومتغير سببي، واستعمل ألفاظ التحفظ حين تكون الأدلة محدودة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Die Befunde ___ nahe, dass ...",
+        "answer": "legen",
+        "opts": [
+          "legt",
+          "lege",
+          "legen"
+        ],
+        "why": "يتضمن الملخص سؤال البحث والمنهج وأبرز النتائج وقيدًا مهمًا. استعمل untersucht, anhand, die Befunde legen nahe. لا تضف نتائج ليست موجودة في النص. ميّز بين ارتباط ومتغير سببي، واستعمل ألفاظ التحفظ حين تكون الأدلة محدودة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Die Aussagekraft bleibt jedoch ___.",
+        "answer": "begrenzt",
+        "opts": [
+          "begrenzte",
+          "begrenzt",
+          "begrenzen"
+        ],
+        "why": "يتضمن الملخص سؤال البحث والمنهج وأبرز النتائج وقيدًا مهمًا. استعمل untersucht, anhand, die Befunde legen nahe. لا تضف نتائج ليست موجودة في النص. ميّز بين ارتباط ومتغير سببي، واستعمل ألفاظ التحفظ حين تكون الأدلة محدودة."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Die Studie untersucht den Zusammenhang zwischen zwei Variablen.",
+        "answer": "تبحث الدراسة العلاقة بين متغيرين.",
+        "opts": [
+          "تشير النتائج إلى ضرورة مزيد من البحث.",
+          "تبحث الدراسة العلاقة بين متغيرين.",
+          "لكن قوة الدلالة تظل محدودة."
+        ],
+        "why": "Die Studie untersucht den Zusammenhang zwischen zwei Variablen. — تبحث الدراسة العلاقة بين متغيرين."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Die Analyse erfolgte anhand erhobener Daten.",
+        "answer": "أُجري التحليل استنادًا إلى البيانات المجموعة.",
+        "opts": [
+          "لكن قوة الدلالة تظل محدودة.",
+          "تشير النتائج إلى ضرورة مزيد من البحث.",
+          "أُجري التحليل استنادًا إلى البيانات المجموعة."
+        ],
+        "why": "Die Analyse erfolgte anhand erhobener Daten. — أُجري التحليل استنادًا إلى البيانات المجموعة."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: تشير النتائج إلى ضرورة مزيد من البحث.",
+        "answer": "Die Befunde legen nahe, dass weitere Forschung nötig ist.",
+        "opts": [],
+        "why": "Die Befunde legen nahe, dass weitere Forschung nötig ist. — تشير النتائج إلى ضرورة مزيد من البحث."
+      }
+    ]
+  },
+  {
+    "id": "studio-course-extra-c1-presentation",
+    "level": "C1",
+    "kind": "lesson",
+    "title": "عرض أكاديمي وأسئلة الجمهور",
+    "subtitle": "Fachvortrag",
+    "goal": "نظّم عرضًا وأجب بتحفظ",
+    "grammar": "قدّم هيكل العرض بعبارات zunächst وim Anschluss وabschließend. انتقل بين النقاط بوضوح، واستقبل السؤال بعبارة Darauf lässt sich nur eingeschränkt antworten عند نقص الأدلة. لا تعِد بما لا تستطيع توثيقه، وميّز بين نتائجك وتفسيرها.",
+    "words": [
+      [
+        "abschließend",
+        "ختامًا"
+      ],
+      [
+        "im Anschluss",
+        "لاحقًا"
+      ],
+      [
+        "eingeschränkt",
+        "بشكل محدود"
+      ],
+      [
+        "der Ausblick",
+        "النظرة المستقبلية"
+      ]
+    ],
+    "pairs": [
+      [
+        "Zunächst erläutere ich die Ausgangslage.",
+        "أوضح أولًا الوضع الأولي."
+      ],
+      [
+        "Im Anschluss gehe ich auf die Ergebnisse ein.",
+        "ثم أتطرق إلى النتائج."
+      ],
+      [
+        "Darauf lässt sich nur eingeschränkt antworten.",
+        "لا يمكن الإجابة على ذلك إلا بشكل محدود."
+      ],
+      [
+        "Abschließend skizziere ich den weiteren Forschungsbedarf.",
+        "أوضح ختامًا الحاجة إلى المزيد من البحث."
+      ]
+    ],
+    "art": "B2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Zunächst ___ ich die Ausgangslage.",
+        "answer": "erläutere",
+        "opts": [
+          "ich erläutere",
+          "erläutern",
+          "erläutere"
+        ],
+        "why": "قدّم هيكل العرض بعبارات zunächst وim Anschluss وabschließend. انتقل بين النقاط بوضوح، واستقبل السؤال بعبارة Darauf lässt sich nur eingeschränkt antworten عند نقص الأدلة. لا تعِد بما لا تستطيع توثيقه، وميّز بين نتائجك وتفسيرها."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ich gehe auf die Ergebnisse ___.",
+        "answer": "ein",
+        "opts": [
+          "mit",
+          "ein",
+          "aus"
+        ],
+        "why": "قدّم هيكل العرض بعبارات zunächst وim Anschluss وabschließend. انتقل بين النقاط بوضوح، واستقبل السؤال بعبارة Darauf lässt sich nur eingeschränkt antworten عند نقص الأدلة. لا تعِد بما لا تستطيع توثيقه، وميّز بين نتائجك وتفسيرها."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Darauf lässt sich eingeschränkt ___.",
+        "answer": "antworten",
+        "opts": [
+          "antworten",
+          "antwortet",
+          "geantwortet"
+        ],
+        "why": "قدّم هيكل العرض بعبارات zunächst وim Anschluss وabschließend. انتقل بين النقاط بوضوح، واستقبل السؤال بعبارة Darauf lässt sich nur eingeschränkt antworten عند نقص الأدلة. لا تعِد بما لا تستطيع توثيقه، وميّز بين نتائجك وتفسيرها."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Zunächst erläutere ich die Ausgangslage.",
+        "answer": "أوضح أولًا الوضع الأولي.",
+        "opts": [
+          "لا يمكن الإجابة على ذلك إلا بشكل محدود.",
+          "أوضح أولًا الوضع الأولي.",
+          "أوضح ختامًا الحاجة إلى المزيد من البحث."
+        ],
+        "why": "Zunächst erläutere ich die Ausgangslage. — أوضح أولًا الوضع الأولي."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Im Anschluss gehe ich auf die Ergebnisse ein.",
+        "answer": "ثم أتطرق إلى النتائج.",
+        "opts": [
+          "أوضح ختامًا الحاجة إلى المزيد من البحث.",
+          "لا يمكن الإجابة على ذلك إلا بشكل محدود.",
+          "ثم أتطرق إلى النتائج."
+        ],
+        "why": "Im Anschluss gehe ich auf die Ergebnisse ein. — ثم أتطرق إلى النتائج."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: لا يمكن الإجابة على ذلك إلا بشكل محدود.",
+        "answer": "Darauf lässt sich nur eingeschränkt antworten.",
+        "opts": [],
+        "why": "Darauf lässt sich nur eingeschränkt antworten. — لا يمكن الإجابة على ذلك إلا بشكل محدود."
+      }
+    ]
+  },
+  {
+    "id": "studio-course-extra-c1-policybrief",
+    "level": "C1",
+    "kind": "lesson",
+    "title": "مذكرة تحليل سياسات",
+    "subtitle": "Analytisches Memo",
+    "goal": "اعرض الخيارات والقيود",
+    "grammar": "ابدأ بتحديد السؤال والخيارات المتاحة، ثم قارن آثارها وفق معايير صريحة. استخدم unter Berücksichtigung وin Bezug auf لتحديد النطاق، وes empfiehlt sich لاقتراح مشروط. اذكر ما ينقص من معلومات بدل إخفاء عدم اليقين.",
+    "words": [
+      [
+        "die Handlungsoption",
+        "خيار العمل"
+      ],
+      [
+        "berücksichtigen",
+        "يأخذ بالحسبان"
+      ],
+      [
+        "der Zielkonflikt",
+        "تعارض الأهداف"
+      ],
+      [
+        "die Abwägung",
+        "الموازنة"
+      ]
+    ],
+    "pairs": [
+      [
+        "Die Handlungsoptionen werden anhand klarer Kriterien verglichen.",
+        "تُقارن خيارات العمل وفق معايير واضحة."
+      ],
+      [
+        "Unter Berücksichtigung der Kosten erscheint die Lösung tragfähig.",
+        "مع أخذ التكاليف بالحسبان يبدو الحل قابلًا للاستمرار."
+      ],
+      [
+        "Ein Zielkonflikt lässt sich nicht ausschließen.",
+        "لا يمكن استبعاد تعارض الأهداف."
+      ],
+      [
+        "Es empfiehlt sich, weitere Daten einzuholen.",
+        "يُستحسن الحصول على مزيد من البيانات."
+      ]
+    ],
+    "art": "B2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Anhand klarer ___ werden die Optionen verglichen.",
+        "answer": "Kriterien",
+        "opts": [
+          "Kriteriums",
+          "Kriterien",
+          "Kriterium"
+        ],
+        "why": "ابدأ بتحديد السؤال والخيارات المتاحة، ثم قارن آثارها وفق معايير صريحة. استخدم unter Berücksichtigung وin Bezug auf لتحديد النطاق، وes empfiehlt sich لاقتراح مشروط. اذكر ما ينقص من معلومات بدل إخفاء عدم اليقين."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ein Zielkonflikt lässt sich nicht ___.",
+        "answer": "ausschließen",
+        "opts": [
+          "ausschließen",
+          "ausgeschlossen",
+          "ausschließt"
+        ],
+        "why": "ابدأ بتحديد السؤال والخيارات المتاحة، ثم قارن آثارها وفق معايير صريحة. استخدم unter Berücksichtigung وin Bezug auf لتحديد النطاق، وes empfiehlt sich لاقتراح مشروط. اذكر ما ينقص من معلومات بدل إخفاء عدم اليقين."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Es empfiehlt sich, Daten ___.",
+        "answer": "einzuholen",
+        "opts": [
+          "einholen",
+          "eingeholt",
+          "einzuholen"
+        ],
+        "why": "ابدأ بتحديد السؤال والخيارات المتاحة، ثم قارن آثارها وفق معايير صريحة. استخدم unter Berücksichtigung وin Bezug auf لتحديد النطاق، وes empfiehlt sich لاقتراح مشروط. اذكر ما ينقص من معلومات بدل إخفاء عدم اليقين."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Die Handlungsoptionen werden anhand klarer Kriterien verglichen.",
+        "answer": "تُقارن خيارات العمل وفق معايير واضحة.",
+        "opts": [
+          "لا يمكن استبعاد تعارض الأهداف.",
+          "تُقارن خيارات العمل وفق معايير واضحة.",
+          "يُستحسن الحصول على مزيد من البيانات."
+        ],
+        "why": "Die Handlungsoptionen werden anhand klarer Kriterien verglichen. — تُقارن خيارات العمل وفق معايير واضحة."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Unter Berücksichtigung der Kosten erscheint die Lösung tragfähig.",
+        "answer": "مع أخذ التكاليف بالحسبان يبدو الحل قابلًا للاستمرار.",
+        "opts": [
+          "يُستحسن الحصول على مزيد من البيانات.",
+          "لا يمكن استبعاد تعارض الأهداف.",
+          "مع أخذ التكاليف بالحسبان يبدو الحل قابلًا للاستمرار."
+        ],
+        "why": "Unter Berücksichtigung der Kosten erscheint die Lösung tragfähig. — مع أخذ التكاليف بالحسبان يبدو الحل قابلًا للاستمرار."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: لا يمكن استبعاد تعارض الأهداف.",
+        "answer": "Ein Zielkonflikt lässt sich nicht ausschließen.",
+        "opts": [],
+        "why": "Ein Zielkonflikt lässt sich nicht ausschließen. — لا يمكن استبعاد تعارض الأهداف."
+      }
+    ]
+  },
+  {
+    "id": "studio-grammar-extra-c2-modalnuance",
+    "level": "C2",
+    "kind": "lesson",
+    "title": "الدلالة الاحتمالية للأفعال الناقصة",
+    "subtitle": "Subjektive Modalverben",
+    "goal": "فرّق بين الاستنتاج والادعاء",
+    "grammar": "قد يستخدم müssen للدلالة على استنتاج قوي، مثل Er muss es gewusst haben، وقد يستخدم dürfte للاحتمال. sollen ينقل ما يُقال عن شخص أو أمر، وwollen قد ينقل ادعاء الشخص عن نفسه: Er will es gesehen haben. السياق يحدد إن كان الفعل يعبر عن إلزام أم موقف معرفي.",
+    "words": [
+      [
+        "dürfte",
+        "يُرجح"
+      ],
+      [
+        "angeblich",
+        "حسب الادعاء"
+      ],
+      [
+        "die Vermutung",
+        "الافتراض"
+      ],
+      [
+        "das Indiz",
+        "المؤشر"
+      ]
+    ],
+    "pairs": [
+      [
+        "Er muss es gewusst haben.",
+        "لا بد أنه كان يعلم بذلك."
+      ],
+      [
+        "Die Ursache dürfte bekannt sein.",
+        "يُرجح أن السبب معروف."
+      ],
+      [
+        "Er soll den Vorfall beobachtet haben.",
+        "يُقال إنه شاهد الحادثة."
+      ],
+      [
+        "Sie will nichts bemerkt haben.",
+        "تدّعي أنها لم تلاحظ شيئًا."
+      ]
+    ],
+    "art": "B2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: استنتاج قوي: Er ___ es gewusst haben.",
+        "answer": "muss",
+        "opts": [
+          "muss",
+          "soll",
+          "will"
+        ],
+        "why": "قد يستخدم müssen للدلالة على استنتاج قوي، مثل Er muss es gewusst haben، وقد يستخدم dürfte للاحتمال. sollen ينقل ما يُقال عن شخص أو أمر، وwollen قد ينقل ادعاء الشخص عن نفسه: Er will es gesehen haben. السياق يحدد إن كان الفعل يعبر عن إلزام أم موقف معرفي."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: نقل ادعاء الشخص عن نفسه: Sie ___ nichts bemerkt haben.",
+        "answer": "will",
+        "opts": [
+          "muss",
+          "dürfte",
+          "will"
+        ],
+        "why": "قد يستخدم müssen للدلالة على استنتاج قوي، مثل Er muss es gewusst haben، وقد يستخدم dürfte للاحتمال. sollen ينقل ما يُقال عن شخص أو أمر، وwollen قد ينقل ادعاء الشخص عن نفسه: Er will es gesehen haben. السياق يحدد إن كان الفعل يعبر عن إلزام أم موقف معرفي."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: احتمال مرجح: Die Ursache ___ bekannt sein.",
+        "answer": "dürfte",
+        "opts": [
+          "wollte",
+          "dürfte",
+          "musste"
+        ],
+        "why": "قد يستخدم müssen للدلالة على استنتاج قوي، مثل Er muss es gewusst haben، وقد يستخدم dürfte للاحتمال. sollen ينقل ما يُقال عن شخص أو أمر، وwollen قد ينقل ادعاء الشخص عن نفسه: Er will es gesehen haben. السياق يحدد إن كان الفعل يعبر عن إلزام أم موقف معرفي."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Er muss es gewusst haben.",
+        "answer": "لا بد أنه كان يعلم بذلك.",
+        "opts": [
+          "يُقال إنه شاهد الحادثة.",
+          "لا بد أنه كان يعلم بذلك.",
+          "تدّعي أنها لم تلاحظ شيئًا."
+        ],
+        "why": "Er muss es gewusst haben. — لا بد أنه كان يعلم بذلك."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Die Ursache dürfte bekannt sein.",
+        "answer": "يُرجح أن السبب معروف.",
+        "opts": [
+          "تدّعي أنها لم تلاحظ شيئًا.",
+          "يُقال إنه شاهد الحادثة.",
+          "يُرجح أن السبب معروف."
+        ],
+        "why": "Die Ursache dürfte bekannt sein. — يُرجح أن السبب معروف."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: يُقال إنه شاهد الحادثة.",
+        "answer": "Er soll den Vorfall beobachtet haben.",
+        "opts": [],
+        "why": "Er soll den Vorfall beobachtet haben. — يُقال إنه شاهد الحادثة."
+      }
+    ]
+  },
+  {
+    "id": "studio-grammar-extra-c2-focus",
+    "level": "C2",
+    "kind": "lesson",
+    "title": "إبراز المعنى وترتيب المعلومات",
+    "subtitle": "Informationsstruktur",
+    "goal": "ميّز الموضوع والبؤرة",
+    "grammar": "يمكن تقديم عنصر إلى Vorfeld لتغيير التركيز مع بقاء الفعل المصرف في الموقع الثاني. صيغة Nicht X, sondern Y تصحح معلومة محددة، وEs ist X, das ... تبرز عنصرًا بعينه. لا يعني تغيير الترتيب دائمًا تغيير الحقيقة الأساسية؛ قد يغيّر موضع التركيز أو النبرة.",
+    "words": [
+      [
+        "ausschließlich",
+        "حصريًا"
+      ],
+      [
+        "gerade",
+        "بالذات"
+      ],
+      [
+        "entscheidend",
+        "حاسم"
+      ],
+      [
+        "hervorheben",
+        "يبرز"
+      ]
+    ],
+    "pairs": [
+      [
+        "Entscheidend ist die Qualität, nicht die Menge.",
+        "الحاسم هو الجودة لا الكمية."
+      ],
+      [
+        "Gerade diesen Punkt müssen wir klären.",
+        "يجب توضيح هذه النقطة بالذات."
+      ],
+      [
+        "Nicht der Preis, sondern die Leistung ist ausschlaggebend.",
+        "ليس السعر بل الأداء هو الحاسم."
+      ],
+      [
+        "Es ist die Umsetzung, die Schwierigkeiten bereitet.",
+        "إن التنفيذ هو الذي يسبب الصعوبات."
+      ]
+    ],
+    "art": "B2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Gerade diesen Punkt ___ wir klären.",
+        "answer": "müssen",
+        "opts": [
+          "wir müssen",
+          "muss",
+          "müssen"
+        ],
+        "why": "يمكن تقديم عنصر إلى Vorfeld لتغيير التركيز مع بقاء الفعل المصرف في الموقع الثاني. صيغة Nicht X, sondern Y تصحح معلومة محددة، وEs ist X, das ... تبرز عنصرًا بعينه. لا يعني تغيير الترتيب دائمًا تغيير الحقيقة الأساسية؛ قد يغيّر موضع التركيز أو النبرة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Nicht der Preis, ___ die Leistung ist ausschlaggebend.",
+        "answer": "sondern",
+        "opts": [
+          "oder auch nicht",
+          "sondern",
+          "weil"
+        ],
+        "why": "يمكن تقديم عنصر إلى Vorfeld لتغيير التركيز مع بقاء الفعل المصرف في الموقع الثاني. صيغة Nicht X, sondern Y تصحح معلومة محددة، وEs ist X, das ... تبرز عنصرًا بعينه. لا يعني تغيير الترتيب دائمًا تغيير الحقيقة الأساسية؛ قد يغيّر موضع التركيز أو النبرة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Es ist die Umsetzung, ___ Schwierigkeiten bereitet.",
+        "answer": "die",
+        "opts": [
+          "die",
+          "das",
+          "dem"
+        ],
+        "why": "يمكن تقديم عنصر إلى Vorfeld لتغيير التركيز مع بقاء الفعل المصرف في الموقع الثاني. صيغة Nicht X, sondern Y تصحح معلومة محددة، وEs ist X, das ... تبرز عنصرًا بعينه. لا يعني تغيير الترتيب دائمًا تغيير الحقيقة الأساسية؛ قد يغيّر موضع التركيز أو النبرة."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Entscheidend ist die Qualität, nicht die Menge.",
+        "answer": "الحاسم هو الجودة لا الكمية.",
+        "opts": [
+          "ليس السعر بل الأداء هو الحاسم.",
+          "الحاسم هو الجودة لا الكمية.",
+          "إن التنفيذ هو الذي يسبب الصعوبات."
+        ],
+        "why": "Entscheidend ist die Qualität, nicht die Menge. — الحاسم هو الجودة لا الكمية."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Gerade diesen Punkt müssen wir klären.",
+        "answer": "يجب توضيح هذه النقطة بالذات.",
+        "opts": [
+          "إن التنفيذ هو الذي يسبب الصعوبات.",
+          "ليس السعر بل الأداء هو الحاسم.",
+          "يجب توضيح هذه النقطة بالذات."
+        ],
+        "why": "Gerade diesen Punkt müssen wir klären. — يجب توضيح هذه النقطة بالذات."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: ليس السعر بل الأداء هو الحاسم.",
+        "answer": "Nicht der Preis, sondern die Leistung ist ausschlaggebend.",
+        "opts": [],
+        "why": "Nicht der Preis, sondern die Leistung ist ausschlaggebend. — ليس السعر بل الأداء هو الحاسم."
+      }
+    ]
+  },
+  {
+    "id": "studio-grammar-extra-c2-concession",
+    "level": "C2",
+    "kind": "lesson",
+    "title": "التنازل المركب والدقة الحجاجية",
+    "subtitle": "Konzessive Nuancen",
+    "goal": "اعترف بقيد دون هدم الحجة",
+    "grammar": "تستخدم wenngleich وobschon وselbst wenn لتقديم تنازل بدرجات مختلفة. wenngleich وobschon تربطان جملة تابعة، وselbst wenn قد يدل على شرط افتراضي لا يغير الاستنتاج. nichtsdestoweniger ظرف رابط يؤدي إلى موقع الفعل الثاني. اختر الرابط وفق العلاقة المنطقية لا وفق طول الكلمة.",
+    "words": [
+      [
+        "wenngleich",
+        "وإن كان"
+      ],
+      [
+        "obschon",
+        "على الرغم من أن"
+      ],
+      [
+        "selbst wenn",
+        "حتى لو"
+      ],
+      [
+        "nichtsdestoweniger",
+        "ومع ذلك"
+      ]
+    ],
+    "pairs": [
+      [
+        "Der Ansatz überzeugt, wenngleich Fragen offenbleiben.",
+        "النهج مقنع وإن بقيت أسئلة مفتوحة."
+      ],
+      [
+        "Obschon die Daten begrenzt sind, ist der Befund relevant.",
+        "رغم محدودية البيانات فإن النتيجة ذات صلة."
+      ],
+      [
+        "Selbst wenn die Kosten steigen, bleibt die Option sinnvoll.",
+        "حتى لو ارتفعت التكاليف يظل الخيار معقولًا."
+      ],
+      [
+        "Nichtsdestoweniger bedarf es weiterer Prüfung.",
+        "ومع ذلك يلزم مزيد من الفحص."
+      ]
+    ],
+    "art": "B2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Wenngleich Fragen ___.",
+        "answer": "offenbleiben",
+        "opts": [
+          "offen bleiben sie",
+          "offenbleiben",
+          "bleiben offen"
+        ],
+        "why": "تستخدم wenngleich وobschon وselbst wenn لتقديم تنازل بدرجات مختلفة. wenngleich وobschon تربطان جملة تابعة، وselbst wenn قد يدل على شرط افتراضي لا يغير الاستنتاج. nichtsdestoweniger ظرف رابط يؤدي إلى موقع الفعل الثاني. اختر الرابط وفق العلاقة المنطقية لا وفق طول الكلمة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Obschon die Daten begrenzt ___, ist der Befund relevant.",
+        "answer": "sind",
+        "opts": [
+          "sind",
+          "sie sind",
+          "sein"
+        ],
+        "why": "تستخدم wenngleich وobschon وselbst wenn لتقديم تنازل بدرجات مختلفة. wenngleich وobschon تربطان جملة تابعة، وselbst wenn قد يدل على شرط افتراضي لا يغير الاستنتاج. nichtsdestoweniger ظرف رابط يؤدي إلى موقع الفعل الثاني. اختر الرابط وفق العلاقة المنطقية لا وفق طول الكلمة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Nichtsdestoweniger ___ es weiterer Prüfung.",
+        "answer": "bedarf",
+        "opts": [
+          "es bedarf",
+          "bedürfen",
+          "bedarf"
+        ],
+        "why": "تستخدم wenngleich وobschon وselbst wenn لتقديم تنازل بدرجات مختلفة. wenngleich وobschon تربطان جملة تابعة، وselbst wenn قد يدل على شرط افتراضي لا يغير الاستنتاج. nichtsdestoweniger ظرف رابط يؤدي إلى موقع الفعل الثاني. اختر الرابط وفق العلاقة المنطقية لا وفق طول الكلمة."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Der Ansatz überzeugt, wenngleich Fragen offenbleiben.",
+        "answer": "النهج مقنع وإن بقيت أسئلة مفتوحة.",
+        "opts": [
+          "حتى لو ارتفعت التكاليف يظل الخيار معقولًا.",
+          "النهج مقنع وإن بقيت أسئلة مفتوحة.",
+          "ومع ذلك يلزم مزيد من الفحص."
+        ],
+        "why": "Der Ansatz überzeugt, wenngleich Fragen offenbleiben. — النهج مقنع وإن بقيت أسئلة مفتوحة."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Obschon die Daten begrenzt sind, ist der Befund relevant.",
+        "answer": "رغم محدودية البيانات فإن النتيجة ذات صلة.",
+        "opts": [
+          "ومع ذلك يلزم مزيد من الفحص.",
+          "حتى لو ارتفعت التكاليف يظل الخيار معقولًا.",
+          "رغم محدودية البيانات فإن النتيجة ذات صلة."
+        ],
+        "why": "Obschon die Daten begrenzt sind, ist der Befund relevant. — رغم محدودية البيانات فإن النتيجة ذات صلة."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: حتى لو ارتفعت التكاليف يظل الخيار معقولًا.",
+        "answer": "Selbst wenn die Kosten steigen, bleibt die Option sinnvoll.",
+        "opts": [],
+        "why": "Selbst wenn die Kosten steigen, bleibt die Option sinnvoll. — حتى لو ارتفعت التكاليف يظل الخيار معقولًا."
+      }
+    ]
+  },
+  {
+    "id": "studio-course-extra-c2-editorial",
+    "level": "C2",
+    "kind": "lesson",
+    "title": "تحرير نص معقد",
+    "subtitle": "Präzises Redigieren",
+    "goal": "حسّن الدقة والوضوح",
+    "grammar": "احذف الحشو الذي لا يضيف معنى، واستبدل التعميم غير المدعوم بصياغة تحدد النطاق. ميّز بين erforderlich وhinreichend: الضروري ليس بالضرورة كافيًا. راجع الإحالات الغامضة واستعمل اسم المرجع عندما تتعدد الاحتمالات. الهدف الوضوح لا استعمال مفردات صعبة لمجرد الصعوبة.",
+    "words": [
+      [
+        "erforderlich",
+        "ضروري"
+      ],
+      [
+        "hinreichend",
+        "كافٍ"
+      ],
+      [
+        "eindeutig",
+        "واضح بلا التباس"
+      ],
+      [
+        "präzisieren",
+        "يدقق"
+      ]
+    ],
+    "pairs": [
+      [
+        "Diese Bedingung ist notwendig, aber nicht hinreichend.",
+        "هذا الشرط ضروري لكنه غير كافٍ."
+      ],
+      [
+        "Die Aussage gilt nur unter bestimmten Voraussetzungen.",
+        "ينطبق القول فقط بشروط معينة."
+      ],
+      [
+        "Der Bezug des Pronomens ist nicht eindeutig.",
+        "مرجع الضمير غير واضح."
+      ],
+      [
+        "Die Schlussfolgerung sollte präzisiert werden.",
+        "ينبغي تدقيق الاستنتاج."
+      ]
+    ],
+    "art": "B2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: ضروري لكن ليس كافيًا: notwendig, aber nicht ___.",
+        "answer": "hinreichend",
+        "opts": [
+          "hinreichend",
+          "erforderlich",
+          "unvermeidlich"
+        ],
+        "why": "احذف الحشو الذي لا يضيف معنى، واستبدل التعميم غير المدعوم بصياغة تحدد النطاق. ميّز بين erforderlich وhinreichend: الضروري ليس بالضرورة كافيًا. راجع الإحالات الغامضة واستعمل اسم المرجع عندما تتعدد الاحتمالات. الهدف الوضوح لا استعمال مفردات صعبة لمجرد الصعوبة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Nur unter bestimmten ___.",
+        "answer": "Voraussetzungen",
+        "opts": [
+          "Voraussetzung",
+          "Voraussetzunges",
+          "Voraussetzungen"
+        ],
+        "why": "احذف الحشو الذي لا يضيف معنى، واستبدل التعميم غير المدعوم بصياغة تحدد النطاق. ميّز بين erforderlich وhinreichend: الضروري ليس بالضرورة كافيًا. راجع الإحالات الغامضة واستعمل اسم المرجع عندما تتعدد الاحتمالات. الهدف الوضوح لا استعمال مفردات صعبة لمجرد الصعوبة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Die Schlussfolgerung sollte präzisiert ___.",
+        "answer": "werden",
+        "opts": [
+          "wird",
+          "werden",
+          "worden"
+        ],
+        "why": "احذف الحشو الذي لا يضيف معنى، واستبدل التعميم غير المدعوم بصياغة تحدد النطاق. ميّز بين erforderlich وhinreichend: الضروري ليس بالضرورة كافيًا. راجع الإحالات الغامضة واستعمل اسم المرجع عندما تتعدد الاحتمالات. الهدف الوضوح لا استعمال مفردات صعبة لمجرد الصعوبة."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Diese Bedingung ist notwendig, aber nicht hinreichend.",
+        "answer": "هذا الشرط ضروري لكنه غير كافٍ.",
+        "opts": [
+          "مرجع الضمير غير واضح.",
+          "هذا الشرط ضروري لكنه غير كافٍ.",
+          "ينبغي تدقيق الاستنتاج."
+        ],
+        "why": "Diese Bedingung ist notwendig, aber nicht hinreichend. — هذا الشرط ضروري لكنه غير كافٍ."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Die Aussage gilt nur unter bestimmten Voraussetzungen.",
+        "answer": "ينطبق القول فقط بشروط معينة.",
+        "opts": [
+          "ينبغي تدقيق الاستنتاج.",
+          "مرجع الضمير غير واضح.",
+          "ينطبق القول فقط بشروط معينة."
+        ],
+        "why": "Die Aussage gilt nur unter bestimmten Voraussetzungen. — ينطبق القول فقط بشروط معينة."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: مرجع الضمير غير واضح.",
+        "answer": "Der Bezug des Pronomens ist nicht eindeutig.",
+        "opts": [],
+        "why": "Der Bezug des Pronomens ist nicht eindeutig. — مرجع الضمير غير واضح."
+      }
+    ]
+  },
+  {
+    "id": "studio-course-extra-c2-mediation",
+    "level": "C2",
+    "kind": "lesson",
+    "title": "وساطة بين وجهتي نظر",
+    "subtitle": "Sprachliche Mediation",
+    "goal": "انقل الخلاف بحياد",
+    "grammar": "تتطلب الوساطة تلخيص الموقفين دون نسبة دوافع غير موثقة إليهما. استخدم Während die eine Seite ...، legt die andere Wert auf ... للمقارنة، وEin möglicher gemeinsamer Nenner wäre ... لعرض مساحة مشتركة. ميّز ما اتُّفق عليه عما لا يزال محل نزاع.",
+    "words": [
+      [
+        "der gemeinsame Nenner",
+        "القاسم المشترك"
+      ],
+      [
+        "der Dissens",
+        "الخلاف"
+      ],
+      [
+        "vermitteln",
+        "يتوسط"
+      ],
+      [
+        "die Interessenlage",
+        "وضع المصالح"
+      ]
+    ],
+    "pairs": [
+      [
+        "Während die eine Seite Flexibilität fordert, betont die andere Planungssicherheit.",
+        "بينما يطالب طرف بالمرونة يؤكد الآخر استقرار التخطيط."
+      ],
+      [
+        "Ein gemeinsamer Nenner wäre eine befristete Erprobung.",
+        "قد يكون القاسم المشترك تجربة محددة المدة."
+      ],
+      [
+        "Der Dissens betrifft vor allem die Umsetzung.",
+        "يتعلق الخلاف خصوصًا بالتنفيذ."
+      ],
+      [
+        "Die Interessenlagen sind gesondert zu betrachten.",
+        "يجب النظر إلى المصالح كل على حدة."
+      ]
+    ],
+    "art": "B2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Während die eine Seite Flexibilität ___, betont die andere Sicherheit.",
+        "answer": "fordert",
+        "opts": [
+          "sie fordert",
+          "fordern",
+          "fordert"
+        ],
+        "why": "تتطلب الوساطة تلخيص الموقفين دون نسبة دوافع غير موثقة إليهما. استخدم Während die eine Seite ...، legt die andere Wert auf ... للمقارنة، وEin möglicher gemeinsamer Nenner wäre ... لعرض مساحة مشتركة. ميّز ما اتُّفق عليه عما لا يزال محل نزاع."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Ein gemeinsamer Nenner ___ eine Erprobung.",
+        "answer": "wäre",
+        "opts": [
+          "gewesen",
+          "wäre",
+          "wären"
+        ],
+        "why": "تتطلب الوساطة تلخيص الموقفين دون نسبة دوافع غير موثقة إليهما. استخدم Während die eine Seite ...، legt die andere Wert auf ... للمقارنة، وEin möglicher gemeinsamer Nenner wäre ... لعرض مساحة مشتركة. ميّز ما اتُّفق عليه عما لا يزال محل نزاع."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Die Interessenlagen sind gesondert zu ___.",
+        "answer": "betrachten",
+        "opts": [
+          "betrachten",
+          "betrachtet",
+          "betrachte"
+        ],
+        "why": "تتطلب الوساطة تلخيص الموقفين دون نسبة دوافع غير موثقة إليهما. استخدم Während die eine Seite ...، legt die andere Wert auf ... للمقارنة، وEin möglicher gemeinsamer Nenner wäre ... لعرض مساحة مشتركة. ميّز ما اتُّفق عليه عما لا يزال محل نزاع."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Während die eine Seite Flexibilität fordert, betont die andere Planungssicherheit.",
+        "answer": "بينما يطالب طرف بالمرونة يؤكد الآخر استقرار التخطيط.",
+        "opts": [
+          "يتعلق الخلاف خصوصًا بالتنفيذ.",
+          "بينما يطالب طرف بالمرونة يؤكد الآخر استقرار التخطيط.",
+          "يجب النظر إلى المصالح كل على حدة."
+        ],
+        "why": "Während die eine Seite Flexibilität fordert, betont die andere Planungssicherheit. — بينما يطالب طرف بالمرونة يؤكد الآخر استقرار التخطيط."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Ein gemeinsamer Nenner wäre eine befristete Erprobung.",
+        "answer": "قد يكون القاسم المشترك تجربة محددة المدة.",
+        "opts": [
+          "يجب النظر إلى المصالح كل على حدة.",
+          "يتعلق الخلاف خصوصًا بالتنفيذ.",
+          "قد يكون القاسم المشترك تجربة محددة المدة."
+        ],
+        "why": "Ein gemeinsamer Nenner wäre eine befristete Erprobung. — قد يكون القاسم المشترك تجربة محددة المدة."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: يتعلق الخلاف خصوصًا بالتنفيذ.",
+        "answer": "Der Dissens betrifft vor allem die Umsetzung.",
+        "opts": [],
+        "why": "Der Dissens betrifft vor allem die Umsetzung. — يتعلق الخلاف خصوصًا بالتنفيذ."
+      }
+    ]
+  },
+  {
+    "id": "studio-course-extra-c2-critique",
+    "level": "C2",
+    "kind": "lesson",
+    "title": "نقد استدلال معقد",
+    "subtitle": "Argumentationskritik",
+    "goal": "افحص قوة الحجة والافتراضات",
+    "grammar": "افصل المقدمات عن الاستنتاج، وابحث عن الافتراضات غير المصرح بها. لا يكفي تزامن حدثين لإثبات السببية. استخدم Die Schlussfolgerung setzt voraus, dass ... لتحديد فرضية، وAus dem Befund folgt nicht zwangsläufig ... لتقييد استنتاج. قدم بديلًا قابلًا للفحص بدل مجرد رفض الحجة.",
+    "words": [
+      [
+        "die Prämisse",
+        "المقدمة المنطقية"
+      ],
+      [
+        "zwangsläufig",
+        "بالضرورة"
+      ],
+      [
+        "der Fehlschluss",
+        "المغالطة الاستدلالية"
+      ],
+      [
+        "die Gegenhypothese",
+        "الفرضية المضادة"
+      ]
+    ],
+    "pairs": [
+      [
+        "Die Schlussfolgerung setzt voraus, dass die Stichprobe repräsentativ ist.",
+        "يفترض الاستنتاج أن العينة تمثيلية."
+      ],
+      [
+        "Aus dem Befund folgt nicht zwangsläufig ein kausaler Zusammenhang.",
+        "لا تستلزم النتيجة بالضرورة علاقة سببية."
+      ],
+      [
+        "Eine alternative Erklärung wurde nicht ausgeschlossen.",
+        "لم يُستبعد تفسير بديل."
+      ],
+      [
+        "Die Gegenhypothese ist empirisch zu prüfen.",
+        "يجب فحص الفرضية المضادة تجريبيًا."
+      ]
+    ],
+    "art": "B2-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Die Schlussfolgerung setzt voraus, dass die Stichprobe repräsentativ ___.",
+        "answer": "ist",
+        "opts": [
+          "sein",
+          "ist",
+          "sie ist"
+        ],
+        "why": "افصل المقدمات عن الاستنتاج، وابحث عن الافتراضات غير المصرح بها. لا يكفي تزامن حدثين لإثبات السببية. استخدم Die Schlussfolgerung setzt voraus, dass ... لتحديد فرضية، وAus dem Befund folgt nicht zwangsläufig ... لتقييد استنتاج. قدم بديلًا قابلًا للفحص بدل مجرد رفض الحجة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Aus dem Befund folgt nicht ___ ein kausaler Zusammenhang.",
+        "answer": "zwangsläufig",
+        "opts": [
+          "zwangsläufig",
+          "ausschließlich zwingend",
+          "grundsätzlich immer"
+        ],
+        "why": "افصل المقدمات عن الاستنتاج، وابحث عن الافتراضات غير المصرح بها. لا يكفي تزامن حدثين لإثبات السببية. استخدم Die Schlussfolgerung setzt voraus, dass ... لتحديد فرضية، وAus dem Befund folgt nicht zwangsläufig ... لتقييد استنتاج. قدم بديلًا قابلًا للفحص بدل مجرد رفض الحجة."
+      },
+      {
+        "kind": "choose",
+        "q": "أكمل أو اختر: Die Gegenhypothese ist empirisch zu ___.",
+        "answer": "prüfen",
+        "opts": [
+          "geprüft",
+          "prüft",
+          "prüfen"
+        ],
+        "why": "افصل المقدمات عن الاستنتاج، وابحث عن الافتراضات غير المصرح بها. لا يكفي تزامن حدثين لإثبات السببية. استخدم Die Schlussfolgerung setzt voraus, dass ... لتحديد فرضية، وAus dem Befund folgt nicht zwangsläufig ... لتقييد استنتاج. قدم بديلًا قابلًا للفحص بدل مجرد رفض الحجة."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع إلى الجملة واختر ترجمتها.",
+        "de": "Die Schlussfolgerung setzt voraus, dass die Stichprobe repräsentativ ist.",
+        "answer": "يفترض الاستنتاج أن العينة تمثيلية.",
+        "opts": [
+          "لم يُستبعد تفسير بديل.",
+          "يفترض الاستنتاج أن العينة تمثيلية.",
+          "يجب فحص الفرضية المضادة تجريبيًا."
+        ],
+        "why": "Die Schlussfolgerung setzt voraus, dass die Stichprobe repräsentativ ist. — يفترض الاستنتاج أن العينة تمثيلية."
+      },
+      {
+        "kind": "choose",
+        "q": "ما معنى: Aus dem Befund folgt nicht zwangsläufig ein kausaler Zusammenhang.",
+        "answer": "لا تستلزم النتيجة بالضرورة علاقة سببية.",
+        "opts": [
+          "يجب فحص الفرضية المضادة تجريبيًا.",
+          "لم يُستبعد تفسير بديل.",
+          "لا تستلزم النتيجة بالضرورة علاقة سببية."
+        ],
+        "why": "Aus dem Befund folgt nicht zwangsläufig ein kausaler Zusammenhang. — لا تستلزم النتيجة بالضرورة علاقة سببية."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: لم يُستبعد تفسير بديل.",
+        "answer": "Eine alternative Erklärung wurde nicht ausgeschlossen.",
+        "opts": [],
+        "why": "Eine alternative Erklärung wurde nicht ausgeschlossen. — لم يُستبعد تفسير بديل."
+      }
+    ]
+  }
+]
