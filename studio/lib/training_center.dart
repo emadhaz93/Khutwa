@@ -23,7 +23,7 @@ class _TrainingCenterState extends State<TrainingCenter>{
   }
   @override Widget build(BuildContext context){
     final packs=trainingPacks.where((p)=>p.level==level).toList();
-    final completed=trainingPacks.where((p)=>widget.l.prefs.containsKey(p.readKey)).length;
+    final completed=trainingPacks.where((p)=>widget.l.readingScores.containsKey(p.id)).length;
     return Scaffold(appBar:AppBar(title:const Text('مركز المهارات')),body:ListView(padding:const EdgeInsets.all(16),children:[
       Container(padding:const EdgeInsets.all(20),decoration:BoxDecoration(borderRadius:BorderRadius.circular(24),gradient:const LinearGradient(colors:[navy,deepTeal])),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         const Icon(Icons.workspace_premium_rounded,color:gold,size:38),const SizedBox(height:9),const Text('الألمانية خارج الدرس',style:TextStyle(fontSize:24,fontWeight:FontWeight.w800,color:Colors.white)),
@@ -32,9 +32,9 @@ class _TrainingCenterState extends State<TrainingCenter>{
       ])),const SizedBox(height:14),heading('مستوى التدريب'),Wrap(spacing:5,children:Learning.levels.map((v)=>ChoiceChip(label:Text(v),selected:v==level,onSelected:(_)=>setState(()=>level=v))).toList()),const SizedBox(height:12),
       for(final p in packs)Padding(padding:const EdgeInsets.only(bottom:12),child:glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         heading(p.title),const SizedBox(height:5),caption('نص مترجم · ${p.questions.length} أسئلة فهم · مهمة كتابة'),
-        const SizedBox(height:10),if(widget.l.prefs.containsKey(p.readKey))caption('أفضل قراءة: ${widget.l.prefs.getInt(p.readKey)} / ${p.questions.length}'),
+        const SizedBox(height:10),if(widget.l.readingScores.containsKey(p.id))caption('أفضل قراءة: ${widget.l.readingScores[p.id]} / ${p.questions.length}'),
         const SizedBox(height:7),fullButton('تدريب القراءة',()=>open(p,false),icon:Icons.menu_book_rounded),
-        const SizedBox(height:6),SizedBox(width:double.infinity,child:OutlinedButton.icon(onPressed:()=>open(p,true),icon:const Icon(Icons.edit_note_rounded),label:Text(widget.l.prefs.containsKey(p.draftKey)?'استكمل الكتابة':'تدريب الكتابة')))
+        const SizedBox(height:6),SizedBox(width:double.infinity,child:OutlinedButton.icon(onPressed:()=>open(p,true),icon:const Icon(Icons.edit_note_rounded),label:Text(widget.l.writingDrafts.containsKey(p.id)?'استكمل الكتابة':'تدريب الكتابة')))
       ]))),
       caption('تدريبات أصلية لتنمية المهارات، وليست نماذج امتحانات Goethe أو telc الرسمية أو تقييمًا معتمدًا للمستوى.')
     ]));
@@ -51,8 +51,7 @@ class _ReadingLabState extends State<ReadingLab>{
     if(busy||finished||answers.length!=widget.pack.questions.length)return;
     setState(()=>busy=true);
     try{
-      final old=widget.l.prefs.getInt(widget.pack.readKey)??0;
-      if(!await widget.l.prefs.setInt(widget.pack.readKey,score>old?score:old))throw StateError('save');
+      await widget.l.saveReading(widget.pack.id,score);
       if(mounted)setState(()=>finished=true);
     }catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذر حفظ النتيجة. حاول مجددًا.')));}
     if(mounted)setState(()=>busy=false);
@@ -78,12 +77,12 @@ class WritingLab extends StatefulWidget{
   @override State<WritingLab> createState()=>_WritingLabState();
 }
 class _WritingLabState extends State<WritingLab>{
-  late final controller=TextEditingController(text:widget.l.prefs.getString(widget.pack.draftKey)??'');
+  late final controller=TextEditingController(text:widget.l.writingDrafts[widget.pack.id]??'');
   final checked=<int>{};bool revealed=false,busy=false;
   @override void dispose(){controller.dispose();super.dispose();}
   Future<void> save()async{
     setState(()=>busy=true);
-    try{if(!await widget.l.prefs.setString(widget.pack.draftKey,controller.text))throw StateError('save');if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تم حفظ مسودتك على الجهاز.')));}
+    try{await widget.l.saveWriting(widget.pack.id,controller.text);if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تم حفظ مسودتك على الجهاز.')));}
     catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذر حفظ المسودة.')));}
     if(mounted)setState(()=>busy=false);
   }
