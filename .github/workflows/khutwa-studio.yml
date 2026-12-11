@@ -82,7 +82,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.4-Screens
+          name: Khutwa-Studio-0.5-Screens
           path: build/studio/evidence/*.png
           if-no-files-found: warn
       - name: Build optimized native Flutter Android preview
@@ -93,9 +93,9 @@ jobs:
           tool=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
           "$tool" verify --verbose build/studio/build/app/outputs/flutter-apk/app-release.apk
           mkdir -p output
-          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-Studio-0.4.apk
+          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-Studio-0.5.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.4-Preview
-          path: output/Khutwa-Studio-0.4.apk
+          name: Khutwa-Studio-0.5-Preview
+          path: output/Khutwa-Studio-0.5.apk
           if-no-files-found: error
