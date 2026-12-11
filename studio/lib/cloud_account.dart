@@ -86,7 +86,7 @@ class _CloudAccountPageState extends State<CloudAccountPage>{
   }
   @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('حسابي وتقدمي')),body:ListView(padding:const EdgeInsets.all(18),children:[
     glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Icon(Icons.cloud_done_outlined,size:40,color:teal),const SizedBox(height:8),heading('تعلّمك معك'),caption('حساب اختياري يحفظ نسخة من تقدمك لاستعادتها على هاتف آخر. الحفظ المحلي يستمر دون حساب.')]),color:mint),
-    const SizedBox(height:14),
+    const SizedBox(height:12),glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(widget.l.name.isEmpty?'متعلم خطوة':widget.l.name),caption('المستوى الحالي: '+widget.l.targetLevel),caption('الدروس المتقنة: '+widget.l.completed.length.toString()),caption('نتائج الامتحانات المحفوظة: '+widget.l.examScores.length.toString()),caption('نقاط الخبرة: '+learningXp(widget.l).toString())])),const SizedBox(height:14),
     if(!CloudBackupApi.configured)...[heading('المزامنة غير مفعلة في هذه النسخة'),caption('تحتاج خدمة الحسابات إلى إعداد الخادم. لا يتم إرسال بريد أو بيانات الآن.'),const SizedBox(height:12),fullButton('حماية تقدمي محليًا',()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>ProgressVault(l:widget.l))))]else if(!api.signedIn)...[
       TextField(controller:email,enabled:!busy&&!sent,keyboardType:TextInputType.emailAddress,textDirection:TextDirection.ltr,decoration:const InputDecoration(labelText:'البريد الإلكتروني',border:OutlineInputBorder())),
       const SizedBox(height:10),
