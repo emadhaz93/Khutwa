@@ -121,7 +121,7 @@ void main(){
     expect(tester.widget<LevelWorld>(find.byType(LevelWorld)).selected,'B1');
     await tester.tap(find.descendant(of:find.byType(LevelWorld),matching:find.text('A1')));await tester.pumpAndSettle();
     expect(tester.widget<LevelWorld>(find.byType(LevelWorld)).selected,'A1');
-    await tester.scrollUntilVisible(find.byType(LessonRoad),250);expect(find.byType(LessonRoad),findsOneWidget);await capture(tester,shot,'03b-level-lessons');
+    await tester.scrollUntilVisible(find.byType(LessonRoad),250,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);expect(find.byType(LessonRoad),findsOneWidget);await capture(tester,shot,'03b-level-lessons');
     await tester.tap(find.text('الرئيسية'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
 
     await tester.ensureVisible(find.text('ابدأ التعلم'));await tester.tap(find.text('ابدأ التعلم'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
