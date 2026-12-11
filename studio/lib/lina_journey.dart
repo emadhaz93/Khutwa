@@ -67,7 +67,7 @@ Scenario recommendedScenario(Learning l){
 }
 int learningXp(Learning l)=>l.completed.length*30+scenarios.where((s)=>(l.conversations[s.id]??0)>=s.turns.length).length*20+l.internationalScores.values.where((v)=>v==3).length*30;
 String coachMessage(Learning l){
-  if(l.due().isNotEmpty)return 'في كلمات وتمارين جاهزة للمراجعة. نثبّت اللي تعلمته قبل ما نكمل.';
+  if(l.due().isNotEmpty)return 'في تمارين جاهزة للمراجعة. نثبّت اللي تعلمته قبل ما نكمل.';
   if(l.completed.isEmpty)return 'أنا لينا! سنبدأ من مستواك، ونتدرّب على موقف يناسب هدفك.';
   if(l.today>=l.goal)return 'رائع! حققت هدف الدروس اليوم. جرّب محادثة أو استرح.';
   return 'خطوة صغيرة اليوم تفرق بكرة. خلينا نكمّل الدرس التالي.';
@@ -122,7 +122,7 @@ class _FirstSessionPageState extends State<FirstSessionPage>{
     task(2,'طبّق في الحياة',scene.title,Icons.forum_outlined,dialogueDone,dialogue),
     task(3,'تحدّي الكلمات','اربط أربع كلمات بمعانيها',Icons.extension_rounded,gameDone,game),
     if(done==3)...[const SizedBox(height:6),glass(Column(children:[const Icon(Icons.workspace_premium_rounded,size:45,color:teal),heading('مغامرة مكتملة'),caption('خبرتك الكلية ${learningXp(l)} XP'),const SizedBox(height:10),fullButton('العودة للرئيسية',()=>Navigator.pop(context))]),color:mint)],
-    const SizedBox(height:10),caption('تُحتسب المهمة بعد إتقان الدرس أو الحصول على جميع الردود الصحيحة، وإكمال لعبة الكلمات. نتائج الدرس والمحادثة تُحفظ؛ علامة اللعبة تخص هذه الجلسة فقط.')
+    const SizedBox(height:10),caption('تُحتسب المهمة بعد إتقان الدرس أو الحصول على جميع الردود الصحيحة، وإكمال لعبة الكلمات. نتائج الدرس والمحادثة تُحفظ؛ علامات مهام المغامرة مؤقتة لهذه الجلسة فقط.')
   ]));
 }
 class FeatureTile extends StatelessWidget{
@@ -132,4 +132,31 @@ class FeatureTile extends StatelessWidget{
     SizedBox(height:76,width:double.infinity,child:artwork??Center(child:Icon(icon,size:48,color:navy))),
     Text(title,style:const TextStyle(fontWeight:FontWeight.w800,fontSize:16,color:ink)),const SizedBox(height:3),caption(subtitle)
   ]))));
+}
+
+class WordGameIllustration extends CustomPainter{
+  const WordGameIllustration();
+  @override void paint(Canvas c,Size s){
+    c.save();c.translate(s.width/2,s.height/2);
+    final scale=(s.shortestSide/90).clamp(.0,1.2).toDouble();c.scale(scale);
+    void card(double angle,double x,double y,Color color,Color mark,bool tick){
+      c.save();c.translate(x,y);c.rotate(angle);
+      final rect=RRect.fromRectAndRadius(const Rect.fromLTWH(-26,-34,52,68),const Radius.circular(11));
+      c.drawRRect(rect.shift(const Offset(2,4)),Paint()..color=const Color(0x25392e70));
+      c.drawRRect(rect,Paint()..color=color);
+      c.drawRRect(rect.deflate(4),Paint()..color=mark.withValues(alpha:.4)..style=PaintingStyle.stroke..strokeWidth=1.2);
+      if(tick){
+        final p=Path()..moveTo(-11,0)..lineTo(-3,8)..lineTo(13,-10);
+        c.drawPath(p,Paint()..color=mark..style=PaintingStyle.stroke..strokeWidth=4..strokeCap=StrokeCap.round..strokeJoin=StrokeJoin.round);
+      }else{
+        c.drawCircle(Offset.zero,12,Paint()..color=mark);
+        c.drawCircle(Offset.zero,5,Paint()..color=color);
+      }
+      c.restore();
+    }
+    card(-.24,-19,1,const Color(0xff9186d8),Colors.white,false);
+    card(.19,22,-1,const Color(0xffd6f969),navy,true);
+    c.restore();
+  }
+  @override bool shouldRepaint(covariant WordGameIllustration oldDelegate)=>false;
 }
