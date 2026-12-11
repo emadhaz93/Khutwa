@@ -76,11 +76,11 @@ class Shell extends StatefulWidget{
   @override State<Shell> createState()=>_ShellState();
 }
 class _ShellState extends State<Shell>{
-  int tab=0;bool reading=false,welcomed=false;String? browseLevel;String query='';String conversationLevel='all';
+  int tab=0;bool reading=false,welcomed=false,fullGerman=false;String? browseLevel;String query='';String conversationLevel='all';
   Learning get l=>widget.learning;
   Future<void> setup() async {
     final result=await Navigator.push<bool>(context,MaterialPageRoute(builder:(_)=>SetupPage(l:l)));
-    if(mounted&&result==true)setState((){browseLevel=l.level;});
+    if(mounted&&result==true)setState((){browseLevel=l.level;fullGerman=false;tab=0;});
   }
   Future<void> open(Unit unit)async{
     await Navigator.push(context,MaterialPageRoute(builder:(_)=>BriefPage(l:l,unit:unit)));
@@ -94,7 +94,7 @@ class _ShellState extends State<Shell>{
   }
   @override Widget build(BuildContext context){
     if(!l.started){if(!welcomed)return WelcomePage(l:l,onStart:()=>setState(()=>welcomed=true));return SetupPage(l:l,onDone:()=>setState((){}));}
-    if(l.international)return InternationalHome(l:l,onSettings:setup,onBackup:()=>openExtra(ProgressVault(l:l)),onAccount:()=>openExtra(CloudAccountPage(l:l)),onLanguages:()=>openExtra(LanguageLibrary(l:l)));
+    if(l.international&&(!fullGerman||l.targetLang!='de'))return InternationalHome(l:l,onSettings:setup,onBackup:()=>openExtra(ProgressVault(l:l)),onAccount:()=>openExtra(CloudAccountPage(l:l)),onLanguages:()=>openExtra(LanguageLibrary(l:l)),onFullGerman:l.targetLang=='de'?()=>setState((){fullGerman=true;tab=0;}):null);
     return Scaffold(
       body:DecoratedBox(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xfff5f6fa),Color(0xfff9f9fc),Color(0xffedf0f7)])),child:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:ListView(key:ValueKey(tab),padding:const EdgeInsets.fromLTRB(16,14,16,22),children: switch(tab){0=>home(),1=>path(),2=>reviews(),3=>conversations(),_=>profile()}))))),
       bottomNavigationBar:NavigationBar(selectedIndex:tab,onDestinationSelected:(v)=>setState(()=>tab=v),destinations:const [
@@ -114,6 +114,9 @@ class _ShellState extends State<Shell>{
     final scene=recommendedScenario(l);
     return [
       Row(children:[InkWell(onTap:()=>setState(()=>tab=4),customBorder:const CircleBorder(),child:Semantics(button:true,label:'فتح الملف الشخصي',child:learnerAvatar(42))),const SizedBox(width:9),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('KHUTWA',textDirection:TextDirection.ltr,style:TextStyle(letterSpacing:2,fontSize:11,fontWeight:FontWeight.w800,color:muted)),Text(l.name.isEmpty?'أهلًا بك':'أهلًا ${l.name}',style:const TextStyle(fontSize:23,fontWeight:FontWeight.w800,color:ink))])),IconButton(onPressed:()=>openExtra(LanguageLibrary(l:l)),icon:const Icon(Icons.language_rounded,color:ink),tooltip:'أكاديميات خطوة'),badge(l.level)]),
+      if(l.international&&l.targetLang=='de')...[
+        const SizedBox(height:8),glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('الأكاديمية الألمانية الكاملة'),caption('المنهج الموسع متاح حاليًا بالشرح العربي. اختيارات لغتك محفوظة.'),TextButton(onPressed:()=>setState(()=>fullGerman=false),child:const Text('العودة للدروس المترجمة'))])),
+      ],
       const SizedBox(height:15),
       LinaCoachCard(l:l,onOpen:()=>openExtra(FirstSessionPage(l:l))),
       const SizedBox(height:15),
