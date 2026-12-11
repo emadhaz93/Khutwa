@@ -440,4 +440,30 @@ void main(){
     expect(tester.widget<DialoguePage>(find.byType(DialoguePage)).scene.id,s.id);
     expect(l.conversations,isEmpty);expect(tester.takeException(),isNull);
   });
+
+  test('multilingual starter content and language preferences survive reload and export',()async{
+    final l=await Learning.load();
+    expect(internationalUnits.length,6);
+    expect(internationalUnits.map((u)=>u.level).toSet(),Learning.levels.toSet());
+    for(final u in internationalUnits){expect(u.titles.length,3);expect(u.explanations.length,3);expect(u.examples.every((e)=>e.length==4),isTrue);expect(u.questions.length,3);for(final q in u.questions){expect(q.correct,inInclusiveRange(0,2));expect(q.options.toSet().length,3);}}
+    l.uiLang='en';l.teachLang='fr';l.purpose='work';l.minutes=15;l.level='B2';l.started=true;
+    await l.saveInternational('intl-passive',3);
+    final restored=await Learning.load();
+    expect(restored.uiLang,'en');expect(restored.teachLang,'fr');expect(restored.level,'B2');expect(restored.internationalScores['intl-passive'],3);
+    expect(l.inspectProgress(l.exportProgress()).internationalScores['intl-passive'],3);
+    expect((await rootBundle.load('assets/welcome.mp4')).lengthInBytes,greaterThan(10000));
+  });
+  testWidgets('independent teaching language works in the international workspace', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;l.started=true;l.uiLang='en';l.teachLang='fr';l.level='B2';
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey();
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));await tester.pumpAndSettle();
+    expect(find.text('Your German journey'),findsOneWidget);
+    await capture(tester,shot,'18-international-home');
+    await tester.tap(find.text('Start your lesson'));await tester.pumpAndSettle();
+    expect(find.text('La voix passive'),findsOneWidget);expect(find.text('Understand the rule'),findsOneWidget);
+    await capture(tester,shot,'19-french-lesson');
+    expect(tester.takeException(),isNull);
+  });
 }
