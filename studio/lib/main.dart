@@ -33,6 +33,7 @@ part 'language_library.dart';
 part 'lina_journey.dart';
 part 'story_adventure.dart';
 part 'advanced_games.dart';
+part 'method_chapter.dart';
 part 'exam_center.dart';
 part 'cloud_account.dart';
 
@@ -131,6 +132,7 @@ class _ShellState extends State<Shell>{
         const SizedBox(height:10),Text(u.title,style:const TextStyle(fontSize:21,fontWeight:FontWeight.w800)),caption(u.goal),
         const SizedBox(height:10),fullButton(l.draft(u)!=null?'تابع من حيث توقفت':l.completed.containsKey(u.id)?'أعد التدريب':'ابدأ التعلم',()=>open(u),icon:Icons.play_arrow_rounded)
       ]))),
+      const SizedBox(height:12),InkWell(onTap:()=>openExtra(MethodChapterPage(l:l)),borderRadius:BorderRadius.circular(22),child:glass(Row(children:[const CircleAvatar(radius:28,backgroundColor:gold,child:Icon(Icons.menu_book_rounded,color:navy)),const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('منهاج خطوة الخاص'),caption('A1.01 · محادثتي الأولى · الفصل التجريبي المؤلف')])),const Icon(Icons.chevron_left,color:teal)]))),
       const SizedBox(height:15),heading('اكتشف عالمك'),const SizedBox(height:9),
       Row(crossAxisAlignment:CrossAxisAlignment.start,children:[
         Expanded(child:FeatureTile(title:'عالم خطوة',subtitle:'6 أحياء · 18 مهمة',icon:Icons.public,color:const Color(0xffe5efdd),artwork:const CustomPaint(painter:CityBuildingPainter(0,Color(0xffc77c45))),onTap:()=>openExtra(CityWorld(l:l)))),
