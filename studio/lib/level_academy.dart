@@ -37,6 +37,7 @@ class _LevelAcademyState extends State<LevelAcademy>{
       ])),
       const SizedBox(height:13),
       if(next!=null)...[glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[caption('المحطة التالية'),heading(next.title),caption(next.goal),const SizedBox(height:10),fullButton(l.draft(next)!=null?'استكمل الدرس':'ابدأ الدرس التالي',()=>open(next),icon:Icons.play_arrow_rounded)])),const SizedBox(height:12)],
+      glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('امتحانات المستوى $level'),caption('نموذجان مستقلان للتدريب والتقييم مع تصحيح مفصل.'),const SizedBox(height:9),fullButton('مركز الامتحانات',()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>ExamCenter(l:l,initialLevel:level))),icon:Icons.fact_check_outlined)])),const SizedBox(height:12),
       heading('استكشف المحطات'),const SizedBox(height:8),
       Wrap(spacing:6,runSpacing:4,children:[for(final c in [('all','الكل'),('lesson','الدروس'),('grammar','القواعد'),('reading','القراءة')])ChoiceChip(label:Text('${c.$2} (${all.where((u)=>c.$1=='all'||category(u)==c.$1).length})'),selected:section==c.$1,onSelected:(_)=>setState(()=>section=c.$1))]),
       const SizedBox(height:8),TextField(onChanged:(v)=>setState(()=>query=v),decoration:InputDecoration(prefixIcon:const Icon(Icons.search),hintText:'ابحث عن محطة أو كلمة',filled:true,fillColor:Colors.white,border:OutlineInputBorder(borderRadius:BorderRadius.circular(15)))),
