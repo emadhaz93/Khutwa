@@ -1070,7 +1070,7 @@ void main(){
   });
   test('delivery puzzles are solvable within budget and enforce pickup and obstacles',(){
     for(final m in deliveryMissions){
-      final seen=<String>{};final queue=< (int,bool,int)>[(m.start,false,0)];bool solved=false;
+      final seen=<String>{};final queue=<(int,bool,int)>[(m.start,false,0)];bool solved=false;
       while(queue.isNotEmpty){
         final (p,loaded,steps)=queue.removeAt(0);
         if(loaded&&p==m.destination){solved=true;break;}
@@ -1098,7 +1098,7 @@ void main(){
       final tile=find.byKey(ValueKey('delivery-cell-$n'));
       await tester.ensureVisible(tile);await tester.tap(tile);await tester.pumpAndSettle();
     }
-    await tester.scrollUntilVisible(find.text('أحسنت! أوصلت الطرد بنجاح.'),120);
+    await tester.ensureVisible(find.text('أحسنت! أوصلت الطرد بنجاح.'));
     expect(find.text('أحسنت! أوصلت الطرد بنجاح.'),findsOneWidget);expect(tester.takeException(),isNull);
   });
 

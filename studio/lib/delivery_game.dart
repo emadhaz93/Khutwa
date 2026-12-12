@@ -9,7 +9,7 @@ class DeliveryMission{
 }
 const deliveryMissions=[
  DeliveryMission('توصيل الخبز','Hole das Brot in der Bäckerei ab. Bring es danach zum Haus.','خذ الخبز من المخبز، ثم أوصله إلى المنزل.',12,2,15,{5,9},10),
- DeliveryMission('كتب إلى المدرسة','Hole das Paket an der Bibliothek ab. Bring es zur Schule. Vermeide die Baustellen.','خذ الطرد من المكتبة وأوصله إلى المدرسة. تجنب مواقع البناء.',0,7,14,{2,6,10},10),
+ DeliveryMission('كتب إلى المدرسة','Hole das Paket an der Bibliothek ab. Bring es zur Schule. Vermeide die Baustellen.','خذ الطرد من المكتبة وأوصله إلى المدرسة. تجنب مواقع البناء.',0,7,14,{2,6,10},12),
  DeliveryMission('مهمة محطة القطار','Hole die Unterlagen im Büro ab und bringe sie zum Bahnhof. Plane einen kurzen Weg.','خذ المستندات من المكتب وأوصلها إلى محطة القطار. خطط لمسار قصير.',15,4,3,{6,9,13},11),
 ];
 class DeliveryBoard{
@@ -39,7 +39,7 @@ class DeliveryGameEntry extends StatelessWidget{
    const SizedBox(height:4),const Text('خطط لمسارك واجمع الطرد وسلّمه.',style:TextStyle(color:Colors.white70,fontSize:12)),
    const SizedBox(height:8),const Text('ابدأ المغامرة ←',style:TextStyle(color:gold,fontWeight:FontWeight.w800,fontSize:12)),
   ])),
- ])))));
+ ]))));
 }
 class DeliveryGamePage extends StatefulWidget{
  const DeliveryGamePage({super.key});@override State<DeliveryGamePage> createState()=>_DeliveryGamePageState();

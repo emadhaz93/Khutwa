@@ -69,7 +69,7 @@ class MediaEditorialRow extends StatelessWidget{
    const SizedBox(height:4),caption(detail),const SizedBox(height:8),
    Row(children:[Expanded(child:Text(action,style:const TextStyle(fontWeight:FontWeight.w700,color:teal,fontSize:12))),const Icon(Icons.arrow_back_rounded,color:teal,size:17)]),
   ])),
- ])))));
+ ]))));
 }
 class RebornMediaArt extends CustomPainter{
  const RebornMediaArt({required this.kind,required this.variant});final int kind,variant;
