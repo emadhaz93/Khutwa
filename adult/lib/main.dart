@@ -1,0 +1,108 @@
+import 'dart:convert';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_tts/flutter_tts.dart';
+import 'cases.dart';
+
+const bg=Color(0xff10171f), surface=Color(0xff19242e), accent=Color(0xffa7e5c7), subdued=Color(0xffa9bac6), white=Color(0xfff5f7fa), rust=Color(0xffffb69f);
+void main() async {WidgetsFlutterBinding.ensureInitialized();runApp(AdultApp(store:Progress(await SharedPreferences.getInstance())));}
+class Progress extends ChangeNotifier{
+ Progress(this.prefs){try{final data=jsonDecode(prefs.getString('adult.progress.v1')??'{}');if(data is Map){for(final c in cases){final n=data[c.id];if(n is int&&n>=0&&n<=c.steps.length)best[c.id]=n;}}}catch(_){}}
+ final SharedPreferences prefs;final best=<String,int>{};
+ Future<void> record(CaseFile c,int score)async{
+  if(score<0||score>c.steps.length)throw ArgumentError('score');
+  if(best.containsKey(c.id)&&best[c.id]!>=score)return;
+  final next={...best,c.id:score};if(!await prefs.setString('adult.progress.v1',jsonEncode(next)))throw StateError('save');
+  best.addAll(next);notifyListeners();
+ }
+}
+class AdultApp extends StatelessWidget{
+ const AdultApp({super.key,required this.store});final Progress store;
+ @override Widget build(BuildContext context)=>MaterialApp(debugShowCheckedModeBanner:false,locale:const Locale('ar'),supportedLocales:const [Locale('ar')],localizationsDelegates:GlobalMaterialLocalizations.delegates,title:'KHUTWA',theme:ThemeData(brightness:Brightness.dark,useMaterial3:true,scaffoldBackgroundColor:bg,colorScheme:const ColorScheme.dark(primary:accent,onPrimary:bg,surface:surface,onSurface:white),fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans'],textTheme:const TextTheme(bodyMedium:TextStyle(color:white,fontSize:15,height:1.6)),appBarTheme:const AppBarTheme(backgroundColor:bg,foregroundColor:white,elevation:0),filledButtonTheme:FilledButtonThemeData(style:FilledButton.styleFrom(backgroundColor:accent,foregroundColor:bg,minimumSize:const Size.fromHeight(54),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(12)),textStyle:const TextStyle(fontSize:15,fontWeight:FontWeight.w800)))),home:Home(store:store));
+}
+Widget over(String s)=>Text(s,textDirection:TextDirection.ltr,style:const TextStyle(fontFamily:'NotoSans',fontSize:11,letterSpacing:1.6,color:accent,fontWeight:FontWeight.w700));
+Widget title(String s,{double size=26})=>Text(s,style:TextStyle(color:white,fontWeight:FontWeight.w800,fontSize:size,height:1.4));
+Widget small(String s)=>Text(s,style:const TextStyle(fontSize:13,color:subdued,height:1.6));
+Widget de(String s,{double size=21})=>Text(s,textDirection:TextDirection.ltr,textAlign:TextAlign.left,style:TextStyle(fontFamily:'NotoSans',fontSize:size,color:white,height:1.5,fontWeight:FontWeight.w600));
+Widget gap([double h=16])=>SizedBox(height:h);
+Widget block(Widget child,{Color color=surface})=>Container(width:double.infinity,padding:const EdgeInsets.all(18),decoration:BoxDecoration(color:color,borderRadius:BorderRadius.circular(18)),child:child);
+class Home extends StatefulWidget{
+ const Home({super.key,required this.store});final Progress store;
+ @override State<Home> createState()=>_HomeState();
+}
+class _HomeState extends State<Home>{
+ int tab=0;
+ void open(CaseFile c)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>Brief(c:c,store:widget.store)));
+ @override Widget build(BuildContext context)=>ListenableBuilder(listenable:widget.store,builder:(context,_) {
+  final store=widget.store;final next=cases.firstWhere((c)=>(store.best[c.id]??0)<c.steps.length,orElse:()=>cases.first);
+  return Scaffold(body:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:620),child:ListView(padding:const EdgeInsets.fromLTRB(22,18,22,22),children:[
+   Row(children:[over('KHUTWA / DE'),const Spacer(),small('A2–B1')]),gap(24),
+   if(tab==0)...[
+    title('الألمانية في الحياة.',size:32),small('تدرّب على محادثة ستحتاجها فعلًا، خطوة بخطوة.'),gap(22),
+    block(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+     Row(children:[over('FIELDWORK / 0${cases.indexOf(next)+1}'),const Spacer(),small('${next.level} · ${next.minutes} دقائق')]),gap(14),
+     const AspectRatio(aspectRatio:2.5,child:CustomPaint(painter:FieldArt())),gap(14),title(next.title),gap(6),small(next.context),gap(18),
+     FilledButton(onPressed:()=>open(next),child:const Text('ابدأ المحاكاة')),
+    ])),gap(22),title('مواقف أخرى',size:19),gap(8),
+    for(final c in cases.where((c)=>c.id!=next.id))CaseRow(c:c,best:store.best[c.id],onTap:()=>open(c)),
+   ]else...[
+    title('سجل التدريب',size:32),small('أفضل نتائجك محفوظة على هذا الجهاز. هذه ليست شهادة مستوى.'),gap(18),
+    for(final c in cases)CaseRow(c:c,best:store.best[c.id],onTap:()=>open(c)),
+    gap(16),small('النسخة الجديدة تحتوي على ثلاث محاكاة أصلية في A2 وB1؛ لا تشمل منهجًا كاملًا أو خدمات اجتماعية.'),
+   ],
+  ])))),bottomNavigationBar:NavigationBar(backgroundColor:surface,indicatorColor:const Color(0xff35594c),selectedIndex:tab,onDestinationSelected:(i)=>setState(()=>tab=i),destinations:const [NavigationDestination(icon:Icon(Icons.explore_outlined),label:'المواقف'),NavigationDestination(icon:Icon(Icons.bookmark_border),label:'سجلي')]));
+ });
+}
+class CaseRow extends StatelessWidget{
+ const CaseRow({super.key,required this.c,required this.best,required this.onTap});final CaseFile c;final int? best;final VoidCallback onTap;
+ @override Widget build(BuildContext context)=>Column(children:[ListTile(contentPadding:EdgeInsets.zero,onTap:onTap,title:title(c.title,size:17),subtitle:small('${c.level} · ${best==null?'لم تبدأ بعد':'أفضل نتيجة $best / ${c.steps.length}'}'),trailing:const Icon(Icons.chevron_left,color:accent)),const Divider(color:surface)]);
+}
+class FieldArt extends CustomPainter{
+ const FieldArt();
+ @override void paint(Canvas c,Size s){final p=Paint()..color=const Color(0xff3e6259)..style=PaintingStyle.stroke..strokeWidth=1.3;
+  for(int i=0;i<6;i++){final y=s.height*(.1+i*.14);c.drawPath(Path()..moveTo(0,y)..cubicTo(s.width*.32,y-s.height*.24,s.width*.65,y+s.height*.24,s.width,y),p);}
+  final center=Offset(s.width*.55,s.height*.5);
+  c.drawCircle(center,s.height*.37,Paint()..color=const Color(0xff35594c));
+  c.drawCircle(center,s.height*.25,Paint()..color=accent);
+  c.drawPath(Path()..moveTo(center.dx-12,center.dy+3)..lineTo(center.dx-2,center.dy+13)..lineTo(center.dx+16,center.dy-12),Paint()..color=bg..strokeWidth=3..strokeCap=StrokeCap.round..strokeJoin=StrokeJoin.round..style=PaintingStyle.stroke);
+ }
+ @override bool shouldRepaint(covariant FieldArt oldDelegate)=>false;
+}
+class Brief extends StatelessWidget{
+ const Brief({super.key,required this.c,required this.store});final CaseFile c;final Progress store;
+ @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:Text(c.level)),body:ListView(padding:const EdgeInsets.all(22),children:[
+  over('CASE / ${c.id.toUpperCase()}'),gap(12),title(c.title,size:30),gap(10),Text(c.context),gap(22),title('هدفك',size:18),gap(6),Text(c.goal),gap(24),title('عبارات تساعدك',size:19),gap(12),
+  for(final n in c.notes)...[de(n.$1,size:18),gap(5),small(n.$2),gap(13),const Divider(color:surface),gap(8)],
+  gap(12),small('خمس خطوات. اختر الرد أو اكتب عبارة. ستتلقى تفسيرًا لغويًا بعد كل إجابة. التصحيح الكتابي يقبل الصيغ المدرجة فقط؛ ليس تقييمًا حرًا بالذكاء الاصطناعي.'),
+ ]),bottomNavigationBar:SafeArea(child:Padding(padding:const EdgeInsets.all(18),child:FilledButton(onPressed:()=>Navigator.pushReplacement(context,MaterialPageRoute(builder:(_)=>Session(c:c,store:store))),child:const Text('ادخل الحوار')))));
+}
+class Session extends StatefulWidget{
+ const Session({super.key,required this.c,required this.store});final CaseFile c;final Progress store;
+ @override State<Session> createState()=>_SessionState();
+}
+class _SessionState extends State<Session>{
+ final input=TextEditingController();final tts=FlutterTts();int index=0,score=0;String selected='';bool checked=false,right=false,busy=false,done=false;String? failure;
+ final responses=<String>[];
+ Step get step=>widget.c.steps[index];
+ Future<void> listen()async{try{await tts.setLanguage('de-DE');await tts.setSpeechRate(.43);await tts.speak(step.line);}catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('الصوت غير متاح على هذا الجهاز.')));}}
+ void check(){final value=step.writing?input.text:selected;if(value.trim().isEmpty||checked)return;setState((){right=step.matches(value);if(right)score++;responses.add(value);checked=true;});}
+ Future<void> advance()async{if(!checked||busy)return;if(index+1<widget.c.steps.length){await tts.stop().catchError((_)=>0);if(mounted)setState((){index++;selected='';input.clear();checked=false;});return;}
+  setState((){busy=true;failure=null;});try{await widget.store.record(widget.c,score);if(mounted)setState(()=>done=true);}catch(_){if(mounted)setState(()=>failure='تعذر الحفظ. أعد المحاولة.');}finally{if(mounted)setState(()=>busy=false);}
+ }
+ @override void dispose(){input.dispose();tts.stop();super.dispose();}
+ @override Widget build(BuildContext context){
+  if(done)return Scaffold(appBar:AppBar(title:const Text('نتيجة المحاكاة')),body:ListView(padding:const EdgeInsets.all(22),children:[over('SESSION REPORT'),gap(),title('$score / ${widget.c.steps.length}',size:42),small('إجابات صحيحة من المحاولة الأولى · تم حفظ أفضل نتيجة'),gap(20),for(int i=0;i<responses.length;i++)...[
+   title(widget.c.steps[i].matches(responses[i])?'إجابة صحيحة':'تحتاج مراجعة',size:15),gap(5),de(widget.c.steps[i].answer,size:17),small(widget.c.steps[i].feedback),gap(13),const Divider(color:surface),
+  ],gap(),FilledButton(onPressed:()=>Navigator.pop(context),child:const Text('العودة للمواقف'))]));
+  return Scaffold(appBar:AppBar(title:Text('${index+1} / ${widget.c.steps.length}'),actions:[Padding(padding:const EdgeInsetsDirectional.only(end:18),child:Center(child:over(widget.c.level)))]),body:ListView(key:ValueKey(index),padding:const EdgeInsets.all(20),children:[
+   LinearProgressIndicator(value:(index+(checked?1:0))/widget.c.steps.length,color:accent,backgroundColor:surface),gap(24),
+   over('DIALOGUE'),gap(8),block(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[Row(children:[Expanded(child:over(step.speaker.toUpperCase())),IconButton(onPressed:listen,tooltip:'استمع',icon:const Icon(Icons.volume_up_outlined,color:accent))]),gap(8),de(step.line,size:23)])),gap(22),
+   title(step.task,size:19),gap(12),
+   if(step.writing)TextField(controller:input,enabled:!checked,textDirection:TextDirection.ltr,onChanged:(_)=>setState((){}),decoration:const InputDecoration(hintText:'Antwort auf Deutsch …',border:OutlineInputBorder()))
+   else for(final option in step.options)Padding(padding:const EdgeInsets.only(bottom:9),child:OutlinedButton(style:OutlinedButton.styleFrom(padding:const EdgeInsets.all(15),alignment:Alignment.centerLeft,backgroundColor:selected==option?const Color(0xff35594c):surface,side:BorderSide(color:selected==option?accent:const Color(0xff34434d)),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(12))),onPressed:checked?null:()=>setState(()=>selected=option),child:de(option,size:16))),
+   if(checked)...[gap(),block(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[Text(right?'إجابة صحيحة':'صياغة مقترحة',style:TextStyle(color:right?accent:rust,fontWeight:FontWeight.w800)),gap(8),de(step.answer,size:17),gap(8),Text(step.feedback),gap(8),small(right?step.consequence:'بعد التصحيح: ${step.consequence}')]))],
+   if(failure!=null)Text(failure!,style:const TextStyle(color:rust)),
+  ]),bottomNavigationBar:SafeArea(child:Padding(padding:const EdgeInsets.all(18),child:FilledButton(onPressed:busy?null:checked?advance:(step.writing?input.text.trim().isNotEmpty:selected.isNotEmpty)?check:null,child:Text(checked?(index==widget.c.steps.length-1?'احفظ النتيجة':'تابع الحوار'):'تحقق من ردك')))));
+ }
+}
