@@ -227,7 +227,7 @@ class _AcademyRunState extends State<AcademyRun> with WidgetsBindingObserver{
   final locked=checked||saving||expired||error!=null;
   return Scaffold(appBar:AppBar(title:Text('${at+1} / ${answers.length}'),actions:[if(exam)Padding(padding:const EdgeInsetsDirectional.only(end:18),child:Center(child:over('${remaining~/60}:${(remaining%60).toString().padLeft(2,'0')}')))]),body:SingleChildScrollView(key:ValueKey(at),padding:const EdgeInsets.all(20),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
    LinearProgressIndicator(value:(at+1)/answers.length),gap(),over(task.label),gap(8),
-   if(task.kind==SkillKind.reading)block(de(task.source,size:19)),
+   if(task.kind==SkillKind.reading&&task.source.trim().isNotEmpty)block(de(task.source,size:19)),
    if(task.kind==SkillKind.listening)block(Column(children:[IconButton(onPressed:locked?null:listen,tooltip:'استمع إلى النص',icon:const Icon(Icons.play_circle_outline,size:44,color:accent)),small('استماع بصوت الجهاز · لا يظهر النص قبل التصحيح')])),
    gap(),title(task.question,size:21),gap(),
    if(task.options.isEmpty)TextField(controller:input,enabled:!locked,textDirection:TextDirection.ltr,decoration:const InputDecoration(border:OutlineInputBorder(),hintText:'Auf Deutsch …'),onChanged:(v)=>setState(()=>answers[at]=v))
