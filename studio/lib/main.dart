@@ -50,6 +50,7 @@ part 'rooms_v1.dart';
 part 'reborn_identity.dart';
 part 'delivery_game.dart';
 part 'practice_studio.dart';
+part 'workspace_navigation.dart';
 
 const ink=Color(0xff192b30), teal=Color(0xff176358), cream=Color(0xfff7f5ef), mint=Color(0xffe3f1e9), line=Color(0xffdedfd6), muted=Color(0xff50615f), gold=Color(0xfff2d78c), navy=Color(0xff142f33);
 
@@ -93,7 +94,7 @@ class Shell extends StatefulWidget{
 class _ShellState extends State<Shell>{
   final cloudSession=CloudBackupApi();
   @override void dispose(){cloudSession.clear();super.dispose();}
-  int tab=0,trainingView=0;bool reading=false,welcomed=false;late bool fullGerman=l.prefs.getBool('studio.fullGerman')??(l.uiLang=='ar');String? browseLevel;String query='';String conversationLevel='all';
+  int tab=0,trainingView=0,practiceMode=0;bool reading=false,welcomed=false;late bool fullGerman=l.prefs.getBool('studio.fullGerman')??(l.uiLang=='ar');String? browseLevel;String query='';String conversationLevel='all';
   Learning get l=>widget.learning;
   Future<void> setup() async {
     final result=await Navigator.push<bool>(context,MaterialPageRoute(builder:(_)=>SetupPage(l:l)));
@@ -118,14 +119,14 @@ class _ShellState extends State<Shell>{
     if(l.international&&(!fullGerman||l.targetLang!='de'))return InternationalHome(l:l,onSettings:setup,onBackup:()=>openExtra(ProgressVault(l:l)),onAccount:()=>openExtra(CloudAccountPage(l:l,session:cloudSession)),onLanguages:()=>openExtra(LanguageLibrary(l:l)),onFullGerman:l.targetLang=='de'?()=>chooseGermanWorkspace(true):null);
     return Scaffold(
       body:DecoratedBox(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xfff7f5ef),Color(0xfff7f5ef),Color(0xfff0f2eb)])),child:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:ListView(key:ValueKey('$tab-$trainingView'),padding:const EdgeInsets.fromLTRB(16,14,16,22),children: switch(tab){0=>home(),1=>path(),2=>trainingSpace(),3=>communitySpace(),_=>profile()}))))),
-      bottomNavigationBar:RebornDock(selected:tab,onSelect:(v)=>setState((){tab=v;if(v==2)trainingView=0;})));
+      bottomNavigationBar:RebornDock(selected:tab,onSelect:(v)=>setState((){tab=v;if(v==2){trainingView=0;practiceMode=0;}})));
   }
   Widget title(String h,String sub)=>Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(h,style:Theme.of(context).textTheme.headlineMedium),caption(sub)])),badge(l.level)]);
   Future<void> openExtra(Widget page)async{
     await Navigator.push(context,MaterialPageRoute(builder:(_)=>page));
     if(mounted)setState((){});
   }
-  void showTraining(int view)=>setState((){tab=2;trainingView=view;});
+  void showTraining(int view)=>setState((){tab=2;trainingView=view;if(view==1)practiceMode=1;else if(view==2)practiceMode=0;});
   List<Widget> home(){
     final u=l.next,all=l.forLevel(l.level),done=all.where((x)=>l.completed.containsKey(x.id)).length;
     final daily=l.challenges[l.challengeKey()],due=l.due().length,goal=math.max(1,l.goal);
@@ -137,7 +138,6 @@ class _ShellState extends State<Shell>{
           const RebornWordmark(),
           Text(l.name.isEmpty?'أهلًا بك':'أهلًا ${l.name}',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:24,fontWeight:FontWeight.w800,color:ink))
         ])),
-        IconButton(onPressed:()=>openExtra(CloudAccountPage(l:l,session:cloudSession)),icon:const Icon(Icons.cloud_outlined,color:teal),tooltip:'حفظ تقدمي في الحساب'),
         badge(l.level),
       ]),
       if(l.international&&l.targetLang=='de')...[
@@ -149,12 +149,11 @@ class _ShellState extends State<Shell>{
         onStart:()=>open(u),onPath:()=>setState(()=>tab=1)),
       const SizedBox(height:12),
       LinaCoachCard(l:l,onOpen:()=>openExtra(FirstSessionPage(l:l))),
-      const SizedBox(height:18),
-      RebornDailyDesk(due:due,daily:daily,xp:learningXp(l),streak:l.streak,
-        onReview:()=>showTraining(1),onChallenge:()=>openExtra(DailyHub(l:l))),
-      const SizedBox(height:20),
-      DashboardAction(icon:Icons.cloud_upload_outlined,title:cloudSession.signedIn?'حسابك متصل':'سجّل الدخول لحفظ مستواك',subtitle:'نسخة سحابية يدوية · تعلم دون حساب أيضًا',onTap:()=>openExtra(CloudAccountPage(l:l,session:cloudSession))),
-      const SizedBox(height:12),
+      const SizedBox(height:14),
+      const Divider(height:1,color:line),
+      if(due>0)PracticeUtilityRow(title:'راجع ما تعلمته',subtitle:'$due تمارين مستحقة',icon:Icons.refresh_rounded,onTap:()=>showTraining(1)),
+      PracticeUtilityRow(title:'تحدي اليوم',subtitle:daily==null?'خمس أسئلة · تدريب اختياري':'نتيجتك: $daily / 5',icon:Icons.bolt_rounded,onTap:()=>openExtra(DailyHub(l:l))),
+      const SizedBox(height:8),
     ];
   }
   List<Widget> trainingSpace(){
@@ -166,16 +165,20 @@ class _ShellState extends State<Shell>{
     return [
       PracticeStudioHeader(level:level),
       const SizedBox(height:12),
-      PracticeConversationStage(onDialogue:()=>showTraining(2),onShadow:()=>openExtra(const ShadowLibrary()),onPronounce:()=>openExtra(unit.words.isEmpty?const ListeningLibrary():SpeakingPage(unit:unit,phrases:unit.words)),onMedia:()=>openExtra(MediaStudioPage(l:l))),
-      const SizedBox(height:18),
-      PracticeLedger(due:l.due().length,challenge:l.challenges[l.challengeKey()],onReview:()=>showTraining(1),onDaily:()=>openExtra(DailyHub(l:l)),onExam:()=>openExtra(ExamCenter(l:l,initialLevel:level)),onSkills:()=>openExtra(TrainingCenter(l:l))),
-      const SizedBox(height:20),
-      PracticeAdventureStage(completed:l.deliveryBest.length,onCity:()=>openExtra(CityWorld(l:l)),onDelivery:()=>openExtra(DeliveryGamePage(learning:l))),
-      const SizedBox(height:8),
-      PracticeUtilityRow(title:'مختبر الألعاب',subtitle:'ذاكرة وتركيب ومهام',icon:Icons.sports_esports_outlined,onTap:()=>openExtra(GamesHub(l:l))),
-      PracticeUtilityRow(title:'مهمة المواعيد',subtitle:'حلّ مشكلة في جدولك',icon:Icons.event_available_outlined,onTap:()=>openExtra(const AppointmentGame())),
-      PracticeUtilityRow(title:'قصص خطوة',subtitle:'قرارات ونهايات',icon:Icons.auto_stories_outlined,onTap:()=>openExtra(StoryLibrary(l:l))),
-      PracticeUtilityRow(title:'مهمات التفكير',subtitle:'استنتج الإجابة بالألمانية',icon:Icons.psychology_outlined,onTap:()=>openExtra(QuestLibrary(l:l))),
+      PracticeModeSelector(selected:practiceMode,onSelect:(v)=>setState(()=>practiceMode=v)),
+      const SizedBox(height:14),
+      if(practiceMode==0)
+        PracticeConversationStage(onDialogue:()=>showTraining(2),onShadow:()=>openExtra(const ShadowLibrary()),onPronounce:()=>openExtra(unit.words.isEmpty?const ListeningLibrary():SpeakingPage(unit:unit,phrases:unit.words)),onMedia:()=>openExtra(MediaStudioPage(l:l))),
+      if(practiceMode==1)
+        PracticeLedger(due:l.due().length,challenge:l.challenges[l.challengeKey()],onReview:()=>showTraining(1),onDaily:()=>openExtra(DailyHub(l:l)),onExam:()=>openExtra(ExamCenter(l:l,initialLevel:level)),onSkills:()=>openExtra(TrainingCenter(l:l))),
+      if(practiceMode==2)...[
+        PracticeAdventureStage(completed:l.deliveryBest.length,onCity:()=>openExtra(CityWorld(l:l)),onDelivery:()=>openExtra(DeliveryGamePage(learning:l))),
+        const SizedBox(height:8),
+        PracticeUtilityRow(title:'مختبر الألعاب',subtitle:'ذاكرة وتركيب ومهام',icon:Icons.sports_esports_outlined,onTap:()=>openExtra(GamesHub(l:l))),
+        PracticeUtilityRow(title:'مهمة المواعيد',subtitle:'حلّ مشكلة في جدولك',icon:Icons.event_available_outlined,onTap:()=>openExtra(const AppointmentGame())),
+        PracticeUtilityRow(title:'قصص خطوة',subtitle:'قرارات ونهايات',icon:Icons.auto_stories_outlined,onTap:()=>openExtra(StoryLibrary(l:l))),
+        PracticeUtilityRow(title:'مهمات التفكير',subtitle:'استنتج الإجابة بالألمانية',icon:Icons.psychology_outlined,onTap:()=>openExtra(QuestLibrary(l:l))),
+      ],
     ];
   }
   Future<void> openCommunityAccount()async{
@@ -191,50 +194,50 @@ class _ShellState extends State<Shell>{
     }catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذر التحقق من صلاحية المجتمع.')));}
   }
   List<Widget> communitySpace()=>[
-    const RebornSectionTitle(index:'03',label:'COMMUNITY',title:'مجتمع خطوة',subtitle:'تدرب وفق مستواك واستعد للتعلّم مع الآخرين.'),
-    const SizedBox(height:16),
-    RebornCommunityHero(signedIn:cloudSession.signedIn,onConnect:openCommunityAccount,onAccount:()=>openExtra(CloudAccountPage(l:l,session:cloudSession))),
+    const Text('مجتمع خطوة',style:TextStyle(fontSize:29,color:ink,fontWeight:FontWeight.w800)),
+    const SizedBox(height:4),caption('تعلّم مع الآخرين عندما تتاح لك العضوية.'),
+    const SizedBox(height:14),
+    if(CloudBackupApi.communityPilot)...[
+      RebornCommunityHero(signedIn:cloudSession.signedIn,onConnect:openCommunityAccount,onAccount:()=>openExtra(CloudAccountPage(l:l,session:cloudSession))),
+      if(CloudBackupApi.roomPilot)PracticeUtilityRow(title:'غرف المحادثة حسب المستوى',subtitle:'للحسابات المصرح لها',icon:Icons.forum_outlined,onTap:()=>openExtra(LearningRoomsPage(api:cloudSession))),
+      const SizedBox(height:12),
+    ]else...[
+      panel(Row(crossAxisAlignment:CrossAxisAlignment.start,children:[const Icon(Icons.lock_outline,color:teal),const SizedBox(width:9),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('التواصل في تجربة مغلقة'),caption('المحادثات مع الآخرين ليست متاحة في هذه النسخة. يمكنك التدريب الفردي الآن.')]))]),color:mint),
+      const SizedBox(height:12),
+    ],
+    PracticeUtilityRow(title:'أندية المحادثة A1–C2',subtitle:'تدريب فردي بحسب المستوى',icon:Icons.groups_outlined,onTap:()=>openExtra(ClubsPage(l:l,session:cloudSession))),
+    PracticeUtilityRow(title:'تحديك الأسبوعي',subtitle:'من سجلّ دروسك الفعلي',icon:Icons.calendar_today_outlined,onTap:()=>openExtra(ClubsPage(l:l,session:cloudSession))),
     const SizedBox(height:12),
-    DashboardGroup(children:[
-      DashboardAction(icon:Icons.chat_bubble_outline_rounded,title:'غرف المحادثة حسب المستوى',subtitle:'تجربة نصية مغلقة · ليست مكالمات مباشرة',onTap:()=>openExtra(LearningRoomsPage(api:cloudSession))),
-      DashboardAction(icon:Icons.groups_rounded,title:'أندية المحادثة A1–C2',subtitle:'صف تدريبي فردي لكل مستوى',onTap:()=>openExtra(ClubsPage(l:l,session:cloudSession))),
-      DashboardAction(icon:Icons.emoji_events_rounded,title:'تحديك الأسبوعي',subtitle:'تحدٍ شخصي من سجلك الفعلي',onTap:()=>openExtra(ClubsPage(l:l,session:cloudSession))),
-      DashboardAction(icon:Icons.workspace_premium_rounded,title:'الإنجازات والأوسمة',subtitle:'مكافآت من نشاطك الحقيقي',onTap:()=>openExtra(RewardsPage(l:l))),
-    ]),
-    const SizedBox(height:20),
-    const DashboardHeading('مختبر المجتمع','خدمات غير مفتوحة بعد، دون نشاط أو أعداد وهمية.'),
-    const SizedBox(height:8),
-    DashboardGroup(children:const [
+    const ExpansionTile(key:ValueKey('community-roadmap'),tilePadding:EdgeInsets.zero,title:Text('حالة الخدمات الاجتماعية'),children:[
       PendingCommunityRow(icon:Icons.person_search_rounded,title:'شريك تعلّم متوافق',detail:'حسب المستوى واللغة وبموافقة الطرفين'),
       PendingCommunityRow(icon:Icons.person_add_alt_1_rounded,title:'إضافة باسم المستخدم',detail:'طلبات اتصال خاصة'),
-      PendingCommunityRow(icon:Icons.chat_bubble_outline_rounded,title:'غرف الدردشة',detail:'تحتاج صلاحيات وإشرافًا وإبلاغًا وحظرًا'),
-      PendingCommunityRow(icon:Icons.call_rounded,title:'اتصال صوتي حقيقي',detail:'يحتاج خدمة اتصال وموافقة الطرفين'),
-      PendingCommunityRow(icon:Icons.groups_2_rounded,title:'تحديات جماعية وصفوف مباشرة',detail:'تحتاج أعضاء حقيقيين وإدارة الغرف'),
-      PendingCommunityRow(icon:Icons.live_tv_rounded,title:'البث التعليمي والهدايا',detail:'مرحلة لاحقة بعد الحماية والإشراف'),
+      PendingCommunityRow(icon:Icons.chat_bubble_outline_rounded,title:'غرف الدردشة',detail:'عضوية وإشراف وإبلاغ وحظر'),
+      PendingCommunityRow(icon:Icons.call_rounded,title:'اتصال صوتي حقيقي',detail:'غير متاح بعد'),
+      PendingCommunityRow(icon:Icons.groups_2_rounded,title:'تحديات جماعية وصفوف مباشرة',detail:'غير متاحة بعد'),
+      PendingCommunityRow(icon:Icons.live_tv_rounded,title:'البث التعليمي والهدايا',detail:'غير متاح بعد'),
     ]),
-    const SizedBox(height:12),
-    fullButton('حسابي وحفظ المستوى',()=>openExtra(CloudAccountPage(l:l,session:cloudSession)),icon:Icons.account_circle_outlined),
   ];
   Widget shortcut(IconData icon,String label,Color bg,Color color,VoidCallback tap)=>InkWell(onTap:tap,borderRadius:BorderRadius.circular(20),child:glass(Column(children:[Icon(icon,color:color,size:31),const SizedBox(height:5),Text(label,textAlign:TextAlign.center,style:const TextStyle(color:ink,fontSize:12,fontWeight:FontWeight.w700))]),color:bg,padding:const EdgeInsets.symmetric(vertical:12,horizontal:4)));
   Widget stat(IconData icon,String title,String value,Color background,Color accent)=>panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[Icon(icon,color:accent,size:21),const SizedBox(width:5),Expanded(child:caption(title))]),const SizedBox(height:7),FittedBox(fit:BoxFit.scaleDown,alignment:AlignmentDirectional.centerStart,child:Text(value,textDirection:TextDirection.ltr,style:TextStyle(fontSize:25,fontWeight:FontWeight.w800,color:accent)))]),color:background,padding:const EdgeInsets.all(12));
   List<Widget> path(){
     final level=browseLevel??l.level,all=l.forLevel(level),done=all.where((x)=>l.completed.containsKey(x.id)).length;
     final list=l.forLevel(level,reading:reading).where((u)=>[u.title,u.subtitle,...u.words.expand((x)=>x)].join(' ').toLowerCase().contains(query.toLowerCase())).toList();
-    return [const RebornSectionTitle(index:'01',label:'ACADEMY',title:'أكاديميتك',subtitle:'رحلتك في اللغة الألمانية، من البداية إلى الإتقان.'),const SizedBox(height:10),
+    return [
+      const Text('مسار التعلّم',style:TextStyle(fontSize:29,color:ink,fontWeight:FontWeight.w800)),
+      const SizedBox(height:4),caption('تابع دروسك أو اختر مستوى آخر.'),
+      const SizedBox(height:10),
       if(all.isNotEmpty)pathNext(all.firstWhere((u)=>!l.completed.containsKey(u.id),orElse:()=>all.first)),
       const SizedBox(height:10),LevelWorld(learning:l,selected:level,onSelect:openLevel),
-      const SizedBox(height:14),const DashboardHeading('مكتبة الأكاديمية','المنهج والمراجع في مكان واحد'),const SizedBox(height:8),
-      DashboardGroup(children:[
-        DashboardAction(icon:Icons.menu_book_rounded,title:'منهاج خطوة الخاص',subtitle:'فصول مترابطة',onTap:()=>openExtra(MethodLibraryPage(l:l))),
-        DashboardAction(icon:Icons.explore_rounded,title:'خطتي التعليمية',subtitle:'خطة واختبار استرشادي',onTap:()=>openExtra(StudyPlan(l:l))),
-        DashboardAction(icon:Icons.map_outlined,title:'دليل الحياة',subtitle:'عبارات عملية',onTap:()=>openExtra(LifeGuide(l:l))),
-        DashboardAction(icon:Icons.language_rounded,title:'أكاديميات خطوة',subtitle:'اختر لغة التعلم',onTap:()=>openExtra(LanguageLibrary(l:l))),
-      ]),
-      const SizedBox(height:12),cityEntry(),const SizedBox(height:12),panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('مستوى $level'),const SizedBox(height:8),progress(done/all.length),const SizedBox(height:6),caption('$done من ${all.length} دروس')]),color:mint),
-      const SizedBox(height:13),SegmentedButton<bool>(segments:const [ButtonSegment(value:false,label:Text('الدروس'),icon:Icon(Icons.school_outlined)),ButtonSegment(value:true,label:Text('القراءة'),icon:Icon(Icons.menu_book_outlined))],selected:{reading},onSelectionChanged:(v)=>setState(()=>reading=v.first)),
-      const SizedBox(height:12),TextField(onChanged:(v)=>setState(()=>query=v),decoration:InputDecoration(prefixIcon:const Icon(Icons.search),hintText:'ابحث عن درس أو مفردة',filled:true,fillColor:Colors.white,border:OutlineInputBorder(borderRadius:BorderRadius.circular(15),borderSide:const BorderSide(color:line)))),
-      const SizedBox(height:14),if(list.isEmpty)caption('لا توجد نتائج. جرّب كلمة أخرى.'),
-      trainingEntry(),const SizedBox(height:10),grammarEntry(),const SizedBox(height:10),wordLabEntry(),const SizedBox(height:12),LessonRoad(units:list,learning:l,onOpen:open),
+      const SizedBox(height:10),
+      PracticeUtilityRow(title:'مكتبة الأكاديمية',subtitle:'القواعد والقاموس والمناهج والمراجع',icon:Icons.local_library_outlined,onTap:()=>openExtra(AcademyLibraryPage(learning:l))),
+      const SizedBox(height:12),
+      Row(children:[Expanded(child:heading('دروس $level')),caption('$done / ${all.length}')]),
+      const SizedBox(height:8),progress(all.isEmpty?0:done/all.length),
+      const SizedBox(height:12),
+      SegmentedButton<bool>(segments:const [ButtonSegment(value:false,label:Text('الدروس'),icon:Icon(Icons.school_outlined)),ButtonSegment(value:true,label:Text('القراءة'),icon:Icon(Icons.menu_book_outlined))],selected:{reading},onSelectionChanged:(v)=>setState(()=>reading=v.first)),
+      const SizedBox(height:10),TextField(onChanged:(v)=>setState(()=>query=v),decoration:InputDecoration(prefixIcon:const Icon(Icons.search),hintText:'ابحث عن درس أو مفردة',filled:true,fillColor:Colors.white,border:OutlineInputBorder(borderRadius:BorderRadius.circular(15),borderSide:const BorderSide(color:line)))),
+      const SizedBox(height:12),if(list.isEmpty)caption('لا توجد نتائج. جرّب كلمة أخرى.'),
+      LessonRoad(units:list,learning:l,onOpen:open),
     ];
   }
   Future<void> openLevel(String level)async{
@@ -306,9 +309,15 @@ class _ShellState extends State<Shell>{
       const SizedBox(height:12),DashboardAction(icon:Icons.cloud_done_outlined,title:'تسجيل الدخول وحفظ المستوى',subtitle:cloudSession.signedIn?'الحساب متصل · حفظ واستعادة يدوي':'الدخول بالبريد الإلكتروني · حساب اختياري',onTap:()=>openExtra(CloudAccountPage(l:l,session:cloudSession))),
       const SizedBox(height:10),glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('تقدّم الرحلة'),const SizedBox(height:7),Row(children:[Expanded(child:progress(done/all.length)),const SizedBox(width:8),Text('${(100*done/all.length).round()}%',textDirection:TextDirection.ltr,style:const TextStyle(fontFamily:'NotoSans',fontWeight:FontWeight.w800,color:ink))]),const SizedBox(height:6),caption('$done من ${all.length} دروس مكتملة')])),
       const SizedBox(height:10),Row(children:[Expanded(child:profileMetric(Icons.menu_book_outlined,'$learned','مفردة',teal)),const SizedBox(width:6),Expanded(child:profileMetric(Icons.school_outlined,'${l.completed.length}','درس مكتمل',const Color(0xffde8b2d))),const SizedBox(width:6),Expanded(child:profileMetric(Icons.calendar_month_outlined,'${l.days.length}','يوم تعلم',coral))]),
-      const SizedBox(height:12),glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('إنجازاتي'),const SizedBox(height:13),Row(children:[JourneyMedal(title:'أول درس',icon:Icons.star_rounded,earned:l.completed.isNotEmpty,color:coral),JourneyMedal(title:'3 أيام',icon:Icons.local_fire_department_rounded,earned:l.streak>=3,color:const Color(0xffe2a321)),JourneyMedal(title:'أول محادثة',icon:Icons.forum_rounded,earned:l.conversations.isNotEmpty,color:teal)])])),
+      const SizedBox(height:12),PracticeUtilityRow(title:'إنجازاتي',subtitle:'${achievements(l).where((a)=>a.earned).length} أوسمة مكتسبة · عرض المجموعة',icon:Icons.workspace_premium_outlined,onTap:()=>openExtra(RewardsPage(l:l))),
       const SizedBox(height:10),glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('نشاطي الأسبوعي'),const SizedBox(height:8),Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('$active أيام',style:const TextStyle(fontSize:19,fontWeight:FontWeight.w800,color:teal)),caption('من أصل 7 أيام')])),Expanded(flex:2,child:Row(crossAxisAlignment:CrossAxisAlignment.end,children:week.map((v)=>Expanded(child:Column(mainAxisAlignment:MainAxisAlignment.end,children:[Container(width:13,height:v.$2==0?12.0:(20+v.$2.clamp(0,5)*7.0).toDouble(),decoration:BoxDecoration(color:v.$2>0?teal:const Color(0xffbcdce0),borderRadius:BorderRadius.circular(5))),const SizedBox(height:4),caption(['','ن','ث','ر','خ','ج','س','ح'][v.$1])]))).toList()))])])),
-      const SizedBox(height:12),InkWell(onTap:()=>openExtra(CloudAccountPage(l:l,session:cloudSession)),borderRadius:BorderRadius.circular(20),child:glass(Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.account_circle_outlined,color:teal)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('حساب المشترك'),caption(CloudBackupApi.configured?'حفظ واستعادة تقدم الحساب':'ملف محلي · السحابة غير مفعلة')])),const Icon(Icons.chevron_left,color:teal)]))),const SizedBox(height:10),InkWell(onTap:()=>openExtra(ProgressVault(l:l)),borderRadius:BorderRadius.circular(20),child:glass(Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.shield_outlined,color:teal)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('حماية تقدمي'),caption('نسخ واستعادة بيانات التعلم')])),const Icon(Icons.chevron_left,color:teal)]))),const SizedBox(height:10),InkWell(onTap:()=>openExtra(const PrivacyPage()),borderRadius:BorderRadius.circular(20),child:glass(Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.privacy_tip_outlined,color:teal)),const SizedBox(width:10),Expanded(child:heading('الخصوصية وبياناتك')),const Icon(Icons.chevron_left,color:teal)]))),const SizedBox(height:12),caption('التقدم والإنجازات حسب نشاطك الفعلي. بياناتك محفوظة على هذا الجهاز.')
+      const SizedBox(height:10),
+      ExpansionTile(key:const ValueKey('profile-data'),tilePadding:EdgeInsets.zero,title:const Text('البيانات والخصوصية'),children:[
+        PracticeUtilityRow(title:'حماية تقدمي',subtitle:'نسخ واستعادة بيانات التعلم',icon:Icons.shield_outlined,onTap:()=>openExtra(ProgressVault(l:l))),
+        PracticeUtilityRow(title:'الخصوصية وبياناتك',subtitle:'طريقة حفظ البيانات',icon:Icons.privacy_tip_outlined,onTap:()=>openExtra(const PrivacyPage())),
+      ]),
+      const SizedBox(height:8),caption('التقدم حسب نشاطك الفعلي. البيانات محفوظة على هذا الجهاز.'),
+
     ];
   }
   Widget profileMetric(IconData icon,String number,String label,Color color)=>glass(Column(children:[Icon(icon,color:color,size:25),const SizedBox(height:4),FittedBox(fit:BoxFit.scaleDown,child:Text(number,textDirection:TextDirection.ltr,style:const TextStyle(fontFamily:'NotoSans',color:ink,fontSize:24,fontWeight:FontWeight.w800))),Text(label,textAlign:TextAlign.center,style:const TextStyle(color:muted,fontSize:10))]),padding:const EdgeInsets.symmetric(horizontal:4,vertical:10));

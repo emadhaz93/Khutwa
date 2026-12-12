@@ -179,7 +179,7 @@ void main(){
     expect(find.text('تعلّم من الخطأ'),findsOneWidget);
     expect(l.attempted,1);
     await tester.tap(find.byIcon(Icons.close_rounded));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
-    await tester.tap(find.byKey(const ValueKey('nav-training')));await tester.pumpAndSettle();await tester.scrollUntilVisible(find.text('المراجعة'),180);await tester.tap(find.text('المراجعة'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    await tester.tap(find.byKey(const ValueKey('nav-training')));await tester.pumpAndSettle();await tester.tap(find.text('راجع'));await tester.pumpAndSettle();await tester.scrollUntilVisible(find.text('المراجعة'),180);await tester.tap(find.text('المراجعة'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     expect(find.text('ابدأ المراجعة'),findsOneWidget);
     await tester.tap(find.text('ابدأ المراجعة'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.tap(find.text('صباح الخير'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
@@ -265,8 +265,11 @@ void main(){
     addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('nav-training')));await tester.pumpAndSettle();
-    expect(find.text('Shadowing'),findsOneWidget);expect(find.byType(PracticeConversationStage),findsOneWidget);expect(find.byType(PracticeLedger),findsOneWidget);
+    expect(find.text('Shadowing'),findsOneWidget);expect(find.byType(PracticeConversationStage),findsOneWidget);expect(find.byType(PracticeLedger),findsNothing);
+    await tester.tap(find.text('راجع'));await tester.pumpAndSettle();expect(find.byType(PracticeLedger),findsOneWidget);expect(find.byType(PracticeConversationStage),findsNothing);
     await tester.tap(find.byKey(const ValueKey('nav-community')));await tester.pumpAndSettle();
+    expect(find.text('اتصال صوتي حقيقي'),findsNothing);
+    await tester.ensureVisible(find.byKey(const ValueKey('community-roadmap')));await tester.tap(find.byKey(const ValueKey('community-roadmap')));await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('اتصال صوتي حقيقي'),150);
     expect(find.text('اتصال صوتي حقيقي'),findsOneWidget);
     expect(find.byType(PendingCommunityRow),findsWidgets);expect(tester.takeException(),isNull);
@@ -280,6 +283,8 @@ void main(){
     await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('nav-training')));await tester.pumpAndSettle();
     await capture(tester,shot,'37-practice-studio');
+    expect(find.text('عالم خطوة'),findsNothing);
+    await tester.tap(find.text('العب'));await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('عالم خطوة'),180);await tester.pumpAndSettle();
     await capture(tester,shot,'38-practice-explore');
     await tester.tap(find.text('عالم خطوة'));await tester.pumpAndSettle();
@@ -302,6 +307,7 @@ void main(){
     final shot=GlobalKey();await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));await tester.pumpAndSettle();
     expect(tester.takeException(),isNull);
     await tester.tap(find.byKey(const ValueKey('nav-academy')));await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('مكتبة الأكاديمية'),180);await tester.tap(find.text('مكتبة الأكاديمية'));await tester.pumpAndSettle();expect(find.byType(AcademyLibraryPage),findsOneWidget);
     await tester.scrollUntilVisible(find.text('دليل الحياة'),180,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.ensureVisible(find.text('دليل الحياة'));await tester.pumpAndSettle();await tester.tap(find.text('دليل الحياة'));await tester.pumpAndSettle();
     expect(find.byType(LifeGuide),findsOneWidget);
     await tester.enterText(find.byType(TextField),'Kaution');tester.testTextInput.hide();await tester.pumpAndSettle();
@@ -309,6 +315,7 @@ void main(){
     await tester.scrollUntilVisible(find.byTooltip('حفظ العبارة'),130,scrollable:find.byType(Scrollable).first);
     await tester.tap(find.byTooltip('حفظ العبارة'));await tester.pumpAndSettle();expect(l.favorites.length,1);
     await capture(tester,shot,'07-life-guide');expect(tester.takeException(),isNull);
+    await tester.tap(find.byType(BackButton));await tester.pumpAndSettle();
     await tester.tap(find.byType(BackButton));await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('nav-home')));await tester.pumpAndSettle();
     tester.state<ScrollableState>(find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first).position.jumpTo(0);await tester.pumpAndSettle();

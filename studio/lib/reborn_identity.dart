@@ -195,7 +195,7 @@ class RebornConnectionPainter extends CustomPainter{
 class RebornDock extends StatelessWidget{
  const RebornDock({super.key,required this.selected,required this.onSelect});
  final int selected;final ValueChanged<int> onSelect;
- static const labels=['اليوم','الأكاديمية','التدريب','المجتمع','حسابي'];
+ static const labels=['اليوم','تعلّم','تدرّب','المجتمع','حسابي'];
  static const keys=['nav-home','nav-academy','nav-training','nav-community','nav-account'];
  @override Widget build(BuildContext context)=>SafeArea(top:false,child:Padding(
   padding:const EdgeInsets.fromLTRB(12,5,12,8),
