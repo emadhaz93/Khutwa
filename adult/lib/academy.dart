@@ -129,11 +129,10 @@ const academyExams=[
 ];
 
 class GlassDock extends StatelessWidget{
- const GlassDock({super.key,required this.selected,required this.onSelect});
- final int selected;final ValueChanged<int> onSelect;
- @override Widget build(BuildContext context)=>SafeArea(top:false,child:Padding(padding:const EdgeInsets.fromLTRB(14,0,14,8),child:ClipRRect(borderRadius:BorderRadius.circular(24),child:BackdropFilter(filter:ui.ImageFilter.blur(sigmaX:16,sigmaY:16),child:DecoratedBox(decoration:BoxDecoration(color:const Color(0xb31b2b34),border:Border.all(color:const Color(0x55c0e1d9)),borderRadius:BorderRadius.circular(24)),child:Row(children:[
- for(int i=0;i<3;i++)Expanded(child:Semantics(button:true,selected:selected==i,child:InkWell(key:ValueKey('dock-$i'),onTap:()=>onSelect(i),child:Padding(padding:const EdgeInsets.symmetric(vertical:12,horizontal:3),child:Column(mainAxisSize:MainAxisSize.min,children:[
-  Icon([Icons.explore_outlined,Icons.auto_stories_outlined,Icons.insights_outlined][i],color:selected==i?accent:subdued),gap(4),Text(['المواقف','الأكاديمية','سجلي'][i],style:TextStyle(color:selected==i?accent:subdued,fontSize:12,fontWeight:selected==i?FontWeight.w800:FontWeight.w500)),
+ const GlassDock({super.key,required this.selected,required this.onSelect});final int selected;final ValueChanged<int> onSelect;
+ @override Widget build(BuildContext context)=>SafeArea(top:false,child:Padding(padding:const EdgeInsets.fromLTRB(12,0,12,8),child:ClipRRect(borderRadius:BorderRadius.circular(26),child:BackdropFilter(filter:ui.ImageFilter.blur(sigmaX:22,sigmaY:22),child:DecoratedBox(decoration:BoxDecoration(color:const Color(0xd9262b36),border:Border.all(color:const Color(0x40e0e4ec)),borderRadius:BorderRadius.circular(26)),child:Row(children:[
+ for(int i=0;i<4;i++)Expanded(child:Semantics(button:true,selected:selected==i,child:InkWell(key:ValueKey('dock-$i'),onTap:()=>onSelect(i),child:Padding(padding:const EdgeInsets.symmetric(vertical:9,horizontal:2),child:Column(mainAxisSize:MainAxisSize.min,children:[
+  Container(padding:const EdgeInsets.symmetric(horizontal:15,vertical:6),decoration:BoxDecoration(color:selected==i?accent:Colors.transparent,borderRadius:BorderRadius.circular(15)),child:Icon([Icons.home_outlined,Icons.auto_stories_outlined,Icons.public_outlined,Icons.insights_outlined][i],color:selected==i?bg:subdued,size:23)),gap(2),Text(['يومي','الأكاديمية','الحياة','سجلي'][i],style:TextStyle(color:selected==i?white:subdued,fontSize:11,fontWeight:selected==i?FontWeight.w700:FontWeight.w400)),
  ]))))),
  ]))))));
 }
@@ -169,7 +168,8 @@ class AcademyPanel extends StatefulWidget{
  @override State<AcademyPanel> createState()=>_AcademyPanelState();
 }
 class _AcademyPanelState extends State<AcademyPanel>{
- String level='A1';
+ String get level=>store.studyLevel;
+ Future<void> changeLevel(String value)async{try{await store.selectLevel(value);}catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذر حفظ المستوى.')));}}
  Progress get store=>widget.store;
  void open(BuildContext context,AcademyUnit unit)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyBrief(unit:unit,store:store)));
  @override Widget build(BuildContext context){
@@ -179,7 +179,7 @@ class _AcademyPanelState extends State<AcademyPanel>{
  final targets={'A1':'التعارف والحياة الأساسية','A2':'التعامل مع المعاملات اليومية','B1':'الاستقلال في الحياة والدراسة','B2':'الحجج والعمل والنقاش','C1':'اللغة الأكاديمية والمهنية','C2':'الدقة والأسلوب والمعاني الضمنية'};
  return Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
   over('DEUTSCH / ACADEMY'),gap(10),title('مسارك في الألمانية',size:31),small('اختر مستواك. يمكنك العودة لأي مستوى دون فقدان تقدمك.'),gap(16),
-  Wrap(spacing:8,runSpacing:6,children:[for(final v in academyLevels)ChoiceChip(key:ValueKey('level-$v'),label:Text(v),selected:level==v,onSelected:(_)=>setState(()=>level=v))]),
+  Wrap(spacing:8,runSpacing:6,children:[for(final v in academyLevels)ChoiceChip(key:ValueKey('level-$v'),label:Text(v),selected:level==v,onSelected:(_)=>changeLevel(v))]),
   gap(20),
   Row(children:[title(level,size:32),const SizedBox(width:14),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(targets[level]!,style:const TextStyle(fontWeight:FontWeight.w700)),small('$mastered من ${units.length} وحدات متقنة')]))]),
   gap(12),LinearProgressIndicator(value:units.isEmpty?0:mastered/units.length,color:accent,backgroundColor:surface),gap(14),
@@ -188,7 +188,7 @@ class _AcademyPanelState extends State<AcademyPanel>{
   ],
   gap(20),ListTile(key:const ValueKey('voice-studio'),contentPadding:EdgeInsets.zero,leading:const Icon(Icons.graphic_eq_rounded,color:accent,size:32),title:title('استوديو النطق',size:18),subtitle:small('استمع، تحدّث، وقارن النص الملتقط · $level'),trailing:const Icon(Icons.chevron_left,color:accent),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>VoiceStudio(level:level)))),
   gap(24),block(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[over('ASSESSMENT / $level'),gap(9),title('غرفة الامتحان',size:23),small('${exam.tasks.length} مهام · ${exam.seconds~/60} دقائق · لا تصحيح قبل التسليم'),if(store.academyBest(exam.id)!=null)small('أفضل نتيجة: ${store.academyBest(exam.id)} / ${exam.tasks.length}'),gap(16),FilledButton(onPressed:()=>open(context,exam),child:const Text('افتح الاختبار'))])),
-  gap(18),small('المستويات الستة متاحة بوحدات تأسيسية واختبارات قصيرة مستقلة، وليست مناهج مكتملة. تدريب النطق متاح عبر خدمة الجهاز؛ التقييم الشفهي الحر والصفوف المباشرة غير مكتملة.'),
+  gap(18),small('منهج أولي متدرج · الاختبارات تدريبية وليست اعتمادًا رسميًا.'),
  ]);
  }
 }

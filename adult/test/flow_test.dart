@@ -63,6 +63,16 @@ void main(){
   expect(p.mistakes(u),isEmpty);expect(p.academyBest(u.id),4);expect(find.text('تقرير المهارات'),findsOneWidget);
   await t.tap(find.text('العودة لدفتر الأخطاء'));await t.pumpAndSettle();expect(find.text('لا توجد مهام معلقة'),findsOneWidget);
  });
+ testWidgets('personal study level survives restart and home opens real study and life pages',(t)async{
+  t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
+  final prefs=await SharedPreferences.getInstance(),p=Progress(prefs),key=GlobalKey();
+  await p.selectLevel('B2');expect(Progress(prefs).studyLevel,'B2');
+  await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();await capture(t,key,'15-study-space');
+  final button=find.byKey(const ValueKey('continue-study'));await t.ensureVisible(button);await t.pumpAndSettle();await t.tap(button);await t.pumpAndSettle();
+  expect(t.widget<AcademyBrief>(find.byType(AcademyBrief)).unit.level,'B2');await t.tap(find.byType(BackButton));await t.pumpAndSettle();
+  await t.tap(find.byKey(const ValueKey('dock-2')));await t.pumpAndSettle();expect(find.byType(LifeSpace),findsOneWidget);await capture(t,key,'16-life-space');
+  await t.tap(find.byKey(const ValueKey('dock-1')));await t.pumpAndSettle();expect(t.widget<ChoiceChip>(find.byKey(const ValueKey('level-B2'))).selected,isTrue);
+ });
  test('repair prompts exist on subsequent turns and are distinct',(){for(final c in cases){expect(c.steps.skip(1).any((s)=>s.repairLine!=null),isTrue);for(final s in c.steps){if(s.repairLine!=null)expect(s.repairLine,isNot(s.line));}}});
  test('authored cases have valid choices, writing and explanation',(){expect(cases.length,3);for(final c in cases){expect(c.steps.length,5);expect(c.steps.any((s)=>s.writing),isTrue);for(final s in c.steps){expect(s.matches(s.answer),isTrue);expect(s.matches('xyz'),isFalse);if(!s.writing)expect(s.options.where(s.matches).length,1);expect(s.feedback,isNotEmpty);}}});
  test('best result persists and does not decrease',()async{final prefs=await SharedPreferences.getInstance();final p=Progress(prefs);await p.record(cases.first,4);await p.record(cases.first,2);expect(Progress(prefs).best[cases.first.id],4);});
@@ -110,7 +120,7 @@ void main(){
   addTearDown(()=>TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,null));
   final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey();
   await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();await capture(t,key,'01-home');
-  await t.tap(find.text('ابدأ المحاكاة'));await t.pumpAndSettle();await capture(t,key,'02-brief');
+  await t.scrollUntilVisible(find.text('ابدأ المحاكاة'),130);await t.ensureVisible(find.text('ابدأ المحاكاة'));await t.pumpAndSettle();await t.tap(find.text('ابدأ المحاكاة'));await t.pumpAndSettle();await capture(t,key,'02-brief');
   await t.tap(find.text('ادخل الحوار'));await t.pumpAndSettle();await capture(t,key,'03-session');
   final c=cases.first;
   for(int i=0;i<c.steps.length;i++){final s=c.steps[i];if(i==1){expect(find.text(s.repairLine!),findsOneWidget);expect(find.text(s.line),findsNothing);}if(s.writing){await t.ensureVisible(find.byType(TextField));await t.pumpAndSettle();await t.enterText(find.byType(TextField),s.answer);t.testTextInput.hide();}else{final chosen=i==0?s.options.firstWhere((o)=>!s.matches(o)):s.answer;expect(find.text(chosen),findsOneWidget,reason:'question ${i+1}');await t.ensureVisible(find.text(chosen));await t.pumpAndSettle();await t.tap(find.text(chosen));}

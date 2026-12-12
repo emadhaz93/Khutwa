@@ -10,12 +10,15 @@ import 'package:speech_to_text/speech_to_text.dart';
 part 'academy.dart';
 part 'voice_studio.dart';
 part 'review_book.dart';
+part 'study_space.dart';
 
-const bg=Color(0xff10171f), surface=Color(0xff19242e), accent=Color(0xffa7e5c7), subdued=Color(0xffa9bac6), white=Color(0xfff5f7fa), rust=Color(0xffffb69f);
+const bg=Color(0xff141720), surface=Color(0xff232733), accent=Color(0xffd8edb9), subdued=Color(0xffb8bdcb), white=Color(0xfff8f6ee), rust=Color(0xffffba9e);
 void main() async {WidgetsFlutterBinding.ensureInitialized();runApp(AdultApp(store:Progress(await SharedPreferences.getInstance())));}
 class Progress extends ChangeNotifier{
  Progress(this.prefs){try{final data=jsonDecode(prefs.getString('adult.progress.v1')??'{}');if(data is Map){for(final c in cases){final n=data[c.id];if(n is int&&n>=0&&n<=c.steps.length)best[c.id]=n;}}}catch(_){}}
  final SharedPreferences prefs;final best=<String,int>{};
+ String get studyLevel{final value=prefs.getString('adult.study.level');return academyLevels.contains(value)?value!:'A1';}
+ Future<void> selectLevel(String value)async{if(!academyLevels.contains(value))throw ArgumentError('level');if(!await prefs.setString('adult.study.level',value))throw StateError('save');notifyListeners();}
  int? academyBest(String id)=>prefs.getInt('adult.academy.$id');
  List<int> mistakes(AcademyUnit unit){
   try{final raw=prefs.getStringList('adult.mistakes.${unit.id}')??const <String>[];final indices=raw.map(int.tryParse).whereType<int>().where((i)=>i>=0&&i<unit.tasks.length).toSet().toList()..sort();return indices;}catch(_){return [];}
@@ -52,27 +55,28 @@ class Home extends StatefulWidget{
 }
 class _HomeState extends State<Home>{
  int tab=0;
+ final scroll=ScrollController();
+ void select(int index){if(tab==index)return;setState(()=>tab=index);if(scroll.hasClients)scroll.jumpTo(0);}
  void open(CaseFile c)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>Brief(c:c,store:widget.store)));
+ @override void dispose(){scroll.dispose();super.dispose();}
  @override Widget build(BuildContext context)=>ListenableBuilder(listenable:widget.store,builder:(context,_) {
-  final store=widget.store;final next=cases.firstWhere((c)=>(store.best[c.id]??0)<c.steps.length,orElse:()=>cases.first);
-  return Scaffold(extendBody:true,body:DecoratedBox(decoration:const BoxDecoration(gradient:RadialGradient(center:Alignment.topLeft,radius:1.5,colors:[Color(0xff294b50),bg])),child:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:620),child:ListView(padding:const EdgeInsets.fromLTRB(22,18,22,100),children:[
-   Row(children:[over('KHUTWA / DE'),const Spacer(),small('A1–C2')]),gap(24),
-   if(tab==0)...[
-    title('الألمانية في الحياة.',size:32),small('تدرّب على محادثة ستحتاجها فعلًا، خطوة بخطوة.'),gap(22),
-    block(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-     Row(children:[over('FIELDWORK / 0${cases.indexOf(next)+1}'),const Spacer(),small('${next.level} · ${next.minutes} دقائق')]),gap(14),
-     AspectRatio(aspectRatio:2.5,child:CustomPaint(painter:AcademyCover(index:cases.indexOf(next)))),gap(14),title(next.title),gap(6),small(next.context),gap(18),
-     FilledButton(onPressed:()=>open(next),child:const Text('ابدأ المحاكاة')),
-    ])),gap(22),title('مواقف أخرى',size:19),gap(8),
-    for(final c in cases.where((c)=>c.id!=next.id))CaseRow(c:c,best:store.best[c.id],onTap:()=>open(c)),
-   ]else if(tab==1)...[
-    AcademyPanel(store:store),
-   ]else...[
-    title('سجل التدريب',size:32),small('أفضل نتائجك محفوظة على هذا الجهاز. هذه ليست شهادة مستوى.'),gap(18),ReviewEntry(store:store),gap(18),
-    for(final c in cases)CaseRow(c:c,best:store.best[c.id],onTap:()=>open(c)),
-    gap(16),title('الأكاديمية',size:19),gap(8),for(final u in [...academyUnits,...academyExams]) ListTile(contentPadding:EdgeInsets.zero,title:Text(u.name),subtitle:small(store.academyBest(u.id)==null?'لم تبدأ بعد':'أفضل نتيجة ${store.academyBest(u.id)} / ${u.tasks.length}'),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyBrief(unit:u,store:store)))),
-   ],
-  ]))))),bottomNavigationBar:GlassDock(selected:tab,onSelect:(i)=>setState(()=>tab=i)));
+  final store=widget.store;
+  return Scaffold(extendBody:true,body:Stack(fit:StackFit.expand,children:[
+   const CustomPaint(painter:StudyBackdrop()),
+   SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:720),child:ListView(controller:scroll,padding:const EdgeInsets.fromLTRB(20,14,20,116),children:[
+    StudyHeader(store:store),
+    gap(22),
+    if(tab==0)StudySpace(store:store,onAcademy:()=>select(1),onCases:()=>select(2),onCase:open)
+    else if(tab==1)AcademyPanel(store:store)
+    else if(tab==2)LifeSpace(store:store,onCase:open)
+    else ...[
+     over('YOUR ARCHIVE'),gap(8),title('رحلتك حتى الآن',size:30),small('نتائجك محفوظة محليًا. ليست شهادة مستوى.'),gap(18),ReviewEntry(store:store),gap(24),
+     title('المواقف اليومية',size:20),gap(6),for(final c in cases)CaseRow(c:c,best:store.best[c.id],onTap:()=>open(c)),
+     gap(16),title('الأكاديمية والامتحانات',size:20),gap(8),
+     for(final u in [...academyUnits,...academyExams])ListTile(contentPadding:EdgeInsets.zero,title:Text(u.name),subtitle:small(store.academyBest(u.id)==null?'لم تبدأ بعد':'أفضل نتيجة ${store.academyBest(u.id)} / ${u.tasks.length}'),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyBrief(unit:u,store:store)))),
+    ],
+   ])))),
+  ]),bottomNavigationBar:GlassDock(selected:tab,onSelect:select));
  });
 }
 class CaseRow extends StatelessWidget{
