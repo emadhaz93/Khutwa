@@ -1,2 +1,4 @@
 # Build correction
 The initial independent Android build failed during analysis: the local Step class collided with Flutter Step, and the generated project used flutter_lints without declaring it. Renamed model to DialogueStep and added flutter_lints. Added stable answer rotation per turn and comparison of incorrect original responses with model answers in final report. Device testing, independent educational review, and verified APK remain pending.
+
+The next build passed analysis and two unit tests, but the end-to-end widget test failed at ensureVisible for an answer not mounted by the lazy ListView. A bounded per-turn Column inside SingleChildScrollView now mounts the whole prompt and all choices and automatically reveals feedback after checking. Tests still cover wrong answer, typing and persistence; they are not skipped. New build pending.

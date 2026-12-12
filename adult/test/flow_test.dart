@@ -25,9 +25,9 @@ void main(){
   await t.tap(find.text('ابدأ المحاكاة'));await t.pumpAndSettle();await capture(t,key,'02-brief');
   await t.tap(find.text('ادخل الحوار'));await t.pumpAndSettle();await capture(t,key,'03-session');
   final c=cases.first;
-  for(int i=0;i<c.steps.length;i++){final s=c.steps[i];if(s.writing){await t.enterText(find.byType(TextField),s.answer);t.testTextInput.hide();}else{final chosen=i==0?s.options.firstWhere((o)=>!s.matches(o)):s.answer;await t.ensureVisible(find.text(chosen));await t.tap(find.text(chosen));}
-   await t.pumpAndSettle();await t.tap(find.text('تحقق من ردك'));await t.pumpAndSettle();if(i==0){expect(find.text('صياغة مقترحة'),findsOneWidget);await capture(t,key,'04-feedback');}
+  for(int i=0;i<c.steps.length;i++){final s=c.steps[i];if(s.writing){await t.ensureVisible(find.byType(TextField));await t.pumpAndSettle();await t.enterText(find.byType(TextField),s.answer);t.testTextInput.hide();}else{final chosen=i==0?s.options.firstWhere((o)=>!s.matches(o)):s.answer;expect(find.text(chosen),findsOneWidget,reason:'question ${i+1}');await t.ensureVisible(find.text(chosen));await t.pumpAndSettle();await t.tap(find.text(chosen));}
+   await t.pumpAndSettle();expect(t.widget<FilledButton>(find.widgetWithText(FilledButton,'تحقق من ردك')).onPressed,isNotNull);await t.tap(find.text('تحقق من ردك'));await t.pumpAndSettle();if(i==0){expect(find.text('صياغة مقترحة'),findsOneWidget);await capture(t,key,'04-feedback');}
    await t.tap(find.text(i==c.steps.length-1?'احفظ النتيجة':'تابع الحوار'));await t.pumpAndSettle();}
-  expect(p.best[c.id],4);await capture(t,key,'05-result');expect(t.takeException(),isNull);
+  expect(p.best[c.id],4);expect(Progress(await SharedPreferences.getInstance()).best[c.id],4);await capture(t,key,'05-result');expect(t.takeException(),isNull);
  });
 }
