@@ -1,0 +1,2 @@
+# Build correction
+The initial independent Android build failed during analysis: the local Step class collided with Flutter Step, and the generated project used flutter_lints without declaring it. Renamed model to DialogueStep and added flutter_lints. Added stable answer rotation per turn and comparison of incorrect original responses with model answers in final report. Device testing, independent educational review, and verified APK remain pending.
