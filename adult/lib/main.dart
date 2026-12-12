@@ -6,7 +6,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'cases.dart';
+import 'package:speech_to_text/speech_to_text.dart';
 part 'academy.dart';
+part 'voice_studio.dart';
 
 const bg=Color(0xff10171f), surface=Color(0xff19242e), accent=Color(0xffa7e5c7), subdued=Color(0xffa9bac6), white=Color(0xfff5f7fa), rust=Color(0xffffb69f);
 void main() async {WidgetsFlutterBinding.ensureInitialized();runApp(AdultApp(store:Progress(await SharedPreferences.getInstance())));}

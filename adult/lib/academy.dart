@@ -186,8 +186,9 @@ class _AcademyPanelState extends State<AcademyPanel>{
   for(int i=0;i<units.length;i++)...[
    ListTile(key:ValueKey('unit-${units[i].id}'),contentPadding:EdgeInsets.zero,leading:CircleAvatar(backgroundColor:surface,foregroundColor:accent,child:Text('0${i+1}')),title:title(units[i].name,size:18),subtitle:small(units[i].goal),trailing:const Icon(Icons.chevron_left,color:accent),onTap:()=>open(context,units[i])),const Divider(color:surface),
   ],
+  gap(20),ListTile(key:const ValueKey('voice-studio'),contentPadding:EdgeInsets.zero,leading:const Icon(Icons.graphic_eq_rounded,color:accent,size:32),title:title('استوديو النطق',size:18),subtitle:small('استمع، تحدّث، وقارن النص الملتقط · $level'),trailing:const Icon(Icons.chevron_left,color:accent),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>VoiceStudio(level:level)))),
   gap(24),block(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[over('ASSESSMENT / $level'),gap(9),title('غرفة الامتحان',size:23),small('${exam.tasks.length} مهام · ${exam.seconds~/60} دقائق · لا تصحيح قبل التسليم'),if(store.academyBest(exam.id)!=null)small('أفضل نتيجة: ${store.academyBest(exam.id)} / ${exam.tasks.length}'),gap(16),FilledButton(onPressed:()=>open(context,exam),child:const Text('افتح الاختبار'))])),
-  gap(18),small('المستويات الستة متاحة بوحدات تأسيسية واختبارات قصيرة مستقلة، وليست مناهج مكتملة. التقييم الشفهي والصفوف المباشرة غير مكتملة.'),
+  gap(18),small('المستويات الستة متاحة بوحدات تأسيسية واختبارات قصيرة مستقلة، وليست مناهج مكتملة. تدريب النطق متاح عبر خدمة الجهاز؛ التقييم الشفهي الحر والصفوف المباشرة غير مكتملة.'),
  ]);
  }
 }

@@ -39,6 +39,7 @@ jobs:
           import os
           p=Path('build/adult/android/app/src/main/AndroidManifest.xml')
           s=p.read_text().replace('android:label="adult"','android:label="خطوة | مواقف"').replace('<queries>','<queries>\n        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>')
+          s=s.replace('<application','<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.INTERNET" />\n    <application',1).replace('<queries>','<queries>\n        <intent><action android:name="android.speech.RecognitionService" /></intent>',1)
           p.write_text(s)
           g=Path('build/adult/android/app/build.gradle.kts')
           s=g.read_text()

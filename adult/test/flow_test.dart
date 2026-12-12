@@ -12,10 +12,38 @@ Future<void> capture(WidgetTester t,GlobalKey key,String name)async{
  final b=key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
  await t.runAsync(()async{final img=await b.toImage(pixelRatio:2);final data=await img.toByteData(format:ui.ImageByteFormat.png);await Directory('evidence').create(recursive:true);await File('evidence/$name.png').writeAsBytes(data!.buffer.asUint8List());img.dispose();});
 }
+class FakeVoice implements VoiceInput{
+ bool on=false;void Function(String,bool)? callback;
+ @override bool get listening=>on;
+ @override Future<bool> prepare(void Function(String) status,void Function(String) error)async=>true;
+ @override Future<void> start(void Function(String,bool) result)async{on=true;callback=result;}
+ @override Future<void> stop()async{on=false;}
+ @override Future<void> cancel()async{on=false;}
+}
 void main(){
  TestWidgetsFlutterBinding.ensureInitialized();
  setUpAll(()async{for(final family in ['NotoSansArabic','NotoSans']){final loader=FontLoader(family);for(final weight in ['Regular','Bold']){loader.addFont(rootBundle.load('assets/fonts/$family-$weight.ttf'));}await loader.load();}final icons=FontLoader('MaterialIcons');icons.addFont(File('assets/fonts/MaterialIcons-Regular.otf').readAsBytes().then(ByteData.sublistView));await icons.load();});
  setUp(()=>SharedPreferences.setMockInitialValues({}));
+ test('voice transcript alignment identifies missing, changed and additional words',(){
+  expect(voiceLessons.keys.toSet(),academyLevels.toSet());
+  final changes=compareVoice('Ich habe einen Termin.','Ich habe Termin heute');
+  expect(changes.where((w)=>w.kind=='match').length,3);
+  expect(changes.any((w)=>w.kind=='missing'&&w.expected=='einen'),isTrue);
+  expect(changes.any((w)=>w.kind=='extra'&&w.heard=='heute'),isTrue);
+  expect(compareVoice('Guten Morgen!','guten morgen').every((w)=>w.kind=='match'),isTrue);
+ });
+ testWidgets('voice studio consent, captured words and next phrase',(t)async{
+  const channel=MethodChannel('flutter_tts');TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,(_)async=>1);addTearDown(()=>TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,null));
+  t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
+  final fake=FakeVoice(),key=GlobalKey();
+  await t.pumpWidget(RepaintBoundary(key:key,child:MaterialApp(theme:ThemeData.dark(),home:VoiceStudio(level:'A1',voice:fake))));await t.pumpAndSettle();
+  await capture(t,key,'12-voice-studio');
+  final mic=find.byIcon(Icons.mic_none_rounded);await t.ensureVisible(mic);await t.tap(mic);await t.pumpAndSettle();expect(find.text('إذن الميكروفون'),findsOneWidget);
+  await t.tap(find.text('أوافق'));await t.pumpAndSettle();expect(fake.listening,isTrue);
+  fake.on=false;fake.callback!('Guten Morgen. Ich heiße Samir.',true);await t.pumpAndSettle();expect(find.text('الكلمات المطابقة: 5 / 5'),findsOneWidget);
+  await t.ensureVisible(find.text('الكلمات المطابقة: 5 / 5'));await t.pumpAndSettle();await capture(t,key,'13-voice-feedback');
+  await t.tap(find.text('العبارة التالية'));await t.pumpAndSettle();expect(find.text('Wo wohnen Sie?'),findsOneWidget);
+ });
  test('repair prompts exist on subsequent turns and are distinct',(){for(final c in cases){expect(c.steps.skip(1).any((s)=>s.repairLine!=null),isTrue);for(final s in c.steps){if(s.repairLine!=null)expect(s.repairLine,isNot(s.line));}}});
  test('authored cases have valid choices, writing and explanation',(){expect(cases.length,3);for(final c in cases){expect(c.steps.length,5);expect(c.steps.any((s)=>s.writing),isTrue);for(final s in c.steps){expect(s.matches(s.answer),isTrue);expect(s.matches('xyz'),isFalse);if(!s.writing)expect(s.options.where(s.matches).length,1);expect(s.feedback,isNotEmpty);}}});
  test('best result persists and does not decrease',()async{final prefs=await SharedPreferences.getInstance();final p=Progress(prefs);await p.record(cases.first,4);await p.record(cases.first,2);expect(Progress(prefs).best[cases.first.id],4);});
@@ -31,7 +59,7 @@ void main(){
    final u=academyUnits.firstWhere((u)=>u.level==level);final f=find.byKey(ValueKey('unit-${u.id}'));expect(f,findsOneWidget);await t.ensureVisible(f);await t.pumpAndSettle();await t.tap(f);await t.pumpAndSettle();expect(find.byType(AcademyBrief),findsOneWidget);expect(t.widget<AcademyBrief>(find.byType(AcademyBrief)).unit.id,u.id);
    if(level=='C2')await capture(t,key,'10-c2-lesson');
    await t.tap(find.byType(BackButton));await t.pumpAndSettle();
-   final examButton=find.text('افتح الاختبار');await t.ensureVisible(examButton);await t.pumpAndSettle();await t.tap(examButton);await t.pumpAndSettle();
+   final examButton=find.text('افتح الاختبار');await t.scrollUntilVisible(examButton,100);await t.ensureVisible(examButton);await t.pumpAndSettle();await t.tap(examButton);await t.pumpAndSettle();
    final exam=t.widget<AcademyBrief>(find.byType(AcademyBrief)).unit;expect(exam.level,level);expect(exam.exam,isTrue);
    if(level=='C2')await capture(t,key,'11-c2-exam');
    await t.tap(find.byType(BackButton));await t.pumpAndSettle();
