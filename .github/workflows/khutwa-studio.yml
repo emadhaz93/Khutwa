@@ -103,9 +103,12 @@ jobs:
       - name: Build optimized native Flutter Android preview
         working-directory: build/studio
         env:
-          KHUTWA_CLOUD_URL: ${{ vars.KHUTWA_CLOUD_URL }}
-          KHUTWA_CLOUD_PUBLIC_KEY: ${{ vars.KHUTWA_CLOUD_PUBLIC_KEY }}
+          KHUTWA_CLOUD_URL: ${{ vars.KHUTWA_CLOUD_URL || (github.ref_name == 'cloud-ready' && 'https://xbpcabnmuzmrihbjejpa.supabase.co') || '' }}
+          KHUTWA_CLOUD_PUBLIC_KEY: ${{ vars.KHUTWA_CLOUD_PUBLIC_KEY || (github.ref_name == 'cloud-ready' && 'sb_publishable_hvFDdcsPgrsI3RAj3gkL6Q_BYjbsGLR') || '' }}
         run: |
+          if [ "$GITHUB_REF_NAME" = cloud-ready ] && { [ -z "$KHUTWA_CLOUD_URL" ] || [ -z "$KHUTWA_CLOUD_PUBLIC_KEY" ]; }; then
+            echo "::error::Cloud staging configuration missing"; exit 1
+          fi
           if [ -n "$KHUTWA_CLOUD_URL$KHUTWA_CLOUD_PUBLIC_KEY" ]; then
             [[ "$KHUTWA_CLOUD_URL" =~ ^https://[a-z0-9]+\.supabase\.co$ ]] && [[ "$KHUTWA_CLOUD_PUBLIC_KEY" =~ ^sb_publishable_[A-Za-z0-9_-]+$ ]] || { echo "::error::Invalid public cloud configuration (never use secret keys)"; exit 1; }
           fi
