@@ -917,4 +917,31 @@ void main(){
     expect(find.byTooltip('إرسال'),findsNothing);
     expect(tester.takeException(),isNull);
   });
+
+  test('achievement rewards derive from genuine distinct mastery and assessment scores',()async{
+    final l=await Learning.load(),now=DateTime(2026,12,12);
+    expect(achievements(l,now:now).where((a)=>a.earned),isEmpty);
+    final u=l.units.first;
+    expect(l.finish(u,u.steps.length,now:now),isTrue);
+    expect(l.finish(u,u.steps.length,now:now),isTrue);
+    expect(achievements(l,now:now).first.earned,isTrue);
+    expect(achievements(l,now:now)[1].current,1);
+    await l.saveExam('A1-1',15);await l.saveExam('A1-1',18);
+    expect(achievements(l,now:now)[5].current,1);
+    await l.saveExam('A1-2',15);
+    expect(achievements(l,now:now)[5].earned,isTrue);
+    await l.saveMethod('de-a1-01',7);await l.saveMethod('de-a1-02',7);
+    expect(achievements(l,now:now)[6].earned,isTrue);
+    expect(achievements(l,now:now)[7].current,1);
+    expect(achievements(l,now:DateTime(2026,12,14))[7].current,0);
+  });
+  testWidgets('rewards shows only earned achievement from learner progress',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    final u=l.units.first;l.finish(u,u.steps.length);
+    await tester.pumpWidget(MaterialApp(home:RewardsPage(l:l)));await tester.pumpAndSettle();
+    expect(find.text('كل خطوة إنجاز'),findsOneWidget);
+    expect(find.text('الخطوة الأولى'),findsOneWidget);
+    expect(find.text('تم الإنجاز'),findsOneWidget);
+    expect(tester.takeException(),isNull);
+  });
 }
