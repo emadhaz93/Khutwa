@@ -76,7 +76,7 @@ class _ExamPageState extends State<ExamPage>{
       fullButton(widget.methodChapter==null?'العودة للنماذج':'العودة للفصل',()=>Navigator.pop(context,true))
     ]));
     final options=[...q.options]..shuffle(math.Random(791+at+widget.form*13));
-    return Scaffold(appBar:AppBar(title:Text(widget.methodChapter==null?'${widget.level} · نموذج ${widget.form}':'امتحان الفصل A1.01')),body:ListView(padding:const EdgeInsets.all(16),children:[
+    return Scaffold(appBar:AppBar(title:Text(widget.methodChapter==null?'${widget.level} · نموذج ${widget.form}':'امتحان الفصل ${widget.methodChapter!.endsWith('02')?'A1.02':'A1.01'}')),body:ListView(padding:const EdgeInsets.all(16),children:[
       Row(children:[Expanded(child:progress(answers.length/n)),const SizedBox(width:10),caption('أجبت ${answers.length} من $n')]),const SizedBox(height:15),badge(q.kind=='listen'?'استماع':widget.items[at].unit.id.startsWith('studio-grammar-')?'قواعد وفهم':'مفردات وفهم'),const SizedBox(height:10),heading('السؤال ${at+1} من $n'),const SizedBox(height:10),Text(q.question,style:const TextStyle(fontSize:18,fontWeight:FontWeight.w700)),
       if(q.german!=null)...[const SizedBox(height:12),glass(Column(children:[IconButton.filled(onPressed:()=>speak(context,q.german!),icon:const Icon(Icons.volume_up_rounded),tooltip:'استمع'),if(q.kind!='listen'||showText)german(q.german!),if(q.kind=='listen')TextButton(onPressed:()=>setState(()=>showText=!showText),child:Text(showText?'أخفِ النص':'بديل نصي للاستماع'))]))],
       const SizedBox(height:12),
