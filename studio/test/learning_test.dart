@@ -189,6 +189,22 @@ void main(){
     expect(tester.takeException(),isNull);
   });
 
+  testWidgets('v1 dashboard puts the current lesson first and preserves navigation at 360px', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    l.started=true;l.name='أحمد';
+    tester.view.physicalSize=const Size(360,740);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('v1-next-lesson')),findsOneWidget);
+    final start=find.byKey(const ValueKey('v1-start-lesson'));
+    expect(start.hitTestable(),findsOneWidget);
+    expect(l.completed,isEmpty);
+    await tester.tap(start);await tester.pumpAndSettle();
+    expect(find.byType(BriefPage),findsOneWidget);
+    expect(l.completed,isEmpty);
+    expect(tester.takeException(),isNull);
+  });
+
   testWidgets('practical tools, real phrase filtering and profile at 360px', (tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!;l.started=true;l.name='أحمد';
     tester.view.physicalSize=const Size(360,740);tester.view.devicePixelRatio=1;

@@ -1,7 +1,7 @@
 name: Khutwa Flutter Studio
 on:
   push:
-    branches: [flutter-studio, game-lab, adaptive-games, method-curriculum, media-community, classroom-clubs, partner-chat, rewards-academy, interactive-world, cloud-ready]
+    branches: [flutter-studio, game-lab, adaptive-games, method-curriculum, media-community, classroom-clubs, partner-chat, rewards-academy, interactive-world, cloud-ready, khutwa-1.0-redesign]
     paths: ['studio/**','.github/workflows/khutwa-studio.yml']
   workflow_dispatch:
 permissions:
@@ -61,7 +61,7 @@ jobs:
           from pathlib import Path
           import os
           stable=os.environ.get('HAS_STABLE_SIGNING')=='true'
-          package='app.khutwa.studio.preview' if stable else 'app.khutwa.studio.preview.r'+os.environ['GITHUB_RUN_ID']+'a'+os.environ['GITHUB_RUN_ATTEMPT']
+          package='app.khutwa.studio.next' if stable else 'app.khutwa.studio.next.r'+os.environ['GITHUB_RUN_ID']+'a'+os.environ['GITHUB_RUN_ATTEMPT']
           with open(os.environ['GITHUB_ENV'],'a') as env:
               env.write('KHUTWA_PACKAGE='+package+'\n')
           gradle=Path('build/studio/android/app/build.gradle.kts')
@@ -70,7 +70,7 @@ jobs:
           assert old in g, 'Unexpected application ID'
           gradle.write_text(g.replace(old,'applicationId = "'+package+'"'))
           p=Path('build/studio/android/app/src/main/AndroidManifest.xml')
-          s=p.read_text().replace('android:label="studio"','android:label="خطوة 0.30"')
+          s=p.read_text().replace('android:label="studio"','android:label="خطوة 1.0 Alpha"')
           s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>')
           s=s.replace('<application','<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.INTERNET" />\n    <application',1)
           s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.speech.RecognitionService" /></intent>',1)
@@ -97,16 +97,16 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.30-Coexist-Screens
+          name: Khutwa-1.0-Alpha1-Screens
           path: build/studio/evidence/*.png
           if-no-files-found: warn
       - name: Build optimized native Flutter Android preview
         working-directory: build/studio
         env:
-          KHUTWA_CLOUD_URL: ${{ vars.KHUTWA_CLOUD_URL || (github.ref_name == 'cloud-ready' && 'https://xbpcabnmuzmrihbjejpa.supabase.co') || '' }}
-          KHUTWA_CLOUD_PUBLIC_KEY: ${{ vars.KHUTWA_CLOUD_PUBLIC_KEY || (github.ref_name == 'cloud-ready' && 'sb_publishable_hvFDdcsPgrsI3RAj3gkL6Q_BYjbsGLR') || '' }}
+          KHUTWA_CLOUD_URL: ${{ vars.KHUTWA_CLOUD_URL || ((github.ref_name == 'cloud-ready' || github.ref_name == 'khutwa-1.0-redesign') && 'https://xbpcabnmuzmrihbjejpa.supabase.co') || '' }}
+          KHUTWA_CLOUD_PUBLIC_KEY: ${{ vars.KHUTWA_CLOUD_PUBLIC_KEY || ((github.ref_name == 'cloud-ready' || github.ref_name == 'khutwa-1.0-redesign') && 'sb_publishable_hvFDdcsPgrsI3RAj3gkL6Q_BYjbsGLR') || '' }}
         run: |
-          if [ "$GITHUB_REF_NAME" = cloud-ready ] && { [ -z "$KHUTWA_CLOUD_URL" ] || [ -z "$KHUTWA_CLOUD_PUBLIC_KEY" ]; }; then
+          if { [ "$GITHUB_REF_NAME" = cloud-ready ] || [ "$GITHUB_REF_NAME" = khutwa-1.0-redesign ]; } && { [ -z "$KHUTWA_CLOUD_URL" ] || [ -z "$KHUTWA_CLOUD_PUBLIC_KEY" ]; }; then
             echo "::error::Cloud staging configuration missing"; exit 1
           fi
           if [ -n "$KHUTWA_CLOUD_URL$KHUTWA_CLOUD_PUBLIC_KEY" ]; then
@@ -147,9 +147,9 @@ jobs:
           "$aapt" dump badging build/studio/build/app/outputs/flutter-apk/app-release.apk > /tmp/khutwa-badging.txt
           grep -F "package: name='$KHUTWA_PACKAGE'" /tmp/khutwa-badging.txt
           mkdir -p output
-          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-Studio-0.30-Coexist.apk
+          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-1.0-Alpha1.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.30-Coexist-Preview
-          path: output/Khutwa-Studio-0.30-Coexist.apk
+          name: Khutwa-1.0-Alpha1-Preview
+          path: output/Khutwa-1.0-Alpha1.apk
           if-no-files-found: error

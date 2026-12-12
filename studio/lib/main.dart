@@ -42,6 +42,7 @@ part 'rewards.dart';
 part 'interactive_games.dart';
 part 'exam_center.dart';
 part 'cloud_account.dart';
+part 'dashboard_v1.dart';
 
 const ink=Color(0xff141f35), teal=Color(0xff31765c), cream=Color(0xfff5f6fa), mint=Color(0xffe5f6c8), line=Color(0xffdfe3ed), muted=Color(0xff56647a), gold=Color(0xffd6f969), navy=Color(0xff141f35);
 
@@ -123,49 +124,74 @@ class _ShellState extends State<Shell>{
     if(mounted)setState((){});
   }
   List<Widget> home(){
-    final u=l.next,all=l.forLevel(l.level),done=all.where((x)=>l.completed.containsKey(x.id)).length,doneToday=l.challenges[l.challengeKey()],xp=learningXp(l);
-    final scene=recommendedScenario(l);
+    final u=l.next,all=l.forLevel(l.level),done=all.where((x)=>l.completed.containsKey(x.id)).length;
+    final daily=l.challenges[l.challengeKey()],due=l.due().length,scene=recommendedScenario(l);
+    final goal=math.max(1,l.goal);
     return [
-      Row(children:[InkWell(onTap:()=>setState(()=>tab=4),customBorder:const CircleBorder(),child:Semantics(button:true,label:'فتح الملف الشخصي',child:learnerAvatar(42))),const SizedBox(width:9),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('KHUTWA',textDirection:TextDirection.ltr,style:TextStyle(letterSpacing:2,fontSize:11,fontWeight:FontWeight.w800,color:muted)),Text(l.name.isEmpty?'أهلًا بك':'أهلًا ${l.name}',style:const TextStyle(fontSize:23,fontWeight:FontWeight.w800,color:ink))])),IconButton(onPressed:()=>openExtra(LanguageLibrary(l:l)),icon:const Icon(Icons.language_rounded,color:ink),tooltip:'أكاديميات خطوة'),badge(l.level)]),
+      Row(children:[
+        InkWell(onTap:()=>setState(()=>tab=4),customBorder:const CircleBorder(),child:Semantics(button:true,label:'فتح الملف الشخصي',child:learnerAvatar(44))),
+        const SizedBox(width:10),
+        Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+          const Text('KHUTWA / خطوة',style:TextStyle(fontSize:11,letterSpacing:1.2,fontWeight:FontWeight.w700,color:muted)),
+          Text(l.name.isEmpty?'أهلًا بك':'أهلًا ${l.name}',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:23,fontWeight:FontWeight.w800,color:ink))
+        ])),
+        IconButton(onPressed:()=>openExtra(LanguageLibrary(l:l)),icon:const Icon(Icons.language_rounded,color:ink),tooltip:'أكاديميات خطوة'),
+        badge(l.level),
+      ]),
       if(l.international&&l.targetLang=='de')...[
         const SizedBox(height:8),glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('الأكاديمية الألمانية الكاملة'),caption('المنهج الموسع متاح حاليًا بالشرح العربي. اختيارات لغتك محفوظة.'),TextButton(onPressed:()=>chooseGermanWorkspace(false),child:const Text('العودة للدروس المترجمة'))])),
       ],
-      const SizedBox(height:15),
+      const SizedBox(height:16),
+      NextLessonHero(unit:u,level:l.level,doneToday:l.today.clamp(0,goal).toInt(),goal:goal,completed:done,total:all.length,
+        action:l.draft(u)!=null?'تابع من حيث توقفت':l.completed.containsKey(u.id)?'أعد التدريب':'ابدأ التعلم',
+        onStart:()=>open(u),onPath:()=>setState(()=>tab=1)),
+      const SizedBox(height:12),
       LinaCoachCard(l:l,onOpen:()=>openExtra(FirstSessionPage(l:l))),
-      const SizedBox(height:15),
-      Row(children:[Expanded(child:stat(Icons.bolt_rounded,'خبرتك', '$xp XP',const Color(0xffedf8d9),teal)),const SizedBox(width:8),Expanded(child:stat(Icons.local_fire_department_rounded,'أيام متتالية','${l.streak}',const Color(0xffffeadc),const Color(0xffb8582b)))]),
-      const SizedBox(height:16),Row(children:[Expanded(child:heading('خطوتك التالية')),TextButton(onPressed:()=>setState(()=>tab=1),child:const Text('مساري'))]),
-      Material(color:Colors.white,borderRadius:BorderRadius.circular(24),child:Padding(padding:const EdgeInsets.all(11),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        Stack(children:[art(u,height:144),Positioned(top:9,right:9,child:badge(l.level,color:Colors.white))]),
-        const SizedBox(height:10),Text(u.title,style:const TextStyle(fontSize:21,fontWeight:FontWeight.w800)),caption(u.goal),
-        const SizedBox(height:10),fullButton(l.draft(u)!=null?'تابع من حيث توقفت':l.completed.containsKey(u.id)?'أعد التدريب':'ابدأ التعلم',()=>open(u),icon:Icons.play_arrow_rounded)
-      ]))),
-      const SizedBox(height:12),InkWell(onTap:()=>openExtra(MethodLibraryPage(l:l)),borderRadius:BorderRadius.circular(22),child:glass(Row(children:[const CircleAvatar(radius:28,backgroundColor:gold,child:Icon(Icons.menu_book_rounded,color:navy)),const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('منهاج خطوة الخاص'),caption('A1 · فصلان مترابطان من المنهاج الخاص')])),const Icon(Icons.chevron_left,color:teal)]))),
-      const SizedBox(height:15),heading('اكتشف عالمك'),const SizedBox(height:9),
+      const SizedBox(height:20),
+      const DashboardHeading('تدريب اليوم','تدرّب قليلًا كل يوم، وراقب تقدمك الحقيقي.'),
+      const SizedBox(height:8),
+      DashboardGroup(children:[
+        DashboardAction(icon:Icons.refresh_rounded,title:'راجع ما تعلمته',subtitle:due==0?'لا توجد تمارين مستحقة الآن':'$due تمرينًا مستحقًا للمراجعة',onTap:()=>setState(()=>tab=2)),
+        DashboardAction(icon:Icons.bolt_rounded,title:'تحدي اليوم',subtitle:daily==null?'خمس أسئلة تتكيف مع مستواك':'أكملت التحدي · $daily / 5',onTap:()=>openExtra(DailyHub(l:l))),
+        DashboardAction(icon:Icons.forum_outlined,title:scene.title,subtitle:'محادثة تناسب مستواك · ${scene.level}',onTap:()=>openScenario(scene)),
+      ]),
+      const SizedBox(height:12),
+      Row(children:[
+        Expanded(child:stat(Icons.bolt_rounded,'خبرتك','${learningXp(l)} XP',const Color(0xffedf8d9),teal)),
+        const SizedBox(width:8),
+        Expanded(child:stat(Icons.local_fire_department_rounded,'أيام متتالية','${l.streak}',const Color(0xffffeadc),const Color(0xffb8582b))),
+      ]),
+      const SizedBox(height:22),
+      const DashboardHeading('الأكاديمية','المنهج والمهارات والأدوات المرجعية'),
+      const SizedBox(height:8),
+      DashboardGroup(children:[
+        DashboardAction(icon:Icons.menu_book_rounded,title:'منهاج خطوة الخاص',subtitle:'فصول مترابطة من المنهاج الخاص',onTap:()=>openExtra(MethodLibraryPage(l:l))),
+        DashboardAction(icon:Icons.explore_rounded,title:'خطتي التعليمية',subtitle:'جلسة مرتبة حسب تقدمك واختبار استرشادي',onTap:()=>openExtra(StudyPlan(l:l))),
+        DashboardAction(icon:Icons.workspace_premium_rounded,title:'مركز المهارات',subtitle:'القراءة والكتابة · A1–C2',onTap:()=>openExtra(TrainingCenter(l:l))),
+        DashboardAction(icon:Icons.auto_stories_rounded,title:'أكاديمية القواعد',subtitle:'شرح وأمثلة وتدريبات',onTap:()=>openExtra(GrammarLibrary(l:l))),
+        DashboardAction(icon:Icons.fact_check_outlined,title:'مركز الامتحانات',subtitle:'نماذج تدريبية ونتائج وتصحيح',onTap:()=>openExtra(ExamCenter(l:l,initialLevel:l.level))),
+        DashboardAction(icon:Icons.translate_rounded,title:'قاموس خطوة',subtitle:'بحث ومفردات ونطق',onTap:()=>openExtra(LexiconPage(l:l))),
+        DashboardAction(icon:Icons.map_outlined,title:'دليل الحياة',subtitle:'عبارات عملية ومفضلة شخصية',onTap:()=>openExtra(LifeGuide(l:l))),
+        DashboardAction(icon:Icons.language_rounded,title:'أكاديميات خطوة',subtitle:'اختر لغة التعلم',onTap:()=>openExtra(LanguageLibrary(l:l))),
+      ]),
+      const SizedBox(height:22),
+      const DashboardHeading('اكتشف عالمك','تطبيق اللغة في القصص والألعاب والمواقف'),
+      const SizedBox(height:9),
       Row(crossAxisAlignment:CrossAxisAlignment.start,children:[
         Expanded(child:FeatureTile(title:'عالم خطوة',subtitle:'6 أحياء · 18 مهمة',icon:Icons.public,color:const Color(0xffe5efdd),artwork:const CustomPaint(painter:CityBuildingPainter(0,Color(0xffc77c45))),onTap:()=>openExtra(CityWorld(l:l)))),
         const SizedBox(width:9),
         Expanded(child:FeatureTile(title:'مختبر الألعاب',subtitle:'الذاكرة والاستماع',icon:Icons.sports_esports_rounded,color:const Color(0xffe7e3fb),artwork:const CustomPaint(painter:WordGameIllustration()),onTap:()=>openExtra(GamesHub(l:l))))
       ]),
       const SizedBox(height:10),
-      InkWell(onTap:()=>openExtra(RewardsPage(l:l)),borderRadius:BorderRadius.circular(22),child:glass(Row(children:[const CircleAvatar(radius:28,backgroundColor:gold,child:Icon(Icons.emoji_events_rounded,color:navy)),const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('إنجازاتي وأوسمتي'),caption('أوسمة من إنجازك الحقيقي · ${achievements(l).where((a)=>a.earned).length}/8')])),const Icon(Icons.chevron_left,color:teal)]))),
+      DashboardGroup(children:[
+        DashboardAction(icon:Icons.auto_stories_rounded,title:'قصص خطوة',subtitle:'مغامرات وقرارات ونهايات متغيرة',onTap:()=>openExtra(StoryLibrary(l:l))),
+        DashboardAction(icon:Icons.headphones_rounded,title:'استوديو خطوة',subtitle:'بودكاست وفيديو ومحاكاة صوتية',onTap:()=>openExtra(MediaStudioPage(l:l))),
+        DashboardAction(icon:Icons.psychology_outlined,title:'مهمات التفكير',subtitle:'استنتج الإجابة بالألمانية',onTap:()=>openExtra(QuestLibrary(l:l))),
+        DashboardAction(icon:Icons.groups_rounded,title:'أندية خطوة',subtitle:'صفوف تدريبية محلية · تحدٍ أسبوعي',onTap:()=>openExtra(ClubsPage(l:l,session:cloudSession))),
+        DashboardAction(icon:Icons.emoji_events_rounded,title:'إنجازاتي وأوسمتي',subtitle:'${achievements(l).where((a)=>a.earned).length}/8 أوسمة من إنجازك الحقيقي',onTap:()=>openExtra(RewardsPage(l:l))),
+      ]),
       const SizedBox(height:10),
-      InkWell(onTap:()=>openExtra(ClubsPage(l:l,session:cloudSession)),borderRadius:BorderRadius.circular(22),child:glass(Row(children:[const CircleAvatar(radius:28,backgroundColor:mint,child:Icon(Icons.groups_rounded,color:teal)),const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('أندية خطوة'),caption('صفوف تدريبية للمحادثة · تحدٍ أسبوعي')])),const Icon(Icons.chevron_left,color:teal)]))),
-      const SizedBox(height:10),
-      InkWell(onTap:()=>openExtra(MediaStudioPage(l:l)),borderRadius:BorderRadius.circular(22),child:glass(Row(children:[const CircleAvatar(radius:28,backgroundColor:gold,child:Icon(Icons.headphones_rounded,color:navy)),const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('استوديو خطوة'),caption('بودكاست · فيديو · محاكاة صوتية')])),const Icon(Icons.chevron_left,color:teal)]))),
-      const SizedBox(height:10),
-      InkWell(onTap:()=>openExtra(QuestLibrary(l:l)),borderRadius:BorderRadius.circular(22),child:glass(Row(children:[const CircleAvatar(radius:28,backgroundColor:mint,child:Icon(Icons.psychology_outlined,color:teal)),const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('مهمات التفكير'),caption('حلّ المواقف واستنتج الإجابة بالألمانية')])),const Icon(Icons.chevron_left,color:teal)]))),
-      const SizedBox(height:10),
-      InkWell(onTap:()=>openExtra(StoryLibrary(l:l)),borderRadius:BorderRadius.circular(22),child:glass(Row(children:[const CircleAvatar(radius:29,backgroundColor:gold,child:Icon(Icons.auto_stories_rounded,color:navy,size:29)),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('قصص خطوة'),caption('6 مغامرات · قرارات ونهايات تتغير حسب ردك')])),const Icon(Icons.chevron_left,color:teal)]))),
-      const SizedBox(height:10),
-      InkWell(onTap:()=>openScenario(scene),borderRadius:BorderRadius.circular(20),child:glass(Row(children:[SizedBox(width:73,child:sceneArt(scene,height:73)),const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[caption('محادثة تناسب مستواك وهدفك'),heading(scene.title),caption(scene.level)])),const Icon(Icons.chevron_left,color:teal)]))),
-      const SizedBox(height:14),heading('تقدّمك'),const SizedBox(height:8),
-      glass(Row(children:[SizedBox(width:108,child:RingProgress(value:all.isEmpty?0:done/all.length,level:l.level)),const SizedBox(width:14),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('${l.today.clamp(0,l.goal)} / ${l.goal} دروس اليوم',style:const TextStyle(fontWeight:FontWeight.w800)),const SizedBox(height:8),progress(l.today/l.goal),const SizedBox(height:7),caption('${l.due().length} تمرينًا مستحقًا للمراجعة'),TextButton(onPressed:()=>setState(()=>tab=2),child:const Text('راجع ما تعلمته'))]))])),
-      const SizedBox(height:12),
-      InkWell(onTap:()=>openExtra(DailyHub(l:l)),borderRadius:BorderRadius.circular(21),child:glass(Row(children:[const CircleAvatar(backgroundColor:gold,child:Icon(Icons.bolt_rounded,color:navy)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('تحدي اليوم'),caption(doneToday==null?'خمس أسئلة تتكيف مع مستواك':'أكملت التحدي · $doneToday / 5')])),Icon(doneToday==null?Icons.chevron_left:Icons.check_circle,color:teal)]))),
-      const SizedBox(height:13),InkWell(onTap:()=>openExtra(ExamCenter(l:l,initialLevel:l.level)),borderRadius:BorderRadius.circular(20),child:glass(Row(children:[const CircleAvatar(backgroundColor:gold,child:Icon(Icons.fact_check_outlined,color:navy)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('مركز الامتحانات'),caption('نموذجان لكل مستوى · نتائج وتصحيح')])),const Icon(Icons.chevron_left,color:teal)]))),const SizedBox(height:13),heading('أدوات التعلّم'),const SizedBox(height:8),planEntry(),const SizedBox(height:9),trainingEntry(),const SizedBox(height:9),grammarEntry(),const SizedBox(height:9),InkWell(onTap:()=>openExtra(LexiconPage(l:l)),borderRadius:BorderRadius.circular(18),child:glass(Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.translate_rounded,color:teal)),const SizedBox(width:10),Expanded(child:heading('قاموس خطوة')),const Icon(Icons.chevron_left,color:teal)]))),const SizedBox(height:9),
-      InkWell(onTap:()=>openExtra(LifeGuide(l:l)),borderRadius:BorderRadius.circular(18),child:glass(Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.map_outlined,color:teal)),const SizedBox(width:10),Expanded(child:heading('دليل الحياة')),const Icon(Icons.chevron_left,color:teal)]))),
-      const SizedBox(height:9),languageEntry(),const SizedBox(height:8),caption('نقاط الخبرة: 30 لكل درس متقن و20 لكل محادثة أو قصة متقنة؛ لا تُضاعَف عند تكرار الإنجاز.')
+      caption('نقاط الخبرة: 30 لكل درس متقن و20 لكل محادثة أو قصة متقنة؛ لا تُضاعَف عند تكرار الإنجاز.'),
     ];
   }
   Widget shortcut(IconData icon,String label,Color bg,Color color,VoidCallback tap)=>InkWell(onTap:tap,borderRadius:BorderRadius.circular(20),child:glass(Column(children:[Icon(icon,color:color,size:31),const SizedBox(height:5),Text(label,textAlign:TextAlign.center,style:const TextStyle(color:ink,fontSize:12,fontWeight:FontWeight.w700))]),color:bg,padding:const EdgeInsets.symmetric(vertical:12,horizontal:4)));
