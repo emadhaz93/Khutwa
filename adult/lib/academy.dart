@@ -41,7 +41,7 @@ const academyUnits=[
 const academyExam=AcademyUnit('a1-mini-exam','اختبار A1 التدريبي','ست مهام مستقلة في القراءة والاستماع والكتابة. لا تُعرض الإجابات حتى التسليم.',[],[
  AcademyTask(SkillKind.reading,'Liebe Frau Klein, der Deutschkurs beginnt am Montag um 9 Uhr in Raum 4. Bitte bringen Sie einen Stift mit.','أين تُعقد الحصة؟',['Raum 4','Raum 9','Raum 1'],'Raum 4','in Raum 4 تحدد القاعة؛ 9 Uhr هو الوقت.'),
  AcademyTask(SkillKind.reading,'Bäckerei: Samstag 7–13 Uhr, Sonntag geschlossen.','متى يكون المخبز مغلقًا؟',['Samstag','Sonntag','Montag'],'Sonntag','geschlossen = مغلق.'),
- AcademyTask(SkillKind.listening,'Mein Bus fährt heute um sieben Uhr fünfzehn.','متى يغادر الحافلة؟',['7:50','7:15','5:15'],'7:15','fünfzehn = خمسة عشر دقيقة.'),
+ AcademyTask(SkillKind.listening,'Mein Bus fährt heute um sieben Uhr fünfzehn.','متى تغادر الحافلة؟',['7:50','7:15','5:15'],'7:15','fünfzehn = خمسة عشر دقيقة.'),
  AcademyTask(SkillKind.listening,'Hallo, ich bin Lena. Ich arbeite in einer Apotheke.','أين تعمل لينا؟',['Apotheke','Schule','Bäckerei'],'Apotheke','Apotheke تعني صيدلية.'),
  AcademyTask(SkillKind.writing,'','اكتب: اسمي عمر.',[],'Ich heiße Omar.','heißen مع ich يصبح heiße.',alternatives:['Mein Name ist Omar.','Ich bin Omar.']),
  AcademyTask(SkillKind.writing,'','اكتب: موعدي يوم الاثنين.',[],'Mein Termin ist am Montag.','Mein Termin مذكر مفرد؛ am Montag تحدد اليوم.',alternatives:['Ich habe am Montag einen Termin.']),
@@ -106,20 +106,22 @@ class AcademyBrief extends StatelessWidget{
  ]),bottomNavigationBar:SafeArea(child:Padding(padding:const EdgeInsets.all(18),child:FilledButton(onPressed:()=>Navigator.pushReplacement(context,MaterialPageRoute(builder:(_)=>AcademyRun(unit:unit,store:store))),child:Text(unit.exam?'ابدأ الوقت':'ابدأ التدريب')))));
 }
 class AcademyRun extends StatefulWidget{
- const AcademyRun({super.key,required this.unit,required this.store});final AcademyUnit unit;final Progress store;
+ const AcademyRun({super.key,required this.unit,required this.store,this.now=DateTime.now});final AcademyUnit unit;final Progress store;final DateTime Function() now;
  @override State<AcademyRun> createState()=>_AcademyRunState();
 }
-class _AcademyRunState extends State<AcademyRun>{
+class _AcademyRunState extends State<AcademyRun> with WidgetsBindingObserver{
  final input=TextEditingController();final tts=FlutterTts();late final answers=List<String>.filled(widget.unit.tasks.length,'');
- late final DateTime deadline=DateTime.now().add(Duration(seconds:widget.unit.seconds));Timer? clock;int at=0,remaining=0;bool checked=false,done=false,saving=false,expired=false;String? error;
+ late final DateTime deadline;int audioToken=0;Future<void> audioQueue=Future.value();Timer? clock;int at=0,remaining=0;bool checked=false,done=false,saving=false,expired=false;String? error;
  AcademyTask get task=>widget.unit.tasks[at];
  int get score=>List.generate(answers.length,(i)=>widget.unit.tasks[i].matches(answers[i])?1:0).fold(0,(a,b)=>a+b);
- @override void initState(){super.initState();if(widget.unit.exam){remaining=widget.unit.seconds;clock=Timer.periodic(const Duration(seconds:1),(_){if(!mounted||done)return;final left=deadline.difference(DateTime.now()).inMilliseconds;setState(()=>remaining=left<=0?0:(left/1000).ceil());if(remaining==0){expired=true;clock?.cancel();finish();}});}}
- void stop()async{try{await tts.stop();}catch(_){}}
- Future<void> listen()async{final idx=at;try{await tts.setLanguage('de-DE');if(!mounted||at!=idx||done)return;await tts.setSpeechRate(.4);if(!mounted||at!=idx||done)return;await tts.speak(task.source);}catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('الصوت غير متاح على هذا الجهاز.')));}}
+ @override void initState(){super.initState();WidgetsBinding.instance.addObserver(this);deadline=widget.now().add(Duration(seconds:widget.unit.seconds));if(widget.unit.exam){remaining=widget.unit.seconds;clock=Timer.periodic(const Duration(seconds:1),(_)=>tick());}}
+ void tick(){if(!mounted||done||saving||error!=null||!widget.unit.exam)return;final left=deadline.difference(widget.now()).inMilliseconds;setState(()=>remaining=left<=0?0:(left/1000).ceil());if(remaining==0){expired=true;clock?.cancel();finish();}}
+ @override void didChangeAppLifecycleState(AppLifecycleState state){if(state==AppLifecycleState.resumed){tick();}else{stop();}}
+ void stop(){audioToken++;audioQueue=audioQueue.then((_)async{try{await tts.stop().timeout(const Duration(seconds:2));}catch(_){}});}
+ void listen(){final token=++audioToken,text=task.source;audioQueue=audioQueue.then((_)async{try{await tts.stop().timeout(const Duration(seconds:2));if(!mounted||token!=audioToken)return;await tts.setLanguage('de-DE').timeout(const Duration(seconds:2));if(!mounted||token!=audioToken)return;await tts.setSpeechRate(.4).timeout(const Duration(seconds:2));if(!mounted||token!=audioToken)return;await tts.speak(text).timeout(const Duration(seconds:3));}catch(_){if(mounted&&token==audioToken)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('الصوت غير متاح على هذا الجهاز.')));}});}
  void move(int i){FocusScope.of(context).unfocus();stop();setState((){at=i;checked=false;input.text=answers[i];});}
  Future<void> finish()async{if(saving||done)return;clock?.cancel();stop();setState((){saving=true;error=null;});try{await widget.store.saveAcademy(widget.unit.id,score,answers.length);if(mounted)setState(()=>done=true);}catch(_){if(mounted)setState(()=>error='تعذر الحفظ. حاول مجددًا.');}finally{if(mounted)setState(()=>saving=false);}}
- @override void dispose(){clock?.cancel();input.dispose();stop();super.dispose();}
+ @override void dispose(){WidgetsBinding.instance.removeObserver(this);clock?.cancel();input.dispose();stop();super.dispose();}
  @override Widget build(BuildContext context){
   if(done)return Scaffold(appBar:AppBar(title:const Text('تقرير المهارات')),body:ListView(padding:const EdgeInsets.all(22),children:[over('RESULT / A1'),gap(),title('$score / ${answers.length}',size:42),small(expired?'انتهى الوقت · تم التسليم':'تم حفظ النتيجة'),gap(),
    for(final kind in SkillKind.values)...[Text('${widget.unit.tasks.firstWhere((t)=>t.kind==kind).label}: ${List.generate(answers.length,(i)=>i).where((i)=>widget.unit.tasks[i].kind==kind&&widget.unit.tasks[i].matches(answers[i])).length} / ${widget.unit.tasks.where((t)=>t.kind==kind).length}'),gap(8)],
@@ -129,7 +131,7 @@ class _AcademyRunState extends State<AcademyRun>{
   return Scaffold(appBar:AppBar(title:Text('${at+1} / ${answers.length}'),actions:[if(widget.unit.exam)Padding(padding:const EdgeInsetsDirectional.only(end:18),child:Center(child:over('${remaining~/60}:${(remaining%60).toString().padLeft(2,'0')}')))]),body:SingleChildScrollView(key:ValueKey(at),padding:const EdgeInsets.all(20),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
    LinearProgressIndicator(value:(at+1)/answers.length),gap(),over(task.label),gap(8),
    if(task.kind==SkillKind.reading)block(de(task.source,size:19)),
-   if(task.kind==SkillKind.listening)block(Column(children:[IconButton(onPressed:locked?null:listen,tooltip:'شغّل التسجيل',icon:const Icon(Icons.play_circle_outline,size:44,color:accent)),small('استماع بصوت الجهاز · لا يظهر النص قبل التصحيح')])),
+   if(task.kind==SkillKind.listening)block(Column(children:[IconButton(onPressed:locked?null:listen,tooltip:'استمع إلى النص',icon:const Icon(Icons.play_circle_outline,size:44,color:accent)),small('استماع بصوت الجهاز · لا يظهر النص قبل التصحيح')])),
    gap(),title(task.question,size:21),gap(),
    if(task.options.isEmpty)TextField(controller:input,enabled:!locked,textDirection:TextDirection.ltr,decoration:const InputDecoration(border:OutlineInputBorder(),hintText:'Auf Deutsch …'),onChanged:(v)=>setState(()=>answers[at]=v))
    else for(final o in task.options)Padding(padding:const EdgeInsets.only(bottom:8),child:OutlinedButton(style:OutlinedButton.styleFrom(backgroundColor:answers[at]==o?const Color(0xff35594c):surface,padding:const EdgeInsets.all(15)),onPressed:locked?null:()=>setState(()=>answers[at]=o),child:de(o,size:17))),

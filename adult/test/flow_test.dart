@@ -20,6 +20,13 @@ void main(){
  test('authored cases have valid choices, writing and explanation',(){expect(cases.length,3);for(final c in cases){expect(c.steps.length,5);expect(c.steps.any((s)=>s.writing),isTrue);for(final s in c.steps){expect(s.matches(s.answer),isTrue);expect(s.matches('xyz'),isFalse);if(!s.writing)expect(s.options.where(s.matches).length,1);expect(s.feedback,isNotEmpty);}}});
  test('best result persists and does not decrease',()async{final prefs=await SharedPreferences.getInstance();final p=Progress(prefs);await p.record(cases.first,4);await p.record(cases.first,2);expect(Progress(prefs).best[cases.first.id],4);});
  test('academy tasks contain original valid scoring variants',(){expect(academyUnits.length,2);expect(academyExam.tasks.length,6);for(final u in [...academyUnits,academyExam]){expect(u.tasks.map((t)=>t.kind).toSet().length,3);for(final q in u.tasks){expect(q.matches(q.answer),isTrue);expect(q.matches(''),isFalse);if(q.options.isNotEmpty)expect(q.options.where(q.matches).length,1);}}});
+ testWidgets('expired exam automatically submits without requiring a button',(t)async{
+  const channel=MethodChannel('flutter_tts');TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,(_)async=>1);addTearDown(()=>TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,null));
+  final p=Progress(await SharedPreferences.getInstance());var now=DateTime(2026,12,12,9);
+  await t.pumpWidget(MaterialApp(home:AcademyRun(unit:academyExam,store:p,now:()=>now)));await t.pump();
+  now=now.add(const Duration(minutes:7));await t.pump(const Duration(seconds:1));await t.pumpAndSettle();
+  expect(p.academyBest(academyExam.id),0);expect(find.text('تقرير المهارات'),findsOneWidget);expect(find.text('انتهى الوقت · تم التسليم'),findsOneWidget);
+ });
  testWidgets('academy exam does not reveal answers before submitting',(t)async{
   t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
   const channel=MethodChannel('flutter_tts');TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,(_)async=>1);addTearDown(()=>TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,null));
