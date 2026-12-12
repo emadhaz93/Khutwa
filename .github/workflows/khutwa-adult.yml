@@ -21,12 +21,14 @@ jobs:
           channel: stable
           cache: true
       - uses: gradle/actions/setup-gradle@017a9effdb900e5b5b2fddfb590a105619dca3c3
+        with:
+          cache-read-only: false
       - name: Generate isolated Android project and fonts
         run: |
           apt_args=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3)
           sudo apt-get "${apt_args[@]}" update -qq
           sudo apt-get "${apt_args[@]}" install -y fonts-noto-core python3-pil
-          flutter create --no-pub --platforms android --org app.khutwa --project-name adult build/adult
+          flutter create --no-pub --platforms android,web --org app.khutwa --project-name adult build/adult
           rm -rf build/adult/lib build/adult/test
           cp -r adult/lib adult/test build/adult/
           cp adult/pubspec.yaml build/adult/
@@ -45,6 +47,8 @@ jobs:
           s=g.read_text()
           assert 'applicationId = "app.khutwa.adult"' in s
           g.write_text(s.replace('applicationId = "app.khutwa.adult"','applicationId = "app.khutwa.adult.r'+os.environ['GITHUB_RUN_ID']+'"'))
+          web=Path('build/adult/web/index.html')
+          web.write_text(web.read_text().replace('<title>adult</title>','<title>KHUTWA | خطوة</title>').replace('A new Flutter project.','KHUTWA language learning preview'))
           from PIL import Image, ImageDraw
           img=Image.new('RGB',(512,512),(16,23,31))
           draw=ImageDraw.Draw(img)
@@ -68,6 +72,22 @@ jobs:
           name: Khutwa-Adult-Actual-Screens
           path: build/adult/evidence/*.png
           if-no-files-found: warn
+      - name: Build browser edition from the same tested source
+        id: browser
+        continue-on-error: true
+        working-directory: build/adult
+        run: |
+          flutter build web --release --no-web-resources-cdn
+          test -s build/web/index.html
+          test -s build/web/main.dart.js
+          cp -r build/web browser-preview
+          printf '%s\n' 'KHUTWA browser preview' 'Unzip the archive. From the folder containing index.html run python3 -m http.server 8000 --bind 127.0.0.1 and open http://localhost:8000 in a browser.' 'Do not open index.html directly from the filesystem.' 'Speech recognition depends on browser support, permissions and provider; it is not guaranteed offline.' 'This is the same tested Dart code, not an Android APK.' > browser-preview/README.txt
+      - uses: actions/upload-artifact@v4
+        if: steps.browser.outcome == 'success'
+        with:
+          name: Khutwa-Browser-Preview
+          path: build/adult/browser-preview/
+          if-no-files-found: error
       - name: Official Maven endpoints
         run: |
           python3 studio/test_gradle_repositories.py
