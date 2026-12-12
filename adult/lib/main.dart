@@ -56,7 +56,7 @@ class _HomeState extends State<Home>{
    ]else...[
     title('سجل التدريب',size:32),small('أفضل نتائجك محفوظة على هذا الجهاز. هذه ليست شهادة مستوى.'),gap(18),
     for(final c in cases)CaseRow(c:c,best:store.best[c.id],onTap:()=>open(c)),
-    gap(16),title('الأكاديمية',size:19),gap(8),for(final u in [...academyUnits,academyExam]) ListTile(contentPadding:EdgeInsets.zero,title:Text(u.name),subtitle:small(store.academyBest(u.id)==null?'لم تبدأ بعد':'أفضل نتيجة ${store.academyBest(u.id)} / ${u.tasks.length}'),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyBrief(unit:u,store:store)))),
+    gap(16),title('الأكاديمية',size:19),gap(8),for(final u in [...academyUnits,...academyExams]) ListTile(contentPadding:EdgeInsets.zero,title:Text(u.name),subtitle:small(store.academyBest(u.id)==null?'لم تبدأ بعد':'أفضل نتيجة ${store.academyBest(u.id)} / ${u.tasks.length}'),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyBrief(unit:u,store:store)))),
    ],
   ]))))),bottomNavigationBar:GlassDock(selected:tab,onSelect:(i)=>setState(()=>tab=i)));
  });

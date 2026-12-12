@@ -19,7 +19,7 @@ void main(){
  test('repair prompts exist on subsequent turns and are distinct',(){for(final c in cases){expect(c.steps.skip(1).any((s)=>s.repairLine!=null),isTrue);for(final s in c.steps){if(s.repairLine!=null)expect(s.repairLine,isNot(s.line));}}});
  test('authored cases have valid choices, writing and explanation',(){expect(cases.length,3);for(final c in cases){expect(c.steps.length,5);expect(c.steps.any((s)=>s.writing),isTrue);for(final s in c.steps){expect(s.matches(s.answer),isTrue);expect(s.matches('xyz'),isFalse);if(!s.writing)expect(s.options.where(s.matches).length,1);expect(s.feedback,isNotEmpty);}}});
  test('best result persists and does not decrease',()async{final prefs=await SharedPreferences.getInstance();final p=Progress(prefs);await p.record(cases.first,4);await p.record(cases.first,2);expect(Progress(prefs).best[cases.first.id],4);});
- test('academy tasks contain original valid scoring variants',(){expect(academyUnits.length,7);expect(academyUnits.map((u)=>u.level).toSet(),academyLevels.toSet());expect(academyUnits.map((u)=>u.id).toSet().length,7);expect(academyExam.tasks.length,6);for(final u in [...academyUnits,academyExam]){expect(u.tasks.map((t)=>t.kind).toSet().length,3);for(final q in u.tasks){expect(q.matches(q.answer),isTrue);expect(q.matches(''),isFalse);if(q.options.isNotEmpty)expect(q.options.where(q.matches).length,1);}}});
+ test('academy tasks contain original valid scoring variants',(){expect(academyUnits.length,7);expect(academyUnits.map((u)=>u.level).toSet(),academyLevels.toSet());expect(academyUnits.map((u)=>u.id).toSet().length,7);expect(academyExam.tasks.length,6);expect(academyExams.map((u)=>u.level).toSet(),academyLevels.toSet());expect(academyExams.every((u)=>u.exam),isTrue);for(final u in [...academyUnits,...academyExams]){expect(u.tasks.map((t)=>t.kind).toSet().length,3);for(final q in u.tasks){expect(q.matches(q.answer),isTrue);expect(q.matches(''),isFalse);if(q.options.isNotEmpty)expect(q.options.where(q.matches).length,1);}}});
  testWidgets('six academy levels open distinct lessons without losing progress',(t)async{
   t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
   final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey();
@@ -27,9 +27,13 @@ void main(){
   await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();
   await t.tap(find.byKey(const ValueKey('dock-1')));await t.pumpAndSettle();await capture(t,key,'09-six-levels');
   for(final level in academyLevels){
-   await t.ensureVisible(find.byKey(ValueKey('level-$level')));await t.tap(find.byKey(ValueKey('level-$level')));await t.pumpAndSettle();
-   final u=academyUnits.firstWhere((u)=>u.level==level);final f=find.byKey(ValueKey('unit-${u.id}'));await t.scrollUntilVisible(f,120);await t.tap(f);await t.pumpAndSettle();expect(find.byType(AcademyBrief),findsOneWidget);expect(t.widget<AcademyBrief>(find.byType(AcademyBrief)).unit.id,u.id);
+   final chip=find.byKey(ValueKey('level-$level'));await t.ensureVisible(chip);await t.pumpAndSettle();expect(chip.hitTestable(),findsOneWidget);await t.tap(chip);await t.pumpAndSettle();
+   final u=academyUnits.firstWhere((u)=>u.level==level);final f=find.byKey(ValueKey('unit-${u.id}'));expect(f,findsOneWidget);await t.ensureVisible(f);await t.pumpAndSettle();await t.tap(f);await t.pumpAndSettle();expect(find.byType(AcademyBrief),findsOneWidget);expect(t.widget<AcademyBrief>(find.byType(AcademyBrief)).unit.id,u.id);
    if(level=='C2')await capture(t,key,'10-c2-lesson');
+   await t.tap(find.byType(BackButton));await t.pumpAndSettle();
+   final examButton=find.text('افتح الاختبار');await t.ensureVisible(examButton);await t.pumpAndSettle();await t.tap(examButton);await t.pumpAndSettle();
+   final exam=t.widget<AcademyBrief>(find.byType(AcademyBrief)).unit;expect(exam.level,level);expect(exam.exam,isTrue);
+   if(level=='C2')await capture(t,key,'11-c2-exam');
    await t.tap(find.byType(BackButton));await t.pumpAndSettle();
   }
   expect(p.academyBest(academyUnits.first.id),4);expect(t.takeException(),isNull);

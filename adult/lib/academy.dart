@@ -99,6 +99,35 @@ const academyExam=AcademyUnit('a1-mini-exam','اختبار A1 التدريبي',
  AcademyTask(SkillKind.writing,'','اكتب: موعدي يوم الاثنين.',[],'Mein Termin ist am Montag.','Mein Termin مذكر مفرد؛ am Montag تحدد اليوم.',alternatives:['Ich habe am Montag einen Termin.']),
 ],seconds:360);
 
+const academyExams=[
+ academyExam,
+ AcademyUnit('a2-mini-exam','اختبار A2 التدريبي','مهام مستقلة في فهم الرسائل والاستماع وصياغة الطلبات.',[],[
+ AcademyTask(SkillKind.reading,'Ihre Reparatur ist abgeschlossen. Sie können das Fahrrad am Mittwoch ab 14 Uhr abholen. Bitte bringen Sie den Abholschein mit. Falls Sie erst am Donnerstag kommen, geben Sie uns kurz Bescheid.','ما المطلوب إن حضرت الخميس؟',['إبلاغ الورشة مسبقًا.','دفع رسوم إضافية.','إحضار دراجة أخرى.'],'إبلاغ الورشة مسبقًا.','Bescheid geben = إبلاغ شخص؛ falls تحدد الشرط.'),
+ AcademyTask(SkillKind.listening,'Der Kurs am Dienstag fällt leider aus. Stattdessen findet er am Donnerstag zur gleichen Uhrzeit statt.','ما التغيير؟',['نقل الحصة إلى الخميس في الوقت نفسه.','تغيير وقت الثلاثاء فقط.','إلغاء جميع الحصص.'],'نقل الحصة إلى الخميس في الوقت نفسه.','ausfallen = يُلغى؛ stattdessen = بدلًا من ذلك.'),
+ AcademyTask(SkillKind.writing,'','اكتب: هل يمكنكم تأكيد الموعد لي؟',[],'Könnten Sie mir den Termin bestätigen?','mir مفعول غير مباشر وden Termin مفعول مباشر.',alternatives:['Können Sie mir den Termin bestätigen?','Könnten Sie mir bitte den Termin bestätigen?']),
+ ],seconds:300),
+ AcademyUnit('b1-mini-exam','اختبار B1 التدريبي','استخلص الشروط من نص مهني، وافهم اقتراحًا، وعبّر عن السبب.',[],[
+ AcademyTask(SkillKind.reading,'Wer an der Fortbildung teilnehmen möchte, muss sich bis Montag anmelden. Die Teilnahme ist kostenlos, sofern die Abteilung die Reisekosten übernimmt. Wer nicht kommen kann, soll spätestens zwei Tage vorher absagen.','متى تكون المشاركة مجانية بحسب النص؟',['عندما يتحمل القسم تكاليف السفر.','عندما يسجل الموظف بعد الاثنين.','عندما يلغي الموظف مشاركته.'],'عندما يتحمل القسم تكاليف السفر.','sofern تضع شرطًا؛ übernehmen يعني يتكفل بالتكاليف.'),
+ AcademyTask(SkillKind.listening,'Ich würde die Besprechung gern verschieben, weil uns noch wichtige Zahlen fehlen. Wenn wir sie morgen bekommen, können wir am Freitag eine fundierte Entscheidung treffen.','لماذا يريد تأجيل الاجتماع؟',['لانتظار بيانات مهمة قبل اتخاذ القرار.','لأن القرار اتخذ بالفعل.','لأنه لن يحضر يوم الجمعة.'],'لانتظار بيانات مهمة قبل اتخاذ القرار.','weil تقدم السبب، وfundiert يعني مستندًا إلى أساس أو معلومات.'),
+ AcademyTask(SkillKind.writing,'','اربط الجملتين بـ weil: Ich bleibe heute zu Hause. Ich bin krank.',[],'Ich bleibe heute zu Hause, weil ich krank bin.','في الجملة التابعة التي تبدأ بـ weil يأتي الفعل المصرف في النهاية.',alternatives:['Weil ich krank bin, bleibe ich heute zu Hause.']),
+ ],seconds:360),
+ AcademyUnit('b2-mini-exam','اختبار B2 التدريبي','حلّل موقفًا متحفظًا، وافهم شرطًا، وأعد صياغة حجة.',[],[
+ AcademyTask(SkillKind.reading,'Ein generelles Verbot privater Mobiltelefone am Arbeitsplatz würde zwar Ablenkungen reduzieren. Es ließe jedoch außer Acht, dass Beschäftigte in bestimmten Situationen erreichbar bleiben müssen. Eine klare Regelung für Besprechungen erscheint daher sinnvoller als ein pauschales Verbot.','أي إجراء يفضله الكاتب؟',['تنظيم الاستخدام في الاجتماعات بدل الحظر الشامل.','السماح غير المحدود بالهاتف في كل الأوقات.','منع الهواتف الخاصة تمامًا.'],'تنظيم الاستخدام في الاجتماعات بدل الحظر الشامل.','erscheint sinnvoller يعبر عن تفضيل؛ pauschal تعني شاملًا دون تفصيل.'),
+ AcademyTask(SkillKind.listening,'Die geplante Erweiterung wäre durchaus finanzierbar, vorausgesetzt, dass wir die laufenden Ausgaben nicht erhöhen. Eine einmalige Förderung allein reicht dafür nicht aus.','ما القيد الذي يضعه المتحدث؟',['عدم زيادة النفقات الجارية.','إلغاء الدعم المالي.','تأجيل المشروع لأجل غير مسمى.'],'عدم زيادة النفقات الجارية.','vorausgesetzt, dass تعني بشرط أن؛ laufende Ausgaben نفقات مستمرة.'),
+ AcademyTask(SkillKind.writing,'','أعد الصياغة باستعمال obwohl: Die Nachfrage steigt. Das Angebot bleibt unverändert.',[],'Obwohl die Nachfrage steigt, bleibt das Angebot unverändert.','obwohl للتنازل؛ يتقدم bleibt على الفاعل في الجملة الرئيسية بعد التابعة.',alternatives:['Das Angebot bleibt unverändert, obwohl die Nachfrage steigt.']),
+ ],seconds:420),
+ AcademyUnit('c1-mini-exam','اختبار C1 التدريبي','قيّم حدود الاستدلال، واستخلص هدف النقد، وأعد صياغة أكاديمية.',[],[
+ AcademyTask(SkillKind.reading,'Die Erhebung dokumentiert eine Zunahme der Nutzung digitaler Lernangebote. Ungeklärt bleibt allerdings, ob diese Entwicklung auf eine verbesserte Zugänglichkeit oder auf veränderte institutionelle Anforderungen zurückzuführen ist. Die bloße Häufigkeit der Nutzung lässt zudem keine Rückschlüsse auf die Qualität des Lernprozesses zu.','أي نتيجة يدعمها النص مباشرة؟',['ازدياد الاستخدام دون حسم سببه أو أثره في الجودة.','ارتفاع جودة التعلم بسبب الرقمنة.','ثبوت أن المتطلبات المؤسسية وحدها سبب الزيادة.'],'ازدياد الاستخدام دون حسم سببه أو أثره في الجودة.','ungeklärt bleibt وlässt keine Rückschlüsse zu تحددان حدود الاستنتاج.'),
+ AcademyTask(SkillKind.listening,'Die Kritik an der Datenerhebung ist insofern berechtigt, als bestimmte Bevölkerungsgruppen unterrepräsentiert sind. Daraus lässt sich jedoch nicht ableiten, dass sämtliche Befunde wertlos wären.','ما الموقف من النقد؟',['قبول النقد في نطاق محدود دون رفض كل النتائج.','رفض النقد تمامًا.','رفض جميع النتائج بلا استثناء.'],'قبول النقد في نطاق محدود دون رفض كل النتائج.','insofern … als يحدد نطاق الموافقة؛ daraus lässt sich nicht ableiten يمنع الاستنتاج المفرط.'),
+ AcademyTask(SkillKind.writing,'','أعد الصياغة بـ lässt sich: Man kann die Ursache nicht eindeutig bestimmen.',[],'Die Ursache lässt sich nicht eindeutig bestimmen.','lassen sich مع المصدر تعبر عن إمكان الفعل بصيغة غير شخصية المعنى.',alternatives:['Es lässt sich die Ursache nicht eindeutig bestimmen.']),
+ ],seconds:480),
+ AcademyUnit('c2-mini-exam','اختبار C2 التدريبي','حلل المفارقة والأسلوب الضمني، وميّز بين الاحتمال والإثبات.',[],[
+ AcademyTask(SkillKind.reading,'Die Kommission hatte angekündigt, ihre Entscheidungswege zu verkürzen. Nach einem halben Jahr ist immerhin ein Verfahren beschlossen worden, mit dem über die Einsetzung einer Arbeitsgruppe zur Prüfung möglicher Vereinfachungen entschieden werden soll. An Gründlichkeit mangelt es dem Vorhaben offensichtlich nicht.','ما معنى الجملة الأخيرة في سياقها؟',['سخرية من إطالة الإجراءات بدل اختصارها.','إشادة حرفية بإنجاز اختصار الإجراءات.','تأكيد أن العمل انتهى.'],'سخرية من إطالة الإجراءات بدل اختصارها.','المديح الظاهري للحرص يتناقض مع البطء والتعقيد الموصوفين؛ هذه مفارقة ساخرة.'),
+ AcademyTask(SkillKind.listening,'Der Verdacht, wirtschaftliche Erwägungen hätten die Entscheidung beeinflusst, mag naheliegen. Ihn als erwiesen hinzustellen, wäre angesichts der lückenhaften Dokumentation jedoch verfehlt.','ما الفرق الذي يؤكد عليه المتحدث؟',['معقولية الاشتباه لا تعني ثبوت الادعاء.','نقص الوثائق يثبت عدم وجود تأثير.','الاشتباه وحده دليل قاطع.'],'معقولية الاشتباه لا تعني ثبوت الادعاء.','mag naheliegen يقر بمعقولية الاحتمال؛ als erwiesen hinstellen يعني تقديمه باعتباره ثابتًا.'),
+ AcademyTask(SkillKind.writing,'','أعد الصياغة باستخدام nicht von der Hand zu weisen: Der Einwand lässt sich nicht einfach zurückweisen.',[],'Der Einwand ist nicht von der Hand zu weisen.','التعبير الاصطلاحي يدل على أن الاعتراض جدير بالنظر ولا يمكن رفضه بسهولة.'),
+ ],seconds:480),
+];
+
 class GlassDock extends StatelessWidget{
  const GlassDock({super.key,required this.selected,required this.onSelect});
  final int selected;final ValueChanged<int> onSelect;
@@ -145,6 +174,7 @@ class _AcademyPanelState extends State<AcademyPanel>{
  void open(BuildContext context,AcademyUnit unit)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyBrief(unit:unit,store:store)));
  @override Widget build(BuildContext context){
  final units=academyUnits.where((u)=>u.level==level).toList();
+ final exam=academyExams.firstWhere((e)=>e.level==level);
  final mastered=units.where((u)=>(store.academyBest(u.id)??-1)>=(u.tasks.length*.8).ceil()).length;
  final targets={'A1':'التعارف والحياة الأساسية','A2':'التعامل مع المعاملات اليومية','B1':'الاستقلال في الحياة والدراسة','B2':'الحجج والعمل والنقاش','C1':'اللغة الأكاديمية والمهنية','C2':'الدقة والأسلوب والمعاني الضمنية'};
  return Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
@@ -156,8 +186,8 @@ class _AcademyPanelState extends State<AcademyPanel>{
   for(int i=0;i<units.length;i++)...[
    ListTile(key:ValueKey('unit-${units[i].id}'),contentPadding:EdgeInsets.zero,leading:CircleAvatar(backgroundColor:surface,foregroundColor:accent,child:Text('0${i+1}')),title:title(units[i].name,size:18),subtitle:small(units[i].goal),trailing:const Icon(Icons.chevron_left,color:accent),onTap:()=>open(context,units[i])),const Divider(color:surface),
   ],
-  if(level=='A1')...[gap(24),block(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[over('ASSESSMENT'),gap(9),title('غرفة الامتحان',size:23),small('6 مهام · 6 دقائق · لا تصحيح قبل التسليم'),gap(16),FilledButton(onPressed:()=>open(context,academyExam),child:const Text('افتح الاختبار'))]))],
-  gap(18),small('المستويات الستة متاحة بوحدات تأسيسية أصلية، وليست مناهج مكتملة. الامتحان المتاح حاليًا A1 فقط. التقييم الشفهي والصفوف المباشرة غير مكتملة.'),
+  gap(24),block(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[over('ASSESSMENT / $level'),gap(9),title('غرفة الامتحان',size:23),small('${exam.tasks.length} مهام · ${exam.seconds~/60} دقائق · لا تصحيح قبل التسليم'),if(store.academyBest(exam.id)!=null)small('أفضل نتيجة: ${store.academyBest(exam.id)} / ${exam.tasks.length}'),gap(16),FilledButton(onPressed:()=>open(context,exam),child:const Text('افتح الاختبار'))])),
+  gap(18),small('المستويات الستة متاحة بوحدات تأسيسية واختبارات قصيرة مستقلة، وليست مناهج مكتملة. التقييم الشفهي والصفوف المباشرة غير مكتملة.'),
  ]);
  }
 }
