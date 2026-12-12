@@ -38,6 +38,8 @@ class Learning {
       days.addAll((raw['days'] as Map? ?? {}).map((k,v)=>MapEntry(k.toString(),Set<String>.from(v))));
       reviews.addAll((raw['reviews'] as Map? ?? {}).map((k,v)=>MapEntry(k.toString(),DueItem.fromJson(Map<String,dynamic>.from(v)))));
       conversations.addAll(Map<String,int>.from(raw['conversations']??{}));
+      final delivery=raw['deliveryBest'];
+      if(delivery is Map){for(final e in delivery.entries){if(e.key is String&&e.value is int&&validDelivery(e.key as String,e.value as int)){deliveryBest[e.key as String]=e.value as int;}else if(backup!=null){throw const FormatException('Delivery result');}}}else if(delivery!=null&&backup!=null){throw const FormatException('Delivery results');}
       cards.addAll((raw['cards'] as Map? ?? {}).map((k,v)=>MapEntry(k.toString(),Map<String,dynamic>.from(v))));
       drafts.addAll((raw['drafts'] as Map? ?? {}).map((k,v)=>MapEntry(k.toString(),Map<String,dynamic>.from(v))));
       challenges.addAll(Map<String,int>.from(raw['challenges']??{}));
@@ -63,7 +65,7 @@ class Learning {
       name=raw['name'] as String? ?? '';level=levels.contains(raw['level'])?raw['level']:'A1';
       goal=(raw['goal'] is int && [1,2,3].contains(raw['goal']))?raw['goal']:1;
       started=raw['started']==true;attempted=raw['attempted'] as int? ?? 0;correct=raw['correct'] as int? ?? 0;
-    }catch(_){if(backup!=null)rethrow;completed.clear();days.clear();reviews.clear();conversations.clear();cards.clear();drafts.clear();challenges.clear();favorites.clear();readingScores.clear();writingDrafts.clear();internationalScores.clear();storyScores.clear();examScores.clear();methodScores.clear();}
+    }catch(_){if(backup!=null)rethrow;completed.clear();days.clear();reviews.clear();conversations.clear();deliveryBest.clear();cards.clear();drafts.clear();challenges.clear();favorites.clear();readingScores.clear();writingDrafts.clear();internationalScores.clear();storyScores.clear();examScores.clear();methodScores.clear();}
   }
   static const languages=['ar','en','fr'];
   static const targets=['de','en','fr'];
@@ -82,6 +84,15 @@ class Learning {
   final days=<String,Set<String>>{};
   final reviews=<String,DueItem>{};
   final conversations=<String,int>{};
+  final deliveryBest=<String,int>{};
+  static const deliveryBounds={'bread':(9,10),'books':(11,12),'station':(11,11)};
+  static bool validDelivery(String id,int moves){final bounds=deliveryBounds[id];return bounds!=null&&moves>=bounds.$1&&moves<=bounds.$2;}
+  Future<void> saveDelivery(String id,int moves)async{
+    if(!validDelivery(id,moves))throw ArgumentError('Delivery result');
+    final old=deliveryBest[id];if(old!=null&&old<=moves)return;
+    deliveryBest[id]=moves;
+    try{await save();}catch(_){if(old==null){deliveryBest.remove(id);}else{deliveryBest[id]=old;}rethrow;}
+  }
   final cards=<String,Map<String,dynamic>>{};
   final drafts=<String,Map<String,dynamic>>{};
   final challenges=<String,int>{};
@@ -103,7 +114,7 @@ class Learning {
   int get today=>days[date(DateTime.now())]?.length??0;
   int get streak {var d=DateTime.now();if(!days.containsKey(date(d)))d=DateTime(d.year,d.month,d.day-1);var n=0;while((days[date(d)]?.isNotEmpty??false)&&n<3650){n++;d=DateTime(d.year,d.month,d.day-1);}return n;}
   List<DueItem> due([DateTime? now]) {final today=date(now??DateTime.now());return reviews.values.where((r)=>r.due.compareTo(today)<=0&&(byId(r.unit)?.steps.length??0)>r.index&&r.index>=0).toList()..sort((a,b)=>a.due.compareTo(b.due));}
-  Map<String,dynamic> snapshot()=>{'completed':completed,'days':days.map((k,v)=>MapEntry(k,v.toList())),'reviews':reviews.map((k,v)=>MapEntry(k,v.toJson())),'conversations':conversations,'cards':cards,'drafts':drafts,'challenges':challenges,'favorites':favorites.toList(),'readingScores':readingScores,'writingDrafts':writingDrafts,'uiLang':uiLang,'teachLang':teachLang,'targetLang':targetLang,'purpose':purpose,'minutes':minutes,'internationalScores':internationalScores,'storyScores':storyScores,'examScores':examScores,'methodScores':methodScores,'name':name,'level':level,'goal':goal,'started':started,'attempted':attempted,'correct':correct};
+  Map<String,dynamic> snapshot()=>{'completed':completed,'days':days.map((k,v)=>MapEntry(k,v.toList())),'reviews':reviews.map((k,v)=>MapEntry(k,v.toJson())),'conversations':conversations,'deliveryBest':deliveryBest,'cards':cards,'drafts':drafts,'challenges':challenges,'favorites':favorites.toList(),'readingScores':readingScores,'writingDrafts':writingDrafts,'uiLang':uiLang,'teachLang':teachLang,'targetLang':targetLang,'purpose':purpose,'minutes':minutes,'internationalScores':internationalScores,'storyScores':storyScores,'examScores':examScores,'methodScores':methodScores,'name':name,'level':level,'goal':goal,'started':started,'attempted':attempted,'correct':correct};
   Future<void> save() async {final success=await prefs.setString('studio.learning.v1',jsonEncode(snapshot()));if(!success)throw StateError('Could not save progress');}
   Future<void> saveReading(String id,int score)async{
     final old=readingScores[id];readingScores[id]=math.max(old??0,score);
@@ -138,6 +149,8 @@ class Learning {
     if(raw['storyScores'] is! Map)throw const FormatException('Story scores');
     raw.putIfAbsent('examScores',()=>Map<String,int>.of(examScores));if(raw['examScores'] is! Map)throw const FormatException('Exam scores');
     raw.putIfAbsent('methodScores',()=>Map<String,int>.of(methodScores));if(raw['methodScores'] is! Map)throw const FormatException('Method scores');
+    raw.putIfAbsent('deliveryBest',()=>Map<String,int>.of(deliveryBest));
+    if(raw['deliveryBest'] is! Map)throw const FormatException('Delivery results');
     final candidate=Learning(units,prefs,backup:raw);
     if(candidate.methodScores.entries.any((e)=>!['de-a1-01','de-a1-02'].contains(e.key)||e.value<0||e.value>8))throw const FormatException('Method scores');
     if(candidate.examScores.entries.any((e)=>!RegExp(r'^(A1|A2|B1|B2|C1|C2)-[12]$').hasMatch(e.key)||e.value<0||e.value>18))throw const FormatException('Exam scores');
@@ -160,6 +173,7 @@ class Learning {
     // Store the full replacement before changing the active in-memory state.
     await c.save();
     completed..clear()..addAll(c.completed);days..clear()..addAll(c.days);reviews..clear()..addAll(c.reviews);
+    deliveryBest..clear()..addAll(c.deliveryBest);
     conversations..clear()..addAll(c.conversations);cards..clear()..addAll(c.cards);drafts..clear()..addAll(c.drafts);
     challenges..clear()..addAll(c.challenges);favorites..clear()..addAll(c.favorites);
     readingScores..clear()..addAll(c.readingScores);writingDrafts..clear()..addAll(c.writingDrafts);

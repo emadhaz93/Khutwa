@@ -174,7 +174,7 @@ class _ShellState extends State<Shell>{
       const SizedBox(height:9),
       SpaceTilePair(first:SpaceTile(icon:Icons.bolt_rounded,title:'تحدي اليوم',subtitle:'5 أسئلة',tone:1,onTap:()=>openExtra(DailyHub(l:l))),second:SpaceTile(icon:Icons.auto_stories_rounded,title:'مركز المهارات',subtitle:'القراءة والكتابة',tone:3,onTap:()=>openExtra(TrainingCenter(l:l)))),
       const SizedBox(height:20),const DashboardHeading('ألعاب ومغامرات','اتخذ قرارات، تحرك، تسوق، وحل المهمات'),const SizedBox(height:8),
-      DeliveryGameEntry(onTap:()=>openExtra(const DeliveryGamePage())),
+      DeliveryGameEntry(onTap:()=>openExtra(DeliveryGamePage(learning:l))),
       const SizedBox(height:10),
       SpaceTilePair(first:SpaceTile(icon:Icons.public_rounded,title:'عالم خطوة',subtitle:'أحياء ومواقف',tone:0,onTap:()=>openExtra(CityWorld(l:l))),second:SpaceTile(icon:Icons.sports_esports_rounded,title:'مختبر الألعاب',subtitle:'ألعاب متعددة',tone:2,onTap:()=>openExtra(GamesHub(l:l)))),
       const SizedBox(height:9),

@@ -1090,6 +1090,21 @@ void main(){
     expect(b.exhausted,isTrue);expect(b.move(15),isFalse);
   });
 
+  test('delivery results retain best valid route and survive backup',()async{
+    final l=await Learning.load();
+    await l.saveDelivery('bread',10);await l.saveDelivery('bread',9);await l.saveDelivery('bread',10);
+    expect(l.deliveryBest['bread'],9);
+    await expectLater(l.saveDelivery('bread',8),throwsArgumentError);
+    await expectLater(l.saveDelivery('unknown',10),throwsArgumentError);
+    await l.saveDelivery('books',11);await l.saveDelivery('station',11);
+    expect(achievements(l).firstWhere((a)=>a.title=='ساعي المدينة').earned,isTrue);
+    final restored=await Learning.load();expect(restored.deliveryBest,l.deliveryBest);
+    final candidate=l.inspectProgress(l.exportProgress());expect(candidate.deliveryBest,l.deliveryBest);
+    final raw=jsonDecode(l.exportProgress()) as Map<String,dynamic>;
+    (raw['data'] as Map)['deliveryBest']={'bread':1};
+    expect(()=>l.inspectProgress(jsonEncode(raw)),throwsFormatException);
+  });
+
   testWidgets('delivery game moves and completes an actual route',(tester)async{
     tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
     addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);

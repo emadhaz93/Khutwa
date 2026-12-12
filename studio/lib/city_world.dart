@@ -48,7 +48,7 @@ class _CityWorldState extends State<CityWorld>{
               child:DistrictBuilding(district:cityDistricts[i],index:i,done:cityDistricts[i].mastered(widget.l),onTap:()=>visit(cityDistricts[i])))
         ]));
       })),
-      const SizedBox(height:12),DeliveryGameEntry(onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const DeliveryGamePage()))),const SizedBox(height:12),caption('تُحتسب المهمة متقنة عند الحصول على جميع الردود الصحيحة في المحادثة. لا تُمنح إنجازات لمجرد زيارة المبنى. تستطيع دخول جميع الأحياء دون قفل أو شراء.')
+      const SizedBox(height:12),DeliveryGameEntry(onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>DeliveryGamePage(learning:widget.l)))),const SizedBox(height:12),caption('تُحتسب المهمة متقنة عند الحصول على جميع الردود الصحيحة في المحادثة. لا تُمنح إنجازات لمجرد زيارة المبنى. تستطيع دخول جميع الأحياء دون قفل أو شراء.')
     ]));
   }
 }

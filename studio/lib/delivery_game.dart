@@ -2,15 +2,15 @@ part of 'main.dart';
 
 // Original finite-state spatial puzzle. No lesson grade or paid currency.
 class DeliveryMission{
- const DeliveryMission(this.title,this.instruction,this.translation,this.start,this.pickup,this.destination,this.blocked,this.budget,this.pickupName,this.destinationName);
- final String title,instruction,translation,pickupName,destinationName;
+ const DeliveryMission(this.id,this.title,this.instruction,this.translation,this.start,this.pickup,this.destination,this.blocked,this.budget,this.pickupName,this.destinationName);
+ final String id,title,instruction,translation,pickupName,destinationName;
  final int start,pickup,destination,budget;
  final Set<int> blocked;
 }
 const deliveryMissions=[
- DeliveryMission('توصيل الخبز','Hole das Brot in der Bäckerei ab. Bring es danach zum Haus.','خذ الخبز من المخبز، ثم أوصله إلى المنزل.',12,2,15,{5,9},10,'Bäckerei','Haus'),
- DeliveryMission('كتب إلى المدرسة','Hole das Paket an der Bibliothek ab. Bring es zur Schule. Vermeide die Baustellen.','خذ الطرد من المكتبة وأوصله إلى المدرسة. تجنب مواقع البناء.',0,7,14,{2,6,10},12,'Bibliothek','Schule'),
- DeliveryMission('مهمة محطة القطار','Hole die Unterlagen im Büro ab und bringe sie zum Bahnhof. Plane einen kurzen Weg.','خذ المستندات من المكتب وأوصلها إلى محطة القطار. خطط لمسار قصير.',15,4,3,{6,9,13},11,'Büro','Bahnhof'),
+ DeliveryMission('bread','توصيل الخبز','Hole das Brot in der Bäckerei ab. Bring es danach zum Haus.','خذ الخبز من المخبز، ثم أوصله إلى المنزل.',12,2,15,{5,9},10,'Bäckerei','Haus'),
+ DeliveryMission('books','كتب إلى المدرسة','Hole das Paket an der Bibliothek ab. Bring es zur Schule. Vermeide die Baustellen.','خذ الطرد من المكتبة وأوصله إلى المدرسة. تجنب مواقع البناء.',0,7,14,{2,6,10},12,'Bibliothek','Schule'),
+ DeliveryMission('station','مهمة محطة القطار','Hole die Unterlagen im Büro ab und bringe sie zum Bahnhof. Plane einen kurzen Weg.','خذ المستندات من المكتب وأوصلها إلى محطة القطار. خطط لمسار قصير.',15,4,3,{6,9,13},11,'Büro','Bahnhof'),
 ];
 class DeliveryBoard{
  DeliveryBoard(this.mission):position=mission.start;
@@ -43,13 +43,20 @@ class DeliveryGameEntry extends StatelessWidget{
  ]))));
 }
 class DeliveryGamePage extends StatefulWidget{
- const DeliveryGamePage({super.key});@override State<DeliveryGamePage> createState()=>_DeliveryGamePageState();
+ const DeliveryGamePage({super.key,this.learning});final Learning? learning;@override State<DeliveryGamePage> createState()=>_DeliveryGamePageState();
 }
 class _DeliveryGamePageState extends State<DeliveryGamePage>{
  int at=0;late DeliveryBoard board=DeliveryBoard(deliveryMissions[0]);
- bool translation=false;
- void reset()=>setState((){board=DeliveryBoard(deliveryMissions[at]);translation=false;});
- void next()=>setState((){at=(at+1)%deliveryMissions.length;board=DeliveryBoard(deliveryMissions[at]);translation=false;});
+ bool translation=false,saving=false,saveFailed=false;
+ Future<void> saveResult()async{
+  final learning=widget.learning;if(learning==null||saving||!board.delivered)return;
+  setState((){saving=true;saveFailed=false;});
+  try{await learning.saveDelivery(board.mission.id,board.moves);}catch(_){if(mounted)setState(()=>saveFailed=true);}
+  finally{if(mounted)setState(()=>saving=false);}
+ }
+ void move(int i){setState(()=>board.move(i));if(board.delivered)saveResult();}
+ void reset()=>setState((){board=DeliveryBoard(deliveryMissions[at]);translation=false;saveFailed=false;});
+ void next()=>setState((){at=(at+1)%deliveryMissions.length;board=DeliveryBoard(deliveryMissions[at]);translation=false;saveFailed=false;});
  String label(int i){
   if(board.position==i)return 'موقعك الحالي';
   if(board.mission.blocked.contains(i))return 'طريق مغلق';
@@ -63,6 +70,7 @@ class _DeliveryGamePageState extends State<DeliveryGamePage>{
    Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     caption('QUEST 0${at+1} / ${deliveryMissions.length}'),heading(m.title),
    ])),Text('${board.remaining}',style:const TextStyle(fontFamily:'NotoSans',fontWeight:FontWeight.w800,fontSize:32,color:teal)),const SizedBox(width:4),caption('خطوات\nمتبقية')]),
+   if(widget.learning!=null)...[const SizedBox(height:6),caption('أفضل نتيجة: ${widget.learning!.deliveryBest[m.id]?.toString()??'لم تُكمل بعد'} · ${widget.learning!.deliveryBest.length} / ${deliveryMissions.length} مهام مكتملة')],
    const SizedBox(height:8),panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     german(m.instruction,size:17),
     Wrap(spacing:8,children:[
@@ -92,7 +100,7 @@ class _DeliveryGamePageState extends State<DeliveryGamePage>{
             final marked=i==m.pickup||i==m.destination;
             return Semantics(button:reachable,selected:current,label:'${label(i)}، صف ${i~/4+1} عمود ${i%4+1}',child:Material(
               color:Colors.transparent,borderRadius:BorderRadius.circular(10),clipBehavior:Clip.antiAlias,
-              child:InkWell(key:ValueKey('delivery-cell-$i'),onTap:reachable?()=>setState(()=>board.move(i)):null,
+              child:InkWell(key:ValueKey('delivery-cell-$i'),onTap:reachable?()=>move(i):null,
                 child:AnimatedContainer(duration:duration,color:current?gold:blocked?const Color(0xff45595a):reachable?const Color(0xffd7e8dd):board.visited.contains(i)?const Color(0xffadc7b8):const Color(0xff78968f),
                   child:Stack(fit:StackFit.expand,children:[
                     if(!current)Padding(padding:EdgeInsets.only(bottom:marked?15:0),child:CustomPaint(painter:DeliveryTileArt(index:i,current:false,blocked:blocked,pickup:i==m.pickup,destination:i==m.destination,loaded:board.loaded))),
@@ -126,11 +134,11 @@ class _DeliveryGamePageState extends State<DeliveryGamePage>{
     Expanded(child:Text('02 · ${m.destinationName}',textDirection:TextDirection.ltr,textAlign:TextAlign.end,style:const TextStyle(fontFamily:'NotoSans',fontSize:13,fontWeight:FontWeight.w800,color:teal))),
    ]),
    const SizedBox(height:8),
-   if(board.delivered)...[panel(const Text('أحسنت! أوصلت الطرد بنجاح.'),color:mint),const SizedBox(height:8),fullButton(at+1<deliveryMissions.length?'المهمة التالية':'إنهاء المغامرة',at+1<deliveryMissions.length?next:()=>Navigator.pop(context,true))]
+   if(board.delivered)...[panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('أحسنت! أوصلت الطرد بنجاح.'),caption('عدد الخطوات: ${board.moves}'),if(saving)caption('جارٍ حفظ النتيجة…'),if(saveFailed)...[caption('تعذر حفظ النتيجة. حاول مجددًا.'),TextButton(onPressed:saveResult,child:const Text('إعادة الحفظ'))]else if(widget.learning!=null&&!saving)caption('تم حفظ أفضل نتيجة')]),color:mint),const SizedBox(height:8),fullButton(at+1<deliveryMissions.length?'المهمة التالية':'إنهاء المغامرة',saving||saveFailed?null:at+1<deliveryMissions.length?next:()=>Navigator.pop(context,true))]
    else if(board.exhausted)...[panel(const Text('نفدت الخطوات. جرّب مسارًا أقصر.'),color:const Color(0xffffeee4))]
    else caption('اضغط على مربع مجاور. لا يمكنك عبور مواقع البناء. الوصول إلى الوجهة قبل جمع الطرد لا يكمل المهمة.'),
-   TextButton(onPressed:reset,child:const Text('إعادة المهمة')),
-   caption('مغامرة تخطيط فردية دون مؤقت أو شراء. لا تغير درجات الدروس ولا تحفظ نقاطًا وهمية.'),
+   TextButton(onPressed:saving?null:reset,child:const Text('إعادة المهمة')),
+   caption('مغامرة تخطيط فردية دون مؤقت أو شراء. تحفظ أفضل نتيجة في ملف تقدمك دون تغيير درجات الدروس أو نقاط الخبرة.'),
   ]));
  }
 }

@@ -20,6 +20,7 @@ List<Achievement> achievements(Learning l,{DateTime? now}){
   Achievement('مستكشف القصص','حقق النتيجة الكاملة في ثلاث قصص مختلفة',Icons.auto_stories_rounded,stories,3),
   Achievement('نجمة الامتحان','حقق 15 من 18 في نموذجين مختلفين',Icons.fact_check_rounded,exams,2),
   Achievement('رائد منهاج خطوة','حقق 7 من 8 في امتحاني الفصلين',Icons.workspace_premium_rounded,chapters,2),
+  Achievement('ساعي المدينة','أكمل مهمات التوصيل الثلاث المختلفة',Icons.local_shipping_outlined,l.deliveryBest.length,3),
   Achievement('تحدي الأسبوع','أتقن خمسة دروس مختلفة هذا الأسبوع',Icons.calendar_today_rounded,weekly,5),
  ];
 }
