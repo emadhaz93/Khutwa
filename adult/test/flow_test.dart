@@ -90,6 +90,20 @@ void main(){
   for(int i=1;i<c.steps.length;i++){final field=find.byKey(const ValueKey('spoken-reply'));await t.ensureVisible(field);await t.pumpAndSettle();await t.enterText(field,c.steps[i].answer);t.testTextInput.hide();await t.pumpAndSettle();await t.tap(find.text('تحقق من ردك'));await t.pumpAndSettle();await t.tap(find.text(i+1==c.steps.length?'احفظ نتيجة الحوار':'تابع الحوار'));await t.pumpAndSettle();}
   expect(p.spokenBest(c),4);expect(p.best[c.id],2);expect(find.text('تقرير الحوار'),findsOneWidget);
  });
+ test('restored text courses preserve stable IDs and three skills',(){
+  expect(restoredCourseUnits.length,38);
+  expect(restoredCourseUnits.map((u)=>u.id).toSet().length,38);
+  expect(restoredCourseUnits.map((u)=>u.level).toSet(),academyLevels.toSet());
+  for(final u in restoredCourseUnits){expect(u.notes.length,greaterThan(4));expect(u.tasks.map((q)=>q.kind).toSet().length,3);for(final q in u.tasks){expect(q.matches(q.answer),isTrue);expect(q.matches(''),isFalse);if(q.options.isNotEmpty)expect(q.options.where(q.matches).length,1);}}
+ });
+ testWidgets('course library switches levels and opens a real grammar lesson',(t)async{
+  t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
+  final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey();
+  await t.pumpWidget(RepaintBoundary(key:key,child:MaterialApp(theme:ThemeData.dark(),home:CourseLibrary(store:p,initialLevel:'A1'))));await t.pumpAndSettle();await capture(t,key,'19-course-library');
+  await t.tap(find.byKey(const ValueKey('library-C2')));await t.pumpAndSettle();
+  final u=restoredCourseUnits.firstWhere((u)=>u.level=='C2');final target=find.byKey(ValueKey('library-unit-${u.id}'));await t.ensureVisible(target);await t.pumpAndSettle();await t.tap(target);await t.pumpAndSettle();
+  expect(t.widget<AcademyBrief>(find.byType(AcademyBrief)).unit.id,u.id);expect(find.text('شرح الدرس'),findsOneWidget);await capture(t,key,'20-course-lesson');
+ });
  test('repair prompts exist on subsequent turns and are distinct',(){for(final c in cases){expect(c.steps.skip(1).any((s)=>s.repairLine!=null),isTrue);for(final s in c.steps){if(s.repairLine!=null)expect(s.repairLine,isNot(s.line));}}});
  test('authored cases have valid choices, writing and explanation',(){expect(cases.length,3);for(final c in cases){expect(c.steps.length,5);expect(c.steps.any((s)=>s.writing),isTrue);for(final s in c.steps){expect(s.matches(s.answer),isTrue);expect(s.matches('xyz'),isFalse);if(!s.writing)expect(s.options.where(s.matches).length,1);expect(s.feedback,isNotEmpty);}}});
  test('best result persists and does not decrease',()async{final prefs=await SharedPreferences.getInstance();final p=Progress(prefs);await p.record(cases.first,4);await p.record(cases.first,2);expect(Progress(prefs).best[cases.first.id],4);});

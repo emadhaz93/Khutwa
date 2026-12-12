@@ -1,6 +1,6 @@
 part of 'main.dart';
 
-List<AcademyUnit> get reviewSources=>[...academyUnits,...academyExams];
+List<AcademyUnit> get reviewSources=>[...academyUnits,...restoredCourseUnits,...academyExams];
 class ReviewEntry extends StatelessWidget{
  const ReviewEntry({super.key,required this.store});
  final Progress store;

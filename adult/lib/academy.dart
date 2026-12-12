@@ -188,7 +188,7 @@ class _AcademyPanelState extends State<AcademyPanel>{
   ],
   gap(20),ListTile(key:const ValueKey('voice-studio'),contentPadding:EdgeInsets.zero,leading:const Icon(Icons.graphic_eq_rounded,color:accent,size:32),title:title('استوديو النطق',size:18),subtitle:small('استمع، تحدّث، وقارن النص الملتقط · $level'),trailing:const Icon(Icons.chevron_left,color:accent),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>VoiceStudio(level:level)))),
   gap(24),block(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[over('ASSESSMENT / $level'),gap(9),title('غرفة الامتحان',size:23),small('${exam.tasks.length} مهام · ${exam.seconds~/60} دقائق · لا تصحيح قبل التسليم'),if(store.academyBest(exam.id)!=null)small('أفضل نتيجة: ${store.academyBest(exam.id)} / ${exam.tasks.length}'),gap(16),FilledButton(onPressed:()=>open(context,exam),child:const Text('افتح الاختبار'))])),
-  gap(18),small('منهج أولي متدرج · الاختبارات تدريبية وليست اعتمادًا رسميًا.'),
+  gap(16),CourseLibraryEntry(store:store,level:level),gap(18),small('منهج أولي متدرج · الاختبارات تدريبية وليست اعتمادًا رسميًا.'),
  ]);
  }
 }
@@ -197,7 +197,7 @@ class AcademyBrief extends StatelessWidget{
  @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:Text('الأكاديمية / ${unit.level}')),body:ListView(padding:const EdgeInsets.all(22),children:[
   over(unit.exam?'EXAM ROOM':'STUDY SESSION'),gap(12),title(unit.name,size:30),gap(10),Text(unit.goal),gap(22),
   if(unit.exam)...[block(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[title('تعليمات الاختبار',size:19),gap(),const Text('يمكن الرجوع إلى الأسئلة وتعديل إجاباتك. ينتهي الاختبار تلقائيًا عند انتهاء الوقت. لكل سؤال نقطة واحدة؛ الإجابات الكتابية تُقارن بصيغ محددة. هذا ليس امتحانًا رسميًا ولا يشمل المحادثة الشفهية.' )]))]
-  else for(final n in unit.notes)...[de(n.$1,size:20),gap(8),Text(n.$2),gap(),const Divider(color:surface),gap()],
+  else for(final n in unit.notes)...[if(n.$1=='شرح الدرس')title(n.$1,size:20)else de(n.$1,size:20),gap(8),Text(n.$2),gap(),const Divider(color:surface),gap()],
  ]),bottomNavigationBar:SafeArea(child:Padding(padding:const EdgeInsets.all(18),child:FilledButton(onPressed:()=>Navigator.pushReplacement(context,MaterialPageRoute(builder:(_)=>AcademyRun(unit:unit,store:store))),child:Text(unit.exam?'ابدأ الوقت':'ابدأ التدريب')))));
 }
 class AcademyRun extends StatefulWidget{
