@@ -265,11 +265,25 @@ void main(){
     addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('nav-training')));await tester.pumpAndSettle();
-    expect(find.text('Shadowing'),findsOneWidget);
+    expect(find.text('Shadowing'),findsOneWidget);expect(find.byType(PracticeConversationStage),findsOneWidget);expect(find.byType(PracticeLedger),findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('nav-community')));await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('اتصال صوتي حقيقي'),150);
     expect(find.text('اتصال صوتي حقيقي'),findsOneWidget);
     expect(find.byType(PendingCommunityRow),findsWidgets);expect(tester.takeException(),isNull);
+  });
+
+  testWidgets('practice studio renders and keeps entry points usable',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;l.started=true;
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey();
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('nav-training')));await tester.pumpAndSettle();
+    await capture(tester,shot,'37-practice-studio');
+    await tester.scrollUntilVisible(find.text('عالم خطوة'),180);await tester.pumpAndSettle();
+    await capture(tester,shot,'38-practice-explore');
+    await tester.tap(find.text('عالم خطوة'));await tester.pumpAndSettle();
+    expect(find.byType(CityWorld),findsOneWidget);expect(tester.takeException(),isNull);
   });
 
   testWidgets('appointment game validates real time constraints',(tester)async{

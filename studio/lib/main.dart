@@ -49,6 +49,7 @@ part 'spaces_v1.dart';
 part 'rooms_v1.dart';
 part 'reborn_identity.dart';
 part 'delivery_game.dart';
+part 'practice_studio.dart';
 
 const ink=Color(0xff192b30), teal=Color(0xff176358), cream=Color(0xfff7f5ef), mint=Color(0xffe3f1e9), line=Color(0xffdedfd6), muted=Color(0xff50615f), gold=Color(0xfff2d78c), navy=Color(0xff142f33);
 
@@ -163,24 +164,18 @@ class _ShellState extends State<Shell>{
     ];
     final level=l.level,unit=l.next;
     return [
-      const RebornSectionTitle(index:'02',label:'PRACTICE',title:'مختبر المهارات',subtitle:'استمع، تكلم، العب واختبر ما تعلّمته.'),
-      const SizedBox(height:14),
-      MediaEditorialRow(index:0,title:'بودكاست وفيديو',detail:'استوديو خطوة · استماع ومشاهدة',action:'افتح الاستوديو',kind:0,onTap:()=>openExtra(MediaStudioPage(l:l))),
-      const SizedBox(height:15),const DashboardHeading('الصوت والمحادثة','مهارات تستخدمها في الحياة اليومية'),const SizedBox(height:8),
-      SpaceTilePair(first:SpaceTile(icon:Icons.forum_rounded,title:'المحادثات',subtitle:'مواقف تدريبية',tone:0,onTap:()=>showTraining(2)),second:SpaceTile(icon:Icons.record_voice_over_rounded,title:'Shadowing',subtitle:'استمع وكرّر',tone:2,onTap:()=>openExtra(const ShadowLibrary()))),
-      const SizedBox(height:9),
-      DashboardAction(icon:Icons.mic_rounded,title:'مختبر النطق',subtitle:'مقارنة النص الملتقط',onTap:()=>openExtra(unit.words.isEmpty?const ListeningLibrary():SpeakingPage(unit:unit,phrases:unit.words))),
-      const SizedBox(height:20),const DashboardHeading('التدريب والاختبارات','تدريبات وتقييمات مبنية على محتواك'),const SizedBox(height:8),
-      SpaceTilePair(first:SpaceTile(icon:Icons.cached_rounded,title:'المراجعة',subtitle:'الأخطاء والتكرار',tone:0,onTap:()=>showTraining(1)),second:SpaceTile(icon:Icons.fact_check_rounded,title:'الامتحانات',subtitle:'نماذج تدريبية',tone:2,onTap:()=>openExtra(ExamCenter(l:l,initialLevel:level)))),
-      const SizedBox(height:9),
-      SpaceTilePair(first:SpaceTile(icon:Icons.bolt_rounded,title:'تحدي اليوم',subtitle:'5 أسئلة',tone:1,onTap:()=>openExtra(DailyHub(l:l))),second:SpaceTile(icon:Icons.auto_stories_rounded,title:'مركز المهارات',subtitle:'القراءة والكتابة',tone:3,onTap:()=>openExtra(TrainingCenter(l:l)))),
-      const SizedBox(height:20),const DashboardHeading('ألعاب ومغامرات','اتخذ قرارات، تحرك، تسوق، وحل المهمات'),const SizedBox(height:8),
-      DeliveryGameEntry(onTap:()=>openExtra(DeliveryGamePage(learning:l))),
-      const SizedBox(height:10),
-      SpaceTilePair(first:SpaceTile(icon:Icons.public_rounded,title:'عالم خطوة',subtitle:'أحياء ومواقف',tone:0,onTap:()=>openExtra(CityWorld(l:l))),second:SpaceTile(icon:Icons.sports_esports_rounded,title:'مختبر الألعاب',subtitle:'ألعاب متعددة',tone:2,onTap:()=>openExtra(GamesHub(l:l)))),
-      const SizedBox(height:9),
-      SpaceTilePair(first:SpaceTile(icon:Icons.event_available_rounded,title:'مهمة المواعيد',subtitle:'لعبة تخطيط جديدة',tone:1,onTap:()=>openExtra(const AppointmentGame())),second:SpaceTile(icon:Icons.auto_stories_rounded,title:'قصص خطوة',subtitle:'قرارات ونهايات',tone:3,onTap:()=>openExtra(StoryLibrary(l:l)))),
-      const SizedBox(height:9),DashboardAction(icon:Icons.psychology_outlined,title:'مهمات التفكير',subtitle:'استنتج الإجابة بالألمانية',onTap:()=>openExtra(QuestLibrary(l:l))),
+      PracticeStudioHeader(level:level),
+      const SizedBox(height:12),
+      PracticeConversationStage(onDialogue:()=>showTraining(2),onShadow:()=>openExtra(const ShadowLibrary()),onPronounce:()=>openExtra(unit.words.isEmpty?const ListeningLibrary():SpeakingPage(unit:unit,phrases:unit.words)),onMedia:()=>openExtra(MediaStudioPage(l:l))),
+      const SizedBox(height:18),
+      PracticeLedger(due:l.due().length,challenge:l.challenges[l.challengeKey()],onReview:()=>showTraining(1),onDaily:()=>openExtra(DailyHub(l:l)),onExam:()=>openExtra(ExamCenter(l:l,initialLevel:level)),onSkills:()=>openExtra(TrainingCenter(l:l))),
+      const SizedBox(height:20),
+      PracticeAdventureStage(completed:l.deliveryBest.length,onCity:()=>openExtra(CityWorld(l:l)),onDelivery:()=>openExtra(DeliveryGamePage(learning:l))),
+      const SizedBox(height:8),
+      PracticeUtilityRow(title:'مختبر الألعاب',subtitle:'ذاكرة وتركيب ومهام',icon:Icons.sports_esports_outlined,onTap:()=>openExtra(GamesHub(l:l))),
+      PracticeUtilityRow(title:'مهمة المواعيد',subtitle:'حلّ مشكلة في جدولك',icon:Icons.event_available_outlined,onTap:()=>openExtra(const AppointmentGame())),
+      PracticeUtilityRow(title:'قصص خطوة',subtitle:'قرارات ونهايات',icon:Icons.auto_stories_outlined,onTap:()=>openExtra(StoryLibrary(l:l))),
+      PracticeUtilityRow(title:'مهمات التفكير',subtitle:'استنتج الإجابة بالألمانية',icon:Icons.psychology_outlined,onTap:()=>openExtra(QuestLibrary(l:l))),
     ];
   }
   Future<void> openCommunityAccount()async{
