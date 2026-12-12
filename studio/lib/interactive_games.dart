@@ -10,7 +10,7 @@ const routeMissions=[
  RouteMission('إلى المخبز','A1',['Geh nach rechts.','Geh nach oben.','Geh noch einmal nach rechts.'],[6,7,4,5]),
  RouteMission('إلى المكتبة','A1',['Geh nach oben.','Geh nach links.','Geh noch einmal nach oben.'],[8,5,4,1]),
  RouteMission('موعد في المدينة','A2',['Gehen Sie ein Feld nach links.','Gehen Sie dann ein Feld nach oben.','Biegen Sie nach rechts ab.','Gehen Sie noch ein Feld nach oben.'],[8,7,4,5,2]),
- RouteMission('الوصول إلى المحطة','A2',['Gehen Sie zuerst ein Feld nach oben.','Gehen Sie anschließend nach rechts.','Gehen Sie ein weiteres Feld nach rechts.','Gehen Sie zum Schluss nach unten.'],[6,3,4,5,8]),
+ RouteMission('الوصول إلى المدرسة','A2',['Gehen Sie zuerst ein Feld nach oben.','Gehen Sie anschließend nach rechts.','Gehen Sie ein weiteres Feld nach rechts.','Gehen Sie zum Schluss nach unten.'],[6,3,4,5,8]),
  RouteMission('جولة منظمة','B1',['Bewegen Sie sich zunächst ein Feld nach rechts.','Gehen Sie danach in die obere Reihe.','Gehen Sie von dort ein Feld nach links.'],[3,4,1,0]),
  RouteMission('مسار بديل','B2',['Weichen Sie zunächst nach links aus.','Begeben Sie sich anschließend ein Feld nach unten.','Setzen Sie Ihren Weg ein Feld nach rechts fort.'],[2,1,4,5]),
  RouteMission('توجيه دقيق','C1',['Wechseln Sie zunächst in das unmittelbar darunterliegende Feld.','Setzen Sie die Bewegung horizontal nach links fort.','Kehren Sie in die obere Reihe zurück.'],[2,5,4,1]),
@@ -125,7 +125,7 @@ class _MarketGameState extends State<MarketGame>{
    const SizedBox(height:12),heading('أضف إلى السلة'),const SizedBox(height:7),
    for(int i=0;i<shopItems.length;i++)Padding(padding:const EdgeInsets.only(bottom:6),child:glass(Row(children:[CircleAvatar(backgroundColor:mint,child:Icon(shopItems[i].icon,color:teal)),const SizedBox(width:8),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[german(shopItems[i].name,size:17),caption('${shopItems[i].price} €')])),IconButton(key:ValueKey('shop-minus-$i'),tooltip:'إزالة ${shopItems[i].name}',onPressed:done||(basket.quantities[i]??0)==0?null:()=>change(i,-1),icon:const Icon(Icons.remove_circle_outline)),Text('${basket.quantities[i]??0}'),IconButton(key:ValueKey('shop-plus-$i'),tooltip:'إضافة ${shopItems[i].name}',onPressed:done?null:()=>change(i,1),icon:const Icon(Icons.add_circle_outline))]))),
    const SizedBox(height:8),glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('السلة · ${basket.total} €'),if(basket.quantities.isEmpty)caption('السلة فارغة'),for(final e in basket.quantities.entries)Text('${e.value} × ${shopItems[e.key].name}'),if(feedback.isNotEmpty)...[const SizedBox(height:7),Text(feedback)] ]),color:done?mint:Colors.white),
-   const SizedBox(height:10),fullButton(done?(at+1<missions.length?'الطلب التالي':'إنهاء الجولة'):'تحقق من الطلب',done?()=>setState((){if(at+1==missions.length){Navigator.pop(context,true);}else{at++;basket=ShopBasket(missions[at]);done=false;feedback='';attempts=0;}}):checkout,icon:done?Icons.check_circle_outline:Icons.shopping_cart_checkout),
+   const SizedBox(height:10),fullButton(done?(at+1<missions.length?'الطلب التالي':'إنهاء الجولة'):'تحقق من الطلب',done?()=>setState((){if(at+1==missions.length){Navigator.pop(context,true);}else{at++;basket=ShopBasket(missions[at]);done=false;feedback='';attempts=0;}}):checkout,icon:done?Icons.check_circle_outline:Icons.shopping_cart_outlined),
    caption('$attempts محاولة تحقق · متجر افتراضي للتعلّم فقط، لا عمليات شراء حقيقية.')
   ]));
  }
