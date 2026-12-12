@@ -115,7 +115,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-1.0-Reborn-RC1-Screens
+          name: Khutwa-1.0-Reborn-RC2-Screens
           path: build/studio/evidence/*.png
           if-no-files-found: warn
       - name: Select official Maven Central endpoint (advisory network probe)
@@ -169,9 +169,9 @@ jobs:
           "$aapt" dump badging build/studio/build/app/outputs/flutter-apk/app-release.apk > /tmp/khutwa-badging.txt
           grep -F "package: name='$KHUTWA_PACKAGE'" /tmp/khutwa-badging.txt
           mkdir -p output
-          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-1.0-Reborn-RC1.apk
+          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-1.0-Reborn-RC2.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-1.0-Reborn-RC1-Internal
-          path: output/Khutwa-1.0-Reborn-RC1.apk
+          name: Khutwa-1.0-Reborn-RC2-Internal
+          path: output/Khutwa-1.0-Reborn-RC2.apk
           if-no-files-found: error

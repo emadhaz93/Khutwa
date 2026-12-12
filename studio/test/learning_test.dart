@@ -182,7 +182,7 @@ void main(){
     await tester.tap(find.byKey(const ValueKey('nav-home')));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
 
     await tester.ensureVisible(find.text('ابدأ التعلم'));await tester.tap(find.text('ابدأ التعلم'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
-    await tester.scrollUntilVisible(find.text('مفردات الجلسة'),150,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);expect(find.text('مفردات الجلسة'),findsOneWidget);await capture(tester,shot,'04-brief');
+    await tester.ensureVisible(find.text('المفردات'));await tester.tap(find.text('المفردات'));await tester.pumpAndSettle();await tester.scrollUntilVisible(find.text('مفردات الجلسة'),150,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);expect(find.text('مفردات الجلسة'),findsOneWidget);await capture(tester,shot,'04-brief');
     await tester.tap(find.text('ابدأ التمارين'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.tap(find.text('مساء الخير'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.tap(find.text('تحقق من الإجابة'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
@@ -228,7 +228,7 @@ void main(){
     final unit=l.next;
     await tester.pumpWidget(MaterialApp(theme:ThemeData(fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans']),home:Directionality(textDirection:TextDirection.rtl,child:BriefPage(l:l,unit:unit))));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('v1-lesson-overview')),findsOneWidget);
+    expect(find.byKey(const ValueKey('v1-lesson-overview')),findsOneWidget);expect(find.text('مفردات الجلسة'),findsNothing);
     expect(find.text(unit.goal),findsOneWidget);
     await tester.tap(find.text('ابدأ التمارين'));await tester.pumpAndSettle();
     expect(find.byType(ExercisePage),findsOneWidget);
