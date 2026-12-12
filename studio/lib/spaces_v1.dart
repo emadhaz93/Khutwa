@@ -43,15 +43,15 @@ class SpaceTile extends StatelessWidget{
  const SpaceTile({super.key,required this.icon,required this.title,required this.subtitle,required this.tone,required this.onTap});
  final IconData icon;final String title,subtitle;final int tone;final VoidCallback onTap;
  @override Widget build(BuildContext context){
-  const colors=[Color(0xffdcefe5),Color(0xffffe9d3),Color(0xffeae4ff),Color(0xffdcebf9)];
-  const accents=[Color(0xff20634d),Color(0xff8c4b24),Color(0xff6550a1),Color(0xff285c8a)];
-  return Material(color:colors[tone],borderRadius:BorderRadius.circular(21),child:InkWell(onTap:onTap,borderRadius:BorderRadius.circular(21),child:Container(
-   constraints:const BoxConstraints(minHeight:132),padding:const EdgeInsets.all(13),
-   child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    Row(children:[Container(width:40,height:40,decoration:BoxDecoration(color:Colors.white.withValues(alpha:.65),borderRadius:BorderRadius.circular(14)),child:Icon(icon,color:accents[tone],size:23)),const Spacer(),Icon(Icons.arrow_outward_rounded,size:17,color:accents[tone])]),
-    const SizedBox(height:9),Text(title,style:const TextStyle(color:ink,fontSize:15,fontWeight:FontWeight.w800,height:1.4)),const SizedBox(height:3),Text(subtitle,style:TextStyle(color:accents[tone],fontSize:12,height:1.4)),
+  const colors=[Color(0xffe2eee6),Color(0xfff4e5bd),Color(0xffe9e2f3),Color(0xffe0e9e9)];
+  const accents=[Color(0xff176358),Color(0xff785515),Color(0xff5e487d),Color(0xff375d60)];
+  return Semantics(button:true,child:Material(color:colors[tone],borderRadius:BorderRadius.circular(17),clipBehavior:Clip.antiAlias,child:InkWell(onTap:onTap,child:Padding(
+   padding:const EdgeInsets.all(13),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+    SizedBox(height:48,child:Row(children:[CustomPaint(size:const Size(43,43),painter:RebornTileGlyph(tone: tone,code:icon.codePoint,accent:accents[tone])),const Spacer(),Icon(Icons.arrow_outward_rounded,size:17,color:accents[tone])])),
+    const SizedBox(height:6),Text(title,style:const TextStyle(color:ink,fontSize:15,fontWeight:FontWeight.w800,height:1.4)),
+    const SizedBox(height:4),Text(subtitle,style:TextStyle(color:accents[tone],fontSize:12,height:1.4)),
    ]),
-  )));
+  ))));
  }
 }
 class PendingCommunityRow extends StatelessWidget{

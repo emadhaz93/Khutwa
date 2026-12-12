@@ -96,3 +96,79 @@ class RebornGuidePainter extends CustomPainter{
  }
  @override bool shouldRepaint(covariant RebornGuidePainter oldDelegate)=>false;
 }
+
+class RebornSectionTitle extends StatelessWidget{
+ const RebornSectionTitle({super.key,required this.index,required this.label,required this.title,required this.subtitle});
+ final String index,label,title,subtitle;
+ @override Widget build(BuildContext context)=>Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+  Row(children:[
+   const RebornWordmark(),
+   const Spacer(),
+   Text('$index / $label',textDirection:TextDirection.ltr,style:const TextStyle(fontFamily:'NotoSans',fontSize:10,letterSpacing:1.1,color:teal,fontWeight:FontWeight.w700)),
+  ]),
+  const SizedBox(height:12),
+  Text(title,style:const TextStyle(color:ink,fontSize:29,fontWeight:FontWeight.w800,height:1.3)),
+  const SizedBox(height:4),Text(subtitle,style:const TextStyle(color:muted,fontSize:13,height:1.6)),
+  const SizedBox(height:10),const Divider(height:1,color:line),
+ ]);
+}
+
+class RebornTileGlyph extends CustomPainter{
+ const RebornTileGlyph({required this.tone,required this.code,required this.accent});
+ final int tone,code;final Color accent;
+ @override void paint(Canvas c,Size s){
+  c.save();c.scale(s.width/48,s.height/48);
+  final p=Paint()..color=accent..strokeWidth=1.8..style=PaintingStyle.stroke..strokeCap=StrokeCap.round..strokeJoin=StrokeJoin.round;
+  final fill=Paint()..color=accent.withValues(alpha:.13);
+  final frame=RRect.fromRectAndRadius(const Rect.fromLTWH(3,3,42,42),const Radius.circular(13));
+  c.drawRRect(frame,fill);
+  final form=code%4;
+  if(form==0){
+   final q=Path()..moveTo(10,31)..lineTo(19,15)..lineTo(27,28)..lineTo(38,12);
+   c.drawPath(q,p);c.drawCircle(const Offset(38,12),3,Paint()..color=accent);
+  }else if(form==1){
+   for(int i=0;i<5;i++){
+    final x=11.0+6.5*i,h=7.0+((i+tone)%3)*6;
+    c.drawLine(Offset(x,24-h),Offset(x,24+h),p);
+   }
+  }else if(form==2){
+   c.drawCircle(const Offset(19,22),9,p);c.drawCircle(const Offset(29,26),9,p);
+   c.drawCircle(const Offset(24,24),3,Paint()..color=accent);
+  }else{
+   final q=Path()..moveTo(24,8)..lineTo(39,24)..lineTo(24,40)..lineTo(9,24)..close();
+   c.drawPath(q,p);c.drawLine(const Offset(15,24),const Offset(33,24),p);c.drawLine(const Offset(24,15),const Offset(24,33),p);
+  }
+  c.restore();
+ }
+ @override bool shouldRepaint(covariant RebornTileGlyph old)=>old.code!=code||old.tone!=tone||old.accent!=accent;
+}
+class RebornCommunityHero extends StatelessWidget{
+ const RebornCommunityHero({super.key,required this.signedIn,required this.onConnect,required this.onAccount});
+ final bool signedIn;final VoidCallback onConnect,onAccount;
+ @override Widget build(BuildContext context)=>ClipRRect(borderRadius:BorderRadius.circular(24),child:ColoredBox(color:navy,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+  SizedBox(height:82,width:double.infinity,child:CustomPaint(painter:RebornConnectionPainter())),
+  Padding(padding:const EdgeInsets.fromLTRB(16,0,16,14),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+   const Text('الأصدقاء وشركاء التعلم',style:TextStyle(color:Colors.white,fontSize:22,fontWeight:FontWeight.w800)),
+   const SizedBox(height:5),
+   Text(CloudBackupApi.communityPilot?'تجربة خاصة للحسابات المعتمدة.':'التواصل الاجتماعي ما زال في تجربة مغلقة.',style:const TextStyle(color:Colors.white70,fontSize:13,height:1.5)),
+   const SizedBox(height:12),
+   SizedBox(width:double.infinity,child:FilledButton(onPressed:onConnect,style:FilledButton.styleFrom(backgroundColor:gold,foregroundColor:navy),child:Text(signedIn?'تحقق من عضوية المجتمع':'سجل الدخول للمتابعة'))),
+   if(signedIn)TextButton(onPressed:onAccount,style:TextButton.styleFrom(foregroundColor:Colors.white70),child:const Text('إدارة الحساب')),
+  ])),
+ ])));
+}
+class RebornConnectionPainter extends CustomPainter{
+ const RebornConnectionPainter();
+ @override void paint(Canvas c,Size s){
+  final nodes=[Offset(s.width*.18,s.height*.55),Offset(s.width*.42,s.height*.34),Offset(s.width*.63,s.height*.64),Offset(s.width*.84,s.height*.3)];
+  final p=Paint()..color=const Color(0xff8ccfbc)..style=PaintingStyle.stroke..strokeWidth=1.3;
+  for(int i=0;i<nodes.length-1;i++){
+   final a=nodes[i],b=nodes[i+1];
+   c.drawPath(Path()..moveTo(a.dx,a.dy)..cubicTo((a.dx+b.dx)/2,a.dy,(a.dx+b.dx)/2,b.dy,b.dx,b.dy),p);
+  }
+  for(int i=0;i<nodes.length;i++){
+   c.drawCircle(nodes[i],13,p);c.drawCircle(nodes[i],5,Paint()..color=i.isEven?gold:const Color(0xffc6a5ff));
+  }
+ }
+ @override bool shouldRepaint(covariant RebornConnectionPainter old)=>false;
+}

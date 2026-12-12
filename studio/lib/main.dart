@@ -172,7 +172,7 @@ class _ShellState extends State<Shell>{
     ];
     final level=l.level,unit=l.next;
     return [
-      const SpaceBanner(kicker:'PRACTICE',title:'تعلّم بالممارسة',subtitle:'استمع، تكلم، العب واختبر ما تعلّمته.',symbol:2),
+      const RebornSectionTitle(index:'02',label:'PRACTICE',title:'مختبر المهارات',subtitle:'استمع، تكلم، العب واختبر ما تعلّمته.'),
       const SizedBox(height:18),const DashboardHeading('الصوت والمحادثة','مهارات تستخدمها في الحياة اليومية'),const SizedBox(height:8),
       SpaceTilePair(first:SpaceTile(icon:Icons.forum_rounded,title:'المحادثات',subtitle:'مواقف تدريبية',tone:0,onTap:()=>showTraining(2)),second:SpaceTile(icon:Icons.record_voice_over_rounded,title:'Shadowing',subtitle:'استمع وكرّر',tone:2,onTap:()=>openExtra(const ShadowLibrary()))),
       const SizedBox(height:9),
@@ -201,9 +201,9 @@ class _ShellState extends State<Shell>{
     }catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذر التحقق من صلاحية المجتمع.')));}
   }
   List<Widget> communitySpace()=>[
-    const SpaceBanner(kicker:'COMMUNITY',title:'مجتمع خطوة',subtitle:'تدرب وفق مستواك واستعد للتعلّم مع الآخرين.',symbol:3),
+    const RebornSectionTitle(index:'03',label:'COMMUNITY',title:'مجتمع خطوة',subtitle:'تدرب وفق مستواك واستعد للتعلّم مع الآخرين.'),
     const SizedBox(height:16),
-    DashboardAction(icon:Icons.person_add_alt_1_rounded,title:'الأصدقاء وشركاء التعلم',subtitle:CloudBackupApi.communityPilot?'تجربة مغلقة للحسابات المصرح لها':'سجل الدخول أولًا · تجربة المجتمع غير مفتوحة',onTap:openCommunityAccount),
+    RebornCommunityHero(signedIn:cloudSession.signedIn,onConnect:openCommunityAccount,onAccount:()=>openExtra(CloudAccountPage(l:l,session:cloudSession))),
     const SizedBox(height:12),
     DashboardGroup(children:[
       DashboardAction(icon:Icons.chat_bubble_outline_rounded,title:'غرف المحادثة حسب المستوى',subtitle:'تجربة نصية مغلقة · ليست مكالمات مباشرة',onTap:()=>openExtra(LearningRoomsPage(api:cloudSession))),
@@ -212,7 +212,7 @@ class _ShellState extends State<Shell>{
       DashboardAction(icon:Icons.workspace_premium_rounded,title:'الإنجازات والأوسمة',subtitle:'مكافآت من نشاطك الحقيقي',onTap:()=>openExtra(RewardsPage(l:l))),
     ]),
     const SizedBox(height:20),
-    const DashboardHeading('خدمات المجتمع القادمة','لا يوجد مستخدمون أو غرف مباشرة وهمية.'),
+    const DashboardHeading('مختبر المجتمع','خدمات غير مفتوحة بعد، دون نشاط أو أعداد وهمية.'),
     const SizedBox(height:8),
     DashboardGroup(children:const [
       PendingCommunityRow(icon:Icons.person_search_rounded,title:'شريك تعلّم متوافق',detail:'حسب المستوى واللغة وبموافقة الطرفين'),
@@ -230,7 +230,7 @@ class _ShellState extends State<Shell>{
   List<Widget> path(){
     final level=browseLevel??l.level,all=l.forLevel(level),done=all.where((x)=>l.completed.containsKey(x.id)).length;
     final list=l.forLevel(level,reading:reading).where((u)=>[u.title,u.subtitle,...u.words.expand((x)=>x)].join(' ').toLowerCase().contains(query.toLowerCase())).toList();
-    return [title('مسار التعلّم','اختر محطتك في رحلة الألمانية.'),const SizedBox(height:10),
+    return [const RebornSectionTitle(index:'01',label:'ACADEMY',title:'أكاديميتك',subtitle:'رحلتك في اللغة الألمانية، من البداية إلى الإتقان.'),const SizedBox(height:10),
       if(all.isNotEmpty)pathNext(all.firstWhere((u)=>!l.completed.containsKey(u.id),orElse:()=>all.first)),
       const SizedBox(height:10),LevelWorld(learning:l,selected:level,onSelect:openLevel),
       const SizedBox(height:14),const DashboardHeading('مكتبة الأكاديمية','المنهج والمراجع في مكان واحد'),const SizedBox(height:8),
@@ -311,7 +311,7 @@ class _ShellState extends State<Shell>{
     final week=List.generate(7,(i){final d=DateTime(now.year,now.month,now.day+i-6);return (d.weekday,l.days[Learning.date(d)]?.length??0);});
     final active=week.where((v)=>v.$2>0).length;
     return [
-      Row(children:[Expanded(child:Text('ملفي',style:Theme.of(context).textTheme.headlineMedium)),IconButton(onPressed:setup,tooltip:'الإعدادات',icon:const Icon(Icons.settings_outlined))]),
+      Row(children:[const Expanded(child:RebornSectionTitle(index:'04',label:'ACCOUNT',title:'ملفي',subtitle:'تقدمك وهويتك وخصوصيتك.')),IconButton(onPressed:setup,tooltip:'الإعدادات',icon:const Icon(Icons.settings_outlined))]),
       const SizedBox(height:9),glass(Row(children:[const RebornAvatar(size:72),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(l.name.isEmpty?'متعلم خطوة':l.name),const SizedBox(height:5),badge('مستوى ${l.level}'),caption('كل خطوة تقرّبك من هدفك')]))]),color:const Color(0xffd3edf0)),
       const SizedBox(height:12),DashboardAction(icon:Icons.cloud_done_outlined,title:'تسجيل الدخول وحفظ المستوى',subtitle:cloudSession.signedIn?'الحساب متصل · حفظ واستعادة يدوي':'الدخول بالبريد الإلكتروني · حساب اختياري',onTap:()=>openExtra(CloudAccountPage(l:l,session:cloudSession))),
       const SizedBox(height:10),glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('تقدّم الرحلة'),const SizedBox(height:7),Row(children:[Expanded(child:progress(done/all.length)),const SizedBox(width:8),Text('${(100*done/all.length).round()}%',textDirection:TextDirection.ltr,style:const TextStyle(fontFamily:'NotoSans',fontWeight:FontWeight.w800,color:ink))]),const SizedBox(height:6),caption('$done من ${all.length} دروس مكتملة')])),

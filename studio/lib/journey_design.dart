@@ -56,37 +56,39 @@ class JourneyLandscape extends CustomPainter{
   @override bool shouldRepaint(covariant JourneyLandscape oldDelegate)=>oldDelegate.road!=road||oldDelegate.nodes!=nodes;
 }
 class LevelWorld extends StatelessWidget{
-  const LevelWorld({super.key,required this.learning,required this.selected,required this.onSelect});
-  final Learning learning;final String selected;final ValueChanged<String> onSelect;
-  @override Widget build(BuildContext context)=>ClipRRect(borderRadius:BorderRadius.circular(24),child:SizedBox(height:440,child:LayoutBuilder(builder:(context,c){
-    final w=c.maxWidth;
-    final locations=List.generate(6,(i)=>Offset(w*(i.isEven?0.25:0.75),112.0+i*58));
-    return Stack(children:[
-      Positioned.fill(child:CustomPaint(painter:JourneyLandscape(nodes:locations))),
-      Positioned(top:12,right:13,left:13,child:Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('رحلتك في ألمانيا',style:TextStyle(fontSize:19,fontWeight:FontWeight.w800,color:ink)),caption('اضغط على أي محطة لفتح أكاديميتها.')])),const SizedBox(width:8),const SizedBox(width:72,height:58,child:CustomPaint(painter:BerlinGatePainter()))])),
-      for(int i=0;i<Learning.levels.length;i++)...[
-        Positioned(left:locations[i].dx-27,top:locations[i].dy-27,child:levelNode(Learning.levels[i])),
-        Positioned(left:i.isEven?w*.44:10,right:i.isEven?10:w*.44,top:locations[i].dy-22,child:stationLabel(i)),
-      ],
+ const LevelWorld({super.key,required this.learning,required this.selected,required this.onSelect});
+ final Learning learning;final String selected;final ValueChanged<String> onSelect;
+ @override Widget build(BuildContext context)=>Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+   const DashboardHeading('محطات رحلتك','اختر مستوى لاستكشاف دروسه دون تغيير مستواك الحالي.'),
+   const SizedBox(height:12),
+   LayoutBuilder(builder:(context,c){
+    final columns=c.maxWidth>=460?3:2;
+    return Wrap(spacing:8,runSpacing:8,children:[
+     for(int i=0;i<Learning.levels.length;i++)SizedBox(width:(c.maxWidth-(columns-1)*8)/columns,child:station(i)),
     ]);
-  })));
-  Widget stationLabel(int i){
-    final level=Learning.levels[i],all=learning.units.where((u)=>u.level==level).toList(),done=all.where((u)=>learning.completed.containsKey(u.id)).length;
-    return InkWell(onTap:()=>onSelect(level),borderRadius:BorderRadius.circular(12),child:Container(padding:const EdgeInsets.symmetric(horizontal:7,vertical:5),decoration:BoxDecoration(color:Colors.white.withValues(alpha:.91),borderRadius:BorderRadius.circular(12)),child:Row(children:[
-      Icon(levelLandmarks[i],color:deepTeal,size:20),const SizedBox(width:5),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(levelThemes[i],maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:11,fontWeight:FontWeight.w800,color:ink)),Text('$done / ${all.length} وحدات',style:const TextStyle(fontSize:10,color:muted))]))
-    ])));
-  }
-  Widget levelNode(String level){
-    final all=learning.units.where((u)=>u.level==level).toList(),done=all.where((u)=>learning.completed.containsKey(u.id)).length,complete=all.isNotEmpty&&done==all.length,active=learning.level==level;
-    final fraction=all.isEmpty?0.0:done/all.length;
-    return Semantics(button:true,selected:active,label:'افتح المستوى $level، $done من ${all.length} وحدات',child:InkWell(onTap:()=>onSelect(level),customBorder:const CircleBorder(),child:Container(width:54,height:54,decoration:BoxDecoration(shape:BoxShape.circle,color:active?deepTeal:const Color(0xfff1f8fa),border:Border.all(color:complete?gold:Colors.white,width:3),boxShadow:const [BoxShadow(color:Color(0x29315f64),blurRadius:8,offset:Offset(0,3))]),child:Stack(clipBehavior:Clip.none,alignment:Alignment.center,children:[
-      if(fraction>0)Positioned.fill(child:Padding(padding:const EdgeInsets.all(2),child:CircularProgressIndicator(value:fraction,strokeWidth:3,color:active?gold:teal,backgroundColor:Colors.transparent))),
-      Text(level,style:TextStyle(fontFamily:'NotoSans',fontSize:17,fontWeight:FontWeight.w800,color:active?Colors.white:ink)),
-      if(complete)const Positioned(bottom:-4,right:-5,child:CircleAvatar(radius:10,backgroundColor:teal,child:Icon(Icons.check,color:Colors.white,size:14)))
-      else if(active)const Positioned(bottom:-3,right:-4,child:CircleAvatar(radius:9,backgroundColor:gold,child:Icon(Icons.play_arrow_rounded,color:navy,size:13)))
-    ]))));
-  }
+   }),
+ ]);
+ Widget station(int i){
+  final level=Learning.levels[i],all=learning.forLevel(level),done=all.where((u)=>learning.completed.containsKey(u.id)).length;
+  final active=level==selected;
+  final fraction=all.isEmpty?0.0:done/all.length;
+  return Semantics(button:true,selected:active,label:'المستوى $level، $done من ${all.length}',child:Material(
+   color:active?navy:Colors.white,borderRadius:BorderRadius.circular(19),child:InkWell(onTap:()=>onSelect(level),borderRadius:BorderRadius.circular(19),child:Padding(
+    padding:const EdgeInsets.all(11),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+     Row(children:[
+      Expanded(child:Text(level,textDirection:TextDirection.ltr,style:TextStyle(fontFamily:'NotoSans',fontSize:26,fontWeight:FontWeight.w800,color:active?gold:ink))),
+      SizedBox(width:32,height:32,child:CustomPaint(painter:RebornOrbitPainter(variant:i))),
+     ]),
+     Text(levelThemes[i],maxLines:2,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:12,fontWeight:FontWeight.w700,color:active?Colors.white:ink)),
+     const SizedBox(height:7),
+     ClipRRect(borderRadius:BorderRadius.circular(5),child:LinearProgressIndicator(value:fraction,minHeight:4,backgroundColor:active?const Color(0xff385656):line,color:active?gold:teal)),
+     const SizedBox(height:5),Text('$done / ${all.length}',textDirection:TextDirection.ltr,style:TextStyle(fontFamily:'NotoSans',fontSize:11,color:active?Colors.white70:muted)),
+    ]),
+   )),
+  ));
+ }
 }
+
 class BerlinGatePainter extends CustomPainter{
   const BerlinGatePainter();
   @override void paint(Canvas canvas,Size size){

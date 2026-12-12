@@ -228,6 +228,16 @@ void main(){
     expect(tester.takeException(),isNull);
   });
 
+  testWidgets('Reborn academy stations preserve selected level and accessibility',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    String? picked;
+    await tester.pumpWidget(MaterialApp(home:Scaffold(body:SingleChildScrollView(child:LevelWorld(learning:l,selected:'A1',onSelect:(v)=>picked=v)))));
+    await tester.pumpAndSettle();
+    expect(find.text('A1'),findsOneWidget);
+    await tester.ensureVisible(find.text('C2'));await tester.tap(find.text('C2'));await tester.pumpAndSettle();
+    expect(picked,'C2');expect(l.level,'A1');expect(tester.takeException(),isNull);
+  });
+
   testWidgets('Reborn welcome uses procedural artwork and preserves entry action',(tester)async{
     bool started=false;
     await tester.pumpWidget(MaterialApp(home:WelcomePage(onStart:()=>started=true)));
