@@ -77,25 +77,48 @@ class _DeliveryGamePageState extends State<DeliveryGamePage>{
     Expanded(child:Text(board.delivered?'✓ تم التسليم':'2 · أوصل الطرد',style:TextStyle(fontWeight:FontWeight.w800,color:board.delivered?teal:muted,fontSize:12))),
    ]),
    const SizedBox(height:8),
-   Directionality(textDirection:TextDirection.ltr,child:Container(padding:const EdgeInsets.all(8),decoration:BoxDecoration(color:navy,borderRadius:BorderRadius.circular(20)),child:GridView.builder(
-    shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),itemCount:16,
-    gridDelegate:const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:4,mainAxisSpacing:4,crossAxisSpacing:4),
-    itemBuilder:(context,i){
-     final current=board.position==i,blocked=m.blocked.contains(i),reachable=board.canMove(i);
-     return Semantics(button:reachable,selected:current,label:'${label(i)}، صف ${i~/4+1} عمود ${i%4+1}',child:Material(
-      color:current?gold:blocked?const Color(0xff45595a):reachable?const Color(0xffd7e8dd):board.visited.contains(i)?const Color(0xffadc7b8):const Color(0xff78968f),
-      borderRadius:BorderRadius.circular(10),clipBehavior:Clip.antiAlias,child:InkWell(key:ValueKey('delivery-cell-$i'),onTap:reachable?()=>setState(()=>board.move(i)):null,
-       child:Stack(fit:StackFit.expand,children:[
-        Padding(padding:EdgeInsets.only(bottom:i==m.pickup||i==m.destination?15:0),child:CustomPaint(painter:DeliveryTileArt(index:i,current:current,blocked:blocked,pickup:i==m.pickup,destination:i==m.destination,loaded:board.loaded))),
-        if(i==m.pickup||i==m.destination)Positioned(left:2,right:2,bottom:2,child:DecoratedBox(
-          decoration:BoxDecoration(color:navy,borderRadius:BorderRadius.circular(4)),
-          child:Padding(padding:const EdgeInsets.symmetric(horizontal:2,vertical:2),child:FittedBox(fit:BoxFit.scaleDown,child:Text(i==m.pickup?m.pickupName:m.destinationName,style:const TextStyle(color:Colors.white,fontSize:11,fontFamily:'NotoSans',fontWeight:FontWeight.w700)))))),
-        if(reachable)const Positioned(top:4,right:4,child:Icon(Icons.circle,size:7,color:teal)),
-       ]),
-      ),
-     ));
-    },
-   ))),
+   Directionality(textDirection:TextDirection.ltr,child:Container(
+    padding:const EdgeInsets.all(8),
+    decoration:BoxDecoration(color:navy,borderRadius:BorderRadius.circular(20)),
+    child:LayoutBuilder(builder:(context,c){
+      final tile=(c.maxWidth-12)/4;
+      final duration=MediaQuery.of(context).disableAnimations?Duration.zero:const Duration(milliseconds:190);
+      return SizedBox(height:tile*4+12,child:Stack(children:[
+        Positioned.fill(child:GridView.builder(
+          physics:const NeverScrollableScrollPhysics(),padding:EdgeInsets.zero,itemCount:16,
+          gridDelegate:const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:4,mainAxisSpacing:4,crossAxisSpacing:4),
+          itemBuilder:(context,i){
+            final current=board.position==i,blocked=m.blocked.contains(i),reachable=board.canMove(i);
+            final marked=i==m.pickup||i==m.destination;
+            return Semantics(button:reachable,selected:current,label:'${label(i)}، صف ${i~/4+1} عمود ${i%4+1}',child:Material(
+              color:Colors.transparent,borderRadius:BorderRadius.circular(10),clipBehavior:Clip.antiAlias,
+              child:InkWell(key:ValueKey('delivery-cell-$i'),onTap:reachable?()=>setState(()=>board.move(i)):null,
+                child:AnimatedContainer(duration:duration,color:current?gold:blocked?const Color(0xff45595a):reachable?const Color(0xffd7e8dd):board.visited.contains(i)?const Color(0xffadc7b8):const Color(0xff78968f),
+                  child:Stack(fit:StackFit.expand,children:[
+                    if(!current)Padding(padding:EdgeInsets.only(bottom:marked?15:0),child:CustomPaint(painter:DeliveryTileArt(index:i,current:false,blocked:blocked,pickup:i==m.pickup,destination:i==m.destination,loaded:board.loaded))),
+                    if(marked)Positioned(left:2,right:2,bottom:2,child:DecoratedBox(
+                      decoration:BoxDecoration(color:navy,borderRadius:BorderRadius.circular(4)),
+                      child:Padding(padding:const EdgeInsets.symmetric(horizontal:2,vertical:2),child:FittedBox(fit:BoxFit.scaleDown,child:Text(i==m.pickup?m.pickupName:m.destinationName,style:const TextStyle(color:Colors.white,fontSize:11,fontFamily:'NotoSans',fontWeight:FontWeight.w700)))))),
+                    if(reachable)const Positioned(top:4,right:4,child:Icon(Icons.circle,size:7,color:teal)),
+                  ]),
+                ),
+              ),
+            ));
+          },
+        )),
+        AnimatedPositioned(
+          key:const ValueKey('delivery-vehicle'),
+          duration:duration,curve:Curves.easeOutCubic,
+          left:(board.position%4)*(tile+4),top:(board.position~/4)*(tile+4),
+          width:tile,height:tile,
+          child:IgnorePointer(child:ExcludeSemantics(child:Padding(
+            padding:EdgeInsets.only(bottom:board.position==m.pickup||board.position==m.destination?15:0),
+            child:CustomPaint(painter:DeliveryTileArt(index:board.position,current:true,blocked:false,pickup:false,destination:false,loaded:board.loaded)),
+          ))),
+        ),
+      ]));
+    }),
+   )),
    const SizedBox(height:10),
    Row(children:[
     Expanded(child:Text('01 · ${m.pickupName}',textDirection:TextDirection.ltr,style:const TextStyle(fontFamily:'NotoSans',fontSize:13,fontWeight:FontWeight.w800,color:teal))),

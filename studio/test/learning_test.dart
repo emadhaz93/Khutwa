@@ -1095,10 +1095,15 @@ void main(){
     addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(const MaterialApp(home:DeliveryGamePage()));await tester.pumpAndSettle();
     expect(find.text('Bäckerei'),findsOneWidget);expect(find.text('Haus'),findsOneWidget);
+    expect(find.byKey(const ValueKey('delivery-vehicle')),findsOneWidget);
+    final initialVehicle=tester.widget<AnimatedPositioned>(find.byKey(const ValueKey('delivery-vehicle')));
+    expect(initialVehicle.left,0);expect(initialVehicle.top,greaterThan(0));
     for(final n in [8,4,0,1,2,3,7,11,15]){
       final tile=find.byKey(ValueKey('delivery-cell-$n'));
       await tester.ensureVisible(tile);await tester.tap(tile);await tester.pumpAndSettle();
     }
+    final endVehicle=tester.widget<AnimatedPositioned>(find.byKey(const ValueKey('delivery-vehicle')));
+    expect(endVehicle.left,greaterThan(0));expect(endVehicle.top,initialVehicle.top);
     await tester.ensureVisible(find.text('أحسنت! أوصلت الطرد بنجاح.'));
     expect(find.text('أحسنت! أوصلت الطرد بنجاح.'),findsOneWidget);expect(tester.takeException(),isNull);
   });

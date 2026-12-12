@@ -1,0 +1,2 @@
+# Reborn Alpha 12 — motion pass
+The delivery vehicle is rendered as a separate animated overlay rather than jumping between tile illustrations. Tile color transitions and vehicle travel respect MediaQuery.disableAnimations. Hit targets remain on the board; overlay ignores pointer and accessibility input. Rules, budgets, curriculum, backend and rights gate unchanged. Extend the route widget test to verify overlay position at start and finish. No new external visual assets. Requires successful CI and device usability review.
