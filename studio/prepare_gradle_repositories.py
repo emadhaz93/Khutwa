@@ -1,7 +1,7 @@
 """Use only documented Sonatype Maven Central endpoints, with TLS intact.
 Patch disposable CI settings, not the committed Flutter SDK or dependencies.
 """
-import os, pathlib, re, subprocess, sys
+import os, pathlib, subprocess, sys
 
 ENDPOINTS = ("https://repo1.maven.org/maven2", "https://repo.maven.apache.org/maven2")
 PROBES = (
@@ -18,6 +18,15 @@ def probe(endpoint):
         if result.returncode != 0:
             return False
     return True
+
+def select_endpoint(check=probe):
+    """An HTTP probe cannot tell whether Gradle already has a valid local cache."""
+    for endpoint in ENDPOINTS:
+        if check(endpoint):
+            return endpoint, True
+    # Keep the endpoint that produced the last successful Alpha 11 build.
+    # Do not add an untrusted mirror or disable TLS; Gradle is authoritative.
+    return ENDPOINTS[0], False
 
 def prepare(sdk, android, endpoint):
     if endpoint not in ENDPOINTS:
@@ -45,9 +54,9 @@ def main():
     if len(sys.argv)!=3:
         raise SystemExit("Usage: prepare_gradle_repositories.py FLUTTER_ROOT ANDROID_DIR")
     # Prefer alternate canonical hostname; no unofficial mirrors or insecure HTTP.
-    endpoint=next((e for e in ENDPOINTS if probe(e)),None)
-    if endpoint is None:
-        raise SystemExit("Official Maven Central preflight failed; APK cannot be built now.")
+    endpoint, healthy=select_endpoint()
+    if not healthy:
+        print("::warning::Both official Maven Central probes failed. Using the previously successful official endpoint and allowing Gradle to use its cache or retry.", flush=True)
     prepare(pathlib.Path(sys.argv[1]),pathlib.Path(sys.argv[2]),endpoint)
 
 if __name__=="__main__":

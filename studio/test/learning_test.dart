@@ -1093,7 +1093,9 @@ void main(){
   testWidgets('delivery game moves and completes an actual route',(tester)async{
     tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
     addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(const MaterialApp(home:DeliveryGamePage()));await tester.pumpAndSettle();
+    final shot=GlobalKey();
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:MaterialApp(theme:ThemeData(fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans']),home:const DeliveryGamePage())));await tester.pumpAndSettle();
+    await capture(tester,shot,'35-delivery-quest');
     expect(find.text('Bäckerei'),findsOneWidget);expect(find.text('Haus'),findsOneWidget);
     expect(find.byKey(const ValueKey('delivery-vehicle')),findsOneWidget);
     final initialVehicle=tester.widget<AnimatedPositioned>(find.byKey(const ValueKey('delivery-vehicle')));
@@ -1104,7 +1106,8 @@ void main(){
     }
     final endVehicle=tester.widget<AnimatedPositioned>(find.byKey(const ValueKey('delivery-vehicle')));
     expect(endVehicle.left,greaterThan(0));expect(endVehicle.top,initialVehicle.top);
-    await tester.ensureVisible(find.text('أحسنت! أوصلت الطرد بنجاح.'));
+    await tester.ensureVisible(find.text('أحسنت! أوصلت الطرد بنجاح.'));await tester.pumpAndSettle();
+    await capture(tester,shot,'36-delivery-completed');
     expect(find.text('أحسنت! أوصلت الطرد بنجاح.'),findsOneWidget);expect(tester.takeException(),isNull);
   });
 
