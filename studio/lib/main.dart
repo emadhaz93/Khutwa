@@ -34,6 +34,8 @@ part 'lina_journey.dart';
 part 'story_adventure.dart';
 part 'advanced_games.dart';
 part 'method_chapter.dart';
+part 'media_studio.dart';
+part 'logic_quests.dart';
 part 'exam_center.dart';
 part 'cloud_account.dart';
 
@@ -77,6 +79,8 @@ class Shell extends StatefulWidget{
   @override State<Shell> createState()=>_ShellState();
 }
 class _ShellState extends State<Shell>{
+  final cloudSession=CloudBackupApi();
+  @override void dispose(){cloudSession.clear();super.dispose();}
   int tab=0;bool reading=false,welcomed=false;late bool fullGerman=l.prefs.getBool('studio.fullGerman')??(l.uiLang=='ar');String? browseLevel;String query='';String conversationLevel='all';
   Learning get l=>widget.learning;
   Future<void> setup() async {
@@ -99,7 +103,7 @@ class _ShellState extends State<Shell>{
   }
   @override Widget build(BuildContext context){
     if(!l.started){if(!welcomed)return WelcomePage(l:l,onStart:()=>setState(()=>welcomed=true));return SetupPage(l:l,onDone:()=>setState((){}));}
-    if(l.international&&(!fullGerman||l.targetLang!='de'))return InternationalHome(l:l,onSettings:setup,onBackup:()=>openExtra(ProgressVault(l:l)),onAccount:()=>openExtra(CloudAccountPage(l:l)),onLanguages:()=>openExtra(LanguageLibrary(l:l)),onFullGerman:l.targetLang=='de'?()=>chooseGermanWorkspace(true):null);
+    if(l.international&&(!fullGerman||l.targetLang!='de'))return InternationalHome(l:l,onSettings:setup,onBackup:()=>openExtra(ProgressVault(l:l)),onAccount:()=>openExtra(CloudAccountPage(l:l,session:cloudSession)),onLanguages:()=>openExtra(LanguageLibrary(l:l)),onFullGerman:l.targetLang=='de'?()=>chooseGermanWorkspace(true):null);
     return Scaffold(
       body:DecoratedBox(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xfff5f6fa),Color(0xfff9f9fc),Color(0xffedf0f7)])),child:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:ListView(key:ValueKey(tab),padding:const EdgeInsets.fromLTRB(16,14,16,22),children: switch(tab){0=>home(),1=>path(),2=>reviews(),3=>conversations(),_=>profile()}))))),
       bottomNavigationBar:NavigationBar(selectedIndex:tab,onDestinationSelected:(v)=>setState(()=>tab=v),destinations:const [
@@ -139,6 +143,10 @@ class _ShellState extends State<Shell>{
         const SizedBox(width:9),
         Expanded(child:FeatureTile(title:'مختبر الألعاب',subtitle:'الذاكرة والاستماع',icon:Icons.sports_esports_rounded,color:const Color(0xffe7e3fb),artwork:const CustomPaint(painter:WordGameIllustration()),onTap:()=>openExtra(GamesHub(l:l))))
       ]),
+      const SizedBox(height:10),
+      InkWell(onTap:()=>openExtra(MediaStudioPage(l:l)),borderRadius:BorderRadius.circular(22),child:glass(Row(children:[const CircleAvatar(radius:28,backgroundColor:gold,child:Icon(Icons.headphones_rounded,color:navy)),const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('استوديو خطوة'),caption('بودكاست · فيديو · محاكاة صوتية')])),const Icon(Icons.chevron_left,color:teal)]))),
+      const SizedBox(height:10),
+      InkWell(onTap:()=>openExtra(QuestLibrary(l:l)),borderRadius:BorderRadius.circular(22),child:glass(Row(children:[const CircleAvatar(radius:28,backgroundColor:mint,child:Icon(Icons.psychology_outlined,color:teal)),const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('مهمات التفكير'),caption('حلّ المواقف واستنتج الإجابة بالألمانية')])),const Icon(Icons.chevron_left,color:teal)]))),
       const SizedBox(height:10),
       InkWell(onTap:()=>openExtra(StoryLibrary(l:l)),borderRadius:BorderRadius.circular(22),child:glass(Row(children:[const CircleAvatar(radius:29,backgroundColor:gold,child:Icon(Icons.auto_stories_rounded,color:navy,size:29)),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('قصص خطوة'),caption('6 مغامرات · قرارات ونهايات تتغير حسب ردك')])),const Icon(Icons.chevron_left,color:teal)]))),
       const SizedBox(height:10),
@@ -237,7 +245,7 @@ class _ShellState extends State<Shell>{
       const SizedBox(height:10),Row(children:[Expanded(child:profileMetric(Icons.menu_book_outlined,'$learned','مفردة',teal)),const SizedBox(width:6),Expanded(child:profileMetric(Icons.school_outlined,'${l.completed.length}','درس مكتمل',const Color(0xffde8b2d))),const SizedBox(width:6),Expanded(child:profileMetric(Icons.calendar_month_outlined,'${l.days.length}','يوم تعلم',coral))]),
       const SizedBox(height:12),glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('إنجازاتي'),const SizedBox(height:13),Row(children:[JourneyMedal(title:'أول درس',icon:Icons.star_rounded,earned:l.completed.isNotEmpty,color:coral),JourneyMedal(title:'3 أيام',icon:Icons.local_fire_department_rounded,earned:l.streak>=3,color:const Color(0xffe2a321)),JourneyMedal(title:'أول محادثة',icon:Icons.forum_rounded,earned:l.conversations.isNotEmpty,color:teal)])])),
       const SizedBox(height:10),glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('نشاطي الأسبوعي'),const SizedBox(height:8),Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('$active أيام',style:const TextStyle(fontSize:19,fontWeight:FontWeight.w800,color:teal)),caption('من أصل 7 أيام')])),Expanded(flex:2,child:Row(crossAxisAlignment:CrossAxisAlignment.end,children:week.map((v)=>Expanded(child:Column(mainAxisAlignment:MainAxisAlignment.end,children:[Container(width:13,height:v.$2==0?12.0:(20+v.$2.clamp(0,5)*7.0).toDouble(),decoration:BoxDecoration(color:v.$2>0?teal:const Color(0xffbcdce0),borderRadius:BorderRadius.circular(5))),const SizedBox(height:4),caption(['','ن','ث','ر','خ','ج','س','ح'][v.$1])]))).toList()))])])),
-      const SizedBox(height:12),InkWell(onTap:()=>openExtra(CloudAccountPage(l:l)),borderRadius:BorderRadius.circular(20),child:glass(Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.account_circle_outlined,color:teal)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('حساب المشترك'),caption(CloudBackupApi.configured?'حفظ واستعادة تقدم الحساب':'ملف محلي · السحابة غير مفعلة')])),const Icon(Icons.chevron_left,color:teal)]))),const SizedBox(height:10),InkWell(onTap:()=>openExtra(ProgressVault(l:l)),borderRadius:BorderRadius.circular(20),child:glass(Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.shield_outlined,color:teal)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('حماية تقدمي'),caption('نسخ واستعادة بيانات التعلم')])),const Icon(Icons.chevron_left,color:teal)]))),const SizedBox(height:10),InkWell(onTap:()=>openExtra(const PrivacyPage()),borderRadius:BorderRadius.circular(20),child:glass(Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.privacy_tip_outlined,color:teal)),const SizedBox(width:10),Expanded(child:heading('الخصوصية وبياناتك')),const Icon(Icons.chevron_left,color:teal)]))),const SizedBox(height:12),caption('التقدم والإنجازات حسب نشاطك الفعلي. بياناتك محفوظة على هذا الجهاز.')
+      const SizedBox(height:12),InkWell(onTap:()=>openExtra(CloudAccountPage(l:l,session:cloudSession)),borderRadius:BorderRadius.circular(20),child:glass(Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.account_circle_outlined,color:teal)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('حساب المشترك'),caption(CloudBackupApi.configured?'حفظ واستعادة تقدم الحساب':'ملف محلي · السحابة غير مفعلة')])),const Icon(Icons.chevron_left,color:teal)]))),const SizedBox(height:10),InkWell(onTap:()=>openExtra(ProgressVault(l:l)),borderRadius:BorderRadius.circular(20),child:glass(Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.shield_outlined,color:teal)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('حماية تقدمي'),caption('نسخ واستعادة بيانات التعلم')])),const Icon(Icons.chevron_left,color:teal)]))),const SizedBox(height:10),InkWell(onTap:()=>openExtra(const PrivacyPage()),borderRadius:BorderRadius.circular(20),child:glass(Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.privacy_tip_outlined,color:teal)),const SizedBox(width:10),Expanded(child:heading('الخصوصية وبياناتك')),const Icon(Icons.chevron_left,color:teal)]))),const SizedBox(height:12),caption('التقدم والإنجازات حسب نشاطك الفعلي. بياناتك محفوظة على هذا الجهاز.')
     ];
   }
   Widget profileMetric(IconData icon,String number,String label,Color color)=>glass(Column(children:[Icon(icon,color:color,size:25),const SizedBox(height:4),FittedBox(fit:BoxFit.scaleDown,child:Text(number,textDirection:TextDirection.ltr,style:const TextStyle(fontFamily:'NotoSans',color:ink,fontSize:24,fontWeight:FontWeight.w800))),Text(label,textAlign:TextAlign.center,style:const TextStyle(color:muted,fontSize:10))]),padding:const EdgeInsets.symmetric(horizontal:4,vertical:10));
