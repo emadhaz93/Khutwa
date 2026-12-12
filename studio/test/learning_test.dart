@@ -115,6 +115,20 @@ void main(){
     for(final scene in scenarios){expect(scene.turns.length,extraScenarios.any((s)=>s.id==scene.id)?4:3);for(final turn in scene.turns){expect(turn.correct,inInclusiveRange(0,turn.options.length-1));}}
 
   });
+  testWidgets('quick start uses a single setup screen and persists chosen level',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey();
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('ابدأ الآن'),140);await tester.tap(find.text('ابدأ الآن'));await tester.pumpAndSettle();
+    expect(find.byType(QuickStartPage),findsOneWidget);await capture(tester,shot,'39-quick-start');
+    await tester.tap(find.widgetWithText(ChoiceChip,'A2'));await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('ابدأ درسك الأول'));await tester.tap(find.text('ابدأ درسك الأول'));await tester.pumpAndSettle();
+    expect(l.started,isTrue);expect(l.level,'A2');expect(l.minutes,5);expect(find.byKey(const ValueKey('v1-start-lesson')),findsOneWidget);
+    expect(tester.takeException(),isNull);
+  });
+
   testWidgets('first-run setup, path, a real answer and due review', (tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!;
     tester.view.physicalSize=const Size(390,844);
@@ -122,8 +136,8 @@ void main(){
     addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
     final shot=GlobalKey();await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     expect(find.byType(WelcomePage),findsOneWidget);await capture(tester,shot,'01-welcome');
-    await tester.scrollUntilVisible(find.text('ابدأ الآن'),140);
-    await tester.tap(find.text('ابدأ الآن'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    await tester.scrollUntilVisible(find.text('تخصيص رحلتي'),140);
+    await tester.tap(find.text('تخصيص رحلتي'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     expect(find.text('لغة التطبيق'),findsOneWidget);
     await capture(tester,shot,'01a-interface-language');
     await tester.tap(find.byKey(const ValueKey('interface')));await tester.pumpAndSettle();

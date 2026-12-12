@@ -1,0 +1,5 @@
+# Khutwa 1.0 RC1 — release scope and evidence
+
+This is a release candidate, not a public release or production certification. Freeze the core German learner journey: start, learn, practice, see genuine progress. Introduce a single-screen quick start with explicit defaults (German, 5 minutes, Arabic A1–C2 selection; other interfaces have A1 starter), preserve full setup. No new social permissions. Align production asset generation and original icon with the actual app. Keep strict rights gate, Android alignment checks and owner-protected signing. Internal APK may have an ephemeral signature/package and must not be advertised as an in-place update.
+
+Release blockers: signed stable owner key, asset/curriculum/legacy audio provenance and legal signoff (register remains pending), actual physical-device UX and accessibility checks, real cloud auth/backup and restoration verification. Public community remains disabled until moderation, membership, privacy and multi-account validation. A successful CI run is necessary, not sufficient. Do not publish or relabel an unverified APK as production. 

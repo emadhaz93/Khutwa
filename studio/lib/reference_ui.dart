@@ -1,8 +1,8 @@
 part of 'main.dart';
 
 class WelcomePage extends StatefulWidget{
-  const WelcomePage({super.key,required this.onStart,this.l});
-  final VoidCallback onStart;final Learning? l;
+  const WelcomePage({super.key,required this.onStart,this.l,this.onQuickStart});
+  final VoidCallback onStart;final Learning? l;final ValueChanged<String>? onQuickStart;
   @override State<WelcomePage> createState()=>_WelcomePageState();
 }
 class _WelcomePageState extends State<WelcomePage>{
@@ -26,7 +26,8 @@ class _WelcomePageState extends State<WelcomePage>{
         const SizedBox(height:10),
         Text(t('تعلّم، تواصل، واكتشف عالمك بإيقاعك.','Learn, connect and explore at your pace.','Apprenez, échangez et explorez à votre rythme.'),style:const TextStyle(color:muted,fontSize:15,height:1.6)),
         const SizedBox(height:22),
-        fullButton(t('ابدأ الآن','Get started','Commencer'),widget.onStart,icon:Icons.arrow_back_rounded),
+        fullButton(t('ابدأ الآن','Get started','Commencer'),widget.onQuickStart==null?widget.onStart:()=>widget.onQuickStart!(lang),icon:Icons.arrow_back_rounded),
+        if(widget.onQuickStart!=null)TextButton(onPressed:widget.onStart,child:Text(t('تخصيص رحلتي','Customize my journey','Personnaliser mon parcours'))),
         const SizedBox(height:10),
         Text(t('تعلّم على طريقتك','Learn your way','Apprenez à votre rythme'),textAlign:TextAlign.center,style:const TextStyle(color:muted,fontSize:12)),
       ]),

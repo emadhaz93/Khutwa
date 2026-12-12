@@ -51,6 +51,7 @@ part 'reborn_identity.dart';
 part 'delivery_game.dart';
 part 'practice_studio.dart';
 part 'workspace_navigation.dart';
+part 'quick_start.dart';
 
 const ink=Color(0xff192b30), teal=Color(0xff176358), cream=Color(0xfff7f5ef), mint=Color(0xffe3f1e9), line=Color(0xffdedfd6), muted=Color(0xff50615f), gold=Color(0xfff2d78c), navy=Color(0xff142f33);
 
@@ -94,7 +95,7 @@ class Shell extends StatefulWidget{
 class _ShellState extends State<Shell>{
   final cloudSession=CloudBackupApi();
   @override void dispose(){cloudSession.clear();super.dispose();}
-  int tab=0,trainingView=0,practiceMode=0;bool reading=false,welcomed=false;late bool fullGerman=l.prefs.getBool('studio.fullGerman')??(l.uiLang=='ar');String? browseLevel;String query='';String conversationLevel='all';
+  int tab=0,trainingView=0,practiceMode=0;String? quickLanguage;bool reading=false,welcomed=false;late bool fullGerman=l.prefs.getBool('studio.fullGerman')??(l.uiLang=='ar');String? browseLevel;String query='';String conversationLevel='all';
   Learning get l=>widget.learning;
   Future<void> setup() async {
     final result=await Navigator.push<bool>(context,MaterialPageRoute(builder:(_)=>SetupPage(l:l)));
@@ -115,7 +116,11 @@ class _ShellState extends State<Shell>{
     if(mounted)setState((){});
   }
   @override Widget build(BuildContext context){
-    if(!l.started){if(!welcomed)return WelcomePage(l:l,onStart:()=>setState(()=>welcomed=true));return SetupPage(l:l,onDone:()=>setState((){}));}
+    if(!l.started){
+      if(quickLanguage!=null)return QuickStartPage(l:l,lang:quickLanguage!,onBack:()=>setState(()=>quickLanguage=null),onAdvanced:()=>setState((){quickLanguage=null;welcomed=true;}),onDone:()=>setState((){quickLanguage=null;tab=0;}));
+      if(!welcomed)return WelcomePage(l:l,onStart:()=>setState(()=>welcomed=true),onQuickStart:(lang)=>setState(()=>quickLanguage=lang));
+      return SetupPage(l:l,onDone:()=>setState((){}));
+    }
     if(l.international&&(!fullGerman||l.targetLang!='de'))return InternationalHome(l:l,onSettings:setup,onBackup:()=>openExtra(ProgressVault(l:l)),onAccount:()=>openExtra(CloudAccountPage(l:l,session:cloudSession)),onLanguages:()=>openExtra(LanguageLibrary(l:l)),onFullGerman:l.targetLang=='de'?()=>chooseGermanWorkspace(true):null);
     return Scaffold(
       body:DecoratedBox(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xfff7f5ef),Color(0xfff7f5ef),Color(0xfff0f2eb)])),child:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:ListView(key:ValueKey('$tab-$trainingView'),padding:const EdgeInsets.fromLTRB(16,14,16,22),children: switch(tab){0=>home(),1=>path(),2=>trainingSpace(),3=>communitySpace(),_=>profile()}))))),

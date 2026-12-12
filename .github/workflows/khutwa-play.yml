@@ -41,12 +41,16 @@ jobs:
           node studio/export.cjs
       - name: Prepare licensed offline Arabic typeface
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y fonts-noto-core python3-pil
+          test -r /etc/apt/sources.list.d/ubuntu.sources
+          apt_args=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3)
+          sudo apt-get "${apt_args[@]}" update -qq
+          sudo apt-get "${apt_args[@]}" install -y fonts-noto-core python3-pil ffmpeg
           mkdir -p studio/assets/fonts
           for family in NotoSansArabic NotoSans; do for weight in Regular Bold; do font=$(find /usr/share/fonts -name "$family-$weight.ttf" -print -quit); test -n "$font"; cp "$font" studio/assets/fonts/; done; done
           icon=$(find "$FLUTTER_ROOT/bin/cache/artifacts" -name MaterialIcons-Regular.otf -print -quit); test -n "$icon"; cp "$icon" studio/assets/fonts/
           cp /usr/share/doc/fonts-noto-core/copyright studio/assets/font-license.txt
+          python3 studio/welcome_film.py
+          python3 studio/lesson_films.py
       - name: Generate production Android host
         run: |
           flutter create --no-pub --platforms android --org app.khutwa --project-name studio build/studio
@@ -73,12 +77,12 @@ jobs:
           s=s.replace('<application','<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.INTERNET" />\n    <application',1)
           s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.speech.RecognitionService" /></intent>',1)
           p.write_text(s)
-          import base64,re
-          from PIL import Image
-          import io
-          art=Path('studio/lib/reference_art.dart').read_text()
-          raw=base64.b64decode(re.search(r"const referenceLogo='([^']+)'",art).group(1))
-          img=Image.open(io.BytesIO(raw)).convert('RGB')
+          from PIL import Image, ImageDraw
+          img=Image.new('RGB',(512,512),(20,47,51))
+          draw=ImageDraw.Draw(img)
+          polygon=[(18,66),(44,40),(57,53),(81,29),(81,48),(57,72),(44,59),(31,72)]
+          draw.polygon([(int(x*5.12),int(y*5.12)) for x,y in polygon],fill=(242,215,140))
+          draw.ellipse((389,82,430,123),fill=(140,207,188))
           for density,size in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhdpi',192)]:
               dst=Path('build/studio/android/app/src/main/res/mipmap-'+density+'/ic_launcher.png')
               img.resize((size,size),Image.Resampling.LANCZOS).save(dst)
