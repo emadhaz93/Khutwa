@@ -39,6 +39,7 @@ part 'logic_quests.dart';
 part 'clubs.dart';
 part 'partner_chat.dart';
 part 'rewards.dart';
+part 'interactive_games.dart';
 part 'exam_center.dart';
 part 'cloud_account.dart';
 
