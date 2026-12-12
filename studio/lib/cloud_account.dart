@@ -49,6 +49,11 @@ class CloudBackupApi{
   Future<List<Map<String,dynamic>>> partners()async{if(!communityPilot)throw StateError('Unavailable');final rows=await request('POST','/rest/v1/rpc/my_compatible_partners',body:{});if(rows is! List)throw StateError('Invalid partners');return rows.map((r)=>Map<String,dynamic>.from(r as Map)).toList();}
   Future<void> block(int id)async{if(!communityPilot)throw StateError('Unavailable');await request('POST','/rest/v1/rpc/block_learner_request',body:{'request_id':id});}
   Future<void> report(int id,String reason)async{if(!communityPilot)throw StateError('Unavailable');await request('POST','/rest/v1/rpc/report_learner_request',body:{'request_id':id,'reason':reason});}
+  static const chatPilot=bool.fromEnvironment('KHUTWA_CHAT_PILOT');
+  Future<bool> canChat(int id)async{if(!communityPilot||!chatPilot||!signedIn)return false;return await request('POST','/rest/v1/rpc/can_use_partner_chat',body:{'thread_id':id})==true;}
+  Future<List<Map<String,dynamic>>> messages(int id,{int? before})async{if(!communityPilot||!chatPilot)throw StateError('Unavailable');final rows=await request('POST','/rest/v1/rpc/read_partner_messages',body:{'thread_id':id,'before_id':before});if(rows is! List)throw StateError('Invalid messages');return rows.map((r)=>Map<String,dynamic>.from(r as Map)).toList();}
+  Future<void> sendMessage(int id,String text)async{if(!communityPilot||!chatPilot||text.trim().isEmpty||text.trim().runes.length>1000)throw ArgumentError('Message');await request('POST','/rest/v1/rpc/send_partner_message',body:{'thread_id':id,'message_text':text.trim()});}
+  Future<void> reportMessage(int id,int messageId,String reason)async{if(!communityPilot||!chatPilot)throw StateError('Unavailable');await request('POST','/rest/v1/rpc/report_partner_message',body:{'thread_id':id,'reported_message_id':messageId,'reason_code':reason});}
   Future<void> signOut()async{try{if(signedIn)await request('POST','/auth/v1/logout?scope=local');}finally{_access=null;}}
   void clear(){_access=null;}
 }
@@ -147,9 +152,9 @@ class _ConnectPilotPageState extends State<ConnectPilotPage>{
    fullButton('حفظ الملف',busy?null:save),const SizedBox(height:12),heading('إضافة شريك تعلّم'),
    TextField(controller:target,enabled:!busy,textDirection:TextDirection.ltr,maxLength:24,decoration:const InputDecoration(labelText:'اسم المستخدم الدقيق',border:OutlineInputBorder())),
    fullButton('إرسال طلب إضافة',busy?null:request),const SizedBox(height:12),heading('طلباتي واتصالاتي'),
-   heading('شركاء متوافقون'),if(compatible.isEmpty)caption('لا توجد اتصالات مقبولة متوافقة ومشاركة حاليًا.'),for(final p in compatible)ListTile(title:Text('@${p['username']}'),subtitle:Text('${p['practice_level']} · ${p['practice_language']}')),
+   heading('شركاء متوافقون'),if(compatible.isEmpty)caption('لا توجد اتصالات مقبولة متوافقة ومشاركة حاليًا.'),for(final p in compatible)ListTile(title:Text('@${p['username']}'),subtitle:Text('${p['practice_level']} · ${p['practice_language']}'),trailing:CloudBackupApi.chatPilot?IconButton(tooltip:'افتح المحادثة',icon:const Icon(Icons.chat_bubble_outline),onPressed:busy?null:()async{await Navigator.push(context,MaterialPageRoute(builder:(_)=>PartnerChatPage(api:widget.api,threadId:p['request_id'] as int,username:p['username'] as String)));if(mounted)await refresh();}):null),
    const SizedBox(height:10),for(final r in rows)Padding(padding:const EdgeInsets.only(bottom:8),child:glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('@${r['username']}'),caption(r['state']=='accepted'?'مقبول':r['state']=='declined'?'مرفوض':r['incoming']==true?'طلب وارد':'طلب مرسل'),if(r['incoming']==true&&r['state']=='pending')Row(children:[Expanded(child:OutlinedButton(onPressed:busy?null:()=>answer(r['request_id'] as int,false),child:const Text('رفض'))),const SizedBox(width:8),Expanded(child:fullButton('قبول',busy?null:()=>answer(r['request_id'] as int,true)))]),Wrap(children:[TextButton(onPressed:busy?null:()=>blockUser(r['request_id'] as int),child:const Text('حظر')),TextButton(onPressed:busy?null:()=>reportUser(r['request_id'] as int),child:const Text('إبلاغ'))])]))),
   ],
-  const SizedBox(height:12),caption('هذه تجربة طلبات إضافة فقط؛ لا دردشة أو مكالمات أو بث حقيقي قبل تفعيل أنظمة الأمان والمراجعة.')
+  const SizedBox(height:12),caption('المجتمع في مرحلة اختبار مغلقة. الدردشة تتطلب إذن الخادم؛ المكالمات والبث غير متاحين.')
  ]));
 }
