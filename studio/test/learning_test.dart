@@ -808,8 +808,33 @@ void main(){
     await tester.pageBack();await tester.pumpAndSettle();
     final target=find.text('امتحان الفصل الأول');
     await tester.scrollUntilVisible(target,200,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);
-    await tester.ensureVisible(target);await tester.tap(target);await tester.pumpAndSettle();
+    await tester.ensureVisible(target);await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(target.hitTestable(),160,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.pumpAndSettle();
+    await tester.tap(target.hitTestable());await tester.pumpAndSettle();
     expect(find.byType(ExamPage),findsOneWidget);expect(tester.widget<ExamPage>(find.byType(ExamPage)).methodChapter,'de-a1-01');
+    expect(tester.takeException(),isNull);
+  });
+
+  test('second method chapter has independent lessons, exam and durable score',()async{
+    final l=await Learning.load();
+    final units=methodChapterUnits(l,chapter:2),exam=methodExamItems(chapter:2);
+    expect(units.length,7);expect(exam.length,8);
+    expect(units.fold<int>(0,(n,u)=>n+u.steps.length),42);
+    expect(exam.where((i)=>i.question.kind=='listen').length,2);
+    final prompts=units.expand((u)=>u.steps.map((q)=>q.question)).toSet();
+    for(final i in exam){expect(prompts.contains(i.question.question),isFalse);expect(i.question.options.where((o)=>o==i.question.answer).length,1);}
+    await l.saveMethod('de-a1-01',5);await l.saveMethod('de-a1-02',8);
+    expect(l.inspectProgress(l.exportProgress()).methodScores,{'de-a1-01':5,'de-a1-02':8});
+  });
+  testWidgets('method library opens second chapter', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(home:MethodLibraryPage(l:l)));await tester.pumpAndSettle();
+    final target=find.text('افتح الفصل 2');
+    await tester.scrollUntilVisible(target.hitTestable(),140,scrollable:find.byType(Scrollable).first);await tester.pumpAndSettle();
+    await tester.tap(target.hitTestable());await tester.pumpAndSettle();
+    expect(find.text('حروفي وأرقامي'),findsOneWidget);expect(find.text('1. الحروف وأسماء الحروف'),findsOneWidget);
     expect(tester.takeException(),isNull);
   });
 }
