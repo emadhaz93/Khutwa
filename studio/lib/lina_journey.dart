@@ -77,7 +77,7 @@ class LinaCoachCard extends StatelessWidget{
  const LinaCoachCard({super.key,required this.l,required this.onOpen});final Learning l;final VoidCallback onOpen;
  @override Widget build(BuildContext context)=>Semantics(button:true,child:Material(color:Colors.transparent,child:InkWell(onTap:onOpen,borderRadius:BorderRadius.circular(17),child:Padding(
   padding:const EdgeInsets.symmetric(horizontal:3,vertical:8),child:Row(children:[
-   const RebornGuide(size:60),const SizedBox(width:11),
+   RebornGuide(size:68,mood:l.today>=l.goal?1:0),const SizedBox(width:11),
    Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     const Text('لينا · مرشدتك التعليمية',style:TextStyle(fontSize:12,fontWeight:FontWeight.w800,color:teal)),
     const SizedBox(height:4),Text(coachMessage(l),style:const TextStyle(fontSize:13,height:1.5,fontWeight:FontWeight.w600,color:ink)),
@@ -118,7 +118,7 @@ class _FirstSessionPageState extends State<FirstSessionPage>{
   ])))));
   @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('جلستك مع لينا')),body:ListView(padding:const EdgeInsets.all(18),children:[
     Container(padding:const EdgeInsets.all(17),decoration:BoxDecoration(color:navy,borderRadius:BorderRadius.circular(24)),child:Column(children:[
-      LinaPortrait(size:154,mood:done==3?'success':'welcome'),
+      RebornGuide(size:154,mood:done==3?1:0),
       Text(done==3?'أحسنت! أكملت المغامرة.':'خلينا نتعلم ونطبّق ونلعب!',textAlign:TextAlign.center,style:const TextStyle(color:Colors.white,fontSize:23,fontWeight:FontWeight.w800)),
       const SizedBox(height:7),Text('${l.level} · ${purposeText('ar',l.purpose)} · ${l.minutes} دقيقة هدفك اليومي',textAlign:TextAlign.center,style:const TextStyle(color:gold,fontSize:12)),
       const SizedBox(height:14),progress(done/3),const SizedBox(height:6),Text('$done / 3 مهام متقنة في هذه الجلسة',style:const TextStyle(color:Colors.white70))

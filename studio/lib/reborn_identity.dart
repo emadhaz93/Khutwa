@@ -76,25 +76,44 @@ class RebornAvatar extends StatelessWidget{
  @override Widget build(BuildContext context)=>Container(width:size,height:size,decoration:const BoxDecoration(color:mint,shape:BoxShape.circle),padding:EdgeInsets.all(size*.18),child:Icon(Icons.person_outline_rounded,size:size*.57,color:teal));
 }
 class RebornGuide extends StatelessWidget{
- const RebornGuide({super.key,required this.size});final double size;
- @override Widget build(BuildContext context)=>Semantics(image:true,label:'رمز لينا، المرشدة التعليمية',child:SizedBox(width:size,height:size,child:const CustomPaint(painter:RebornGuidePainter())));
+ const RebornGuide({super.key,required this.size,this.mood=0});final double size;final int mood;
+ @override Widget build(BuildContext context)=>Semantics(image:true,label:'لينا، المرشدة التعليمية',child:SizedBox(width:size,height:size,child:TweenAnimationBuilder<double>(
+  tween:Tween<double>(begin:0,end:mood==1?1:0),
+  duration:MediaQuery.of(context).disableAnimations?Duration.zero:const Duration(milliseconds:320),curve:Curves.easeOutCubic,
+  builder:(context,v,_)=>CustomPaint(painter:RebornGuidePainter(expression:v)),
+ )));
 }
 class RebornGuidePainter extends CustomPainter{
- const RebornGuidePainter();
+ const RebornGuidePainter({this.expression=0});final double expression;
  @override void paint(Canvas c,Size s){
-  c.save();c.scale(s.width/100,s.height/100);
-  final p=Paint()..color=const Color(0xff274d4b);
-  c.drawCircle(const Offset(50,50),48,p);
-  c.drawCircle(const Offset(50,50),40,Paint()..style=PaintingStyle.stroke..strokeWidth=1.6..color=const Color(0xff8ccfbc));
-  final head=Path()..moveTo(50,16)..cubicTo(77,16,86,45,75,63)..cubicTo(68,77,55,79,50,85)..cubicTo(45,79,32,77,25,63)..cubicTo(14,45,23,16,50,16)..close();
-  c.drawPath(head,Paint()..color=gold);
-  c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(25,38,50,24),const Radius.circular(12)),Paint()..color=navy);
-  c.drawCircle(const Offset(39,50),4,Paint()..color=const Color(0xffa6dfd0));
-  c.drawCircle(const Offset(61,50),4,Paint()..color=const Color(0xffa6dfd0));
-  c.drawArc(const Rect.fromLTWH(44,65,12,7),0,math.pi,false,Paint()..color=navy..style=PaintingStyle.stroke..strokeWidth=2..strokeCap=StrokeCap.round);
+  c.save();final k=math.min(s.width,s.height)/100;c.translate((s.width-k*100)/2,(s.height-k*100)/2);c.scale(k,k);
+  final sphere=const Rect.fromLTWH(3,3,94,94);
+  c.drawCircle(const Offset(50,50),47,Paint()..shader=const RadialGradient(center:Alignment(-.35,-.45),colors:[Color(0xff416f69),Color(0xff142f33)]).createShader(sphere));
+  c.drawOval(const Rect.fromLTWH(19,77,62,13),Paint()..color=const Color(0x660b2224));
+  c.drawArc(const Rect.fromLTWH(8,8,84,84),-.8,3.5,false,Paint()..color=const Color(0xff8ccfbc)..style=PaintingStyle.stroke..strokeWidth=.7);
+  final body=Path()..moveTo(32,72)..quadraticBezierTo(50,61,68,72)..lineTo(72,86)..quadraticBezierTo(50,95,28,86)..close();
+  c.drawPath(body,Paint()..shader=const LinearGradient(colors:[Color(0xff8ccfbc),Color(0xff2b655d)],begin:Alignment.topLeft,end:Alignment.bottomRight).createShader(const Rect.fromLTWH(28,61,44,33)));
+  c.save();c.translate(0,-expression*3);
+  final shell=Path()..moveTo(50,12)..cubicTo(73,12,85,29,81,51)..cubicTo(79,68,65,79,50,78)..cubicTo(35,79,21,68,19,51)..cubicTo(15,29,27,12,50,12)..close();
+  c.drawPath(shell,Paint()..shader=const LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xfffff2c9),Color(0xffe9c36d),Color(0xffa87936)],stops:[0,.55,1]).createShader(const Rect.fromLTWH(18,12,64,66)));
+  c.drawOval(const Rect.fromLTWH(29,17,25,7),Paint()..color=const Color(0x88ffffff));
+  final visor=RRect.fromRectAndRadius(const Rect.fromLTWH(25,33,50,29),const Radius.circular(14));
+  c.drawRRect(visor,Paint()..shader=const LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xff315c59),Color(0xff10282b)]).createShader(visor.outerRect));
+  final eye=Paint()..color=const Color(0xffb7f0db)..strokeCap=StrokeCap.round..strokeWidth=2.7;
+  for(final x in [39.0,61.0]){
+   if(expression>.65){c.drawArc(Rect.fromLTWH(x-5,42,10,9),math.pi,math.pi,false,eye..style=PaintingStyle.stroke);}
+   else{c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(x-3,42,6,11-expression*3),const Radius.circular(3)),eye..style=PaintingStyle.fill);}
+  }
+  c.drawArc(Rect.fromLTWH(44,64,12,4+expression*4),0,math.pi,false,Paint()..color=navy..style=PaintingStyle.stroke..strokeWidth=1.7..strokeCap=StrokeCap.round);
+  c.restore();
+  c.drawCircle(const Offset(82,23),2.5+expression*1.5,Paint()..color=gold);
+  if(expression>.65){
+   final sparkle=Path()..moveTo(85,6)..lineTo(87,12)..lineTo(93,14)..lineTo(87,16)..lineTo(85,22)..lineTo(83,16)..lineTo(77,14)..lineTo(83,12)..close();
+   c.drawPath(sparkle,Paint()..color=gold);
+  }
   c.restore();
  }
- @override bool shouldRepaint(covariant RebornGuidePainter oldDelegate)=>false;
+ @override bool shouldRepaint(covariant RebornGuidePainter oldDelegate)=>oldDelegate.expression!=expression;
 }
 
 class RebornSectionTitle extends StatelessWidget{

@@ -74,7 +74,7 @@ jobs:
           assert old in g, 'Unexpected application ID'
           gradle.write_text(g.replace(old,'applicationId = "'+package+'"'))
           p=Path('build/studio/android/app/src/main/AndroidManifest.xml')
-          s=p.read_text().replace('android:label="studio"','android:label="خطوة 1.0 Reborn Alpha 13"')
+          s=p.read_text().replace('android:label="studio"','android:label="خطوة 1.0 Reborn Alpha 14"')
           s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>')
           s=s.replace('<application','<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.INTERNET" />\n    <application',1)
           s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.speech.RecognitionService" /></intent>',1)
@@ -112,7 +112,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-1.0-Reborn-Alpha13-Screens
+          name: Khutwa-1.0-Reborn-Alpha14-Screens
           path: build/studio/evidence/*.png
           if-no-files-found: warn
       - name: Select official Maven Central endpoint (advisory network probe)
@@ -166,9 +166,9 @@ jobs:
           "$aapt" dump badging build/studio/build/app/outputs/flutter-apk/app-release.apk > /tmp/khutwa-badging.txt
           grep -F "package: name='$KHUTWA_PACKAGE'" /tmp/khutwa-badging.txt
           mkdir -p output
-          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-1.0-Reborn-Alpha13.apk
+          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-1.0-Reborn-Alpha14.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-1.0-Reborn-Alpha13-Preview
-          path: output/Khutwa-1.0-Reborn-Alpha13.apk
+          name: Khutwa-1.0-Reborn-Alpha14-Preview
+          path: output/Khutwa-1.0-Reborn-Alpha14.apk
           if-no-files-found: error

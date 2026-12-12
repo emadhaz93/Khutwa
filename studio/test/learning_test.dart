@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:convert';
 import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -1033,8 +1034,8 @@ void main(){
     expect(achievements(l,now:now)[5].earned,isTrue);
     await l.saveMethod('de-a1-01',7);await l.saveMethod('de-a1-02',7);
     expect(achievements(l,now:now)[6].earned,isTrue);
-    expect(achievements(l,now:now)[7].current,1);
-    expect(achievements(l,now:DateTime(2026,12,14))[7].current,0);
+    expect(achievements(l,now:now).firstWhere((a)=>a.title=='تحدي الأسبوع').current,1);
+    expect(achievements(l,now:DateTime(2026,12,14)).firstWhere((a)=>a.title=='تحدي الأسبوع').current,0);
   });
   testWidgets('rewards shows only earned achievement from learner progress',(tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!;
@@ -1043,6 +1044,10 @@ void main(){
     expect(find.text('كل خطوة إنجاز'),findsOneWidget);
     expect(find.text('الخطوة الأولى'),findsOneWidget);
     expect(find.text('تم الإنجاز'),findsOneWidget);
+    await tester.tap(find.widgetWithText(ChoiceChip,'المكتسبة'));await tester.pumpAndSettle();
+    expect(find.text('الخطوة الأولى'),findsOneWidget);expect(find.text('رحلة المعرفة'),findsNothing);
+    await tester.tap(find.text('الخطوة الأولى'));await tester.pumpAndSettle();
+    expect(find.text('أتقن درسًا واحدًا'),findsOneWidget);
     expect(tester.takeException(),isNull);
   });
 
