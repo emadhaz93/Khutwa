@@ -116,7 +116,7 @@ class Learning {
   Future<void> saveInternational(String id,int score)async{final previous=internationalScores[id];internationalScores[id]=math.max(previous??0,score);try{await save();}catch(_){if(previous==null){internationalScores.remove(id);}else{internationalScores[id]=previous;}rethrow;}}
   Future<void> saveStory(String id,int score)async{final episode=storyById(id);if(episode==null||score<0||score>episode.steps.length)throw ArgumentError('Story score');final old=storyScores[id];storyScores[id]=math.max(old??0,score);try{await save();}catch(_){if(old==null){storyScores.remove(id);}else{storyScores[id]=old;}rethrow;}}
   Future<void> saveExam(String id,int score)async{if(!RegExp(r'^(A1|A2|B1|B2|C1|C2)-[12]$').hasMatch(id)||score<0||score>18)throw ArgumentError('Exam score');final old=examScores[id];examScores[id]=math.max(old??0,score);try{await save();}catch(_){if(old==null){examScores.remove(id);}else{examScores[id]=old;}rethrow;}}
-  Future<void> saveMethod(String id,int score)async{if(id!='de-a1-01'||score<0||score>8)throw ArgumentError('Method assessment');final old=methodScores[id];methodScores[id]=math.max(old??0,score);try{await save();}catch(_){if(old==null){methodScores.remove(id);}else{methodScores[id]=old;}rethrow;}}
+  Future<void> saveMethod(String id,int score)async{if(!['de-a1-01','de-a1-02'].contains(id)||score<0||score>8)throw ArgumentError('Method assessment');final old=methodScores[id];methodScores[id]=math.max(old??0,score);try{await save();}catch(_){if(old==null){methodScores.remove(id);}else{methodScores[id]=old;}rethrow;}}
   String exportProgress()=>jsonEncode({'format':'khutwa-progress','version':2,'data':snapshot()});
   Learning inspectProgress(String code){
     if(code.length>2000000)throw const FormatException('Backup too large');
@@ -139,7 +139,7 @@ class Learning {
     raw.putIfAbsent('examScores',()=>Map<String,int>.of(examScores));if(raw['examScores'] is! Map)throw const FormatException('Exam scores');
     raw.putIfAbsent('methodScores',()=>Map<String,int>.of(methodScores));if(raw['methodScores'] is! Map)throw const FormatException('Method scores');
     final candidate=Learning(units,prefs,backup:raw);
-    if(candidate.methodScores.entries.any((e)=>e.key!='de-a1-01'||e.value<0||e.value>8))throw const FormatException('Method scores');
+    if(candidate.methodScores.entries.any((e)=>!['de-a1-01','de-a1-02'].contains(e.key)||e.value<0||e.value>8))throw const FormatException('Method scores');
     if(candidate.examScores.entries.any((e)=>!RegExp(r'^(A1|A2|B1|B2|C1|C2)-[12]$').hasMatch(e.key)||e.value<0||e.value>18))throw const FormatException('Exam scores');
     for(final e in candidate.storyScores.entries){final episode=storyById(e.key);if(episode==null||e.value<0||e.value>episode.steps.length)throw const FormatException('Story score');}
     if(candidate.internationalScores.entries.any((e)=>!e.key.startsWith('intl-')||e.value<0||e.value>3))throw const FormatException('International scores');
