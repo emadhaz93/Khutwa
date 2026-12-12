@@ -1082,9 +1082,9 @@ void main(){
       expect(solved,isTrue,reason:m.title);
     }
     final b=DeliveryBoard(deliveryMissions.first);
-    expect(b.move(15),isFalse);expect(b.moves,0);
+    expect(b.move(15),isFalse);expect(b.moves,0);expect(b.visited,isEmpty);
     for(final n in [13,14,15])expect(b.move(n),isTrue);
-    expect(b.delivered,isFalse);expect(b.loaded,isFalse);
+    expect(b.delivered,isFalse);expect(b.loaded,isFalse);expect(b.visited.contains(12),isTrue);
     expect(b.move(11),isTrue);expect(b.move(7),isTrue);expect(b.move(6),isTrue);expect(b.move(2),isTrue);
     expect(b.loaded,isTrue);expect(b.move(6),isTrue);expect(b.move(7),isTrue);expect(b.move(11),isTrue);
     expect(b.exhausted,isTrue);expect(b.move(15),isFalse);
@@ -1094,6 +1094,7 @@ void main(){
     tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
     addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(const MaterialApp(home:DeliveryGamePage()));await tester.pumpAndSettle();
+    expect(find.text('Bäckerei'),findsOneWidget);expect(find.text('Haus'),findsOneWidget);
     for(final n in [8,4,0,1,2,3,7,11,15]){
       final tile=find.byKey(ValueKey('delivery-cell-$n'));
       await tester.ensureVisible(tile);await tester.tap(tile);await tester.pumpAndSettle();

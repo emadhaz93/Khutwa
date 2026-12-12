@@ -2,20 +2,21 @@ part of 'main.dart';
 
 // Original finite-state spatial puzzle. No lesson grade or paid currency.
 class DeliveryMission{
- const DeliveryMission(this.title,this.instruction,this.translation,this.start,this.pickup,this.destination,this.blocked,this.budget);
- final String title,instruction,translation;
+ const DeliveryMission(this.title,this.instruction,this.translation,this.start,this.pickup,this.destination,this.blocked,this.budget,this.pickupName,this.destinationName);
+ final String title,instruction,translation,pickupName,destinationName;
  final int start,pickup,destination,budget;
  final Set<int> blocked;
 }
 const deliveryMissions=[
- DeliveryMission('توصيل الخبز','Hole das Brot in der Bäckerei ab. Bring es danach zum Haus.','خذ الخبز من المخبز، ثم أوصله إلى المنزل.',12,2,15,{5,9},10),
- DeliveryMission('كتب إلى المدرسة','Hole das Paket an der Bibliothek ab. Bring es zur Schule. Vermeide die Baustellen.','خذ الطرد من المكتبة وأوصله إلى المدرسة. تجنب مواقع البناء.',0,7,14,{2,6,10},12),
- DeliveryMission('مهمة محطة القطار','Hole die Unterlagen im Büro ab und bringe sie zum Bahnhof. Plane einen kurzen Weg.','خذ المستندات من المكتب وأوصلها إلى محطة القطار. خطط لمسار قصير.',15,4,3,{6,9,13},11),
+ DeliveryMission('توصيل الخبز','Hole das Brot in der Bäckerei ab. Bring es danach zum Haus.','خذ الخبز من المخبز، ثم أوصله إلى المنزل.',12,2,15,{5,9},10,'Bäckerei','Haus'),
+ DeliveryMission('كتب إلى المدرسة','Hole das Paket an der Bibliothek ab. Bring es zur Schule. Vermeide die Baustellen.','خذ الطرد من المكتبة وأوصله إلى المدرسة. تجنب مواقع البناء.',0,7,14,{2,6,10},12,'Bibliothek','Schule'),
+ DeliveryMission('مهمة محطة القطار','Hole die Unterlagen im Büro ab und bringe sie zum Bahnhof. Plane einen kurzen Weg.','خذ المستندات من المكتب وأوصلها إلى محطة القطار. خطط لمسار قصير.',15,4,3,{6,9,13},11,'Büro','Bahnhof'),
 ];
 class DeliveryBoard{
  DeliveryBoard(this.mission):position=mission.start;
  final DeliveryMission mission;
  int position,moves=0;
+ final visited=<int>{};
  bool loaded=false,delivered=false;
  int get remaining=>mission.budget-moves;
  bool get exhausted=>remaining==0&&!delivered;
@@ -23,7 +24,7 @@ class DeliveryBoard{
  bool canMove(int n)=>!delivered&&!exhausted&&adjacent(n)&&!mission.blocked.contains(n);
  bool move(int n){
   if(!canMove(n))return false;
-  position=n;moves++;
+  visited.add(position);position=n;moves++;
   if(n==mission.pickup)loaded=true;
   if(n==mission.destination&&loaded)delivered=true;
   return true;
@@ -52,8 +53,8 @@ class _DeliveryGamePageState extends State<DeliveryGamePage>{
  String label(int i){
   if(board.position==i)return 'موقعك الحالي';
   if(board.mission.blocked.contains(i))return 'طريق مغلق';
-  if(i==board.mission.pickup)return 'استلام الطرد';
-  if(i==board.mission.destination)return 'وجهة التسليم';
+  if(i==board.mission.pickup)return 'استلام الطرد، ${board.mission.pickupName}';
+  if(i==board.mission.destination)return 'وجهة التسليم، ${board.mission.destinationName}';
   return 'شارع';
  }
  @override Widget build(BuildContext context){
@@ -82,15 +83,27 @@ class _DeliveryGamePageState extends State<DeliveryGamePage>{
     itemBuilder:(context,i){
      final current=board.position==i,blocked=m.blocked.contains(i),reachable=board.canMove(i);
      return Semantics(button:reachable,selected:current,label:'${label(i)}، صف ${i~/4+1} عمود ${i%4+1}',child:Material(
-      color:current?gold:blocked?const Color(0xff45595a):reachable?const Color(0xffd7e8dd):const Color(0xff78968f),
+      color:current?gold:blocked?const Color(0xff45595a):reachable?const Color(0xffd7e8dd):board.visited.contains(i)?const Color(0xffadc7b8):const Color(0xff78968f),
       borderRadius:BorderRadius.circular(10),clipBehavior:Clip.antiAlias,child:InkWell(key:ValueKey('delivery-cell-$i'),onTap:reachable?()=>setState(()=>board.move(i)):null,
-       child:CustomPaint(painter:DeliveryTileArt(index:i,current:current,blocked:blocked,pickup:i==m.pickup,destination:i==m.destination,loaded:board.loaded)),
+       child:Stack(fit:StackFit.expand,children:[
+        Padding(padding:EdgeInsets.only(bottom:i==m.pickup||i==m.destination?15:0),child:CustomPaint(painter:DeliveryTileArt(index:i,current:current,blocked:blocked,pickup:i==m.pickup,destination:i==m.destination,loaded:board.loaded))),
+        if(i==m.pickup||i==m.destination)Positioned(left:2,right:2,bottom:2,child:DecoratedBox(
+          decoration:BoxDecoration(color:navy,borderRadius:BorderRadius.circular(4)),
+          child:Padding(padding:const EdgeInsets.symmetric(horizontal:2,vertical:2),child:FittedBox(fit:BoxFit.scaleDown,child:Text(i==m.pickup?m.pickupName:m.destinationName,style:const TextStyle(color:Colors.white,fontSize:11,fontFamily:'NotoSans',fontWeight:FontWeight.w700)))))),
+        if(reachable)const Positioned(top:4,right:4,child:Icon(Icons.circle,size:7,color:teal)),
+       ]),
       ),
      ));
     },
    ))),
    const SizedBox(height:10),
-   if(board.delivered)...[panel(const Text('أحسنت! أوصلت الطرد بنجاح.'),color:mint),const SizedBox(height:8),fullButton('المهمة التالية',next)]
+   Row(children:[
+    Expanded(child:Text('01 · ${m.pickupName}',textDirection:TextDirection.ltr,style:const TextStyle(fontFamily:'NotoSans',fontSize:13,fontWeight:FontWeight.w800,color:teal))),
+    const Icon(Icons.arrow_forward_rounded,size:18,color:muted),
+    Expanded(child:Text('02 · ${m.destinationName}',textDirection:TextDirection.ltr,textAlign:TextAlign.end,style:const TextStyle(fontFamily:'NotoSans',fontSize:13,fontWeight:FontWeight.w800,color:teal))),
+   ]),
+   const SizedBox(height:8),
+   if(board.delivered)...[panel(const Text('أحسنت! أوصلت الطرد بنجاح.'),color:mint),const SizedBox(height:8),fullButton(at+1<deliveryMissions.length?'المهمة التالية':'إنهاء المغامرة',at+1<deliveryMissions.length?next:()=>Navigator.pop(context,true))]
    else if(board.exhausted)...[panel(const Text('نفدت الخطوات. جرّب مسارًا أقصر.'),color:const Color(0xffffeee4))]
    else caption('اضغط على مربع مجاور. لا يمكنك عبور مواقع البناء. الوصول إلى الوجهة قبل جمع الطرد لا يكمل المهمة.'),
    TextButton(onPressed:reset,child:const Text('إعادة المهمة')),
