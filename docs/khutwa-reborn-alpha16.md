@@ -1,0 +1,2 @@
+# Reborn Alpha 16 — foreground conversation refresh
+A single 12-second foreground refresh timer for authorized private chat and rooms. No background polling or overlapping operations. Background transition clears messages and invalidates in-flight reads; manual refresh remains. Private chat refresh replaces latest 50 messages; pagination may reset. Show local message time when present. Test polling lifecycle. Existing server gates, reporting, blocking and text-only restrictions remain. No public launch, voice calls, E2EE or live authorized-device verification claimed.

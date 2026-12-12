@@ -1011,6 +1011,17 @@ void main(){
     await expectLater(api.sendMessage(1,'Hallo!'),throwsArgumentError);
     await expectLater(api.messages(1),throwsStateError);
   });
+  testWidgets('conversation poll only refreshes visible enabled screens and disposes',(tester)async{
+    bool visible=false;int count=0;
+    final poll=ConversationPoll(refresh:()async{count++;},visible:()=>visible,interval:const Duration(seconds:2));
+    poll.setEnabled(true);
+    await tester.pump(const Duration(seconds:2));expect(count,0);
+    visible=true;await tester.pump(const Duration(seconds:2));expect(count,1);
+    poll.setEnabled(false);await tester.pump(const Duration(seconds:4));expect(count,1);
+    poll.setEnabled(true);await tester.pump(const Duration(seconds:2));expect(count,2);
+    poll.dispose();await tester.pump(const Duration(seconds:4));expect(count,2);
+  });
+
   testWidgets('closed chat never displays fake messages or an enabled composer',(tester)async{
     await tester.pumpWidget(MaterialApp(home:PartnerChatPage(api:CloudBackupApi(),threadId:1,username:'test_partner')));
     await tester.pumpAndSettle();

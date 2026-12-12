@@ -27,16 +27,23 @@ class LearningRoomPage extends StatefulWidget{
  final CloudBackupApi api;final Map<String,dynamic> room;
  @override State<LearningRoomPage> createState()=>_LearningRoomPageState();
 }
-class _LearningRoomPageState extends State<LearningRoomPage>{
+class _LearningRoomPageState extends State<LearningRoomPage> with WidgetsBindingObserver{
  final input=TextEditingController();bool busy=false,allowed=false;String error='';List<Map<String,dynamic>> messages=[];
+ bool foreground=true;int generation=0;
+ late final poll=ConversationPoll(refresh:()=>run(()async{}),visible:()=>mounted&&foreground&&allowed&&!busy&&(ModalRoute.of(context)?.isCurrent??false));
  int get id=>widget.room['room_id'] as int;
- @override void initState(){super.initState();WidgetsBinding.instance.addPostFrameCallback((_){if(mounted)run(()async{});});}
- @override void dispose(){input.dispose();super.dispose();}
+ @override void initState(){super.initState();WidgetsBinding.instance.addObserver(this);WidgetsBinding.instance.addPostFrameCallback((_){if(mounted)run(()async{});});}
+ @override void didChangeAppLifecycleState(AppLifecycleState state){
+  foreground=state==AppLifecycleState.resumed;
+  if(!foreground){generation++;poll.setEnabled(false);if(mounted)setState((){messages=[];allowed=false;error='أعد التحقق من عضوية الغرفة.';});}
+  else if(mounted&&!busy&&(ModalRoute.of(context)?.isCurrent??false)){run(()async{});}
+ }
+ @override void dispose(){generation++;poll.dispose();WidgetsBinding.instance.removeObserver(this);input.dispose();super.dispose();}
  Future<void> run(Future<void> Function() action)async{
-  if(busy)return;setState(()=>busy=true);
-  try{await action();final data=await widget.api.roomMessages(id);if(mounted)setState((){messages=data;allowed=true;error='';});}
+  if(busy||!foreground)return;final token=generation;setState(()=>busy=true);
+  try{await action();final data=await widget.api.roomMessages(id);if(mounted&&foreground&&token==generation)setState((){messages=data;allowed=true;error='';});}
   catch(_){if(mounted)setState((){messages=[];allowed=false;error='تعذر الوصول للغرفة. تحقق من العضوية والاتصال.';});}
-  finally{if(mounted)setState(()=>busy=false);}
+  finally{if(mounted){setState(()=>busy=false);poll.setEnabled(allowed&&foreground);}}
  }
  Future<void> moderate(Map<String,dynamic> m)async{
   final choice=await showDialog<String>(context:context,builder:(c)=>SimpleDialog(title:const Text('خيارات الرسالة'),children:[
@@ -48,13 +55,14 @@ class _LearningRoomPageState extends State<LearningRoomPage>{
  @override Widget build(BuildContext context)=>Scaffold(
   appBar:AppBar(title:Text(widget.room['title'] as String),actions:[IconButton(onPressed:busy?null:()=>run(()async{}),icon:const Icon(Icons.refresh),tooltip:'تحديث الرسائل')]),
   body:Column(children:[
-   Padding(padding:const EdgeInsets.all(12),child:panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[german(widget.room['prompt'] as String),caption('لا تشارك معلومات شخصية. الرسائل ليست مشفرة من طرف إلى طرف. تحديث يدوي.')]))),
+   Padding(padding:const EdgeInsets.all(12),child:panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[german(widget.room['prompt'] as String),caption('لا تشارك معلومات شخصية. الرسائل ليست مشفرة من طرف إلى طرف. تحديث كل 12 ثانية أثناء فتح الغرفة.')]))),
    if(busy)const LinearProgressIndicator(),
    Expanded(child:ListView(reverse:true,padding:const EdgeInsets.symmetric(horizontal:12),children:[
     if(error.isNotEmpty)Text(error),if(allowed&&messages.isEmpty)const Text('لا توجد رسائل بعد.'),
     for(final m in messages)Padding(padding:const EdgeInsets.only(bottom:8),child:Align(alignment:m['mine']==true?AlignmentDirectional.centerStart:AlignmentDirectional.centerEnd,child:panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
      Text('@${m['username']}',textDirection:TextDirection.ltr,style:const TextStyle(fontSize:12,fontWeight:FontWeight.w700,color:teal)),
      Text(m['body'] as String),
+     if(conversationTime(m).isNotEmpty)caption(conversationTime(m)),
      if(m['mine']!=true)TextButton(onPressed:busy?null:()=>moderate(m),child:const Text('إبلاغ أو حظر')),
     ]),color:m['mine']==true?mint:Colors.white))),
    ])),
