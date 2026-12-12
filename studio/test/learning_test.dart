@@ -900,4 +900,21 @@ void main(){
     expect(find.text('نموذج ممكن للمحادثة'),findsOneWidget);
     expect(tester.takeException(),isNull);
   });
+
+  test('partner chat is unavailable without explicit pilot flags and authentication',()async{
+    final api=CloudBackupApi();
+    expect(CloudBackupApi.communityPilot,isFalse);
+    expect(CloudBackupApi.chatPilot,isFalse);
+    expect(await api.canChat(1),isFalse);
+    await expectLater(api.sendMessage(1,'Hallo!'),throwsArgumentError);
+    await expectLater(api.messages(1),throwsStateError);
+  });
+  testWidgets('closed chat never displays fake messages or an enabled composer',(tester)async{
+    await tester.pumpWidget(MaterialApp(home:PartnerChatPage(api:CloudBackupApi(),threadId:1,username:'test_partner')));
+    await tester.pumpAndSettle();
+    expect(find.text('المحادثة غير متاحة لهذا الحساب في التجربة المغلقة.'),findsOneWidget);
+    expect(find.byType(TextField),findsNothing);
+    expect(find.byTooltip('إرسال'),findsNothing);
+    expect(tester.takeException(),isNull);
+  });
 }
