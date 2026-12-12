@@ -42,6 +42,11 @@ class CloudBackupApi{
     await request('POST','/rest/v1/rpc/save_learning_backup',body:{'expected_revision':revision,'new_snapshot':jsonDecode(snapshot)});
   }
   Future<void> deleteBackup(int revision)async{if(revision<=0)throw ArgumentError('Revision');await request('POST','/rest/v1/rpc/delete_learning_backup',body:{'expected_revision':revision});}
+  Future<bool> communityAccess()async{
+    if(!communityPilot||!signedIn)return false;
+    final rows=await request('GET','/rest/v1/chat_pilot_members?select=enabled&limit=1');
+    return rows is List&&rows.length==1&&rows.first is Map&&rows.first['enabled']==true;
+  }
   Future<Map<String,dynamic>?> profile()async{final rows=await request('GET','/rest/v1/learner_profiles?select=username,discoverable,practice_level,practice_language,partner_opt_in&limit=1');if(rows is! List)throw StateError('Invalid profile');return rows.isEmpty?null:Map<String,dynamic>.from(rows.first as Map);}
   Future<void> saveProfile(String username,bool discoverable,{String? level,String? language,bool partner=false})async{if(!communityPilot||!RegExp(r'^[a-z][a-z0-9_]{3,23}$').hasMatch(username))throw ArgumentError('Username');final user=await request('GET','/auth/v1/user');if(user is! Map||user['id'] is! String)throw StateError('Invalid user');final existing=await profile();final data={'username':username,'discoverable':discoverable,'practice_level':level,'practice_language':language,'partner_opt_in':partner};if(existing==null){await request('POST','/rest/v1/learner_profiles',body:{'user_id':user['id'],...data});}else{await request('PATCH','/rest/v1/learner_profiles?user_id=eq.${user['id']}',body:data);}}
   Future<void> sendRequest(String username)async{if(!communityPilot||!RegExp(r'^[a-z][a-z0-9_]{3,23}$').hasMatch(username))throw ArgumentError('Username');await request('POST','/rest/v1/rpc/request_learner',body:{'exact_username':username});}
@@ -144,7 +149,7 @@ class _ConnectPilotPageState extends State<ConnectPilotPage>{
  Future<void> run(Future<void> Function() fn)async{
   if(busy||!CloudBackupApi.communityPilot||!widget.api.signedIn)return;
   setState(()=>busy=true);
-  try{await fn();}catch(_){notice('تعذرت العملية. تحقق من الاتصال أو صلاحية الحساب.');}finally{if(mounted)setState(()=>busy=false);}
+  try{if(!await widget.api.communityAccess())throw StateError('Pilot membership required');await fn();}catch(_){notice('تعذرت العملية. يلزم حساب مصرح له في تجربة المجتمع المغلقة.');}finally{if(mounted)setState(()=>busy=false);}
  }
  Future<void> refresh()=>run(()async{final p=await widget.api.profile(),r=await widget.api.requests(),matches=await widget.api.partners();if(!mounted)return;username.text=p?['username']?.toString()??'';visible=p?['discoverable']==true;partner=p?['partner_opt_in']==true;level=Learning.levels.contains(p?['practice_level'])?p!['practice_level'] as String:'A1';language=Learning.targets.contains(p?['practice_language'])?p!['practice_language'] as String:'de';rows=r;compatible=matches;loaded=true;});
  Future<void> save()=>run(()async{await widget.api.saveProfile(username.text.trim(),visible,level:level,language:language,partner:partner);final matches=await widget.api.partners();if(mounted){compatible=matches;notice('تم حفظ اسم المستخدم وتفضيلات التدريب.');}});

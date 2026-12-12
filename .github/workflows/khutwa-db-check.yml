@@ -1,7 +1,7 @@
 name: Khutwa database security checks
 on:
   push:
-    branches: [cloud-ready]
+    branches: [cloud-ready, khutwa-1.0-redesign]
     paths: ['supabase/**','.github/workflows/khutwa-db-check.yml']
   workflow_dispatch:
 permissions:
@@ -33,3 +33,8 @@ jobs:
             docker exec -i "$DB_CONTAINER" psql -U postgres -d khutwa_ci -v ON_ERROR_STOP=1 < "$file"
           done
           docker exec -i "$DB_CONTAINER" psql -U postgres -d khutwa_ci -v ON_ERROR_STOP=1 < supabase/tests/accounts_security.sql
+
+          if [ "$GITHUB_REF_NAME" = khutwa-1.0-redesign ]; then
+            docker exec -i "$DB_CONTAINER" psql -U postgres -d khutwa_ci -v ON_ERROR_STOP=1 < supabase/pilot/community_candidate.sql
+            docker exec -i "$DB_CONTAINER" psql -U postgres -d khutwa_ci -v ON_ERROR_STOP=1 < supabase/tests/community_candidate.sql
+          fi

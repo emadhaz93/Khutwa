@@ -186,9 +186,23 @@ class _ShellState extends State<Shell>{
       const SizedBox(height:9),DashboardAction(icon:Icons.psychology_outlined,title:'مهمات التفكير',subtitle:'استنتج الإجابة بالألمانية',onTap:()=>openExtra(QuestLibrary(l:l))),
     ];
   }
+  Future<void> openCommunityAccount()async{
+    if(!cloudSession.signedIn){
+      await openExtra(CloudAccountPage(l:l,session:cloudSession));
+    }
+    if(!mounted||!cloudSession.signedIn)return;
+    try{
+      final allowed=await cloudSession.communityAccess();
+      if(!mounted)return;
+      if(allowed){await openExtra(ConnectPilotPage(api:cloudSession));}
+      else{ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('حسابك غير مسجل في تجربة المجتمع المغلقة بعد.')));}
+    }catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذر التحقق من صلاحية المجتمع.')));}
+  }
   List<Widget> communitySpace()=>[
     const SpaceBanner(kicker:'COMMUNITY',title:'مجتمع خطوة',subtitle:'تدرب وفق مستواك واستعد للتعلّم مع الآخرين.',symbol:3),
     const SizedBox(height:16),
+    DashboardAction(icon:Icons.person_add_alt_1_rounded,title:'الأصدقاء وشركاء التعلم',subtitle:CloudBackupApi.communityPilot?'تجربة مغلقة للحسابات المصرح لها':'سجل الدخول أولًا · تجربة المجتمع غير مفتوحة',onTap:openCommunityAccount),
+    const SizedBox(height:12),
     DashboardGroup(children:[
       DashboardAction(icon:Icons.groups_rounded,title:'أندية المحادثة A1–C2',subtitle:'صف تدريبي فردي لكل مستوى',onTap:()=>openExtra(ClubsPage(l:l,session:cloudSession))),
       DashboardAction(icon:Icons.emoji_events_rounded,title:'تحديك الأسبوعي',subtitle:'تحدٍ شخصي من سجلك الفعلي',onTap:()=>openExtra(ClubsPage(l:l,session:cloudSession))),
