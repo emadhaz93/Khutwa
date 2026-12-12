@@ -87,17 +87,18 @@ class _SessionState extends State<Session>{
  Step get step=>widget.c.steps[index];
  Future<void> listen()async{try{await tts.setLanguage('de-DE');await tts.setSpeechRate(.43);await tts.speak(step.line);}catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('الصوت غير متاح على هذا الجهاز.')));}}
  void check(){final value=step.writing?input.text:selected;if(value.trim().isEmpty||checked)return;setState((){right=step.matches(value);if(right)score++;responses.add(value);checked=true;});}
- Future<void> advance()async{if(!checked||busy)return;if(index+1<widget.c.steps.length){await tts.stop().catchError((_)=>0);if(mounted)setState((){index++;selected='';input.clear();checked=false;});return;}
+ Future<void> stopAudio()async{try{await tts.stop();}catch(_){}}
+ Future<void> advance()async{if(!checked||busy)return;if(index+1<widget.c.steps.length){setState(()=>busy=true);await stopAudio();if(mounted)setState((){index++;selected='';input.clear();checked=false;busy=false;});return;}
   setState((){busy=true;failure=null;});try{await widget.store.record(widget.c,score);if(mounted)setState(()=>done=true);}catch(_){if(mounted)setState(()=>failure='تعذر الحفظ. أعد المحاولة.');}finally{if(mounted)setState(()=>busy=false);}
  }
- @override void dispose(){input.dispose();tts.stop();super.dispose();}
+ @override void dispose(){input.dispose();stopAudio();super.dispose();}
  @override Widget build(BuildContext context){
   if(done)return Scaffold(appBar:AppBar(title:const Text('نتيجة المحاكاة')),body:ListView(padding:const EdgeInsets.all(22),children:[over('SESSION REPORT'),gap(),title('$score / ${widget.c.steps.length}',size:42),small('إجابات صحيحة من المحاولة الأولى · تم حفظ أفضل نتيجة'),gap(20),for(int i=0;i<responses.length;i++)...[
    title(widget.c.steps[i].matches(responses[i])?'إجابة صحيحة':'تحتاج مراجعة',size:15),gap(5),de(widget.c.steps[i].answer,size:17),small(widget.c.steps[i].feedback),gap(13),const Divider(color:surface),
   ],gap(),FilledButton(onPressed:()=>Navigator.pop(context),child:const Text('العودة للمواقف'))]));
   return Scaffold(appBar:AppBar(title:Text('${index+1} / ${widget.c.steps.length}'),actions:[Padding(padding:const EdgeInsetsDirectional.only(end:18),child:Center(child:over(widget.c.level)))]),body:ListView(key:ValueKey(index),padding:const EdgeInsets.all(20),children:[
    LinearProgressIndicator(value:(index+(checked?1:0))/widget.c.steps.length,color:accent,backgroundColor:surface),gap(24),
-   over('DIALOGUE'),gap(8),block(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[Row(children:[Expanded(child:over(step.speaker.toUpperCase())),IconButton(onPressed:listen,tooltip:'استمع',icon:const Icon(Icons.volume_up_outlined,color:accent))]),gap(8),de(step.line,size:23)])),gap(22),
+   over('DIALOGUE'),gap(8),block(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[Row(children:[Expanded(child:over(step.speaker.toUpperCase())),IconButton(onPressed:busy?null:listen,tooltip:'استمع',icon:const Icon(Icons.volume_up_outlined,color:accent))]),gap(8),de(step.line,size:23)])),gap(22),
    title(step.task,size:19),gap(12),
    if(step.writing)TextField(controller:input,enabled:!checked,textDirection:TextDirection.ltr,onChanged:(_)=>setState((){}),decoration:const InputDecoration(hintText:'Antwort auf Deutsch …',border:OutlineInputBorder()))
    else for(final option in step.options)Padding(padding:const EdgeInsets.only(bottom:9),child:OutlinedButton(style:OutlinedButton.styleFrom(padding:const EdgeInsets.all(15),alignment:Alignment.centerLeft,backgroundColor:selected==option?const Color(0xff35594c):surface,side:BorderSide(color:selected==option?accent:const Color(0xff34434d)),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(12))),onPressed:checked?null:()=>setState(()=>selected=option),child:de(option,size:16))),

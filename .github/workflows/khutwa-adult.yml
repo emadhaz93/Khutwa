@@ -25,7 +25,7 @@ jobs:
         run: |
           apt_args=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3)
           sudo apt-get "${apt_args[@]}" update -qq
-          sudo apt-get "${apt_args[@]}" install -y fonts-noto-core
+          sudo apt-get "${apt_args[@]}" install -y fonts-noto-core python3-pil
           flutter create --no-pub --platforms android --org app.khutwa --project-name adult build/adult
           rm -rf build/adult/lib build/adult/test
           cp -r adult/lib adult/test build/adult/
@@ -33,6 +33,7 @@ jobs:
           mkdir -p build/adult/assets/fonts
           for family in NotoSansArabic NotoSans; do for weight in Regular Bold; do font=$(find /usr/share/fonts -name "$family-$weight.ttf" -print -quit); test -n "$font"; cp "$font" build/adult/assets/fonts/; done; done
           cp /usr/share/doc/fonts-noto-core/copyright build/adult/assets/font-license.txt
+          icon=$(find "$FLUTTER_ROOT/bin/cache/artifacts" -name MaterialIcons-Regular.otf -print -quit); test -n "$icon"; cp "$icon" build/adult/assets/fonts/
           python3 - <<'PY'
           from pathlib import Path
           import os
@@ -43,6 +44,15 @@ jobs:
           s=g.read_text()
           assert 'applicationId = "app.khutwa.adult"' in s
           g.write_text(s.replace('applicationId = "app.khutwa.adult"','applicationId = "app.khutwa.adult.r'+os.environ['GITHUB_RUN_ID']+'"'))
+          from PIL import Image, ImageDraw
+          img=Image.new('RGB',(512,512),(16,23,31))
+          draw=ImageDraw.Draw(img)
+          draw.rounded_rectangle((81,81,431,431),radius=78,fill=(25,36,46))
+          draw.line([(165,163),(165,349)],fill=(167,229,199),width=40)
+          draw.line([(173,261),(337,162)],fill=(167,229,199),width=36)
+          draw.line([(173,261),(344,349)],fill=(167,229,199),width=36)
+          for density,size in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhdpi',192)]:
+              img.resize((size,size),Image.Resampling.LANCZOS).save(Path('build/adult/android/app/src/main/res/mipmap-'+density+'/ic_launcher.png'))
           PY
       - name: Analyze and test independent app
         working-directory: build/adult
