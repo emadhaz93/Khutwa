@@ -870,4 +870,34 @@ void main(){
     expect(find.byType(BrainRound),findsOneWidget);expect(find.text(logicQuests.first.story),findsOneWidget);
     expect(tester.takeException(),isNull);
   });
+
+  test('weekly challenge counts distinct mastered lesson IDs and ignores future or prior weeks',()async{
+    final l=await Learning.load(),a=l.units.first,b=l.units.firstWhere((u)=>u.id!=l.units.first.id);
+    final now=DateTime(2026,12,12);
+    expect(clubWeekStart(now),DateTime(2026,12,7));
+    l.finish(a,a.steps.length,now:DateTime(2026,12,7));
+    l.finish(a,a.steps.length,now:DateTime(2026,12,8));
+    l.finish(b,b.steps.length,now:DateTime(2026,12,13));
+    expect(weeklyLessonIds(l,now:now),{a.id});
+    expect(weeklyLessonIds(l,now:DateTime(2026,12,14)),isEmpty);
+    expect(clubTopics.map((t)=>t.level).toSet(),Learning.levels.toSet());
+    for(final t in clubTopics){expect(t.prompts.length,4);expect(t.checks.length,3);}
+  });
+  testWidgets('level club opens local interactive classroom and self assessment', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(home:ClubsPage(l:l,session:CloudBackupApi())));await tester.pumpAndSettle();
+    final chip=find.widgetWithText(ChoiceChip,'B2');
+    await tester.scrollUntilVisible(chip.hitTestable(),160,scrollable:find.byType(Scrollable).first);await tester.pumpAndSettle();await tester.tap(chip.hitTestable());await tester.pumpAndSettle();
+    final button=find.text('ادخل الصف التدريبي');
+    await tester.scrollUntilVisible(button.hitTestable(),160,scrollable:find.byType(Scrollable).first);await tester.pumpAndSettle();await tester.tap(button.hitTestable());await tester.pumpAndSettle();
+    expect(find.byType(ClubPracticePage),findsOneWidget);
+    expect(find.text('العمل من المنزل'),findsOneWidget);
+    expect(find.text(clubTopics[3].prompts.first),findsOneWidget);
+    for(int i=0;i<3;i++){final next=find.text('السؤال التالي');await tester.ensureVisible(next);await tester.pumpAndSettle();await tester.tap(next.hitTestable());await tester.pumpAndSettle();}
+    final model=find.text('قارن بالنموذج');await tester.ensureVisible(model);await tester.pumpAndSettle();await tester.tap(model.hitTestable());await tester.pumpAndSettle();
+    expect(find.text('نموذج ممكن للمحادثة'),findsOneWidget);
+    expect(tester.takeException(),isNull);
+  });
 }
