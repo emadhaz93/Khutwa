@@ -37,6 +37,7 @@ part 'method_chapter.dart';
 part 'media_studio.dart';
 part 'logic_quests.dart';
 part 'clubs.dart';
+part 'partner_chat.dart';
 part 'exam_center.dart';
 part 'cloud_account.dart';
 
