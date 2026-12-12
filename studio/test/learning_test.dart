@@ -228,6 +228,15 @@ void main(){
     expect(tester.takeException(),isNull);
   });
 
+  testWidgets('Reborn dock preserves all five destinations and selection',(tester)async{
+    int chosen=0;
+    await tester.pumpWidget(MaterialApp(home:Scaffold(bottomNavigationBar:StatefulBuilder(builder:(context,set)=>RebornDock(selected:chosen,onSelect:(v)=>set(()=>chosen=v))))));
+    await tester.tap(find.byKey(const ValueKey('nav-community')));await tester.pumpAndSettle();
+    expect(chosen,3);expect(tester.widget<RebornDock>(find.byType(RebornDock)).selected,3);
+    expect(find.byKey(const ValueKey('nav-account')),findsOneWidget);
+    expect(tester.takeException(),isNull);
+  });
+
   testWidgets('Reborn academy stations preserve selected level and accessibility',(tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!;
     String? picked;
@@ -819,7 +828,7 @@ void main(){
     tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
     addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();
-    expect(find.byType(LinaCoachCard),findsOneWidget);expect(find.byType(NavigationBar),findsOneWidget);
+    expect(find.byType(LinaCoachCard),findsOneWidget);expect(find.byType(RebornDock),findsOneWidget);
     await tester.tap(find.text('العودة للدروس المترجمة'));await tester.pumpAndSettle();
     expect(find.byType(InternationalHome),findsOneWidget);
     await tester.ensureVisible(find.text('افتح الرئيسية الكاملة'));await tester.tap(find.text('افتح الرئيسية الكاملة'));await tester.pumpAndSettle();

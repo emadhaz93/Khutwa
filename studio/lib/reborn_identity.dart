@@ -172,3 +172,81 @@ class RebornConnectionPainter extends CustomPainter{
  }
  @override bool shouldRepaint(covariant RebornConnectionPainter old)=>false;
 }
+
+class RebornDock extends StatelessWidget{
+ const RebornDock({super.key,required this.selected,required this.onSelect});
+ final int selected;final ValueChanged<int> onSelect;
+ static const labels=['اليوم','الأكاديمية','التدريب','المجتمع','حسابي'];
+ static const keys=['nav-home','nav-academy','nav-training','nav-community','nav-account'];
+ @override Widget build(BuildContext context)=>SafeArea(top:false,child:Padding(
+  padding:const EdgeInsets.fromLTRB(12,5,12,8),
+  child:Material(color:navy,borderRadius:BorderRadius.circular(25),child:Padding(padding:const EdgeInsets.symmetric(horizontal:6,vertical:5),child:Row(children:[
+   for(int i=0;i<5;i++)Expanded(child:Semantics(button:true,selected:selected==i,label:labels[i],child:InkWell(
+    key:ValueKey(keys[i]),onTap:()=>onSelect(i),borderRadius:BorderRadius.circular(18),
+    child:AnimatedContainer(duration:MediaQuery.of(context).disableAnimations?Duration.zero:const Duration(milliseconds:160),
+     padding:const EdgeInsets.symmetric(vertical:7,horizontal:2),decoration:BoxDecoration(color:selected==i?const Color(0xff365c58):Colors.transparent,borderRadius:BorderRadius.circular(18)),
+     child:Column(mainAxisSize:MainAxisSize.min,children:[
+      CustomPaint(size:const Size(25,25),painter:SpaceIconPainter(i,selected==i?gold:const Color(0xffb4d2ca))),
+      const SizedBox(height:5),Text(labels[i],maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:10,color:selected==i?gold:Colors.white70,fontWeight:selected==i?FontWeight.w800:FontWeight.w500)),
+     ]),
+    ),
+   ))),
+  ]))),
+ ));
+}
+class RebornRibbonScene extends CustomPainter{
+ const RebornRibbonScene();
+ @override void paint(Canvas c,Size s){
+  c.save();c.scale(s.width/152,s.height/146);
+  final linePaint=Paint()..color=const Color(0xff426561)..style=PaintingStyle.stroke..strokeWidth=.8;
+  for(int i=0;i<5;i++){c.drawOval(Rect.fromLTWH(12.0+i*6,8.0+i*6,130.0-i*12,130.0-i*12),linePaint);}
+  void face(List<Offset> vertices,Color color){
+   final path=Path()..moveTo(vertices.first.dx,vertices.first.dy);
+   for(final v in vertices.skip(1)){path.lineTo(v.dx,v.dy);}path.close();c.drawPath(path,Paint()..color=color);
+  }
+  // Three folded blocks with distinct light-facing surfaces.
+  for(int i=0;i<3;i++){
+   final x=32.0+i*28,y=104.0-i*29;
+   final a=Offset(x,y),b=Offset(x+29,y-15),d=Offset(x+48,y-3),e=Offset(x+19,y+12);
+   final lift=Offset(0,-16.0-i*3);
+   face([a,b,d,e],const Color(0xff0c2225));
+   face([a,a+lift,e+lift,e],const Color(0xff8ccfbc));
+   face([e,e+lift,d+lift,d],const Color(0xff477f73));
+   face([a+lift,b+lift,d+lift,e+lift],i==2?gold:const Color(0xffc3e6d8));
+  }
+  c.drawCircle(const Offset(121,25),4,Paint()..color=gold);
+  c.restore();
+ }
+ @override bool shouldRepaint(covariant RebornRibbonScene old)=>false;
+}
+class RebornDailyDesk extends StatelessWidget{
+ const RebornDailyDesk({super.key,required this.due,required this.daily,required this.xp,required this.streak,required this.onReview,required this.onChallenge});
+ final int due,xp,streak;final int? daily;final VoidCallback onReview,onChallenge;
+ @override Widget build(BuildContext context)=>Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+  const DashboardHeading('تدريب اليوم','مهام قصيرة تكمل رحلتك.'),
+  const SizedBox(height:8),const Divider(height:1,color:line),
+  _DeskRow(number:'01',title:'راجع ما تعلمته',detail:due==0?'لا توجد تمارين مستحقة':'$due تمارين مستحقة',action:onReview,accent:teal),
+  const Divider(height:1,color:line),
+  _DeskRow(number:'02',title:'تحدي اليوم',detail:daily==null?'5 أسئلة جديدة':'نتيجتك $daily / 5',action:onChallenge,accent:const Color(0xff88651f)),
+  const Divider(height:1,color:line),const SizedBox(height:13),
+  Row(children:[
+   Expanded(child:_DeskMetric(label:'خبرتك',value:'$xp XP')),
+   Container(width:1,height:32,color:line),
+   Expanded(child:_DeskMetric(label:'أيام متتالية',value:'$streak')),
+  ]),
+ ]);
+}
+class _DeskRow extends StatelessWidget{
+ const _DeskRow({required this.number,required this.title,required this.detail,required this.action,required this.accent});
+ final String number,title,detail;final VoidCallback action;final Color accent;
+ @override Widget build(BuildContext context)=>Semantics(button:true,child:InkWell(onTap:action,child:Padding(padding:const EdgeInsets.symmetric(vertical:12),child:Row(children:[
+  Text(number,style:TextStyle(fontFamily:'NotoSans',fontSize:23,fontWeight:FontWeight.w800,color:accent)),
+  const SizedBox(width:13),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+   Text(title,style:const TextStyle(fontWeight:FontWeight.w800,fontSize:15,color:ink)),caption(detail),
+  ])),const SizedBox(width:8),const Icon(Icons.arrow_back_rounded,color:teal,size:20),
+ ]))));
+}
+class _DeskMetric extends StatelessWidget{
+ const _DeskMetric({required this.label,required this.value});final String label,value;
+ @override Widget build(BuildContext context)=>Column(children:[Text(value,textDirection:TextDirection.ltr,style:const TextStyle(fontFamily:'NotoSans',fontSize:25,fontWeight:FontWeight.w800,color:ink)),caption(label)]);
+}

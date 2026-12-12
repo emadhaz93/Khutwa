@@ -115,12 +115,7 @@ class _ShellState extends State<Shell>{
     if(l.international&&(!fullGerman||l.targetLang!='de'))return InternationalHome(l:l,onSettings:setup,onBackup:()=>openExtra(ProgressVault(l:l)),onAccount:()=>openExtra(CloudAccountPage(l:l,session:cloudSession)),onLanguages:()=>openExtra(LanguageLibrary(l:l)),onFullGerman:l.targetLang=='de'?()=>chooseGermanWorkspace(true):null);
     return Scaffold(
       body:DecoratedBox(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xfff7f5ef),Color(0xfff7f5ef),Color(0xfff0f2eb)])),child:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:ListView(key:ValueKey('$tab-$trainingView'),padding:const EdgeInsets.fromLTRB(16,14,16,22),children: switch(tab){0=>home(),1=>path(),2=>trainingSpace(),3=>communitySpace(),_=>profile()}))))),
-      bottomNavigationBar:NavigationBar(selectedIndex:tab,onDestinationSelected:(v)=>setState((){tab=v;if(v==2)trainingView=0;}),destinations:const [
-        NavigationDestination(key:ValueKey('nav-home'),icon:SpaceNavIcon(0),selectedIcon:SpaceNavIcon(0,active:true),label:'اليوم'),
-        NavigationDestination(key:ValueKey('nav-academy'),icon:SpaceNavIcon(1),selectedIcon:SpaceNavIcon(1,active:true),label:'الأكاديمية'),
-        NavigationDestination(key:ValueKey('nav-training'),icon:SpaceNavIcon(2),selectedIcon:SpaceNavIcon(2,active:true),label:'التدريب'),
-        NavigationDestination(key:ValueKey('nav-community'),icon:SpaceNavIcon(3),selectedIcon:SpaceNavIcon(3,active:true),label:'المجتمع'),
-        NavigationDestination(key:ValueKey('nav-account'),icon:SpaceNavIcon(4),selectedIcon:SpaceNavIcon(4,active:true),label:'حسابي')]));
+      bottomNavigationBar:RebornDock(selected:tab,onSelect:(v)=>setState((){tab=v;if(v==2)trainingView=0;})));
   }
   Widget title(String h,String sub)=>Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(h,style:Theme.of(context).textTheme.headlineMedium),caption(sub)])),badge(l.level)]);
   Future<void> openExtra(Widget page)async{
@@ -133,7 +128,7 @@ class _ShellState extends State<Shell>{
     final daily=l.challenges[l.challengeKey()],due=l.due().length,goal=math.max(1,l.goal);
     return [
       Row(children:[
-        InkWell(onTap:()=>setState(()=>tab=4),customBorder:const CircleBorder(),child:Semantics(button:true,label:'فتح الملف الشخصي',child:const RebornAvatar(size:44))),
+        InkWell(onTap:()=>setState(()=>tab=4),customBorder:const CircleBorder(),child:Semantics(button:true,label:'فتح الملف الشخصي',child:RebornAvatar(size:44))),
         const SizedBox(width:10),
         Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
           const RebornWordmark(),
@@ -151,15 +146,9 @@ class _ShellState extends State<Shell>{
         onStart:()=>open(u),onPath:()=>setState(()=>tab=1)),
       const SizedBox(height:12),
       LinaCoachCard(l:l,onOpen:()=>openExtra(FirstSessionPage(l:l))),
-      const SizedBox(height:20),
-      const DashboardHeading('تدريب اليوم','أكمل خطوتك، ثم اختر نشاطًا قصيرًا.'),
-      const SizedBox(height:9),
-      SpaceTilePair(first:SpaceTile(icon:Icons.cached_rounded,title:'راجع ما تعلمته',subtitle:due==0?'لا توجد تمارين مستحقة':'$due تمارين مستحقة',tone:0,onTap:()=>showTraining(1)),second:SpaceTile(icon:Icons.bolt_rounded,title:'تحدي اليوم',subtitle:daily==null?'5 أسئلة':'نتيجتك $daily / 5',tone:1,onTap:()=>openExtra(DailyHub(l:l)))),
-      const SizedBox(height:10),
-      Row(children:[
-        Expanded(child:stat(Icons.bolt_rounded,'خبرتك','${learningXp(l)} XP',const Color(0xffedf8d9),teal)),const SizedBox(width:8),
-        Expanded(child:stat(Icons.local_fire_department_rounded,'أيام متتالية','${l.streak}',const Color(0xffffeadc),const Color(0xffb8582b))),
-      ]),
+      const SizedBox(height:18),
+      RebornDailyDesk(due:due,daily:daily,xp:learningXp(l),streak:l.streak,
+        onReview:()=>showTraining(1),onChallenge:()=>openExtra(DailyHub(l:l))),
       const SizedBox(height:20),
       DashboardAction(icon:Icons.cloud_upload_outlined,title:cloudSession.signedIn?'حسابك متصل':'سجّل الدخول لحفظ مستواك',subtitle:'نسخة سحابية يدوية · تعلم دون حساب أيضًا',onTap:()=>openExtra(CloudAccountPage(l:l,session:cloudSession))),
       const SizedBox(height:12),
