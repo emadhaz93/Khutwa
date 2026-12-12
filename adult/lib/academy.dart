@@ -13,7 +13,9 @@ class AcademyUnit{
  const AcademyUnit(this.id,this.name,this.goal,this.notes,this.tasks,{this.seconds=0});
  final String id,name,goal;final List<(String,String)> notes;final List<AcademyTask> tasks;final int seconds;
  bool get exam=>seconds>0;
+ String get level=>id.split('-').first.toUpperCase();
 }
+const academyLevels=['A1','A2','B1','B2','C1','C2'];
 const academyUnits=[
  AcademyUnit('a1-identity','التعارف والبيانات الشخصية','تعرّف بنفسك، افهم بيانات شخص آخر، واسأل عن مكان السكن.',[
  ('Ich heiße … / Ich bin …','للاسم استخدم heißen أو sein. الضمير ich يأخذ غالبًا نهاية الفعل -e.'),
@@ -36,6 +38,56 @@ const academyUnits=[
  AcademyTask(SkillKind.writing,'','اكتب: لا أستطيع يوم الثلاثاء.',[],'Ich kann am Dienstag nicht.','am مع اليوم، nicht للنفي.',alternatives:['Am Dienstag kann ich nicht.']),
  AcademyTask(SkillKind.reading,'Liebe Sara, ich bin am Montag nicht da. Treffen wir uns am Dienstag um 18 Uhr? Viele Grüße, Tim','متى اقترح تيم اللقاء؟',['Dienstag, 18 Uhr','Montag, 18 Uhr','Dienstag, 8 Uhr'],'Dienstag, 18 Uhr','Treffen wir uns …? سؤال لاقتراح موعد.'),
  AcademyTask(SkillKind.writing,'','اكتب: هل لديك وقت يوم الجمعة؟ (بصيغة Sie)',[],'Haben Sie am Freitag Zeit?','سؤال نعم/لا يبدأ بالفعل Haben، ثم Sie.',alternatives:['Haben Sie Zeit am Freitag?']),
+ ]),
+ AcademyUnit('a2-service','خدمة العملاء والشكوى','افهم رسالة عن طلب متأخر واطلب حلًا مهذبًا.',[
+ ('Seit einer Woche warte ich auf …','seit + Dativ تعبّر عن انتظار بدأ في الماضي ولا يزال مستمرًا.'),
+ ('Obwohl …, …','جملة التنازل: يأتي الفعل في نهاية الجملة التابعة، ثم الفعل في مطلع الرئيسية إذا بدأت بالتابعة.'),
+ ('Könnten Sie mir … schicken?','طلب مهذب باستخدام Konjunktiv II مع المصدر في النهاية.'),
+ ],[
+ AcademyTask(SkillKind.reading,'Guten Tag, Ihre Bestellung wurde am Montag verschickt. Wegen eines technischen Problems kommt das Paket erst am Freitag an. Falls Sie nicht zu Hause sind, können Sie es ab Samstag in der Filiale abholen.','متى يمكنك استلام الطرد من الفرع؟',['Ab Samstag.','Am Montag.','Vor Freitag.'],'Ab Samstag.','ab يحدد بداية فترة الاستلام، وerst am Freitag تعني أن الوصول لن يكون قبل الجمعة.'),
+ AcademyTask(SkillKind.listening,'Leider ist das Gerät zurzeit nicht auf Lager. Wir können Ihnen entweder den Kaufpreis erstatten oder nächste Woche ein Ersatzgerät schicken.','ما الخياران اللذان اقترحهما الموظف؟',['إعادة المبلغ أو إرسال جهاز بديل الأسبوع المقبل.','إصلاح الجهاز اليوم أو دفع مبلغ إضافي.','تسليم الجهاز اليوم أو إلغاء الضمان.'],'إعادة المبلغ أو إرسال جهاز بديل الأسبوع المقبل.','entweder … oder = إما … أو؛ erstatten = يعيد المبلغ؛ Ersatzgerät = جهاز بديل.'),
+ AcademyTask(SkillKind.writing,'','اكتب: هل يمكنكم إرسال فاتورة جديدة إليّ؟',[],'Könnten Sie mir eine neue Rechnung schicken?','mir في حالة Dativ، والفاتورة مفعول مباشر Akkusativ، وschicken في نهاية السؤال.',alternatives:['Können Sie mir eine neue Rechnung schicken?','Könnten Sie mir bitte eine neue Rechnung schicken?']),
+ AcademyTask(SkillKind.reading,'Obwohl ich das Geld bereits überwiesen habe, ist die Bestellung noch nicht bestätigt.','ما العلاقة بين الجزأين؟',['تعارض بين الدفع وعدم التأكيد.','سبب دفع المبلغ.','شرط لإلغاء الطلب.'],'تعارض بين الدفع وعدم التأكيد.','obwohl تعبّر عن التنازل: النتيجة غير المتوقعة رغم تحقق الفعل الأول.'),
+ ]),
+ AcademyUnit('b1-study','الدراسة والتخطيط المشترك','استخرج شروط مهمة دراسية، ونسّق المسؤوليات والمواعيد.',[
+ ('Falls … / damit …','falls شرط محتمل؛ damit غرض مقصود. الفعل في نهاية الجملة التابعة.'),
+ ('sich um etwas kümmern','يتولى أمرًا؛ um يتبعها Akkusativ.'),
+ ('bis spätestens Freitag','في موعد أقصاه الجمعة.'),
+ ],[
+ AcademyTask(SkillKind.reading,'Die Hausarbeit ist bis Freitag einzureichen. Wer eine Verlängerung benötigt, muss den Antrag spätestens am Mittwoch stellen. Eine Verlängerung wird nur bei nachvollziehbaren Gründen gewährt.','طالب يريد تمديدًا. ما الخطوة المطلوبة؟',['أن يطلب التمديد بحلول الأربعاء مع سبب مفهوم.','أن يسلّم العمل بعد الجمعة دون طلب.','أن يطلب التمديد بعد الموعد النهائي.'],'أن يطلب التمديد بحلول الأربعاء مع سبب مفهوم.','spätestens am Mittwoch حد زمني للطلب، وnur bei تضع شرطًا للموافقة.'),
+ AcademyTask(SkillKind.listening,'Ich übernehme die Literaturrecherche, aber die Auswertung der Interviews schaffe ich diese Woche nicht. Falls du Zeit hast, könntest du diesen Teil übernehmen?','ما الذي يطلبه المتحدث؟',['أن يتولى الزميل تحليل المقابلات إن كان لديه وقت.','أن يتولى الزميل البحث عن المراجع بدلًا منه.','أن يؤجل تسليم المشروع كله.'],'أن يتولى الزميل تحليل المقابلات إن كان لديه وقت.','Auswertung der Interviews تحليل المقابلات، وfalls تقدّم شرطًا محتملًا.'),
+ AcademyTask(SkillKind.writing,'','اكتب: سأرسل لك الملف لكي تتمكن من مراجعته.',[],'Ich schicke dir die Datei, damit du sie prüfen kannst.','damit تربط الغرض بالفعل المساعد في نهاية الجملة.',alternatives:['Ich sende dir die Datei, damit du sie prüfen kannst.','Ich schicke dir die Datei, damit du sie überprüfen kannst.']),
+ AcademyTask(SkillKind.reading,'Falls die Ergebnisse nicht eindeutig sind, sollten wir die Schlussfolgerung vorsichtiger formulieren.','ما المقصود بالاقتراح؟',['صياغة الاستنتاج بحذر إذا لم تكن النتائج واضحة.','إخفاء النتائج التي لا تدعم الاستنتاج.','اعتبار كل النتائج نهائية.'],'صياغة الاستنتاج بحذر إذا لم تكن النتائج واضحة.','falls شرط، sollten اقتراح، وvorsichtiger صيغة مقارنة تعني بمزيد من الحذر.'),
+ ]),
+ AcademyUnit('b2-debate','الحجة والرأي في النقاش','تميّز بين موقف الكاتب والحجة المضادة، وصغ اقتراحًا متوازنًا.',[
+ ('einerseits … andererseits','عرض جانبي قضية من دون اختزال التعارض.'),
+ ('Zwar …, jedoch …','الاعتراف بنقطة ثم استدراك أو اعتراض.'),
+ ('unter der Voraussetzung, dass …','شرط رسمي؛ dass تتطلب الفعل في النهاية.'),
+ ],[
+ AcademyTask(SkillKind.reading,'Die Einführung flexibler Arbeitszeiten wird häufig mit höherer Zufriedenheit begründet. Zwar profitieren viele Beschäftigte von größerer Autonomie, jedoch kann fehlende Abstimmung die Zusammenarbeit erschweren. Entscheidend ist deshalb nicht die Flexibilität an sich, sondern die Vereinbarung verlässlicher Kommunikationszeiten.','ما الأطروحة الأساسية للكاتب؟',['الفائدة تعتمد على تنسيق أوقات التواصل، لا المرونة وحدها.','الكاتب يرفض أوقات العمل المرنة مطلقًا.','الاستقلالية تجعل التنسيق غير ضروري.'],'الفائدة تعتمد على تنسيق أوقات التواصل، لا المرونة وحدها.','zwar … jedoch تعترف بالفائدة وتطرح اعتراضًا؛ nicht … sondern تحدد العامل الحاسم.'),
+ AcademyTask(SkillKind.listening,'Die vorgeschlagene Maßnahme könnte kurzfristig Kosten senken. Ob sie langfristig sinnvoll ist, hängt allerdings davon ab, ob die eingesparten Mittel in Weiterbildung investiert werden. Ohne diese Investition drohen Qualitätsverluste.','ما شرط جدوى الإجراء على المدى البعيد؟',['استثمار الأموال الموفرة في التدريب.','خفض ميزانية التدريب.','التخلي عن قياس الجودة.'],'استثمار الأموال الموفرة في التدريب.','hängt davon ab, ob تحدد شرطًا للنتيجة، وdrohen تشير إلى خطر محتمل لا نتيجة مؤكدة.'),
+ AcademyTask(SkillKind.writing,'','اربط الجملتين باستعمال zwar وjedoch: Die Lösung ist günstig. Sie ist nicht nachhaltig.',[],'Zwar ist die Lösung günstig, jedoch ist sie nicht nachhaltig.','عند بدء الجملة بـ zwar أو jedoch يأتي الفعل بعدها في المرتبة الثانية.',alternatives:['Die Lösung ist zwar günstig, jedoch ist sie nicht nachhaltig.','Die Lösung ist zwar günstig, jedoch nicht nachhaltig.']),
+ AcademyTask(SkillKind.reading,'Unter der Voraussetzung, dass die Pilotphase transparent ausgewertet wird, wäre eine schrittweise Einführung vertretbar.','ما درجة التزام المتحدث؟',['قبول مشروط لتطبيق تدريجي.','موافقة نهائية غير مشروطة.','رفض كامل حتى مع التقييم.'],'قبول مشروط لتطبيق تدريجي.','wäre … vertretbar صياغة تحفظية، وunter der Voraussetzung قيد صريح.'),
+ ]),
+ AcademyUnit('c1-research','تحليل النص الأكاديمي','استخلص حدود الاستنتاج، وميّز بين الارتباط والسببية، واكتب صياغة متحفظة.',[
+ ('lässt sich daraus nicht ableiten','صياغة موضوعية تعني أنه لا يمكن استنتاج الأمر من الأدلة المتاحة.'),
+ ('insofern …, als …','ربط يحدد النطاق الذي يصح فيه الادعاء.'),
+ ('einen Befund relativieren','تقييد دلالة نتيجة أو وضعها في سياقها المنهجي.'),
+ ],[
+ AcademyTask(SkillKind.reading,'In der Untersuchung ging eine höhere Teilnahme an Fortbildungen mit einer geringeren Personalfluktuation einher. Da die Beschäftigten jedoch nicht zufällig auf die Gruppen verteilt wurden, bleibt offen, ob die Fortbildungen den Unterschied verursachten oder ob besonders motivierte Teams von vornherein häufiger daran teilnahmen. Die Befunde sind somit als Hinweis, nicht als Nachweis einer kausalen Wirkung zu verstehen.','ما القيد المنهجي الأهم؟',['عدم التوزيع العشوائي يجعل عوامل الاختيار تفسيرًا بديلًا.','غياب أي ارتباط بين التدريب ودوران الموظفين.','ثبوت أن التدريب هو السبب الوحيد.'],'عدم التوزيع العشوائي يجعل عوامل الاختيار تفسيرًا بديلًا.','einhergehen mit ارتباط؛ bleibt offen يشير إلى عدم الحسم؛ Hinweis لا يساوي Nachweis.'),
+ AcademyTask(SkillKind.listening,'Die Autorin stellt die Relevanz der Daten nicht grundsätzlich infrage. Sie bemängelt vielmehr, dass der gewählte Zeitraum konjunkturelle Schwankungen nicht ausreichend erfasst. Ihre Kritik richtet sich damit primär gegen die Reichweite der Schlussfolgerung.','إلى ماذا يتجه النقد تحديدًا؟',['نطاق الاستنتاج بسبب الفترة الزمنية المحدودة.','أمانة المؤلفة في نقل البيانات.','وجود البيانات من الأساس.'],'نطاق الاستنتاج بسبب الفترة الزمنية المحدودة.','vielmehr يصحح تفسيرًا سابقًا؛ Reichweite der Schlussfolgerung تعني مدى صلاحية الاستنتاج.'),
+ AcademyTask(SkillKind.writing,'','أعد الصياغة بصيغة lässt sich: Man kann daraus keinen eindeutigen Schluss ziehen.',[],'Daraus lässt sich kein eindeutiger Schluss ziehen.','lassen sich + مصدر تؤدي معنى الإمكان بصيغة شبه مبنية للمجهول؛ Schluss فاعل نحوي.',alternatives:['Ein eindeutiger Schluss lässt sich daraus nicht ziehen.','Es lässt sich daraus kein eindeutiger Schluss ziehen.']),
+ AcademyTask(SkillKind.reading,'Die Ergebnisse sind insofern aussagekräftig, als sie die Entwicklung innerhalb der untersuchten Stichprobe dokumentieren. Eine Verallgemeinerung auf andere Gruppen wäre hingegen verfrüht.','ما الذي تسمح به النتائج؟',['وصف التطور داخل العينة، دون تعميمه تلقائيًا.','إثبات النتيجة لكل المجموعات.','استبعاد إمكانية تطبيقها مستقبلًا على أي مجموعة.'],'وصف التطور داخل العينة، دون تعميمه تلقائيًا.','insofern … als تحدد نطاق الصلاحية؛ hingegen تقابل هذا النطاق بتعميم سابق لأوانه.'),
+ ]),
+ AcademyUnit('c2-interpretation','الدلالة الضمنية والأسلوب','حلّل التلميح والسخرية الدقيقة وحدود الادعاء، واختر صياغة رسمية مكافئة.',[
+ ('nicht von der Hand zu weisen','تعبير اصطلاحي: لا يمكن رفضه أو تجاهله بسهولة، وليس إقرارًا نهائيًا.'),
+ ('sich in etwas erschöpfen','ينحصر في شيء دون أن يتعداه؛ قد يحمل نقدًا ضمنيًا.'),
+ ('wohl kaum','تخفيف لغوي ظاهري يحمل غالبًا تشكيكًا قويًا بحسب السياق.'),
+ ],[
+ AcademyTask(SkillKind.reading,'Die Reform verspricht, den bürokratischen Aufwand zu halbieren. Bemerkenswert ist dabei, dass die einzige bislang beschlossene Maßnahme in der Einrichtung einer neuen Berichtsstelle besteht. Man wird der Verwaltung wohl kaum vorwerfen können, es fehle ihr an Einfallsreichtum bei der Schaffung zusätzlicher Verfahren.','ما الوظيفة الأسلوبية للجملة الأخيرة؟',['سخرية من زيادة الإجراءات تحت شعار تقليلها.','مدح حرفي لكفاءة الإجراءات الجديدة.','إقرار بأن الإصلاح حقق هدفه بالفعل.'],'سخرية من زيادة الإجراءات تحت شعار تقليلها.','المفارقة بين الوعد والإجراء الفعلي تجعل المديح الظاهري نقدًا ساخرًا؛ wohl kaum تقوي التلميح.'),
+ AcademyTask(SkillKind.listening,'Der Einwand, eine vollständige Umstellung sei mit erheblichen Risiken verbunden, ist nicht von der Hand zu weisen. Daraus folgt indes keineswegs, dass auch begrenzte und überprüfbare Änderungen unterbleiben müssten.','ما الذي يميز موقف المتحدث؟',['يعترف بمخاطر التحول الكامل دون استبعاد تغييرات محدودة.','يعد المخاطر وهمية ويريد تحولًا كاملًا فورًا.','يستنتج أن كل تغيير يجب منعه.'],'يعترف بمخاطر التحول الكامل دون استبعاد تغييرات محدودة.','indes للاستدراك، keineswegs نفي قوي، وunterbleiben يعني ألا يتم الأمر.'),
+ AcademyTask(SkillKind.writing,'','أعد صياغة العبارة باستخدام التعبير sich in … erschöpfen: Die Diskussion beschränkt sich auf bloße Absichtserklärungen.',[],'Die Diskussion erschöpft sich in bloßen Absichtserklärungen.','sich erschöpfen in + Dativ يشير إلى محدودية النقاش؛ bloßen صفة جمع في Dativ.'),
+ AcademyTask(SkillKind.reading,'Das Gutachten legt nahe, die Regelung könnte in Einzelfällen unverhältnismäßige Folgen zeitigen. Es enthält jedoch weder eine abschließende Bewertung noch eine Aussage darüber, in welchem Umfang solche Folgen tatsächlich eingetreten sind.','أي تلخيص يحافظ على حدود النص؟',['التقرير يشير إلى احتمال آثار غير متناسبة دون حسم تقييمها أو مدى تحققها.','التقرير يثبت وقوع آثار غير متناسبة على نطاق واسع.','التقرير ينفي وجود أي أثر سلبي.'],'التقرير يشير إلى احتمال آثار غير متناسبة دون حسم تقييمها أو مدى تحققها.','legt nahe وkönnte تدلان على الاحتمال؛ weder … noch تنفي وجود تقييم نهائي وقياس لمدى الوقوع.'),
  ]),
 ];
 const academyExam=AcademyUnit('a1-mini-exam','اختبار A1 التدريبي','ست مهام مستقلة في القراءة والاستماع والكتابة. لا تُعرض الإجابات حتى التسليم.',[],[
@@ -83,23 +135,35 @@ class AcademyCover extends CustomPainter{
  }
  @override bool shouldRepaint(covariant AcademyCover old)=>old.index!=index;
 }
-class AcademyPanel extends StatelessWidget{
+class AcademyPanel extends StatefulWidget{
  const AcademyPanel({super.key,required this.store});final Progress store;
+ @override State<AcademyPanel> createState()=>_AcademyPanelState();
+}
+class _AcademyPanelState extends State<AcademyPanel>{
+ String level='A1';
+ Progress get store=>widget.store;
  void open(BuildContext context,AcademyUnit unit)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyBrief(unit:unit,store:store)));
- @override Widget build(BuildContext context)=>Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-  over('DEUTSCH / ACADEMY'),gap(10),title('مسارك في الألمانية',size:31),small('دروس مترابطة، لا أسئلة عشوائية.'),gap(20),
-  Row(children:[title('A1',size:32),const SizedBox(width:14),Expanded(child:small('البداية · ${academyUnits.where((u)=>(store.academyBest(u.id)??-1)>=4).length} من ${academyUnits.length} وحدات أولية متقنة'))]),
-  gap(12),
-  for(int i=0;i<academyUnits.length;i++)...[
-   ListTile(contentPadding:EdgeInsets.zero,leading:CircleAvatar(backgroundColor:surface,foregroundColor:accent,child:Text('0${i+1}')),title:title(academyUnits[i].name,size:18),subtitle:small(academyUnits[i].goal),trailing:const Icon(Icons.chevron_left,color:accent),onTap:()=>open(context,academyUnits[i])),const Divider(color:surface),
+ @override Widget build(BuildContext context){
+ final units=academyUnits.where((u)=>u.level==level).toList();
+ final mastered=units.where((u)=>(store.academyBest(u.id)??-1)>=(u.tasks.length*.8).ceil()).length;
+ final targets={'A1':'التعارف والحياة الأساسية','A2':'التعامل مع المعاملات اليومية','B1':'الاستقلال في الحياة والدراسة','B2':'الحجج والعمل والنقاش','C1':'اللغة الأكاديمية والمهنية','C2':'الدقة والأسلوب والمعاني الضمنية'};
+ return Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+  over('DEUTSCH / ACADEMY'),gap(10),title('مسارك في الألمانية',size:31),small('اختر مستواك. يمكنك العودة لأي مستوى دون فقدان تقدمك.'),gap(16),
+  Wrap(spacing:8,runSpacing:6,children:[for(final v in academyLevels)ChoiceChip(key:ValueKey('level-$v'),label:Text(v),selected:level==v,onSelected:(_)=>setState(()=>level=v))]),
+  gap(20),
+  Row(children:[title(level,size:32),const SizedBox(width:14),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(targets[level]!,style:const TextStyle(fontWeight:FontWeight.w700)),small('$mastered من ${units.length} وحدات متقنة')]))]),
+  gap(12),LinearProgressIndicator(value:units.isEmpty?0:mastered/units.length,color:accent,backgroundColor:surface),gap(14),
+  for(int i=0;i<units.length;i++)...[
+   ListTile(key:ValueKey('unit-${units[i].id}'),contentPadding:EdgeInsets.zero,leading:CircleAvatar(backgroundColor:surface,foregroundColor:accent,child:Text('0${i+1}')),title:title(units[i].name,size:18),subtitle:small(units[i].goal),trailing:const Icon(Icons.chevron_left,color:accent),onTap:()=>open(context,units[i])),const Divider(color:surface),
   ],
-  gap(24),block(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[over('ASSESSMENT'),gap(9),title('غرفة الامتحان',size:23),small('6 مهام · 6 دقائق · لا تصحيح قبل التسليم'),gap(16),FilledButton(onPressed:()=>open(context,academyExam),child:const Text('افتح الاختبار'))])),
-  gap(18),small('المتاح الآن وحدتان A1 واختبار قصير. محاكاة A2 وB1 في المواقف. B2–C2، التقييم الشفهي والصفوف المباشرة غير مكتملة.'),
+  if(level=='A1')...[gap(24),block(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[over('ASSESSMENT'),gap(9),title('غرفة الامتحان',size:23),small('6 مهام · 6 دقائق · لا تصحيح قبل التسليم'),gap(16),FilledButton(onPressed:()=>open(context,academyExam),child:const Text('افتح الاختبار'))]))],
+  gap(18),small('المستويات الستة متاحة بوحدات تأسيسية أصلية، وليست مناهج مكتملة. الامتحان المتاح حاليًا A1 فقط. التقييم الشفهي والصفوف المباشرة غير مكتملة.'),
  ]);
+ }
 }
 class AcademyBrief extends StatelessWidget{
  const AcademyBrief({super.key,required this.unit,required this.store});final AcademyUnit unit;final Progress store;
- @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('الأكاديمية / A1')),body:ListView(padding:const EdgeInsets.all(22),children:[
+ @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:Text('الأكاديمية / ${unit.level}')),body:ListView(padding:const EdgeInsets.all(22),children:[
   over(unit.exam?'EXAM ROOM':'STUDY SESSION'),gap(12),title(unit.name,size:30),gap(10),Text(unit.goal),gap(22),
   if(unit.exam)...[block(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[title('تعليمات الاختبار',size:19),gap(),const Text('يمكن الرجوع إلى الأسئلة وتعديل إجاباتك. ينتهي الاختبار تلقائيًا عند انتهاء الوقت. لكل سؤال نقطة واحدة؛ الإجابات الكتابية تُقارن بصيغ محددة. هذا ليس امتحانًا رسميًا ولا يشمل المحادثة الشفهية.' )]))]
   else for(final n in unit.notes)...[de(n.$1,size:20),gap(8),Text(n.$2),gap(),const Divider(color:surface),gap()],
@@ -123,7 +187,7 @@ class _AcademyRunState extends State<AcademyRun> with WidgetsBindingObserver{
  Future<void> finish()async{if(saving||done)return;clock?.cancel();stop();setState((){saving=true;error=null;});try{await widget.store.saveAcademy(widget.unit.id,score,answers.length);if(mounted)setState(()=>done=true);}catch(_){if(mounted)setState(()=>error='تعذر الحفظ. حاول مجددًا.');}finally{if(mounted)setState(()=>saving=false);}}
  @override void dispose(){WidgetsBinding.instance.removeObserver(this);clock?.cancel();input.dispose();stop();super.dispose();}
  @override Widget build(BuildContext context){
-  if(done)return Scaffold(appBar:AppBar(title:const Text('تقرير المهارات')),body:ListView(padding:const EdgeInsets.all(22),children:[over('RESULT / A1'),gap(),title('$score / ${answers.length}',size:42),small(expired?'انتهى الوقت · تم التسليم':'تم حفظ النتيجة'),gap(),
+  if(done)return Scaffold(appBar:AppBar(title:const Text('تقرير المهارات')),body:ListView(padding:const EdgeInsets.all(22),children:[over('RESULT / ${widget.unit.level}'),gap(),title('$score / ${answers.length}',size:42),small(expired?'انتهى الوقت · تم التسليم':'تم حفظ النتيجة'),gap(),
    for(final kind in SkillKind.values)...[Text('${widget.unit.tasks.firstWhere((t)=>t.kind==kind).label}: ${List.generate(answers.length,(i)=>i).where((i)=>widget.unit.tasks[i].kind==kind&&widget.unit.tasks[i].matches(answers[i])).length} / ${widget.unit.tasks.where((t)=>t.kind==kind).length}'),gap(8)],
    const Divider(color:surface),for(int i=0;i<answers.length;i++)ExpansionTile(initiallyExpanded:!widget.unit.tasks[i].matches(answers[i]),title:Text(widget.unit.tasks[i].question),subtitle:small(widget.unit.tasks[i].matches(answers[i])?'صحيح':'للمراجعة'),children:[if(widget.unit.tasks[i].source.isNotEmpty)de(widget.unit.tasks[i].source,size:16),small('ردك: ${answers[i].isEmpty?'غير مجاب':answers[i]}'),de(widget.unit.tasks[i].answer,size:17),Text(widget.unit.tasks[i].explanation),gap()]),
   ]),bottomNavigationBar:SafeArea(child:Padding(padding:const EdgeInsets.all(18),child:FilledButton(onPressed:()=>Navigator.pop(context),child:const Text('العودة للأكاديمية')))));

@@ -42,7 +42,7 @@ class _HomeState extends State<Home>{
  @override Widget build(BuildContext context)=>ListenableBuilder(listenable:widget.store,builder:(context,_) {
   final store=widget.store;final next=cases.firstWhere((c)=>(store.best[c.id]??0)<c.steps.length,orElse:()=>cases.first);
   return Scaffold(extendBody:true,body:DecoratedBox(decoration:const BoxDecoration(gradient:RadialGradient(center:Alignment.topLeft,radius:1.5,colors:[Color(0xff294b50),bg])),child:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:620),child:ListView(padding:const EdgeInsets.fromLTRB(22,18,22,100),children:[
-   Row(children:[over('KHUTWA / DE'),const Spacer(),small('A2–B1')]),gap(24),
+   Row(children:[over('KHUTWA / DE'),const Spacer(),small('A1–C2')]),gap(24),
    if(tab==0)...[
     title('الألمانية في الحياة.',size:32),small('تدرّب على محادثة ستحتاجها فعلًا، خطوة بخطوة.'),gap(22),
     block(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
