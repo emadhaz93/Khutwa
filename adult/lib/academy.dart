@@ -175,14 +175,15 @@ class _AcademyPanelState extends State<AcademyPanel>{
  @override Widget build(BuildContext context){
  final units=academyUnits.where((u)=>u.level==level).toList();
  final exam=academyExams.firstWhere((e)=>e.level==level);
- final mastered=units.where((u)=>(store.academyBest(u.id)??-1)>=(u.tasks.length*.8).ceil()).length;
+ final allLevel=originalCourseUnits.where((u)=>u.level==level).toList();
+ final mastered=allLevel.where((u)=>(store.academyBest(u.id)??-1)>=(u.tasks.length*.8).ceil()).length;
  final targets={'A1':'التعارف والحياة الأساسية','A2':'التعامل مع المعاملات اليومية','B1':'الاستقلال في الحياة والدراسة','B2':'الحجج والعمل والنقاش','C1':'اللغة الأكاديمية والمهنية','C2':'الدقة والأسلوب والمعاني الضمنية'};
  return Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
   over('DEUTSCH / ACADEMY'),gap(10),title('مسارك في الألمانية',size:31),small('اختر مستواك. يمكنك العودة لأي مستوى دون فقدان تقدمك.'),gap(16),
   Wrap(spacing:8,runSpacing:6,children:[for(final v in academyLevels)ChoiceChip(key:ValueKey('level-$v'),label:Text(v),selected:level==v,onSelected:(_)=>changeLevel(v))]),
   gap(20),
-  Row(children:[title(level,size:32),const SizedBox(width:14),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(targets[level]!,style:const TextStyle(fontWeight:FontWeight.w700)),small('$mastered من ${units.length} وحدات متقنة')]))]),
-  gap(12),LinearProgressIndicator(value:units.isEmpty?0:mastered/units.length,color:accent,backgroundColor:surface),gap(14),
+  Row(children:[title(level,size:32),const SizedBox(width:14),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(targets[level]!,style:const TextStyle(fontWeight:FontWeight.w700)),small('$mastered من ${allLevel.length} وحدات متقنة')]))]),
+  gap(12),LinearProgressIndicator(value:allLevel.isEmpty?0:mastered/allLevel.length,color:accent,backgroundColor:surface),gap(14),
   for(final chapter in khutwaChapters.where((c)=>c.level==level))...[ChapterEntry(chapter:chapter,store:store),gap(14)],
   for(int i=0;i<units.length;i++)...[
    ListTile(key:ValueKey('unit-${units[i].id}'),contentPadding:EdgeInsets.zero,leading:CircleAvatar(backgroundColor:surface,foregroundColor:accent,child:Text('0${i+1}')),title:title(units[i].name,size:18),subtitle:small(units[i].goal),trailing:const Icon(Icons.chevron_left,color:accent),onTap:()=>open(context,units[i])),const Divider(color:surface),

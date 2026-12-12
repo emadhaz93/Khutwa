@@ -110,7 +110,19 @@ void main(){
   expect(suggestedUnit(p,'A1').id,c.lessons.first.id);
   for(final u in [...c.lessons,c.transfer]){expect(u.tasks.map((q)=>q.kind).toSet().length,3);for(final q in u.tasks){expect(q.matches(q.answer),isTrue);if(q.options.isNotEmpty)expect(q.options.where(q.matches).length,1);}}
   for(final u in c.lessons){await p.saveAcademy(u.id,u.tasks.length,u.tasks.length);}
-  expect(suggestedUnit(p,'A1').id,c.transfer.id);expect(originalCourseUnits.map((u)=>u.id).toSet().length,originalCourseUnits.length);
+  expect(suggestedUnit(p,'A1').id,c.transfer.id);await p.saveAcademy(c.transfer.id,c.transfer.tasks.length,c.transfer.tasks.length);expect(suggestedUnit(p,'A1').id,khutwaChapter02.lessons.first.id);expect(originalCourseUnits.map((u)=>u.id).toSet().length,originalCourseUnits.length);
+ });
+ test('second original chapter contains independent lessons, tasks and transfer',(){
+  final c=khutwaChapter02;expect(c.lessons.length,5);expect(c.phrases.length,4);expect(c.transfer.tasks.length,6);
+  expect(khutwaChapters.map((x)=>x.id).toSet().length,khutwaChapters.length);
+  for(final u in [...c.lessons,c.transfer]){expect(u.level,'A1');expect(u.tasks.map((q)=>q.kind).toSet().length,3);for(final q in u.tasks){expect(q.matches(q.answer),isTrue);expect(q.matches(''),isFalse);if(q.options.isNotEmpty)expect(q.options.where(q.matches).length,1);}}
+  final ids=[...originalCourseUnits,...originalCourseExams].map((u)=>u.id).toList();expect(ids.toSet().length,ids.length);
+ });
+ testWidgets('second chapter shows its own number and opens its transfer',(t)async{
+  t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
+  final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey(),c=khutwaChapter02;
+  await t.pumpWidget(RepaintBoundary(key:key,child:MaterialApp(theme:ThemeData.dark(),home:ChapterPage(chapter:c,store:p))));await t.pumpAndSettle();expect(find.text('CHAPTER 02 / A1'),findsOneWidget);await capture(t,key,'23-second-chapter');
+  final first=find.byKey(const ValueKey('chapter-lesson-0'));await t.ensureVisible(first);await t.pumpAndSettle();await t.tap(first);await t.pumpAndSettle();expect(t.widget<AcademyBrief>(find.byType(AcademyBrief)).unit.id,c.lessons.first.id);await capture(t,key,'24-time-lesson');
  });
  testWidgets('original chapter opens authored lesson and independent transfer',(t)async{
   t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);

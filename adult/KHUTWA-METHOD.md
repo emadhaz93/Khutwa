@@ -12,4 +12,4 @@ Every chapter: observable real-world outcome → connected scene → explicit la
 | C1 | Academic reading; source limitations; complex professional communication; structured reports; register and precision; independent research discussion |
 | C2 | Nuance and irony; idiomatic register; rhetoric and implication; competing evidence; reformulation and mediation; extended synthesis |
 ## Implemented
-A1 chapter 01: 5 lessons, 25 guided tasks, 4 speaking phrases, 6 independent transfer tasks. Remaining map entries are planned only. Seven earlier original standalone units remain available. Six earlier level mini-exams are not comprehensive proficiency exams. Educational and rights review pending.
+A1 chapters 01 and 02: 10 lessons, 50 guided tasks, 8 speaking phrases, 12 independent transfer tasks. Chapter 02 covers time, days, daily routines, appointments and rescheduling. Remaining map entries are planned only. Seven earlier original standalone units remain available. Six earlier level mini-exams are not comprehensive proficiency exams. Educational and rights review pending.

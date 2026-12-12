@@ -5,6 +5,8 @@ part of 'main.dart';
 class KhutwaChapter{
  const KhutwaChapter(this.id,this.level,this.name,this.outcome,this.lessons,this.transfer,this.phrases);
  final String id,level,name,outcome;
+ String get number=>id.split('-').last;
+ bool complete(Progress p)=>mastered(p)==lessons.length&&(p.academyBest(transfer.id)??-1)>=(transfer.tasks.length*.8).ceil();
  final List<AcademyUnit> lessons;final AcademyUnit transfer;final List<VoicePhrase> phrases;
  int mastered(Progress p)=>lessons.where((u)=>(p.academyBest(u.id)??-1)>=(u.tasks.length*.8).ceil()).length;
  AcademyUnit next(Progress p)=>lessons.firstWhere((u)=>(p.academyBest(u.id)??-1)<(u.tasks.length*.8).ceil(),orElse:()=>transfer);
@@ -88,7 +90,88 @@ const khutwaChapter01=KhutwaChapter('de-a1-01','A1','أول يوم في مدين
  VoicePhrase('Ich komme aus Tunesien und wohne in Mainz.','أنا من تونس وأسكن في ماينتس.','أبرز البلد والمدينة في الجملة.'),
  VoicePhrase('Wo ist Raum drei?','أين القاعة رقم ثلاثة؟','مد صوت au في Raum، وانتبه إلى ei في drei.'),
 ]);
-const khutwaChapters=[khutwaChapter01];
+
+const khutwaChapter02=KhutwaChapter('de-a1-02','A1','يومي على الموعد','تقرأ جدولًا يوميًا، تسأل عن الساعة، تتفق على موعد وتطلب تغييره بأدب.',[
+ AcademyUnit('a1-kh02-01','ساعة على الرصيف','تمييز أوقات الساعة الكاملة والنصف والربع.',[
+  ('المشهد','خرجت مريم من المركز بعد الدرس. تنظر إلى لوحة المحطة وتريد معرفة متى تأتي الحافلة التالية.'),
+  ('Wie spät ist es? / Wie viel Uhr ist es?','كم الساعة؟ يمكنك استخدام أي من السؤالين.'),
+  ('Es ist acht Uhr. / Es ist halb neun.','الساعة الثامنة / الثامنة والنصف. halb neun تعني نصف الطريق إلى التاسعة (8:30)، وليس 9:30.'),
+  ('Viertel nach acht / Viertel vor neun','الثامنة والربع / التاسعة إلا ربعًا. توجد صيغ محلية أخرى؛ نتعلم هنا صيغًا مفهومة على نطاق واسع.'),
+  ('Um 14 Uhr / um vierzehn Uhr','في الساعة الثانية ظهرًا. عند ذكر موعد محدد استخدم um. لا نضع um بعد Es ist عند السؤال عن الوقت الحالي.'),
+ ],[
+  AcademyTask(SkillKind.reading,'Bus 12 · Abfahrt 08:30','أي صيغة تناسب وقت المغادرة؟',['halb neun','halb acht','Viertel nach neun'],'halb neun','halb neun تعني 08:30 في هذا السياق.'),
+  AcademyTask(SkillKind.listening,'Es ist Viertel vor zehn.','كم الساعة؟',['09:45','10:15','10:45'],'09:45','Viertel vor zehn تعني عشر ساعات إلا ربعًا.'),
+  AcademyTask(SkillKind.writing,'','اسأل: كم الساعة؟ باستخدام Wie spät.',[],'Wie spät ist es?','أداة السؤال أولًا، يليها الفعل ist.'),
+  AcademyTask(SkillKind.reading,'Abfahrt: 14:15','أي وقت يقابل النص؟',['Viertel nach zwei','Viertel vor zwei','halb zwei'],'Viertel nach zwei','في سياق بعد الظهر، 14:15 تعني الثانية والربع.'),
+  AcademyTask(SkillKind.writing,'','اكتب: الساعة الثامنة والنصف. استعمل halb.',[],'Es ist halb neun.','نذكر الساعة التالية بعد halb.'),
+ ]),
+ AcademyUnit('a1-kh02-02','أسبوع على الورق','فهم أيام الأسبوع واستعمال am مع اليوم.',[
+  ('المشهد','ترى مريم جدول المركز على الجدار. فادي يريد معرفة يوم الدرس القادم ويوم عطلة المركز.'),
+  ('Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag','الاثنين إلى الأحد. تُكتب أسماء الأيام بحرف كبير. Sonnabend اسم آخر للسبت في بعض المناطق.'),
+  ('am Montag / am Freitag','am مع يوم الأسبوع؛ um مع الساعة. مثال: am Montag um zehn Uhr.'),
+  ('heute / morgen / übermorgen','اليوم / غدًا / بعد غد. morgen بحرف صغير عندما تعني غدًا، بينما Morgen اسم بمعنى صباح.'),
+  ('Der Kurs ist am Dienstag.','الحصة يوم الثلاثاء. عند بدء الجملة باليوم نقول: Am Dienstag ist der Kurs. الفعل المصرف في الموقع الثاني.'),
+ ],[
+  AcademyTask(SkillKind.reading,'Montag: Kurs\nMittwoch: Gespräch\nFreitag: geschlossen','متى يغلق المركز بحسب الجدول؟',['Freitag','Montag','Mittwoch'],'Freitag','geschlossen تعني مغلق.'),
+  AcademyTask(SkillKind.listening,'Der nächste Kurs ist am Donnerstag.','متى الدرس القادم؟',['الخميس','الثلاثاء','الأحد'],'الخميس','Donnerstag = الخميس.'),
+  AcademyTask(SkillKind.writing,'','اكتب: يوم الاثنين، باستعمال am.',[],'am Montag','am + اسم اليوم بحرف كبير.'),
+  AcademyTask(SkillKind.reading,'Heute ist Dienstag. Morgen ist der Kurs.','متى الحصة؟',['Mittwoch','Donnerstag','Montag'],'Mittwoch','غدًا بعد الثلاثاء هو الأربعاء.'),
+  AcademyTask(SkillKind.writing,'','اكتب: الحصة يوم الجمعة.',[],'Der Kurs ist am Freitag.','يمكن تقديم عبارة الزمن مع بقاء الفعل ثانيًا.',alternatives:['Am Freitag ist der Kurs.']),
+ ]),
+ AcademyUnit('a1-kh02-03','من الصباح إلى المساء','وصف الروتين اليومي وتطبيق الأفعال القابلة للانفصال.',[
+  ('المشهد','يسأل فادي مريم عن برنامجها اليومي قبل اقتراح وقت للدراسة معًا.'),
+  ('Ich stehe um sieben Uhr auf.','aufstehen = يستيقظ أو ينهض. في الجملة الخبرية: stehe في الموقع الثاني، وauf في النهاية.'),
+  ('Ich frühstücke um acht Uhr.','frühstücken = يتناول الفطور؛ فعل غير منفصل.'),
+  ('Ich kaufe am Abend ein.','einkaufen = يتسوق؛ ein تنفصل إلى نهاية الجملة.'),
+  ('Am Abend lerne ich Deutsch.','يمكن البدء بالزمن، لكن الفعل المصرف يبقى في الموقع الثاني قبل الفاعل.'),
+ ],[
+  AcademyTask(SkillKind.reading,'07:00 aufstehen\n08:00 frühstücken\n19:00 einkaufen','ما النشاط في المساء؟',['einkaufen','aufstehen','frühstücken'],'einkaufen','الساعة 19:00 وقت المساء.'),
+  AcademyTask(SkillKind.listening,'Ich stehe um sechs Uhr auf und frühstücke um sieben Uhr.','متى يتناول المتحدث الفطور؟',['7:00','6:00','8:00'],'7:00','frühstücke um sieben Uhr.'),
+  AcademyTask(SkillKind.writing,'','اكتب: أستيقظ في الساعة السابعة. استخدم aufstehen.',[],'Ich stehe um sieben Uhr auf.','auf في النهاية؛ stehe في الموقع الثاني.',alternatives:['Um sieben Uhr stehe ich auf.','Ich stehe um 7 Uhr auf.']),
+  AcademyTask(SkillKind.reading,'Am Abend ___ ich Deutsch.','أي تصريف وترتيب صحيح؟',['lerne','lernen','lernst'],'lerne','الفاعل ich والفعل lerne في الموقع الثاني.'),
+  AcademyTask(SkillKind.writing,'','اكتب: أتسوق في المساء. استخدم einkaufen.',[],'Ich kaufe am Abend ein.','ein جزء منفصل من einkaufen.',alternatives:['Am Abend kaufe ich ein.']),
+ ]),
+ AcademyUnit('a1-kh02-04','هل لديك وقت؟','اقتراح موعد والقبول والرفض البسيط.',[
+  ('المشهد','تريد مريم وفادي مراجعة الدرس معًا في المكتبة. يقترحان وقتًا يناسبهما.'),
+  ('Hast du am Mittwoch Zeit?','هل لديك وقت الأربعاء؟ في سؤال نعم/لا يأتي الفعل أولًا: hast du.'),
+  ('Wir treffen uns um vier Uhr.','نلتقي الساعة الرابعة. مع wir يأتي uns في تعبير sich treffen.'),
+  ('Ja, das passt. / Leider habe ich keine Zeit.','نعم، يناسبني / للأسف ليس لدي وقت. keine تنفي الاسم Zeit هنا.'),
+  ('Geht es auch am Donnerstag?','هل يناسب أيضًا الخميس؟ سؤال بسيط لاقتراح بديل.'),
+ ],[
+  AcademyTask(SkillKind.reading,'Fadi: Hast du am Mittwoch Zeit?\nMariam: Leider habe ich keine Zeit.','ما موقف مريم؟',['لا تستطيع الأربعاء.','توافق على الأربعاء.','تسأل عن اسم فادي.'],'لا تستطيع الأربعاء.','keine Zeit تدل على عدم التفرغ.'),
+  AcademyTask(SkillKind.listening,'Wir treffen uns am Donnerstag um vier Uhr.','متى اللقاء؟',['الخميس الساعة الرابعة.','الأربعاء الساعة الرابعة.','الخميس الساعة الخامسة.'],'الخميس الساعة الرابعة.','am Donnerstag يوم الخميس وum vier Uhr الساعة الرابعة.'),
+  AcademyTask(SkillKind.writing,'','اسأل زميلًا: هل لديك وقت الأربعاء؟ استخدم du.',[],'Hast du am Mittwoch Zeit?','في السؤال دون أداة استفهام يبدأ الفعل.'),
+  AcademyTask(SkillKind.reading,'Kommst du um fünf Uhr?','أي رد يعني أن الموعد مناسب؟',['Ja, das passt.','Leider nicht.','Ich komme aus Mainz.'],'Ja, das passt.','das passt تعني أن الموعد يناسبك.'),
+  AcademyTask(SkillKind.writing,'','اكتب: للأسف ليس لدي وقت.',[],'Leider habe ich keine Zeit.','بعد Leider يأتي habe ثم ich.',alternatives:['Ich habe leider keine Zeit.']),
+ ]),
+ AcademyUnit('a1-kh02-05','رسالة تغيّر الموعد','كتابة رسالة قصيرة مع الاعتذار ووقت بديل.',[
+  ('المشهد','تأخرت حافلة مريم. ترسل لفادي رسالة بدل أن تتركه ينتظر دون إخبار.'),
+  ('Ich komme später.','سآتي متأخرًا. يمكن استخدام المضارع للحدث القادم عندما يكون السياق واضحًا.'),
+  ('Entschuldige bitte! / Entschuldigen Sie bitte!','اعذرني من فضلك: du غير رسمي وSie رسمي.'),
+  ('Kannst du um fünf Uhr?','هل تستطيع الساعة الخامسة؟ können هنا في سؤال قصير عن التفرغ.'),
+  ('Hallo Fadi, … Liebe Grüße, Mariam','رسالة ودية: تحية، معلومة واضحة، سؤال أو اقتراح، ثم وداع. لا تحتاج إلى فقرات طويلة.'),
+ ],[
+  AcademyTask(SkillKind.reading,'Hallo Fadi, ich komme später. Geht es um fünf Uhr? Liebe Grüße, Mariam','ما الوقت البديل المقترح؟',['5 Uhr','4 Uhr','6 Uhr'],'5 Uhr','Geht es um fünf Uhr? سؤال عن مناسبة الساعة الخامسة.'),
+  AcademyTask(SkillKind.listening,'Hallo Mariam. Kein Problem! Bis fünf Uhr.','هل فادي وافق على التغيير؟',['نعم.','لا.','لم يقترح أي رد.'],'نعم.','Kein Problem! لا مشكلة؛ Bis fünf Uhr تعني أراك عند الخامسة في هذا السياق.'),
+  AcademyTask(SkillKind.writing,'','اكتب: سآتي متأخرًا.',[],'Ich komme später.','später = لاحقًا أو متأخرًا بالنسبة للموعد.'),
+  AcademyTask(SkillKind.reading,'Entschuldige bitte!','لمن تناسب هذه الصيغة؟',['زميل تخاطبه بـ du.','مجموعة تخاطبها رسميًا بـ Sie.','مدير تخاطبه رسميًا بـ Sie.'],'زميل تخاطبه بـ du.','Entschuldige فعل أمر للمفرد غير الرسمي.'),
+  AcademyTask(SkillKind.writing,'','اقترح على زميل الساعة السادسة باستعمال Geht es.',[],'Geht es um sechs Uhr?','الفعل Geht أولًا في سؤال نعم/لا.',alternatives:['Geht es auch um sechs Uhr?','Geht es um 6 Uhr?']),
+ ]),
+],AcademyUnit('a1-kh02-transfer','مهمة الفصل: موعد في المكتبة','رتّب موعدًا في سياق جديد؛ اقرأ الجدول واستمع واكتب دون تصحيح قبل التسليم.',[],[
+ AcademyTask(SkillKind.reading,'Stadtbibliothek\nDienstag: 10–18 Uhr\nMittwoch: geschlossen\nDonnerstag: 12–20 Uhr','متى المكتبة مغلقة؟',['Mittwoch','Dienstag','Donnerstag'],'Mittwoch','geschlossen مذكورة للأربعاء.'),
+ AcademyTask(SkillKind.reading,'Treffen: 16:30 Uhr','ما الصيغة الموافقة؟',['halb fünf','halb vier','Viertel nach fünf'],'halb fünf','16:30 هي الرابعة والنصف بعد الظهر.'),
+ AcademyTask(SkillKind.listening,'Ich stehe um acht Uhr auf. Um neun Uhr frühstücke ich.','متى ينهض المتحدث؟',['8:00','9:00','7:00'],'8:00','stehe um acht Uhr auf.'),
+ AcademyTask(SkillKind.listening,'Am Dienstag habe ich keine Zeit. Geht es am Donnerstag um drei Uhr?','ما الموعد البديل؟',['الخميس الساعة الثالثة.','الثلاثاء الساعة الثالثة.','الخميس الساعة الرابعة.'],'الخميس الساعة الثالثة.','Donnerstag um drei Uhr هو اقتراح بديل.'),
+ AcademyTask(SkillKind.writing,'','اسأل زميلًا: هل لديك وقت يوم السبت؟ باستخدام du.',[],'Hast du am Samstag Zeit?','Hast du سؤال نعم/لا، وam Samstag تعني السبت.'),
+ AcademyTask(SkillKind.writing,'','اكتب: أتسوق الساعة السادسة. استخدم einkaufen.',[],'Ich kaufe um sechs Uhr ein.','kaufe تصريف مع ich وein في النهاية.',alternatives:['Um sechs Uhr kaufe ich ein.','Ich kaufe um 6 Uhr ein.']),
+],seconds:480),[
+ VoicePhrase('Wie spät ist es? Es ist halb neun.','كم الساعة؟ إنها الثامنة والنصف.','ارفع النبرة في السؤال وانتبه إلى halb neun.'),
+ VoicePhrase('Am Mittwoch stehe ich um sieben Uhr auf.','الأربعاء أنهض الساعة السابعة.','لاحظ الفصل بين stehe وauf.'),
+ VoicePhrase('Hast du am Donnerstag Zeit?','هل لديك وقت الخميس؟','قسّم السؤال بعد du دون توقف طويل.'),
+ VoicePhrase('Entschuldige bitte. Geht es um sechs Uhr?','اعذرني. هل يناسب الساعة السادسة؟','انطق الاعتذار بنبرة هادئة ثم ارفع نبرة السؤال.'),
+]);
+
+const khutwaChapters=[khutwaChapter01,khutwaChapter02];
 List<AcademyUnit> get originalCourseUnits=>[...academyUnits,...khutwaChapters.expand((c)=>c.lessons)];
 List<AcademyUnit> get originalCourseExams=>[...academyExams,...khutwaChapters.map((c)=>c.transfer)];
 AcademyUnit suggestedUnit(Progress store,String level){
@@ -99,8 +182,8 @@ AcademyUnit suggestedUnit(Progress store,String level){
 }
 class ChapterEntry extends StatelessWidget{
  const ChapterEntry({super.key,required this.chapter,required this.store});final KhutwaChapter chapter;final Progress store;
- @override Widget build(BuildContext context)=>Material(color:surface,borderRadius:BorderRadius.circular(24),child:InkWell(key:const ValueKey('original-chapter'),borderRadius:BorderRadius.circular(24),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>ChapterPage(chapter:chapter,store:store))),child:Padding(padding:const EdgeInsets.all(17),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-  over('KHUTWA METHOD / 01'),gap(8),title(chapter.name,size:21),gap(6),small(chapter.outcome),gap(12),LinearProgressIndicator(value:chapter.mastered(store)/chapter.lessons.length),gap(6),small('${chapter.mastered(store)} من ${chapter.lessons.length} دروس متقنة · افتح الفصل'), 
+ @override Widget build(BuildContext context)=>Material(color:surface,borderRadius:BorderRadius.circular(24),child:InkWell(key:ValueKey('original-chapter-${chapter.id}'),borderRadius:BorderRadius.circular(24),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>ChapterPage(chapter:chapter,store:store))),child:Padding(padding:const EdgeInsets.all(17),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+  over('KHUTWA METHOD / ${chapter.number}'),gap(8),title(chapter.name,size:21),gap(6),small(chapter.outcome),gap(12),LinearProgressIndicator(value:chapter.mastered(store)/chapter.lessons.length),gap(6),small('${chapter.mastered(store)} من ${chapter.lessons.length} دروس متقنة · افتح الفصل'), 
  ]))));
 }
 class ChapterPage extends StatelessWidget{
@@ -109,13 +192,13 @@ class ChapterPage extends StatelessWidget{
  @override Widget build(BuildContext context)=>ListenableBuilder(listenable:store,builder:(context,_){
   final ready=chapter.mastered(store)==chapter.lessons.length;
   return Scaffold(appBar:AppBar(title:const Text('منهج خطوة')),body:ListView(padding:const EdgeInsets.all(22),children:[
-   over('CHAPTER 01 / A1'),gap(10),title(chapter.name,size:30),gap(10),Text(chapter.outcome),gap(20),
+   over('CHAPTER ${chapter.number} / ${chapter.level}'),gap(10),title(chapter.name,size:30),gap(10),Text(chapter.outcome),gap(20),
    block(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[title('خطوات الفصل',size:20),gap(8),small('اقرأ الشرح، استمع وطبّق، ثم انتقل إلى الدرس التالي. يمكن مراجعة أي درس في أي وقت.'),gap(10),LinearProgressIndicator(value:chapter.mastered(store)/chapter.lessons.length)])),gap(16),
    for(int i=0;i<chapter.lessons.length;i++)...[
     ListTile(key:ValueKey('chapter-lesson-$i'),contentPadding:EdgeInsets.zero,leading:CircleAvatar(backgroundColor:surface,foregroundColor:accent,child:Text('0${i+1}')),title:title(chapter.lessons[i].name,size:18),subtitle:small(chapter.lessons[i].goal),trailing:Icon((store.academyBest(chapter.lessons[i].id)??-1)>=(chapter.lessons[i].tasks.length*.8).ceil()?Icons.check_circle_outline:Icons.chevron_left,color:accent),onTap:()=>open(context,chapter.lessons[i])),const Divider(color:surface),
    ],
    gap(12),OutlinedButton.icon(onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>VoiceStudio(level:chapter.level,customPhrases:chapter.phrases))),icon:const Icon(Icons.mic_none_rounded),label:const Text('تدريب المحادثة الخاص بالفصل')),
-   gap(20),block(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[title('مهمة نقل المعرفة',size:20),gap(8),small('6 مهام جديدة · 8 دقائق · اختبار فهم مستقل. يُنصح بإتقان الدروس أولًا.'),gap(8),if(!ready)small('لم تتقن جميع دروس الفصل بعد؛ يمكنك مع ذلك تجربة المهمة.'),if(store.academyBest(chapter.transfer.id)!=null)small('أفضل نتيجة: ${store.academyBest(chapter.transfer.id)} / 6'),gap(12),FilledButton(onPressed:()=>open(context,chapter.transfer),child:const Text('اختبار الفصل'))])),
+   gap(20),block(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[title('مهمة نقل المعرفة',size:20),gap(8),small('${chapter.transfer.tasks.length} مهام جديدة · ${chapter.transfer.seconds~/60} دقائق · اختبار فهم مستقل. يُنصح بإتقان الدروس أولًا.'),gap(8),if(!ready)small('لم تتقن جميع دروس الفصل بعد؛ يمكنك مع ذلك تجربة المهمة.'),if(store.academyBest(chapter.transfer.id)!=null)small('أفضل نتيجة: ${store.academyBest(chapter.transfer.id)} / ${chapter.transfer.tasks.length}'),gap(12),FilledButton(onPressed:()=>open(context,chapter.transfer),child:const Text('اختبار الفصل'))])),
   ]));
  });
 }
