@@ -73,6 +73,23 @@ void main(){
   await t.tap(find.byKey(const ValueKey('dock-2')));await t.pumpAndSettle();expect(find.byType(LifeSpace),findsOneWidget);await capture(t,key,'16-life-space');
   await t.tap(find.byKey(const ValueKey('dock-1')));await t.pumpAndSettle();expect(t.widget<ChoiceChip>(find.byKey(const ValueKey('level-B2'))).selected,isTrue);
  });
+ test('spoken dialogue tolerates punctuation but never silently accepts unrelated replies',(){
+  final step=cases.first.steps.first;expect(matchesSpoken(step,step.answer.replaceAll(',','').replaceAll('.','')),isTrue);expect(matchesSpoken(step,'Nein'),isFalse);expect(matchesSpoken(step,''),isFalse);
+ });
+ testWidgets('spoken dialogue uses transcript, reveals adaptive next prompt and keeps separate score',(t)async{
+  const channel=MethodChannel('flutter_tts');TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,(_)async=>1);addTearDown(()=>TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,null));
+  t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
+  final p=Progress(await SharedPreferences.getInstance()),fake=FakeVoice(),key=GlobalKey(),c=cases.first;
+  await p.record(c,2);
+  await t.pumpWidget(RepaintBoundary(key:key,child:MaterialApp(theme:ThemeData.dark(),home:SpokenDialogue(c:c,store:p,voice:fake))));await t.pumpAndSettle();await capture(t,key,'17-spoken-dialogue');
+  final mic=find.text('تحدث بالألمانية');await t.ensureVisible(mic);await t.pumpAndSettle();await t.tap(mic);await t.pumpAndSettle();await t.tap(find.text('أوافق'));await t.pumpAndSettle();
+  expect(fake.listening,isTrue);fake.on=false;fake.callback!('Nein.',true);await t.pumpAndSettle();
+  expect(t.widget<TextField>(find.byKey(const ValueKey('spoken-reply'))).controller!.text,'Nein.');
+  await t.tap(find.text('تحقق من ردك'));await t.pumpAndSettle();expect(find.text('رد غير مطابق للصيغ المدرجة'),findsOneWidget);await capture(t,key,'18-spoken-correction');
+  await t.tap(find.text('تابع الحوار'));await t.pumpAndSettle();expect(find.text(c.steps[1].repairLine!),findsOneWidget);
+  for(int i=1;i<c.steps.length;i++){final field=find.byKey(const ValueKey('spoken-reply'));await t.ensureVisible(field);await t.pumpAndSettle();await t.enterText(field,c.steps[i].answer);t.testTextInput.hide();await t.pumpAndSettle();await t.tap(find.text('تحقق من ردك'));await t.pumpAndSettle();await t.tap(find.text(i+1==c.steps.length?'احفظ نتيجة الحوار':'تابع الحوار'));await t.pumpAndSettle();}
+  expect(p.spokenBest(c),4);expect(p.best[c.id],2);expect(find.text('تقرير الحوار'),findsOneWidget);
+ });
  test('repair prompts exist on subsequent turns and are distinct',(){for(final c in cases){expect(c.steps.skip(1).any((s)=>s.repairLine!=null),isTrue);for(final s in c.steps){if(s.repairLine!=null)expect(s.repairLine,isNot(s.line));}}});
  test('authored cases have valid choices, writing and explanation',(){expect(cases.length,3);for(final c in cases){expect(c.steps.length,5);expect(c.steps.any((s)=>s.writing),isTrue);for(final s in c.steps){expect(s.matches(s.answer),isTrue);expect(s.matches('xyz'),isFalse);if(!s.writing)expect(s.options.where(s.matches).length,1);expect(s.feedback,isNotEmpty);}}});
  test('best result persists and does not decrease',()async{final prefs=await SharedPreferences.getInstance();final p=Progress(prefs);await p.record(cases.first,4);await p.record(cases.first,2);expect(Progress(prefs).best[cases.first.id],4);});

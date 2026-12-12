@@ -11,6 +11,7 @@ part 'academy.dart';
 part 'voice_studio.dart';
 part 'review_book.dart';
 part 'study_space.dart';
+part 'spoken_dialogue.dart';
 
 const bg=Color(0xff141720), surface=Color(0xff232733), accent=Color(0xffd8edb9), subdued=Color(0xffb8bdcb), white=Color(0xfff8f6ee), rust=Color(0xffffba9e);
 void main() async {WidgetsFlutterBinding.ensureInitialized();runApp(AdultApp(store:Progress(await SharedPreferences.getInstance())));}
@@ -20,6 +21,8 @@ class Progress extends ChangeNotifier{
  String get studyLevel{final value=prefs.getString('adult.study.level');return academyLevels.contains(value)?value!:'A1';}
  Future<void> selectLevel(String value)async{if(!academyLevels.contains(value))throw ArgumentError('level');if(!await prefs.setString('adult.study.level',value))throw StateError('save');notifyListeners();}
  int? academyBest(String id)=>prefs.getInt('adult.academy.$id');
+ int? spokenBest(CaseFile c)=>prefs.getInt('adult.spoken.${c.id}');
+ Future<void> saveSpoken(CaseFile c,int score)async{if(score<0||score>c.steps.length)throw ArgumentError('score');if(score<=(spokenBest(c)??-1))return;if(!await prefs.setInt('adult.spoken.${c.id}',score))throw StateError('save');notifyListeners();}
  List<int> mistakes(AcademyUnit unit){
   try{final raw=prefs.getStringList('adult.mistakes.${unit.id}')??const <String>[];final indices=raw.map(int.tryParse).whereType<int>().where((i)=>i>=0&&i<unit.tasks.length).toSet().toList()..sort();return indices;}catch(_){return [];}
  }
@@ -99,7 +102,7 @@ class Brief extends StatelessWidget{
  @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:Text(c.level)),body:ListView(padding:const EdgeInsets.all(22),children:[
   over('CASE / ${c.id.toUpperCase()}'),gap(12),title(c.title,size:30),gap(10),Text(c.context),gap(22),title('هدفك',size:18),gap(6),Text(c.goal),gap(24),title('عبارات تساعدك',size:19),gap(12),
   for(final n in c.notes)...[de(n.$1,size:18),gap(5),small(n.$2),gap(13),const Divider(color:surface),gap(8)],
-  gap(12),small('خمس خطوات. اختر الرد أو اكتب عبارة. ستتلقى تفسيرًا لغويًا بعد كل إجابة. التصحيح الكتابي يقبل الصيغ المدرجة فقط؛ ليس تقييمًا حرًا بالذكاء الاصطناعي.'),
+  gap(12),small('خمس خطوات. اختر الرد أو اكتب عبارة. ستتلقى تفسيرًا لغويًا بعد كل إجابة. التصحيح الكتابي يقبل الصيغ المدرجة فقط؛ ليس تقييمًا حرًا بالذكاء الاصطناعي.'),gap(18),OutlinedButton.icon(onPressed:()=>Navigator.pushReplacement(context,MaterialPageRoute(builder:(_)=>SpokenDialogue(c:c,store:store))),icon:const Icon(Icons.mic_none_rounded),label:const Text('حوار بلا خيارات · صوت أو كتابة')),gap(8),small('تدريب حرّ الإدخال، مع مقارنة بصيغ مؤلفة مسبقًا. ليس مكالمة حقيقية أو امتحان نطق.'),if(store.spokenBest(c)!=null)small('أفضل نتيجة للحوار بلا خيارات: ${store.spokenBest(c)} / ${c.steps.length}'),
  ]),bottomNavigationBar:SafeArea(child:Padding(padding:const EdgeInsets.all(18),child:FilledButton(onPressed:()=>Navigator.pushReplacement(context,MaterialPageRoute(builder:(_)=>Session(c:c,store:store))),child:const Text('ادخل الحوار')))));
 }
 class Session extends StatefulWidget{
