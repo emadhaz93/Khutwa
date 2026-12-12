@@ -26,7 +26,7 @@ class SpaceIconPainter extends CustomPainter{
 class SpaceBanner extends StatelessWidget{
  const SpaceBanner({super.key,required this.kicker,required this.title,required this.subtitle,required this.symbol});
  final String kicker,title,subtitle;final int symbol;
- @override Widget build(BuildContext context)=>Container(padding:const EdgeInsets.all(20),decoration:BoxDecoration(borderRadius:BorderRadius.circular(28),gradient:const LinearGradient(colors:[Color(0xff102f36),Color(0xff22594e)])),child:Row(children:[
+ @override Widget build(BuildContext context)=>Container(padding:const EdgeInsets.all(20),decoration:BoxDecoration(borderRadius:BorderRadius.circular(28),gradient:const LinearGradient(colors:[Color(0xff142f33),Color(0xff23504b)])),child:Row(children:[
   Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
    Text(kicker,textDirection:TextDirection.ltr,style:const TextStyle(color:gold,letterSpacing:2,fontSize:11,fontWeight:FontWeight.w800)),
    const SizedBox(height:6),Text(title,style:const TextStyle(color:Colors.white,fontSize:27,height:1.35,fontWeight:FontWeight.w800)),

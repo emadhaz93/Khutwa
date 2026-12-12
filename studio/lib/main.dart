@@ -46,8 +46,9 @@ part 'dashboard_v1.dart';
 part 'lesson_v1.dart';
 part 'spaces_v1.dart';
 part 'rooms_v1.dart';
+part 'reborn_identity.dart';
 
-const ink=Color(0xff141f35), teal=Color(0xff31765c), cream=Color(0xfff5f6fa), mint=Color(0xffe5f6c8), line=Color(0xffdfe3ed), muted=Color(0xff56647a), gold=Color(0xffd6f969), navy=Color(0xff141f35);
+const ink=Color(0xff192b30), teal=Color(0xff176358), cream=Color(0xfff7f5ef), mint=Color(0xffe3f1e9), line=Color(0xffdedfd6), muted=Color(0xff50615f), gold=Color(0xfff2d78c), navy=Color(0xff142f33);
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -70,7 +71,7 @@ class KhutwaApp extends StatelessWidget{
 Widget german(String text,{double size=18,FontWeight weight=FontWeight.w600})=>Text(text,textDirection:TextDirection.ltr,textAlign:TextAlign.left,style:TextStyle(fontFamily:'NotoSans',fontSize:size,fontWeight:weight,color:ink,height:1.45));
 Widget caption(String text)=>Text(text,style:const TextStyle(color:muted,fontSize:12,height:1.5));
 Widget heading(String text)=>Text(text,style:const TextStyle(fontSize:19,fontWeight:FontWeight.w800,color:ink));
-Widget art(Unit u,{double height=160})=>ClipRRect(borderRadius:BorderRadius.circular(18),child:Image.asset(u.image,height:height,width:double.infinity,fit:BoxFit.cover,errorBuilder:(_,__,___)=>Container(height:height,color:mint,child:const Center(child:Icon(Icons.auto_stories_rounded,color:teal,size:54)))));
+Widget art(Unit u,{double height=160})=>RebornLessonArt(level:u.level,seed:u.id,height:height);
 Widget panel(Widget child,{Color color=Colors.white,EdgeInsets padding=const EdgeInsets.all(16)})=>Container(padding:padding,decoration:BoxDecoration(color:color,borderRadius:BorderRadius.circular(21),border:Border.all(color:line)),child:child);
 Widget badge(String label,{Color color=mint})=>Container(padding:const EdgeInsets.symmetric(horizontal:10,vertical:5),decoration:BoxDecoration(color:color,borderRadius:BorderRadius.circular(30)),child:Text(label,style:const TextStyle(fontSize:12,color:teal,fontWeight:FontWeight.w700)));
 Widget progress(double value)=>ClipRRect(borderRadius:BorderRadius.circular(9),child:LinearProgressIndicator(value:value.clamp(0.0,1.0).toDouble(),minHeight:9,backgroundColor:line,color:teal));
@@ -113,7 +114,7 @@ class _ShellState extends State<Shell>{
     if(!l.started){if(!welcomed)return WelcomePage(l:l,onStart:()=>setState(()=>welcomed=true));return SetupPage(l:l,onDone:()=>setState((){}));}
     if(l.international&&(!fullGerman||l.targetLang!='de'))return InternationalHome(l:l,onSettings:setup,onBackup:()=>openExtra(ProgressVault(l:l)),onAccount:()=>openExtra(CloudAccountPage(l:l,session:cloudSession)),onLanguages:()=>openExtra(LanguageLibrary(l:l)),onFullGerman:l.targetLang=='de'?()=>chooseGermanWorkspace(true):null);
     return Scaffold(
-      body:DecoratedBox(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xfff5f6fa),Color(0xfff9f9fc),Color(0xffedf0f7)])),child:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:ListView(key:ValueKey('$tab-$trainingView'),padding:const EdgeInsets.fromLTRB(16,14,16,22),children: switch(tab){0=>home(),1=>path(),2=>trainingSpace(),3=>communitySpace(),_=>profile()}))))),
+      body:DecoratedBox(decoration:const BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xfff7f5ef),Color(0xfff7f5ef),Color(0xfff0f2eb)])),child:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:ListView(key:ValueKey('$tab-$trainingView'),padding:const EdgeInsets.fromLTRB(16,14,16,22),children: switch(tab){0=>home(),1=>path(),2=>trainingSpace(),3=>communitySpace(),_=>profile()}))))),
       bottomNavigationBar:NavigationBar(selectedIndex:tab,onDestinationSelected:(v)=>setState((){tab=v;if(v==2)trainingView=0;}),destinations:const [
         NavigationDestination(key:ValueKey('nav-home'),icon:SpaceNavIcon(0),selectedIcon:SpaceNavIcon(0,active:true),label:'اليوم'),
         NavigationDestination(key:ValueKey('nav-academy'),icon:SpaceNavIcon(1),selectedIcon:SpaceNavIcon(1,active:true),label:'الأكاديمية'),
@@ -132,10 +133,10 @@ class _ShellState extends State<Shell>{
     final daily=l.challenges[l.challengeKey()],due=l.due().length,goal=math.max(1,l.goal);
     return [
       Row(children:[
-        InkWell(onTap:()=>setState(()=>tab=4),customBorder:const CircleBorder(),child:Semantics(button:true,label:'فتح الملف الشخصي',child:learnerAvatar(44))),
+        InkWell(onTap:()=>setState(()=>tab=4),customBorder:const CircleBorder(),child:Semantics(button:true,label:'فتح الملف الشخصي',child:const RebornAvatar(size:44))),
         const SizedBox(width:10),
         Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-          const Text('KHUTWA',textDirection:TextDirection.ltr,style:TextStyle(fontSize:11,letterSpacing:2,fontWeight:FontWeight.w800,color:teal)),
+          const RebornWordmark(),
           Text(l.name.isEmpty?'أهلًا بك':'أهلًا ${l.name}',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:24,fontWeight:FontWeight.w800,color:ink))
         ])),
         IconButton(onPressed:()=>openExtra(CloudAccountPage(l:l,session:cloudSession)),icon:const Icon(Icons.cloud_outlined,color:teal),tooltip:'حفظ تقدمي في الحساب'),
@@ -311,7 +312,7 @@ class _ShellState extends State<Shell>{
     final active=week.where((v)=>v.$2>0).length;
     return [
       Row(children:[Expanded(child:Text('ملفي',style:Theme.of(context).textTheme.headlineMedium)),IconButton(onPressed:setup,tooltip:'الإعدادات',icon:const Icon(Icons.settings_outlined))]),
-      const SizedBox(height:9),glass(Row(children:[learnerAvatar(72),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(l.name.isEmpty?'متعلم خطوة':l.name),const SizedBox(height:5),badge('مستوى ${l.level}'),caption('كل خطوة تقرّبك من هدفك')]))]),color:const Color(0xffd3edf0)),
+      const SizedBox(height:9),glass(Row(children:[const RebornAvatar(size:72),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(l.name.isEmpty?'متعلم خطوة':l.name),const SizedBox(height:5),badge('مستوى ${l.level}'),caption('كل خطوة تقرّبك من هدفك')]))]),color:const Color(0xffd3edf0)),
       const SizedBox(height:12),DashboardAction(icon:Icons.cloud_done_outlined,title:'تسجيل الدخول وحفظ المستوى',subtitle:cloudSession.signedIn?'الحساب متصل · حفظ واستعادة يدوي':'الدخول بالبريد الإلكتروني · حساب اختياري',onTap:()=>openExtra(CloudAccountPage(l:l,session:cloudSession))),
       const SizedBox(height:10),glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('تقدّم الرحلة'),const SizedBox(height:7),Row(children:[Expanded(child:progress(done/all.length)),const SizedBox(width:8),Text('${(100*done/all.length).round()}%',textDirection:TextDirection.ltr,style:const TextStyle(fontFamily:'NotoSans',fontWeight:FontWeight.w800,color:ink))]),const SizedBox(height:6),caption('$done من ${all.length} دروس مكتملة')])),
       const SizedBox(height:10),Row(children:[Expanded(child:profileMetric(Icons.menu_book_outlined,'$learned','مفردة',teal)),const SizedBox(width:6),Expanded(child:profileMetric(Icons.school_outlined,'${l.completed.length}','درس مكتمل',const Color(0xffde8b2d))),const SizedBox(width:6),Expanded(child:profileMetric(Icons.calendar_month_outlined,'${l.days.length}','يوم تعلم',coral))]),

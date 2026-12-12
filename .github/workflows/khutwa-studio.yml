@@ -70,18 +70,17 @@ jobs:
           assert old in g, 'Unexpected application ID'
           gradle.write_text(g.replace(old,'applicationId = "'+package+'"'))
           p=Path('build/studio/android/app/src/main/AndroidManifest.xml')
-          s=p.read_text().replace('android:label="studio"','android:label="خطوة 1.0 Alpha 5"')
+          s=p.read_text().replace('android:label="studio"','android:label="خطوة 1.0 Reborn Alpha 6"')
           s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>')
           s=s.replace('<application','<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.INTERNET" />\n    <application',1)
           s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.speech.RecognitionService" /></intent>',1)
           p.write_text(s)
           from PIL import Image, ImageDraw
-          img=Image.new('RGB',(512,512),(20,31,53))
+          img=Image.new('RGB',(512,512),(20,47,51))
           draw=ImageDraw.Draw(img)
-          for i,c in enumerate([(104,129,165),(178,170,255),(214,249,105)]):
-              x=89+i*110
-              y=294-i*76
-              draw.rounded_rectangle((x,y,x+100,y+88),radius=22,fill=c)
+          polygon=[(18,66),(44,40),(57,53),(81,29),(81,48),(57,72),(44,59),(31,72)]
+          draw.polygon([(int(x*5.12),int(y*5.12)) for x,y in polygon],fill=(242,215,140))
+          draw.ellipse((389,82,430,123),fill=(140,207,188))
           for density,size in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhdpi',192)]:
               dst=Path('build/studio/android/app/src/main/res/mipmap-'+density+'/ic_launcher.png')
               img.resize((size,size),Image.Resampling.LANCZOS).save(dst)
@@ -109,7 +108,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-1.0-Alpha5-Screens
+          name: Khutwa-1.0-Reborn-Alpha6-Screens
           path: build/studio/evidence/*.png
           if-no-files-found: warn
       - name: Build optimized native Flutter Android preview
@@ -159,9 +158,9 @@ jobs:
           "$aapt" dump badging build/studio/build/app/outputs/flutter-apk/app-release.apk > /tmp/khutwa-badging.txt
           grep -F "package: name='$KHUTWA_PACKAGE'" /tmp/khutwa-badging.txt
           mkdir -p output
-          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-1.0-Alpha5.apk
+          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-1.0-Reborn-Alpha6.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-1.0-Alpha5-Preview
-          path: output/Khutwa-1.0-Alpha5.apk
+          name: Khutwa-1.0-Reborn-Alpha6-Preview
+          path: output/Khutwa-1.0-Reborn-Alpha6.apk
           if-no-files-found: error

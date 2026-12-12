@@ -14,12 +14,12 @@ class NextLessonHero extends StatelessWidget {
       key:const ValueKey('v1-next-lesson'),
       padding:const EdgeInsets.all(16),
       decoration:BoxDecoration(
-        gradient:const LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:[Color(0xff182c35),Color(0xff203f42)]),
+        color:navy,
         borderRadius:BorderRadius.circular(26),
       ),
       child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         Row(children:[
-          const Expanded(child:Text('خطوتك التالية',style:TextStyle(color:Color(0xffc9e8d8),fontSize:13,fontWeight:FontWeight.w700))),
+          const Expanded(child:Text('خطوتك التالية',style:TextStyle(color:Color(0xffc2ded1),fontSize:13,fontWeight:FontWeight.w700))),
           Text('$level  •  $completed/$total',textDirection:TextDirection.ltr,style:const TextStyle(color:Colors.white70,fontSize:12)),
         ]),
         const SizedBox(height:10),
@@ -27,12 +27,12 @@ class NextLessonHero extends StatelessWidget {
           Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
             Text(unit.title,style:const TextStyle(color:Colors.white,fontSize:23,height:1.35,fontWeight:FontWeight.w800)),
             const SizedBox(height:5),
-            Text(unit.goal,style:const TextStyle(color:Color(0xffd5e3df),fontSize:13,height:1.5)),
+            Text(unit.goal,style:const TextStyle(color:Color(0xffe3ede7),fontSize:13,height:1.5)),
           ])),
           const SizedBox(width:12),
-          SizedBox(width:76,child:art(unit,height:76)),
+          const SizedBox(width:76,height:88,child:CustomPaint(painter:RebornOrbitPainter())),
         ]),
-        const SizedBox(height:14),
+        const SizedBox(height:12),
         Semantics(label:'هدف اليوم: $doneToday من $goal دروس',child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
           Row(children:[const Expanded(child:Text('هدف اليوم',style:TextStyle(color:Colors.white70,fontSize:12))),Text('$doneToday / $goal',textDirection:TextDirection.ltr,style:const TextStyle(color:Colors.white,fontSize:13,fontWeight:FontWeight.w700))]),
           const SizedBox(height:6),
@@ -41,7 +41,7 @@ class NextLessonHero extends StatelessWidget {
         const SizedBox(height:14),
         SizedBox(width:double.infinity,child:FilledButton.icon(key:const ValueKey('v1-start-lesson'),onPressed:onStart,
           style:FilledButton.styleFrom(backgroundColor:gold,foregroundColor:navy,minimumSize:const Size.fromHeight(48)),
-          icon:const Icon(Icons.play_arrow_rounded),label:Text(action,textAlign:TextAlign.center))),
+          icon:const Icon(Icons.arrow_back_rounded),label:Text(action,textAlign:TextAlign.center))),
         Align(alignment:AlignmentDirectional.centerStart,child:TextButton(onPressed:onPath,style:TextButton.styleFrom(foregroundColor:const Color(0xffd5e3df)),child:const Text('مساري'))),
       ]),
     );

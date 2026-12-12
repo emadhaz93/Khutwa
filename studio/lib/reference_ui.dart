@@ -8,14 +8,30 @@ class WelcomePage extends StatefulWidget{
 class _WelcomePageState extends State<WelcomePage>{
   late String lang=widget.l?.uiLang??'ar';
   String t(String a,String e,String f)=>tr(lang,a,e,f);
-  @override Widget build(BuildContext context)=>Directionality(textDirection:lang=='ar'?TextDirection.rtl:TextDirection.ltr,child:Scaffold(backgroundColor:const Color(0xff141f35),body:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:500),child:ListView(padding:const EdgeInsets.fromLTRB(22,20,22,24),children:[
-    Row(children:[const Text('KHUTWA',style:TextStyle(fontFamily:'NotoSans',fontSize:26,letterSpacing:2,color:Colors.white,fontWeight:FontWeight.w800)),const Spacer(),const SizedBox(width:42,height:42,child:CustomPaint(painter:WelcomePoster()))]),
-    const SizedBox(height:30),Text(t('كل لغة عالم جديد.\nابدأ بخطوة.','Every language opens a world.\nTake the first step.','Chaque langue ouvre un monde.\nFaites le premier pas.'),style:const TextStyle(color:Colors.white,fontSize:32,height:1.3,fontWeight:FontWeight.w800)),
-    const SizedBox(height:10),Text(t('ابدأ من مستواك، وتعلّم بلغتك وبإيقاعك.','Start at your level. Learn in your language, at your pace.','Commencez à votre niveau, dans votre langue, à votre rythme.'),style:const TextStyle(color:Color(0xffb9c7df),fontSize:15,height:1.5)),
-    const SizedBox(height:20),WelcomeFilm(lang:lang),
-    const SizedBox(height:22),SizedBox(width:double.infinity,child:FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:const Color(0xffd6f969),foregroundColor:const Color(0xff141f35),minimumSize:const Size.fromHeight(54)),onPressed:widget.onStart,icon:const Icon(Icons.arrow_forward_rounded),label:Text(t('ابدأ الآن','Get started','Commencer')))),
-    const SizedBox(height:10),Text(t('تعلّم على طريقتك','Learn your way','Apprenez à votre rythme'),textAlign:TextAlign.center,style:const TextStyle(color:Color(0xffb9c7df),fontSize:12))
-  ]))))));
+  @override Widget build(BuildContext context)=>Directionality(
+    textDirection:lang=='ar'?TextDirection.rtl:TextDirection.ltr,
+    child:Scaffold(backgroundColor:cream,body:SafeArea(child:Center(child:ConstrainedBox(
+      constraints:const BoxConstraints(maxWidth:500),
+      child:ListView(padding:const EdgeInsets.fromLTRB(22,20,22,24),children:[
+        Row(children:[const RebornWordmark(large:true),const Spacer(),TextButton(onPressed:()async{
+          final v=await showDialog<String>(context:context,builder:(c)=>SimpleDialog(title:Text(t('لغة الواجهة','Interface language','Langue de l’interface')),children:[
+            for(final entry in languageNames.entries)SimpleDialogOption(onPressed:()=>Navigator.pop(c,entry.key),child:Text(entry.value)),
+          ]));
+          if(v!=null&&mounted)setState(()=>lang=v);
+        },child:Text(languageNames[lang]??'العربية'))]),
+        const SizedBox(height:22),
+        const RebornWelcomeArtwork(),
+        const SizedBox(height:24),
+        Text(t('كل لغة عالم جديد.\nابدأ بخطوة.','Every language opens a world.\nTake the first step.','Chaque langue ouvre un monde.\nFaites le premier pas.'),style:const TextStyle(color:ink,fontSize:32,height:1.35,fontWeight:FontWeight.w800)),
+        const SizedBox(height:10),
+        Text(t('تعلّم، تواصل، واكتشف عالمك بإيقاعك.','Learn, connect and explore at your pace.','Apprenez, échangez et explorez à votre rythme.'),style:const TextStyle(color:muted,fontSize:15,height:1.6)),
+        const SizedBox(height:22),
+        fullButton(t('ابدأ الآن','Get started','Commencer'),widget.onStart,icon:Icons.arrow_back_rounded),
+        const SizedBox(height:10),
+        Text(t('تعلّم على طريقتك','Learn your way','Apprenez à votre rythme'),textAlign:TextAlign.center,style:const TextStyle(color:muted,fontSize:12)),
+      ]),
+    )))));
+
 }
 
 class GermanRibbon extends StatelessWidget{
@@ -37,7 +53,7 @@ class LessonRoad extends StatelessWidget{
           final u=units[i],done=learning.completed.containsKey(u.id),current=i==next;
           return SizedBox(height:rowHeight,child:Stack(children:[
             Positioned(left:centers[i].dx-39,top:16,child:Semantics(button:true,label:u.title,child:InkWell(onTap:()=>onOpen(u),customBorder:const CircleBorder(),child:Stack(clipBehavior:Clip.none,children:[
-              Container(width:78,height:78,padding:const EdgeInsets.all(4),decoration:BoxDecoration(shape:BoxShape.circle,color:done?const Color(0xffd1eddf):current?const Color(0xffffe9b5):const Color(0xffe4e9ef),border:Border.all(color:done||current?teal:const Color(0xffc6d0d9),width:current?3:1.5),boxShadow:[BoxShadow(color:ink.withValues(alpha:.13),blurRadius:9,offset:const Offset(0,4))]),child:ClipOval(child:ColorFiltered(colorFilter:ColorFilter.mode(done||current?Colors.transparent:const Color(0xffadb5bd),BlendMode.saturation),child:u.id=='greetings'?berlinPicture(height:70):art(u,height:70)))),
+              Container(width:78,height:78,padding:const EdgeInsets.all(4),decoration:BoxDecoration(shape:BoxShape.circle,color:done?const Color(0xffd1eddf):current?const Color(0xffffe9b5):const Color(0xffe4e9ef),border:Border.all(color:done||current?teal:const Color(0xffc6d0d9),width:current?3:1.5),boxShadow:[BoxShadow(color:ink.withValues(alpha:.13),blurRadius:9,offset:const Offset(0,4))]),child:ClipOval(child:ColorFiltered(colorFilter:ColorFilter.mode(done||current?Colors.transparent:const Color(0xffadb5bd),BlendMode.saturation),child:art(u,height:70)))),
               if(done||current)Positioned(right:-3,bottom:-2,child:CircleAvatar(radius:12,backgroundColor:teal,child:Icon(done?Icons.check_rounded:Icons.play_arrow_rounded,color:Colors.white,size:16))),
             ])))),
             Positioned(left:i.isEven?w*.49:0,right:i.isEven?0:w*.49,top:19,bottom:10,child:InkWell(onTap:()=>onOpen(u),borderRadius:BorderRadius.circular(12),child:Column(mainAxisAlignment:MainAxisAlignment.center,crossAxisAlignment:CrossAxisAlignment.center,children:[

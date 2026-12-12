@@ -76,7 +76,7 @@ String coachMessage(Learning l){
 class LinaCoachCard extends StatelessWidget{
   const LinaCoachCard({super.key,required this.l,required this.onOpen});final Learning l;final VoidCallback onOpen;
   @override Widget build(BuildContext context)=>Material(color:navy,borderRadius:BorderRadius.circular(26),child:InkWell(onTap:onOpen,borderRadius:BorderRadius.circular(26),child:Padding(padding:const EdgeInsets.all(14),child:Row(children:[
-    LinaPortrait(size:114,mood:l.today>=l.goal?'success':'welcome'),const SizedBox(width:10),
+    const RebornGuide(size:88),const SizedBox(width:10),
     Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('LINA / GUIDE',textDirection:TextDirection.ltr,style:TextStyle(fontSize:10,letterSpacing:1.5,fontWeight:FontWeight.w700,color:gold)),const SizedBox(height:6),Text(coachMessage(l),style:const TextStyle(fontSize:14,height:1.55,fontWeight:FontWeight.w600,color:Colors.white)),const SizedBox(height:7),const Text('خطط جلستك مع لينا ←',style:TextStyle(fontSize:12,color:gold,fontWeight:FontWeight.bold))]))
   ]))));
 }

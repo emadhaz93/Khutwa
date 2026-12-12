@@ -228,6 +228,17 @@ void main(){
     expect(tester.takeException(),isNull);
   });
 
+  testWidgets('Reborn welcome uses procedural artwork and preserves entry action',(tester)async{
+    bool started=false;
+    await tester.pumpWidget(MaterialApp(home:WelcomePage(onStart:()=>started=true)));
+    await tester.pumpAndSettle();
+    expect(find.byType(RebornWelcomeArtwork),findsOneWidget);
+    expect(find.byType(WelcomeFilm),findsNothing);
+    await tester.scrollUntilVisible(find.text('ابدأ الآن'),150);
+    await tester.tap(find.text('ابدأ الآن'));await tester.pumpAndSettle();
+    expect(started,isTrue);expect(tester.takeException(),isNull);
+  });
+
   testWidgets('new navigation separates training and community without enabling live services',(tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!;l.started=true;
     tester.view.physicalSize=const Size(360,740);tester.view.devicePixelRatio=1;
