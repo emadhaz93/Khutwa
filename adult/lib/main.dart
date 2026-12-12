@@ -1,15 +1,20 @@
 import 'dart:convert';
+import 'dart:async';
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'cases.dart';
+part 'academy.dart';
 
 const bg=Color(0xff10171f), surface=Color(0xff19242e), accent=Color(0xffa7e5c7), subdued=Color(0xffa9bac6), white=Color(0xfff5f7fa), rust=Color(0xffffb69f);
 void main() async {WidgetsFlutterBinding.ensureInitialized();runApp(AdultApp(store:Progress(await SharedPreferences.getInstance())));}
 class Progress extends ChangeNotifier{
  Progress(this.prefs){try{final data=jsonDecode(prefs.getString('adult.progress.v1')??'{}');if(data is Map){for(final c in cases){final n=data[c.id];if(n is int&&n>=0&&n<=c.steps.length)best[c.id]=n;}}}catch(_){}}
  final SharedPreferences prefs;final best=<String,int>{};
+ int? academyBest(String id)=>prefs.getInt('adult.academy.$id');
+ Future<void> saveAcademy(String id,int score,int total)async{if(score<0||score>total)throw ArgumentError('score');if(score<=(academyBest(id)??-1))return;if(!await prefs.setInt('adult.academy.$id',score))throw StateError('save');notifyListeners();}
  Future<void> record(CaseFile c,int score)async{
   if(score<0||score>c.steps.length)throw ArgumentError('score');
   if(best.containsKey(c.id)&&best[c.id]!>=score)return;
@@ -36,22 +41,24 @@ class _HomeState extends State<Home>{
  void open(CaseFile c)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>Brief(c:c,store:widget.store)));
  @override Widget build(BuildContext context)=>ListenableBuilder(listenable:widget.store,builder:(context,_) {
   final store=widget.store;final next=cases.firstWhere((c)=>(store.best[c.id]??0)<c.steps.length,orElse:()=>cases.first);
-  return Scaffold(body:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:620),child:ListView(padding:const EdgeInsets.fromLTRB(22,18,22,22),children:[
+  return Scaffold(extendBody:true,body:DecoratedBox(decoration:const BoxDecoration(gradient:RadialGradient(center:Alignment.topLeft,radius:1.5,colors:[Color(0xff294b50),bg])),child:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:620),child:ListView(padding:const EdgeInsets.fromLTRB(22,18,22,100),children:[
    Row(children:[over('KHUTWA / DE'),const Spacer(),small('A2–B1')]),gap(24),
    if(tab==0)...[
     title('الألمانية في الحياة.',size:32),small('تدرّب على محادثة ستحتاجها فعلًا، خطوة بخطوة.'),gap(22),
     block(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
      Row(children:[over('FIELDWORK / 0${cases.indexOf(next)+1}'),const Spacer(),small('${next.level} · ${next.minutes} دقائق')]),gap(14),
-     const AspectRatio(aspectRatio:2.5,child:CustomPaint(painter:FieldArt())),gap(14),title(next.title),gap(6),small(next.context),gap(18),
+     AspectRatio(aspectRatio:2.5,child:CustomPaint(painter:AcademyCover(index:cases.indexOf(next)))),gap(14),title(next.title),gap(6),small(next.context),gap(18),
      FilledButton(onPressed:()=>open(next),child:const Text('ابدأ المحاكاة')),
     ])),gap(22),title('مواقف أخرى',size:19),gap(8),
     for(final c in cases.where((c)=>c.id!=next.id))CaseRow(c:c,best:store.best[c.id],onTap:()=>open(c)),
+   ]else if(tab==1)...[
+    AcademyPanel(store:store),
    ]else...[
     title('سجل التدريب',size:32),small('أفضل نتائجك محفوظة على هذا الجهاز. هذه ليست شهادة مستوى.'),gap(18),
     for(final c in cases)CaseRow(c:c,best:store.best[c.id],onTap:()=>open(c)),
-    gap(16),small('النسخة الجديدة تحتوي على ثلاث محاكاة أصلية في A2 وB1؛ لا تشمل منهجًا كاملًا أو خدمات اجتماعية.'),
+    gap(16),title('الأكاديمية',size:19),gap(8),for(final u in [...academyUnits,academyExam]) ListTile(contentPadding:EdgeInsets.zero,title:Text(u.name),subtitle:small(store.academyBest(u.id)==null?'لم تبدأ بعد':'أفضل نتيجة ${store.academyBest(u.id)} / ${u.tasks.length}'),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyBrief(unit:u,store:store)))),
    ],
-  ])))),bottomNavigationBar:NavigationBar(backgroundColor:surface,indicatorColor:const Color(0xff35594c),selectedIndex:tab,onDestinationSelected:(i)=>setState(()=>tab=i),destinations:const [NavigationDestination(icon:Icon(Icons.explore_outlined),label:'المواقف'),NavigationDestination(icon:Icon(Icons.bookmark_border),label:'سجلي')]));
+  ]))))),bottomNavigationBar:GlassDock(selected:tab,onSelect:(i)=>setState(()=>tab=i)));
  });
 }
 class CaseRow extends StatelessWidget{

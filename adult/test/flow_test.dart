@@ -19,6 +19,18 @@ void main(){
  test('repair prompts exist on subsequent turns and are distinct',(){for(final c in cases){expect(c.steps.skip(1).any((s)=>s.repairLine!=null),isTrue);for(final s in c.steps){if(s.repairLine!=null)expect(s.repairLine,isNot(s.line));}}});
  test('authored cases have valid choices, writing and explanation',(){expect(cases.length,3);for(final c in cases){expect(c.steps.length,5);expect(c.steps.any((s)=>s.writing),isTrue);for(final s in c.steps){expect(s.matches(s.answer),isTrue);expect(s.matches('xyz'),isFalse);if(!s.writing)expect(s.options.where(s.matches).length,1);expect(s.feedback,isNotEmpty);}}});
  test('best result persists and does not decrease',()async{final prefs=await SharedPreferences.getInstance();final p=Progress(prefs);await p.record(cases.first,4);await p.record(cases.first,2);expect(Progress(prefs).best[cases.first.id],4);});
+ test('academy tasks contain original valid scoring variants',(){expect(academyUnits.length,2);expect(academyExam.tasks.length,6);for(final u in [...academyUnits,academyExam]){expect(u.tasks.map((t)=>t.kind).toSet().length,3);for(final q in u.tasks){expect(q.matches(q.answer),isTrue);expect(q.matches(''),isFalse);if(q.options.isNotEmpty)expect(q.options.where(q.matches).length,1);}}});
+ testWidgets('academy exam does not reveal answers before submitting',(t)async{
+  t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
+  const channel=MethodChannel('flutter_tts');TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,(_)async=>1);addTearDown(()=>TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,null));
+  final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey();
+  await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();
+  await t.tap(find.byKey(const ValueKey('dock-1')));await t.pumpAndSettle();await capture(t,key,'06-academy');
+  await t.scrollUntilVisible(find.text('افتح الاختبار'),120);await t.tap(find.text('افتح الاختبار'));await t.pumpAndSettle();
+  await t.tap(find.text('ابدأ الوقت'));await t.pumpAndSettle();await capture(t,key,'07-exam');
+  for(int i=0;i<academyExam.tasks.length;i++){final q=academyExam.tasks[i];if(q.options.isEmpty){await t.ensureVisible(find.byType(TextField));await t.enterText(find.byType(TextField),q.answer);t.testTextInput.hide();}else{await t.ensureVisible(find.text(q.answer));await t.pumpAndSettle();await t.tap(find.text(q.answer));}await t.pumpAndSettle();expect(find.text(q.explanation),findsNothing);await t.tap(find.text(i==academyExam.tasks.length-1?'سلّم الاختبار':'التالي'));await t.pumpAndSettle();}
+  expect(p.academyBest(academyExam.id),6);expect(find.text('تقرير المهارات'),findsOneWidget);await capture(t,key,'08-exam-report');expect(t.takeException(),isNull);
+ });
  testWidgets('complete real scenario, correction and save',(t)async{
   t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
   const channel=MethodChannel('flutter_tts');
