@@ -47,15 +47,15 @@ void main(){
   setUp(()=>SharedPreferences.setMockInitialValues({}));
   test('all source-backed units, all levels, mastery and review scheduling',()async{
     final l=await Learning.load();
-    expect(l.units.length,174);
+    expect(l.units.length,181);
     final grammar=l.units.where((u)=>u.id.startsWith('studio-grammar-')).toList();
     expect(grammar.length,42);expect(grammar.fold<int>(0,(n,u)=>n+u.steps.length),252);
     expect(grammar.fold<int>(0,(n,u)=>n+u.pairs.length),168);
     expect(grammar.fold<int>(0,(n,u)=>n+u.words.length),168);
-    expect(l.units.map((u)=>u.id).toSet().length,174);
+    expect(l.units.map((u)=>u.id).toSet().length,181);
     for(final level in Learning.levels){expect(grammar.where((u)=>u.level==level).length,7);}
     for(final u in grammar){expect(u.grammar.length,greaterThan(100));for(final q in u.steps){if(q.kind!='write'){expect(q.options.where((o)=>o==q.answer).length,1);}}}
-    expect(l.units.fold<int>(0,(n,u)=>n+u.steps.length),915);
+    expect(l.units.fold<int>(0,(n,u)=>n+u.steps.length),957);
     for(final level in Learning.levels){expect(l.forLevel(level),isNotEmpty);}
     for(final u in l.units){
       expect(u.steps,isNotEmpty);
@@ -793,7 +793,7 @@ void main(){
     expect(l.methodScores['de-a1-01'],7);expect(l.completed,isEmpty);expect(l.examScores,isEmpty);
     expect((await Learning.load()).methodScores,l.methodScores);
     expect(l.inspectProgress(l.exportProgress()).methodScores,l.methodScores);
-    await expectLater(l.saveMethod('de-a1-02',7),throwsArgumentError);
+    await expectLater(l.saveMethod('de-a1-03',7),throwsArgumentError);
   });
   testWidgets('method chapter opens actual lesson and separate assessment', (tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!;
