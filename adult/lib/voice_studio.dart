@@ -6,7 +6,7 @@ class VoicePhrase {
 }
 const voiceLessons={
  'A1':[
-  VoicePhrase('Guten Morgen. Ich heiße Samir.','صباح الخير. اسمي سمير.','في Morgen يُنطق g قبل e كصوت g، لا كحرف j الإنجليزي.'),
+  VoicePhrase('Guten Morgen. Ich heiße Samir.','صباح الخير. اسمي سمير.','استمع إلى النبر على المقطع الأول في Morgen، وإلى صوت ch في Ich.'),
   VoicePhrase('Wo wohnen Sie?','أين تسكن؟','مدّ صوت o في wohnen، وانتبه إلى نبرة السؤال.'),
   VoicePhrase('Ich habe am Montag einen Termin.','لدي موعد يوم الاثنين.','ركّز على النبر في Termin وعلى الفصل بين الكلمات.'),
  ],
@@ -26,7 +26,7 @@ const voiceLessons={
   VoicePhrase('Unter diesen Voraussetzungen wäre eine Änderung vertretbar.','في ظل هذه الشروط يمكن تبرير تغيير.','قسّم Voraussetzungen إلى مقاطع قبل نطقها كاملة.'),
  ],
  'C1':[
-  VoicePhrase('Daraus lässt sich kein eindeutiger Schluss ziehen.','لا يمكن استخلاص استنتاج حاسم من ذلك.','انتبه إلى نطق äu في eindeutig وإلى طول الجملة.'),
+  VoicePhrase('Daraus lässt sich kein eindeutiger Schluss ziehen.','لا يمكن استخلاص استنتاج حاسم من ذلك.','انتبه إلى صوت ei في eindeutig وإلى طول الجملة.'),
   VoicePhrase('Die Ergebnisse sind nur eingeschränkt übertragbar.','النتائج قابلة للتعميم بشكل محدود فقط.','انقل التحفظ بالتشديد على eingeschränkt.'),
   VoicePhrase('Der Einwand betrifft vielmehr die Reichweite der Schlussfolgerung.','الاعتراض يتعلق بالأحرى بنطاق الاستنتاج.','ركّز على vielmehr لتوضيح التصحيح في المعنى.'),
  ],
@@ -94,7 +94,7 @@ class _VoiceStudioState extends State<VoiceStudio> with WidgetsBindingObserver{
  @override void initState(){super.initState();WidgetsBinding.instance.addObserver(this);}
  Future<void> quiet()async{try{await tts.stop().timeout(const Duration(seconds:2));}catch(_){}}
  Future<void> cancelVoice()async{try{await voice.cancel().timeout(const Duration(seconds:2));}catch(_){}}
- @override void didChangeAppLifecycleState(AppLifecycleState state){if(state!=AppLifecycleState.resumed){epoch++;cancelVoice();quiet();if(mounted)setState((){active=false;busy=false;playing=false;});}}
+ @override void didChangeAppLifecycleState(AppLifecycleState state){if(state==AppLifecycleState.paused||state==AppLifecycleState.hidden||state==AppLifecycleState.detached){epoch++;cancelVoice();quiet();if(mounted)setState((){active=false;busy=false;playing=false;});}}
  Future<void> listen()async{
   if(busy||active||playing)return;final token=++epoch;setState(()=>playing=true);
   try{await quiet();if(!mounted||token!=epoch)return;await tts.setLanguage('de-DE');if(!mounted||token!=epoch)return;await tts.setSpeechRate(.4);if(!mounted||token!=epoch)return;await tts.awaitSpeakCompletion(true);if(!mounted||token!=epoch)return;await tts.speak(phrase.text).timeout(const Duration(seconds:30));}

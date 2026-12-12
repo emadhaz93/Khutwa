@@ -26,10 +26,11 @@ void main(){
  setUp(()=>SharedPreferences.setMockInitialValues({}));
  test('voice transcript alignment identifies missing, changed and additional words',(){
   expect(voiceLessons.keys.toSet(),academyLevels.toSet());
-  final changes=compareVoice('Ich habe einen Termin.','Ich habe Termin heute');
+  final changes=compareVoice('Ich habe einen Termin.','Ich habe Termin');
   expect(changes.where((w)=>w.kind=='match').length,3);
   expect(changes.any((w)=>w.kind=='missing'&&w.expected=='einen'),isTrue);
-  expect(changes.any((w)=>w.kind=='extra'&&w.heard=='heute'),isTrue);
+  expect(compareVoice('Ich habe einen Termin.','Ich habe einen Termin heute').any((w)=>w.kind=='extra'&&w.heard=='heute'),isTrue);
+  expect(compareVoice('Ich habe einen Termin.','Ich habe einen Tisch').any((w)=>w.kind=='different'&&w.expected=='termin'&&w.heard=='tisch'),isTrue);
   expect(compareVoice('Guten Morgen!','guten morgen').every((w)=>w.kind=='match'),isTrue);
  });
  testWidgets('voice studio consent, captured words and next phrase',(t)async{
