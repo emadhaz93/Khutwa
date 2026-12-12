@@ -808,7 +808,9 @@ void main(){
     await tester.pageBack();await tester.pumpAndSettle();
     final target=find.text('امتحان الفصل الأول');
     await tester.scrollUntilVisible(target,200,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);
-    await tester.ensureVisible(target);await tester.tap(target);await tester.pumpAndSettle();
+    await tester.ensureVisible(target);await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(target.hitTestable(),160,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.pumpAndSettle();
+    await tester.tap(target.hitTestable());await tester.pumpAndSettle();
     expect(find.byType(ExamPage),findsOneWidget);expect(tester.widget<ExamPage>(find.byType(ExamPage)).methodChapter,'de-a1-01');
     expect(tester.takeException(),isNull);
   });
