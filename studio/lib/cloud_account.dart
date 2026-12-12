@@ -42,6 +42,27 @@ class CloudBackupApi{
     await request('POST','/rest/v1/rpc/save_learning_backup',body:{'expected_revision':revision,'new_snapshot':jsonDecode(snapshot)});
   }
   Future<void> deleteBackup(int revision)async{if(revision<=0)throw ArgumentError('Revision');await request('POST','/rest/v1/rpc/delete_learning_backup',body:{'expected_revision':revision});}
+  static const roomPilot=bool.fromEnvironment('KHUTWA_ROOMS_PILOT');
+  Future<List<Map<String,dynamic>>> roomList()async{
+    if(!roomPilot||!await communityAccess())throw StateError('Unavailable');
+    final data=await request('POST','/rest/v1/rpc/my_learning_rooms',body:{});
+    if(data is! List)throw StateError('Invalid rooms');
+    return data.map((r)=>Map<String,dynamic>.from(r as Map)).toList();
+  }
+  Future<List<Map<String,dynamic>>> roomMessages(int room)async{
+    if(!roomPilot||!await communityAccess())throw StateError('Unavailable');
+    final data=await request('POST','/rest/v1/rpc/read_learning_room',body:{'room':room});
+    if(data is! List)throw StateError('Invalid messages');
+    return data.map((r)=>Map<String,dynamic>.from(r as Map)).toList();
+  }
+  Future<void> roomSend(int room,String message)async{
+    if(!roomPilot||!await communityAccess()||message.trim().isEmpty||message.trim().runes.length>500)throw StateError('Unavailable');
+    await request('POST','/rest/v1/rpc/send_learning_room',body:{'room':room,'message_text':message.trim()});
+  }
+  Future<void> roomModerate(int room,int message,{String? reason})async{
+    if(!roomPilot||!await communityAccess())throw StateError('Unavailable');
+    await request('POST',reason==null?'/rest/v1/rpc/block_learning_room_sender':'/rest/v1/rpc/report_learning_room',body:{'room':room,'message':message,if(reason!=null)'reason_code':reason});
+  }
   Future<bool> communityAccess()async{
     if(!communityPilot||!signedIn)return false;
     final rows=await request('GET','/rest/v1/chat_pilot_members?select=enabled&limit=1');

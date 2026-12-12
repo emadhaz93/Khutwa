@@ -221,6 +221,13 @@ void main(){
     expect(tester.takeException(),isNull);
   });
 
+  testWidgets('closed room list has no invented rooms or messages',(tester)async{
+    await tester.pumpWidget(MaterialApp(home:LearningRoomsPage(api:CloudBackupApi())));await tester.pumpAndSettle();
+    expect(find.text('غرف المحادثة غير متاحة لحسابك حاليًا.'),findsOneWidget);
+    expect(find.byType(LearningRoomPage),findsNothing);
+    expect(tester.takeException(),isNull);
+  });
+
   testWidgets('new navigation separates training and community without enabling live services',(tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!;l.started=true;
     tester.view.physicalSize=const Size(360,740);tester.view.devicePixelRatio=1;

@@ -37,4 +37,6 @@ jobs:
           if [ "$GITHUB_REF_NAME" = khutwa-1.0-redesign ]; then
             docker exec -i "$DB_CONTAINER" psql -U postgres -d khutwa_ci -v ON_ERROR_STOP=1 < supabase/pilot/community_candidate.sql
             docker exec -i "$DB_CONTAINER" psql -U postgres -d khutwa_ci -v ON_ERROR_STOP=1 < supabase/tests/community_candidate.sql
+            docker exec -i "$DB_CONTAINER" psql -U postgres -d khutwa_ci -v ON_ERROR_STOP=1 < supabase/pilot/rooms_candidate.sql
+            docker exec -i "$DB_CONTAINER" psql -U postgres -d khutwa_ci -v ON_ERROR_STOP=1 < supabase/tests/rooms_candidate.sql
           fi

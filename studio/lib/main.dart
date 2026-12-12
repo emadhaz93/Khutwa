@@ -45,6 +45,7 @@ part 'cloud_account.dart';
 part 'dashboard_v1.dart';
 part 'lesson_v1.dart';
 part 'spaces_v1.dart';
+part 'rooms_v1.dart';
 
 const ink=Color(0xff141f35), teal=Color(0xff31765c), cream=Color(0xfff5f6fa), mint=Color(0xffe5f6c8), line=Color(0xffdfe3ed), muted=Color(0xff56647a), gold=Color(0xffd6f969), navy=Color(0xff141f35);
 
@@ -204,6 +205,7 @@ class _ShellState extends State<Shell>{
     DashboardAction(icon:Icons.person_add_alt_1_rounded,title:'الأصدقاء وشركاء التعلم',subtitle:CloudBackupApi.communityPilot?'تجربة مغلقة للحسابات المصرح لها':'سجل الدخول أولًا · تجربة المجتمع غير مفتوحة',onTap:openCommunityAccount),
     const SizedBox(height:12),
     DashboardGroup(children:[
+      DashboardAction(icon:Icons.chat_bubble_outline_rounded,title:'غرف المحادثة حسب المستوى',subtitle:'تجربة نصية مغلقة · ليست مكالمات مباشرة',onTap:()=>openExtra(LearningRoomsPage(api:cloudSession))),
       DashboardAction(icon:Icons.groups_rounded,title:'أندية المحادثة A1–C2',subtitle:'صف تدريبي فردي لكل مستوى',onTap:()=>openExtra(ClubsPage(l:l,session:cloudSession))),
       DashboardAction(icon:Icons.emoji_events_rounded,title:'تحديك الأسبوعي',subtitle:'تحدٍ شخصي من سجلك الفعلي',onTap:()=>openExtra(ClubsPage(l:l,session:cloudSession))),
       DashboardAction(icon:Icons.workspace_premium_rounded,title:'الإنجازات والأوسمة',subtitle:'مكافآت من نشاطك الحقيقي',onTap:()=>openExtra(RewardsPage(l:l))),
