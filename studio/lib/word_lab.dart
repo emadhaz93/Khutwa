@@ -93,6 +93,8 @@ class _GamesHubState extends State<GamesHub>{
     const SizedBox(height:10),gameTile('مهندس الجمل','رتّب الكلمات لبناء جملة من منهجك.',Icons.construction_rounded,const Color(0xffe0f3ea),sentences),
     const SizedBox(height:10),gameTile('الكلمة الناقصة','اختر الحرف الناقص باستخدام المعنى، ثم استمع للنطق.',Icons.spellcheck_rounded,const Color(0xffffebd2),()=>brain(true)),
     const SizedBox(height:10),gameTile('إكمال الفراغ','تحديات من المنهج مع أولوية لأخطائك ومراجعاتك.',Icons.psychology_alt_rounded,const Color(0xffe7e3fb),()=>brain(false)),
+    const SizedBox(height:10),gameTile('مغامرة المدينة','استمع إلى الاتجاهات وحرّك شخصيتك على خريطة تفاعلية.',Icons.map_outlined,const Color(0xffe0f3ea),()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>CityRouteGame(level:level)))),
+    const SizedBox(height:10),gameTile('سوق خطوة','املأ سلة التسوق ونفذ الطلب ضمن الميزانية.',Icons.shopping_basket_outlined,const Color(0xffffebd2),()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>MarketGame(level:level)))),
     const SizedBox(height:13),caption('هذه جولات تدريب مستقلة؛ لا تغيّر نتائج الدروس أو مواعيد المراجعة.')
   ]));
   Widget gameTile(String title,String desc,IconData icon,Color bg,VoidCallback tap)=>glass(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[CircleAvatar(radius:28,backgroundColor:bg,child:Icon(icon,size:30,color:ink)),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(title),caption(desc)]))]),const SizedBox(height:12),fullButton('العب الآن',tap,icon:Icons.play_arrow_rounded)]));
