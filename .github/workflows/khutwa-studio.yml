@@ -93,6 +93,18 @@ jobs:
           dart format lib test
           flutter analyze --no-fatal-infos
           flutter test --reporter expanded
+      - name: Record IP provenance inventory (internal preview, not clearance)
+        run: |
+          python3 studio/test_ip_audit.py
+          python3 studio/ip_audit.py --output ip-evidence/ip-audit.json
+      - name: Upload IP audit evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: Khutwa-IP-Audit
+          path: |
+            ip-evidence/ip-audit.json
+            build/studio/pubspec.lock
+          if-no-files-found: error
       - name: Upload rendered Flutter screen evidence
         if: always()
         uses: actions/upload-artifact@v4

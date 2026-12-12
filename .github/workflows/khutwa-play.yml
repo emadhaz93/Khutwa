@@ -90,6 +90,18 @@ jobs:
           dart format lib test
           flutter analyze --no-fatal-infos
           flutter test --reporter expanded
+      - name: Require documented IP clearance before commercial candidate
+        run: |
+          test -f studio/ip_register.json
+          python3 studio/test_ip_audit.py
+          python3 studio/ip_audit.py --strict --output ip-evidence/ip-audit.json
+      - name: Upload commercial IP audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Khutwa-Commercial-IP-Audit
+          path: ip-evidence/ip-audit.json
+          if-no-files-found: warn
       - name: Install Android 36 platform
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Build unsigned production candidate

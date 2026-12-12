@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "policy": "docs/khutwa-original-by-design.md",
+  "entries": [],
+  "manual_gates": {
+    "brand_clearance": {
+      "status": "pending",
+      "reviewer": "",
+      "evidence": ""
+    },
+    "code_ownership": {
+      "status": "pending",
+      "reviewer": "",
+      "evidence": ""
+    },
+    "dependency_and_native_license_review": {
+      "status": "pending",
+      "reviewer": "",
+      "evidence": ""
+    },
+    "attribution_packaging": {
+      "status": "pending",
+      "reviewer": "",
+      "evidence": ""
+    },
+    "curriculum_and_media_review": {
+      "status": "pending",
+      "reviewer": "",
+      "evidence": ""
+    },
+    "social_content_policy": {
+      "status": "pending",
+      "reviewer": "",
+      "evidence": ""
+    },
+    "legal_signoff": {
+      "status": "pending",
+      "reviewer": "",
+      "evidence": ""
+    }
+  }
+}

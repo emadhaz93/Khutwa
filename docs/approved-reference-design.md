@@ -1,4 +1,6 @@
-# Khutwa Studio — approved reference design
+# Khutwa Studio — historical approved reference design
+
+**Superseded for Reborn visual design:** see [Original by Design](khutwa-original-by-design.md). Retain this record for historical QA only. Artwork and poster rights are pending review; do not reuse as the Reborn brand source or treat approval as a license.
 
 Source of truth: owner-approved poster (114519.png), not the earlier prototype. Reuse the same artwork and visual hierarchy; implement real Flutter widgets rather than screenshot backgrounds.
 
