@@ -837,4 +837,37 @@ void main(){
     expect(find.text('حروفي وأرقامي'),findsOneWidget);expect(find.text('1. الحروف وأسماء الحروف'),findsOneWidget);
     expect(tester.takeException(),isNull);
   });
+
+  test('media scripts and thinking missions have valid answer keys', () async {
+    expect(mediaEpisodes.length,2);
+    for(final episode in mediaEpisodes){
+      expect(episode.lines.length,5);
+      expect(episode.questions.length,3);
+      for(final q in episode.questions)expect(q.options.where((o)=>o==q.answer).length,1);
+    }
+    expect(logicQuests.map((q)=>q.level).toSet(),Learning.levels.toSet());
+    for(final q in logicQuests){expect(q.correct,inInclusiveRange(0,q.choices.length-1));expect(q.choices.toSet().length,3);expect(q.reason,isNotEmpty);}
+    for(final i in [1,2])expect((await rootBundle.load('assets/media/lesson-$i.mp4')).lengthInBytes,greaterThan(10000));
+  });
+  testWidgets('media studio opens podcast with independently toggled transcript', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(home:MediaStudioPage(l:l)));await tester.pumpAndSettle();
+    await tester.tap(find.text('استمع للحلقة').first);await tester.pumpAndSettle();
+    expect(find.byType(PodcastPage),findsOneWidget);
+    expect(find.text(mediaEpisodes.first.lines.first[0]),findsNothing);
+    await tester.tap(find.text('إظهار النص الألماني'));await tester.pumpAndSettle();
+    expect(find.text(mediaEpisodes.first.lines.first[0]),findsOneWidget);
+    expect(tester.takeException(),isNull);
+  });
+  testWidgets('logic mission opens original reasoning challenge', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(home:QuestLibrary(l:l)));await tester.pumpAndSettle();
+    await tester.tap(find.text('حلّ المهمة').first);await tester.pumpAndSettle();
+    expect(find.byType(BrainRound),findsOneWidget);expect(find.text(logicQuests.first.story),findsOneWidget);
+    expect(tester.takeException(),isNull);
+  });
 }
