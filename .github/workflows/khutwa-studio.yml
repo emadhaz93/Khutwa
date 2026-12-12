@@ -1,7 +1,7 @@
 name: Khutwa Flutter Studio
 on:
   push:
-    branches: [flutter-studio, game-lab, adaptive-games, method-curriculum]
+    branches: [flutter-studio, game-lab, adaptive-games, method-curriculum, media-community]
     paths: ['studio/**','.github/workflows/khutwa-studio.yml']
   workflow_dispatch:
 permissions:
@@ -48,6 +48,7 @@ jobs:
           icon=$(find "$FLUTTER_ROOT/bin/cache/artifacts" -name MaterialIcons-Regular.otf -print -quit); test -n "$icon"; cp "$icon" studio/assets/fonts/
           cp /usr/share/doc/fonts-noto-core/copyright studio/assets/font-license.txt
           python3 studio/welcome_film.py
+          python3 studio/lesson_films.py
       - name: Generate separate native Android host
         env:
           HAS_STABLE_SIGNING: ${{ secrets.KHUTWA_PREVIEW_KEYSTORE_B64 != '' }}
@@ -69,7 +70,7 @@ jobs:
           assert old in g, 'Unexpected application ID'
           gradle.write_text(g.replace(old,'applicationId = "'+package+'"'))
           p=Path('build/studio/android/app/src/main/AndroidManifest.xml')
-          s=p.read_text().replace('android:label="studio"','android:label="خطوة 0.24"')
+          s=p.read_text().replace('android:label="studio"','android:label="خطوة 0.25"')
           s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>')
           s=s.replace('<application','<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.INTERNET" />\n    <application',1)
           s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.speech.RecognitionService" /></intent>',1)
@@ -96,14 +97,17 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.24-Coexist-Screens
+          name: Khutwa-Studio-0.25-Coexist-Screens
           path: build/studio/evidence/*.png
           if-no-files-found: warn
       - name: Build optimized native Flutter Android preview
         working-directory: build/studio
+        env:
+          KHUTWA_CLOUD_URL: ${{ vars.KHUTWA_CLOUD_URL }}
+          KHUTWA_CLOUD_PUBLIC_KEY: ${{ vars.KHUTWA_CLOUD_PUBLIC_KEY }}
         run: |
           for attempt in 1 2 3; do
-            if flutter build apk --release; then exit 0; fi
+            if flutter build apk --release --dart-define="KHUTWA_CLOUD_URL=$KHUTWA_CLOUD_URL" --dart-define="KHUTWA_CLOUD_PUBLIC_KEY=$KHUTWA_CLOUD_PUBLIC_KEY"; then exit 0; fi
             if [ "$attempt" -lt 3 ]; then sleep $((attempt * 20)); fi
           done
           exit 1
@@ -137,9 +141,9 @@ jobs:
           "$aapt" dump badging build/studio/build/app/outputs/flutter-apk/app-release.apk > /tmp/khutwa-badging.txt
           grep -F "package: name='$KHUTWA_PACKAGE'" /tmp/khutwa-badging.txt
           mkdir -p output
-          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-Studio-0.24-Coexist.apk
+          cp build/studio/build/app/outputs/flutter-apk/app-release.apk output/Khutwa-Studio-0.25-Coexist.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Studio-0.24-Coexist-Preview
-          path: output/Khutwa-Studio-0.24-Coexist.apk
+          name: Khutwa-Studio-0.25-Coexist-Preview
+          path: output/Khutwa-Studio-0.25-Coexist.apk
           if-no-files-found: error
