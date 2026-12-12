@@ -117,7 +117,7 @@ class _ShellState extends State<Shell>{
   }
   @override Widget build(BuildContext context){
     if(!l.started){
-      if(quickLanguage!=null)return QuickStartPage(l:l,lang:quickLanguage!,onBack:()=>setState(()=>quickLanguage=null),onAdvanced:()=>setState((){quickLanguage=null;welcomed=true;}),onDone:()=>setState((){quickLanguage=null;tab=0;}));
+      if(quickLanguage!=null)return QuickStartPage(l:l,lang:quickLanguage!,onBack:()=>setState(()=>quickLanguage=null),onAdvanced:()=>setState((){quickLanguage=null;welcomed=true;}),onDone:(){setState((){quickLanguage=null;tab=0;fullGerman=l.uiLang=='ar';});if(l.uiLang=='ar'){WidgetsBinding.instance.addPostFrameCallback((_){if(mounted)open(l.next);});}});
       if(!welcomed)return WelcomePage(l:l,onStart:()=>setState(()=>welcomed=true),onQuickStart:(lang)=>setState(()=>quickLanguage=lang));
       return SetupPage(l:l,onDone:()=>setState((){}));
     }

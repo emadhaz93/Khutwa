@@ -34,7 +34,7 @@ class _QuickStartPageState extends State<QuickStartPage>{
    else caption(t('A1','A1 starter course','Parcours initial A1')),
    const SizedBox(height:10),Text(t('إن كنت مبتدئًا، اترك A1. يمكنك تغيير الاختيار لاحقًا.','You can change your settings later.','Vous pourrez modifier vos paramètres plus tard.'),style:const TextStyle(color:muted,fontSize:13)),
    const SizedBox(height:24),
-   fullButton(t('ابدأ درسك الأول','Start my first lesson','Commencer ma première leçon'),busy?null:start,icon:Icons.play_arrow_rounded),
+   fullButton(t('ابدأ درسك الأول','Start learning','Commencer à apprendre'),busy?null:start,icon:Icons.play_arrow_rounded),
    const SizedBox(height:8),
    TextButton(onPressed:busy?null:widget.onAdvanced,child:Text(t('لغة أخرى أو إعدادات متقدمة','Other language or advanced settings','Autre langue ou réglages avancés'))),
   ])))),

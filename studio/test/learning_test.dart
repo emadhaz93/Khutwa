@@ -125,7 +125,8 @@ void main(){
     expect(find.byType(QuickStartPage),findsOneWidget);await capture(tester,shot,'39-quick-start');
     await tester.tap(find.widgetWithText(ChoiceChip,'A2'));await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('ابدأ درسك الأول'));await tester.tap(find.text('ابدأ درسك الأول'));await tester.pumpAndSettle();
-    expect(l.started,isTrue);expect(l.level,'A2');expect(l.minutes,5);expect(find.byKey(const ValueKey('v1-start-lesson')),findsOneWidget);
+    expect(l.started,isTrue);expect(l.level,'A2');expect(l.minutes,5);expect(find.byType(BriefPage),findsOneWidget);
+    await tester.tap(find.byType(BackButton));await tester.pumpAndSettle();expect(find.byKey(const ValueKey('v1-start-lesson')),findsOneWidget);
     expect(tester.takeException(),isNull);
   });
 
@@ -662,7 +663,7 @@ void main(){
     addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();
     expect(find.byIcon(Icons.play_arrow_rounded),findsNothing);
-    await tester.tap(find.text('ابدأ الآن'));await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('تخصيص رحلتي'),140);await tester.tap(find.text('تخصيص رحلتي'));await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('interface')));await tester.pumpAndSettle();
     await tester.tap(find.text('English').last);await tester.pumpAndSettle();
     expect(find.text('Teaching language'),findsOneWidget);
