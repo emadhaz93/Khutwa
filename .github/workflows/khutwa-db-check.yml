@@ -1,0 +1,35 @@
+name: Khutwa database security checks
+on:
+  push:
+    branches: [cloud-ready]
+    paths: ['supabase/**','.github/workflows/khutwa-db-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated-db:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci_only_password
+          POSTGRES_DB: khutwa_ci
+        options: >-
+          --health-cmd "pg_isready -U postgres -d khutwa_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply migrations and test account isolation in disposable database
+        env:
+          DB_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          test -n "$DB_CONTAINER"
+          docker exec -i "$DB_CONTAINER" psql -U postgres -d khutwa_ci -v ON_ERROR_STOP=1 < supabase/tests/ci_auth_stub.sql
+          for file in supabase/migrations/*.sql; do
+            docker exec -i "$DB_CONTAINER" psql -U postgres -d khutwa_ci -v ON_ERROR_STOP=1 < "$file"
+          done
+          docker exec -i "$DB_CONTAINER" psql -U postgres -d khutwa_ci -v ON_ERROR_STOP=1 < supabase/tests/accounts_security.sql
