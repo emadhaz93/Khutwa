@@ -6,7 +6,7 @@ class CloudBackupApi{
   static const key=String.fromEnvironment('KHUTWA_CLOUD_PUBLIC_KEY');
   static bool get configured{
     final u=Uri.tryParse(url);
-    return u!=null&&u.scheme=='https'&&u.host.endsWith('.supabase.co')&&u.path.isEmpty&&u.userInfo.isEmpty&&!u.hasQuery&&!u.hasFragment&&key.startsWith('sb_publishable_');
+    return u!=null&&u.scheme=='https'&&RegExp(r'^[a-z0-9]+\.supabase\.co$').hasMatch(u.host)&&!u.hasPort&&u.path.isEmpty&&u.userInfo.isEmpty&&!u.hasQuery&&!u.hasFragment&&RegExp(r'^sb_publishable_[A-Za-z0-9_-]+$').hasMatch(key);
   }
   static const communityPilot=bool.fromEnvironment('KHUTWA_COMMUNITY_PILOT');
   String? _access;
@@ -41,6 +41,7 @@ class CloudBackupApi{
   Future<void> save(int revision,String snapshot)async{
     await request('POST','/rest/v1/rpc/save_learning_backup',body:{'expected_revision':revision,'new_snapshot':jsonDecode(snapshot)});
   }
+  Future<void> deleteBackup(int revision)async{if(revision<=0)throw ArgumentError('Revision');await request('POST','/rest/v1/rpc/delete_learning_backup',body:{'expected_revision':revision});}
   Future<Map<String,dynamic>?> profile()async{final rows=await request('GET','/rest/v1/learner_profiles?select=username,discoverable,practice_level,practice_language,partner_opt_in&limit=1');if(rows is! List)throw StateError('Invalid profile');return rows.isEmpty?null:Map<String,dynamic>.from(rows.first as Map);}
   Future<void> saveProfile(String username,bool discoverable,{String? level,String? language,bool partner=false})async{if(!communityPilot||!RegExp(r'^[a-z][a-z0-9_]{3,23}$').hasMatch(username))throw ArgumentError('Username');final user=await request('GET','/auth/v1/user');if(user is! Map||user['id'] is! String)throw StateError('Invalid user');final existing=await profile();final data={'username':username,'discoverable':discoverable,'practice_level':level,'practice_language':language,'partner_opt_in':partner};if(existing==null){await request('POST','/rest/v1/learner_profiles',body:{'user_id':user['id'],...data});}else{await request('PATCH','/rest/v1/learner_profiles?user_id=eq.${user['id']}',body:data);}}
   Future<void> sendRequest(String username)async{if(!communityPilot||!RegExp(r'^[a-z][a-z0-9_]{3,23}$').hasMatch(username))throw ArgumentError('Username');await request('POST','/rest/v1/rpc/request_learner',body:{'exact_username':username});}
@@ -89,6 +90,14 @@ class _CloudAccountPageState extends State<CloudAccountPage>{
       await api.save(latest==null?0:latest['revision'] as int,widget.l.exportProgress());remote=await api.read();notice('تم حفظ نسخة تقدمك في الحساب.');
     });
   }
+  Future<void> deleteCloud()async{
+    await run(()async{
+      final latest=await api.read();if(latest==null){if(mounted)setState(()=>remote=null);notice('لا توجد نسخة سحابية لحذفها.');return;}
+      if(!mounted)return;
+      if(!await confirm('حذف نسخة التقدم السحابية؟','سيتم حذف النسخة المحفوظة في حسابك فقط. لن يُحذف حسابك أو تقدمك المحلي.'))return;
+      await api.deleteBackup(latest['revision'] as int);if(mounted)setState(()=>remote=null);notice('تم حذف النسخة السحابية.');
+    });
+  }
   Future<void> restore()async{
     await run(()async{
       final latest=await api.read();if(latest==null){notice('لا توجد نسخة سحابية بعد.');return;}
@@ -112,6 +121,7 @@ class _CloudAccountPageState extends State<CloudAccountPage>{
     ]else...[
       heading('حسابك متصل'),caption(remote==null?'لا توجد نسخة سحابية معروفة.':'آخر نسخة: ${remote!['updated_at']}'),const SizedBox(height:10),
       fullButton('حفظ نسخة الآن',busy?null:upload,icon:Icons.cloud_upload_outlined),const SizedBox(height:10),OutlinedButton.icon(onPressed:busy?null:restore,icon:const Icon(Icons.cloud_download_outlined),label:const Text('استعادة نسخة الحساب')),
+      if(remote!=null)TextButton.icon(onPressed:busy?null:deleteCloud,icon:const Icon(Icons.delete_outline),label:const Text('حذف نسخة التقدم السحابية')),
       if(CloudBackupApi.communityPilot)OutlinedButton.icon(onPressed:busy?null:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>ConnectPilotPage(api:api))),icon:const Icon(Icons.people_outline),label:const Text('اسم المستخدم وطلبات الإضافة')),
       TextButton(onPressed:busy?null:()=>run(()async{await api.signOut();sent=false;remote=null;code.clear();}),child:const Text('تسجيل الخروج'))
     ],
