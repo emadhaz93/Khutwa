@@ -50,7 +50,7 @@ class _ExamCenterState extends State<ExamCenter>{
   ]));
 }
 class ExamPage extends StatefulWidget{
-  const ExamPage({super.key,required this.l,required this.level,required this.form,required this.items,this.methodChapter);
+  const ExamPage({super.key,required this.l,required this.level,required this.form,required this.items,this.methodChapter});
   final Learning l;final String level;final int form;final List<ExamItem> items;final String? methodChapter;
   @override State<ExamPage> createState()=>_ExamPageState();
 }
