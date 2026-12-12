@@ -104,6 +104,22 @@ void main(){
   final u=restoredCourseUnits.firstWhere((u)=>u.level=='C2');final target=find.byKey(ValueKey('library-unit-${u.id}'));await t.ensureVisible(target);await t.pumpAndSettle();await t.tap(target);await t.pumpAndSettle();
   expect(t.widget<AcademyBrief>(find.byType(AcademyBrief)).unit.id,u.id);expect(find.text('شرح الدرس'),findsOneWidget);await capture(t,key,'20-course-lesson');
  });
+ test('original chapter sequencing and independent transfer use valid unique tasks',()async{
+  final p=Progress(await SharedPreferences.getInstance()),c=khutwaChapter01;
+  expect(c.lessons.length,5);expect(c.transfer.tasks.length,6);expect(c.phrases.length,4);
+  expect(suggestedUnit(p,'A1').id,c.lessons.first.id);
+  for(final u in [...c.lessons,c.transfer]){expect(u.tasks.map((q)=>q.kind).toSet().length,3);for(final q in u.tasks){expect(q.matches(q.answer),isTrue);if(q.options.isNotEmpty)expect(q.options.where(q.matches).length,1);}}
+  for(final u in c.lessons){await p.saveAcademy(u.id,u.tasks.length,u.tasks.length);}
+  expect(suggestedUnit(p,'A1').id,c.transfer.id);expect(originalCourseUnits.map((u)=>u.id).toSet().length,originalCourseUnits.length);
+ });
+ testWidgets('original chapter opens authored lesson and independent transfer',(t)async{
+  t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
+  final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey(),c=khutwaChapter01;
+  await t.pumpWidget(RepaintBoundary(key:key,child:MaterialApp(theme:ThemeData.dark(),home:ChapterPage(chapter:c,store:p))));await t.pumpAndSettle();await capture(t,key,'21-original-chapter');
+  final first=find.byKey(const ValueKey('chapter-lesson-0'));await t.ensureVisible(first);await t.pumpAndSettle();await t.tap(first);await t.pumpAndSettle();expect(t.widget<AcademyBrief>(find.byType(AcademyBrief)).unit.id,c.lessons.first.id);await capture(t,key,'22-original-lesson');
+  await t.tap(find.byType(BackButton));await t.pumpAndSettle();
+  final transfer=find.text('اختبار الفصل');await t.scrollUntilVisible(transfer,120);await t.ensureVisible(transfer);await t.pumpAndSettle();await t.tap(transfer);await t.pumpAndSettle();expect(t.widget<AcademyBrief>(find.byType(AcademyBrief)).unit.id,c.transfer.id);
+ });
  test('repair prompts exist on subsequent turns and are distinct',(){for(final c in cases){expect(c.steps.skip(1).any((s)=>s.repairLine!=null),isTrue);for(final s in c.steps){if(s.repairLine!=null)expect(s.repairLine,isNot(s.line));}}});
  test('authored cases have valid choices, writing and explanation',(){expect(cases.length,3);for(final c in cases){expect(c.steps.length,5);expect(c.steps.any((s)=>s.writing),isTrue);for(final s in c.steps){expect(s.matches(s.answer),isTrue);expect(s.matches('xyz'),isFalse);if(!s.writing)expect(s.options.where(s.matches).length,1);expect(s.feedback,isNotEmpty);}}});
  test('best result persists and does not decrease',()async{final prefs=await SharedPreferences.getInstance();final p=Progress(prefs);await p.record(cases.first,4);await p.record(cases.first,2);expect(Progress(prefs).best[cases.first.id],4);});

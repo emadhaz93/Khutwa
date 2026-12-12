@@ -14,6 +14,7 @@ part 'study_space.dart';
 part 'spoken_dialogue.dart';
 part 'restored_course.dart';
 part 'course_library.dart';
+part 'khutwa_method.dart';
 
 const bg=Color(0xff141720), surface=Color(0xff232733), accent=Color(0xffd8edb9), subdued=Color(0xffb8bdcb), white=Color(0xfff8f6ee), rust=Color(0xffffba9e);
 void main() async {WidgetsFlutterBinding.ensureInitialized();runApp(AdultApp(store:Progress(await SharedPreferences.getInstance())));}
@@ -78,7 +79,7 @@ class _HomeState extends State<Home>{
      over('YOUR ARCHIVE'),gap(8),title('رحلتك حتى الآن',size:30),small('نتائجك محفوظة محليًا. ليست شهادة مستوى.'),gap(18),ReviewEntry(store:store),gap(24),
      title('المواقف اليومية',size:20),gap(6),for(final c in cases)CaseRow(c:c,best:store.best[c.id],onTap:()=>open(c)),
      gap(16),title('الأكاديمية والامتحانات',size:20),gap(8),
-     for(final u in [...academyUnits,...academyExams,...restoredCourseUnits.where((u)=>store.academyBest(u.id)!=null)])ListTile(contentPadding:EdgeInsets.zero,title:Text(u.name),subtitle:small(store.academyBest(u.id)==null?'لم تبدأ بعد':'أفضل نتيجة ${store.academyBest(u.id)} / ${u.tasks.length}'),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyBrief(unit:u,store:store)))),
+     for(final u in [...originalCourseUnits,...originalCourseExams,...restoredCourseUnits.where((u)=>store.academyBest(u.id)!=null)])ListTile(contentPadding:EdgeInsets.zero,title:Text(u.name),subtitle:small(store.academyBest(u.id)==null?'لم تبدأ بعد':'أفضل نتيجة ${store.academyBest(u.id)} / ${u.tasks.length}'),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyBrief(unit:u,store:store)))),
     ],
    ])))),
   ]),bottomNavigationBar:GlassDock(selected:tab,onSelect:select));

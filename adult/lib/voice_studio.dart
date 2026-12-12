@@ -82,14 +82,14 @@ class DeviceVoiceInput implements VoiceInput{
  @override Future<void> cancel()async{await engine.cancel();}
 }
 class VoiceStudio extends StatefulWidget{
- const VoiceStudio({super.key,required this.level,this.voice});
- final String level;final VoiceInput? voice;
+ const VoiceStudio({super.key,required this.level,this.voice,this.customPhrases});
+ final String level;final VoiceInput? voice;final List<VoicePhrase>? customPhrases;
  @override State<VoiceStudio> createState()=>_VoiceStudioState();
 }
 class _VoiceStudioState extends State<VoiceStudio> with WidgetsBindingObserver{
  late final VoiceInput voice=widget.voice??DeviceVoiceInput();final tts=FlutterTts();
  int at=0,epoch=0;bool busy=false,consent=false,prepared=false,finalResult=false,active=false,playing=false;String heard='',message='';
- List<VoicePhrase> get phrases=>voiceLessons[widget.level]!;
+ List<VoicePhrase> get phrases=>widget.customPhrases??voiceLessons[widget.level]!;
  VoicePhrase get phrase=>phrases[at];
  @override void initState(){super.initState();WidgetsBinding.instance.addObserver(this);}
  Future<void> quiet()async{try{await tts.stop().timeout(const Duration(seconds:2));}catch(_){}}

@@ -35,8 +35,8 @@ class StudySpace extends StatelessWidget{
  void push(BuildContext context,Widget screen)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>screen));
  @override Widget build(BuildContext context){
   final level=store.studyLevel;
-  final units=[...academyUnits,...restoredCourseUnits].where((u)=>u.level==level).toList();
-  final next=units.firstWhere((u)=>(store.academyBest(u.id)??-1)<(u.tasks.length*.8).ceil(),orElse:()=>units.first);
+  final units=originalCourseUnits.where((u)=>u.level==level).toList();
+  final next=suggestedUnit(store,level);
   final finished=units.where((u)=>store.academyBest(u.id)!=null).length;
   final mistakes=reviewSources.fold<int>(0,(n,u)=>n+store.mistakes(u).length);
   final exam=academyExams.firstWhere((u)=>u.level==level);

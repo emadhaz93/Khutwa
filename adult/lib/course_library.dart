@@ -5,7 +5,7 @@ class CourseLibraryEntry extends StatelessWidget{
  @override Widget build(BuildContext context){
   final count=restoredCourseUnits.where((u)=>u.level==level).length;
   return Material(color:surface,borderRadius:BorderRadius.circular(22),child:InkWell(key:const ValueKey('extended-course'),borderRadius:BorderRadius.circular(22),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>CourseLibrary(store:store,initialLevel:level))),child:Padding(padding:const EdgeInsets.all(17),child:Row(children:[
-   const Icon(Icons.library_books_outlined,size:31,color:accent),const SizedBox(width:13),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[title('المكتبة المنهجية',size:20),gap(6),small('$count دروس إضافية في $level · شرح وأمثلة وتمارين') ])),const Icon(Icons.chevron_left,color:accent),
+   const Icon(Icons.library_books_outlined,size:31,color:accent),const SizedBox(width:13),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[title('الأرشيف التعليمي',size:20),gap(6),small('$count دروس من المشروع السابق · خارج مسار منهج خطوة الجديد') ])),const Icon(Icons.chevron_left,color:accent),
   ]))));
  }
 }
@@ -19,7 +19,7 @@ class _CourseLibraryState extends State<CourseLibrary>{
   final all=restoredCourseUnits.where((u)=>u.level==level).toList();
   final visible=all.where((u)=>(filter=='all'||(filter=='grammar'?u.id.contains('studio-grammar-'):u.id.contains('method-de-')))&&[u.name,u.goal,...u.notes.expand((n)=>[n.$1,n.$2])].join(' ').toLowerCase().contains(query.trim().toLowerCase())).toList();
   final complete=all.where((u)=>(widget.store.academyBest(u.id)??-1)>=(u.tasks.length*.8).ceil()).length;
-  return Scaffold(appBar:AppBar(title:const Text('المكتبة المنهجية')),body:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+  return Scaffold(appBar:AppBar(title:const Text('الأرشيف التعليمي')),body:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
    Padding(padding:const EdgeInsets.fromLTRB(20,8,20,12),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     over('LEARNING LIBRARY'),gap(6),title('تعلّم القاعدة وطبّقها',size:26),gap(8),
     Wrap(spacing:6,runSpacing:4,children:[for(final v in academyLevels)ChoiceChip(key:ValueKey('library-$v'),label:Text(v),selected:v==level,onSelected:(_)=>setState(()=>level=v))]),gap(8),
