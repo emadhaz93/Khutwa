@@ -944,4 +944,57 @@ void main(){
     expect(find.text('تم الإنجاز'),findsOneWidget);
     expect(tester.takeException(),isNull);
   });
+
+  test('interactive city paths and shopping missions are solvable at every level',(){
+    expect(routeMissions.map((m)=>m.level).toSet(),Learning.levels.toSet());
+    expect(shopMissions.map((m)=>m.level).toSet(),Learning.levels.toSet());
+    for(final m in routeMissions){
+      final board=RouteBoard(m);
+      expect(m.path.length,m.instructions.length+1);
+      expect(board.move(board.position),isFalse);
+      for(final p in m.path.skip(1)){expect(board.adjacent(p),isTrue);expect(board.move(p),isTrue);}
+      expect(board.complete,isTrue);
+      expect(board.position,m.path.last);
+      expect(board.errors,0);
+    }
+    for(final m in shopMissions){
+      final basket=ShopBasket(m);
+      expect(basket.correct,isFalse);
+      for(final e in m.required.entries){basket.change(e.key,e.value);}
+      expect(basket.remaining,greaterThanOrEqualTo(0));
+      expect(basket.correct,isTrue);
+      basket.change(m.required.keys.first,1);
+      expect(basket.correct,isFalse);
+    }
+  });
+  testWidgets('city game moves player across actual tiles and gives feedback',(tester)async{
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    final shot=GlobalKey();
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:const MaterialApp(home:CityRouteGame(level:'A1'))));await tester.pumpAndSettle();
+    await tester.tap(find.text('إظهار التعليمات الألمانية'));await tester.pumpAndSettle();
+    expect(find.text('Geh nach rechts.'),findsOneWidget);
+    await capture(tester,shot,'34-city-route-game');
+    for(final cell in [3,7,4,5]){
+      final tile=find.byKey(ValueKey('route-cell-$cell'));
+      await tester.ensureVisible(tile);await tester.pumpAndSettle();await tester.tap(tile.hitTestable());await tester.pumpAndSettle();
+    }
+    expect(find.text('وصلت! أحسنت تنفيذ التعليمات.'),findsOneWidget);
+    expect(find.text('3 / 3 خطوات صحيحة · 1 محاولات غير صحيحة'),findsOneWidget);
+    expect(tester.takeException(),isNull);
+  });
+  testWidgets('market game adds quantities and validates basket',(tester)async{
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(const MaterialApp(home:MarketGame(level:'A1')));await tester.pumpAndSettle();
+    for(final i in [0,2,2]){
+      final key=find.byKey(ValueKey('shop-plus-$i'));
+      await tester.ensureVisible(key);await tester.pumpAndSettle();await tester.tap(key.hitTestable());await tester.pumpAndSettle();
+    }
+    expect(find.text('المتبقي: 1 €'),findsOneWidget);
+    final button=find.text('تحقق من الطلب');
+    await tester.scrollUntilVisible(button.hitTestable(),150,scrollable:find.byType(Scrollable).first);await tester.pumpAndSettle();await tester.tap(button.hitTestable());await tester.pumpAndSettle();
+    expect(find.text('أحسنت! نفذت قائمة التسوق دون تجاوز الميزانية.'),findsOneWidget);
+    expect(tester.takeException(),isNull);
+  });
 }
