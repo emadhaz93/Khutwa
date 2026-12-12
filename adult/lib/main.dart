@@ -85,14 +85,17 @@ class _SessionState extends State<Session>{
  final input=TextEditingController();final tts=FlutterTts();int index=0,score=0;String selected='';bool checked=false,right=false,busy=false,done=false;String? failure;
  final responses=<String>[];
  final feedbackKey=GlobalKey();
+ int audioEpoch=0;Future<void> audioQueue=Future.value();
+ DialogueStep? get previous=>index==0?null:widget.c.steps[index-1];
+ String get prompt=>previous!=null&&!previous!.matches(responses[index-1])&&step.repairLine!=null?step.repairLine!:step.line;
  DialogueStep get step=>widget.c.steps[index];
  List<String> get choices {final options=step.options;if(options.isEmpty)return options;final shift=(index+cases.indexOf(widget.c)+1)%options.length;return [...options.skip(shift),...options.take(shift)];}
- Future<void> listen()async{try{await tts.setLanguage('de-DE');await tts.setSpeechRate(.43);await tts.speak(step.line);}catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('الصوت غير متاح على هذا الجهاز.')));}}
+ void listen(){final token=++audioEpoch;final text=prompt;audioQueue=audioQueue.then((_)async{try{await tts.stop().timeout(const Duration(seconds:2));if(!mounted||token!=audioEpoch)return;await tts.setLanguage('de-DE').timeout(const Duration(seconds:2));if(!mounted||token!=audioEpoch)return;await tts.setSpeechRate(.43).timeout(const Duration(seconds:2));if(!mounted||token!=audioEpoch)return;await tts.speak(text).timeout(const Duration(seconds:3));}catch(_){if(mounted&&token==audioEpoch)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('الصوت غير متاح على هذا الجهاز.')));}});}
  void check(){FocusScope.of(context).unfocus();final value=step.writing?input.text:selected;if(value.trim().isEmpty||checked)return;setState((){right=step.matches(value);if(right)score++;responses.add(value);checked=true;});
   WidgetsBinding.instance.addPostFrameCallback((_){final target=feedbackKey.currentContext;if(mounted&&target!=null){Scrollable.ensureVisible(target,alignment:0.15,duration:MediaQuery.of(context).disableAnimations?Duration.zero:const Duration(milliseconds:220));}});
  }
- Future<void> stopAudio()async{try{await tts.stop();}catch(_){}}
- Future<void> advance()async{if(!checked||busy)return;if(index+1<widget.c.steps.length){setState(()=>busy=true);await stopAudio();if(mounted)setState((){index++;selected='';input.clear();checked=false;busy=false;});return;}
+ void stopAudio(){audioEpoch++;audioQueue=audioQueue.then((_)async{try{await tts.stop().timeout(const Duration(seconds:2));}catch(_){}});}
+ Future<void> advance()async{if(!checked||busy)return;stopAudio();if(index+1<widget.c.steps.length){setState((){index++;selected='';input.clear();checked=false;});return;}
   setState((){busy=true;failure=null;});try{await widget.store.record(widget.c,score);if(mounted)setState(()=>done=true);}catch(_){if(mounted)setState(()=>failure='تعذر الحفظ. أعد المحاولة.');}finally{if(mounted)setState(()=>busy=false);}
  }
  @override void dispose(){input.dispose();stopAudio();super.dispose();}
@@ -102,7 +105,8 @@ class _SessionState extends State<Session>{
   ],gap(),FilledButton(onPressed:()=>Navigator.pop(context),child:const Text('العودة للمواقف'))]));
   return Scaffold(appBar:AppBar(title:Text('${index+1} / ${widget.c.steps.length}'),actions:[Padding(padding:const EdgeInsetsDirectional.only(end:18),child:Center(child:over(widget.c.level)))]),body:SingleChildScrollView(key:ValueKey(index),padding:const EdgeInsets.all(20),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
    LinearProgressIndicator(value:(index+(checked?1:0))/widget.c.steps.length,color:accent,backgroundColor:surface),gap(24),
-   over('DIALOGUE'),gap(8),block(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[Row(children:[Expanded(child:over(step.speaker.toUpperCase())),IconButton(onPressed:busy?null:listen,tooltip:'استمع',icon:const Icon(Icons.volume_up_outlined,color:accent))]),gap(8),de(step.line,size:23)])),gap(22),
+   if(previous!=null&&step.repairLine!=null&&!previous!.matches(responses[index-1]))... [small('طلب الطرف الآخر توضيحًا بعد ردك السابق.'),gap(8)],
+   over('DIALOGUE'),gap(8),block(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[Row(children:[Expanded(child:over(step.speaker.toUpperCase())),IconButton(onPressed:busy?null:listen,tooltip:'استمع',icon:const Icon(Icons.volume_up_outlined,color:accent))]),gap(8),de(prompt,size:23)])),gap(22),
    title(step.task,size:19),gap(12),
    if(step.writing)TextField(controller:input,enabled:!checked,textDirection:TextDirection.ltr,onChanged:(_)=>setState((){}),decoration:const InputDecoration(hintText:'Antwort auf Deutsch …',border:OutlineInputBorder()))
    else for(final option in choices)Padding(padding:const EdgeInsets.only(bottom:9),child:OutlinedButton(style:OutlinedButton.styleFrom(padding:const EdgeInsets.all(15),alignment:Alignment.centerLeft,backgroundColor:selected==option?const Color(0xff35594c):surface,side:BorderSide(color:selected==option?accent:const Color(0xff34434d)),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(12))),onPressed:checked?null:()=>setState(()=>selected=option),child:de(option,size:16))),
