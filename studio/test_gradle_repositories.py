@@ -26,5 +26,15 @@ class RepositoryTest(unittest.TestCase):
                 self.assertIn(ENDPOINTS[0],path.read_text())
                 self.assertNotIn("mavenCentral()",path.read_text())
             self.assertIn("gradlePluginPortal()",s.read_text())
+            first=[path.read_text() for path in (s,h,p)]
+            prepare(sdk,a,ENDPOINTS[0])
+            self.assertEqual(first,[path.read_text() for path in (s,h,p)])
+            prepare(sdk,a,ENDPOINTS[1])
+            for path in (s,h,p):
+                self.assertIn(ENDPOINTS[1],path.read_text())
+                self.assertNotIn(ENDPOINTS[0],path.read_text())
+            self.assertEqual(s.read_text().count("pluginManagement"),1)
+            s.write_text("pluginManagement { repositories { mavenCentral() } }")
+            with self.assertRaises(RuntimeError):prepare(sdk,a,ENDPOINTS[0])
             with self.assertRaises(ValueError):prepare(sdk,a,"http://untrusted.invalid")
 if __name__=="__main__": unittest.main()

@@ -68,7 +68,9 @@ jobs:
           path: build/adult/evidence/*.png
           if-no-files-found: warn
       - name: Official Maven endpoints
-        run: python3 studio/prepare_gradle_repositories.py "$FLUTTER_ROOT" build/adult/android
+        run: |
+          python3 studio/test_gradle_repositories.py
+          python3 studio/prepare_gradle_repositories.py "$FLUTTER_ROOT" build/adult/android
       - name: Build and verify APK
         working-directory: build/adult
         run: |
