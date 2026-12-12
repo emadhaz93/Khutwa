@@ -942,6 +942,14 @@ void main(){
     for(final q in logicQuests){expect(q.correct,inInclusiveRange(0,q.choices.length-1));expect(q.choices.toSet().length,3);expect(q.reason,isNotEmpty);}
     for(final i in [1,2])expect((await rootBundle.load('assets/media/lesson-$i.mp4')).lengthInBytes,greaterThan(10000));
   });
+  testWidgets('media studio filter shows only chosen format',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    await tester.pumpWidget(MaterialApp(home:MediaStudioPage(l:l)));await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip,'فيديو'));await tester.pumpAndSettle();
+    expect(find.text('شاهد الدرس'),findsWidgets);expect(find.text('استمع للحلقة'),findsNothing);
+    expect(tester.takeException(),isNull);
+  });
+
   testWidgets('media studio opens podcast with independently toggled transcript', (tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!;
     tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
@@ -950,7 +958,7 @@ void main(){
     await tester.tap(find.text('استمع للحلقة').first);await tester.pumpAndSettle();
     expect(find.byType(PodcastPage),findsOneWidget);
     expect(find.text(mediaEpisodes.first.lines.first[0]),findsNothing);
-    await tester.tap(find.text('إظهار النص الألماني'));await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('إظهار النص الألماني'),120);await tester.tap(find.text('إظهار النص الألماني'));await tester.pumpAndSettle();
     expect(find.text(mediaEpisodes.first.lines.first[0]),findsOneWidget);
     expect(tester.takeException(),isNull);
   });

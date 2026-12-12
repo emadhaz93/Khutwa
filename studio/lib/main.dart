@@ -162,10 +162,12 @@ class _ShellState extends State<Shell>{
     final level=l.level,unit=l.next;
     return [
       const RebornSectionTitle(index:'02',label:'PRACTICE',title:'مختبر المهارات',subtitle:'استمع، تكلم، العب واختبر ما تعلّمته.'),
-      const SizedBox(height:18),const DashboardHeading('الصوت والمحادثة','مهارات تستخدمها في الحياة اليومية'),const SizedBox(height:8),
+      const SizedBox(height:14),
+      MediaEditorialRow(index:0,title:'بودكاست وفيديو',detail:'استوديو خطوة · استماع ومشاهدة',action:'افتح الاستوديو',kind:0,onTap:()=>openExtra(MediaStudioPage(l:l))),
+      const SizedBox(height:15),const DashboardHeading('الصوت والمحادثة','مهارات تستخدمها في الحياة اليومية'),const SizedBox(height:8),
       SpaceTilePair(first:SpaceTile(icon:Icons.forum_rounded,title:'المحادثات',subtitle:'مواقف تدريبية',tone:0,onTap:()=>showTraining(2)),second:SpaceTile(icon:Icons.record_voice_over_rounded,title:'Shadowing',subtitle:'استمع وكرّر',tone:2,onTap:()=>openExtra(const ShadowLibrary()))),
       const SizedBox(height:9),
-      SpaceTilePair(first:SpaceTile(icon:Icons.headphones_rounded,title:'بودكاست وفيديو',subtitle:'استوديو خطوة',tone:3,onTap:()=>openExtra(MediaStudioPage(l:l))),second:SpaceTile(icon:Icons.mic_rounded,title:'مختبر النطق',subtitle:'مقارنة النص الملتقط',tone:1,onTap:()=>openExtra(unit.words.isEmpty?const ListeningLibrary():SpeakingPage(unit:unit,phrases:unit.words)))),
+      DashboardAction(icon:Icons.mic_rounded,title:'مختبر النطق',subtitle:'مقارنة النص الملتقط',onTap:()=>openExtra(unit.words.isEmpty?const ListeningLibrary():SpeakingPage(unit:unit,phrases:unit.words))),
       const SizedBox(height:20),const DashboardHeading('التدريب والاختبارات','تدريبات وتقييمات مبنية على محتواك'),const SizedBox(height:8),
       SpaceTilePair(first:SpaceTile(icon:Icons.cached_rounded,title:'المراجعة',subtitle:'الأخطاء والتكرار',tone:0,onTap:()=>showTraining(1)),second:SpaceTile(icon:Icons.fact_check_rounded,title:'الامتحانات',subtitle:'نماذج تدريبية',tone:2,onTap:()=>openExtra(ExamCenter(l:l,initialLevel:level)))),
       const SizedBox(height:9),
