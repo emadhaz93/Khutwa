@@ -38,6 +38,7 @@ part 'media_studio.dart';
 part 'logic_quests.dart';
 part 'clubs.dart';
 part 'partner_chat.dart';
+part 'rewards.dart';
 part 'exam_center.dart';
 part 'cloud_account.dart';
 
@@ -145,6 +146,8 @@ class _ShellState extends State<Shell>{
         const SizedBox(width:9),
         Expanded(child:FeatureTile(title:'مختبر الألعاب',subtitle:'الذاكرة والاستماع',icon:Icons.sports_esports_rounded,color:const Color(0xffe7e3fb),artwork:const CustomPaint(painter:WordGameIllustration()),onTap:()=>openExtra(GamesHub(l:l))))
       ]),
+      const SizedBox(height:10),
+      InkWell(onTap:()=>openExtra(RewardsPage(l:l)),borderRadius:BorderRadius.circular(22),child:glass(Row(children:[const CircleAvatar(radius:28,backgroundColor:gold,child:Icon(Icons.emoji_events_rounded,color:navy)),const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('إنجازاتي وأوسمتي'),caption('أوسمة من إنجازك الحقيقي · ${achievements(l).where((a)=>a.earned).length}/8')])),const Icon(Icons.chevron_left,color:teal)]))),
       const SizedBox(height:10),
       InkWell(onTap:()=>openExtra(ClubsPage(l:l,session:cloudSession)),borderRadius:BorderRadius.circular(22),child:glass(Row(children:[const CircleAvatar(radius:28,backgroundColor:mint,child:Icon(Icons.groups_rounded,color:teal)),const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('أندية خطوة'),caption('صفوف تدريبية للمحادثة · تحدٍ أسبوعي')])),const Icon(Icons.chevron_left,color:teal)]))),
       const SizedBox(height:10),
