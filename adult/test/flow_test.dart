@@ -45,6 +45,24 @@ void main(){
   await t.ensureVisible(find.text('الكلمات المطابقة: 5 / 5'));await t.pumpAndSettle();await capture(t,key,'13-voice-feedback');
   await t.tap(find.text('العبارة التالية'));await t.pumpAndSettle();expect(find.text('Wo wohnen Sie?'),findsOneWidget);
  });
+ test('mistake book persists and clears only corrected tasks without rewriting best scores',()async{
+  final prefs=await SharedPreferences.getInstance(),p=Progress(prefs),u=academyExam;
+  await p.saveAcademy(u.id,4,u.tasks.length);
+  await p.updateMistakes(u,[0,1,2],['wrong','',u.tasks[2].answer]);
+  final reload=Progress(prefs);expect(reload.mistakes(u),[0,1]);
+  await reload.updateMistakes(u,[0],[u.tasks[0].answer]);expect(Progress(prefs).mistakes(u),[1]);expect(reload.academyBest(u.id),4);
+ });
+ testWidgets('review book retries an exam error without changing original exam score',(t)async{
+  const channel=MethodChannel('flutter_tts');TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,(_)async=>1);addTearDown(()=>TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,null));
+  t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
+  final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey(),u=academyExam;
+  await p.saveAcademy(u.id,4,u.tasks.length);await p.updateMistakes(u,[0],['wrong']);
+  await t.pumpWidget(RepaintBoundary(key:key,child:MaterialApp(theme:ThemeData.dark(),home:ReviewBook(store:p))));await t.pumpAndSettle();await capture(t,key,'14-review-book');
+  final button=find.text('راجع الأخطاء');await t.ensureVisible(button);await t.pumpAndSettle();await t.tap(button);await t.pumpAndSettle();
+  final answer=find.text(u.tasks[0].answer);await t.ensureVisible(answer);await t.pumpAndSettle();await t.tap(answer);await t.pumpAndSettle();await t.tap(find.text('تحقق من الإجابة'));await t.pumpAndSettle();await t.tap(find.text('احفظ النتيجة'));await t.pumpAndSettle();
+  expect(p.mistakes(u),isEmpty);expect(p.academyBest(u.id),4);expect(find.text('تقرير المهارات'),findsOneWidget);
+  await t.tap(find.text('العودة لدفتر الأخطاء'));await t.pumpAndSettle();expect(find.text('لا توجد مهام معلقة'),findsOneWidget);
+ });
  test('repair prompts exist on subsequent turns and are distinct',(){for(final c in cases){expect(c.steps.skip(1).any((s)=>s.repairLine!=null),isTrue);for(final s in c.steps){if(s.repairLine!=null)expect(s.repairLine,isNot(s.line));}}});
  test('authored cases have valid choices, writing and explanation',(){expect(cases.length,3);for(final c in cases){expect(c.steps.length,5);expect(c.steps.any((s)=>s.writing),isTrue);for(final s in c.steps){expect(s.matches(s.answer),isTrue);expect(s.matches('xyz'),isFalse);if(!s.writing)expect(s.options.where(s.matches).length,1);expect(s.feedback,isNotEmpty);}}});
  test('best result persists and does not decrease',()async{final prefs=await SharedPreferences.getInstance();final p=Progress(prefs);await p.record(cases.first,4);await p.record(cases.first,2);expect(Progress(prefs).best[cases.first.id],4);});
@@ -80,7 +98,7 @@ void main(){
   final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey();
   await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();
   await t.tap(find.byKey(const ValueKey('dock-1')));await t.pumpAndSettle();await capture(t,key,'06-academy');
-  await t.scrollUntilVisible(find.text('افتح الاختبار'),120);await t.tap(find.text('افتح الاختبار'));await t.pumpAndSettle();
+  final examButton=find.text('افتح الاختبار');await t.scrollUntilVisible(examButton,120);await t.ensureVisible(examButton);await t.pumpAndSettle();expect(examButton.hitTestable(),findsOneWidget);await t.tap(examButton);await t.pumpAndSettle();
   await t.tap(find.text('ابدأ الوقت'));await t.pumpAndSettle();await capture(t,key,'07-exam');
   for(int i=0;i<academyExam.tasks.length;i++){final q=academyExam.tasks[i];if(q.options.isEmpty){await t.ensureVisible(find.byType(TextField));await t.enterText(find.byType(TextField),q.answer);t.testTextInput.hide();}else{await t.ensureVisible(find.text(q.answer));await t.pumpAndSettle();await t.tap(find.text(q.answer));}await t.pumpAndSettle();expect(find.text(q.explanation),findsNothing);await t.tap(find.text(i==academyExam.tasks.length-1?'سلّم الاختبار':'التالي'));await t.pumpAndSettle();}
   expect(p.academyBest(academyExam.id),6);expect(find.text('تقرير المهارات'),findsOneWidget);await capture(t,key,'08-exam-report');expect(t.takeException(),isNull);

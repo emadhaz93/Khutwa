@@ -9,6 +9,7 @@ import 'cases.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 part 'academy.dart';
 part 'voice_studio.dart';
+part 'review_book.dart';
 
 const bg=Color(0xff10171f), surface=Color(0xff19242e), accent=Color(0xffa7e5c7), subdued=Color(0xffa9bac6), white=Color(0xfff5f7fa), rust=Color(0xffffb69f);
 void main() async {WidgetsFlutterBinding.ensureInitialized();runApp(AdultApp(store:Progress(await SharedPreferences.getInstance())));}
@@ -16,6 +17,17 @@ class Progress extends ChangeNotifier{
  Progress(this.prefs){try{final data=jsonDecode(prefs.getString('adult.progress.v1')??'{}');if(data is Map){for(final c in cases){final n=data[c.id];if(n is int&&n>=0&&n<=c.steps.length)best[c.id]=n;}}}catch(_){}}
  final SharedPreferences prefs;final best=<String,int>{};
  int? academyBest(String id)=>prefs.getInt('adult.academy.$id');
+ List<int> mistakes(AcademyUnit unit){
+  try{final raw=prefs.getStringList('adult.mistakes.${unit.id}')??const <String>[];final indices=raw.map(int.tryParse).whereType<int>().where((i)=>i>=0&&i<unit.tasks.length).toSet().toList()..sort();return indices;}catch(_){return [];}
+ }
+ Future<void> updateMistakes(AcademyUnit unit,List<int> attempted,List<String> answers)async{
+  if(attempted.length!=answers.length||attempted.toSet().length!=attempted.length||attempted.any((i)=>i<0||i>=unit.tasks.length))throw ArgumentError('invalid review');
+  final next=mistakes(unit).toSet();
+  for(int i=0;i<attempted.length;i++){final index=attempted[i];if(unit.tasks[index].matches(answers[i])){next.remove(index);}else{next.add(index);}}
+  final ordered=next.toList()..sort();
+  if(!await prefs.setStringList('adult.mistakes.${unit.id}',ordered.map((i)=>i.toString()).toList()))throw StateError('save');
+  notifyListeners();
+ }
  Future<void> saveAcademy(String id,int score,int total)async{if(score<0||score>total)throw ArgumentError('score');if(score<=(academyBest(id)??-1))return;if(!await prefs.setInt('adult.academy.$id',score))throw StateError('save');notifyListeners();}
  Future<void> record(CaseFile c,int score)async{
   if(score<0||score>c.steps.length)throw ArgumentError('score');
@@ -56,7 +68,7 @@ class _HomeState extends State<Home>{
    ]else if(tab==1)...[
     AcademyPanel(store:store),
    ]else...[
-    title('سجل التدريب',size:32),small('أفضل نتائجك محفوظة على هذا الجهاز. هذه ليست شهادة مستوى.'),gap(18),
+    title('سجل التدريب',size:32),small('أفضل نتائجك محفوظة على هذا الجهاز. هذه ليست شهادة مستوى.'),gap(18),ReviewEntry(store:store),gap(18),
     for(final c in cases)CaseRow(c:c,best:store.best[c.id],onTap:()=>open(c)),
     gap(16),title('الأكاديمية',size:19),gap(8),for(final u in [...academyUnits,...academyExams]) ListTile(contentPadding:EdgeInsets.zero,title:Text(u.name),subtitle:small(store.academyBest(u.id)==null?'لم تبدأ بعد':'أفضل نتيجة ${store.academyBest(u.id)} / ${u.tasks.length}'),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyBrief(unit:u,store:store)))),
    ],
