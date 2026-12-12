@@ -777,5 +777,782 @@
         "why": "Ich wohne in Hamburg. — أسكن في هامبورغ."
       }
     ]
+  },
+  {
+    "id": "method-de-a1-02-alphabet",
+    "level": "A1",
+    "kind": "lesson",
+    "title": "الحروف وأسماء الحروف",
+    "subtitle": "Alphabet",
+    "goal": "أتهجى الاسم وأتعرف إلى أسماء الحروف",
+    "grammar": "عند تهجئة الأسماء نستخدم أسماء الحروف الألمانية: A = ah، B = beh، C = tseh، D = deh، E = eh، F = eff. حرف J اسمه Jot، وحرف V اسمه Vau، وحرف W اسمه Weh. هذه أسماء الحروف وليست دائمًا أصواتها داخل الكلمات. اطلب من الشخص أن يتهجى اسمه: Können Sie Ihren Namen bitte buchstabieren?",
+    "words": [
+      [
+        "das Alphabet",
+        "الأبجدية"
+      ],
+      [
+        "der Buchstabe",
+        "الحرف"
+      ],
+      [
+        "Jot",
+        "اسم الحرف J"
+      ],
+      [
+        "Vau",
+        "اسم الحرف V"
+      ]
+    ],
+    "pairs": [
+      [
+        "Mein Name ist Jan: J – A – N.",
+        "اسمي يان: J – A – N."
+      ],
+      [
+        "Buchstabieren Sie bitte Ihren Namen.",
+        "تهجَّ اسمك من فضلك."
+      ],
+      [
+        "W heißt Weh.",
+        "اسم الحرف W هو Weh."
+      ],
+      [
+        "V heißt Vau.",
+        "اسم الحرف V هو Vau."
+      ]
+    ],
+    "art": "A1-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "ما اسم الحرف J بالألمانية؟",
+        "answer": "Jot",
+        "opts": [
+          "Jot",
+          "Vau",
+          "Weh"
+        ],
+        "why": "عند تهجئة الأسماء نستخدم أسماء الحروف الألمانية: A = ah، B = beh، C = tseh، D = deh، E = eh، F = eff. حرف J اسمه Jot، وحرف V اسمه Vau، وحرف W اسمه Weh. هذه أسماء الحروف وليست دائمًا أصواتها داخل الكلمات. اطلب من الشخص أن يتهجى اسمه: Können Sie Ihren Namen bitte buchstabieren?"
+      },
+      {
+        "kind": "choose",
+        "q": "ما اسم الحرف W بالألمانية؟",
+        "answer": "Weh",
+        "opts": [
+          "Vau",
+          "Jot",
+          "Weh"
+        ],
+        "why": "عند تهجئة الأسماء نستخدم أسماء الحروف الألمانية: A = ah، B = beh، C = tseh، D = deh، E = eh، F = eff. حرف J اسمه Jot، وحرف V اسمه Vau، وحرف W اسمه Weh. هذه أسماء الحروف وليست دائمًا أصواتها داخل الكلمات. اطلب من الشخص أن يتهجى اسمه: Können Sie Ihren Namen bitte buchstabieren?"
+      },
+      {
+        "kind": "choose",
+        "q": "أي طلب يعني: تهجَّ اسمك من فضلك؟",
+        "answer": "Buchstabieren Sie bitte Ihren Namen.",
+        "opts": [
+          "Wie alt sind Sie?",
+          "Buchstabieren Sie bitte Ihren Namen.",
+          "Wo wohnen Sie?"
+        ],
+        "why": "عند تهجئة الأسماء نستخدم أسماء الحروف الألمانية: A = ah، B = beh، C = tseh، D = deh، E = eh، F = eff. حرف J اسمه Jot، وحرف V اسمه Vau، وحرف W اسمه Weh. هذه أسماء الحروف وليست دائمًا أصواتها داخل الكلمات. اطلب من الشخص أن يتهجى اسمه: Können Sie Ihren Namen bitte buchstabieren?"
+      },
+      {
+        "kind": "listen",
+        "q": "استمع واختر الترجمة.",
+        "de": "Buchstabieren Sie bitte Ihren Namen.",
+        "answer": "تهجَّ اسمك من فضلك.",
+        "opts": [
+          "اسمي يان: J – A – N.",
+          "تهجَّ اسمك من فضلك.",
+          "اسم الحرف W هو Weh."
+        ],
+        "why": "Buchstabieren Sie bitte Ihren Namen. — تهجَّ اسمك من فضلك."
+      },
+      {
+        "kind": "choose",
+        "q": "اختر معنى Mein Name ist Jan: J – A – N.",
+        "answer": "اسمي يان: J – A – N.",
+        "opts": [
+          "اسم الحرف W هو Weh.",
+          "اسم الحرف V هو Vau.",
+          "اسمي يان: J – A – N."
+        ],
+        "why": "Mein Name ist Jan: J – A – N. — اسمي يان: J – A – N."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: اسم الحرف W هو Weh.",
+        "answer": "W heißt Weh.",
+        "opts": [],
+        "why": "W heißt Weh. — اسم الحرف W هو Weh."
+      }
+    ]
+  },
+  {
+    "id": "method-de-a1-02-sounds",
+    "level": "A1",
+    "kind": "lesson",
+    "title": "أصوات ألمانية مهمة",
+    "subtitle": "Laute und Buchstabengruppen",
+    "goal": "أميز بعض مجموعات الحروف في الكلمات",
+    "grammar": "في كلمات كثيرة ei يُنطق قريبًا من آي مثل mein، وie يُنطق ياء طويلة مثل viel. sch يمثل صوت ش مثل Schule. sp وst في بداية مقطع مشدد كثيرًا ما ينطقان شب وشت مثل Sport وStraße. اسمع الأمثلة؛ كتابة الصوت بالعربية تقريبية ولا تغني عن السماع.",
+    "words": [
+      [
+        "mein",
+        "لي/خاصتي"
+      ],
+      [
+        "viel",
+        "كثير"
+      ],
+      [
+        "die Schule",
+        "المدرسة"
+      ],
+      [
+        "der Sport",
+        "الرياضة"
+      ]
+    ],
+    "pairs": [
+      [
+        "Das ist mein Name.",
+        "هذا اسمي."
+      ],
+      [
+        "Vielen Dank!",
+        "شكرًا جزيلًا!"
+      ],
+      [
+        "Die Schule ist hier.",
+        "المدرسة هنا."
+      ],
+      [
+        "Ich mache Sport.",
+        "أمارس الرياضة."
+      ]
+    ],
+    "art": "A1-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أي كلمة تحتوي ei؟",
+        "answer": "mein",
+        "opts": [
+          "viel",
+          "Schule",
+          "mein"
+        ],
+        "why": "في كلمات كثيرة ei يُنطق قريبًا من آي مثل mein، وie يُنطق ياء طويلة مثل viel. sch يمثل صوت ش مثل Schule. sp وst في بداية مقطع مشدد كثيرًا ما ينطقان شب وشت مثل Sport وStraße. اسمع الأمثلة؛ كتابة الصوت بالعربية تقريبية ولا تغني عن السماع."
+      },
+      {
+        "kind": "choose",
+        "q": "أي كلمة تحتوي ie؟",
+        "answer": "viel",
+        "opts": [
+          "Sport",
+          "viel",
+          "mein"
+        ],
+        "why": "في كلمات كثيرة ei يُنطق قريبًا من آي مثل mein، وie يُنطق ياء طويلة مثل viel. sch يمثل صوت ش مثل Schule. sp وst في بداية مقطع مشدد كثيرًا ما ينطقان شب وشت مثل Sport وStraße. اسمع الأمثلة؛ كتابة الصوت بالعربية تقريبية ولا تغني عن السماع."
+      },
+      {
+        "kind": "choose",
+        "q": "أي مجموعة حروف تمثل صوت ش في Schule؟",
+        "answer": "sch",
+        "opts": [
+          "sch",
+          "ch",
+          "ei"
+        ],
+        "why": "في كلمات كثيرة ei يُنطق قريبًا من آي مثل mein، وie يُنطق ياء طويلة مثل viel. sch يمثل صوت ش مثل Schule. sp وst في بداية مقطع مشدد كثيرًا ما ينطقان شب وشت مثل Sport وStraße. اسمع الأمثلة؛ كتابة الصوت بالعربية تقريبية ولا تغني عن السماع."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع واختر الترجمة.",
+        "de": "Vielen Dank!",
+        "answer": "شكرًا جزيلًا!",
+        "opts": [
+          "هذا اسمي.",
+          "شكرًا جزيلًا!",
+          "المدرسة هنا."
+        ],
+        "why": "Vielen Dank! — شكرًا جزيلًا!"
+      },
+      {
+        "kind": "choose",
+        "q": "اختر معنى Das ist mein Name.",
+        "answer": "هذا اسمي.",
+        "opts": [
+          "المدرسة هنا.",
+          "أمارس الرياضة.",
+          "هذا اسمي."
+        ],
+        "why": "Das ist mein Name. — هذا اسمي."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: المدرسة هنا.",
+        "answer": "Die Schule ist hier.",
+        "opts": [],
+        "why": "Die Schule ist hier. — المدرسة هنا."
+      }
+    ]
+  },
+  {
+    "id": "method-de-a1-02-umlaut",
+    "level": "A1",
+    "kind": "lesson",
+    "title": "الحروف ä ö ü وß",
+    "subtitle": "Umlaute und Eszett",
+    "goal": "أتعرف إلى الحروف الإضافية وأكتبها",
+    "grammar": "توجد في الألمانية الحروف ä وö وü، وهي ليست مجرد a وo وu مزينة؛ قد تتغير الأصوات والمعاني. مثال: schon تعني بالفعل أو سابقًا بحسب السياق، وschön تعني جميل. الحرف ß يسمى Eszett ويمثل صوت s مهموسًا؛ عند عدم توفره يمكن كتابة ss، وعند عدم توفر علامات Umlaut يمكن استخدام ae وoe وue. في التدريبات نفضّل الكتابة القياسية.",
+    "words": [
+      [
+        "schön",
+        "جميل"
+      ],
+      [
+        "schon",
+        "بالفعل"
+      ],
+      [
+        "fünf",
+        "خمسة"
+      ],
+      [
+        "die Straße",
+        "الشارع"
+      ]
+    ],
+    "pairs": [
+      [
+        "Das ist schön.",
+        "هذا جميل."
+      ],
+      [
+        "Ich bin schon hier.",
+        "أنا هنا بالفعل."
+      ],
+      [
+        "Ich habe fünf Bücher.",
+        "لدي خمسة كتب."
+      ],
+      [
+        "Die Straße ist lang.",
+        "الشارع طويل."
+      ]
+    ],
+    "art": "A1-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "أي كلمة تعني جميل؟",
+        "answer": "schön",
+        "opts": [
+          "Schule",
+          "schön",
+          "schon"
+        ],
+        "why": "توجد في الألمانية الحروف ä وö وü، وهي ليست مجرد a وo وu مزينة؛ قد تتغير الأصوات والمعاني. مثال: schon تعني بالفعل أو سابقًا بحسب السياق، وschön تعني جميل. الحرف ß يسمى Eszett ويمثل صوت s مهموسًا؛ عند عدم توفره يمكن كتابة ss، وعند عدم توفر علامات Umlaut يمكن استخدام ae وoe وue. في التدريبات نفضّل الكتابة القياسية."
+      },
+      {
+        "kind": "choose",
+        "q": "أي كلمة تعني خمسة؟",
+        "answer": "fünf",
+        "opts": [
+          "fünf",
+          "fanf",
+          "fienf"
+        ],
+        "why": "توجد في الألمانية الحروف ä وö وü، وهي ليست مجرد a وo وu مزينة؛ قد تتغير الأصوات والمعاني. مثال: schon تعني بالفعل أو سابقًا بحسب السياق، وschön تعني جميل. الحرف ß يسمى Eszett ويمثل صوت s مهموسًا؛ عند عدم توفره يمكن كتابة ss، وعند عدم توفر علامات Umlaut يمكن استخدام ae وoe وue. في التدريبات نفضّل الكتابة القياسية."
+      },
+      {
+        "kind": "choose",
+        "q": "أي صيغة هي الكتابة القياسية لكلمة الشارع في ألمانيا؟",
+        "answer": "Straße",
+        "opts": [
+          "Strase",
+          "Sträse",
+          "Straße"
+        ],
+        "why": "توجد في الألمانية الحروف ä وö وü، وهي ليست مجرد a وo وu مزينة؛ قد تتغير الأصوات والمعاني. مثال: schon تعني بالفعل أو سابقًا بحسب السياق، وschön تعني جميل. الحرف ß يسمى Eszett ويمثل صوت s مهموسًا؛ عند عدم توفره يمكن كتابة ss، وعند عدم توفر علامات Umlaut يمكن استخدام ae وoe وue. في التدريبات نفضّل الكتابة القياسية."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع واختر الترجمة.",
+        "de": "Ich habe fünf Bücher.",
+        "answer": "لدي خمسة كتب.",
+        "opts": [
+          "هذا جميل.",
+          "لدي خمسة كتب.",
+          "أنا هنا بالفعل."
+        ],
+        "why": "Ich habe fünf Bücher. — لدي خمسة كتب."
+      },
+      {
+        "kind": "choose",
+        "q": "اختر معنى Das ist schön.",
+        "answer": "هذا جميل.",
+        "opts": [
+          "لدي خمسة كتب.",
+          "الشارع طويل.",
+          "هذا جميل."
+        ],
+        "why": "Das ist schön. — هذا جميل."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: لدي خمسة كتب.",
+        "answer": "Ich habe fünf Bücher.",
+        "opts": [],
+        "why": "Ich habe fünf Bücher. — لدي خمسة كتب."
+      }
+    ]
+  },
+  {
+    "id": "method-de-a1-02-numbers",
+    "level": "A1",
+    "kind": "lesson",
+    "title": "الأعداد من صفر إلى عشرين",
+    "subtitle": "Zahlen 0–20",
+    "goal": "أقرأ الأعداد الأساسية وأستخدمها",
+    "grammar": "الأعداد من صفر إلى عشرة: null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn. ثم elf وzwölf، ومن dreizehn إلى neunzehn بإضافة zehn مع تغير بعض الصيغ مثل sechzehn وsiebzehn. عشرون هي zwanzig. مع اسم نكرة مفرد نستخدم ein أو eine بحسب الجنس بدل eins.",
+    "words": [
+      [
+        "null",
+        "صفر"
+      ],
+      [
+        "elf",
+        "أحد عشر"
+      ],
+      [
+        "zwölf",
+        "اثنا عشر"
+      ],
+      [
+        "zwanzig",
+        "عشرون"
+      ]
+    ],
+    "pairs": [
+      [
+        "Ich habe zwei Bücher.",
+        "لدي كتابان."
+      ],
+      [
+        "Der Kurs hat zwölf Teilnehmer.",
+        "تضم الدورة اثني عشر مشاركًا."
+      ],
+      [
+        "Das kostet zehn Euro.",
+        "هذا يكلف عشرة يورو."
+      ],
+      [
+        "Ich bin zwanzig Jahre alt.",
+        "عمري عشرون سنة."
+      ]
+    ],
+    "art": "A1-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "ما العدد zwölf؟",
+        "answer": "12",
+        "opts": [
+          "12",
+          "11",
+          "20"
+        ],
+        "why": "الأعداد من صفر إلى عشرة: null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn. ثم elf وzwölf، ومن dreizehn إلى neunzehn بإضافة zehn مع تغير بعض الصيغ مثل sechzehn وsiebzehn. عشرون هي zwanzig. مع اسم نكرة مفرد نستخدم ein أو eine بحسب الجنس بدل eins."
+      },
+      {
+        "kind": "choose",
+        "q": "كيف نكتب 16؟",
+        "answer": "sechzehn",
+        "opts": [
+          "sechszehn",
+          "sechzig",
+          "sechzehn"
+        ],
+        "why": "الأعداد من صفر إلى عشرة: null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn. ثم elf وzwölf، ومن dreizehn إلى neunzehn بإضافة zehn مع تغير بعض الصيغ مثل sechzehn وsiebzehn. عشرون هي zwanzig. مع اسم نكرة مفرد نستخدم ein أو eine بحسب الجنس بدل eins."
+      },
+      {
+        "kind": "choose",
+        "q": "كيف نكتب 20؟",
+        "answer": "zwanzig",
+        "opts": [
+          "zwei",
+          "zwanzig",
+          "zwölf"
+        ],
+        "why": "الأعداد من صفر إلى عشرة: null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn. ثم elf وzwölf، ومن dreizehn إلى neunzehn بإضافة zehn مع تغير بعض الصيغ مثل sechzehn وsiebzehn. عشرون هي zwanzig. مع اسم نكرة مفرد نستخدم ein أو eine بحسب الجنس بدل eins."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع. كم عدد المشاركين؟",
+        "de": "Der Kurs hat zwölf Teilnehmer.",
+        "answer": "12",
+        "opts": [
+          "20",
+          "12",
+          "11"
+        ],
+        "why": "zwölf تعني اثني عشر."
+      },
+      {
+        "kind": "choose",
+        "q": "اختر معنى Ich habe zwei Bücher.",
+        "answer": "لدي كتابان.",
+        "opts": [
+          "هذا يكلف عشرة يورو.",
+          "عمري عشرون سنة.",
+          "لدي كتابان."
+        ],
+        "why": "Ich habe zwei Bücher. — لدي كتابان."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: هذا يكلف عشرة يورو.",
+        "answer": "Das kostet zehn Euro.",
+        "opts": [],
+        "why": "Das kostet zehn Euro. — هذا يكلف عشرة يورو."
+      }
+    ]
+  },
+  {
+    "id": "method-de-a1-02-tens",
+    "level": "A1",
+    "kind": "lesson",
+    "title": "الأعداد من 21 إلى 100",
+    "subtitle": "Zahlen 21–100",
+    "goal": "أفهم الأعداد المركبة وأقرأ الأسعار",
+    "grammar": "في الأعداد 21–99 نذكر الآحاد أولًا ثم und ثم العشرات عندما لا تكون الآحاد صفرًا: einundzwanzig = 21. العشرات: zwanzig, dreißig, vierzig, fünfzig, sechzig, siebzig, achtzig, neunzig. مئة هي hundert أو einhundert. لا تضف s إلى sechzig أو siebzig.",
+    "words": [
+      [
+        "einundzwanzig",
+        "واحد وعشرون"
+      ],
+      [
+        "dreißig",
+        "ثلاثون"
+      ],
+      [
+        "siebzig",
+        "سبعون"
+      ],
+      [
+        "hundert",
+        "مئة"
+      ]
+    ],
+    "pairs": [
+      [
+        "Ich bin fünfundzwanzig Jahre alt.",
+        "عمري خمسة وعشرون عامًا."
+      ],
+      [
+        "Das Ticket kostet vierunddreißig Euro.",
+        "سعر التذكرة أربعة وثلاثون يورو."
+      ],
+      [
+        "Die Nummer ist achtundvierzig.",
+        "الرقم ثمانية وأربعون."
+      ],
+      [
+        "Das macht hundert Euro.",
+        "المجموع مئة يورو."
+      ]
+    ],
+    "art": "A1-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "ما العدد einundzwanzig؟",
+        "answer": "21",
+        "opts": [
+          "12",
+          "20",
+          "21"
+        ],
+        "why": "في الأعداد 21–99 نذكر الآحاد أولًا ثم und ثم العشرات عندما لا تكون الآحاد صفرًا: einundzwanzig = 21. العشرات: zwanzig, dreißig, vierzig, fünfzig, sechzig, siebzig, achtzig, neunzig. مئة هي hundert أو einhundert. لا تضف s إلى sechzig أو siebzig."
+      },
+      {
+        "kind": "choose",
+        "q": "كيف نكتب 47؟",
+        "answer": "siebenundvierzig",
+        "opts": [
+          "siebzig",
+          "siebenundvierzig",
+          "vierundsiebzig"
+        ],
+        "why": "في الأعداد 21–99 نذكر الآحاد أولًا ثم und ثم العشرات عندما لا تكون الآحاد صفرًا: einundzwanzig = 21. العشرات: zwanzig, dreißig, vierzig, fünfzig, sechzig, siebzig, achtzig, neunzig. مئة هي hundert أو einhundert. لا تضف s إلى sechzig أو siebzig."
+      },
+      {
+        "kind": "choose",
+        "q": "ما العدد dreißig؟",
+        "answer": "30",
+        "opts": [
+          "30",
+          "13",
+          "33"
+        ],
+        "why": "في الأعداد 21–99 نذكر الآحاد أولًا ثم und ثم العشرات عندما لا تكون الآحاد صفرًا: einundzwanzig = 21. العشرات: zwanzig, dreißig, vierzig, fünfzig, sechzig, siebzig, achtzig, neunzig. مئة هي hundert أو einhundert. لا تضف s إلى sechzig أو siebzig."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع. كم سعر التذكرة باليورو؟",
+        "de": "Das Ticket kostet vierunddreißig Euro.",
+        "answer": "34",
+        "opts": [
+          "43",
+          "34",
+          "30"
+        ],
+        "why": "vierunddreißig = 34."
+      },
+      {
+        "kind": "choose",
+        "q": "اختر معنى Ich bin fünfundzwanzig Jahre alt.",
+        "answer": "عمري خمسة وعشرون عامًا.",
+        "opts": [
+          "الرقم ثمانية وأربعون.",
+          "المجموع مئة يورو.",
+          "عمري خمسة وعشرون عامًا."
+        ],
+        "why": "Ich bin fünfundzwanzig Jahre alt. — عمري خمسة وعشرون عامًا."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: الرقم ثمانية وأربعون.",
+        "answer": "Die Nummer ist achtundvierzig.",
+        "opts": [],
+        "why": "Die Nummer ist achtundvierzig. — الرقم ثمانية وأربعون."
+      }
+    ]
+  },
+  {
+    "id": "method-de-a1-02-contact",
+    "level": "A1",
+    "kind": "lesson",
+    "title": "رقم الهاتف والبريد الإلكتروني",
+    "subtitle": "Kontaktdaten",
+    "goal": "أعطي بيانات اتصال خيالية وأطلب تكرارها",
+    "grammar": "عند قول رقم الهاتف يمكن نطق الأرقام منفردة أو في مجموعات. لتفادي الالتباس استخدم Ziffer für Ziffer (رقمًا رقمًا). @ تُقرأ غالبًا at أو Klammeraffe، والنقطة Punkt، والشرطة Bindestrich. اسأل Wie lautet Ihre Telefonnummer? أو Wie lautet Ihre E-Mail-Adresse? لا تحتاج إلى مشاركة بياناتك الحقيقية أثناء التدريب.",
+    "words": [
+      [
+        "die Telefonnummer",
+        "رقم الهاتف"
+      ],
+      [
+        "die Ziffer",
+        "الرقم المفرد"
+      ],
+      [
+        "der Punkt",
+        "النقطة"
+      ],
+      [
+        "die E-Mail-Adresse",
+        "عنوان البريد الإلكتروني"
+      ]
+    ],
+    "pairs": [
+      [
+        "Wie lautet Ihre Telefonnummer?",
+        "ما رقم هاتف حضرتك؟"
+      ],
+      [
+        "Meine Nummer ist null, eins, sieben, sechs.",
+        "رقمي صفر، واحد، سبعة، ستة."
+      ],
+      [
+        "Bitte Ziffer für Ziffer.",
+        "من فضلك رقمًا رقمًا."
+      ],
+      [
+        "Meine E-Mail-Adresse ist test at example Punkt com.",
+        "بريدي الإلكتروني test@example.com."
+      ]
+    ],
+    "art": "A1-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "ما معنى Ziffer für Ziffer؟",
+        "answer": "رقمًا رقمًا",
+        "opts": [
+          "يومًا يومًا",
+          "رقمًا رقمًا",
+          "كلمة كلمة"
+        ],
+        "why": "عند قول رقم الهاتف يمكن نطق الأرقام منفردة أو في مجموعات. لتفادي الالتباس استخدم Ziffer für Ziffer (رقمًا رقمًا). @ تُقرأ غالبًا at أو Klammeraffe، والنقطة Punkt، والشرطة Bindestrich. اسأل Wie lautet Ihre Telefonnummer? أو Wie lautet Ihre E-Mail-Adresse? لا تحتاج إلى مشاركة بياناتك الحقيقية أثناء التدريب."
+      },
+      {
+        "kind": "choose",
+        "q": "أي كلمة تدل على النقطة في عنوان البريد؟",
+        "answer": "Punkt",
+        "opts": [
+          "Punkt",
+          "Nummer",
+          "Name"
+        ],
+        "why": "عند قول رقم الهاتف يمكن نطق الأرقام منفردة أو في مجموعات. لتفادي الالتباس استخدم Ziffer für Ziffer (رقمًا رقمًا). @ تُقرأ غالبًا at أو Klammeraffe، والنقطة Punkt، والشرطة Bindestrich. اسأل Wie lautet Ihre Telefonnummer? أو Wie lautet Ihre E-Mail-Adresse? لا تحتاج إلى مشاركة بياناتك الحقيقية أثناء التدريب."
+      },
+      {
+        "kind": "choose",
+        "q": "ما السؤال عن رقم الهاتف؟",
+        "answer": "Wie lautet Ihre Telefonnummer?",
+        "opts": [
+          "Wo wohnen Sie?",
+          "Wie viel kostet das?",
+          "Wie lautet Ihre Telefonnummer?"
+        ],
+        "why": "عند قول رقم الهاتف يمكن نطق الأرقام منفردة أو في مجموعات. لتفادي الالتباس استخدم Ziffer für Ziffer (رقمًا رقمًا). @ تُقرأ غالبًا at أو Klammeraffe، والنقطة Punkt، والشرطة Bindestrich. اسأل Wie lautet Ihre Telefonnummer? أو Wie lautet Ihre E-Mail-Adresse? لا تحتاج إلى مشاركة بياناتك الحقيقية أثناء التدريب."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع. ما تسلسل الأرقام المذكور؟",
+        "de": "Meine Nummer ist null, eins, sieben, sechs.",
+        "answer": "0176",
+        "opts": [
+          "0716",
+          "0167",
+          "0176"
+        ],
+        "why": "null, eins, sieben, sechs = 0, 1, 7, 6."
+      },
+      {
+        "kind": "choose",
+        "q": "اختر معنى Wie lautet Ihre Telefonnummer?",
+        "answer": "ما رقم هاتف حضرتك؟",
+        "opts": [
+          "من فضلك رقمًا رقمًا.",
+          "بريدي الإلكتروني test@example.com.",
+          "ما رقم هاتف حضرتك؟"
+        ],
+        "why": "Wie lautet Ihre Telefonnummer? — ما رقم هاتف حضرتك؟"
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: من فضلك رقمًا رقمًا.",
+        "answer": "Bitte Ziffer für Ziffer.",
+        "opts": [],
+        "why": "Bitte Ziffer für Ziffer. — من فضلك رقمًا رقمًا."
+      }
+    ]
+  },
+  {
+    "id": "method-de-a1-02-forms",
+    "level": "A1",
+    "kind": "lesson",
+    "title": "تعبئة استمارة بسيطة",
+    "subtitle": "Ein Formular ausfüllen",
+    "goal": "أفهم حقول الاستمارة وأملؤها بمعلومات تدريبية",
+    "grammar": "في الاستمارات Vorname هو الاسم الأول، Nachname اسم العائلة، Wohnort مكان السكن، Postleitzahl أو PLZ الرمز البريدي، Geburtsdatum تاريخ الميلاد. اقرأ التسمية قبل إدخال المعلومات. لا تخلط بين Herkunft (المنشأ) وWohnort (السكن الحالي). استخدم بيانات خيالية في تدريباتنا.",
+    "words": [
+      [
+        "der Vorname",
+        "الاسم الأول"
+      ],
+      [
+        "der Nachname",
+        "اسم العائلة"
+      ],
+      [
+        "die Postleitzahl",
+        "الرمز البريدي"
+      ],
+      [
+        "das Geburtsdatum",
+        "تاريخ الميلاد"
+      ]
+    ],
+    "pairs": [
+      [
+        "Vorname: Lina.",
+        "الاسم الأول: لينا."
+      ],
+      [
+        "Nachname: Beispiel.",
+        "اسم العائلة: بيشبيل."
+      ],
+      [
+        "Wohnort: Bonn.",
+        "مكان السكن: بون."
+      ],
+      [
+        "Postleitzahl: 53111.",
+        "الرمز البريدي: 53111."
+      ]
+    ],
+    "art": "A1-01.webp",
+    "steps": [
+      {
+        "kind": "choose",
+        "q": "في أي خانة تكتب اسم العائلة؟",
+        "answer": "Nachname",
+        "opts": [
+          "Nachname",
+          "Vorname",
+          "Wohnort"
+        ],
+        "why": "في الاستمارات Vorname هو الاسم الأول، Nachname اسم العائلة، Wohnort مكان السكن، Postleitzahl أو PLZ الرمز البريدي، Geburtsdatum تاريخ الميلاد. اقرأ التسمية قبل إدخال المعلومات. لا تخلط بين Herkunft (المنشأ) وWohnort (السكن الحالي). استخدم بيانات خيالية في تدريباتنا."
+      },
+      {
+        "kind": "choose",
+        "q": "ما اختصار Postleitzahl؟",
+        "answer": "PLZ",
+        "opts": [
+          "TEL",
+          "E-Mail",
+          "PLZ"
+        ],
+        "why": "في الاستمارات Vorname هو الاسم الأول، Nachname اسم العائلة، Wohnort مكان السكن، Postleitzahl أو PLZ الرمز البريدي، Geburtsdatum تاريخ الميلاد. اقرأ التسمية قبل إدخال المعلومات. لا تخلط بين Herkunft (المنشأ) وWohnort (السكن الحالي). استخدم بيانات خيالية في تدريباتنا."
+      },
+      {
+        "kind": "choose",
+        "q": "أي خانة تعني تاريخ الميلاد؟",
+        "answer": "Geburtsdatum",
+        "opts": [
+          "Vorname",
+          "Geburtsdatum",
+          "Wohnort"
+        ],
+        "why": "في الاستمارات Vorname هو الاسم الأول، Nachname اسم العائلة، Wohnort مكان السكن، Postleitzahl أو PLZ الرمز البريدي، Geburtsdatum تاريخ الميلاد. اقرأ التسمية قبل إدخال المعلومات. لا تخلط بين Herkunft (المنشأ) وWohnort (السكن الحالي). استخدم بيانات خيالية في تدريباتنا."
+      },
+      {
+        "kind": "listen",
+        "q": "استمع واختر الترجمة.",
+        "de": "Wohnort: Bonn.",
+        "answer": "مكان السكن: بون.",
+        "opts": [
+          "الاسم الأول: لينا.",
+          "مكان السكن: بون.",
+          "اسم العائلة: بيشبيل."
+        ],
+        "why": "Wohnort: Bonn. — مكان السكن: بون."
+      },
+      {
+        "kind": "choose",
+        "q": "اختر معنى Vorname: Lina.",
+        "answer": "الاسم الأول: لينا.",
+        "opts": [
+          "مكان السكن: بون.",
+          "الرمز البريدي: 53111.",
+          "الاسم الأول: لينا."
+        ],
+        "why": "Vorname: Lina. — الاسم الأول: لينا."
+      },
+      {
+        "kind": "write",
+        "q": "اكتب الجملة النموذجية الثالثة كما وردت في الشرح: مكان السكن: بون.",
+        "answer": "Wohnort: Bonn.",
+        "opts": [],
+        "why": "Wohnort: Bonn. — مكان السكن: بون."
+      }
+    ]
   }
 ]
