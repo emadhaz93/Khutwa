@@ -205,6 +205,22 @@ void main(){
     expect(tester.takeException(),isNull);
   });
 
+  testWidgets('v1 lesson overview preserves content and launches practice without marking mastery', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    tester.view.physicalSize=const Size(360,740);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    final unit=l.next;
+    await tester.pumpWidget(MaterialApp(theme:ThemeData(fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans']),home:Directionality(textDirection:TextDirection.rtl,child:BriefPage(l:l,unit:unit))));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('v1-lesson-overview')),findsOneWidget);
+    expect(find.text(unit.goal),findsOneWidget);
+    await tester.tap(find.text('ابدأ التمارين'));await tester.pumpAndSettle();
+    expect(find.byType(ExercisePage),findsOneWidget);
+    expect(find.byType(LessonQuestionHeader),findsOneWidget);
+    expect(l.completed,isEmpty);expect(l.attempted,0);
+    expect(tester.takeException(),isNull);
+  });
+
   testWidgets('practical tools, real phrase filtering and profile at 360px', (tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!;l.started=true;l.name='أحمد';
     tester.view.physicalSize=const Size(360,740);tester.view.devicePixelRatio=1;
