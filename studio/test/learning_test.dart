@@ -1037,6 +1037,14 @@ void main(){
     expect(achievements(l,now:now).firstWhere((a)=>a.title=='تحدي الأسبوع').current,1);
     expect(achievements(l,now:DateTime(2026,12,14)).firstWhere((a)=>a.title=='تحدي الأسبوع').current,0);
   });
+  testWidgets('closed community profile shows explicit access state without exposing data',(tester)async{
+    await tester.pumpWidget(MaterialApp(home:ConnectPilotPage(api:CloudBackupApi())));await tester.pumpAndSettle();
+    expect(find.text('المجتمع غير متاح لهذا الحساب في التجربة المغلقة.'),findsOneWidget);
+    expect(find.byType(TextField),findsNothing);
+    expect(find.text('إرسال طلب إضافة'),findsNothing);
+    expect(tester.takeException(),isNull);
+  });
+
   testWidgets('rewards shows only earned achievement from learner progress',(tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!;
     final u=l.units.first;l.finish(u,u.steps.length);
