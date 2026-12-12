@@ -1,7 +1,7 @@
 name: studio
 description: Khutwa native Flutter learning experience.
 publish_to: none
-version: 0.29.0+29
+version: 0.30.0+30
 environment:
   sdk: '>=3.7.0 <4.0.0'
 dependencies:
