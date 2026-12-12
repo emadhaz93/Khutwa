@@ -1,0 +1,128 @@
+part of 'main.dart';
+
+// Original finite-state spatial puzzle. No lesson grade or paid currency.
+class DeliveryMission{
+ const DeliveryMission(this.title,this.instruction,this.translation,this.start,this.pickup,this.destination,this.blocked,this.budget);
+ final String title,instruction,translation;
+ final int start,pickup,destination,budget;
+ final Set<int> blocked;
+}
+const deliveryMissions=[
+ DeliveryMission('توصيل الخبز','Hole das Brot in der Bäckerei ab. Bring es danach zum Haus.','خذ الخبز من المخبز، ثم أوصله إلى المنزل.',12,2,15,{5,9},10),
+ DeliveryMission('كتب إلى المدرسة','Hole das Paket an der Bibliothek ab. Bring es zur Schule. Vermeide die Baustellen.','خذ الطرد من المكتبة وأوصله إلى المدرسة. تجنب مواقع البناء.',0,7,14,{2,6,10},10),
+ DeliveryMission('مهمة محطة القطار','Hole die Unterlagen im Büro ab und bringe sie zum Bahnhof. Plane einen kurzen Weg.','خذ المستندات من المكتب وأوصلها إلى محطة القطار. خطط لمسار قصير.',15,4,3,{6,9,13},11),
+];
+class DeliveryBoard{
+ DeliveryBoard(this.mission):position=mission.start;
+ final DeliveryMission mission;
+ int position,moves=0;
+ bool loaded=false,delivered=false;
+ int get remaining=>mission.budget-moves;
+ bool get exhausted=>remaining==0&&!delivered;
+ bool adjacent(int n)=>n>=0&&n<16&&((position~/4-n~/4).abs()+(position%4-n%4).abs()==1);
+ bool canMove(int n)=>!delivered&&!exhausted&&adjacent(n)&&!mission.blocked.contains(n);
+ bool move(int n){
+  if(!canMove(n))return false;
+  position=n;moves++;
+  if(n==mission.pickup)loaded=true;
+  if(n==mission.destination&&loaded)delivered=true;
+  return true;
+ }
+}
+class DeliveryGameEntry extends StatelessWidget{
+ const DeliveryGameEntry({super.key,required this.onTap});final VoidCallback onTap;
+ @override Widget build(BuildContext context)=>Material(color:navy,borderRadius:BorderRadius.circular(22),clipBehavior:Clip.antiAlias,child:InkWell(onTap:onTap,child:Padding(padding:const EdgeInsets.all(14),child:Row(children:[
+  SizedBox(width:86,height:86,child:CustomPaint(painter:DeliveryTileArt(index:2,current:true,blocked:false,pickup:false,destination:false,loaded:true))),
+  const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+   const Text('KHUTWA / QUEST',style:TextStyle(color:gold,fontSize:10,letterSpacing:1.2,fontWeight:FontWeight.w700)),
+   const SizedBox(height:5),const Text('مهمة التوصيل',style:TextStyle(color:Colors.white,fontSize:21,fontWeight:FontWeight.w800)),
+   const SizedBox(height:4),const Text('خطط لمسارك واجمع الطرد وسلّمه.',style:TextStyle(color:Colors.white70,fontSize:12)),
+   const SizedBox(height:8),const Text('ابدأ المغامرة ←',style:TextStyle(color:gold,fontWeight:FontWeight.w800,fontSize:12)),
+  ])),
+ ])))));
+}
+class DeliveryGamePage extends StatefulWidget{
+ const DeliveryGamePage({super.key});@override State<DeliveryGamePage> createState()=>_DeliveryGamePageState();
+}
+class _DeliveryGamePageState extends State<DeliveryGamePage>{
+ int at=0;late DeliveryBoard board=DeliveryBoard(deliveryMissions[0]);
+ bool translation=false;
+ void reset()=>setState((){board=DeliveryBoard(deliveryMissions[at]);translation=false;});
+ void next()=>setState((){at=(at+1)%deliveryMissions.length;board=DeliveryBoard(deliveryMissions[at]);translation=false;});
+ String label(int i){
+  if(board.position==i)return 'موقعك الحالي';
+  if(board.mission.blocked.contains(i))return 'طريق مغلق';
+  if(i==board.mission.pickup)return 'استلام الطرد';
+  if(i==board.mission.destination)return 'وجهة التسليم';
+  return 'شارع';
+ }
+ @override Widget build(BuildContext context){
+  final m=board.mission;
+  return Scaffold(appBar:AppBar(title:const Text('مهمة التوصيل')),body:ListView(padding:const EdgeInsets.all(14),children:[
+   Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+    caption('QUEST 0${at+1} / ${deliveryMissions.length}'),heading(m.title),
+   ])),Text('${board.remaining}',style:const TextStyle(fontFamily:'NotoSans',fontWeight:FontWeight.w800,fontSize:32,color:teal)),const SizedBox(width:4),caption('خطوات\nمتبقية')]),
+   const SizedBox(height:8),panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+    german(m.instruction,size:17),
+    Wrap(spacing:8,children:[
+     TextButton.icon(onPressed:()=>speak(context,m.instruction),icon:const Icon(Icons.volume_up_outlined),label:const Text('استمع')),
+     TextButton(onPressed:()=>setState(()=>translation=!translation),child:Text(translation?'إخفاء الترجمة':'إظهار الترجمة')),
+    ]),
+    if(translation)Text(m.translation),
+   ])),
+   const SizedBox(height:10),
+   Row(children:[
+    Expanded(child:Text(board.loaded?'✓ تم استلام الطرد':'1 · استلم الطرد',style:TextStyle(fontWeight:FontWeight.w800,color:board.loaded?teal:muted,fontSize:12))),
+    Expanded(child:Text(board.delivered?'✓ تم التسليم':'2 · أوصل الطرد',style:TextStyle(fontWeight:FontWeight.w800,color:board.delivered?teal:muted,fontSize:12))),
+   ]),
+   const SizedBox(height:8),
+   Directionality(textDirection:TextDirection.ltr,child:Container(padding:const EdgeInsets.all(8),decoration:BoxDecoration(color:navy,borderRadius:BorderRadius.circular(20)),child:GridView.builder(
+    shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),itemCount:16,
+    gridDelegate:const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:4,mainAxisSpacing:4,crossAxisSpacing:4),
+    itemBuilder:(context,i){
+     final current=board.position==i,blocked=m.blocked.contains(i),reachable=board.canMove(i);
+     return Semantics(button:reachable,selected:current,label:'${label(i)}، صف ${i~/4+1} عمود ${i%4+1}',child:Material(
+      color:current?gold:blocked?const Color(0xff45595a):reachable?const Color(0xffd7e8dd):const Color(0xff78968f),
+      borderRadius:BorderRadius.circular(10),clipBehavior:Clip.antiAlias,child:InkWell(key:ValueKey('delivery-cell-$i'),onTap:reachable?()=>setState(()=>board.move(i)):null,
+       child:CustomPaint(painter:DeliveryTileArt(index:i,current:current,blocked:blocked,pickup:i==m.pickup,destination:i==m.destination,loaded:board.loaded)),
+      ),
+     ));
+    },
+   ))),
+   const SizedBox(height:10),
+   if(board.delivered)...[panel(const Text('أحسنت! أوصلت الطرد بنجاح.'),color:mint),const SizedBox(height:8),fullButton('المهمة التالية',next)]
+   else if(board.exhausted)...[panel(const Text('نفدت الخطوات. جرّب مسارًا أقصر.'),color:const Color(0xffffeee4))]
+   else caption('اضغط على مربع مجاور. لا يمكنك عبور مواقع البناء. الوصول إلى الوجهة قبل جمع الطرد لا يكمل المهمة.'),
+   TextButton(onPressed:reset,child:const Text('إعادة المهمة')),
+   caption('مغامرة تخطيط فردية دون مؤقت أو شراء. لا تغير درجات الدروس ولا تحفظ نقاطًا وهمية.'),
+  ]));
+ }
+}
+class DeliveryTileArt extends CustomPainter{
+ const DeliveryTileArt({required this.index,required this.current,required this.blocked,required this.pickup,required this.destination,required this.loaded});
+ final int index;final bool current,blocked,pickup,destination,loaded;
+ @override void paint(Canvas c,Size s){
+  c.save();final k=math.min(s.width,s.height)/100;c.translate((s.width-100*k)/2,(s.height-100*k)/2);c.scale(k,k);
+  void poly(List<Offset> vertices,Color color){final p=Path()..moveTo(vertices.first.dx,vertices.first.dy);for(final v in vertices.skip(1)){p.lineTo(v.dx,v.dy);}p.close();c.drawPath(p,Paint()..color=color);}
+  void block(double x,double y,double w,double h,Color top,Color front){
+   final a=Offset(x,y),b=Offset(x+w,y-12),d=Offset(x+w+17,y-2),e=Offset(x+17,y+10),lift=Offset(0,-h);
+   poly([a,e,e+lift,a+lift],front);poly([e,d,d+lift,e+lift],Color.lerp(front,Colors.black,.2)!);poly([a+lift,b+lift,d+lift,e+lift],top);
+  }
+  if(current){
+   c.drawOval(const Rect.fromLTWH(16,71,67,14),Paint()..color=const Color(0x550c2225));
+   block(18,62,40,20,const Color(0xfff1d78d),const Color(0xff176358));
+   c.drawCircle(const Offset(34,77),8,Paint()..color=navy);c.drawCircle(const Offset(70,70),8,Paint()..color=navy);
+   if(loaded)block(36,46,19,15,const Color(0xffffe6a4),const Color(0xffb88642));
+  }else if(blocked){
+   for(int i=0;i<3;i++){block(14.0+i*16,70-i*8.0,15,12,gold,const Color(0xffa16a3d));}
+  }else if(pickup||destination){
+   block(15,72,47,37,pickup?gold:const Color(0xff8ccfbc),const Color(0xff23504b));
+   c.drawCircle(const Offset(64,31),11,Paint()..color=pickup?const Color(0xffc6a5ff):gold);
+  }else{
+   block(20,70,33,16+(index%3)*8.0,const Color(0xffc1e0d2),const Color(0xff477f73));
+   c.drawCircle(const Offset(78,77),8,Paint()..color=const Color(0xff23504b));
+  }
+  c.restore();
+ }
+ @override bool shouldRepaint(covariant DeliveryTileArt old)=>old.index!=index||old.current!=current||old.blocked!=blocked||old.pickup!=pickup||old.destination!=destination||old.loaded!=loaded;
+}

@@ -47,6 +47,7 @@ part 'lesson_v1.dart';
 part 'spaces_v1.dart';
 part 'rooms_v1.dart';
 part 'reborn_identity.dart';
+part 'delivery_game.dart';
 
 const ink=Color(0xff192b30), teal=Color(0xff176358), cream=Color(0xfff7f5ef), mint=Color(0xffe3f1e9), line=Color(0xffdedfd6), muted=Color(0xff50615f), gold=Color(0xfff2d78c), navy=Color(0xff142f33);
 
@@ -173,6 +174,8 @@ class _ShellState extends State<Shell>{
       const SizedBox(height:9),
       SpaceTilePair(first:SpaceTile(icon:Icons.bolt_rounded,title:'تحدي اليوم',subtitle:'5 أسئلة',tone:1,onTap:()=>openExtra(DailyHub(l:l))),second:SpaceTile(icon:Icons.auto_stories_rounded,title:'مركز المهارات',subtitle:'القراءة والكتابة',tone:3,onTap:()=>openExtra(TrainingCenter(l:l)))),
       const SizedBox(height:20),const DashboardHeading('ألعاب ومغامرات','اتخذ قرارات، تحرك، تسوق، وحل المهمات'),const SizedBox(height:8),
+      DeliveryGameEntry(onTap:()=>openExtra(const DeliveryGamePage())),
+      const SizedBox(height:10),
       SpaceTilePair(first:SpaceTile(icon:Icons.public_rounded,title:'عالم خطوة',subtitle:'أحياء ومواقف',tone:0,onTap:()=>openExtra(CityWorld(l:l))),second:SpaceTile(icon:Icons.sports_esports_rounded,title:'مختبر الألعاب',subtitle:'ألعاب متعددة',tone:2,onTap:()=>openExtra(GamesHub(l:l)))),
       const SizedBox(height:9),
       SpaceTilePair(first:SpaceTile(icon:Icons.event_available_rounded,title:'مهمة المواعيد',subtitle:'لعبة تخطيط جديدة',tone:1,onTap:()=>openExtra(const AppointmentGame())),second:SpaceTile(icon:Icons.auto_stories_rounded,title:'قصص خطوة',subtitle:'قرارات ونهايات',tone:3,onTap:()=>openExtra(StoryLibrary(l:l)))),

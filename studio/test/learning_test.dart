@@ -1068,6 +1068,40 @@ void main(){
       expect(basket.correct,isFalse);
     }
   });
+  test('delivery puzzles are solvable within budget and enforce pickup and obstacles',(){
+    for(final m in deliveryMissions){
+      final seen=<String>{};final queue=< (int,bool,int)>[(m.start,false,0)];bool solved=false;
+      while(queue.isNotEmpty){
+        final (p,loaded,steps)=queue.removeAt(0);
+        if(loaded&&p==m.destination){solved=true;break;}
+        if(steps>=m.budget||!seen.add('$p/$loaded'))continue;
+        for(int n=0;n<16;n++){
+          if(!m.blocked.contains(n)&&((p~/4-n~/4).abs()+(p%4-n%4).abs()==1))queue.add((n,loaded||n==m.pickup,steps+1));
+        }
+      }
+      expect(solved,isTrue,reason:m.title);
+    }
+    final b=DeliveryBoard(deliveryMissions.first);
+    expect(b.move(15),isFalse);expect(b.moves,0);
+    for(final n in [13,14,15])expect(b.move(n),isTrue);
+    expect(b.delivered,isFalse);expect(b.loaded,isFalse);
+    expect(b.move(11),isTrue);expect(b.move(7),isTrue);expect(b.move(6),isTrue);expect(b.move(2),isTrue);
+    expect(b.loaded,isTrue);expect(b.move(6),isTrue);expect(b.move(7),isTrue);expect(b.move(11),isTrue);
+    expect(b.exhausted,isTrue);expect(b.move(15),isFalse);
+  });
+
+  testWidgets('delivery game moves and completes an actual route',(tester)async{
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(const MaterialApp(home:DeliveryGamePage()));await tester.pumpAndSettle();
+    for(final n in [8,4,0,1,2,3,7,11,15]){
+      final tile=find.byKey(ValueKey('delivery-cell-$n'));
+      await tester.ensureVisible(tile);await tester.tap(tile);await tester.pumpAndSettle();
+    }
+    await tester.scrollUntilVisible(find.text('أحسنت! أوصلت الطرد بنجاح.'),120);
+    expect(find.text('أحسنت! أوصلت الطرد بنجاح.'),findsOneWidget);expect(tester.takeException(),isNull);
+  });
+
   testWidgets('city game moves player across actual tiles and gives feedback',(tester)async{
     tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
     addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);

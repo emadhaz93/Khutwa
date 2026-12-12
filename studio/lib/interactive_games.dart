@@ -45,11 +45,10 @@ class _CityRouteGameState extends State<CityRouteGame>{
  void restart(){setState((){board=RouteBoard(missions[index]);showText=false;feedback='استمع ثم تحرك.';});}
  @override Widget build(BuildContext context){
   final m=board.mission;
-  const icons=[Icons.park_outlined,Icons.local_library_outlined,Icons.train_outlined,Icons.local_cafe_outlined,Icons.location_city_outlined,Icons.bakery_dining_outlined,Icons.home_outlined,Icons.storefront_outlined,Icons.school_outlined];
   const names=['Park','Bibliothek','Bahnhof','Café','Platz','Bäckerei','Haus','Laden','Schule'];
   return Scaffold(appBar:AppBar(title:const Text('مغامرة المدينة')),body:ListView(padding:const EdgeInsets.all(16),children:[
    heading(m.title),caption('${m.level} · مهمة ${index+1} / ${missions.length}'),const SizedBox(height:8),progress(board.step/m.instructions.length),
-   const SizedBox(height:12),glass(Row(children:[LinaPortrait(size:60,mood:board.complete?'success':'welcome'),const SizedBox(width:10),Expanded(child:Text(board.complete?'وصلت! أحسنت تنفيذ التعليمات.':feedback))]),color:mint),
+   const SizedBox(height:12),glass(Row(children:[const RebornGuide(size:60),const SizedBox(width:10),Expanded(child:Text(board.complete?'وصلت! أحسنت تنفيذ التعليمات.':feedback))]),color:mint),
    const SizedBox(height:12),if(!board.complete)...[
     fullButton('استمع إلى الاتجاه',()=>speak(context,m.instructions[board.step]),icon:Icons.volume_up_rounded),
     TextButton(onPressed:()=>setState(()=>showText=!showText),child:Text(showText?'إخفاء التعليمات':'إظهار التعليمات الألمانية')),
@@ -58,7 +57,7 @@ class _CityRouteGameState extends State<CityRouteGame>{
    const SizedBox(height:8),
    Directionality(textDirection:TextDirection.ltr,child:GridView.builder(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),itemCount:9,gridDelegate:const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:3,mainAxisSpacing:6,crossAxisSpacing:6,childAspectRatio:1.05),itemBuilder:(context,i){
     final current=board.position==i,reachable=board.adjacent(i)&&!board.complete;
-    return Semantics(button:reachable,label:'${names[i]} · ${i~/3+1},${i%3+1}${current?' · موقعك الحالي':''}',child:Material(color:current?gold:reachable?const Color(0xffe0f3ea):const Color(0xffe9edf8),borderRadius:BorderRadius.circular(14),child:InkWell(key:ValueKey('route-cell-$i'),onTap:reachable?()=>move(i):null,borderRadius:BorderRadius.circular(14),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[Icon(current?Icons.person_pin_circle_rounded:icons[i],size:30,color:current?navy:teal),const SizedBox(height:4),Text(names[i],textAlign:TextAlign.center,style:const TextStyle(fontSize:11,fontWeight:FontWeight.w700))]))));
+    return Semantics(button:reachable,label:'${names[i]} · ${i~/3+1},${i%3+1}${current?' · موقعك الحالي':''}',child:Material(color:current?gold:reachable?const Color(0xffe0f3ea):const Color(0xffe9edf8),borderRadius:BorderRadius.circular(14),child:InkWell(key:ValueKey('route-cell-$i'),onTap:reachable?()=>move(i):null,borderRadius:BorderRadius.circular(14),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[SizedBox(width:47,height:42,child:CustomPaint(painter:DeliveryTileArt(index:i,current:current,blocked:false,pickup:false,destination:false,loaded:false))),const SizedBox(height:4),Text(names[i],textAlign:TextAlign.center,style:const TextStyle(fontSize:11,fontWeight:FontWeight.w700))]))));
    })),
    const SizedBox(height:12),caption('${board.step} / ${m.instructions.length} خطوات صحيحة · ${board.errors} محاولات غير صحيحة'),
    if(board.complete)...[const SizedBox(height:10),fullButton(index+1<missions.length?'المهمة التالية':'إنهاء المغامرة',index+1<missions.length?()=>setState((){index++;board=RouteBoard(missions[index]);showText=false;feedback='استمع ثم تحرك.';}):()=>Navigator.pop(context,true))],
