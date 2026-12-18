@@ -141,7 +141,7 @@ void main(){
   t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
   final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey();
   await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();await capture(t,key,'25-arrival-portal');
-  final portal=find.byKey(const ValueKey('arrival-portal'));await t.ensureVisible(portal);await t.pumpAndSettle();await t.tap(portal);await t.pumpAndSettle();await capture(t,key,'26-arrival-world');
+  final portal=find.byKey(const ValueKey('arrival-portal'));await t.ensureVisible(portal);await t.pumpAndSettle();await t.tap(portal);await t.pumpAndSettle();await capture(t,key,'29-arrival-map');final start=find.byKey(const ValueKey('arrival-start'));await t.scrollUntilVisible(start,100);await t.ensureVisible(start);await t.pumpAndSettle();await t.tap(start);await t.pumpAndSettle();await capture(t,key,'26-arrival-world');
   Future<void> tapVisible(Finder f)async{await t.ensureVisible(f);await t.pumpAndSettle();await t.tap(f);await t.pumpAndSettle();}
   for(int i=0;i<arrivalStages.length;i++){
    if(i==2){for(final index in [2,1,0]){await tapVisible(find.byKey(ValueKey('arrival-tile-$index')));}await capture(t,key,'27-arrival-word-order');}
@@ -150,7 +150,24 @@ void main(){
    await tapVisible(find.text('تحقق من الرد'));expect(find.text('أحسنت!'),findsOneWidget);
    await tapVisible(find.text(i==5?'أنهِ المهمة':'تابع الرحلة'));
   }
-  expect(p.arrivalBest,6);expect(p.academyBest(khutwaChapter01.lessons.first.id),isNull);expect(find.text('وصلت إلى قاعة الدرس!'),findsOneWidget);await capture(t,key,'28-arrival-report');
+  expect(p.arrivalBest,6);expect(p.arrivalMastered,{0,1,2,3,4,5});expect(p.academyBest(khutwaChapter01.lessons.first.id),isNull);expect(find.text('وصلت إلى قاعة الدرس!'),findsOneWidget);await capture(t,key,'28-arrival-report');
+ });
+ test('station passport saves only independent answers and does not change exam or full mission scores',()async{
+  final prefs=await SharedPreferences.getInstance(),p=Progress(prefs);
+  await p.saveArrivalStations(1,[true,false,true]);expect(Progress(prefs).arrivalMastered,{1,3});
+  await p.saveArrivalStations(1,[false]);expect(p.arrivalMastered,{1,3});expect(p.arrivalBest,isNull);
+ });
+ testWidgets('map station can be practiced individually and stamped without a full mission score',(t)async{
+  const channel=MethodChannel('flutter_tts');TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,(_)async=>1);addTearDown(()=>TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,null));
+  t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
+  final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey();
+  await t.pumpWidget(RepaintBoundary(key:key,child:MaterialApp(theme:ThemeData.dark(),home:ArrivalMap(store:p))));await t.pumpAndSettle();
+  Future<void> tapVisible(Finder f)async{await t.ensureVisible(f);await t.pumpAndSettle();await t.tap(f);await t.pumpAndSettle();}
+  await tapVisible(find.byKey(const ValueKey('arrival-map-stop-4')));
+  await tapVisible(find.byKey(const ValueKey('arrival-option-1')));
+  await tapVisible(find.text('تحقق من الرد'));await tapVisible(find.text('أنهِ المهمة'));
+  expect(p.arrivalMastered,{4});expect(p.arrivalBest,isNull);expect(find.text('أكملت تدريب المحطة'),findsOneWidget);
+  await tapVisible(find.text('العودة للخريطة'));expect(find.byType(ArrivalMap),findsOneWidget);await capture(t,key,'30-station-passport');
  });
  test('repair prompts exist on subsequent turns and are distinct',(){for(final c in cases){expect(c.steps.skip(1).any((s)=>s.repairLine!=null),isTrue);for(final s in c.steps){if(s.repairLine!=null)expect(s.repairLine,isNot(s.line));}}});
  test('authored cases have valid choices, writing and explanation',(){expect(cases.length,3);for(final c in cases){expect(c.steps.length,5);expect(c.steps.any((s)=>s.writing),isTrue);for(final s in c.steps){expect(s.matches(s.answer),isTrue);expect(s.matches('xyz'),isFalse);if(!s.writing)expect(s.options.where(s.matches).length,1);expect(s.feedback,isNotEmpty);}}});

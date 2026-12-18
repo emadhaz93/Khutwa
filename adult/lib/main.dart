@@ -26,6 +26,18 @@ class Progress extends ChangeNotifier{
  Future<void> selectLevel(String value)async{if(!academyLevels.contains(value))throw ArgumentError('level');if(!await prefs.setString('adult.study.level',value))throw StateError('save');notifyListeners();}
  int? academyBest(String id)=>prefs.getInt('adult.academy.$id');
  int? get arrivalBest=>prefs.getInt('adult.world.arrival.v1');
+ Set<int> get arrivalMastered{
+  final raw=prefs.getStringList('adult.world.arrival.stations.v1')??const <String>[];
+  return raw.map(int.tryParse).whereType<int>().where((i)=>i>=0&&i<arrivalStages.length).toSet();
+ }
+ Future<void> saveArrivalStations(int start,List<bool> results)async{
+  if(start<0||results.isEmpty||start+results.length>arrivalStages.length)throw ArgumentError('stations');
+  final next=arrivalMastered;
+  for(int i=0;i<results.length;i++){if(results[i])next.add(start+i);}
+  final ordered=next.toList()..sort();
+  if(!await prefs.setStringList('adult.world.arrival.stations.v1',ordered.map((i)=>i.toString()).toList()))throw StateError('save');
+  notifyListeners();
+ }
  Future<void> saveArrival(int score)async{if(score<0||score>arrivalStages.length)throw ArgumentError('score');if(score<=(arrivalBest??-1))return;if(!await prefs.setInt('adult.world.arrival.v1',score))throw StateError('save');notifyListeners();}
  int? spokenBest(CaseFile c)=>prefs.getInt('adult.spoken.${c.id}');
  Future<void> saveSpoken(CaseFile c,int score)async{if(score<0||score>c.steps.length)throw ArgumentError('score');if(score<=(spokenBest(c)??-1))return;if(!await prefs.setInt('adult.spoken.${c.id}',score))throw StateError('save');notifyListeners();}
