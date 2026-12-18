@@ -141,7 +141,7 @@ void main(){
   t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
   final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey();
   await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();await capture(t,key,'25-arrival-portal');
-  final portal=find.byKey(const ValueKey('arrival-portal'));await t.ensureVisible(portal);await t.pumpAndSettle();await t.tap(portal);await t.pumpAndSettle();await capture(t,key,'29-arrival-map');final start=find.byKey(const ValueKey('arrival-start'));await t.scrollUntilVisible(start,100);await t.ensureVisible(start);await t.pumpAndSettle();await t.tap(start);await t.pumpAndSettle();await capture(t,key,'26-arrival-world');
+  await t.tap(find.byKey(const ValueKey('dock-2')));await t.pumpAndSettle();final portal=find.byKey(const ValueKey('arrival-portal'));await t.ensureVisible(portal);await t.pumpAndSettle();await t.tap(portal);await t.pumpAndSettle();await capture(t,key,'29-arrival-map');final start=find.byKey(const ValueKey('arrival-start'));await t.scrollUntilVisible(start,100);await t.ensureVisible(start);await t.pumpAndSettle();await t.tap(start);await t.pumpAndSettle();await capture(t,key,'26-arrival-world');
   Future<void> tapVisible(Finder f)async{await t.ensureVisible(f);await t.pumpAndSettle();await t.tap(f);await t.pumpAndSettle();}
   for(int i=0;i<arrivalStages.length;i++){
    if(i==2){for(final index in [2,1,0]){await tapVisible(find.byKey(ValueKey('arrival-tile-$index')));}await capture(t,key,'27-arrival-word-order');}
@@ -200,6 +200,14 @@ void main(){
   final review=find.byKey(const ValueKey('atlas-review'));await t.scrollUntilVisible(review,100);await t.ensureVisible(review);await t.pumpAndSettle();expect(review,findsOneWidget);
   final open=find.byKey(const ValueKey('atlas-open-lesson'));await t.ensureVisible(open);await t.pumpAndSettle();await t.tap(open);await t.pumpAndSettle();expect(t.widget<AcademyBrief>(find.byType(AcademyBrief)).unit.id,n.unit.id);
  });
+ testWidgets('new identity foregrounds study and separates world and coach navigation',(t)async{
+  t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
+  final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey();
+  await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();
+  expect(find.byType(FocusSpace),findsOneWidget);expect(find.byKey(const ValueKey('continue-study')).hitTestable(),findsOneWidget);expect(find.byKey(const ValueKey('arrival-portal')),findsNothing);await capture(t,key,'34-new-identity-home');
+  await t.tap(find.byKey(const ValueKey('dock-4')));await t.pumpAndSettle();expect(find.byType(CoachSpace),findsOneWidget);await capture(t,key,'35-new-identity-coach');
+  await t.tap(find.byKey(const ValueKey('dock-2')));await t.pumpAndSettle();expect(find.byKey(const ValueKey('arrival-portal')),findsOneWidget);await capture(t,key,'36-new-identity-world');
+ });
  test('repair prompts exist on subsequent turns and are distinct',(){for(final c in cases){expect(c.steps.skip(1).any((s)=>s.repairLine!=null),isTrue);for(final s in c.steps){if(s.repairLine!=null)expect(s.repairLine,isNot(s.line));}}});
  test('authored cases have valid choices, writing and explanation',(){expect(cases.length,3);for(final c in cases){expect(c.steps.length,5);expect(c.steps.any((s)=>s.writing),isTrue);for(final s in c.steps){expect(s.matches(s.answer),isTrue);expect(s.matches('xyz'),isFalse);if(!s.writing)expect(s.options.where(s.matches).length,1);expect(s.feedback,isNotEmpty);}}});
  test('best result persists and does not decrease',()async{final prefs=await SharedPreferences.getInstance();final p=Progress(prefs);await p.record(cases.first,4);await p.record(cases.first,2);expect(Progress(prefs).best[cases.first.id],4);});
@@ -247,7 +255,7 @@ void main(){
   addTearDown(()=>TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,null));
   final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey();
   await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();await capture(t,key,'01-home');
-  await t.scrollUntilVisible(find.text('ابدأ المحاكاة'),130);await t.ensureVisible(find.text('ابدأ المحاكاة'));await t.pumpAndSettle();await t.tap(find.text('ابدأ المحاكاة'));await t.pumpAndSettle();await capture(t,key,'02-brief');
+  await t.tap(find.byKey(const ValueKey('dock-2')));await t.pumpAndSettle();final caseLink=find.byKey(ValueKey('world-case-${cases.first.id}'));await t.scrollUntilVisible(caseLink,130);await t.ensureVisible(caseLink);await t.pumpAndSettle();await t.tap(caseLink);await t.pumpAndSettle();await capture(t,key,'02-brief');
   await t.tap(find.text('ادخل الحوار'));await t.pumpAndSettle();await capture(t,key,'03-session');
   final c=cases.first;
   for(int i=0;i<c.steps.length;i++){final s=c.steps[i];if(i==1){expect(find.text(s.repairLine!),findsOneWidget);expect(find.text(s.line),findsNothing);}if(s.writing){await t.ensureVisible(find.byType(TextField));await t.pumpAndSettle();await t.enterText(find.byType(TextField),s.answer);t.testTextInput.hide();}else{final chosen=i==0?s.options.firstWhere((o)=>!s.matches(o)):s.answer;expect(find.text(chosen),findsOneWidget,reason:'question ${i+1}');await t.ensureVisible(find.text(chosen));await t.pumpAndSettle();await t.tap(find.text(chosen));}

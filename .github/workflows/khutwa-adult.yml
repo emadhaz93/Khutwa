@@ -40,7 +40,7 @@ jobs:
           from pathlib import Path
           import os
           p=Path('build/adult/android/app/src/main/AndroidManifest.xml')
-          s=p.read_text().replace('android:label="adult"','android:label="خطوة | مواقف"').replace('<queries>','<queries>\n        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>')
+          s=p.read_text().replace('android:label="adult"','android:label="خطوة"').replace('<queries>','<queries>\n        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>')
           s=s.replace('<application','<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.INTERNET" />\n    <application',1).replace('<queries>','<queries>\n        <intent><action android:name="android.speech.RecognitionService" /></intent>',1)
           p.write_text(s)
           g=Path('build/adult/android/app/build.gradle.kts')
@@ -50,12 +50,11 @@ jobs:
           web=Path('build/adult/web/index.html')
           web.write_text(web.read_text().replace('<title>adult</title>','<title>KHUTWA | خطوة</title>').replace('A new Flutter project.','KHUTWA language learning preview'))
           from PIL import Image, ImageDraw
-          img=Image.new('RGB',(512,512),(16,23,31))
+          img=Image.new('RGB',(512,512),(23,26,32))
           draw=ImageDraw.Draw(img)
-          draw.rounded_rectangle((81,81,431,431),radius=78,fill=(25,36,46))
-          draw.line([(165,163),(165,349)],fill=(167,229,199),width=40)
-          draw.line([(173,261),(337,162)],fill=(167,229,199),width=36)
-          draw.line([(173,261),(344,349)],fill=(167,229,199),width=36)
+          draw.line([(90,368),(205,368),(205,244),(332,244),(332,120),(420,120)],fill=(243,196,137),width=43,joint='curve')
+          draw.line([(90,244),(205,244),(205,120)],fill=(245,241,232),width=43,joint='curve')
+          draw.rectangle((376,340,420,384),fill=(243,196,137))
           for density,size in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhdpi',192)]:
               img.resize((size,size),Image.Resampling.LANCZOS).save(Path('build/adult/android/app/src/main/res/mipmap-'+density+'/ic_launcher.png'))
           PY

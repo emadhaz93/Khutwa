@@ -18,8 +18,9 @@ part 'khutwa_method.dart';
 part 'arrival_world.dart';
 part 'appointment_world.dart';
 part 'language_atlas.dart';
+part 'identity.dart';
 
-const bg=Color(0xff141720), surface=Color(0xff232733), accent=Color(0xffd8edb9), subdued=Color(0xffb8bdcb), white=Color(0xfff8f6ee), rust=Color(0xffffba9e);
+const bg=Color(0xff171a20), surface=Color(0xff242830), accent=Color(0xfff3c489), subdued=Color(0xffb5bac3), white=Color(0xfff5f1e8), rust=Color(0xffffad9c);
 void main() async {WidgetsFlutterBinding.ensureInitialized();runApp(AdultApp(store:Progress(await SharedPreferences.getInstance())));}
 class Progress extends ChangeNotifier{
  Progress(this.prefs){try{final data=jsonDecode(prefs.getString('adult.progress.v1')??'{}');if(data is Map){for(final c in cases){final n=data[c.id];if(n is int&&n>=0&&n<=c.steps.length)best[c.id]=n;}}}catch(_){}}
@@ -66,7 +67,7 @@ class Progress extends ChangeNotifier{
 }
 class AdultApp extends StatelessWidget{
  const AdultApp({super.key,required this.store});final Progress store;
- @override Widget build(BuildContext context)=>MaterialApp(debugShowCheckedModeBanner:false,locale:const Locale('ar'),supportedLocales:const [Locale('ar')],localizationsDelegates:GlobalMaterialLocalizations.delegates,title:'KHUTWA',theme:ThemeData(brightness:Brightness.dark,useMaterial3:true,scaffoldBackgroundColor:bg,colorScheme:const ColorScheme.dark(primary:accent,onPrimary:bg,surface:surface,onSurface:white),fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans'],textTheme:const TextTheme(bodyMedium:TextStyle(color:white,fontSize:15,height:1.6)),appBarTheme:const AppBarTheme(backgroundColor:bg,foregroundColor:white,elevation:0),filledButtonTheme:FilledButtonThemeData(style:FilledButton.styleFrom(backgroundColor:accent,foregroundColor:bg,minimumSize:const Size.fromHeight(54),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(12)),textStyle:const TextStyle(fontSize:15,fontWeight:FontWeight.w800)))),home:Home(store:store));
+ @override Widget build(BuildContext context)=>MaterialApp(debugShowCheckedModeBanner:false,locale:const Locale('ar'),supportedLocales:const [Locale('ar')],localizationsDelegates:GlobalMaterialLocalizations.delegates,title:'KHUTWA',theme:ThemeData(brightness:Brightness.dark,useMaterial3:true,scaffoldBackgroundColor:bg,colorScheme:const ColorScheme.dark(primary:accent,onPrimary:bg,surface:surface,onSurface:white),fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans'],textTheme:const TextTheme(bodyMedium:TextStyle(color:white,fontSize:15,height:1.6)),appBarTheme:const AppBarTheme(backgroundColor:bg,foregroundColor:white,elevation:0),filledButtonTheme:FilledButtonThemeData(style:FilledButton.styleFrom(backgroundColor:accent,foregroundColor:bg,minimumSize:const Size.fromHeight(50),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(7)),textStyle:const TextStyle(fontSize:15,fontWeight:FontWeight.w800)))),home:Home(store:store));
 }
 Widget over(String s)=>Text(s,textDirection:TextDirection.ltr,style:const TextStyle(fontFamily:'NotoSans',fontSize:11,letterSpacing:1.6,color:accent,fontWeight:FontWeight.w700));
 Widget title(String s,{double size=26})=>Text(s,style:TextStyle(color:white,fontWeight:FontWeight.w800,fontSize:size,height:1.4));
@@ -86,14 +87,15 @@ class _HomeState extends State<Home>{
  @override void dispose(){scroll.dispose();super.dispose();}
  @override Widget build(BuildContext context)=>ListenableBuilder(listenable:widget.store,builder:(context,_) {
   final store=widget.store;
-  return Scaffold(extendBody:true,body:Stack(fit:StackFit.expand,children:[
-   const CustomPaint(painter:StudyBackdrop()),
-   SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:720),child:ListView(controller:scroll,padding:const EdgeInsets.fromLTRB(20,14,20,116),children:[
+  return Scaffold(body:Stack(fit:StackFit.expand,children:[
+   const ColoredBox(color:bg),
+   SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:720),child:ListView(controller:scroll,padding:const EdgeInsets.fromLTRB(22,12,22,26),children:[
     StudyHeader(store:store),
-    gap(22),
-    if(tab==0)StudySpace(store:store,onAcademy:()=>select(1),onCases:()=>select(2),onCase:open)
+    gap(18),
+    if(tab==0)FocusSpace(store:store,onAcademy:()=>select(1),onWorld:()=>select(2),onCoach:()=>select(4))
     else if(tab==1)AcademyPanel(store:store)
     else if(tab==2)LifeSpace(store:store,onCase:open)
+    else if(tab==4)CoachSpace(store:store)
     else ...[
      over('YOUR ARCHIVE'),gap(8),title('رحلتك حتى الآن',size:30),small('نتائجك محفوظة محليًا. ليست شهادة مستوى.'),gap(18),ReviewEntry(store:store),gap(24),
      title('المواقف اليومية',size:20),gap(6),for(final c in cases)CaseRow(c:c,best:store.best[c.id],onTap:()=>open(c)),
@@ -101,7 +103,7 @@ class _HomeState extends State<Home>{
      for(final u in [...originalCourseUnits,...originalCourseExams,...restoredCourseUnits.where((u)=>store.academyBest(u.id)!=null)])ListTile(contentPadding:EdgeInsets.zero,title:Text(u.name),subtitle:small(store.academyBest(u.id)==null?'لم تبدأ بعد':'أفضل نتيجة ${store.academyBest(u.id)} / ${u.tasks.length}'),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyBrief(unit:u,store:store)))),
     ],
    ])))),
-  ]),bottomNavigationBar:GlassDock(selected:tab,onSelect:select));
+  ]),bottomNavigationBar:IdentityDock(selected:tab,onSelect:select));
  });
 }
 class CaseRow extends StatelessWidget{

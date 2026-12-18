@@ -15,10 +15,10 @@ class StudyBackdrop extends CustomPainter{
 class StudyHeader extends StatelessWidget{
  const StudyHeader({super.key,required this.store});final Progress store;
  @override Widget build(BuildContext context)=>Row(children:[
-  Container(width:46,height:46,decoration:BoxDecoration(color:accent,borderRadius:BorderRadius.circular(16)),child:CustomPaint(painter:const KhutwaMark())),
-  const SizedBox(width:10),Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('خطوة',style:TextStyle(fontSize:23,fontWeight:FontWeight.w800,height:1.15)),const Text('KHUTWA',style:TextStyle(fontFamily:'NotoSans',fontSize:9,letterSpacing:2.0,color:subdued))]),
+  const SizedBox(width:39,height:39,child:CustomPaint(painter:KhutwaMark())),
+  const SizedBox(width:8),const Text('خطوة',style:TextStyle(fontSize:25,fontWeight:FontWeight.w800,height:1.15)),
   const Spacer(),
-  OutlinedButton.icon(key:const ValueKey('study-level'),style:OutlinedButton.styleFrom(foregroundColor:white,side:const BorderSide(color:Color(0x55ffffff)),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(18))),onPressed:()=>showModalBottomSheet<void>(context:context,backgroundColor:surface,showDragHandle:true,builder:(sheet)=>SafeArea(child:Padding(padding:const EdgeInsets.all(22),child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+  OutlinedButton.icon(key:const ValueKey('study-level'),style:OutlinedButton.styleFrom(foregroundColor:white,side:const BorderSide(color:Color(0x35ffffff)),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(6))),onPressed:()=>showModalBottomSheet<void>(context:context,backgroundColor:surface,showDragHandle:true,builder:(sheet)=>SafeArea(child:Padding(padding:const EdgeInsets.all(22),child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.stretch,children:[
    title('مستوى دراستك',size:23),gap(8),small('اختر المستوى المناسب لك. يحتفظ التطبيق بنتائج المستويات الأخرى.'),gap(),
    Wrap(spacing:8,runSpacing:8,children:[for(final level in academyLevels)ChoiceChip(label:Text(level),selected:level==store.studyLevel,onSelected:(_)async{try{await store.selectLevel(level);if(sheet.mounted)Navigator.pop(sheet);}catch(_){if(sheet.mounted)ScaffoldMessenger.of(sheet).showSnackBar(const SnackBar(content:Text('تعذر الحفظ.')));}})]),gap(12),
   ])))),icon:const Icon(Icons.language,size:17),label:Text('Deutsch · ${store.studyLevel}',textDirection:TextDirection.ltr,style:const TextStyle(fontFamily:'NotoSans',fontSize:12))),
@@ -26,7 +26,7 @@ class StudyHeader extends StatelessWidget{
 }
 class KhutwaMark extends CustomPainter{
  const KhutwaMark();
- @override void paint(Canvas c,Size s){c.save();c.scale(s.width/46,s.height/46);final p=Paint()..color=bg..style=PaintingStyle.stroke..strokeWidth=3.4..strokeCap=StrokeCap.round..strokeJoin=StrokeJoin.round;c.drawPath(Path()..moveTo(14,12)..lineTo(14,34)..moveTo(15,24)..lineTo(31,12)..moveTo(21,20)..lineTo(32,34),p);c.restore();}
+ @override void paint(Canvas c,Size s){c.save();c.scale(s.width/46,s.height/46);final p=Paint()..color=accent..style=PaintingStyle.stroke..strokeWidth=4.5..strokeCap=StrokeCap.square..strokeJoin=StrokeJoin.miter;c.drawPath(Path()..moveTo(6,35)..lineTo(18,35)..lineTo(18,22)..lineTo(31,22)..lineTo(31,9)..lineTo(40,9),p);c.drawPath(Path()..moveTo(6,22)..lineTo(18,22)..lineTo(18,9),p..color=white);c.drawRect(const Rect.fromLTWH(35,32,5,5),Paint()..color=accent);c.restore();}
  @override bool shouldRepaint(covariant KhutwaMark old)=>false;
 }
 class StudySpace extends StatelessWidget{
@@ -107,9 +107,11 @@ class StudyObject extends CustomPainter{
 class LifeSpace extends StatelessWidget{
  const LifeSpace({super.key,required this.store,required this.onCase});final Progress store;final ValueChanged<CaseFile> onCase;
  @override Widget build(BuildContext context)=>Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-  over('LEBEN / DIALOGUE'),gap(10),title('الألمانية خارج الفصل',size:30),small('مواقف تتغير حسب ردك. تدرب على ما ستحتاج إليه في الواقع.'),gap(20),
-  for(final c in cases)...[Material(color:surface,borderRadius:BorderRadius.circular(24),child:InkWell(onTap:()=>onCase(c),borderRadius:BorderRadius.circular(24),child:Padding(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-   AspectRatio(aspectRatio:3.2,child:CustomPaint(painter:AcademyCover(index:cases.indexOf(c)))),gap(12),Row(children:[Expanded(child:title(c.title,size:20)),over(c.level)]),gap(6),small(c.context),gap(10),Row(children:[Expanded(child:small(store.best[c.id]==null?'${c.minutes} دقائق':'أفضل نتيجة ${store.best[c.id]} / ${c.steps.length}')),const Icon(Icons.chevron_left,color:accent)]),
-  ])))),gap(14)],
+  over('02 / WORLD'),gap(6),title('العالم',size:32),small('استخدم الألمانية لإنجاز مهمة من الحياة.'),gap(22),
+  title('رحلات المنهج',size:18),gap(8),
+  FlatAction(key:const ValueKey('arrival-portal'),number:'01',name:'مركز اللغة',detail:'التسجيل والوصول إلى الصف · A1',onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>ArrivalMap(store:store)))),
+  FlatAction(key:const ValueKey('appointment-portal'),number:'02',name:'موعد في المكتبة',detail:'الوقت والرسالة · A1',onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AppointmentWorld(store:store)))),
+  gap(25),title('حوارات الحياة اليومية',size:18),gap(7),
+  for(int i=0;i<cases.length;i++)FlatAction(key:ValueKey('world-case-${cases[i].id}'),number:cases[i].level,name:cases[i].title,detail:store.best[cases[i].id]==null?'${cases[i].minutes} دقائق · حوار متفرع':'أفضل نتيجة ${store.best[cases[i].id]} / ${cases[i].steps.length}',onTap:()=>onCase(cases[i])),
  ]);
 }
