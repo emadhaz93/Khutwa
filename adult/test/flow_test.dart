@@ -169,6 +169,19 @@ void main(){
   expect(p.arrivalMastered,{4});expect(p.arrivalBest,isNull);expect(find.text('أكملت تدريب المحطة'),findsOneWidget);
   await tapVisible(find.text('العودة للخريطة'));expect(find.byType(ArrivalMap),findsOneWidget);await capture(t,key,'30-station-passport');
  });
+ test('appointment timetable has exactly one viable slot and accepts time variants',(){
+  expect(meetingSlots.where((s)=>s.valid).length,1);expect(slotLabel(meetingSlots.singleWhere((s)=>s.valid)),'am Dienstag um 15 Uhr');expect(validClock(15,30),isTrue);expect(validClock(16,30),isFalse);expect(validMessage('Wir treffen uns um halb vier.'),isTrue);expect(validMessage('Wir treffen uns um halb fünf.'),isFalse);
+ });
+ testWidgets('appointment world checks schedule and clock and saves independently',(t)async{
+  const channel=MethodChannel('flutter_tts');TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,(_)async=>1);addTearDown(()=>TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,null));
+  t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
+  final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey();
+  await t.pumpWidget(RepaintBoundary(key:key,child:MaterialApp(theme:ThemeData.dark(),home:AppointmentWorld(store:p))));await t.pumpAndSettle();await capture(t,key,'31-appointment-calendar');
+  Future<void> tapVisible(Finder f)async{await t.ensureVisible(f);await t.pumpAndSettle();await t.tap(f);await t.pumpAndSettle();}
+  await tapVisible(find.byKey(const ValueKey('meeting-slot-1-15')));await tapVisible(find.text('تحقق من الإجابة'));expect(find.text('أحسنت!'),findsOneWidget);await tapVisible(find.text('تابع الموعد'));await capture(t,key,'32-appointment-clock');
+  final sliders=find.byType(Slider);expect(sliders,findsNWidgets(2));t.widget<Slider>(sliders.at(0)).onChanged!(15);t.widget<Slider>(sliders.at(1)).onChanged!(30);await t.pumpAndSettle();await tapVisible(find.text('تحقق من الإجابة'));expect(find.text('أحسنت!'),findsOneWidget);await tapVisible(find.text('تابع الموعد'));
+  final field=find.byKey(const ValueKey('meeting-message'));await t.ensureVisible(field);await t.pumpAndSettle();await t.enterText(field,'Wir treffen uns um halb vier.');t.testTextInput.hide();await t.pumpAndSettle();await tapVisible(find.text('تحقق من الإجابة'));await tapVisible(find.text('احفظ نتيجة الموعد'));expect(p.appointmentBest,3);expect(p.arrivalBest,isNull);expect(p.academyBest(khutwaChapter02.transfer.id),isNull);
+ });
  test('repair prompts exist on subsequent turns and are distinct',(){for(final c in cases){expect(c.steps.skip(1).any((s)=>s.repairLine!=null),isTrue);for(final s in c.steps){if(s.repairLine!=null)expect(s.repairLine,isNot(s.line));}}});
  test('authored cases have valid choices, writing and explanation',(){expect(cases.length,3);for(final c in cases){expect(c.steps.length,5);expect(c.steps.any((s)=>s.writing),isTrue);for(final s in c.steps){expect(s.matches(s.answer),isTrue);expect(s.matches('xyz'),isFalse);if(!s.writing)expect(s.options.where(s.matches).length,1);expect(s.feedback,isNotEmpty);}}});
  test('best result persists and does not decrease',()async{final prefs=await SharedPreferences.getInstance();final p=Progress(prefs);await p.record(cases.first,4);await p.record(cases.first,2);expect(Progress(prefs).best[cases.first.id],4);});

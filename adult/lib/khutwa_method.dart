@@ -198,6 +198,7 @@ class ChapterPage extends StatelessWidget{
     ListTile(key:ValueKey('chapter-lesson-$i'),contentPadding:EdgeInsets.zero,leading:CircleAvatar(backgroundColor:surface,foregroundColor:accent,child:Text('0${i+1}')),title:title(chapter.lessons[i].name,size:18),subtitle:small(chapter.lessons[i].goal),trailing:Icon((store.academyBest(chapter.lessons[i].id)??-1)>=(chapter.lessons[i].tasks.length*.8).ceil()?Icons.check_circle_outline:Icons.chevron_left,color:accent),onTap:()=>open(context,chapter.lessons[i])),const Divider(color:surface),
    ],
    if(chapter.id=='de-a1-01')...[gap(14),ArrivalPortal(store:store)],
+   if(chapter.id=='de-a1-02')...[gap(14),AppointmentPortal(store:store)],
    gap(12),OutlinedButton.icon(onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>VoiceStudio(level:chapter.level,customPhrases:chapter.phrases))),icon:const Icon(Icons.mic_none_rounded),label:const Text('تدريب المحادثة الخاص بالفصل')),
    gap(20),block(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[title('مهمة نقل المعرفة',size:20),gap(8),small('${chapter.transfer.tasks.length} مهام جديدة · ${chapter.transfer.seconds~/60} دقائق · اختبار فهم مستقل. يُنصح بإتقان الدروس أولًا.'),gap(8),if(!ready)small('لم تتقن جميع دروس الفصل بعد؛ يمكنك مع ذلك تجربة المهمة.'),if(store.academyBest(chapter.transfer.id)!=null)small('أفضل نتيجة: ${store.academyBest(chapter.transfer.id)} / ${chapter.transfer.tasks.length}'),gap(12),FilledButton(onPressed:()=>open(context,chapter.transfer),child:const Text('اختبار الفصل'))])),
   ]));

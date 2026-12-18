@@ -43,7 +43,7 @@ class StudySpace extends StatelessWidget{
   final daily=cases.firstWhere((c)=>(store.best[c.id]??0)<c.steps.length,orElse:()=>cases.first);
   return Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
    over('DEIN LERNRAUM'),gap(7),title('كل يوم، خطوة أقرب.',size:34),gap(4),small('مساحة دراستك للألمانية · اختر ما تحتاجه اليوم.'),gap(18),
-   if(level=='A1')...[ArrivalPortal(store:store),gap(20)],
+   if(level=='A1')...[ArrivalPortal(store:store),gap(12),AppointmentPortal(store:store),gap(20)],
    Container(decoration:BoxDecoration(borderRadius:BorderRadius.circular(30),gradient:const LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xffd6e6c0),Color(0xffa9c5a9)])),child:Padding(padding:const EdgeInsets.all(19),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
     Row(crossAxisAlignment:CrossAxisAlignment.start,children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
      Text('تابع التعلّم',style:TextStyle(color:bg.withValues(alpha:.78),fontSize:13,fontWeight:FontWeight.w600)),gap(10),Text(next.name,style:const TextStyle(color:bg,fontSize:24,fontWeight:FontWeight.w800,height:1.38)),gap(7),Text('${next.tasks.length} مهام · $level',style:const TextStyle(color:Color(0xff354c40),fontSize:12)),
