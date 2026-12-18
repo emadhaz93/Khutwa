@@ -15,6 +15,7 @@ part 'spoken_dialogue.dart';
 part 'restored_course.dart';
 part 'course_library.dart';
 part 'khutwa_method.dart';
+part 'arrival_world.dart';
 
 const bg=Color(0xff141720), surface=Color(0xff232733), accent=Color(0xffd8edb9), subdued=Color(0xffb8bdcb), white=Color(0xfff8f6ee), rust=Color(0xffffba9e);
 void main() async {WidgetsFlutterBinding.ensureInitialized();runApp(AdultApp(store:Progress(await SharedPreferences.getInstance())));}
@@ -24,6 +25,8 @@ class Progress extends ChangeNotifier{
  String get studyLevel{final value=prefs.getString('adult.study.level');return academyLevels.contains(value)?value!:'A1';}
  Future<void> selectLevel(String value)async{if(!academyLevels.contains(value))throw ArgumentError('level');if(!await prefs.setString('adult.study.level',value))throw StateError('save');notifyListeners();}
  int? academyBest(String id)=>prefs.getInt('adult.academy.$id');
+ int? get arrivalBest=>prefs.getInt('adult.world.arrival.v1');
+ Future<void> saveArrival(int score)async{if(score<0||score>arrivalStages.length)throw ArgumentError('score');if(score<=(arrivalBest??-1))return;if(!await prefs.setInt('adult.world.arrival.v1',score))throw StateError('save');notifyListeners();}
  int? spokenBest(CaseFile c)=>prefs.getInt('adult.spoken.${c.id}');
  Future<void> saveSpoken(CaseFile c,int score)async{if(score<0||score>c.steps.length)throw ArgumentError('score');if(score<=(spokenBest(c)??-1))return;if(!await prefs.setInt('adult.spoken.${c.id}',score))throw StateError('save');notifyListeners();}
  List<int> mistakes(AcademyUnit unit){

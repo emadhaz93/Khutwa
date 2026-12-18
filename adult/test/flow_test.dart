@@ -132,6 +132,26 @@ void main(){
   await t.tap(find.byType(BackButton));await t.pumpAndSettle();
   final transfer=find.text('اختبار الفصل');await t.scrollUntilVisible(transfer,120);await t.ensureVisible(transfer);await t.pumpAndSettle();await t.tap(transfer);await t.pumpAndSettle();expect(t.widget<AcademyBrief>(find.byType(AcademyBrief)).unit.id,c.transfer.id);
  });
+ test('arrival stages are independent and validate original tasks',(){
+  expect(arrivalStages.length,6);expect(arrivalStages.map((s)=>s.mode).toSet().length,6);
+  for(final s in arrivalStages){expect(s.matches(s.answer),isTrue);expect(s.matches(''),isFalse);}
+ });
+ testWidgets('arrival world completes all six interaction types and persists independent score',(t)async{
+  const channel=MethodChannel('flutter_tts');TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,(_)async=>1);addTearDown(()=>TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,null));
+  t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
+  final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey();
+  await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();await capture(t,key,'25-arrival-portal');
+  final portal=find.byKey(const ValueKey('arrival-portal'));await t.ensureVisible(portal);await t.pumpAndSettle();await t.tap(portal);await t.pumpAndSettle();await capture(t,key,'26-arrival-world');
+  Future<void> tapVisible(Finder f)async{await t.ensureVisible(f);await t.pumpAndSettle();await t.tap(f);await t.pumpAndSettle();}
+  for(int i=0;i<arrivalStages.length;i++){
+   if(i==2){for(final index in [2,1,0]){await tapVisible(find.byKey(ValueKey('arrival-tile-$index')));}await capture(t,key,'27-arrival-word-order');}
+   else if(i==5){final f=find.byKey(const ValueKey('arrival-writing'));await t.ensureVisible(f);await t.pumpAndSettle();await t.enterText(f,'Ich wohne in Bonn.');t.testTextInput.hide();await t.pumpAndSettle();}
+   else{if(i==3){await tapVisible(find.text('استمع إلى الموظفة'));}await tapVisible(find.byKey(const ValueKey('arrival-option-1')));}
+   await tapVisible(find.text('تحقق من الرد'));expect(find.text('أحسنت!'),findsOneWidget);
+   await tapVisible(find.text(i==5?'أنهِ المهمة':'تابع الرحلة'));
+  }
+  expect(p.arrivalBest,6);expect(p.academyBest(khutwaChapter01.lessons.first.id),isNull);expect(find.text('وصلت إلى قاعة الدرس!'),findsOneWidget);await capture(t,key,'28-arrival-report');
+ });
  test('repair prompts exist on subsequent turns and are distinct',(){for(final c in cases){expect(c.steps.skip(1).any((s)=>s.repairLine!=null),isTrue);for(final s in c.steps){if(s.repairLine!=null)expect(s.repairLine,isNot(s.line));}}});
  test('authored cases have valid choices, writing and explanation',(){expect(cases.length,3);for(final c in cases){expect(c.steps.length,5);expect(c.steps.any((s)=>s.writing),isTrue);for(final s in c.steps){expect(s.matches(s.answer),isTrue);expect(s.matches('xyz'),isFalse);if(!s.writing)expect(s.options.where(s.matches).length,1);expect(s.feedback,isNotEmpty);}}});
  test('best result persists and does not decrease',()async{final prefs=await SharedPreferences.getInstance();final p=Progress(prefs);await p.record(cases.first,4);await p.record(cases.first,2);expect(Progress(prefs).best[cases.first.id],4);});
