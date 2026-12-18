@@ -17,6 +17,7 @@ part 'course_library.dart';
 part 'khutwa_method.dart';
 part 'arrival_world.dart';
 part 'appointment_world.dart';
+part 'language_atlas.dart';
 
 const bg=Color(0xff141720), surface=Color(0xff232733), accent=Color(0xffd8edb9), subdued=Color(0xffb8bdcb), white=Color(0xfff8f6ee), rust=Color(0xffffba9e);
 void main() async {WidgetsFlutterBinding.ensureInitialized();runApp(AdultApp(store:Progress(await SharedPreferences.getInstance())));}

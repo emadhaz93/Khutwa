@@ -42,7 +42,7 @@ class StudySpace extends StatelessWidget{
   final exam=academyExams.firstWhere((u)=>u.level==level);
   final daily=cases.firstWhere((c)=>(store.best[c.id]??0)<c.steps.length,orElse:()=>cases.first);
   return Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-   over('DEIN LERNRAUM'),gap(7),title('كل يوم، خطوة أقرب.',size:34),gap(4),small('مساحة دراستك للألمانية · اختر ما تحتاجه اليوم.'),gap(18),
+   over('KHUTWA / BEYOND WORDS'),gap(7),title('لغتك تتشكّل.',size:34),gap(4),small('كل درس يضيف علاقة جديدة إلى ذاكرتك اللغوية.'),gap(16),LanguageAtlasPortal(store:store),gap(20),
    if(level=='A1')...[ArrivalPortal(store:store),gap(12),AppointmentPortal(store:store),gap(20)],
    Container(decoration:BoxDecoration(borderRadius:BorderRadius.circular(30),gradient:const LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[Color(0xffd6e6c0),Color(0xffa9c5a9)])),child:Padding(padding:const EdgeInsets.all(19),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
     Row(crossAxisAlignment:CrossAxisAlignment.start,children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[

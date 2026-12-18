@@ -182,6 +182,24 @@ void main(){
   final sliders=find.byType(Slider);expect(sliders,findsNWidgets(2));t.widget<Slider>(sliders.at(0)).onChanged!(15);t.widget<Slider>(sliders.at(1)).onChanged!(30);await t.pumpAndSettle();await tapVisible(find.text('تحقق من الإجابة'));expect(find.text('أحسنت!'),findsOneWidget);await tapVisible(find.text('تابع الموعد'));
   final field=find.byKey(const ValueKey('meeting-message'));await t.ensureVisible(field);await t.pumpAndSettle();await t.enterText(field,'Wir treffen uns um halb vier.');t.testTextInput.hide();await t.pumpAndSettle();await tapVisible(find.text('تحقق من الإجابة'));await tapVisible(find.text('احفظ نتيجة الموعد'));expect(p.appointmentBest,3);expect(p.arrivalBest,isNull);expect(p.academyBest(khutwaChapter02.transfer.id),isNull);
  });
+ test('language atlas reflects actual unit state and authored connections',()async{
+  final prefs=await SharedPreferences.getInstance(),p=Progress(prefs),nodes=atlasFor('A1'),n=nodes.first;
+  expect(nodes.length,10);expect(atlasEdges('A1').every((e)=>e.$1>=0&&e.$2<nodes.length&&e.$1!=e.$2),isTrue);
+  expect(n.state(p),AtlasState.newUnit);
+  await p.saveAcademy(n.unit.id,n.unit.tasks.length,n.unit.tasks.length);expect(n.state(p),AtlasState.mastered);
+  await p.updateMistakes(n.unit,[0],['wrong']);expect(n.state(p),AtlasState.review);
+  await p.updateMistakes(n.unit,[0],[n.unit.tasks.first.answer]);expect(n.state(p),AtlasState.mastered);
+  for(final level in academyLevels)expect(atlasFor(level),isNotEmpty);
+ });
+ testWidgets('atlas opens a real lesson and exposes its saved mistake review',(t)async{
+  t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
+  final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey(),n=atlasFor('A1')[1];
+  await p.updateMistakes(n.unit,[0],['wrong']);
+  await t.pumpWidget(RepaintBoundary(key:key,child:MaterialApp(theme:ThemeData.dark(),home:LanguageAtlas(store:p,level:'A1'))));await t.pumpAndSettle();await capture(t,key,'33-language-atlas');
+  final node=find.byKey(const ValueKey('atlas-node-1'));await t.ensureVisible(node);await t.pumpAndSettle();await t.tap(node);await t.pumpAndSettle();
+  final review=find.byKey(const ValueKey('atlas-review'));await t.scrollUntilVisible(review,100);await t.ensureVisible(review);await t.pumpAndSettle();expect(review,findsOneWidget);
+  final open=find.byKey(const ValueKey('atlas-open-lesson'));await t.ensureVisible(open);await t.pumpAndSettle();await t.tap(open);await t.pumpAndSettle();expect(t.widget<AcademyBrief>(find.byType(AcademyBrief)).unit.id,n.unit.id);
+ });
  test('repair prompts exist on subsequent turns and are distinct',(){for(final c in cases){expect(c.steps.skip(1).any((s)=>s.repairLine!=null),isTrue);for(final s in c.steps){if(s.repairLine!=null)expect(s.repairLine,isNot(s.line));}}});
  test('authored cases have valid choices, writing and explanation',(){expect(cases.length,3);for(final c in cases){expect(c.steps.length,5);expect(c.steps.any((s)=>s.writing),isTrue);for(final s in c.steps){expect(s.matches(s.answer),isTrue);expect(s.matches('xyz'),isFalse);if(!s.writing)expect(s.options.where(s.matches).length,1);expect(s.feedback,isNotEmpty);}}});
  test('best result persists and does not decrease',()async{final prefs=await SharedPreferences.getInstance();final p=Progress(prefs);await p.record(cases.first,4);await p.record(cases.first,2);expect(Progress(prefs).best[cases.first.id],4);});
