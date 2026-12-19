@@ -12,6 +12,7 @@ import android.speech.tts.TextToSpeech;
 import android.text.*;
 import android.view.*;
 import android.widget.*;
+import androidx.core.content.FileProvider;
 import org.json.*;
 import java.io.*;
 import java.util.*;
@@ -26,7 +27,7 @@ public final class VideoStudioActivity extends Activity {
     private volatile boolean closed,cancelled;private boolean busy,building,ttsReady,dirty=true;
     private TextToSpeech tts;private ScrollView scroll;private LinearLayout root,body,sceneList;
     private EditText title;private Spinner theme,mode;private CheckBox quiz,repeat,music;
-    private TextView status,voiceInfo;private ProgressBar progress;private Button create,save,cancel,add,reset;
+    private TextView status,voiceInfo;private ProgressBar progress;private Button create,save,share,cancel,add,reset;
     private VideoView player;private MediaController mediaController;private File readyFile;private int importIndex=-1,readyFrames;
     int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
     static final class DraftScene {String de,ar,audio;int speaker;DraftScene(String d,String a,int s,String f){de=d;ar=a;speaker=s;audio=f;}}
@@ -57,6 +58,7 @@ public final class VideoStudioActivity extends Activity {
         create=button("إنشاء ومعاينة الفيديو",true,this::generate);put(actions,create,8);
         LinearLayout row=new LinearLayout(this);row.setOrientation(LinearLayout.HORIZONTAL);
         save=button("حفظ MP4",false,this::saveVideo);save.setEnabled(false);row.addView(save,new LinearLayout.LayoutParams(0,dp(50),1));
+        share=button("مشاركة",false,this::shareVideo);share.setEnabled(false);row.addView(share,new LinearLayout.LayoutParams(0,dp(50),1));
         cancel=button("إلغاء الإنشاء",false,()->{cancelled=true;cancel.setEnabled(false);status.setText("جارٍ الإلغاء…");});cancel.setEnabled(false);row.addView(cancel,new LinearLayout.LayoutParams(0,dp(50),1));put(actions,row,4);
         player=new VideoView(this);player.setContentDescription("معاينة الفيديو مع الصوت");player.setVisibility(View.GONE);put(actions,player,9);
         mediaController=new MediaController(this);player.setMediaController(mediaController);mediaController.setAnchorView(player);
@@ -88,7 +90,7 @@ public final class VideoStudioActivity extends Activity {
     private CheckBox check(String s,boolean value){CheckBox b=new CheckBox(this);b.setText(s);b.setTextColor(NAVY);b.setChecked(value);b.setButtonTintList(ColorStateList.valueOf(TEAL));b.setMinHeight(dp(44));return b;}
     private void watch(EditText e){e.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int st,int c,int a){}public void onTextChanged(CharSequence s,int st,int before,int count){changed();}public void afterTextChanged(Editable s){}});}
     private void listen(Spinner s){s.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){public void onItemSelected(AdapterView<?> p,View v,int n,long id){changed();}public void onNothingSelected(AdapterView<?> p){}});}
-    private void changed(){if(building||busy||closed)return;if(!dirty){stopPreview();dirty=true;status.setText("تغيّرت المسودة. أعد إنشاء الفيديو لتطبيق التعديلات.");}save.setEnabled(false);}
+    private void changed(){if(building||busy||closed)return;if(!dirty){stopPreview();dirty=true;status.setText("تغيّرت المسودة. أعد إنشاء الفيديو لتطبيق التعديلات.");}save.setEnabled(false);share.setEnabled(false);}
     private void append(DraftScene d){
         SceneFields s=new SceneFields();s.panel=panel(sceneList,"المشهد "+(scenes.size()+1));s.de=field("الجملة بالألماني",d.de,StudioTimeline.MAX_TEXT,false);s.ar=field("الترجمة بالعربي",d.ar,StudioTimeline.MAX_TEXT,true);
         put(s.panel,caption("Deutsch"),7);put(s.panel,s.de,2);put(s.panel,caption("العربي"),7);put(s.panel,s.ar,2);
@@ -129,7 +131,7 @@ public final class VideoStudioActivity extends Activity {
         }catch(Exception e){showError(e,"تعذّر حفظ الفيديو.");}});
     }}
     private boolean isCancelled(){return cancelled||closed;}
-    private void setBusy(boolean value,String message){if(closed)return;busy=value;cancelled=false;getWindow().setFlags(value?WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON:0,WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);for(View v:editControls)v.setEnabled(!value);create.setEnabled(!value);save.setEnabled(!value&&!dirty&&readyFile!=null&&readyFile.isFile());cancel.setEnabled(value);progress.setVisibility(value?View.VISIBLE:View.GONE);if(value)progress.setProgress(0);status.setText(message);refreshSceneNames();}
+    private void setBusy(boolean value,String message){if(closed)return;busy=value;cancelled=false;getWindow().setFlags(value?WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON:0,WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);for(View v:editControls)v.setEnabled(!value);create.setEnabled(!value);boolean ready=!value&&!dirty&&readyFile!=null&&readyFile.isFile();save.setEnabled(ready);share.setEnabled(ready);cancel.setEnabled(value);progress.setVisibility(value?View.VISIBLE:View.GONE);if(value)progress.setProgress(0);status.setText(message);refreshSceneNames();}
     private void showError(Exception e,String fallback){android.util.Log.w("KhutwaVideoStudio",fallback,e);runOnUiThread(()->{if(closed)return;String m=e instanceof InterruptedException?"أُلغي الإنشاء.":e.getMessage();setBusy(false,m!=null&&m.matches("(?s).*[\\u0600-\\u06ff].*")?m:fallback+" جرّب ملفًا أقصر أو تحقّق من إمكانات الهاتف.");});}
     private void generate(){
         if(busy)return;saveDraft();stopPreview();final List<StudioTimeline.Scene> items=new ArrayList<>();final String episode=title.getText().toString().trim();final int layout=theme.getSelectedItemPosition();final boolean spoken=mode.getSelectedItemPosition()==0,withMusic=music.isChecked(),withQuiz=quiz.isChecked(),again=repeat.isChecked();
@@ -148,11 +150,20 @@ public final class VideoStudioActivity extends Activity {
             if(spoken&&!timeline.hasSpeech)throw new IOException("لم يتم إنشاء أي تعليق صوتي.");
             File generated=File.createTempFile("khutwa-studio-",".mp4",getCacheDir());temp=generated;
             StudioVideoExporter.export(timeline,withMusic,generated,getCacheDir(),this::isCancelled,this::postProgress);
-            StudioAudio.check(this::isCancelled);ok=true;runOnUiThread(()->{if(closed){generated.delete();return;}if(readyFile!=null)readyFile.delete();readyFile=generated;readyFrames=timeline.frames;dirty=false;setBusy(false,timeline.hasSpeech?"تم إنشاء الفيديو مع التعليق الصوتي.":"تم إنشاء الفيديو بالموسيقى فقط، دون تعليق صوتي.");player.setVisibility(View.VISIBLE);player.setVideoURI(Uri.fromFile(readyFile));save.setEnabled(true);});
+            StudioAudio.check(this::isCancelled);ok=true;runOnUiThread(()->{if(closed){generated.delete();return;}if(readyFile!=null)readyFile.delete();readyFile=generated;readyFrames=timeline.frames;dirty=false;setBusy(false,timeline.hasSpeech?"تم إنشاء الفيديو مع التعليق الصوتي.":"تم إنشاء الفيديو بالموسيقى فقط، دون تعليق صوتي.");player.setVisibility(View.VISIBLE);player.setVideoURI(Uri.fromFile(readyFile));save.setEnabled(true);share.setEnabled(true);});
         }catch(Exception e){showError(e,"تعذّر إنشاء الفيديو.");}finally{if(!ok&&temp!=null)temp.delete();}});
     }
     private void postProgress(int n,String message){runOnUiThread(()->{if(!closed&&busy&&!cancelled){progress.setProgress(n);status.setText(message);}});}
     private void saveVideo(){if(busy||dirty||readyFile==null||!readyFile.isFile())return;player.pause();Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("video/mp4").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_TITLE,"Khutwa-video-"+java.time.LocalDate.now()+".mp4");try{startActivityForResult(i,EXPORT);}catch(Exception e){status.setText("لا يوجد تطبيق لحفظ ملفات الفيديو.");}}
+    private void shareVideo(){
+        if(busy||dirty||readyFile==null||!readyFile.isFile())return;
+        player.pause();
+        try{
+            Uri uri=FileProvider.getUriForFile(this,getPackageName()+".files",readyFile);
+            Intent send=new Intent(Intent.ACTION_SEND).setType("video/mp4").putExtra(Intent.EXTRA_STREAM,uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(Intent.createChooser(send,"مشاركة فيديو خطوة"));
+        }catch(Exception e){status.setText("تعذّرت المشاركة. احفظ الفيديو ثم شاركه من تطبيق الملفات.");}
+    }
     private void stopPreview(){if(player!=null){player.stopPlayback();player.setVisibility(View.GONE);}if(readyFile!=null){readyFile.delete();readyFile=null;}}
     private void cleanupAudio(){Set<String> active=new HashSet<>();for(SceneFields s:scenes)if(!s.audio.isEmpty())active.add(s.audio);File[] files=voiceDir().listFiles();if(files!=null)for(File f:files)if(f.getName().matches("[a-f0-9-]{36}\\.audio")&&!active.contains(f.getName()))f.delete();}
     @Override protected void onPause(){super.onPause();saveDraft();if(player!=null&&player.isPlaying())player.pause();}
