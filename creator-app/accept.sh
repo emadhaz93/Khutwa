@@ -30,6 +30,7 @@ PY
 }
 tap(){ local p; p="$(xy "$1" "$2")"; adb shell input tap $p; sleep 1; }
 seek(){ local tag="$1" q="$2"; for i in $(seq 0 12); do capture "$tag-$i"; if xy "$tag-$i" "$q" >/dev/null; then tap "$tag-$i" "$q"; return; fi; adb shell input swipe 350 1120 350 420 400; sleep 1; done; exit 1; }
+reveal(){ local tag="$1" q="$2"; for i in $(seq 0 12); do capture "$tag-$i"; if xy "$tag-$i" "$q" >/dev/null; then return; fi; adb shell input swipe 350 1120 350 420 400; sleep 1; done; exit 1; }
 
 capture launch
 grep -q 'استوديو خطوة' creator-results/launch.xml
@@ -44,8 +45,7 @@ for i in $(seq 1 150); do
 done
 grep -q 'MP4 verified video=720x1280 audio=AAC' creator-results/studio.log
 sleep 4
-capture ready
-grep -q 'مشاركة' creator-results/ready.xml
+reveal ready 'مشاركة'
 file="$(adb shell run-as app.khutwa.creator ls cache | tr -d '\r' | grep '^khutwa-studio-.*\.mp4$' | head -1)"
 adb exec-out run-as app.khutwa.creator cat "cache/$file" > creator-results/preview.mp4
 ffprobe -v error -show_streams -show_format -of json creator-results/preview.mp4 > creator-results/ffprobe.json
