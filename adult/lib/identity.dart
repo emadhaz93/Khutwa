@@ -1,103 +1,134 @@
 part of 'main.dart';
 
-// Brand direction: a flat editorial workspace. One recommended action,
-// separate functional spaces, no mission cards above the current lesson.
-class IdentityDock extends StatelessWidget{
- const IdentityDock({super.key,required this.selected,required this.onSelect});
- final int selected;final ValueChanged<int> onSelect;
- static const destinations=[(0,'اليوم',Icons.explore_outlined),(1,'المنهج',Icons.menu_book_outlined),(4,'تدريب',Icons.graphic_eq),(2,'العالم',Icons.public),(3,'سجلي',Icons.person_outline)];
- @override Widget build(BuildContext context)=>Material(color:bg,child:SafeArea(top:false,child:Container(decoration:const BoxDecoration(border:Border(top:BorderSide(color:Color(0xff3c3e43)))),child:Row(children:[
-  for(final d in destinations)Expanded(child:Semantics(selected:d.$1==selected,button:true,child:InkWell(key:ValueKey('dock-${d.$1}'),onTap:()=>onSelect(d.$1),child:Padding(padding:const EdgeInsets.fromLTRB(2,0,2,10),child:Column(mainAxisSize:MainAxisSize.min,children:[
-   Container(height:3,width:29,color:d.$1==selected?accent:Colors.transparent),gap(9),Icon(d.$3,size:23,color:d.$1==selected?accent:subdued),gap(3),Text(d.$2,maxLines:1,style:TextStyle(fontSize:11,fontWeight:d.$1==selected?FontWeight.w700:FontWeight.w400,color:d.$1==selected?white:subdued)),
-  ]))))),
- ]))));
+class PrintMark extends CustomPainter{
+  const PrintMark();
+  @override void paint(Canvas c,Size s){
+    c.save();c.scale(s.width/40,s.height/40);
+    c.drawCircle(const Offset(29,6),5,Paint()..color=marker);
+    final p=Paint()..color=accent;
+    for(final y in [15.0,23.0,31.0]){
+      c.drawPath(Path()..moveTo(1,y+1)..lineTo(14,y-4)..lineTo(25,y)..lineTo(39,y-5)
+        ..lineTo(39,y+1)..lineTo(25,y+6)..lineTo(14,y+2)..lineTo(1,y+7)..close(),p);
+    }
+    c.restore();
+  }
+  @override bool shouldRepaint(PrintMark old)=>false;
 }
-class FocusSpace extends StatelessWidget{
- const FocusSpace({super.key,required this.store,required this.onAcademy,required this.onWorld,required this.onCoach});
- final Progress store;final VoidCallback onAcademy,onWorld,onCoach;
- void open(BuildContext c,Widget page)=>Navigator.push(c,MaterialPageRoute(builder:(_)=>page));
- @override Widget build(BuildContext context){
-  final level=store.studyLevel,next=suggestedUnit(store,store.studyLevel);
-  final units=originalCourseUnits.where((u)=>u.level==level).toList();
-  final mastered=units.where((u)=>(store.academyBest(u.id)??-1)>=(u.tasks.length*.8).ceil()).length;
-  final errors=reviewSources.where((u)=>u.level==level).fold<int>(0,(n,u)=>n+store.mistakes(u).length);
-  final chapter=khutwaChapters.where((c)=>c.lessons.any((u)=>u.id==next.id)||c.transfer.id==next.id).firstOrNull;
-  final track=chapter?.lessons??units;
-  final current=track.indexWhere((u)=>u.id==next.id);
-  return Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-   const Divider(color:Color(0xff3c3e43),height:1),gap(12),
-   Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[small('مسار التعلّم'),gap(2),const Text('الألمانية',style:TextStyle(fontSize:29,height:1.3,fontWeight:FontWeight.w800,color:white))])),Text(level,textDirection:TextDirection.ltr,style:const TextStyle(fontFamily:'NotoSans',fontSize:45,height:1,fontWeight:FontWeight.w700,color:accent,letterSpacing:-2))]),
-   gap(14),
-   Container(color:const Color(0xffe9e2d5),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-    Padding(padding:const EdgeInsets.fromLTRB(18,13,18,0),child:Row(children:[Expanded(child:Text(chapter==null?'درس من المستوى':'الفصل ${chapter.number} / ${chapter.name}',maxLines:2,style:const TextStyle(color:Color(0xff53534e),fontSize:11,fontWeight:FontWeight.w700))),const SizedBox(width:8),const SizedBox(width:34,height:25,child:CustomPaint(painter:RibbonMark()))])),
-    Padding(padding:const EdgeInsets.fromLTRB(18,11,18,0),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('خطوتك التالية',style:TextStyle(fontSize:12,color:Color(0xff53534e))),gap(4),Text(next.name,style:const TextStyle(fontSize:25,height:1.35,fontWeight:FontWeight.w800,color:bg)),gap(6),Text(next.goal,maxLines:3,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Color(0xff454842),fontSize:12,height:1.6))])),
-    Padding(padding:const EdgeInsets.fromLTRB(18,8,18,6),child:SizedBox(height:45,child:CustomPaint(painter:LearningRibbon(track.map((u)=>(store.academyBest(u.id)??-1)>=(u.tasks.length*.8).ceil()).toList(),current)))),
-    Padding(padding:const EdgeInsets.fromLTRB(18,0,18,14),child:FilledButton(key:const ValueKey('continue-study'),style:FilledButton.styleFrom(backgroundColor:bg,foregroundColor:white,minimumSize:const Size.fromHeight(48)),onPressed:()=>open(context,AcademyBrief(unit:next,store:store)),child:Row(children:[Expanded(child:Text(next.exam?'ابدأ اختبار الفصل':'تابع الدرس')),const Icon(Icons.arrow_back_rounded,size:19)]))),
-   ])),gap(15),
-   Row(children:[Expanded(child:small('أُتقنت ${mastered} من ${units.length} وحدات متاحة')),TextButton(onPressed:onAcademy,child:const Text('كل الدروس'))]),
-   gap(10),const Divider(color:Color(0xff3c3e43),height:1),gap(15),
-   title('مساحتك اليوم',size:18),gap(4),
-   FlatAction(key:const ValueKey('language-atlas'),number:'01',name:'ذاكرة اللغة',detail:'خريطة المفاهيم والتقدم',onTap:()=>open(context,LanguageAtlas(store:store,level:level))),
-   FlatAction(number:'02',name:'المراجعة',detail:errors==0?'تدريباتك السابقة':'$errors مهام تحتاج إلى مراجعة',onTap:()=>open(context,ReviewBook(store:store))),
-   FlatAction(number:'03',name:'المحادثة والنطق',detail:'استمع وتحدث باللغة الألمانية',onTap:onCoach),
-   FlatAction(number:'04',name:'التطبيق في الحياة',detail:'المواقف والعالم التفاعلي',onTap:onWorld),
-  ]);
- }
+class Home extends StatelessWidget{
+  const Home({super.key,required this.store});
+  final Progress store;
+  @override Widget build(BuildContext context)=>FocusSpace(key:ValueKey(store.studyLevel),store:store);
+}
+class Masthead extends StatelessWidget{
+  const Masthead({super.key,required this.store,required this.menu,required this.settings});
+  final Progress store;
+  final VoidCallback menu,settings;
+  @override Widget build(BuildContext context)=>Padding(padding:const EdgeInsets.symmetric(horizontal:16,vertical:6),
+    child:Row(children:[
+      const SizedBox(width:32,height:32,child:CustomPaint(painter:PrintMark())),const SizedBox(width:8),
+      const Flexible(child:Text('خطوة',style:TextStyle(fontSize:25,height:1.45,fontWeight:FontWeight.bold,color:accent))),
+      const Spacer(),
+      IconButton(key:const ValueKey('reader-options'),tooltip:'إعدادات القراءة',onPressed:settings,icon:const Icon(Icons.text_fields_rounded,size:25)),
+      const SizedBox(width:8),const SizedBox(height:20,child:VerticalDivider(width:1)),const SizedBox(width:6),
+      TextButton(key:const ValueKey('contents'),onPressed:menu,child:Row(mainAxisSize:MainAxisSize.min,children:[
+        if(MediaQuery.sizeOf(context).width>=350&&MediaQuery.textScalerOf(context).scale(1)<1.45) ...[const Text('الفهرس'),const SizedBox(width:8)],
+        const Icon(Icons.menu_rounded,semanticLabel:'فهرس خطوة',size:24),
+      ])),
+    ]));
+}
+
+class Contents extends StatelessWidget{
+  const Contents({super.key,required this.store,required this.scene});
+  final Progress store; final Scene scene;
+  @override Widget build(BuildContext context){
+    final level=store.studyLevel;
+    final due=store.dueToday(level);
+    return SafeArea(child:FractionallySizedBox(heightFactor:.92,child:SingleChildScrollView(
+      padding:const EdgeInsets.fromLTRB(22,4,22,24),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+        Row(children:[Expanded(child:title('فهرس خطوة',size:24)),IconButton(onPressed:()=>Navigator.pop(context),tooltip:'إغلاق',icon:const Icon(Icons.close))]),
+        gap(10),Wrap(spacing:6,runSpacing:4,children:[for(final l in academyLevels)
+          ChoiceChip(label:Text(l),key:ValueKey('story-level-$l'),showCheckmark:false,selectedColor:accent,
+          labelStyle:TextStyle(fontFamily:'NotoSans',fontWeight:FontWeight.bold,color:level==l?bg:ink),
+          selected:level==l,onSelected:(_)async{
+            if(level==l)return;
+            final nav=Navigator.of(context);
+            try{await store.selectLevel(l);if(context.mounted)nav.pop();}catch(_){if(context.mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذّر حفظ المستوى')));}
+          })]),
+        gap(18),over('رسائل من برلين'),
+        for(final s in season(level))ListTile(key:ValueKey('story-${s.id}'),contentPadding:EdgeInsets.zero,
+          leading:Text('0${s.panel+1}',style:const TextStyle(fontSize:17,fontFamily:'NotoSerif',color:accent,fontWeight:FontWeight.bold)),
+          title:Text(s.title),trailing:due.contains(s)?over('راجع الآن'):store.recall(s)!=null?const Icon(Icons.check_circle_outline,color:positive):s==scene?over('هنا الآن'):const Icon(Icons.chevron_left),
+          onTap:()=>Navigator.pop(context,s)),
+        gap(12),const Divider(),gap(16),over('أدوات الدراسة'),
+        for(final d in [(1,'المنهج والاختبارات',Icons.menu_book_outlined),(4,'المحادثة والنطق',Icons.multitrack_audio),
+          (2,'مواقف الحياة',Icons.near_me_outlined),(5,'دفتر الأخطاء',Icons.edit_note_rounded),
+          (6,'خريطة المفاهيم',Icons.hub_outlined),(3,'تقدّمي ومراجعاتي',Icons.history_rounded),(7,'المراجع وطريقة التعلّم',Icons.auto_stories_outlined)])
+          ListTile(key:ValueKey('dock-${d.$1}'),contentPadding:EdgeInsets.zero,leading:Icon(d.$3,color:accent),title:Text(d.$2),trailing:const Icon(Icons.chevron_left),onTap:()=>Navigator.pop(context,d.$1)),
+      ]))));
+  }
+}
+
+class DirectoryPage extends StatelessWidget{
+  const DirectoryPage({super.key,required this.page,required this.store});
+  final int page;final Progress store;
+  @override Widget build(BuildContext context)=>ListenableBuilder(listenable:store,builder:(context,_){
+    void open(CaseFile c)=>pushPage(context,Brief(c:c,store:store));
+    return Scaffold(appBar:AppBar(title:Text({1:'المنهج',2:'مواقف الحياة',3:'تقدّمي',4:'التدريب'}[page]!),
+      actions:[IconButton(onPressed:()=>readerSettings(context,store),tooltip:'إعدادات القراءة',icon:const Icon(Icons.text_fields_rounded))]),
+      body:SingleChildScrollView(padding:const EdgeInsets.fromLTRB(22,8,22,32),child:switch(page){
+        1=>AcademyPanel(store:store),
+        2=>LifeSpace(store:store,onCase:open),
+        4=>CoachSpace(store:store),
+        _=>Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          title('رسائل من برلين'),gap(8),small('مواعيد المراجعة والنتائج محفوظة على هذا الجهاز.'),
+          for(final s in season(store.studyLevel))ListTile(contentPadding:EdgeInsets.zero,title:Text(s.title),
+            subtitle:small(reviewDate(store,s)),trailing:Icon(store.recall(s)!=null?Icons.check_circle_outline:Icons.circle_outlined,color:accent),
+            onTap:()=>Navigator.pop(context,s)),
+          gap(14),ReviewEntry(store:store),gap(20),title('حوارات الحياة',size:20),
+          for(final c in cases)CaseRow(c:c,best:store.best[c.id],onTap:()=>open(c)),
+          gap(20),title('الدروس والاختبارات',size:20),
+          for(final u in [...originalCourseUnits,...originalCourseExams,...restoredCourseUnits.where((u)=>store.academyBest(u.id)!=null)])
+            if(store.academyBest(u.id)!=null)ListTile(contentPadding:EdgeInsets.zero,title:Text(u.name),
+              subtitle:small('أفضل نتيجة ${store.academyBest(u.id)} / ${u.tasks.length}'),onTap:()=>pushPage(context,AcademyBrief(unit:u,store:store))),
+          if([...originalCourseUnits,...originalCourseExams,...restoredCourseUnits].every((u)=>store.academyBest(u.id)==null))
+            small('ستظهر نتائجك هنا بعد إكمال أول درس أو اختبار.'),
+        ]),
+      }));
+  });
+}
+String reviewDate(Progress store,Scene s){
+  final r=store.recall(s);
+  if(r==null)return store.phaseOf(s)==0?'لم تبدأ بعد':'أكمل من حيث توقفت';
+  final days=r.due-store.currentDay;
+  final status=r.solo?'دون مساعدة':'مع تدريب إضافي';
+  return days<=0?'حان وقت المراجعة':days==1?'$status · راجع غدًا':'$status · المراجعة بعد $days يومًا';
 }
 class FlatAction extends StatelessWidget{
- const FlatAction({super.key,required this.number,required this.name,required this.detail,required this.onTap});
- final String number,name,detail;final VoidCallback onTap;
- @override Widget build(BuildContext context)=>Material(color:Colors.transparent,child:InkWell(onTap:onTap,child:Container(decoration:const BoxDecoration(border:Border(bottom:BorderSide(color:Color(0xff3a3e45)))),padding:const EdgeInsets.symmetric(vertical:12),child:Row(children:[
-  SizedBox(width:35,child:Text(number,textDirection:TextDirection.ltr,style:const TextStyle(fontFamily:'NotoSans',fontSize:12,color:accent,fontWeight:FontWeight.w700))),
-  Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(name,style:const TextStyle(color:white,fontWeight:FontWeight.w700,fontSize:15)),gap(2),small(detail)])),const SizedBox(width:5),const Icon(Icons.arrow_back_rounded,color:subdued,size:17),
- ]))));
+  const FlatAction({super.key,required this.number,required this.name,required this.detail,required this.onTap});
+  final String number,name,detail;final VoidCallback onTap;
+  @override Widget build(BuildContext context)=>InkWell(onTap:onTap,child:Container(
+    decoration:const BoxDecoration(border:Border(bottom:BorderSide(color:ruleColor))),
+    padding:const EdgeInsets.symmetric(vertical:16),child:Row(children:[
+      SizedBox(width:42,child:Text(number,textDirection:TextDirection.ltr,style:const TextStyle(fontFamily:'NotoSerif',fontSize:16,color:accent,fontWeight:FontWeight.bold))),
+      Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[title(name,size:18),gap(3),small(detail)])),
+      const SizedBox(width:5),const Icon(Icons.arrow_back_rounded,color:accent,size:18),
+    ])));
 }
 class CoachSpace extends StatelessWidget{
  const CoachSpace({super.key,required this.store});final Progress store;
- void open(BuildContext context,Widget page)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>page));
  @override Widget build(BuildContext context){
   final level=store.studyLevel;
   return Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-   over('03 / PRACTICE'),gap(6),title('مساحة التحدث',size:32),small('تدريب موجّه بالألمانية · ليس مكالمة مباشرة أو تقييمًا صوتيًا متخصصًا.'),gap(15),
-   Container(color:surface,padding:const EdgeInsets.all(17),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-    const SizedBox(height:55,child:CustomPaint(painter:VoiceLines())),gap(12),de('Hören. Sprechen. Verstehen.',size:23),gap(8),small('استمع، رد بصوتك، وقارن النص الذي التقطه الجهاز.'),gap(13),FilledButton(key:const ValueKey('coach-voice'),onPressed:()=>open(context,VoiceStudio(level:level)),child:Text('ابدأ تدريب $level')),
-   ])),gap(20),
-   title('حوارات بلا خيارات',size:19),gap(7),
-   for(final c in cases)FlatAction(number:c.level,name:c.title,detail:'رد بصوتك أو بالكتابة',onTap:()=>open(context,SpokenDialogue(c:c,store:store))),
-   gap(20),title('تدريب الفصل',size:19),gap(5),
-   for(final chapter in khutwaChapters.where((c)=>c.level==level))FlatAction(number:chapter.number,name:chapter.name,detail:'عبارات النطق الخاصة بالفصل',onTap:()=>open(context,VoiceStudio(level:level,customPhrases:chapter.phrases))),
+   title('تكلّم بصوتك',size:29),gap(6),
+   small('استمع ثم سجّل ردّك وقارن ما التقطه الجهاز بالجملة. المقارنة للنص، ولا تقيس جودة النطق.'),gap(18),
+   FilledButton.icon(key:const ValueKey('coach-voice'),onPressed:()=>pushPage(context,VoiceStudio(level:level)),
+     icon:const Icon(Icons.mic_none_rounded),label:Text('ابدأ تدريب $level')),gap(24),
+   over('من رسائل برلين'),
+   for(final s in season(level))FlatAction(number:'0${s.panel+1}',name:s.title,detail:s.sentence,onTap:()=>pushPage(context,VoiceStudio(level:level,customPhrases:s.phrases))),
+   gap(22),over('حوارات بلا خيارات'),
+   for(final c in cases)FlatAction(number:c.level,name:c.title,detail:'رد بصوتك أو بالكتابة',onTap:()=>pushPage(context,SpokenDialogue(c:c,store:store))),
+   if(khutwaChapters.any((c)=>c.level==level))...[gap(20),over('تدريب الفصل')],
+   for(final chapter in khutwaChapters.where((c)=>c.level==level))FlatAction(number:chapter.number,name:chapter.name,detail:'عبارات النطق الخاصة بالفصل',onTap:()=>pushPage(context,VoiceStudio(level:level,customPhrases:chapter.phrases))),
   ]);
  }
-}
-class RibbonMark extends CustomPainter{
- const RibbonMark();
- @override void paint(Canvas c,Size s){
-  final p=Paint()..color=bg..style=PaintingStyle.stroke..strokeWidth=2;
-  c.drawPath(Path()..moveTo(0,s.height*.8)..lineTo(s.width*.35,s.height*.8)..lineTo(s.width*.35,s.height*.4)..lineTo(s.width*.7,s.height*.4)..lineTo(s.width*.7,0)..lineTo(s.width,0),p);
- }
- @override bool shouldRepaint(covariant RibbonMark old)=>false;
-}
-class LearningRibbon extends CustomPainter{
- const LearningRibbon(this.done,this.current);final List<bool> done;final int current;
- @override void paint(Canvas c,Size size){
-  if(done.isEmpty)return;
-  final n=done.length,step=size.width/n;
-  final y=size.height*.45;
-  final line=Paint()..color=const Color(0xffaba69b)..strokeWidth=1.2;
-  c.drawLine(Offset(step/2,y),Offset(size.width-step/2,y),line);
-  for(int i=0;i<n;i++){final x=step*(i+.5);
-   if(i==current)c.drawRect(Rect.fromCenter(center:Offset(x,y),width:18,height:18),Paint()..color=const Color(0xffbb7451));
-   else c.drawRect(Rect.fromCenter(center:Offset(x,y),width:9,height:9),Paint()..color=done[i]?const Color(0xff375c56):const Color(0xffbbb7ac));
-   final p=TextPainter(text:TextSpan(text:'${i+1}',style:const TextStyle(fontFamily:'NotoSans',fontSize:9,color:Color(0xff454842))),textDirection:TextDirection.ltr)..layout();p.paint(c,Offset(x-p.width/2,y+12));p.dispose();
-  }
- }
- @override bool shouldRepaint(covariant LearningRibbon old)=>true;
-}
-class VoiceLines extends CustomPainter{
- const VoiceLines();
- @override void paint(Canvas c,Size s){
-  const bars=[9.0,17.0,26.0,38.0,18.0,29.0,48.0,33.0,14.0,23.0,42.0,32.0,20.0,9.0,29.0,47.0,27.0,18.0,10.0];
-  for(int i=0;i<bars.length;i++){final x=s.width*(i+.5)/bars.length;final h=bars[i]*s.height/55;c.drawLine(Offset(x,(s.height-h)/2),Offset(x,(s.height+h)/2),Paint()..color=i%3==0?accent:subdued..strokeWidth=2..strokeCap=StrokeCap.round);}
- }
- @override bool shouldRepaint(covariant VoiceLines old)=>false;
 }

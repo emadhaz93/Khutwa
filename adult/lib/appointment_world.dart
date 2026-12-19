@@ -18,7 +18,7 @@ bool validClock(int hour,int minute)=>hour==15&&minute==30;
 bool validMessage(String reply)=>['Wir treffen uns um halb vier.','Wir treffen uns um 15:30 Uhr.','Wir treffen uns um fünfzehn Uhr dreißig.','Um halb vier treffen wir uns.'].any((s)=>DialogueStep.normalize(s)==DialogueStep.normalize(reply));
 class AppointmentPortal extends StatelessWidget{
  const AppointmentPortal({super.key,required this.store});final Progress store;
- @override Widget build(BuildContext context)=>Material(color:const Color(0xff33394d),borderRadius:BorderRadius.circular(23),child:InkWell(key:const ValueKey('appointment-portal'),borderRadius:BorderRadius.circular(23),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AppointmentWorld(store:store))),child:Padding(padding:const EdgeInsets.all(15),child:Row(children:[
+ @override Widget build(BuildContext context)=>Material(color:const Color(0xfff1ede4),borderRadius:BorderRadius.circular(10),child:InkWell(key:const ValueKey('appointment-portal'),borderRadius:BorderRadius.circular(10),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AppointmentWorld(store:store))),child:Padding(padding:const EdgeInsets.all(15),child:Row(children:[
   const SizedBox(width:65,height:65,child:CustomPaint(painter:MeetingClock(3,30))),
   const SizedBox(width:13),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[over('KHUTWA / WORLD 02'),gap(6),title('موعد في المكتبة',size:19),small(store.appointmentBest==null?'لعبة الوقت والجدول والرسالة':'أفضل نتيجة: ${store.appointmentBest} / 3')])),const Icon(Icons.chevron_left,color:accent),
  ]))));
@@ -50,7 +50,7 @@ class _AppointmentWorldState extends State<AppointmentWorld> with WidgetsBinding
  }
  @override void dispose(){WidgetsBinding.instance.removeObserver(this);epoch++;stop();message.dispose();super.dispose();}
  Widget table(){
-  const ink=Color(0xffe7e5dc);
+  const ink=Color(0xff101f48);
   return Container(padding:const EdgeInsets.all(11),decoration:BoxDecoration(color:surface,borderRadius:BorderRadius.circular(20)),child:Column(children:[
    Row(children:[const SizedBox(width:44),for(final day in meetingDays)Expanded(child:Text(day,textAlign:TextAlign.center,textDirection:TextDirection.ltr,style:const TextStyle(fontFamily:'NotoSans',fontSize:11,color:ink,fontWeight:FontWeight.w700)))]),gap(8),
    for(final time in meetingHours)Padding(padding:const EdgeInsets.only(bottom:7),child:Row(children:[
@@ -62,8 +62,8 @@ class _AppointmentWorldState extends State<AppointmentWorld> with WidgetsBinding
  }
  Widget slot(MeetingSlot slot){
   final selected=chosen==slot;
-  return Material(color:selected?accent:const Color(0xff3b404e),borderRadius:BorderRadius.circular(10),child:InkWell(key:ValueKey('meeting-slot-${slot.day}-${slot.hour}'),onTap:checked?null:()=>setState(()=>chosen=slot),borderRadius:BorderRadius.circular(10),child:Padding(padding:const EdgeInsets.symmetric(vertical:12,horizontal:2),child:Column(children:[
-   Text(slot.open?'offen':'geschlossen',maxLines:1,textDirection:TextDirection.ltr,style:TextStyle(fontFamily:'NotoSans',fontSize:10,color:selected?bg:white,fontWeight:FontWeight.w700)),
+  return Material(color:selected?accent:const Color(0xffdae4fd),borderRadius:BorderRadius.circular(10),child:InkWell(key:ValueKey('meeting-slot-${slot.day}-${slot.hour}'),onTap:checked?null:()=>setState(()=>chosen=slot),borderRadius:BorderRadius.circular(10),child:Padding(padding:const EdgeInsets.symmetric(vertical:12,horizontal:2),child:Column(children:[
+   Text(slot.open?'offen':'geschlossen',maxLines:1,textDirection:TextDirection.ltr,style:TextStyle(fontFamily:'NotoSans',fontSize:10,color:selected?bg:ink,fontWeight:FontWeight.w700)),
    gap(4),Text(slot.free?'frei':'belegt',textDirection:TextDirection.ltr,style:TextStyle(fontFamily:'NotoSans',fontSize:10,color:selected?bg:subdued)),
   ]))));
  }
@@ -94,10 +94,10 @@ class MeetingClock extends CustomPainter{
  const MeetingClock(this.hour,this.minute);final int hour,minute;
  @override void paint(Canvas c,Size size){
   final center=size.center(Offset.zero),r=(size.shortestSide/2-5).clamp(1.0,1000.0).toDouble();
-  c.drawCircle(center,r,Paint()..color=const Color(0xffd5dec3));c.drawCircle(center,r-3,Paint()..color=const Color(0xff31454b)..style=PaintingStyle.stroke..strokeWidth=1);
-  for(int i=0;i<12;i++){c.save();c.translate(center.dx,center.dy);c.rotate(i*3.141592653589793/6);c.drawLine(Offset(0,-r+8),Offset(0,-r+14),Paint()..color=const Color(0xff31454b)..strokeWidth=2);c.restore();}
+  c.drawCircle(center,r,Paint()..color=const Color(0xffe2eaff));c.drawCircle(center,r-3,Paint()..color=const Color(0xff173eba)..style=PaintingStyle.stroke..strokeWidth=1);
+  for(int i=0;i<12;i++){c.save();c.translate(center.dx,center.dy);c.rotate(i*3.141592653589793/6);c.drawLine(Offset(0,-r+8),Offset(0,-r+14),Paint()..color=const Color(0xff173eba)..strokeWidth=2);c.restore();}
   void hand(double angle,double length,double stroke,Color color){c.save();c.translate(center.dx,center.dy);c.rotate(angle);c.drawLine(Offset.zero,Offset(0,-r*length),Paint()..color=color..strokeWidth=stroke..strokeCap=StrokeCap.round);c.restore();}
-  hand((hour%12+minute/60)*3.141592653589793/6,.48,5,const Color(0xff27363b));hand(minute*3.141592653589793/30,.77,3,const Color(0xff27363b));c.drawCircle(center,4,Paint()..color=const Color(0xff27363b));
+  hand((hour%12+minute/60)*3.141592653589793/6,.48,5,const Color(0xff101f48));hand(minute*3.141592653589793/30,.77,3,const Color(0xff101f48));c.drawCircle(center,4,Paint()..color=const Color(0xff101f48));
  }
  @override bool shouldRepaint(covariant MeetingClock old)=>old.hour!=hour||old.minute!=minute;
 }

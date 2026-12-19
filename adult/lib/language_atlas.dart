@@ -31,10 +31,10 @@ List<(int,int)> atlasEdges(String level){
  return [for(int i=1;i<5;i++)(i-1,i),for(int i=6;i<10;i++)(i-1,i),(4,5),(3,5),(4,6),(2,7),(1,8),(5,8),(6,9)];
 }
 Color atlasColor(AtlasState state)=>switch(state){
- AtlasState.newUnit=>const Color(0xff6f7888),
- AtlasState.attempted=>const Color(0xff9bb5d2),
- AtlasState.mastered=>const Color(0xffc9e4ad),
- AtlasState.review=>const Color(0xfff6ad93),
+ AtlasState.newUnit=>const Color(0xff49516a),
+ AtlasState.attempted=>const Color(0xff163cbb),
+ AtlasState.mastered=>const Color(0xff00624e),
+ AtlasState.review=>const Color(0xffac321d),
 };
 String atlasStatus(AtlasState state)=>switch(state){
  AtlasState.newUnit=>'لم تبدأ',AtlasState.attempted=>'قيد التعلّم',AtlasState.mastered=>'أُتقن التمرين',AtlasState.review=>'يحتاج مراجعة',
@@ -44,7 +44,7 @@ class LanguageAtlasPortal extends StatelessWidget{
  @override Widget build(BuildContext context){
   final nodes=atlasFor(store.studyLevel);
   final complete=nodes.where((n)=>n.state(store)==AtlasState.mastered).length;
-  return Material(color:const Color(0xff1b2530),borderRadius:BorderRadius.circular(5),clipBehavior:Clip.antiAlias,child:InkWell(key:const ValueKey('language-atlas'),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>LanguageAtlas(store:store,level:store.studyLevel))),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+  return Material(color:const Color(0xfff1ede4),borderRadius:BorderRadius.circular(5),clipBehavior:Clip.antiAlias,child:InkWell(key:const ValueKey('language-atlas'),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>LanguageAtlas(store:store,level:store.studyLevel))),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
    SizedBox(height:165,child:CustomPaint(painter:AtlasArt(nodes:nodes,edges:atlasEdges(store.studyLevel),states:nodes.map((n)=>n.state(store)).toList(),preview:true))),
    Padding(padding:const EdgeInsets.fromLTRB(15,0,15,15),child:Row(children:[
     Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[over('LANGUAGE ATLAS'),gap(4),title('ذاكرة اللغة',size:23),small('$complete من ${nodes.length} وحدات متقنة · استكشف الروابط')])),
@@ -67,13 +67,13 @@ class _LanguageAtlasState extends State<LanguageAtlas>{
   return Scaffold(appBar:AppBar(title:const Text('ذاكرة اللغة')),body:ListView(padding:const EdgeInsets.fromLTRB(18,8,18,24),children:[
    over('ATLAS / DEUTSCH / ${widget.level}'),gap(7),title('شبكة ما تعلّمته',size:29),gap(6),small('اضغط على مفهوم لاكتشاف درسه والروابط مع مفاهيم أخرى. تُلوّن الخريطة حسب نتائجك الفعلية.'),gap(14),
    Wrap(spacing:10,runSpacing:8,children:[for(final state in AtlasState.values)Row(mainAxisSize:MainAxisSize.min,children:[Container(width:9,height:9,color:atlasColor(state)),const SizedBox(width:5),small(atlasStatus(state))])]),gap(12),
-   Container(decoration:BoxDecoration(color:const Color(0xff17212a),border:Border.all(color:const Color(0xff344552))),child:LayoutBuilder(builder:(context,box){
+   Container(decoration:BoxDecoration(color:const Color(0xfff3efe5),border:Border.all(color:const Color(0xffc8c7c4))),child:LayoutBuilder(builder:(context,box){
     final width=box.maxWidth,height=widget.level=='A1'?540.0:280.0;
     final nodeWidth=(width*.35).clamp(90.0,125.0).toDouble();
     return SizedBox(height:height,child:Stack(children:[
      Positioned.fill(child:CustomPaint(painter:AtlasArt(nodes:nodes,edges:edges,states:states,selected:selected))),
-     for(int i=0;i<nodes.length;i++)Positioned(left:nodes[i].x*width-nodeWidth/2,top:nodes[i].y*height-22,width:nodeWidth,child:Semantics(selected:i==selected,button:true,child:Material(color:i==selected?atlasColor(states[i]):const Color(0xff23323d),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(3),side:BorderSide(color:atlasColor(states[i]),width:i==selected?2:1)),child:InkWell(key:ValueKey('atlas-node-$i'),onTap:()=>setState(()=>selected=i),child:Padding(padding:const EdgeInsets.symmetric(horizontal:3,vertical:7),child:Column(mainAxisSize:MainAxisSize.min,children:[
-      Text(nodes[i].label,maxLines:1,overflow:TextOverflow.ellipsis,textAlign:TextAlign.center,style:TextStyle(color:i==selected?bg:white,fontSize:12,fontWeight:FontWeight.w700)),
+     for(int i=0;i<nodes.length;i++)Positioned(left:nodes[i].x*width-nodeWidth/2,top:nodes[i].y*height-22,width:nodeWidth,child:Semantics(selected:i==selected,button:true,child:Material(color:i==selected?atlasColor(states[i]):const Color(0xffffffff),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(3),side:BorderSide(color:atlasColor(states[i]),width:i==selected?2:1)),child:InkWell(key:ValueKey('atlas-node-$i'),onTap:()=>setState(()=>selected=i),child:Padding(padding:const EdgeInsets.symmetric(horizontal:3,vertical:7),child:Column(mainAxisSize:MainAxisSize.min,children:[
+      Text(nodes[i].label,maxLines:1,overflow:TextOverflow.ellipsis,textAlign:TextAlign.center,style:TextStyle(color:i==selected?bg:ink,fontSize:12,fontWeight:FontWeight.w700)),
       Text(nodes[i].concept,textDirection:TextDirection.ltr,maxLines:1,overflow:TextOverflow.ellipsis,textAlign:TextAlign.center,style:TextStyle(color:i==selected?bg:atlasColor(states[i]),fontFamily:'NotoSans',fontSize:10)),
      ])))))),
     ]));
@@ -99,7 +99,7 @@ class AtlasArt extends CustomPainter{
   for(final e in edges){
    final a=point(e.$1),b=point(e.$2),active=e.$1==selected||e.$2==selected;
    final strong=states[e.$1]==AtlasState.mastered&&states[e.$2]==AtlasState.mastered;
-   final stroke=Paint()..color=active?const Color(0xffc8e4ad):strong?const Color(0xff7fbc9a):const Color(0xff435968)..style=PaintingStyle.stroke..strokeWidth=active?2:1;
+   final stroke=Paint()..color=active?const Color(0xff193fbe):strong?const Color(0xff00624e):const Color(0xff8995ad)..style=PaintingStyle.stroke..strokeWidth=active?2:1;
    c.drawPath(Path()..moveTo(a.dx,a.dy)..lineTo(a.dx,(a.dy+b.dy)/2)..lineTo(b.dx,(a.dy+b.dy)/2)..lineTo(b.dx,b.dy),stroke);
   }
   for(int i=0;i<nodes.length;i++){

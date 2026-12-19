@@ -128,41 +128,6 @@ const academyExams=[
  ],seconds:480),
 ];
 
-class GlassDock extends StatelessWidget{
- const GlassDock({super.key,required this.selected,required this.onSelect});final int selected;final ValueChanged<int> onSelect;
- @override Widget build(BuildContext context)=>SafeArea(top:false,child:Padding(padding:const EdgeInsets.fromLTRB(12,0,12,8),child:ClipRRect(borderRadius:BorderRadius.circular(26),child:BackdropFilter(filter:ui.ImageFilter.blur(sigmaX:22,sigmaY:22),child:DecoratedBox(decoration:BoxDecoration(color:const Color(0xd9262b36),border:Border.all(color:const Color(0x40e0e4ec)),borderRadius:BorderRadius.circular(26)),child:Row(children:[
- for(int i=0;i<4;i++)Expanded(child:Semantics(button:true,selected:selected==i,child:InkWell(key:ValueKey('dock-$i'),onTap:()=>onSelect(i),child:Padding(padding:const EdgeInsets.symmetric(vertical:9,horizontal:2),child:Column(mainAxisSize:MainAxisSize.min,children:[
-  Container(padding:const EdgeInsets.symmetric(horizontal:15,vertical:6),decoration:BoxDecoration(color:selected==i?accent:Colors.transparent,borderRadius:BorderRadius.circular(15)),child:Icon([Icons.home_outlined,Icons.auto_stories_outlined,Icons.public_outlined,Icons.insights_outlined][i],color:selected==i?bg:subdued,size:23)),gap(2),Text(['يومي','الأكاديمية','الحياة','سجلي'][i],style:TextStyle(color:selected==i?white:subdued,fontSize:11,fontWeight:selected==i?FontWeight.w700:FontWeight.w400)),
- ]))))),
- ]))))));
-}
-class AcademyCover extends CustomPainter{
- const AcademyCover({required this.index});final int index;
- @override void paint(Canvas c,Size s){
-  final scale=s.width/320; c.save();c.scale(scale,s.height/120);
-  c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(0,0,320,120),const Radius.circular(15)),Paint()..shader=const LinearGradient(colors:[Color(0xff31535d),Color(0xff1b303e)]).createShader(const Rect.fromLTWH(0,0,320,120)));
-  void poly(List<Offset> a,Color color){final p=Path()..moveTo(a.first.dx,a.first.dy);for(final v in a.skip(1)){p.lineTo(v.dx,v.dy);}p.close();c.drawPath(p,Paint()..color=color);}
-  void box(double x,double y,double w,double h,Color color){c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(x,y,w,h),const Radius.circular(3)),Paint()..color=color);}
-  final pale=const Color(0xffd5ecdf), shadow=const Color(0xff547b7a);
-  if(index==0){
-   // Architectural elevation: three-dimensional apartment, windows, door.
-   poly(const [Offset(95,101),Offset(190,101),Offset(223,83),Offset(128,83)],shadow);
-   box(101,26,88,76,pale);poly(const [Offset(189,26),Offset(222,42),Offset(222,84),Offset(189,102)],const Color(0xff7ca6a1));
-   poly(const [Offset(90,26),Offset(145,5),Offset(199,26)],accent);
-   for(int x=0;x<3;x++){for(int y=0;y<2;y++){box(110+x*25.0,38+y*25.0,17,17,const Color(0xff31535d));}}
-   box(139,79,15,23,const Color(0xff31535d));
-  }else if(index==1){
-   // Interview folio with pen and signature.
-   c.save();c.translate(98,12);c.rotate(.10);box(0,0,112,94,pale);box(11,12,32,9,shadow);for(int i=0;i<4;i++){box(11,30+i*11.0,84-i*5.0,3,shadow);}c.restore();
-   poly(const [Offset(207,18),Offset(218,25),Offset(182,88),Offset(169,94),Offset(173,80)],accent);
-  }else{
-   box(85,17,146,73,pale);box(93,25,130,57,const Color(0xff294b50));for(int i=0;i<5;i++){box(111+i*20.0,74-i*8.0,12,8+i*8.0,accent);}
-   poly(const [Offset(85,90),Offset(231,90),Offset(250,103),Offset(66,103)],shadow);
-  }
-  c.restore();
- }
- @override bool shouldRepaint(covariant AcademyCover old)=>old.index!=index;
-}
 class AcademyPanel extends StatefulWidget{
  const AcademyPanel({super.key,required this.store});final Progress store;
  @override State<AcademyPanel> createState()=>_AcademyPanelState();
@@ -179,7 +144,7 @@ class _AcademyPanelState extends State<AcademyPanel>{
  final mastered=allLevel.where((u)=>(store.academyBest(u.id)??-1)>=(u.tasks.length*.8).ceil()).length;
  final targets={'A1':'التعارف والحياة الأساسية','A2':'التعامل مع المعاملات اليومية','B1':'الاستقلال في الحياة والدراسة','B2':'الحجج والعمل والنقاش','C1':'اللغة الأكاديمية والمهنية','C2':'الدقة والأسلوب والمعاني الضمنية'};
  return Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-  over('DEUTSCH / ACADEMY'),gap(10),title('مسارك في الألمانية',size:31),small('اختر مستواك. يمكنك العودة لأي مستوى دون فقدان تقدمك.'),gap(16),
+  title('ماذا ستتعلّم؟',size:26),gap(12),
   Wrap(spacing:8,runSpacing:6,children:[for(final v in academyLevels)ChoiceChip(key:ValueKey('level-$v'),label:Text(v),selected:level==v,onSelected:(_)=>changeLevel(v))]),
   gap(20),
   Row(children:[title(level,size:32),const SizedBox(width:14),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(targets[level]!,style:const TextStyle(fontWeight:FontWeight.w700)),small('$mastered من ${allLevel.length} وحدات متقنة')]))]),
@@ -195,12 +160,61 @@ class _AcademyPanelState extends State<AcademyPanel>{
  }
 }
 class AcademyBrief extends StatelessWidget{
- const AcademyBrief({super.key,required this.unit,required this.store});final AcademyUnit unit;final Progress store;
- @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:Text('الأكاديمية / ${unit.level}')),body:ListView(padding:const EdgeInsets.all(22),children:[
-  over(unit.exam?'EXAM ROOM':'STUDY SESSION'),gap(12),title(unit.name,size:30),gap(10),Text(unit.goal),gap(22),
-  if(unit.exam)...[block(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[title('تعليمات الاختبار',size:19),gap(),const Text('يمكن الرجوع إلى الأسئلة وتعديل إجاباتك. ينتهي الاختبار تلقائيًا عند انتهاء الوقت. لكل سؤال نقطة واحدة؛ الإجابات الكتابية تُقارن بصيغ محددة. هذا ليس امتحانًا رسميًا ولا يشمل المحادثة الشفهية.' )]))]
-  else for(final n in unit.notes)...[if(n.$1=='شرح الدرس')title(n.$1,size:20)else if(RegExp(r'[\u0600-\u06ff]').hasMatch(n.$1))title(n.$1,size:20)else de(n.$1,size:20),gap(8),Text(n.$2),gap(),const Divider(color:surface),gap()],
- ]),bottomNavigationBar:SafeArea(child:Padding(padding:const EdgeInsets.all(18),child:FilledButton(onPressed:()=>Navigator.pushReplacement(context,MaterialPageRoute(builder:(_)=>AcademyRun(unit:unit,store:store))),child:Text(unit.exam?'ابدأ الوقت':'ابدأ التدريب')))));
+ const AcademyBrief({super.key,required this.unit,required this.store});
+ final AcademyUnit unit;
+ final Progress store;
+ @override Widget build(BuildContext context)=>Scaffold(
+   appBar:AppBar(title:Text(unit.exam?'اختبار تجريبي  ·  ${unit.level}':'دفتر الدرس  ·  ${unit.level}'),
+     actions:[IconButton(onPressed:()=>readerSettings(context,store),tooltip:'إعدادات القراءة',icon:const Icon(Icons.text_fields_rounded))]),
+   body:ListView(padding:const EdgeInsets.fromLTRB(22,6,22,24),children:[
+     title(unit.name,size:28),gap(9),Text(unit.goal),gap(22),
+     if(unit.exam)...[
+       over('${unit.tasks.length} مهام  ·  ${unit.seconds~/60} دقائق'),gap(12),
+       const Text('يمكنك تعديل الإجابات حتى التسليم. ينتهي الاختبار تلقائيًا عند انتهاء الوقت. لكل سؤال نقطة واحدة. تُقارن الإجابات الكتابية بصيغ محددة. هذا تدريب، ولا يشمل المحادثة الشفهية.'),
+     ]else if(unit.notes.isNotEmpty)...[
+       LessonLeaves(unit:unit),gap(22),
+       if(unit.level=='A1'&&!restoredCourseUnits.contains(unit))...[
+          const Divider(),gap(10),ExpansionTile(tilePadding:EdgeInsets.zero,title:const Text('للتوسّع في هذا المستوى'),
+            children:const [SourceLink(wordList),SourceLink(timeGrammar)]),
+       ],
+     ],
+   ]),
+   bottomNavigationBar:SafeArea(child:Padding(padding:const EdgeInsets.fromLTRB(20,10,20,16),
+     child:FilledButton(onPressed:()=>Navigator.pushReplacement(context,MaterialPageRoute(builder:(_)=>AcademyRun(unit:unit,store:store))),
+       child:Text(unit.exam?'ابدأ الوقت':'ابدأ التدريب')))));
+}
+class LessonLeaves extends StatefulWidget{
+ const LessonLeaves({super.key,required this.unit});final AcademyUnit unit;
+ @override State<LessonLeaves> createState()=>_LessonLeavesState();
+}
+class _LessonLeavesState extends State<LessonLeaves>{
+ int at=0;
+ final top=GlobalKey();
+ void read(int i){
+   setState(()=>at=i);
+   WidgetsBinding.instance.addPostFrameCallback((_){
+     if(mounted&&top.currentContext!=null) Scrollable.ensureVisible(top.currentContext!,alignment:.08);
+   });
+ }
+ @override Widget build(BuildContext context){
+   final n=widget.unit.notes[at],total=widget.unit.notes.length;
+   return Column(key:top,crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+     if(total>1)...[
+       Row(children:[Expanded(child:over('الفكرة ${at+1} من $total')),
+         IconButton(tooltip:'الفكرة السابقة',onPressed:at>0?()=>read(at-1):null,icon:const Icon(Icons.chevron_right)),
+         IconButton(tooltip:'الفكرة التالية',onPressed:at+1<total?()=>read(at+1):null,icon:const Icon(Icons.chevron_left)),
+       ]),LinearProgressIndicator(value:(at+1)/total),gap(19),
+     ],
+     if(hasArabic(n.$1))title(n.$1,size:22)
+     else Text(n.$1,textDirection:TextDirection.ltr,style:const TextStyle(fontSize:24,fontFamily:'NotoSerif',height:1.55,color:accent,fontWeight:FontWeight.bold)),
+     gap(12),
+     for(final line in n.$2.split('\n'))if(line.trim().isNotEmpty)...[
+       Text(line,textDirection:hasArabic(line)?TextDirection.rtl:TextDirection.ltr,
+         style:TextStyle(fontFamily:hasArabic(line)?'NotoSansArabic':'NotoSans',fontSize:17,height:1.8,color:ink)),gap(10),
+     ],
+     if(at+1<total)...[gap(8),OutlinedButton(onPressed:()=>read(at+1),child:const Text('اقرأ الفكرة التالية'))],
+   ]);
+ }
 }
 class AcademyRun extends StatefulWidget{
  const AcademyRun({super.key,required this.unit,required this.store,this.now=DateTime.now,this.reviewIndices});final AcademyUnit unit;final Progress store;final DateTime Function() now;final List<int>? reviewIndices;
@@ -233,7 +247,7 @@ class _AcademyRunState extends State<AcademyRun> with WidgetsBindingObserver{
    if(task.kind==SkillKind.listening)block(Column(children:[IconButton(onPressed:locked?null:listen,tooltip:'استمع إلى النص',icon:const Icon(Icons.play_circle_outline,size:44,color:accent)),small('استماع بصوت الجهاز · لا يظهر النص قبل التصحيح')])),
    gap(),title(task.question,size:21),gap(),
    if(task.options.isEmpty)TextField(controller:input,enabled:!locked,textDirection:TextDirection.ltr,decoration:const InputDecoration(border:OutlineInputBorder(),hintText:'Auf Deutsch …'),onChanged:(v)=>setState(()=>answers[at]=v))
-   else for(final o in task.options)Padding(padding:const EdgeInsets.only(bottom:8),child:OutlinedButton(style:OutlinedButton.styleFrom(backgroundColor:answers[at]==o?const Color(0xff35594c):surface,padding:const EdgeInsets.all(15)),onPressed:locked?null:()=>setState(()=>answers[at]=o),child:de(o,size:17))),
+   else for(final o in task.options)Padding(padding:const EdgeInsets.only(bottom:8),child:OutlinedButton(style:OutlinedButton.styleFrom(backgroundColor:answers[at]==o?tint:Colors.transparent,side:BorderSide(color:answers[at]==o?accent:ruleColor),alignment:hasArabic(o)?Alignment.centerRight:Alignment.centerLeft,padding:const EdgeInsets.all(15)),onPressed:locked?null:()=>setState(()=>answers[at]=o),child:de(o,size:17))),
    if(checked&&!exam)...[gap(),block(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[title(task.matches(answers[at])?'صحيح':'راجع الصياغة',size:18),if(task.kind==SkillKind.listening)de(task.source,size:16),de(task.answer,size:18),Text(task.explanation)]))],
    if(exam&&!locked)...[gap(),Wrap(spacing:7,children:[for(int i=0;i<answers.length;i++)ChoiceChip(label:Text('${i+1}'),selected:at==i,onSelected:(_)=>move(i))]),small('${answers.where((s)=>s.trim().isNotEmpty).length} مجاب من ${answers.length}')],
    if(error!=null)Text(error!,style:const TextStyle(color:rust)),

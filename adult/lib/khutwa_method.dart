@@ -182,7 +182,7 @@ AcademyUnit suggestedUnit(Progress store,String level){
 }
 class ChapterEntry extends StatelessWidget{
  const ChapterEntry({super.key,required this.chapter,required this.store});final KhutwaChapter chapter;final Progress store;
- @override Widget build(BuildContext context)=>Material(color:surface,borderRadius:BorderRadius.circular(24),child:InkWell(key:ValueKey('original-chapter-${chapter.id}'),borderRadius:BorderRadius.circular(24),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>ChapterPage(chapter:chapter,store:store))),child:Padding(padding:const EdgeInsets.all(17),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+ @override Widget build(BuildContext context)=>Material(color:surface,borderRadius:BorderRadius.circular(10),child:InkWell(key:ValueKey('original-chapter-${chapter.id}'),borderRadius:BorderRadius.circular(10),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>ChapterPage(chapter:chapter,store:store))),child:Padding(padding:const EdgeInsets.all(17),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
   over('KHUTWA METHOD / ${chapter.number}'),gap(8),title(chapter.name,size:21),gap(6),small(chapter.outcome),gap(12),LinearProgressIndicator(value:chapter.mastered(store)/chapter.lessons.length),gap(6),small('${chapter.mastered(store)} من ${chapter.lessons.length} دروس متقنة · افتح الفصل'), 
  ]))));
 }
