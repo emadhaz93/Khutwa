@@ -51,6 +51,7 @@ for name in ['AudiobookActivity.java','LongAudioActivity.java','MainActivity.jav
 
 replace_all('Android/app/src/main/java/app/khutwa/deutsch/lernen/AudiobookActivity.java','bold?1:0','bold?Typeface.BOLD:Typeface.NORMAL',1)
 replace_all('Android/app/src/main/java/app/khutwa/deutsch/lernen/AudiobookActivity.java','setOrientation(1)','setOrientation(LinearLayout.VERTICAL)',2)
+replace_all('Android/app/src/main/java/app/khutwa/deutsch/lernen/AudiobookActivity.java','setOrientation(0)','setOrientation(LinearLayout.HORIZONTAL)',1)
 replace_all('Android/app/src/main/java/app/khutwa/deutsch/lernen/LongAudioActivity.java','bold?1:0','bold?Typeface.BOLD:Typeface.NORMAL',1)
 replace_all('Android/app/src/main/java/app/khutwa/deutsch/lernen/LongAudioActivity.java','setOrientation(1)','setOrientation(LinearLayout.VERTICAL)',2)
 replace_all('Android/app/src/main/java/app/khutwa/deutsch/lernen/PhoneActivity.java','bold?1:0','bold?Typeface.BOLD:Typeface.NORMAL',1)
