@@ -17,7 +17,7 @@ def replace_all(path,old,new,expected):
     p.write_text(text.replace(old,new),encoding='utf-8')
 
 patch('Android/app/build.gradle','versionCode 37','versionCode 40')
-patch('Android/app/build.gradle','versionName "30.0-foundation"','versionName "30.0-rc1"')
+patch('Android/app/build.gradle','versionName "30.0-foundation"','versionName "30.0"')
 patch('Android/app/build.gradle','''    buildTypes {
         release {
             minifyEnabled false
