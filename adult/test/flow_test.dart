@@ -374,4 +374,50 @@ void main(){
    }
    expect(berlin.where((s)=>p.recall(s)!=null),hasLength(18));
  });
+ test('balanced choices keep every option and cover each position in full groups',(){
+   for(final u in reviewSources){
+     final counts=<int,List<int>>{};
+     final choices=arrangeChoices(u.tasks);
+     for(var i=0;i<u.tasks.length;i++){
+       final q=u.tasks[i],ordered=choices[i];
+       expect(ordered,unorderedEquals(q.options));
+       if(ordered.isEmpty)continue;
+       expect(ordered.where(q.matches).length,1);
+       final positions=counts.putIfAbsent(ordered.length,()=>[]);
+       positions.add(ordered.indexWhere(q.matches));
+       if(positions.length==ordered.length){
+         expect(positions.toSet().length,ordered.length);
+         positions.clear();
+       }
+     }
+   }
+ });
+ testWidgets('going back in an exam keeps answer positions and selection',(t)async{
+   const channel=MethodChannel('flutter_tts');TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,(_)async=>1);
+   addTearDown(()=>TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,null));
+   t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
+   final p=Progress(await SharedPreferences.getInstance());
+   await t.pumpWidget(MaterialApp(theme:readingTheme(),home:AcademyRun(unit:academyExam,store:p)));await t.pumpAndSettle();
+   final q=academyExam.tasks.first;
+   List<double> positions()=>q.options.map((v)=>t.getTopLeft(find.text(v)).dy).toList();
+   final previous=positions();
+   await t.tap(find.text(q.answer));await t.pumpAndSettle();
+   await t.tap(find.text('التالي'));await t.pumpAndSettle();
+   final first=find.widgetWithText(ChoiceChip,'1');
+   await t.ensureVisible(first);await t.pumpAndSettle();await t.tap(first);await t.pumpAndSettle();
+   expect(positions(),previous);expect(find.text('1 مجاب من 6'),findsOneWidget);
+   await t.pumpWidget(const SizedBox());await t.pumpAndSettle();
+ });
+ testWidgets('the listening control sends full German to the device using the saved rate',(t)async{
+   const channel=MethodChannel('flutter_tts');final calls=<MethodCall>[];
+   TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,(call)async{calls.add(call);return 1;});
+   addTearDown(()=>TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,null));
+   final p=Progress(await SharedPreferences.getInstance());await p.setReading('slow',true);
+   await t.pumpWidget(AdultApp(store:p));await t.pumpAndSettle();
+   await tapControl(t,'hear');
+   expect(calls.any((c)=>c.method=='setLanguage'&&c.arguments=='de-DE'),isTrue);
+   expect(calls.any((c)=>c.method=='setSpeechRate'&&c.arguments==.32),isTrue);
+   expect(calls.any((c)=>c.method=='speak'&&c.arguments.toString().contains('Wir treffen uns um halb vier.')),isTrue);
+   await t.pumpWidget(const SizedBox());await t.pumpAndSettle();
+ });
 }

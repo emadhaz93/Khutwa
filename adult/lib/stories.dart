@@ -24,6 +24,7 @@ class _FocusSpaceState extends State<FocusSpace> with WidgetsBindingObserver{
   bool hint=false,wrong=false,correct=false,saving=false,reviewing=false,playing=false;
   int? selection;
   final chosen=<int>[];
+  final readingOrder=<String,List<int>>{};
   final input=TextEditingController();
   final scroller=ScrollController();
   final feedbackKey=GlobalKey();
@@ -215,6 +216,7 @@ class _FocusSpaceState extends State<FocusSpace> with WidgetsBindingObserver{
   Widget listenPage(){
     final s=scene;
     final short=s.answers.every((v)=>v.length<=7)&&MediaQuery.textScalerOf(context).scale(1)<1.28&&MediaQuery.sizeOf(context).width>=340;
+    final order=readingOrder.putIfAbsent(s.id,()=>s.id=='A1-1'?[0,1,2]:([0,1,2]..shuffle()));
     Widget choice(int i){
       final picked=selection==i;
       final color=picked?(correct?positive:rust):ink;
@@ -231,8 +233,8 @@ class _FocusSpaceState extends State<FocusSpace> with WidgetsBindingObserver{
       gap(9),sound(s.sentence),gap(21),title(s.prompt,size:18),gap(14),
       DecoratedBox(decoration:const BoxDecoration(border:Border.symmetric(horizontal:BorderSide(color:ink,width:1.3))),
         child:short?Directionality(textDirection:TextDirection.ltr,child:Row(children:[
-          for(int i=0;i<3;i++)...[if(i>0)const SizedBox(height:34,child:VerticalDivider(width:1,color:ruleColor)),Expanded(child:choice(i))],
-        ])):Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[for(int i=0;i<3;i++)...[if(i>0)const Divider(),choice(i)]])),
+          for(int i=0;i<3;i++)...[if(i>0)const SizedBox(height:34,child:VerticalDivider(width:1,color:ruleColor)),Expanded(child:choice(order[i]))],
+        ])):Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[for(int i=0;i<3;i++)...[if(i>0)const Divider(),choice(order[i])]])),
       if(!correct&&!wrong)...[gap(8),Align(alignment:Alignment.centerRight,child:TextButton.icon(onPressed:toggleHint,icon:const Icon(Icons.translate_rounded,size:20),
         label:Text(hint?'أخفِ الترجمة':'أظهر الترجمة')))],
       if(wrong||correct)feedback(correct?'فهمت الرسالة':'جرّب مرة أخرى',wrong&&s.id=='A1-1'?'${selection==0?'14:30 تعني halb drei':'16:30 تعني halb fünf'}. ${s.why}':s.why,
@@ -246,7 +248,7 @@ class _FocusSpaceState extends State<FocusSpace> with WidgetsBindingObserver{
   ]));
   Widget assemblePage(){
     final s=scene;
-    final order=scene.panel==0?[2,0,3,1]:scene.panel==1?[3,1,0,2]:[1,3,2,0];
+    final order=readingOrder.putIfAbsent('parts-'+s.id,()=>[0,1,2,3]..shuffle());
     return Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
       over('٢ من ٣  ·  دورك في الحوار'),gap(12),title(s.replyArabic,size:21),gap(6),
       small('اختر أجزاء الردّ بالترتيب من اليسار. اضغط على الجزء الأخير للتراجع.'),

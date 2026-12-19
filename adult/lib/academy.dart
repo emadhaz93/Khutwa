@@ -216,12 +216,29 @@ class _LessonLeavesState extends State<LessonLeaves>{
    ]);
  }
 }
+// Prepare once per attempt. Each complete group of n equally sized questions
+// uses every answer position once. Backtracking keeps the original ordering.
+List<List<String>> arrangeChoices(List<AcademyTask> tasks){
+  final unused=<int,List<int>>{};
+  return tasks.map((task){
+    final count=task.options.length;
+    if(count<2)return task.options;
+    final positions=unused.putIfAbsent(count,()=> <int>[]);
+    if(positions.isEmpty)positions.addAll(List<int>.generate(count,(i)=>i)..shuffle());
+    final result=task.options.toList()..shuffle();
+    final correct=result.indexWhere(task.matches);
+    if(correct<0)throw StateError('Missing answer for ${task.question}');
+    final answer=result.removeAt(correct);
+    result.insert(positions.removeLast(),answer);
+    return List<String>.unmodifiable(result);
+  }).toList(growable:false);
+}
 class AcademyRun extends StatefulWidget{
  const AcademyRun({super.key,required this.unit,required this.store,this.now=DateTime.now,this.reviewIndices});final AcademyUnit unit;final Progress store;final DateTime Function() now;final List<int>? reviewIndices;
  @override State<AcademyRun> createState()=>_AcademyRunState();
 }
 class _AcademyRunState extends State<AcademyRun> with WidgetsBindingObserver{
- final input=TextEditingController();final tts=FlutterTts();late final indices=widget.reviewIndices??List<int>.generate(widget.unit.tasks.length,(i)=>i);late final tasks=indices.map((i)=>widget.unit.tasks[i]).toList();late final answers=List<String>.filled(tasks.length,'');
+ final input=TextEditingController();final tts=FlutterTts();late final indices=widget.reviewIndices??List<int>.generate(widget.unit.tasks.length,(i)=>i);late final tasks=indices.map((i)=>widget.unit.tasks[i]).toList();late final displayChoices=arrangeChoices(tasks);late final answers=List<String>.filled(tasks.length,'');
  bool get exam=>widget.unit.exam&&widget.reviewIndices==null;
  bool get review=>widget.reviewIndices!=null;
  late final DateTime deadline;int audioToken=0;Future<void> audioQueue=Future.value();Timer? clock;int at=0,remaining=0;bool checked=false,done=false,saving=false,expired=false;String? error;
@@ -247,7 +264,7 @@ class _AcademyRunState extends State<AcademyRun> with WidgetsBindingObserver{
    if(task.kind==SkillKind.listening)block(Column(children:[IconButton(onPressed:locked?null:listen,tooltip:'استمع إلى النص',icon:const Icon(Icons.play_circle_outline,size:44,color:accent)),small('استماع بصوت الجهاز · لا يظهر النص قبل التصحيح')])),
    gap(),title(task.question,size:21),gap(),
    if(task.options.isEmpty)TextField(controller:input,enabled:!locked,textDirection:TextDirection.ltr,decoration:const InputDecoration(border:OutlineInputBorder(),hintText:'Auf Deutsch …'),onChanged:(v)=>setState(()=>answers[at]=v))
-   else for(final o in task.options)Padding(padding:const EdgeInsets.only(bottom:8),child:OutlinedButton(style:OutlinedButton.styleFrom(backgroundColor:answers[at]==o?tint:Colors.transparent,side:BorderSide(color:answers[at]==o?accent:ruleColor),alignment:hasArabic(o)?Alignment.centerRight:Alignment.centerLeft,padding:const EdgeInsets.all(15)),onPressed:locked?null:()=>setState(()=>answers[at]=o),child:de(o,size:17))),
+   else for(final o in displayChoices[at])Padding(padding:const EdgeInsets.only(bottom:8),child:OutlinedButton(style:OutlinedButton.styleFrom(backgroundColor:answers[at]==o?tint:Colors.transparent,side:BorderSide(color:answers[at]==o?accent:ruleColor),alignment:hasArabic(o)?Alignment.centerRight:Alignment.centerLeft,padding:const EdgeInsets.all(15)),onPressed:locked?null:()=>setState(()=>answers[at]=o),child:de(o,size:17))),
    if(checked&&!exam)...[gap(),block(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[title(task.matches(answers[at])?'صحيح':'راجع الصياغة',size:18),if(task.kind==SkillKind.listening)de(task.source,size:16),de(task.answer,size:18),Text(task.explanation)]))],
    if(exam&&!locked)...[gap(),Wrap(spacing:7,children:[for(int i=0;i<answers.length;i++)ChoiceChip(label:Text('${i+1}'),selected:at==i,onSelected:(_)=>move(i))]),small('${answers.where((s)=>s.trim().isNotEmpty).length} مجاب من ${answers.length}')],
    if(error!=null)Text(error!,style:const TextStyle(color:rust)),
