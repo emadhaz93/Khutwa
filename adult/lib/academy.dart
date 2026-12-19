@@ -145,7 +145,7 @@ class _AcademyPanelState extends State<AcademyPanel>{
  final targets={'A1':'التعارف والحياة الأساسية','A2':'التعامل مع المعاملات اليومية','B1':'الاستقلال في الحياة والدراسة','B2':'الحجج والعمل والنقاش','C1':'اللغة الأكاديمية والمهنية','C2':'الدقة والأسلوب والمعاني الضمنية'};
  return Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
   title('ماذا ستتعلّم؟',size:26),gap(12),
-  Wrap(spacing:8,runSpacing:6,children:[for(final v in academyLevels)ChoiceChip(key:ValueKey('level-$v'),label:Text(v),selected:level==v,onSelected:(_)=>changeLevel(v))]),
+  Wrap(spacing:8,runSpacing:6,children:[for(final v in academyLevels)ChoiceChip(key:ValueKey('level-$v'),label:Text(v),showCheckmark:false,selectedColor:accent,labelStyle:TextStyle(color:v==level?bg:ink,fontWeight:FontWeight.bold),padding:EdgeInsets.zero,selected:v==level,onSelected:(_)=>changeLevel(v))]),
   gap(20),
   Row(children:[title(level,size:32),const SizedBox(width:14),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(targets[level]!,style:const TextStyle(fontWeight:FontWeight.w700)),small('$mastered من ${allLevel.length} وحدات متقنة')]))]),
   gap(12),LinearProgressIndicator(value:allLevel.isEmpty?0:mastered/allLevel.length,color:accent,backgroundColor:surface),gap(14),
@@ -175,7 +175,7 @@ class AcademyBrief extends StatelessWidget{
        LessonLeaves(unit:unit),gap(22),
        if(unit.level=='A1'&&!restoredCourseUnits.contains(unit))...[
           const Divider(),gap(10),ExpansionTile(tilePadding:EdgeInsets.zero,title:const Text('للتوسّع في هذا المستوى'),
-            children:const [SourceLink(wordList),SourceLink(timeGrammar)]),
+            children:[const SourceLink(wordList),if(unit.id.startsWith('a1-kh02')||unit.id=='a1-time')const SourceLink(timeGrammar)else const SourceLink(orderGrammar)]),
        ],
      ],
    ]),
@@ -201,8 +201,8 @@ class _LessonLeavesState extends State<LessonLeaves>{
    return Column(key:top,crossAxisAlignment:CrossAxisAlignment.stretch,children:[
      if(total>1)...[
        Row(children:[Expanded(child:over('الفكرة ${at+1} من $total')),
-         IconButton(tooltip:'الفكرة السابقة',onPressed:at>0?()=>read(at-1):null,icon:const Icon(Icons.chevron_right)),
-         IconButton(tooltip:'الفكرة التالية',onPressed:at+1<total?()=>read(at+1):null,icon:const Icon(Icons.chevron_left)),
+         IconButton(tooltip:'الفكرة السابقة',onPressed:at>0?()=>read(at-1):null,icon:const Icon(Icons.chevron_right,textDirection:TextDirection.ltr)),
+         IconButton(tooltip:'الفكرة التالية',onPressed:at+1<total?()=>read(at+1):null,icon:const Icon(Icons.chevron_left,textDirection:TextDirection.ltr)),
        ]),LinearProgressIndicator(value:(at+1)/total),gap(19),
      ],
      if(hasArabic(n.$1))title(n.$1,size:22)

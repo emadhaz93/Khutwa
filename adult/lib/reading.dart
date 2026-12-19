@@ -36,7 +36,9 @@ extension StudyHistory on Progress {
   Scene initialScene(String level){
     final list=season(level);
     final current=prefs.getString('scene.$level');
-    return list.where((s)=>s.id==current).firstOrNull??list.where((s)=>recall(s)==null).firstOrNull??list.first;
+    final last=list.where((s)=>s.id==current).firstOrNull;
+    if(last!=null&&(phaseOf(last)>0||recall(last)==null))return last;
+    return list.where((s)=>recall(s)==null).firstOrNull??last??list.first;
   }
   int phaseOf(Scene s)=>(prefs.getInt('phase.${s.id}')??0).clamp(0,2).toInt();
   bool hadHelp(Scene s)=>prefs.getBool('help.${s.id}')??false;
@@ -85,7 +87,7 @@ bool hasArabic(String s)=>RegExp(r'[\u0600-\u06ff]').hasMatch(s);
 Widget over(String s)=>Text(s,textDirection:hasArabic(s)?TextDirection.rtl:TextDirection.ltr,
  style:TextStyle(fontFamily:hasArabic(s)?'NotoSansArabic':'NotoSans',fontSize:13,letterSpacing:hasArabic(s)?0:.8,color:accent,fontWeight:FontWeight.w700));
 Widget title(String s,{double size=26})=>Text(s,style:TextStyle(color:ink,fontWeight:FontWeight.w700,fontSize:size,height:1.5));
-Widget small(String s)=>Text(s,style:const TextStyle(fontSize:14,color:subdued,height:1.65));
+Widget small(String s)=>Text(s,textDirection:hasArabic(s)?TextDirection.rtl:TextDirection.ltr,style:const TextStyle(fontSize:14,color:subdued,height:1.65));
 Widget de(String s,{double size=21})=>Text(s,textDirection:hasArabic(s)?TextDirection.rtl:TextDirection.ltr,textAlign:TextAlign.start,
   style:TextStyle(fontFamily:hasArabic(s)?'NotoSansArabic':'NotoSans',fontSize:size,color:ink,height:1.5,fontWeight:FontWeight.w600));
 Widget gap([double h=16])=>SizedBox(height:h);
@@ -112,7 +114,7 @@ class SourcesPage extends StatelessWidget{
        title('من أين جاءت الأمثلة؟'),gap(8),
        const Text('كتبنا حوارات برلين وتمارينها لتطبيق خطوة. يفتح كل مشهد مرجعًا لنقطته اللغوية. المستويات تقديرات تدريبية، ولا تمنح هذه التمارين شهادة.'),
        gap(20),over('المفردات والقواعد'),
-       for(final s in [wordList,timeGrammar,orderGrammar,endGrammar,potentialGrammar,reportGrammar,contrastGrammar])...[SourceLink(s),const Divider()],
+       for(final s in [wordList,timeGrammar,cafeGrammar,trainGrammar,orderGrammar,endGrammar,potentialGrammar,reportGrammar,contrastGrammar])...[SourceLink(s),const Divider()],
        gap(24),over('بناء الدرس والمراجعة'),const SourceLink(storyMethod),const SourceLink(reviewMethod),
        gap(),small('الأرشيف دروس إضافية مستقلة. تحتاج بقية مواد المنهج إلى تدقيق تربوي منفصل قبل النشر التجاري.'),
     ]));

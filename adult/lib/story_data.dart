@@ -12,6 +12,12 @@ const wordList = ReadingSource('Goethe-Institut · Start Deutsch 1',
 const timeGrammar = ReadingSource('Goethe-Institut · Deutsch Online A1',
  'في فقرة مواعيد العمل ابحث عن Wann ist das Meeting? للمقارنة بين الساعة ونصف الساعة.',
  'https://lernen.goethe.de/deutschonline/A1/PDF/EN/deutschonline_phrases_grammar_1-18.pdf');
+const cafeGrammar=ReadingSource('Goethe-Institut · Deutsch Online A1',
+ 'في الفصل الرابع، يوضّح جدول Akkusativ صيغة الاسم بعد طلب المشروب.',
+ 'https://lernen.goethe.de/deutschonline/A1/PDF/EN/deutschonline_phrases_grammar_1-18.pdf');
+const trainGrammar=ReadingSource('IDS grammis · abfahren',
+ 'أمثلة على فعل الانطلاق، وانفصال الجزء ab، وحرف الجر von مع مكان المغادرة.',
+ 'https://grammis.ids-mannheim.de/verbs/view/400163/1');
 const orderGrammar = ReadingSource('IDS grammis · Aussagesatz',
  'موقع الفعل المصرف في الجملة الخبرية الألمانية.',
  'https://grammis.ids-mannheim.de/systematische-grammatik/1886');
@@ -48,17 +54,17 @@ class Scene {
   int get panel => int.parse(id.split('-').last)-1;
   String get level => id.split('-').first;
   bool accepts(String answer) => keys.any((v)=>DialogueStep.normalize(v)==DialogueStep.normalize(answer));
-  String fill(String answer) => gapText.replaceFirst('…',answer).replaceAll(' .','.');
+  String fill(String answer) => gapText.replaceFirst('…',answer)+(gapText.endsWith('…')?'.':'');
   List<VoicePhrase> get phrases => [VoicePhrase(sentence,meaning,why),VoicePhrase(reply,replyArabic,rule),VoicePhrase(fill(keys.first),transfer,rule)];
 }
 List<Scene> season(String level)=>berlin.where((s)=>s.level==level).toList(growable:false);
 const berlin=<Scene>[
  Scene('A1-1','اتصال من لينا','Wir treffen uns um ','halb vier','.',
   'سنلتقي الساعة الثالثة والنصف.',
-  'ستلتقي لينا بعد الظهر. متى ستصل؟',['14:30','15:30','16:30'],1,
+  'موعدك مع لينا بعد الظهر. متى تصل؟',['14:30','15:30','16:30'],1,
   'تخيّل أنك قطعت نصف الطريق إلى الرابعة. هذا يعني الثالثة والنصف.',
   'سآتي الساعة الثالثة والنصف.',['Ich','komme','um','halb vier.'],
-  'تغيّر الموعد إلى الرابعة والنصف. اكتب اسم الساعة التي نتّجه إليها.','Ich komme um halb … .',['fünf','fuenf'],
+  'تغيّر الموعد إلى الرابعة والنصف. اكتب اسم الساعة التالية بالألمانية.','Ich komme um halb …',['fünf','fuenf'],
   'نستخدم um قبل الوقت المحدد. بعد halb نذكر الساعة التالية.',timeGrammar),
  Scene('A1-2','على طاولة المقهى','Einen Kaffee ','ohne Milch',', bitte.',
   'قهوة من دون حليب، من فضلك.',
@@ -66,20 +72,20 @@ const berlin=<Scene>[
   'كلمة ohne تعني «من دون». لو أرادت الحليب لقالت mit Milch.',
   'أودّ قهوة مع حليب.',['Ich','möchte','einen Kaffee','mit Milch.'],
   'اطلب شايًا من دون سكر. اكتب كلمة «بدون».','Einen Tee … Zucker, bitte.',['ohne'],
-  'الطلب هنا يبدأ بمفعول به. مع الاسم المذكر Kaffee تصبح أداة النكرة einen.',wordList),
+  'الطلب هنا يبدأ بمفعول به. مع الاسم المذكر Kaffee تصبح أداة النكرة einen.',cafeGrammar),
  Scene('A1-3','قبل رحيل القطار','Der Zug fährt von ','Gleis sieben',' ab.',
   'ينطلق القطار من الرصيف السابع.',
   'أين ستنتظر لينا القطار؟',['Gleis 7','Gleis 6','Gleis 9'],0,
   'تعني sieben سبعة. عند المحطة تشير Gleis إلى مسار القطار المُرقّم.',
   'القطار ينطلق عند الخامسة.',['Der Zug','fährt','um fünf Uhr','ab.'],
-  'تغيّر المسار إلى رقم ثمانية. اكتب الرقم بالحروف.','Wir warten an Gleis … .',['acht'],
-  'ينفصل ab عن الفعل abfahren في هذه الجملة، فيأتي في آخرها.',wordList),
+  'تغيّر المسار إلى رقم ثمانية. اكتب الرقم بالحروف.','Wir warten an Gleis …',['acht'],
+  'ينفصل ab عن الفعل abfahren في هذه الجملة، فيأتي في آخرها.',trainGrammar),
  Scene('A2-1','تأخير في الطريق','Ich komme ','zehn Minuten später','.',
   'سأتأخر عشر دقائق.',
   'كان الموعد عند الثالثة. متى تصل لينا الآن؟',['14:50','15:10','15:15'],1,
   'كلمة später تنقل الموعد إلى وقت لاحق. نضيف عشر دقائق إلى الوقت الأول.',
   'سأنتظرك عند المحطة.',['Ich','warte','am Bahnhof','auf dich.'],
-  'ستصل قبل الموعد بخمس دقائق. اكتب عكس später.','Ich komme fünf Minuten … .',['früher','frueher'],
+  'ستصل قبل الموعد بخمس دقائق. اكتب عكس später.','Ich komme fünf Minuten …',['früher','frueher'],
   'يأتي الفعل المصرف في الموقع الثاني في هاتين الجملتين الخبريتين.',orderGrammar),
  Scene('A2-2','مقعد بجانب النافذة','Wenn der Tisch frei ist, ','setzen wir uns',' ans Fenster.',
   'إذا كانت الطاولة شاغرة، فسنجلس قرب النافذة.',
@@ -170,7 +176,7 @@ const berlin=<Scene>[
   'كيف تُفهم الموافقة هنا؟',['معلّقة على مقدّمة موضع تحفّظ','إجماع ناجز','انسحاب من النقاش'],0,
   'توحي صيغة الافتراض بتحفّظ على المقدمة، فيبقى القبول معلّقًا عليها.',
   'لو صمدت هذه الحجة لكانت النتيجة مقنعة.',['Hielte dieses Argument stand,','wäre','der Schluss','überzeugend.'],
-  'أكمل الافتراض بصيغة Konjunktiv II البسيطة من zutreffen.','Das wäre plausibel, wenn die Annahme … .',['zuträfe','zutraefe'],
+  'أكمل الافتراض بصيغة Konjunktiv II البسيطة من zutreffen.','Das wäre plausibel, wenn die Annahme …',['zuträfe','zutraefe'],
   'قد يبدأ الشرط الافتراضي بالفعل مباشرة من دون wenn. يظل الافتراض حاضرًا في الصيغة.',potentialGrammar),
  Scene('C2-3','بعد فوات الأوان','Es ','wäre',' ein Leichtes gewesen, uns zu informieren.',
   'كان من السهل جدًا إبلاغنا.',

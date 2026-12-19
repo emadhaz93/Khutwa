@@ -20,6 +20,7 @@ class _FocusSpaceState extends State<FocusSpace> with WidgetsBindingObserver{
   late Scene scene;
   late int phase;
   late bool helped;
+  int practiceHour=4;
   bool hint=false,wrong=false,correct=false,saving=false,reviewing=false,playing=false;
   int? selection;
   final chosen=<int>[];
@@ -70,7 +71,7 @@ class _FocusSpaceState extends State<FocusSpace> with WidgetsBindingObserver{
     }finally{if(n==token&&mounted)setState(()=>playing=false);}
   }
   void reset(){
-    input.clear();selection=null;hint=false;wrong=false;correct=false;issue=null;chosen.clear();
+    input.clear();practiceHour=4;selection=null;hint=false;wrong=false;correct=false;issue=null;chosen.clear();
     if(scroller.hasClients)scroller.jumpTo(0);
   }
   void reveal(){
@@ -234,7 +235,7 @@ class _FocusSpaceState extends State<FocusSpace> with WidgetsBindingObserver{
         ])):Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[for(int i=0;i<3;i++)...[if(i>0)const Divider(),choice(i)]])),
       if(!correct&&!wrong)...[gap(8),Align(alignment:Alignment.centerRight,child:TextButton.icon(onPressed:toggleHint,icon:const Icon(Icons.translate_rounded,size:20),
         label:Text(hint?'أخفِ الترجمة':'أظهر الترجمة')))],
-      if(wrong||correct)feedback(correct?'فهمت الرسالة':'جرّب مرة أخرى',s.why,
+      if(wrong||correct)feedback(correct?'فهمت الرسالة':'جرّب مرة أخرى',wrong&&s.id=='A1-1'?'${selection==0?'14:30 تعني halb drei':'16:30 تعني halb fünf'}. ${s.why}':s.why,
         correct?FilledButton(key:const ValueKey('to-reply'),onPressed:()=>go(1),child:const Text('ركّب ردّك')):null),
     ]);
   }
@@ -263,7 +264,7 @@ class _FocusSpaceState extends State<FocusSpace> with WidgetsBindingObserver{
       if(!correct)...[gap(14),Align(alignment:Alignment.centerRight,child:TextButton.icon(
         onPressed:(){assist();addPart(chosen.length);},icon:const Icon(Icons.lightbulb_outline),label:const Text('ساعدني بجزء')))],
       if(correct)sound(s.reply),
-      if(correct||wrong)feedback(correct?'صار ردّك جاهزًا':'جرّب ترتيبًا آخر',correct?s.rule:'ابدأ بـ ${s.blocks.first} ثم تابع المعنى. لم نفقد ما رتّبته.',
+      if(correct||wrong)feedback(correct?'صار ردّك جاهزًا':'جرّب ترتيبًا آخر',correct?s.rule:chosen.isEmpty?'ابحث عن بداية الجملة. راقب الحرف الكبير وعلامة الترقيم.':'احتفظنا بما رتّبته. اقرأ البداية، ثم جرّب الجزء الذي يُكمل المعنى.',
         correct?FilledButton(key:const ValueKey('to-recall'),onPressed:()=>go(2),child:const Text('جرّبها في موقف جديد')):null),
     ]);
   }
@@ -272,7 +273,7 @@ class _FocusSpaceState extends State<FocusSpace> with WidgetsBindingObserver{
     final halves=s.gapText.split('…');
     return Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
       over(reviewing?'من دون الرجوع إلى النص':'٣ من ٣  ·  من الذاكرة'),gap(15),title(s.transfer,size:20),gap(22),
-      quote(halves.first,hint?s.keys.first:'…',halves.last),gap(23),
+      quote(halves.first,hint?s.keys.first:'____',halves.last),gap(23),
       TextField(key:const ValueKey('recall-input'),controller:input,textDirection:TextDirection.ltr,enabled:!saving,
         autocorrect:false,enableSuggestions:false,textInputAction:TextInputAction.done,onSubmitted:(_)=>submit(),
         style:const TextStyle(fontFamily:'NotoSans',color:ink,fontSize:19),
@@ -283,6 +284,24 @@ class _FocusSpaceState extends State<FocusSpace> with WidgetsBindingObserver{
       if(hint)...[sound(s.fill(s.keys.first)),Text(s.rule)],
     ]);
   }
+  Widget clockLab(){
+    const numbers=['eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf'];
+    void move(int offset){stop();setState(()=>practiceHour+=offset);}
+    final phrase='halb ${numbers[practiceHour]}';
+    return Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+      const Divider(),gap(11),over('غيّر الموعد واسمع الفرق'),gap(5),
+      Directionality(textDirection:TextDirection.ltr,child:Row(children:[
+        IconButton(key:const ValueKey('earlier'),tooltip:'قبل ساعة',onPressed:practiceHour>1?()=>move(-1):null,icon:const Icon(Icons.remove_circle_outline)),
+        Expanded(child:Semantics(liveRegion:true,child:InkWell(onTap:()=>hear('Wir treffen uns um $phrase.'),child:Column(children:[
+          Text('${12+practiceHour}:30',style:const TextStyle(fontSize:21,fontFamily:'NotoSans',fontWeight:FontWeight.bold,color:ink)),
+          Text(phrase,textAlign:TextAlign.center,style:const TextStyle(fontSize:21,fontFamily:'NotoSerif',fontWeight:FontWeight.bold,color:accent)),
+        ])))),
+        IconButton(key:const ValueKey('later'),tooltip:'بعد ساعة',onPressed:practiceHour<11?()=>move(1):null,icon:const Icon(Icons.add_circle_outline)),
+      ])),
+      TextButton.icon(onPressed:()=>hear('Wir treffen uns um $phrase.'),icon:Icon(playing?Icons.stop_rounded:Icons.volume_up_outlined),label:Text(playing?'أوقف النطق':'اسمع الموعد الجديد')),
+      const Divider(),
+    ]);
+  }
   Widget outcome(){
     final s=scene;
     final due=store.dueToday(s.level);
@@ -290,12 +309,12 @@ class _FocusSpaceState extends State<FocusSpace> with WidgetsBindingObserver{
     final next=due.firstOrNull??left.firstOrNull;
     return Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
       over(next==null?'أكملت مشاهد هذا المستوى':'أكملت المشهد'),gap(10),
-      quote(s.gapText.split('…').first,s.keys.first,s.gapText.split('…').last),
+      quote(s.gapText.split('…').first,s.keys.first,s.gapText.endsWith('…')?'.':s.gapText.split('…').last),
       gap(10),Text(s.rule),gap(12),small(reviewDate(store,s)),gap(17),
       if(next!=null)FilledButton(key:const ValueKey('next-scene'),onPressed:()=>chooseScene(next,recall:due.isNotEmpty),
         child:Text(due.isNotEmpty?'راجع ${next.title}':'التالي · ${next.title}'))
       else FilledButton(onPressed:()=>open(AcademyBrief(unit:suggestedUnit(store,s.level),store:store)),child:const Text('طبّق ما تعلّمت في المنهج')),
-      gap(7),TextButton.icon(onPressed:()=>open(VoiceStudio(level:s.level,customPhrases:s.phrases)),icon:const Icon(Icons.mic_none_rounded),label:const Text('جرّب الجمل بصوتك')),
+      if(s.id=='A1-1')...[gap(15),clockLab()],gap(7),TextButton.icon(onPressed:()=>open(VoiceStudio(level:s.level,customPhrases:s.phrases)),icon:const Icon(Icons.mic_none_rounded),label:const Text('جرّب الجمل بصوتك')),
     ]);
   }
 }

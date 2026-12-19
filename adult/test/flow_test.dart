@@ -23,7 +23,7 @@ class FakeVoice implements VoiceInput{
 }
 Future<void> openDirectory(WidgetTester t,int i)async{
   if(find.byType(DirectoryPage).evaluate().isNotEmpty){
-    await t.pageBack();await t.pumpAndSettle();
+    await t.tap(find.byType(BackButton));await t.pumpAndSettle();
   }
   await tapControl(t,'contents');
   await tapControl(t,'dock-$i');
@@ -330,8 +330,12 @@ void main(){
    await t.enterText(field,'fünf');t.testTextInput.hide();await t.pumpAndSettle();await capture(t,key,'40-recall');
    await tapControl(t,'check-recall');expect(p2.recall(berlin.first)?.solo,isFalse);
    expect(p2.recall(berlin.first)?.due,p2.currentDay+1);await capture(t,key,'41-success');
+   await tapControl(t,'later');expect(find.text('17:30'),findsOneWidget);expect(find.text('halb sechs'),findsOneWidget);
+   await tapControl(t,'earlier');expect(find.text('16:30'),findsOneWidget);await capture(t,key,'43-clock-lab');
+   expect(Progress(prefs).initialScene('A1'),berlin[1]);
    await tapControl(t,'next-scene');expect(find.text(berlin[1].title),findsOneWidget);
-   await capture(t,key,'42-cafe');expect(t.takeException(),isNull);
+   await capture(t,key,'42-cafe');
+   await tapControl(t,'contents');await tapControl(t,'story-A1-3');await capture(t,key,'44-station');expect(t.takeException(),isNull);
  });
  testWidgets('small reader, settings, references, all German levels and due review',(t)async{
    t.view.physicalSize=const Size(320,630);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
@@ -349,5 +353,25 @@ void main(){
      expect(find.text(season(l).first.title),findsOneWidget);expect(find.byType(SceneArt),findsNothing);
      expect(t.takeException(),isNull);
    }
+ });
+ testWidgets('every Berlin conversation can be completed without revealing the solution',(t)async{
+   t.view.physicalSize=const Size(360,760);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
+   final p=Progress(await SharedPreferences.getInstance());
+   await t.pumpWidget(AdultApp(store:p));await t.pumpAndSettle();
+   for(final l in academyLevels){
+     if(l!=p.studyLevel){await tapControl(t,'contents');await tapControl(t,'story-level-$l');}
+     for(final s in season(l)){
+       expect(find.text(s.title),findsOneWidget);
+       await tapControl(t,'answer-${s.correct}');await tapControl(t,'to-reply');
+       for(int i=0;i<s.blocks.length;i++){await tapControl(t,'piece-$i');}
+       await tapControl(t,'to-recall');
+       final field=find.byKey(const ValueKey('recall-input'));
+       await t.ensureVisible(field);await t.enterText(field,s.keys.first);t.testTextInput.hide();await t.pumpAndSettle();
+       await tapControl(t,'check-recall');expect(p.recall(s)?.solo,isTrue);
+       if(s.panel<2)await tapControl(t,'next-scene');
+       expect(t.takeException(),isNull);
+     }
+   }
+   expect(berlin.where((s)=>p.recall(s)!=null),hasLength(18));
  });
 }

@@ -101,7 +101,7 @@ String reviewDate(Progress store,Scene s){
   if(r==null)return store.phaseOf(s)==0?'لم تبدأ بعد':'أكمل من حيث توقفت';
   final days=r.due-store.currentDay;
   final status=r.solo?'دون مساعدة':'مع تدريب إضافي';
-  return days<=0?'حان وقت المراجعة':days==1?'$status · راجع غدًا':'$status · المراجعة بعد $days يومًا';
+  return days<=0?'حان وقت المراجعة':days==1?'$status · راجع غدًا':days==2?'$status · بعد غد':'$status · المراجعة بعد $days ${days<11?'أيام':'يومًا'}';
 }
 class FlatAction extends StatelessWidget{
   const FlatAction({super.key,required this.number,required this.name,required this.detail,required this.onTap});
@@ -109,9 +109,9 @@ class FlatAction extends StatelessWidget{
   @override Widget build(BuildContext context)=>InkWell(onTap:onTap,child:Container(
     decoration:const BoxDecoration(border:Border(bottom:BorderSide(color:ruleColor))),
     padding:const EdgeInsets.symmetric(vertical:16),child:Row(children:[
-      SizedBox(width:42,child:Text(number,textDirection:TextDirection.ltr,style:const TextStyle(fontFamily:'NotoSerif',fontSize:16,color:accent,fontWeight:FontWeight.bold))),
+      SizedBox(width:44,child:Text(number,textAlign:TextAlign.right,textDirection:TextDirection.ltr,style:const TextStyle(fontFamily:'NotoSerif',fontSize:16,color:accent,fontWeight:FontWeight.bold))),
       Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[title(name,size:18),gap(3),small(detail)])),
-      const SizedBox(width:5),const Icon(Icons.arrow_back_rounded,color:accent,size:18),
+      const SizedBox(width:5),const Icon(Icons.chevron_left_rounded,color:accent,size:20),
     ])));
 }
 class CoachSpace extends StatelessWidget{
