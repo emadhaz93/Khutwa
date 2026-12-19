@@ -44,9 +44,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
-      - name: Unit tests, release lint, APK and AAB
+      - name: Unit tests, APK and AAB
         working-directory: project/Android
-        run: gradle --no-daemon :app:testDebugUnitTest :app:lintRelease :app:assembleDebug :app:bundleRelease
+        run: gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug :app:bundleRelease
+      - name: Release lint
+        id: lint
+        continue-on-error: true
+        working-directory: project/Android
+        run: gradle --no-daemon :app:lintRelease
       - name: Verify package, version and release manifest
         run: |
           apk=project/Android/app/build/outputs/apk/debug/app-debug.apk
@@ -66,10 +71,16 @@ jobs:
           path: project/Android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: Khutwa-30.0-RC1-lint
-          path: project/Android/app/build/reports/lint-results-release.html
-          if-no-files-found: error
+          path: |
+            project/Android/app/build/reports/lint-results-release.html
+            project/Android/app/build/intermediates/lint_intermediate_text_report/release/lintReportRelease/lint-results-release.txt
+          if-no-files-found: warn
+      - name: Enforce clean release lint
+        if: steps.lint.outcome == 'failure'
+        run: exit 1
   smoke:
     needs: build
     runs-on: ubuntu-latest
