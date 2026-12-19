@@ -14,7 +14,10 @@ android {
 
     sourceSets {
         main.java.srcDirs = [rootProject.file("../video-studio"), rootProject.file("../khutwa_source/studio")]
+        main.java.exclude "**/*Test.java", "**/TimelineCheck.java"
     }
+
+    buildFeatures { buildConfig true }
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
