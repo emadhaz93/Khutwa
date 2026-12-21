@@ -1,0 +1,36 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "app.khutwa.deutsch.lernen"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "app.khutwa.creator"
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName "0.1.0-alpha"
+    }
+
+    sourceSets {
+        main.java.srcDirs = [rootProject.file("../video-studio"), rootProject.file("../khutwa_source/studio")]
+        main.java.exclude "**/*Test.java", "**/TimelineCheck.java"
+    }
+
+    buildFeatures { buildConfig true }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        debug { debuggable true }
+        release { minifyEnabled false }
+    }
+}
+
+dependencies {
+    implementation "androidx.core:core:1.15.0"
+    testImplementation "junit:junit:4.13.2"
+}
