@@ -81,7 +81,7 @@ class _LinaMethodHubState extends State<LinaMethodHub>{
     if(mounted)setState((){});
   }
   @override Widget build(BuildContext context){
-    final modules=[if(!widget.soundsOnly)linaMission,...linaSoundModules];
+    final modules=widget.soundsOnly?linaSoundModules:[linaMission];
     return Scaffold(appBar:AppBar(title:Text(widget.soundsOnly?'مختبر النطق':'منهج لينا الخاص')),
       body:ListView(padding:const EdgeInsets.all(16),children:[
         panel(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
