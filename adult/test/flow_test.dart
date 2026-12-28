@@ -259,8 +259,17 @@ void main(){
   final first=WordMemory.record(null,100,true);
   expect(first.due,101);expect(WordMemory.record(first,100,true).due,101);
   final next=WordMemory.record(first,101,true);expect(next.due,104);
-  final wrong=WordMemory.record(next,102,false);expect(wrong.due,102);expect(wrong.box,0);
+  final wrong=WordMemory.record(next,102,false);expect(wrong.due,102);expect(wrong.box,0);expect(WordMemory.record(wrong,102,true).due,103);
   for(final unit in originalCourseUnits){expect(lessonWords(unit),isNotEmpty);}
+ });
+ testWidgets('word study teaches terms before recall without claiming credit',(t)async{
+  final p=Progress(await SharedPreferences.getInstance()),items=lessonWords(khutwaChapter01.lessons.first);
+  await t.pumpWidget(MaterialApp(home:WordStudy(store:p,items:items)));await t.pumpAndSettle();
+  expect(find.text(items.first.term.german),findsOneWidget);
+  expect(p.wordMemory(items.first),isNull);
+  for(final item in items){expect(p.wordMemory(item),isNull);await tapControl(t,'word-study-next');}
+  expect(find.byType(WordPractice),findsOneWidget);
+  expect(find.byKey(const ValueKey('word-input')),findsOneWidget);
  });
  testWidgets('vocabulary recall records real answers',(t)async{
   final p=Progress(await SharedPreferences.getInstance()),items=lessonWords(khutwaChapter01.lessons.first);

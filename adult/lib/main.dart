@@ -70,6 +70,11 @@ class Progress extends ChangeNotifier{
   final next={...best,c.id:score};if(!await prefs.setString('adult.progress.v1',jsonEncode(next)))throw StateError('save');
   best.addAll(next);notifyListeners();
  }
+ Future<void> saveWord(VocabItem item,bool correct)async{
+  final next=WordMemory.record(wordMemory(item),currentDay,correct);
+  if(!await prefs.setStringList('adult.word.v1.${item.id}',['${next.due}','${next.box}',next.failed?'1':'0']))throw StateError('word');
+  notifyListeners();
+ }
  Future<void> setReading(String key,bool value)async{
    if(!await prefs.setBool('read.$key',value))throw StateError('reading');
    notifyListeners();

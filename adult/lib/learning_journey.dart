@@ -36,31 +36,28 @@ List<VocabItem> lessonWords(AcademyUnit unit){
 }
 List<VocabItem> levelWords(String level)=>originalCourseUnits.where((u)=>u.level==level).expand(lessonWords).toList();
 class WordMemory {
- const WordMemory(this.due,this.box);
+ const WordMemory(this.due,this.box,{this.failed=false});
  final int due,box;
+ final bool failed;
  static const intervals=[1,3,7,14,30];
  static WordMemory record(WordMemory? prior,int day,bool correct){
-  if(!correct)return WordMemory(day,0);
+  if(!correct)return WordMemory(day,0,failed:true);
   if(prior!=null&&prior.due>day)return prior;
-  final b=prior==null?0:(prior.box+1).clamp(0,intervals.length-1).toInt();
+  final b=prior==null||prior.failed?0:(prior.box+1).clamp(0,intervals.length-1).toInt();
   return WordMemory(day+intervals[b],b);
  }
 }
 extension WordProgress on Progress {
  WordMemory? wordMemory(VocabItem item){
   final values=prefs.getStringList('adult.word.v1.${item.id}');
-  if(values==null||values.length!=2)return null;
+  if(values==null||(values.length!=2&&values.length!=3))return null;
   final day=int.tryParse(values[0]),box=int.tryParse(values[1]);
   if(day==null||box==null||box<0||box>=WordMemory.intervals.length)return null;
-  return WordMemory(day,box);
+  return WordMemory(day,box,failed:values.length==3&&values[2]=='1');
  }
  bool wordDue(VocabItem item)=> (wordMemory(item)?.due??currentDay)<=currentDay;
  List<VocabItem> dueWords(String level)=>levelWords(level).where((item)=>wordMemory(item)!=null&&wordDue(item)).toList();
- Future<void> saveWord(VocabItem item,bool correct)async{
-  final next=WordMemory.record(wordMemory(item),currentDay,correct);
-  if(!await prefs.setStringList('adult.word.v1.${item.id}',['${next.due}','${next.box}']))throw StateError('word');
-  notifyListeners();
- }
+
 }
 class WordPractice extends StatefulWidget{
  const WordPractice({super.key,required this.store,required this.items});
@@ -123,20 +120,26 @@ class LearningJourney extends StatelessWidget{
   final learned=words.where((w)=>!store.wordDue(w)).length;
   final chapter1=unit.id.startsWith('a1-kh01');
   final chapter2=unit.id.startsWith('a1-kh02')||unit.id=='a1-time';
-  final Widget scenario=chapter1?ArrivalMap(store:store):chapter2?AppointmentWorld(store:store):
-    FocusSpace(store:store,onExit:()=>Navigator.pop(context));
+  final ready=words.isNotEmpty&&fresh.isEmpty;
+  final count=(studied?1:0)+(ready?1:0);
+  final String next=!studied?'ابدأ بالشرح والتطبيق':!ready&&words.isNotEmpty?'ثبّت مفردات الدرس':'جرّب الكلام والموقف العملي';
   return Scaffold(appBar:AppBar(title:Text('جلسة متكاملة · ${unit.level}')),body:ListView(padding:const EdgeInsets.fromLTRB(20,8,20,24),children:[
-   over('تعلّم ثم استخدم اللغة'),gap(8),title(unit.name,size:27),gap(8),Text(unit.goal),gap(18),
+   over('تعلّم ثم استخدم اللغة'),gap(8),title(unit.name,size:27),gap(8),Text(unit.goal),gap(16),
+   Container(padding:const EdgeInsets.all(14),decoration:BoxDecoration(color:tint,borderRadius:BorderRadius.circular(14)),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+    Row(children:[Expanded(child:title(next,size:17)),Text('$count / 2',textDirection:TextDirection.ltr,style:const TextStyle(color:accent,fontWeight:FontWeight.bold))]),
+    gap(8),LinearProgressIndicator(value:count/2),gap(6),small('الشرح والمفردات فقط · الصوت والمواقف تدريب إضافي'),
+    gap(8),FilledButton(key:const ValueKey('journey-next'),onPressed:()=>!studied?open(context,AcademyBrief(unit:unit,store:store)):!ready&&words.isNotEmpty?open(context,WordStudy(store:store,items:fresh)):open(context,VoiceStudio(level:unit.level,customPhrases:words.isEmpty?null:words.map((w)=>VoicePhrase(w.term.german,w.term.arabic,w.term.tip)).toList())),child:const Text('تابع جلستك')),
+   ])),gap(16),
    stage(context,1,'افهم وطبّق','الشرح والقواعد والقراءة والاستماع والكتابة',studied?'اجتزت معيار التدريب':'ابدأ الدرس',
     Icons.menu_book_outlined,()=>open(context,AcademyBrief(unit:unit,store:store)),key:const ValueKey('journey-lesson')),
    if(words.isNotEmpty)...[
     stage(context,2,'ثبّت الكلمات','${words.length} عبارات مرتبطة بالموضوع · $learned مجدولة للمراجعة',fresh.isEmpty?'تدرّب مرة أخرى':'استرجع من الذاكرة',
-      Icons.psychology_outlined,()=>open(context,WordPractice(store:store,items:fresh.isEmpty?words:fresh)),key:const ValueKey('journey-words')),
+      Icons.psychology_outlined,()=>open(context,WordStudy(store:store,items:fresh.isEmpty?words:fresh)),key:const ValueKey('journey-words')),
     stage(context,3,'تكلّم','استمع ثم قارن الكلمات التي يتعرف عليها الجهاز. ليس تقييمًا دقيقًا للمخارج.', 'جرّب صوتك',Icons.mic_none_rounded,
       ()=>open(context,VoiceStudio(level:unit.level,customPhrases:words.map((w)=>VoicePhrase(w.term.german,w.term.arabic,w.term.tip)).toList())),key:const ValueKey('journey-voice')),
    ],
    stage(context,4,'استخدم اللغة في موقف',chapter1?'زيارة مركز اللغة':chapter2?'تغيير موعد':'موقف إضافي من المستوى','ابدأ المحاكاة',Icons.forum_outlined,
-     ()=>open(context,scenario),key:const ValueKey('journey-life')),
+     ()=>Navigator.push(context,MaterialPageRoute<void>(builder:(routeContext)=>chapter1?ArrivalMap(store:store):chapter2?AppointmentWorld(store:store):FocusSpace(store:store,onExit:()=>Navigator.pop(routeContext)))),key:const ValueKey('journey-life')),
    gap(12),small('لا يُشترط استخدام الميكروفون. يمكنك إنهاء الجلسة والعودة إليها متى شئت.'),
    if(store.mistakes(unit).isNotEmpty)...[gap(12),OutlinedButton.icon(onPressed:()=>open(context,AcademyRun(unit:unit,store:store,reviewIndices:store.mistakes(unit))),icon:const Icon(Icons.edit_note),label:const Text('صحّح أخطاء الدرس'))],
   ]));
@@ -149,4 +152,48 @@ class LearningJourney extends StatelessWidget{
      gap(7),small(detail),gap(10),OutlinedButton(key:key,onPressed:tap,child:Text(action)),
     ]))));
  }
+}
+
+class WordStudy extends StatefulWidget{
+ const WordStudy({super.key,required this.store,required this.items});
+ final Progress store;
+ final List<VocabItem> items;
+ @override State<WordStudy> createState()=>_WordStudyState();
+}
+class _WordStudyState extends State<WordStudy> with WidgetsBindingObserver{
+ int at=0,epoch=0;
+ bool playing=false;
+ final tts=FlutterTts();
+ String? problem;
+ StudyTerm get term=>widget.items[at].term;
+ @override void initState(){super.initState();WidgetsBinding.instance.addObserver(this);}
+ Future<void> quiet()async{try{await tts.stop().timeout(const Duration(seconds:2));}catch(_){}}
+ @override void didChangeAppLifecycleState(AppLifecycleState state){if(state!=AppLifecycleState.resumed){epoch++;unawaited(quiet());if(mounted)setState(()=>playing=false);}}
+ Future<void> speak()async{
+  if(playing)return;
+  final token=++epoch,words=term.german;
+  setState((){playing=true;problem=null;});
+  try{
+   await quiet();if(!mounted||token!=epoch)return;
+   await tts.setLanguage('de-DE').timeout(const Duration(seconds:3));if(!mounted||token!=epoch)return;
+   await tts.setSpeechRate(widget.store.slow ? .32 : .45).timeout(const Duration(seconds:3));if(!mounted||token!=epoch)return;
+   await tts.awaitSpeakCompletion(true).timeout(const Duration(seconds:3));if(!mounted||token!=epoch)return;
+   final result=await tts.speak(words).timeout(const Duration(seconds:25));
+   if(result==0||result==false)throw StateError('speech');
+  }catch(_){if(mounted&&token==epoch)setState(()=>problem='الصوت غير متاح؛ يمكنك متابعة القراءة.');}
+  finally{if(mounted&&token==epoch)setState(()=>playing=false);}
+ }
+ void move(int next){epoch++;unawaited(quiet());setState((){at=next;playing=false;problem=null;});}
+ void recall(){epoch++;unawaited(quiet());Navigator.pushReplacement(context,MaterialPageRoute<void>(builder:(_)=>WordPractice(store:widget.store,items:widget.items)));}
+ @override void dispose(){WidgetsBinding.instance.removeObserver(this);epoch++;unawaited(quiet());super.dispose();}
+ @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('تعرّف على المفردات')),body:ListView(padding:const EdgeInsets.all(22),children:[
+  over('استمع واقرأ · ${at+1} / ${widget.items.length}'),gap(10),LinearProgressIndicator(value:(at+1)/widget.items.length),gap(24),
+  Container(padding:const EdgeInsets.all(20),decoration:BoxDecoration(color:tint,borderRadius:BorderRadius.circular(18)),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+   de(term.german,size:28),gap(15),title(term.arabic,size:20),gap(10),Text(term.tip),gap(16),
+   OutlinedButton.icon(onPressed:playing?null:speak,icon:const Icon(Icons.volume_up_outlined),label:Text(playing?'جاري الاستماع':'استمع بالألمانية')),
+   if(problem!=null)small(problem!),
+  ])),gap(14),small('اقرأ العبارة وافهم معناها قبل اختبار الذاكرة. عرض البطاقة لا يُحتسب إجابة صحيحة.'),
+  gap(12),if(at>0)TextButton(onPressed:()=>move(at-1),child:const Text('العبارة السابقة')),
+ ]),bottomNavigationBar:SafeArea(child:Padding(padding:const EdgeInsets.all(18),child:FilledButton(key:const ValueKey('word-study-next'),
+  onPressed:at+1==widget.items.length?recall:()=>move(at+1),child:Text(at+1==widget.items.length?'اختبر ذاكرتك':'العبارة التالية')))));
 }
