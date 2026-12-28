@@ -73,6 +73,18 @@ jobs:
           s=s.replace('<application','<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.INTERNET" />\n    <application',1)
           s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.speech.RecognitionService" /></intent>',1)
           p.write_text(s)
+          # The record plugin requires API 23; the pinned Flutter template
+          # defaults to API 21 and NDK 26, whereas current plugins use NDK 27.
+          gradle=Path('build/studio/android/app/build.gradle.kts')
+          config=gradle.read_text()
+          for old,new in (
+              ('minSdk = flutter.minSdkVersion','minSdk = 23'),
+              ('ndkVersion = flutter.ndkVersion','ndkVersion = "27.0.12077973"'),
+          ):
+              if config.count(old)!=1:
+                  raise ValueError(f'Unexpected Android template: {old}')
+              config=config.replace(old,new)
+          gradle.write_text(config)
           import base64,re
           from PIL import Image
           import io
@@ -131,6 +143,7 @@ jobs:
           "$tool" verify --verbose "$apk"
           "$(dirname "$tool")/aapt" dump badging "$apk" > "$RUNNER_TEMP/khutwa-manifest.txt"
           grep -F "package: name='$STUDIO_PACKAGE' " "$RUNNER_TEMP/khutwa-manifest.txt"
+          grep -Fx "sdkVersion:'23'" "$RUNNER_TEMP/khutwa-manifest.txt"
           mkdir -p output
           cp "$apk" output/Khutwa-Studio-0.7.apk
       - uses: actions/upload-artifact@v4
