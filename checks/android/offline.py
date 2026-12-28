@@ -71,6 +71,37 @@ def tap(needle, *, scroll=False):
     time.sleep(.65)
 
 
+def video_progress(items):
+    percentages = [int(m.group(1)) for label, _ in items
+                   if (m := re.fullmatch(r'(\d{1,3})[%٪]', label))]
+    assert percentages, f'Video progress is unavailable: {items!r}'
+    assert all(0 <= p <= 100 for p in percentages), percentages
+    return max(percentages)
+
+
+def verify_video():
+    # UIAutomator waits for an idle accessibility tree. A short video can
+    # finish before the first dump, so verify advancement and completion
+    # rather than requiring a transient pause label.
+    start = locate('شغل الفيديو', scroll=True)
+    initial = video_progress(nodes())
+    assert initial == 0, f'Video must initially be at zero: {initial}'
+    capture('15-video-before')
+    shell('input', 'tap', *start)
+    for _ in range(12):
+        items = nodes()
+        percent = video_progress(items)
+        print(f'Offline video playback: {percent}%', flush=True)
+        assert not any(clean('حدث خطأ في تشغيل الفيديو') in x[0] or
+                       clean('تعذّر تشغيل الفيديو') in x[0] for x in items), items
+        if percent == 100 and any(clean('شغل الفيديو') in x[0] for x in items):
+            capture('16-video-complete')
+            print('Offline video advanced from 0% to 100% and returned to play.', flush=True)
+            return
+        time.sleep(1)
+    raise AssertionError('Video did not complete with the expected play control')
+
+
 def launch():
     shell('am', 'start', '-W', '-n', PACKAGE + '/.MainActivity')
     time.sleep(2)
@@ -140,9 +171,7 @@ def run():
         shell('input', 'keyevent', 'BACK')
         tap('دروس مصورة', scroll=True)
         tap('التحية والسؤال عن الحال', scroll=True)
-        tap('شغل الفيديو', scroll=True)
-        locate('إيقاف الفيديو مؤقتا', attempts=4)
-        capture('15-offline-video')
+        verify_video()
     assert shell('settings', 'get', 'global', 'airplane_mode_on') == '1'
     print('Offline install, restart, notebook and playback state verified.')
 
