@@ -380,6 +380,30 @@ void main(){
     expect(find.text('لا يوجد شرح مطابق في هذا المستوى.'),findsOneWidget);
   });
 
+  testWidgets('voice replay is opt-in, can record, replay and delete a local take', (tester)async{
+    final audio=FakePracticeAudio();
+    await tester.pumpWidget(MaterialApp(home:VoiceReplayPage(model:'Guten Morgen!',translation:'صباح الخير',audio:audio)));
+    await tester.pumpAndSettle();
+    expect(audio.starts,0);
+    await tester.tap(find.text('ابدأ التسجيل'));
+    await tester.pumpAndSettle();
+    expect(audio.starts,1);
+    expect(find.text('جارٍ تسجيل المحاولة'),findsOneWidget);
+    await tester.tap(find.text('أوقف التسجيل'));
+    await tester.pumpAndSettle();
+    expect(audio.finishes,1);
+    await tester.tap(find.text('استمع إلى تسجيلك'));
+    await tester.pumpAndSettle();
+    expect(audio.plays,1);
+    await tester.tap(find.text('احذف التسجيل'));
+    await tester.pumpAndSettle();
+    expect(audio.erases,1);
+    expect(find.text('استمع إلى تسجيلك'),findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+    expect(audio.closed,isTrue);
+  });
+
   test('illustrated videos are bundled and match the original listening sessions',()async{
     final videos=await IllustratedVideoLesson.load();
     final sessions=await const ListeningLibrary().load();
@@ -757,4 +781,14 @@ void main(){
     await capture(tester,shot,'28-c2');
     expect(tester.takeException(),isNull);
   });
+}
+
+class FakePracticeAudio implements PracticeAudio {
+  int starts=0,finishes=0,plays=0,erases=0;
+  bool closed=false;
+  @override Future<bool> start()async{starts++;return true;}
+  @override Future<bool> finish()async{finishes++;return true;}
+  @override Future<void> play()async{plays++;}
+  @override Future<void> erase()async{erases++;}
+  @override Future<void> close()async{closed=true;}
 }
