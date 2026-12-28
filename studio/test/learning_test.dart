@@ -288,12 +288,23 @@ void main(){
     await tester.pumpWidget(MaterialApp(home:DialoguePage(l:l,scene:scene)));
     await tester.pumpAndSettle();
     for(final turn in scene.turns){
-      expect(find.text(turn.task!),findsOneWidget);
+      final task=find.text(turn.task!);
+      if(task.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(task,120,scrollable:find.byType(Scrollable).first);
+      }
+      expect(task,findsOneWidget);
       final answer=find.text(turn.options[turn.correct]);
+      if(answer.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(answer,120,scrollable:find.byType(Scrollable).first);
+      }
       await tester.ensureVisible(answer);
       await tester.tap(answer);
       await tester.pumpAndSettle();
-      expect(find.text('رد مناسب!'),findsOneWidget);
+      final feedback=find.text('رد مناسب!');
+      if(feedback.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(feedback,120,scrollable:find.byType(Scrollable).first);
+      }
+      expect(feedback,findsOneWidget);
       await tester.tap(find.text('متابعة'));
       await tester.pumpAndSettle();
       expect(tester.takeException(),isNull);
