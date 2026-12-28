@@ -80,7 +80,7 @@ class DirectoryPage extends StatelessWidget{
         2=>LifeSpace(store:store,onCase:open),
         4=>CoachSpace(store:store),
         _=>Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-          title('رسائل من برلين'),gap(8),small('مواعيد المراجعة والنتائج محفوظة على هذا الجهاز.'),
+          StudyEvidence(store:store),gap(24),title('رسائل من برلين'),gap(8),small('مواعيد المراجعة والنتائج محفوظة على هذا الجهاز.'),
           for(final s in season(store.studyLevel))ListTile(contentPadding:EdgeInsets.zero,title:Text(s.title),
             subtitle:small(reviewDate(store,s)),trailing:Icon(store.recall(s)!=null?Icons.check_circle_outline:Icons.circle_outlined,color:accent),
             onTap:()=>Navigator.pop(context,s)),
@@ -129,6 +129,41 @@ class CoachSpace extends StatelessWidget{
    for(final c in cases)FlatAction(number:c.level,name:c.title,detail:'رد بصوتك أو بالكتابة',onTap:()=>pushPage(context,SpokenDialogue(c:c,store:store))),
    if(khutwaChapters.any((c)=>c.level==level))...[gap(20),over('تدريب الفصل')],
    for(final chapter in khutwaChapters.where((c)=>c.level==level))FlatAction(number:chapter.number,name:chapter.name,detail:'عبارات النطق الخاصة بالفصل',onTap:()=>pushPage(context,VoiceStudio(level:level,customPhrases:chapter.phrases))),
+  ]);
+ }
+}
+
+ // Report evidence rather than treating lesson completion as language proficiency.
+class StudyEvidence extends StatelessWidget {
+ const StudyEvidence({super.key,required this.store});
+ final Progress store;
+ @override Widget build(BuildContext context) {
+  final level=store.studyLevel;
+  final units=originalCourseUnits.where((u)=>u.level==level).toList();
+  final scenes=season(level);
+  final completed=units.where((u)=>store.academyBest(u.id)!=null).length;
+  final mastered=units.where((u)=>(store.academyBest(u.id)??-1)>=u.tasks.length*.8 && store.mistakes(u).isEmpty).length;
+  final errors=units.fold<int>(0,(sum,u)=>sum+store.mistakes(u).length);
+  final independent=scenes.where((s)=>store.recall(s)?.solo==true).length;
+  final due=store.dueToday(level).length;
+  Widget line(String label,int count,int total)=>Padding(
+   padding:const EdgeInsets.symmetric(vertical:9),
+   child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+    Row(children:[Expanded(child:Text(label)),Text('$count / $total',textDirection:TextDirection.ltr,style:const TextStyle(fontWeight:FontWeight.bold,color:accent))]),
+    gap(7),LinearProgressIndicator(value:total==0?0.0:count/total,color:accent,backgroundColor:tint),
+   ]));
+  return Column(key:const ValueKey('study-evidence'),crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+   over('سجل التعلّم · $level'),gap(8),title('ماذا أتقنت؟',size:29),gap(6),
+   small('مؤشرات من إجاباتك الفعلية، وليست شهادة مستوى لغوي.'),gap(12),
+   line('دروس جربتها',completed,units.length),
+   line('دروس بنتيجة ٨٠٪ فأكثر دون أخطاء معلقة',mastered,units.length),
+   line('مواقف أنجزتها دون مساعدة',independent,scenes.length),
+   const Divider(),gap(8),
+   Text('مراجعات مستحقة: $due · أخطاء معلقة: $errors'),
+   gap(12),
+   if(due>0)FilledButton(onPressed:()=>Navigator.pop(context,store.dueToday(level).first),child:const Text('ابدأ المراجعة المستحقة'))
+   else if(errors>0)FilledButton(onPressed:()=>pushPage(context,ReviewBook(store:store)),child:const Text('تدرّب على أخطائك'))
+   else FilledButton(onPressed:()=>pushPage(context,AcademyBrief(unit:suggestedUnit(store,level),store:store)),child:const Text('تابع التعلّم')),
   ]);
  }
 }
