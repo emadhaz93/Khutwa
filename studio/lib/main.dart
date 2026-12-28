@@ -20,6 +20,7 @@ part 'reference_art.dart';
 part 'reference_ui.dart';
 part 'speaking.dart';
 part 'voice_replay.dart';
+part 'lina_method.dart';
 part 'daily_life.dart';
 part 'lesson.dart';
 
@@ -254,13 +255,8 @@ class _ShellState extends State<Shell>{
         talkTool(Icons.headphones_rounded,'استمع لحوار','تسجيلات مع ترجمة',
           mint,teal,()=>openExtra(const ListeningLibrary())),
         const SizedBox(width:10),
-        talkTool(Icons.mic_rounded,'مختبر النطق','بالصوت أو الكتابة',
-          const Color(0xffe2edfb),const Color(0xff294f82),()=>openExtra(
-            SpeakingPage(unit:l.byId('cafe')??l.next,phrases:const [
-              ['Ich möchte einen Kaffee, bitte.','أود قهوة من فضلك.'],
-              ['Ein Glas Wasser, bitte.','كأس ماء من فضلك.'],
-              ['Die Rechnung, bitte.','الحساب من فضلك.'],
-            ]))),
+        talkTool(Icons.mic_rounded,'مختبر النطق','أصوات ألمانية وتسجيل ذاتي',
+          const Color(0xffe2edfb),const Color(0xff294f82),()=>openExtra(LinaMethodHub(l:l,soundsOnly:true))),
       ])),
       if(current.isNotEmpty)...[
         const SizedBox(height:20),heading('أكمل محادثتك'),const SizedBox(height:10),
