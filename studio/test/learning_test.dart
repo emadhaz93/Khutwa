@@ -363,8 +363,11 @@ void main(){
     await tester.pumpWidget(MaterialApp(home:GrammarLibrary(l:l,initialLevel:'A1')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField),unit.title);
+    tester.testTextInput.hide();
+    FocusManager.instance.primaryFocus?.unfocus();
     await tester.pumpAndSettle();
-    final title=find.text(unit.title).first;
+    final tile=find.byKey(ValueKey(unit.id));
+    final title=find.descendant(of:tile,matching:find.text(unit.title));
     await tester.ensureVisible(title);
     await tester.tap(title);
     await tester.pumpAndSettle();
