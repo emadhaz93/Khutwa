@@ -161,9 +161,9 @@ class LinaReviewPlan{
   final String due;
   static const intervals=[1,3,7,14,30];
   static LinaReviewPlan? read(Learning l,LinaModule m){
-    final raw=l.prefs.getString(linaScheduleKey(m));
-    if(raw==null)return null;
     try{
+      final raw=l.prefs.getString(linaScheduleKey(m));
+      if(raw==null)return null;
       final json=jsonDecode(raw);
       final stage=json['stage'],due=json['due'];
       if(stage is! int||stage< -1||stage>=intervals.length||due is! String)return null;
@@ -179,7 +179,10 @@ class LinaReviewPlan{
   }
   static Future<void> record(Learning l,LinaModule m,bool correct,{DateTime? now})async{
     final day=now??DateTime.now(),today=Learning.date(day),old=read(l,m);
-    if(correct&&old!=null&&old.due.compareTo(today)>0)return;
+    if(correct&&old!=null&&old.due.compareTo(today)>0){
+      if(!await l.prefs.setBool(linaPassedKey(m),true))throw StateError('Could not save understanding');
+      return;
+    }
     final stage=correct?((old?.stage?? -1)+1).clamp(0,intervals.length-1).toInt():-1;
     final due=Learning.date(DateTime(day.year,day.month,day.day+(correct?intervals[stage]:0)));
     if(!await l.prefs.setString(linaScheduleKey(m),jsonEncode({'stage':stage,'due':due})))throw StateError('Could not save review');
@@ -231,6 +234,17 @@ class LinaMethodPage extends StatefulWidget{
 }
 class _LinaMethodPageState extends State<LinaMethodPage>{
   final selected=<int,int>{};
+  late final voiceBank=HumanVoiceBank.load();
+  final referencePlayer=HumanReferencePlayer();
+  @override void dispose(){unawaited(referencePlayer.close().catchError((Object _){}));super.dispose();}
+  Future<void> playReference(String text,HumanClip? clip)async{
+    try{await referencePlayer.stop();if(!mounted)return;if(clip==null){await speak(context,text,slow:true);}else{await referencePlayer.play(clip.file);}}
+    catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذّر تشغيل التسجيل البشري.')));}
+  }
+  Widget referenceControl(String text)=>FutureBuilder<HumanVoiceBank>(future:voiceBank,builder:(context,snap){
+    final clip=snap.data?.match(text);
+    return IconButton(tooltip:clip==null?'صوت الجهاز · $text':'تسجيل بشري · $text',onPressed:()=>playReference(text,clip),icon:Icon(clip==null?Icons.volume_up_outlined:Icons.headphones_rounded,color:teal));
+  });
   bool reveal=false,saving=false;
   String result='';
   LinaModule get m=>widget.module;
@@ -249,8 +263,8 @@ class _LinaMethodPageState extends State<LinaMethodPage>{
       panel(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
         heading('1 · افهم'),Text(m.goal),
         for(final pair in m.examples)
-          Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[german(pair[0]),Text(pair[1])])),IconButton(tooltip:'استمع إلى ${pair[0]}',onPressed:()=>speak(context,pair[0],slow:true),icon:const Icon(Icons.volume_up_outlined))]),
-        caption('الصوت من محرك النطق الألماني في جهازك، وقد يحتاج إلى تثبيت اللغة.'),
+          Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[german(pair[0]),Text(pair[1])])),referenceControl(pair[0])]),
+        caption('رمز سماعة الرأس يعني تسجيلًا بشريًا مطابقًا، ورمز مكبر الصوت يعني نطق الجهاز. قد يلزم تثبيت الصوت الألماني.'),
       ]),color:mint),
       const SizedBox(height:12),panel(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[heading('2 · لاحظ'),Text(m.notice)])),
       const SizedBox(height:12),heading('3 · جرّب'),
@@ -271,8 +285,8 @@ class _LinaMethodPageState extends State<LinaMethodPage>{
         OutlinedButton(onPressed:()=>setState(()=>reveal=!reveal),child:Text(reveal?'أخفِ النموذج':'اعرض نموذج لينا')),
         if(reveal)...[
           german(m.model),Text(m.translation),
-          OutlinedButton.icon(onPressed:()=>speak(context,m.model,slow:true),icon:const Icon(Icons.volume_up_outlined),label:const Text('استمع إلى النموذج')),
-          OutlinedButton.icon(onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>VoiceReplayPage(model:m.model,translation:m.translation))),icon:const Icon(Icons.mic_none),label:const Text('سجّل وقارن بنفسك')),
+          Row(children:[Expanded(child:const Text('استمع إلى النموذج')),referenceControl(m.model)]),
+          OutlinedButton.icon(onPressed:()async{try{await referencePlayer.stop();}catch(_){}if(!context.mounted)return;await Navigator.push(context,MaterialPageRoute(builder:(_)=>VoiceReplayPage(model:m.model,translation:m.translation)));},icon:const Icon(Icons.mic_none),label:const Text('سجّل وقارن بنفسك')),
         ],
       ])),
       const SizedBox(height:12),panel(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
