@@ -132,13 +132,17 @@ def run():
     tap('ابدأ رحلتي', scroll=True)
     locate('ابدأ التعلم')
     capture('03-home')
-    tap('المسار')
+    tap('المسار', scroll=True)
     locate('في المقهى')
     capture('04-path')
     tap('المراجعة')
     locate('دفتر أخطائي')
     capture('05-review')
-    tap('المحادثة')
+    if PACKAGE == 'app.khutwa.lina.method.studio':
+        tap('تدرّب')
+        tap('المحادثات')
+    else:
+        tap('المحادثة')
     locate('اختر موقفك')
     capture('06-talk')
     tap('ملفي')
@@ -173,13 +177,15 @@ def run():
     capture('10-notebook')
     shell('input', 'keyevent', 'BACK')
     tap('الرئيسية')
+    if PACKAGE == 'app.khutwa.lina.method.studio':
+        tap('تدرّب')
     tap('المكتبة')
     tap('حوارات مسموعة')
     tap('التحية والسؤال عن الحال')
     tap('استمع')
     locate('إيقاف مؤقت', attempts=2)
     capture('11-local-audio')
-    if PACKAGE in {'app.khutwa.lina.speech.studio', 'app.khutwa.validation.lina'}:
+    if PACKAGE in {'app.khutwa.lina.speech.studio', 'app.khutwa.validation.lina', 'app.khutwa.lina.method.studio'}:
         shell('input', 'keyevent', 'BACK')
         shell('input', 'keyevent', 'BACK')
         tap('دروس مصورة', scroll=True)
