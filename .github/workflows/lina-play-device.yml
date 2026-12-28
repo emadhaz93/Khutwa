@@ -2,7 +2,7 @@ name: Khutwa Play bundle device acceptance
 on:
   push:
     branches: ['codex/lina-speech-feedback']
-    paths: ['.github/workflows/lina-play-device.yml']
+    paths: ['.github/workflows/lina-play-device.yml', 'checks/android/**']
   workflow_dispatch:
 permissions:
   contents: read
