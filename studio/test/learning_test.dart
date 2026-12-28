@@ -98,7 +98,18 @@ void main(){
     expect(latest.favorites,contains('first:0'));
     expect(latest.completed.length,1);
     expect(phraseGroups.fold<int>(0,(n,g)=>n+g.phrases.length),48);
-    expect(scenarios.length,8);
+    expect(scenarios.length,12);
+    expect(scenarios.map((s)=>s.id).toSet().length,scenarios.length);
+    expect(scenarios.map((s)=>s.level).toSet(),Learning.levels.toSet());
+    for(final scene in scenarios.where((s)=>['B1','B2','C1','C2'].contains(s.level))){
+      expect(scene.turns.map((t)=>t.correct).toSet(),{0,1,2});
+      expect(replyMeanings[scene.id]?.length,scene.turns.length);
+      for(final turn in scene.turns){
+        expect(turn.task?.trim(),isNotEmpty);
+        expect(turn.options.toSet().length,3);
+        expect(turn.explanation.trim(),isNotEmpty);
+      }
+    }
     for(final scene in scenarios){expect(scene.turns.length,3);for(final turn in scene.turns){expect(turn.correct,inInclusiveRange(0,turn.options.length-1));}}
 
   });
@@ -266,6 +277,31 @@ void main(){
     done.rate(done.wordsDue().single,true);
     await done.save();
     expect((await tester.runAsync(()=>Learning.load()))!.wordsDue(),isEmpty);
+  });
+  testWidgets('advanced C2 dialogue shows the task before answering and saves the result', (tester) async {
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    final scene=scenarios.firstWhere((s)=>s.id=='nuance_c2');
+    tester.view.physicalSize=const Size(390,844);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(home:DialoguePage(l:l,scene:scene)));
+    await tester.pumpAndSettle();
+    for(final turn in scene.turns){
+      expect(find.text(turn.task!),findsOneWidget);
+      final answer=find.text(turn.options[turn.correct]);
+      await tester.ensureVisible(answer);
+      await tester.tap(answer);
+      await tester.pumpAndSettle();
+      expect(find.text('رد مناسب!'),findsOneWidget);
+      await tester.tap(find.text('متابعة'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(),isNull);
+    }
+    expect(find.text('أكملت المحادثة!'),findsOneWidget);
+    final restored=(await tester.runAsync(()=>Learning.load()))!;
+    expect(restored.conversations[scene.id],3);
+    expect(restored.dialogueDrafts.containsKey(scene.id),isFalse);
   });
   test('saved guide phrases become scheduled cards and do not duplicate or leak after removal', () async {
     final l = await Learning.load();
