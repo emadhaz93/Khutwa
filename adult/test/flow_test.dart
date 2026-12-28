@@ -225,13 +225,16 @@ void main(){
   final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey();
   await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();
   expect(find.byType(StudyDesk),findsOneWidget);expect(find.byType(FocusSpace),findsNothing);
+  await tapControl(t,'desk-level-menu');
   for(final l in academyLevels){expect(find.byKey(ValueKey('desk-level-$l')),findsOneWidget);}
+  Navigator.of(t.element(find.byKey(const ValueKey('desk-level-A1')))).pop();await t.pumpAndSettle();
   await capture(t,key,'45-study-desk-compact');
   expect(find.byKey(const ValueKey('desk-lesson')),findsOneWidget);
   expect(find.byKey(const ValueKey('desk-practice')),findsOneWidget);
+  expect(find.byKey(const ValueKey('trail-a1-kh01-01')),findsOneWidget);
   await tapControl(t,'desk-lesson');expect(find.byType(AcademyBrief),findsOneWidget);
   await t.tap(find.byType(BackButton));await t.pumpAndSettle();
-  await tapControl(t,'desk-level-A2');expect(p.studyLevel,'A2');
+  await tapControl(t,'desk-level-menu');await tapControl(t,'desk-level-A2');expect(p.studyLevel,'A2');
   await tapControl(t,'desk-practice');expect(find.text(season('A2').first.title),findsOneWidget);
   await t.tap(find.byTooltip('العودة إلى مساحة الدراسة'));await t.pumpAndSettle();
   expect(find.byType(StudyDesk),findsOneWidget);
