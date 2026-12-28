@@ -82,7 +82,14 @@ class _VoiceReplayPageState extends State<VoiceReplayPage> with WidgetsBindingOb
       catch(_){
         try{await audio.erase();}catch(_){}
         if(mounted)setState((){recording=false;hasTake=false;message='تعذّر تشغيل الميكروفون أو التسجيل. حاول مرة أخرى.';});
-      }finally{if(mounted)setState(()=>busy=false);}
+      }finally{
+        if(!foreground){
+          limit?.cancel();
+          try{await audio.erase();}catch(_){}
+          if(mounted)setState((){recording=false;hasTake=false;});
+        }
+        if(mounted)setState(()=>busy=false);
+      }
     }();
   }
 
