@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:audioplayers/audioplayers.dart';
+import 'package:video_player/video_player.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -11,6 +12,7 @@ part 'review.dart';
 part 'setup.dart';
 part 'library.dart';
 part 'listening.dart';
+part 'illustrated_video.dart';
 part 'reference_art.dart';
 part 'reference_ui.dart';
 part 'speaking.dart';
