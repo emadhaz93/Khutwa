@@ -377,6 +377,17 @@ void main(){
     expect(find.text('لا يوجد شرح مطابق في هذا المستوى.'),findsOneWidget);
   });
 
+  test('illustrated videos are bundled and match the original listening sessions',()async{
+    final videos=await IllustratedVideoLesson.load();
+    final sessions=await const ListeningLibrary().load();
+    expect(videos.length,sessions.length);
+    expect(videos.map((v)=>v.asset).toSet().length,videos.length);
+    for(final v in videos){
+      expect(v.title,sessions[v.sourceIndex].title);
+      expect((await rootBundle.load('assets/${v.asset}')).lengthInBytes,greaterThan(1000));
+    }
+  });
+
   test('ordered speech transcript comparison handles replacements, repeated words and punctuation',(){
     final replacement=SpokenWordComparison.compare('Einen Kaffee, bitte!','Ein Kaffee bitte');
     expect(replacement.expected,['einen']);
