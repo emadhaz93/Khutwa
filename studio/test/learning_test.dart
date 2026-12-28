@@ -353,6 +353,24 @@ void main(){
     expect(restored.wordsDue().map((w)=>w.id),['recall:2']);
   });
 
+  test('ordered speech transcript comparison handles replacements, repeated words and punctuation',(){
+    final replacement=SpokenWordComparison.compare('Einen Kaffee, bitte!','Ein Kaffee bitte');
+    expect(replacement.expected,['einen']);
+    expect(replacement.extra,['ein']);
+    final repeated=SpokenWordComparison.compare('sehr sehr gut','sehr gut');
+    expect(repeated.expected,['sehr']);
+    expect(repeated.extra,isEmpty);
+    final exact=SpokenWordComparison.compare('Guten Morgen!','guten morgen');
+    expect(exact.expected,isEmpty);
+    expect(exact.extra,isEmpty);
+    final umlaut=SpokenWordComparison.compare('schön','schon');
+    expect(umlaut.expected,['schön']);
+    expect(umlaut.extra,['schon']);
+    final inserted=SpokenWordComparison.compare('Ich lerne Deutsch','Ich lerne heute Deutsch');
+    expect(inserted.expected,isEmpty);
+    expect(inserted.extra,['heute']);
+  });
+
   test('saved guide phrases become scheduled cards and do not duplicate or leak after removal', () async {
     final l = await Learning.load();
     l.favorites.add('housing:3');
