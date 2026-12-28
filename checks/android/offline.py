@@ -1,12 +1,13 @@
 """Drive only the isolated CI emulator. The installed release contains no test hooks."""
 from pathlib import Path
+import os
 import re
 import subprocess
 import time
 import unicodedata
 import xml.etree.ElementTree as ET
 
-PACKAGE = 'app.khutwa.lina.v07.studio'
+PACKAGE = os.environ.get('KHUTWA_TEST_PACKAGE', 'app.khutwa.lina.v07.studio')
 OUT = Path('evidence')
 OUT.mkdir(exist_ok=True)
 
