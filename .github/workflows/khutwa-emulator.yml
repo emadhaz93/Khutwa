@@ -1,7 +1,7 @@
 name: Khutwa offline Android check
 on:
   push:
-    branches: ['codex/khutwa-lina', 'codex/lina-active-recall']
+    branches: ['codex/khutwa-lina', 'codex/lina-active-recall', 'codex/lina-speech-feedback']
     paths:
       - 'checks/android/**'
       - '.github/workflows/khutwa-emulator.yml'
@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   offline:
-    if: github.ref_name == 'codex/khutwa-lina' || github.ref_name == 'codex/lina-active-recall'
+    if: github.ref_name == 'codex/khutwa-lina' || github.ref_name == 'codex/lina-active-recall' || github.ref_name == 'codex/lina-speech-feedback'
     runs-on: ubuntu-24.04
     timeout-minutes: 24
     steps:
@@ -99,6 +99,8 @@ jobs:
           adb install apk/Khutwa-Studio-0.7.apk
           if [ "$GITHUB_REF_NAME" = "codex/lina-active-recall" ]; then
             export KHUTWA_TEST_PACKAGE=app.khutwa.lina.recall.studio
+          elif [ "$GITHUB_REF_NAME" = "codex/lina-speech-feedback" ]; then
+            export KHUTWA_TEST_PACKAGE=app.khutwa.lina.speech.studio
           fi
           python3 checks/android/offline.py
       - name: Preserve emulator screenshots
