@@ -1,7 +1,7 @@
 name: Khutwa Flutter Studio
 on:
   push:
-    branches: [flutter-studio, 'codex/khutwa-lina', 'codex/lina-advanced-dialogues']
+    branches: [flutter-studio, 'codex/khutwa-lina', 'codex/lina-advanced-dialogues', 'codex/lina-active-recall']
     paths: ['studio/**', 'next/engine*', 'next/import_academy.py', 'upgrade*/*.json', 'khutwa64-*.bin', '.github/workflows/khutwa-studio.yml']
   workflow_dispatch:
 permissions:
@@ -49,6 +49,9 @@ jobs:
           elif [ "$GITHUB_REF_NAME" = "codex/lina-advanced-dialogues" ]; then
             org=app.khutwa.lina.advanced
             export KHUTWA_LABEL="خطوة لينا - محادثات"
+          elif [ "$GITHUB_REF_NAME" = "codex/lina-active-recall" ]; then
+            org=app.khutwa.lina.recall
+            export KHUTWA_LABEL="خطوة لينا - مراجعة"
           fi
           echo "STUDIO_PACKAGE=$org.studio" >> "$GITHUB_ENV"
           flutter create --no-pub --platforms android --org "$org" --project-name studio build/studio
