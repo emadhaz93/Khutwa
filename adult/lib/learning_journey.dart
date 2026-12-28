@@ -15,6 +15,11 @@ const studyTerms=<String,List<StudyTerm>>{
  'a1-kh02-03':[StudyTerm('Ich stehe früh auf.','أنهض مبكرًا.','aufstehen فعل قابل للانفصال.'),StudyTerm('Ich kaufe ein.','أنا أتسوق.','ein في نهاية الجملة.')],
  'a1-kh02-04':[StudyTerm('Hast du Zeit?','هل لديك وقت؟ (غير رسمي)','الفعل في أول سؤال نعم/لا.'),StudyTerm('Das passt.','هذا مناسب.','رد على اقتراح.')],
  'a1-kh02-05':[StudyTerm('Entschuldige bitte.','اعذرني من فضلك (غير رسمي).','اعتذار بسيط.'),StudyTerm('Geht es um sechs Uhr?','هل يناسب الساعة السادسة؟','um قبل الساعة.')],
+ 'a1-kh03-01':[StudyTerm('der Apfel','التفاحة (مع أداة التعريف)','مذكر.'),StudyTerm('das Brot','الخبز (مع أداة التعريف)','محايد.'),StudyTerm('Ich möchte einen Apfel.','أود تفاحة (استعمل möchte).','einen للمذكر في Akkusativ.')],
+ 'a1-kh03-02':[StudyTerm('Was kostet das?','كم سعر هذا؟ (استعمل Was).','kostet للمفرد.'),StudyTerm('der Preis','السعر (مع أداة التعريف)','مذكر.'),StudyTerm('fünfzig','خمسون','fünfzig = 50.')],
+ 'a1-kh03-03':[StudyTerm('ein Kilo Äpfel','كيلوغرام واحد من التفاح','Kilo محايد.'),StudyTerm('ein Liter Milch','لتر واحد من الحليب','Liter مذكر.'),StudyTerm('die Flasche','الزجاجة (مع أداة التعريف)','الجمع Flaschen.')],
+ 'a1-kh03-04':[StudyTerm('ohne Zucker','بدون سكر','ohne + Akkusativ.'),StudyTerm('mit Milch','مع الحليب','mit + Dativ.'),StudyTerm('Ich möchte keinen Kaffee.','لا أريد قهوة (استعمل möchte وkein).','keinen للمذكر في Akkusativ.')],
+ 'a1-kh03-05':[StudyTerm('bar bezahlen','الدفع نقدًا','bar بلا حرف جر هنا.'),StudyTerm('mit Karte','بالبطاقة','mit + Dativ.'),StudyTerm('der Kassenbon','إيصال الصندوق (مع أداة التعريف)','مذكر.')],
  'a1-identity':[StudyTerm('Wo wohnen Sie?','أين تسكن؟ (رسمي)','Wo للمكان.'),StudyTerm('Ich komme aus Jordanien.','أنا من الأردن.','aus للمصدر.')],
  'a1-time':[StudyTerm('am Freitag','يوم الجمعة (باستخدام حرف الجر)','am قبل اليوم.'),StudyTerm('Ich kann am Dienstag nicht.','لا أستطيع يوم الثلاثاء.','nicht للنفي.')],
  'a2-service':[StudyTerm('die Bestellung','الطلب (مع أداة التعريف)','اسم مؤنث.'),StudyTerm('Könnten Sie mir bitte helfen?','هل يمكنك مساعدتي من فضلك؟ (رسمي مهذب)','Konjunktiv II للطلب المهذب.')],
@@ -138,6 +143,7 @@ class LearningJourney extends StatelessWidget{
   final learned=words.where((w)=>store.wordMemory(w)!=null&&!store.wordMemory(w)!.failed).length;
   final chapter1=unit.id.startsWith('a1-kh01');
   final chapter2=unit.id.startsWith('a1-kh02')||unit.id=='a1-time';
+  final shopping=unit.id.startsWith('a1-kh03');
   final ready=lessonVocabularyReady(store,unit);
   final count=(studied?1:0)+(ready?1:0);
   final String next=!studied?'ابدأ بالشرح والتطبيق':!ready&&words.isNotEmpty?'ثبّت مفردات الدرس':'جرّب الكلام والموقف العملي';
@@ -156,8 +162,8 @@ class LearningJourney extends StatelessWidget{
     stage(context,3,'تكلّم','استمع ثم قارن الكلمات التي يتعرف عليها الجهاز. ليس تقييمًا دقيقًا للمخارج.', 'جرّب صوتك',Icons.mic_none_rounded,
       ()=>open(context,VoiceStudio(level:unit.level,customPhrases:words.map((w)=>VoicePhrase(w.term.german,w.term.arabic,w.term.tip)).toList())),key:const ValueKey('journey-voice')),
    ],
-   stage(context,4,'استخدم اللغة في موقف',chapter1?'زيارة مركز اللغة':chapter2?'تغيير موعد':'موقف إضافي من المستوى','ابدأ المحاكاة',Icons.forum_outlined,
-     ()=>Navigator.push(context,MaterialPageRoute<void>(builder:(routeContext)=>chapter1?ArrivalMap(store:store):chapter2?AppointmentWorld(store:store):FocusSpace(store:store,onExit:()=>Navigator.pop(routeContext)))),key:const ValueKey('journey-life')),
+   stage(context,4,'استخدم اللغة في موقف',chapter1?'زيارة مركز اللغة':chapter2?'تغيير موعد':shopping?'طلب القهوة في المقهى':'موقف إضافي من المستوى','ابدأ المحاكاة',Icons.forum_outlined,
+     ()=>Navigator.push(context,MaterialPageRoute<void>(builder:(routeContext)=>chapter1?ArrivalMap(store:store):chapter2?AppointmentWorld(store:store):FocusSpace(store:store,initial:shopping?season('A1')[1]:null,onExit:()=>Navigator.pop(routeContext)))),key:const ValueKey('journey-life')),
    gap(12),small('لا يُشترط استخدام الميكروفون. يمكنك إنهاء الجلسة والعودة إليها متى شئت.'),
    if(store.mistakes(unit).isNotEmpty)...[gap(12),OutlinedButton.icon(onPressed:()=>open(context,AcademyRun(unit:unit,store:store,reviewIndices:store.mistakes(unit))),icon:const Icon(Icons.edit_note),label:const Text('صحّح أخطاء الدرس'))],
   ]));

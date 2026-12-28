@@ -202,9 +202,18 @@ void main(){
   final sliders=find.byType(Slider);expect(sliders,findsNWidgets(2));t.widget<Slider>(sliders.at(0)).onChanged!(15);t.widget<Slider>(sliders.at(1)).onChanged!(30);await t.pumpAndSettle();await tapVisible(find.text('تحقق من الإجابة'));expect(find.text('أحسنت!'),findsOneWidget);await tapVisible(find.text('تابع الموعد'));
   final field=find.byKey(const ValueKey('meeting-message'));await t.ensureVisible(field);await t.pumpAndSettle();await t.enterText(field,'Wir treffen uns um halb vier.');t.testTextInput.hide();await t.pumpAndSettle();await tapVisible(find.text('تحقق من الإجابة'));await tapVisible(find.text('احفظ نتيجة الموعد'));expect(p.appointmentBest,3);expect(p.arrivalBest,isNull);expect(p.academyBest(khutwaChapter02.transfer.id),isNull);
  });
+ test('shopping chapter has unique scoring and linked vocabulary',(){
+ final c=khutwaChapter03;
+ expect(c.lessons.length,5);expect(c.transfer.tasks.length,6);
+ for(final u in [...c.lessons,c.transfer]){
+  expect(u.tasks.map((q)=>q.kind).toSet().length,3);
+  for(final q in u.tasks){expect(q.matches(q.answer),isTrue);if(q.options.isNotEmpty)expect(q.options.where(q.matches).length,1);}
+ }
+ for(final u in c.lessons){expect(lessonWords(u).length,3);}
+ });
  test('language atlas reflects actual unit state and authored connections',()async{
   final prefs=await SharedPreferences.getInstance(),p=Progress(prefs),nodes=atlasFor('A1'),n=nodes.first;
-  expect(nodes.length,10);expect(atlasEdges('A1').every((e)=>e.$1>=0&&e.$2<nodes.length&&e.$1!=e.$2),isTrue);
+  expect(nodes.length,15);expect(atlasEdges('A1').every((e)=>e.$1>=0&&e.$2<nodes.length&&e.$1!=e.$2),isTrue);
   expect(n.state(p),AtlasState.newUnit);
   await p.saveAcademy(n.unit.id,n.unit.tasks.length,n.unit.tasks.length);expect(n.state(p),AtlasState.mastered);
   await p.updateMistakes(n.unit,[0],['wrong']);expect(n.state(p),AtlasState.review);

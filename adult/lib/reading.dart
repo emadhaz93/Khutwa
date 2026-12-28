@@ -115,7 +115,7 @@ class SourcesPage extends StatelessWidget{
        title('من أين جاءت الأمثلة؟'),gap(8),
        const Text('كتبنا حوارات برلين وتمارينها لتطبيق خطوة. يفتح كل مشهد مرجعًا لنقطته اللغوية. المستويات تقديرات تدريبية، ولا تمنح هذه التمارين شهادة.'),
        gap(20),over('المفردات والقواعد'),
-       for(final s in [wordList,timeGrammar,cafeGrammar,trainGrammar,orderGrammar,endGrammar,potentialGrammar,reportGrammar,contrastGrammar])...[SourceLink(s),const Divider()],
+       for(final s in [wordList,shoppingGrammar,timeGrammar,cafeGrammar,trainGrammar,orderGrammar,endGrammar,potentialGrammar,reportGrammar,contrastGrammar])...[SourceLink(s),const Divider()],
        gap(24),over('بناء الدرس والمراجعة'),const SourceLink(storyMethod),const SourceLink(reviewMethod),
        gap(),small('الأرشيف دروس إضافية مستقلة. تحتاج بقية مواد المنهج إلى تدقيق تربوي منفصل قبل النشر التجاري.'),
     ]));
@@ -133,3 +133,5 @@ class ReaderOptions extends StatelessWidget {
 }
 void readerSettings(BuildContext context,Progress store)=>showModalBottomSheet<void>(context:context,showDragHandle:true,isScrollControlled:true,
   builder:(_)=>ReaderOptions(store:store));
+
+const shoppingGrammar=ReadingSource('IDS grammis · Indefiniter Artikel','أداة التنكير وتصريفها مع المذكر والمؤنث والمحايد في الفصل الثالث.','https://grammis.ids-mannheim.de/systematische-grammatik/372');

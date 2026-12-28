@@ -14,13 +14,12 @@ class AtlasNode{
   return result>=(unit.tasks.length*.8).ceil()?AtlasState.mastered:AtlasState.attempted;
  }
 }
-const atlasLabels=['التحية','الاسم','المكان','التسجيل','القاعة','الساعة','الأيام','الروتين','الموعد','الرسالة'];
-const atlasConcepts=['Guten Morgen','heißen / sein','aus / in','Zahlen','Wo? / um','halb / Viertel','am / um','aufstehen','Zeit haben','später'];
-const atlasPoints=[(.20,.12),(.68,.19),(.32,.30),(.78,.40),(.23,.48),(.61,.55),(.18,.65),(.72,.73),(.32,.83),(.77,.91)];
+const atlasLabels=['التحية','الاسم','المكان','التسجيل','القاعة','الساعة','الأيام','الروتين','الموعد','الرسالة','الطلب','السعر','الكمية','النفي','الدفع'];
+const atlasConcepts=['Guten Morgen','heißen / sein','aus / in','Zahlen','Wo? / um','halb / Viertel','am / um','aufstehen','Zeit haben','später','einen / ein','kosten','Kilo / Liter','kein / ohne','bezahlen'];
 List<AtlasNode> atlasFor(String level){
  if(level=='A1'){
   final units=khutwaChapters.where((c)=>c.level=='A1').expand((c)=>c.lessons).toList();
-  return List.generate(units.length,(i){final point=atlasPoints[i];return AtlasNode(units[i],atlasLabels[i],atlasConcepts[i],point.$1,point.$2);});
+  return List.generate(units.length,(i){return AtlasNode(units[i],atlasLabels[i],atlasConcepts[i],i.isEven?.27:.73,(i+1)/(units.length+1));});
  }
  final units=originalCourseUnits.where((u)=>u.level==level).toList();
  return List.generate(units.length,(i)=>AtlasNode(units[i],units[i].name,units[i].level,.5, .18+(i+1)*.55/(units.length+1)));
@@ -28,7 +27,7 @@ List<AtlasNode> atlasFor(String level){
 List<(int,int)> atlasEdges(String level){
  final n=atlasFor(level).length;
  if(level!='A1')return [for(int i=1;i<n;i++)(i-1,i)];
- return [for(int i=1;i<5;i++)(i-1,i),for(int i=6;i<10;i++)(i-1,i),(4,5),(3,5),(4,6),(2,7),(1,8),(5,8),(6,9)];
+ return [for(int i=1;i<5;i++)(i-1,i),for(int i=6;i<10;i++)(i-1,i),(4,5),(3,5),(4,6),(2,7),(1,8),(5,8),(6,9),for(int i=10;i<n;i++)(i-1,i),(0,10),(10,13)];
 }
 Color atlasColor(AtlasState state)=>switch(state){
  AtlasState.newUnit=>const Color(0xff49516a),
@@ -68,7 +67,7 @@ class _LanguageAtlasState extends State<LanguageAtlas>{
    over('ATLAS / DEUTSCH / ${widget.level}'),gap(7),title('شبكة ما تعلّمته',size:29),gap(6),small('اضغط على مفهوم لاكتشاف درسه والروابط مع مفاهيم أخرى. تُلوّن الخريطة حسب نتائجك الفعلية.'),gap(14),
    Wrap(spacing:10,runSpacing:8,children:[for(final state in AtlasState.values)Row(mainAxisSize:MainAxisSize.min,children:[Container(width:9,height:9,color:atlasColor(state)),const SizedBox(width:5),small(atlasStatus(state))])]),gap(12),
    Container(decoration:BoxDecoration(color:const Color(0xfff3efe5),border:Border.all(color:const Color(0xffc8c7c4))),child:LayoutBuilder(builder:(context,box){
-    final width=box.maxWidth,height=widget.level=='A1'?540.0:280.0;
+    final width=box.maxWidth,height=widget.level=='A1'?nodes.length*58.0:280.0;
     final nodeWidth=(width*.35).clamp(90.0,125.0).toDouble();
     return SizedBox(height:height,child:Stack(children:[
      Positioned.fill(child:CustomPaint(painter:AtlasArt(nodes:nodes,edges:edges,states:states,selected:selected))),

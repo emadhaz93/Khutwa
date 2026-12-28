@@ -255,7 +255,7 @@ class _StudyDeskState extends State<StudyDesk> {
     IconButton(key:const ValueKey('desk-settings'),tooltip:'إعدادات القراءة',onPressed:()=>readerSettings(context,store),icon:const Icon(Icons.tune_rounded)),
    ]),
    gap(10),over('رحلتك في الألمانية'),gap(4),
-   Row(children:[Expanded(child:title('خطوتك التالية',size:24)),TextButton(onPressed:()=>directory(context,3),child:Text('$completed / ${units.length}'))]),
+   Row(children:[Expanded(child:title('خطوتك التالية',size:24)),TextButton(onPressed:()=>directory(context,3),child:Text('$completed / ${units.length}',textDirection:TextDirection.ltr))]),
    Container(padding:const EdgeInsets.all(16),decoration:BoxDecoration(color:ink,borderRadius:BorderRadius.circular(19)),
     child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
      Row(children:[Expanded(child:Text(unit.name,style:const TextStyle(color:Colors.white,fontSize:22,fontWeight:FontWeight.bold))),
