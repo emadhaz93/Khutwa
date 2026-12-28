@@ -382,6 +382,10 @@ void main(){
 
   testWidgets('voice replay is opt-in, can record, replay and delete a local take', (tester)async{
     final audio=FakePracticeAudio();
+    tester.view.physicalSize=const Size(390,844);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(MaterialApp(home:VoiceReplayPage(model:'Guten Morgen!',translation:'صباح الخير',audio:audio)));
     await tester.pumpAndSettle();
     expect(audio.starts,0);
