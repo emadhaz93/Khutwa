@@ -135,6 +135,14 @@ def run():
     tap('استمع')
     locate('إيقاف مؤقت', attempts=2)
     capture('11-local-audio')
+    if PACKAGE == 'app.khutwa.lina.speech.studio':
+        shell('input', 'keyevent', 'BACK')
+        shell('input', 'keyevent', 'BACK')
+        tap('دروس مصورة', scroll=True)
+        tap('التحية والسؤال عن الحال', scroll=True)
+        tap('شغل الفيديو', scroll=True)
+        locate('إيقاف الفيديو مؤقتا', attempts=4)
+        capture('15-offline-video')
     assert shell('settings', 'get', 'global', 'airplane_mode_on') == '1'
     print('Offline install, restart, notebook and playback state verified.')
 
