@@ -227,6 +227,8 @@ void main(){
   expect(find.byType(StudyDesk),findsOneWidget);expect(find.byType(FocusSpace),findsNothing);
   for(final l in academyLevels){expect(find.byKey(ValueKey('desk-level-$l')),findsOneWidget);}
   await capture(t,key,'45-study-desk-compact');
+  expect(find.byKey(const ValueKey('desk-lesson')),findsOneWidget);
+  expect(find.byKey(const ValueKey('desk-practice')),findsOneWidget);
   await tapControl(t,'desk-lesson');expect(find.byType(AcademyBrief),findsOneWidget);
   await t.tap(find.byType(BackButton));await t.pumpAndSettle();
   await tapControl(t,'desk-level-A2');expect(p.studyLevel,'A2');
