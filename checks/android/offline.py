@@ -103,7 +103,19 @@ def verify_video():
 
 
 def launch():
-    shell('am', 'start', '-W', '-n', PACKAGE + '/.MainActivity')
+    # The release applicationId need not equal the Kotlin namespace.
+    # Resolve the exported launcher exactly as Android does.
+    result = shell('cmd', 'package', 'resolve-activity', '--brief',
+                   '-a', 'android.intent.action.MAIN',
+                   '-c', 'android.intent.category.LAUNCHER', PACKAGE)
+    matches = [line.strip() for line in result.splitlines()
+               if line.strip().startswith(PACKAGE + '/')]
+    assert len(matches) == 1, f'Cannot resolve launcher: {result}'
+    component = matches[0]
+    print('Resolved launcher:', component, flush=True)
+    started = shell('am', 'start', '-W', '-n', component)
+    print(started, flush=True)
+    assert 'Status: ok' in started, started
     time.sleep(2)
 
 
