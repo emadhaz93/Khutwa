@@ -87,7 +87,7 @@ void main(){
   t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
   final prefs=await SharedPreferences.getInstance(),p=Progress(prefs),key=GlobalKey();
   await p.selectLevel('B2');expect(Progress(prefs).studyLevel,'B2');
-  await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();await capture(t,key,'15-study-space');
+  await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();await tapControl(t,'desk-practice');await capture(t,key,'15-study-space');
   final button=find.byKey(const ValueKey('continue-study'));await t.ensureVisible(button);await t.pumpAndSettle();await t.tap(button);await t.pumpAndSettle();
   expect(t.widget<AcademyBrief>(find.byType(AcademyBrief)).unit.level,'B2');await t.tap(find.byType(BackButton));await t.pumpAndSettle();
   await openDirectory(t,2);expect(find.byType(LifeSpace),findsOneWidget);await capture(t,key,'16-life-space');
@@ -160,7 +160,7 @@ void main(){
   const channel=MethodChannel('flutter_tts');TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,(_)async=>1);addTearDown(()=>TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,null));
   t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
   final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey();
-  await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();await capture(t,key,'25-arrival-portal');
+  await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();await tapControl(t,'desk-practice');await capture(t,key,'25-arrival-portal');
   await openDirectory(t,2);final portal=find.byKey(const ValueKey('arrival-portal'));await t.ensureVisible(portal);await t.pumpAndSettle();await t.tap(portal);await t.pumpAndSettle();await capture(t,key,'29-arrival-map');final start=find.byKey(const ValueKey('arrival-start'));await t.scrollUntilVisible(start,100);await t.ensureVisible(start);await t.pumpAndSettle();await t.tap(start);await t.pumpAndSettle();await capture(t,key,'26-arrival-world');
   Future<void> tapVisible(Finder f)async{await t.ensureVisible(f);await t.pumpAndSettle();await t.tap(f);await t.pumpAndSettle();}
   for(int i=0;i<arrivalStages.length;i++){
@@ -220,10 +220,25 @@ void main(){
   final review=find.byKey(const ValueKey('atlas-review'));await t.scrollUntilVisible(review,100);await t.ensureVisible(review);await t.pumpAndSettle();expect(review,findsOneWidget);
   final open=find.byKey(const ValueKey('atlas-open-lesson'));await t.ensureVisible(open);await t.pumpAndSettle();await t.tap(open);await t.pumpAndSettle();expect(t.widget<AcademyBrief>(find.byType(AcademyBrief)).unit.id,n.unit.id);
  });
+ testWidgets('desk exposes real lesson, practice, review and six level choices on compact screens',(t)async{
+  t.view.physicalSize=const Size(320,630);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
+  final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey();
+  await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();
+  expect(find.byType(StudyDesk),findsOneWidget);expect(find.byType(FocusSpace),findsNothing);
+  for(final l in academyLevels){expect(find.byKey(ValueKey('desk-level-$l')),findsOneWidget);}
+  await capture(t,key,'45-study-desk-compact');
+  await tapControl(t,'desk-lesson');expect(find.byType(AcademyBrief),findsOneWidget);
+  await t.tap(find.byType(BackButton));await t.pumpAndSettle();
+  await tapControl(t,'desk-level-A2');expect(p.studyLevel,'A2');
+  await tapControl(t,'desk-practice');expect(find.text(season('A2').first.title),findsOneWidget);
+  await t.tap(find.byTooltip('العودة إلى مساحة الدراسة'));await t.pumpAndSettle();
+  expect(find.byType(StudyDesk),findsOneWidget);
+  expect(t.takeException(),isNull);
+ });
  testWidgets('reader opens on a real exercise and routes the index to voice and world',(t)async{
   t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
   final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey();
-  await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();
+  await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();await tapControl(t,'desk-practice');
   expect(find.byType(FocusSpace),findsOneWidget);expect(find.byKey(const ValueKey('answer-1')).hitTestable(),findsOneWidget);expect(find.byKey(const ValueKey('continue-study')),findsOneWidget);expect(find.byKey(const ValueKey('arrival-portal')),findsNothing);await capture(t,key,'34-new-identity-home');
   await openDirectory(t,4);expect(find.byType(CoachSpace),findsOneWidget);await capture(t,key,'35-new-identity-coach');
   await openDirectory(t,2);expect(find.byKey(const ValueKey('arrival-portal')),findsOneWidget);await capture(t,key,'36-new-identity-world');
@@ -236,7 +251,7 @@ void main(){
   t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
   final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey();
   await p.saveAcademy(academyUnits.first.id,4,5);
-  await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();
+  await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();await tapControl(t,'desk-practice');
   await openDirectory(t,1);await capture(t,key,'09-six-levels');
   for(final level in academyLevels){
    final chip=find.byKey(ValueKey('level-$level'));await t.ensureVisible(chip);await t.pumpAndSettle();expect(chip.hitTestable(),findsOneWidget);await t.tap(chip);await t.pumpAndSettle();
@@ -261,7 +276,7 @@ void main(){
   t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
   const channel=MethodChannel('flutter_tts');TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,(_)async=>1);addTearDown(()=>TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,null));
   final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey();
-  await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();
+  await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();await tapControl(t,'desk-practice');
   await openDirectory(t,1);await capture(t,key,'06-academy');
   final examButton=find.text('افتح الاختبار');await t.scrollUntilVisible(examButton,120);await t.ensureVisible(examButton);await t.pumpAndSettle();expect(examButton.hitTestable(),findsOneWidget);await t.tap(examButton);await t.pumpAndSettle();
   await t.tap(find.text('ابدأ الوقت'));await t.pumpAndSettle();await capture(t,key,'07-exam');
@@ -274,7 +289,7 @@ void main(){
   TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,(_)async=>1);
   addTearDown(()=>TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,null));
   final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey();
-  await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();await capture(t,key,'01-home');
+  await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();await tapControl(t,'desk-practice');await capture(t,key,'01-home');
   await openDirectory(t,2);final caseLink=find.byKey(ValueKey('world-case-${cases.first.id}'));await t.scrollUntilVisible(caseLink,130);await t.ensureVisible(caseLink);await t.pumpAndSettle();await t.tap(caseLink);await t.pumpAndSettle();await capture(t,key,'02-brief');
   await t.tap(find.text('ادخل الحوار'));await t.pumpAndSettle();await capture(t,key,'03-session');
   final c=cases.first;
@@ -309,7 +324,7 @@ void main(){
  testWidgets('read, correct, construct, restart, recall, then open a second scene',(t)async{
    t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
    final prefs=await SharedPreferences.getInstance(),p=Progress(prefs),key=GlobalKey();
-   await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();
+   await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();await tapControl(t,'desk-practice');
    await capture(t,key,'37-berlin');
    await tapControl(t,'answer-2');expect(find.text('جرّب مرة أخرى'),findsOneWidget);
    await tapControl(t,'answer-1');expect(find.text('فهمت الرسالة'),findsOneWidget);
@@ -322,7 +337,7 @@ void main(){
    await tapControl(t,'to-recall');expect(p.phaseOf(berlin.first),2);
    await t.pumpWidget(const SizedBox());await t.pumpAndSettle();
    final p2=Progress(prefs);
-   await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p2)));await t.pumpAndSettle();
+   await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p2)));await t.pumpAndSettle();await tapControl(t,'desk-practice');
    final field=find.byKey(const ValueKey('recall-input'));
    expect(field,findsOneWidget);
    await t.enterText(field,'vier');t.testTextInput.hide();await t.pumpAndSettle();
@@ -341,7 +356,7 @@ void main(){
    t.view.physicalSize=const Size(320,630);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
    final prefs=await SharedPreferences.getInstance(),p=Progress(prefs);
    await p.finishScene(berlin.first,true,day:p.currentDay-1);
-   await t.pumpWidget(AdultApp(store:p));await t.pumpAndSettle();
+   await t.pumpWidget(AdultApp(store:p));await t.pumpAndSettle();await tapControl(t,'desk-practice');
    expect(find.byKey(const ValueKey('recall-input')),findsOneWidget);
    await tapControl(t,'reader-options');await t.tap(find.text('تكبير النص'));await t.pumpAndSettle();
    await t.tap(find.text('القراءة بلا رسومات'));await t.pumpAndSettle();
@@ -357,7 +372,7 @@ void main(){
  testWidgets('every Berlin conversation can be completed without revealing the solution',(t)async{
    t.view.physicalSize=const Size(360,760);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
    final p=Progress(await SharedPreferences.getInstance());
-   await t.pumpWidget(AdultApp(store:p));await t.pumpAndSettle();
+   await t.pumpWidget(AdultApp(store:p));await t.pumpAndSettle();await tapControl(t,'desk-practice');
    for(final l in academyLevels){
      if(l!=p.studyLevel){await tapControl(t,'contents');await tapControl(t,'story-level-$l');}
      for(final s in season(l)){
@@ -413,7 +428,7 @@ void main(){
    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,(call)async{calls.add(call);return 1;});
    addTearDown(()=>TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,null));
    final p=Progress(await SharedPreferences.getInstance());await p.setReading('slow',true);
-   await t.pumpWidget(AdultApp(store:p));await t.pumpAndSettle();
+   await t.pumpWidget(AdultApp(store:p));await t.pumpAndSettle();await tapControl(t,'desk-practice');
    await tapControl(t,'hear');
    expect(calls.any((c)=>c.method=='setLanguage'&&c.arguments=='de-DE'),isTrue);
    expect(calls.any((c)=>c.method=='setSpeechRate'&&c.arguments==.32),isTrue);

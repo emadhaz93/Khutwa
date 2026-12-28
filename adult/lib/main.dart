@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'dart:async';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_tts/flutter_tts.dart';
@@ -25,7 +26,7 @@ part 'story_data.dart';
 part 'reading.dart';
 part 'stories.dart';
 
-void main() async {WidgetsFlutterBinding.ensureInitialized();runApp(AdultApp(store:Progress(await SharedPreferences.getInstance())));}
+void main() async {WidgetsFlutterBinding.ensureInitialized();SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(statusBarColor:Colors.transparent,statusBarIconBrightness:Brightness.dark,statusBarBrightness:Brightness.light,systemNavigationBarColor:bg,systemNavigationBarIconBrightness:Brightness.dark));runApp(AdultApp(store:Progress(await SharedPreferences.getInstance())));}
 class Progress extends ChangeNotifier{
  Progress(this.prefs){try{final data=jsonDecode(prefs.getString('adult.progress.v1')??'{}');if(data is Map){for(final c in cases){final n=data[c.id];if(n is int&&n>=0&&n<=c.steps.length)best[c.id]=n;}}}catch(_){}}
  final SharedPreferences prefs;final best=<String,int>{};

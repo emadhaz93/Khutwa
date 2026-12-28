@@ -17,16 +17,18 @@ class PrintMark extends CustomPainter{
 class Home extends StatelessWidget{
   const Home({super.key,required this.store});
   final Progress store;
-  @override Widget build(BuildContext context)=>FocusSpace(key:ValueKey(store.studyLevel),store:store);
+  @override Widget build(BuildContext context)=>StudyDesk(store:store);
 }
 class Masthead extends StatelessWidget{
-  const Masthead({super.key,required this.store,required this.menu,required this.settings});
+  const Masthead({super.key,required this.store,required this.menu,required this.settings,this.exit});
   final Progress store;
   final VoidCallback menu,settings;
+  final VoidCallback? exit;
   @override Widget build(BuildContext context)=>Padding(padding:const EdgeInsets.symmetric(horizontal:16,vertical:6),
     child:Row(children:[
-      const SizedBox(width:32,height:32,child:CustomPaint(painter:PrintMark())),const SizedBox(width:8),
-      const Flexible(child:Text('خطوة',style:TextStyle(fontSize:25,height:1.45,fontWeight:FontWeight.bold,color:accent))),
+      if(exit!=null)IconButton(onPressed:exit,tooltip:'العودة إلى مساحة الدراسة',icon:const Icon(Icons.arrow_back_rounded))
+      else ...[const SizedBox(width:28,height:28,child:CustomPaint(painter:PrintMark())),const SizedBox(width:8)],
+      const Flexible(child:Text('جلسة تطبيقية',style:TextStyle(fontSize:17,height:1.4,fontWeight:FontWeight.bold,color:ink))),
       const Spacer(),
       IconButton(key:const ValueKey('reader-options'),tooltip:'إعدادات القراءة',onPressed:settings,icon:const Icon(Icons.text_fields_rounded,size:25)),
       const SizedBox(width:8),const SizedBox(height:20,child:VerticalDivider(width:1)),const SizedBox(width:6),
@@ -46,14 +48,7 @@ class Contents extends StatelessWidget{
     return SafeArea(child:FractionallySizedBox(heightFactor:.92,child:SingleChildScrollView(
       padding:const EdgeInsets.fromLTRB(22,4,22,24),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
         Row(children:[Expanded(child:title('فهرس خطوة',size:24)),IconButton(onPressed:()=>Navigator.pop(context),tooltip:'إغلاق',icon:const Icon(Icons.close))]),
-        gap(10),Wrap(spacing:6,runSpacing:4,children:[for(final l in academyLevels)
-          ChoiceChip(label:Text(l),key:ValueKey('story-level-$l'),showCheckmark:false,selectedColor:accent,
-          labelStyle:TextStyle(fontFamily:'NotoSans',fontWeight:FontWeight.bold,color:level==l?bg:ink),
-          selected:level==l,onSelected:(_)async{
-            if(level==l)return;
-            final nav=Navigator.of(context);
-            try{await store.selectLevel(l);if(context.mounted)nav.pop();}catch(_){if(context.mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذّر حفظ المستوى')));}
-          })]),
+        gap(10),LevelStrip(store:store,prefix:'story-level-',closeOnChange:true),
         gap(18),
         if(due.isNotEmpty)...[
           over('أولوية اليوم'),gap(6),
@@ -174,4 +169,93 @@ class StudyEvidence extends StatelessWidget {
    else FilledButton(onPressed:()=>pushPage(context,AcademyBrief(unit:suggestedUnit(store,level),store:store)),child:const Text('تابع التعلّم')),
   ]);
  }
+}
+
+
+// The desk is a real entry point, separate from the distraction-free exercise route.
+class LevelStrip extends StatelessWidget {
+ const LevelStrip({super.key,required this.store,required this.prefix,this.closeOnChange=false});
+ final Progress store;
+ final String prefix;
+ final bool closeOnChange;
+ @override Widget build(BuildContext context)=>LayoutBuilder(builder:(context,box){
+  final columns=box.maxWidth>=480?6:3;
+  final width=(box.maxWidth-6*(columns-1))/columns;
+  return Directionality(textDirection:TextDirection.ltr,child:Wrap(spacing:6,runSpacing:6,children:[
+   for(final level in academyLevels)SizedBox(width:width,child:Semantics(selected:store.studyLevel==level,button:true,
+    child:Material(color:store.studyLevel==level?accent:surface,borderRadius:BorderRadius.circular(9),
+     child:InkWell(key:ValueKey('$prefix$level'),borderRadius:BorderRadius.circular(9),onTap:()async{
+       if(store.studyLevel==level)return;
+       final nav=Navigator.of(context);
+       try{await store.selectLevel(level);if(context.mounted&&closeOnChange)nav.pop();}
+       catch(_){if(context.mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذّر حفظ المستوى')));}
+     },child:Padding(padding:const EdgeInsets.symmetric(vertical:10,horizontal:2),
+      child:Text(level,textAlign:TextAlign.center,style:TextStyle(fontFamily:'NotoSans',fontWeight:FontWeight.bold,
+       color:store.studyLevel==level?Colors.white:ink,fontSize:14)))))))
+  ]));
+ });
+}
+class StudyDesk extends StatelessWidget {
+ const StudyDesk({super.key,required this.store});
+ final Progress store;
+ void practice(BuildContext context,{Scene? scene})=>Navigator.of(context).push(MaterialPageRoute<void>(
+  builder:(_)=>ListenableBuilder(listenable:store,builder:(context,_)=>FocusSpace(
+   key:ValueKey(store.studyLevel),store:store,initial:scene?.level==store.studyLevel?scene:null,
+   onExit:()=>Navigator.of(context).pop()))));
+ Future<void> directory(BuildContext context,int page)async{
+  final dest=switch(page){
+   5=>ReviewBook(store:store),6=>LanguageAtlas(store:store,level:store.studyLevel),7=>const SourcesPage(),
+   _=>DirectoryPage(page:page,store:store),
+  };
+  final result=await Navigator.of(context).push<Object>(MaterialPageRoute<Object>(builder:(_)=>dest));
+  if(context.mounted&&result is Scene&&result.level==store.studyLevel)practice(context,scene:result);
+ }
+ @override Widget build(BuildContext context){
+  final level=store.studyLevel, unit=suggestedUnit(store,store.studyLevel);
+  final units=originalCourseUnits.where((u)=>u.level==level).toList();
+  final completed=units.where((u)=>(store.academyBest(u.id)??-1)>=(u.tasks.length*.8).ceil()&&store.mistakes(u).isEmpty).length;
+  final due=store.dueToday(level);
+  final errors=reviewSources.where((u)=>u.level==level).fold<int>(0,(sum,u)=>sum+store.mistakes(u).length);
+  final scene=store.initialScene(level);
+  return Scaffold(body:SafeArea(child:ListView(key:const ValueKey('study-desk'),padding:const EdgeInsets.fromLTRB(20,12,20,24),children:[
+   Row(children:[
+    const SizedBox(width:30,height:30,child:CustomPaint(painter:PrintMark())),const SizedBox(width:8),
+    Expanded(child:Text('خطوة',style:const TextStyle(fontSize:24,fontWeight:FontWeight.bold,color:ink))),
+    IconButton(key:const ValueKey('desk-settings'),tooltip:'إعدادات القراءة',onPressed:()=>readerSettings(context,store),icon:const Icon(Icons.tune_rounded)),
+   ]),
+   gap(12),over('مساحة الدراسة'),gap(4),title('تعلّم الألمانية',size:29),gap(8),
+   LevelStrip(store:store,prefix:'desk-level-'),gap(20),
+   Container(padding:const EdgeInsets.all(17),decoration:BoxDecoration(color:ink,borderRadius:BorderRadius.circular(18)),
+    child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+     const Text('مسارك في المنهج',style:TextStyle(color:Colors.white,fontWeight:FontWeight.bold,fontSize:16)),
+     gap(8),
+     Text('$completed / ${units.length}',textDirection:TextDirection.ltr,textAlign:TextAlign.right,
+      style:const TextStyle(color:Colors.white,fontFamily:'NotoSans',fontSize:31,fontWeight:FontWeight.bold)),
+     gap(8),LinearProgressIndicator(value:units.isEmpty?0.0:completed/units.length,backgroundColor:Colors.white24,color:const Color(0xffc4efc7),borderRadius:BorderRadius.circular(4)),
+     gap(7),const Text('دروس حققت فيها معيار التدريب، وليس شهادة مستوى.',style:TextStyle(color:Colors.white70,fontSize:12)),
+    ])),
+   gap(20),Row(children:[Expanded(child:title('جلسة الدراسة',size:22)),TextButton(onPressed:()=>directory(context,1),child:const Text('كل الدروس'))]),
+   DeskStep(key:const ValueKey('desk-lesson'),number:'01',label:'تعلّم',detail:unit.name,caption:unit.exam?'اختبار الفصل':'شرح · أمثلة · تمرين',icon:Icons.menu_book_outlined,onTap:()=>pushPage(context,AcademyBrief(unit:unit,store:store))),
+   DeskStep(key:const ValueKey('desk-practice'),number:'02',label:'طبّق',detail:scene.title,caption:'فهم · تركيب · كتابة',icon:Icons.forum_outlined,onTap:()=>practice(context)),
+   DeskStep(key:const ValueKey('desk-review'),number:'03',label:'راجع',
+     detail:due.isNotEmpty?'مراجعة ${due.length} من المواقف':errors>0?'تصحيح $errors من الأخطاء':'لا توجد مراجعات مستحقة الآن',
+     caption:due.isNotEmpty?'استرجاع من الذاكرة':errors>0?'دفتر الأخطاء':'تصفّح سجل التعلّم',icon:Icons.history_rounded,
+     onTap:()=>due.isNotEmpty?practice(context,scene:due.first):directory(context,errors>0?5:3)),
+   gap(20),title('مختبر اللغة',size:20),gap(6),
+   for(final d in [(4,'المحادثة والنطق','تدريب صوتي',Icons.mic_none_rounded),(2,'مواقف الحياة','محاكاة تفاعلية',Icons.near_me_outlined),(1,'المنهج والاختبارات','دروس واختبارات تدريبية',Icons.fact_check_outlined),(3,'سجل التعلّم','نتائج ومراجعات',Icons.insights_outlined),(6,'خريطة المفاهيم','اربط ما تعلمته',Icons.hub_outlined),(7,'المراجع','مصادر التعلّم',Icons.auto_stories_outlined)])
+    ListTile(key:ValueKey('desk-tool-${d.$1}'),contentPadding:EdgeInsets.zero,leading:Icon(d.$4,color:accent),title:Text(d.$2),subtitle:small(d.$3),trailing:const Icon(Icons.chevron_left),onTap:()=>directory(context,d.$1)),
+  ])));
+ }
+}
+class DeskStep extends StatelessWidget{
+ const DeskStep({super.key,required this.number,required this.label,required this.detail,required this.caption,required this.icon,required this.onTap});
+ final String number,label,detail,caption;final IconData icon;final VoidCallback onTap;
+ @override Widget build(BuildContext context)=>Material(color:Colors.transparent,child:InkWell(onTap:onTap,borderRadius:BorderRadius.circular(10),child:Container(
+  padding:const EdgeInsets.symmetric(vertical:13),decoration:const BoxDecoration(border:Border(bottom:BorderSide(color:ruleColor))),child:Row(children:[
+   Container(width:43,height:49,decoration:BoxDecoration(color:tint,borderRadius:BorderRadius.circular(9)),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[
+    Icon(icon,size:20,color:accent),Text(number,style:const TextStyle(fontFamily:'NotoSans',fontSize:10,fontWeight:FontWeight.bold,color:accent)),
+   ])),const SizedBox(width:12),
+   Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[over(label),title(detail,size:17),small(caption)])),
+   const Icon(Icons.chevron_left,color:accent),
+  ]))));
 }

@@ -11,8 +11,10 @@ class SceneArt extends StatelessWidget {
 }
 
 class FocusSpace extends StatefulWidget{
-  const FocusSpace({super.key,required this.store});
+  const FocusSpace({super.key,required this.store,this.initial,this.onExit});
   final Progress store;
+  final Scene? initial;
+  final VoidCallback? onExit;
   @override State<FocusSpace> createState()=>_FocusSpaceState();
 }
 class _FocusSpaceState extends State<FocusSpace> with WidgetsBindingObserver{
@@ -38,8 +40,8 @@ class _FocusSpaceState extends State<FocusSpace> with WidgetsBindingObserver{
     final start=store.initialScene(store.studyLevel);
     final due=store.dueToday(store.studyLevel);
     final unfinished=store.phaseOf(start)>0;
-    scene=!unfinished&&due.isNotEmpty?due.first:start;
-    reviewing=!unfinished&&due.isNotEmpty;
+    scene=widget.initial??(!unfinished&&due.isNotEmpty?due.first:start);
+    reviewing=widget.initial!=null?due.contains(scene):!unfinished&&due.isNotEmpty;
     phase=reviewing?2:store.phaseOf(scene);
     helped=store.hadHelp(scene);
   }
@@ -157,19 +159,24 @@ class _FocusSpaceState extends State<FocusSpace> with WidgetsBindingObserver{
   @override Widget build(BuildContext context){
     final next=suggestedUnit(store,scene.level);
     return Scaffold(body:SafeArea(child:Column(children:[
-      Masthead(store:store,menu:saving?(){}:contents,settings:(){stop();setState((){});readerSettings(context,store);}),
+      Masthead(store:store,exit:widget.onExit,menu:saving?(){}:contents,settings:(){stop();setState((){});readerSettings(context,store);}),
       Expanded(child:LayoutBuilder(builder:(context,box){
         final inset=box.maxWidth<360?17.0:24.0;
         return SingleChildScrollView(controller:scroller,child:ConstrainedBox(constraints:BoxConstraints(minHeight:box.maxHeight),
           child:Column(mainAxisAlignment:MainAxisAlignment.spaceBetween,crossAxisAlignment:CrossAxisAlignment.stretch,children:[
             Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-              if(!store.simple&&(phase==0||phase==3))SceneArt(scene.panel)else const Divider(),
+              const Divider(),
               Padding(padding:EdgeInsets.fromLTRB(inset,17,inset,12),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
                 Row(children:[
                   Expanded(child:Text(reviewing?'مراجعة من الذاكرة':'رسائل من برلين',style:const TextStyle(fontWeight:FontWeight.bold,fontSize:15,color:accent))),
                   Text('${scene.level}    /    0${scene.panel+1}  —  03',textDirection:TextDirection.ltr,style:const TextStyle(fontSize:13,fontFamily:'NotoSans',fontWeight:FontWeight.bold,letterSpacing:1,color:accent)),
                 ]),gap(8),
-                title(scene.title,size:27),gap(16),
+                Row(crossAxisAlignment:CrossAxisAlignment.center,children:[
+                  Expanded(child:title(scene.title,size:22)),
+                  if(!store.simple&&phase==0)...[const SizedBox(width:10),SizedBox(width:88,child:ClipRRect(borderRadius:BorderRadius.circular(8),child:SceneArt(scene.panel)))],
+                ]),gap(12),
+                Row(children:[for(int i=0;i<3;i++)Expanded(child:Container(height:4,margin:const EdgeInsets.symmetric(horizontal:2),decoration:BoxDecoration(color:i<=phase?accent:ruleColor,borderRadius:BorderRadius.circular(3))))]),
+                gap(15),
                 if(phase==0)listenPage()else if(phase==1)assemblePage()else if(phase==2)transferPage()else outcome(),
                 if(issue!=null)...[gap(),Text(issue!,style:const TextStyle(color:rust))],
               ])),
@@ -197,13 +204,9 @@ class _FocusSpaceState extends State<FocusSpace> with WidgetsBindingObserver{
       ]))));
   }
   Widget sound(String words)=>Semantics(button:true,label:playing?'إيقاف الصوت':'استمع إلى الجملة الألمانية',
-    child:InkWell(key:const ValueKey('hear'),onTap:()=>hear(words),borderRadius:BorderRadius.circular(10),
-      child:Padding(padding:const EdgeInsets.symmetric(vertical:5),child:Directionality(textDirection:TextDirection.ltr,
-        child:Row(children:[
-          CircleAvatar(radius:25,backgroundColor:accent,child:Icon(playing?Icons.stop_rounded:Icons.play_arrow_rounded,color:Colors.white,size:33)),
-          const SizedBox(width:14),Expanded(child:SizedBox(height:38,child:CustomPaint(painter:SpeechInk(words,playing)))),
-          const SizedBox(width:12),Text(playing?'إيقاف':'استمع',textDirection:TextDirection.rtl,style:const TextStyle(fontSize:15,color:accent,fontWeight:FontWeight.bold)),
-        ])))));
+    child:OutlinedButton.icon(key:const ValueKey('hear'),onPressed:()=>hear(words),
+      icon:Icon(playing?Icons.stop_rounded:Icons.volume_up_outlined),
+      label:Text(playing?'إيقاف الصوت':'استمع إلى الجملة · ${store.slow?'ببطء':'سرعة عادية'}')));
   Widget quote(String before,String key,String after){
     final length=before.length+key.length+after.length;
     return Text.rich(TextSpan(children:[
@@ -211,7 +214,7 @@ class _FocusSpaceState extends State<FocusSpace> with WidgetsBindingObserver{
       TextSpan(text:key,style:const TextStyle(color:accent,decoration:TextDecoration.underline,decorationColor:marker,decorationThickness:1.5)),
       TextSpan(text:after),
     ]),textDirection:TextDirection.ltr,textAlign:TextAlign.left,
-      style:TextStyle(fontFamily:'NotoSerif',fontWeight:FontWeight.bold,color:ink,fontSize:length<33?33:length<60?26:23,height:1.35,letterSpacing:-.5));
+      style:TextStyle(fontFamily:'NotoSans',fontWeight:FontWeight.w600,color:ink,fontSize:length<33?26:length<60?23:20,height:1.5,letterSpacing:0));
   }
   Widget listenPage(){
     final s=scene;
@@ -222,7 +225,7 @@ class _FocusSpaceState extends State<FocusSpace> with WidgetsBindingObserver{
       final color=picked?(correct?positive:rust):ink;
       return Semantics(button:true,selected:picked,child:Material(color:picked?(correct?const Color(0xffdaf2e8):const Color(0xffffe6dc)):Colors.transparent,
         child:InkWell(key:ValueKey('answer-$i'),onTap:correct?null:()=>answer(i),child:Container(alignment:short?Alignment.center:AlignmentDirectional.centerStart,
-          constraints:BoxConstraints(minHeight:short?67:55),padding:const EdgeInsets.symmetric(vertical:10,horizontal:8),
+          constraints:BoxConstraints(minHeight:short?53:51),padding:const EdgeInsets.symmetric(vertical:10,horizontal:8),
           child:Text(s.answers[i],textDirection:hasArabic(s.answers[i])?TextDirection.rtl:TextDirection.ltr,
             style:TextStyle(fontFamily:hasArabic(s.answers[i])?'NotoSansArabic':'NotoSans',fontSize:short?21:17,color:color,fontWeight:FontWeight.w700))))));
     }
@@ -230,7 +233,7 @@ class _FocusSpaceState extends State<FocusSpace> with WidgetsBindingObserver{
       Semantics(button:true,hint:'اضغط لإظهار الترجمة',child:InkWell(key:const ValueKey('show-meaning'),onTap:toggleHint,
         child:Padding(padding:const EdgeInsets.only(bottom:7),child:quote(s.before,s.focus,s.after)))),
       if(hint)...[gap(7),Text(s.meaning),gap(7)],
-      gap(9),sound(s.sentence),gap(21),title(s.prompt,size:18),gap(14),
+      gap(8),sound(s.sentence),gap(14),title(s.prompt,size:17),gap(10),
       DecoratedBox(decoration:const BoxDecoration(border:Border.symmetric(horizontal:BorderSide(color:ink,width:1.3))),
         child:short?Directionality(textDirection:TextDirection.ltr,child:Row(children:[
           for(int i=0;i<3;i++)...[if(i>0)const SizedBox(height:34,child:VerticalDivider(width:1,color:ruleColor)),Expanded(child:choice(order[i]))],

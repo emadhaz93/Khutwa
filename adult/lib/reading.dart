@@ -1,8 +1,8 @@
 part of 'main.dart';
 
-const bg=Color(0xfffff9ef), surface=Color(0xfff1ede4), accent=Color(0xff173eba),
-  subdued=Color(0xff515973), ink=Color(0xff101f48), rust=Color(0xffac321d),
-  marker=Color(0xfff45029), ruleColor=Color(0xffc8c7c4), tint=Color(0xffe3ebff),
+const bg=Color(0xfff8faf7), surface=Color(0xffedf1eb), accent=Color(0xff126357),
+  subdued=Color(0xff4d615c), ink=Color(0xff152f31), rust=Color(0xffa52e24),
+  marker=Color(0xffb8502a), ruleColor=Color(0xffc5d0c9), tint=Color(0xffdcece4),
   positive=Color(0xff00624e);
 
 // Measured from the date of an actual recall. Opening a page never earns credit.
@@ -69,6 +69,7 @@ ThemeData readingTheme()=>ThemeData(
   iconTheme:const IconThemeData(color:ink),
   dividerTheme:const DividerThemeData(color:ruleColor,thickness:1,space:1),
   appBarTheme:const AppBarTheme(backgroundColor:bg,foregroundColor:ink,elevation:0,scrolledUnderElevation:0,
+    systemOverlayStyle:SystemUiOverlayStyle.dark,
     titleTextStyle:TextStyle(fontFamily:'NotoSansArabic',fontFamilyFallback:['NotoSans'],fontSize:18,fontWeight:FontWeight.bold,color:ink)),
   progressIndicatorTheme:const ProgressIndicatorThemeData(color:accent,linearTrackColor:ruleColor,linearMinHeight:3),
   filledButtonTheme:FilledButtonThemeData(style:FilledButton.styleFrom(backgroundColor:accent,foregroundColor:Colors.white,
