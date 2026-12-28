@@ -221,7 +221,6 @@ class _StudyDeskState extends State<StudyDesk> {
   final completed=units.where((u)=>(store.academyBest(u.id)??-1)>=(u.tasks.length*.8).ceil()&&store.mistakes(u).isEmpty).length;
   final due=store.dueToday(level);
   final errors=reviewSources.where((u)=>u.level==level).fold<int>(0,(sum,u)=>sum+store.mistakes(u).length);
-  final scene=store.initialScene(level);
   return Scaffold(bottomNavigationBar:NavigationBar(height:66,selectedIndex:tab,backgroundColor:bg,indicatorColor:tint,
     onDestinationSelected:(i)=>setState(()=>tab=i),destinations:const [
       NavigationDestination(key:ValueKey('main-tab-0'),icon:Icon(Icons.home_outlined),selectedIcon:Icon(Icons.home_rounded),label:'الرئيسية'),
