@@ -166,7 +166,7 @@ def run():
     tap('استمع')
     locate('إيقاف مؤقت', attempts=2)
     capture('11-local-audio')
-    if PACKAGE == 'app.khutwa.lina.speech.studio':
+    if PACKAGE in {'app.khutwa.lina.speech.studio', 'app.khutwa.validation.lina'}:
         shell('input', 'keyevent', 'BACK')
         shell('input', 'keyevent', 'BACK')
         tap('دروس مصورة', scroll=True)
