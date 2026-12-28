@@ -110,6 +110,9 @@ class _SpeakingPageState extends State<SpeakingPage>{
         Center(child:TextButton.icon(
           onPressed:busy?null:switchMode,icon:Icon(writing?Icons.mic_none:Icons.keyboard_outlined),
           label:Text(writing?'استخدم الميكروفون':'تدرّب بالكتابة'))),
+        if(!writing)Center(child:TextButton.icon(
+          onPressed:busy||listening?null:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>VoiceReplayPage(model:phrase[0],translation:phrase[1]))),
+          icon:const Icon(Icons.hearing),label:const Text('سجّل صوتك واستمع إليه'))),
         if(heard.isNotEmpty)...[const SizedBox(height:12),panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[caption(writing?'كتبت':'النص الذي التقطه الجهاز'),german(heard),if(finalResult)Text(exact?'طابقت الجملة المطلوبة.':articleTip?'نقول einen Kaffee لأن Kaffee اسم مذكّر في حالة النصب.':'قارن إجابتك بالمثال وحاول مجددًا.')]),color:exact?mint:Colors.white)],
         if(difference!=null && (difference.expected.isNotEmpty||difference.extra.isNotEmpty))...[
           const SizedBox(height:12),
