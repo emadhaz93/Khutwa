@@ -125,7 +125,8 @@ class _ShellState extends State<Shell>{
     final done = band.where((v) => l.completed.containsKey(v.id)).length;
     final goalMet = l.today >= l.goal;
     final draft = l.draft(u);
-    final due = l.due().length + l.wordsDue().length;
+    final linaDue=linaDueModules(l).length;
+    final due = l.due().length + l.wordsDue().length+linaDue;
     return [
       Row(children:[
         const GlassMark(),
@@ -158,7 +159,7 @@ class _ShellState extends State<Shell>{
         const SizedBox(height: 16),
         ListTile(tileColor: mint, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           leading: const Icon(Icons.refresh, color: teal), title: const Text('مراجعة اليوم'),
-          subtitle: Text('${l.due().length} تمارين · ${l.wordsDue().length} بطاقات'),
+          subtitle: Text('${l.due().length} تمارين · ${l.wordsDue().length} بطاقات${linaDue>0?' · $linaDue وحدات لينا':''}'),
           trailing: const Icon(Icons.chevron_left), onTap: () => selectTab(1)),
       ],
       const SizedBox(height: 14),
@@ -199,7 +200,7 @@ class _ShellState extends State<Shell>{
       if (searching) TextField(controller: search, onChanged: (_) => setState(() {}),
         decoration: const InputDecoration(hintText: 'ابحث عن درس أو مفردة', border: OutlineInputBorder())),
       if (visible.isEmpty) const Padding(padding: EdgeInsets.all(24), child: Text('لم نجد درسًا مطابقًا. جرّب كلمة أخرى.')),
-      if(band=='A1'&&query.isEmpty) Padding(padding:const EdgeInsets.only(bottom:12),child:panel(ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.auto_stories_outlined,color:teal),title:const Text('منهج لينا الخاص'),subtitle:const Text('درس أصلي إضافي · خطوات لينا الخمس'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(LinaMethodHub(l:l))))),
+      if(query.isEmpty) Padding(padding:const EdgeInsets.only(bottom:12),child:panel(ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.auto_stories_outlined,color:teal),title:const Text('منهج لينا الخاص'),subtitle:const Text('مهمة إضافية · خطوات لينا الخمس'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(LinaMethodHub(l:l,initialLevel:band))))),
       LessonRoad(units: visible, learning: l, onOpen: open),
     ];
   }
@@ -280,7 +281,7 @@ class _ShellState extends State<Shell>{
     ReviewHome(learning:l, questions:review, words:openWords,
       notebook:()=>openExtra(ErrorNotebook(l:l)),
       learn:()=>l.draft(l.next)==null?open(l.next):resume(l.next),
-      guide:()=>openExtra(LifeGuide(l:l))),
+      guide:()=>openExtra(LifeGuide(l:l)),linaReview:()=>openExtra(LinaMethodHub(l:l,reviewOnly:true))),
   ];
   List<Widget> profile(){
     final all=l.forLevel(l.level),done=all.where((u)=>l.completed.containsKey(u.id)).length,points=l.completed.values.fold<int>(0,(n,v)=>n+v*10)+l.conversations.values.fold<int>(0,(n,v)=>n+v*5);
