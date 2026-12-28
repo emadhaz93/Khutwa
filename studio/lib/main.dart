@@ -74,6 +74,8 @@ class Shell extends StatefulWidget{
 }
 class _ShellState extends State<Shell>{
   int tab=0;bool welcomed=false;
+  bool showPath=false,showConversations=false;
+  void selectTab(int value)=>setState((){tab=value;showPath=false;showConversations=false;});
   String? browseLevel;
   final search = TextEditingController();
   bool searching = false;
@@ -99,12 +101,11 @@ class _ShellState extends State<Shell>{
   @override Widget build(BuildContext context){
     if(!l.started){if(!welcomed)return WelcomePage(onStart:()=>setState(()=>welcomed=true));return SetupPage(l:l,onDone:()=>setState((){}),onBack:()=>setState(()=>welcomed=false));}
     return Scaffold(
-      body:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:ListView(key:ValueKey(tab),padding:const EdgeInsets.fromLTRB(18,16,18,22),children: switch(tab){0=>home(),1=>path(),2=>reviews(),3=>conversations(),_=>profile()})))),
-      bottomNavigationBar:NavigationBar(selectedIndex:tab,onDestinationSelected:(v)=>setState(()=>tab=v),destinations:const [
+      body:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:ListView(key:ValueKey('$tab-$showPath-$showConversations'),padding:const EdgeInsets.fromLTRB(18,16,18,22),children: switch(tab){0=>showPath?path():home(),1=>reviews(),2=>showConversations?conversations():practiceHome(),_=>profile()})))),
+      bottomNavigationBar:NavigationBar(selectedIndex:tab,onDestinationSelected:selectTab,destinations:const [
         NavigationDestination(icon:Icon(Icons.home_outlined),selectedIcon:Icon(Icons.home_rounded),label:'الرئيسية'),
-        NavigationDestination(icon:Icon(Icons.route_outlined),selectedIcon:Icon(Icons.route_rounded),label:'المسار'),
         NavigationDestination(icon:Icon(Icons.refresh_rounded),label:'المراجعة'),
-        NavigationDestination(icon:Icon(Icons.forum_outlined),selectedIcon:Icon(Icons.forum_rounded),label:'المحادثة'),
+        NavigationDestination(icon:Icon(Icons.forum_outlined),selectedIcon:Icon(Icons.forum_rounded),label:'تدرّب'),
         NavigationDestination(icon:Icon(Icons.person_outline_rounded),selectedIcon:Icon(Icons.person_rounded),label:'ملفي')]));
   }
   Widget title(String h,String sub)=>Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(h,style:Theme.of(context).textTheme.headlineMedium),caption(sub)])),badge(l.level)]);
@@ -121,15 +122,13 @@ class _ShellState extends State<Shell>{
     final goalMet = l.today >= l.goal;
     final draft = l.draft(u);
     final due = l.due().length + l.wordsDue().length;
-    final pending = l.activeChallenge(l.challengeKey());
     return [
       Row(children: [
         brandLogo(size: 42), const SizedBox(width: 10),
         Expanded(child: Text(l.name.isEmpty ? 'أهلًا بك' : 'أهلًا ${l.name}',
           maxLines: 1, overflow: TextOverflow.ellipsis,
           style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: ink))),
-        TextButton.icon(onPressed: () => library(), icon: const Icon(Icons.local_library_outlined),
-          label: const Text('المكتبة')),
+        badge(l.level),
       ]),
       const SizedBox(height: 8),
       Row(children: [
@@ -163,44 +162,21 @@ class _ShellState extends State<Shell>{
                 () => draft != null ? resume(u) : open(u), icon: Icons.arrow_forward_rounded),
             ])),
         ])),
-      const SizedBox(height: 14),
-      Row(children: [
-        Expanded(child: heading('تدرّب مع لينا')),
-        TextButton(onPressed: () => setState(() => tab = 1), child: const Text('كل الدروس')),
-      ]),
-      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Expanded(child: shortcut(Icons.forum_rounded, 'محادثة', mint, teal,
-          () => openScenario(scenarioFor(u) ?? scenarios.first))),
-        const SizedBox(width: 8),
-        Expanded(child: shortcut(Icons.bolt_rounded, pending==null?'تحدي اليوم':'تابع التحدّي', const Color(0xffffedcd), const Color(0xff9b610c),
-          () => openExtra(DailyHub(l: l)), done: l.challenges.containsKey(l.challengeKey()))),
-        const SizedBox(width: 8),
-        Expanded(child: shortcut(Icons.map_rounded, 'دليل الحياة', const Color(0xffe1eaf8), const Color(0xff375e93),
-          () => openExtra(LifeGuide(l: l)))),
-      ]),
       if (due > 0) ...[
         const SizedBox(height: 16),
         ListTile(tileColor: mint, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           leading: const Icon(Icons.refresh, color: teal), title: const Text('مراجعة اليوم'),
           subtitle: Text('${l.due().length} تمارين · ${l.wordsDue().length} بطاقات'),
-          trailing: const Icon(Icons.chevron_left), onTap: () => setState(() => tab = 2)),
+          trailing: const Icon(Icons.chevron_left), onTap: () => selectTab(1)),
       ],
       const SizedBox(height: 14),
-      InkWell(onTap: () => setState(() => tab = 1), borderRadius: BorderRadius.circular(20),
+      InkWell(onTap: () => setState(() {showPath=true;browseLevel=l.level;search.clear();searching=false;}), borderRadius: BorderRadius.circular(20),
         child: panel(Column(children: [
-          Row(children: [Expanded(child: heading('تقدّمك في ${l.level}')), caption('$done من ${band.length}')]),
+          Row(children: [Expanded(child: heading('المسار')), caption('$done من ${band.length}'),const SizedBox(width:6),const Icon(Icons.chevron_left,color:teal)]),
           const SizedBox(height: 10), progress(done / band.length),
         ]))),
     ];
   }
-
-  Widget shortcut(IconData icon,String label,Color bg,Color color,VoidCallback tap,{bool done=false}) =>
-    Semantics(button:true, child:InkWell(onTap:tap, borderRadius:BorderRadius.circular(17), child:Column(children:[
-      Container(height:55,width:double.infinity,decoration:BoxDecoration(color:bg,borderRadius:BorderRadius.circular(17)),
-        child:Stack(alignment:Alignment.center,children:[Icon(icon,color:color,size:27),
-          if(done)const Positioned(top:6,right:6,child:Icon(Icons.check_circle,color:teal,size:15))])),
-      const SizedBox(height:6),Text(label,textAlign:TextAlign.center,style:const TextStyle(color:ink,fontSize:12,fontWeight:FontWeight.w700))
-    ])));
 
   List<Widget> path() {
     final band = browseLevel ?? l.level;
@@ -211,6 +187,7 @@ class _ShellState extends State<Shell>{
         .join(' ').toLowerCase().contains(query)).toList();
     return [
       Row(children: [
+        IconButton(tooltip:'رجوع إلى الرئيسية',onPressed:()=>setState(()=>showPath=false),icon:const Icon(Icons.arrow_back)),
         Expanded(child: heading('مسارك التعليمي')),
         LevelMenu(value: band, onPick: (v) => setState(() {browseLevel = v; search.clear();})),
       ]),
@@ -223,8 +200,6 @@ class _ShellState extends State<Shell>{
       const SizedBox(height: 6),
       Row(children: [
         Expanded(child: caption('$done من أصل ${all.length} درسًا')),
-        TextButton.icon(onPressed: () => library(band), icon: const Icon(Icons.auto_stories_outlined, size: 19),
-          label: const Text('القراءة')),
         IconButton(tooltip: searching ? 'أغلق البحث' : 'ابحث في الدروس',
           onPressed: () => setState(() {searching = !searching; search.clear();}),
           icon: Icon(searching ? Icons.close : Icons.search)),
@@ -232,6 +207,7 @@ class _ShellState extends State<Shell>{
       if (searching) TextField(controller: search, onChanged: (_) => setState(() {}),
         decoration: const InputDecoration(hintText: 'ابحث عن درس أو مفردة', border: OutlineInputBorder())),
       if (visible.isEmpty) const Padding(padding: EdgeInsets.all(24), child: Text('لم نجد درسًا مطابقًا. جرّب كلمة أخرى.')),
+      if(band=='A1'&&query.isEmpty) Padding(padding:const EdgeInsets.only(bottom:12),child:panel(ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.auto_stories_outlined,color:teal),title:const Text('منهج لينا الخاص'),subtitle:const Text('درس أصلي إضافي · خطوات لينا الخمس'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(LinaMethodHub(l:l))))),
       LessonRoad(units: visible, learning: l, onOpen: open),
     ];
   }
@@ -249,15 +225,8 @@ class _ShellState extends State<Shell>{
     final current = scenarios.where((s)=>l.dialogueDrafts.containsKey(s.id));
     final available = scenarios.where((s)=>!l.dialogueDrafts.containsKey(s.id));
     return [
-      title('تحدّث بالألمانية','استمع للسؤال، اختر ردّك ثم جرّب قوله بصوتك.'),
-      const SizedBox(height:18),
-      IntrinsicHeight(child:Row(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-        talkTool(Icons.headphones_rounded,'استمع لحوار','تسجيلات مع ترجمة',
-          mint,teal,()=>openExtra(const ListeningLibrary())),
-        const SizedBox(width:10),
-        talkTool(Icons.mic_rounded,'مختبر النطق','أصوات ألمانية وتسجيل ذاتي',
-          const Color(0xffe2edfb),const Color(0xff294f82),()=>openExtra(LinaMethodHub(l:l,soundsOnly:true))),
-      ])),
+      Row(children:[IconButton(tooltip:'رجوع إلى التدريب',onPressed:()=>setState(()=>showConversations=false),icon:const Icon(Icons.arrow_back)),Expanded(child:heading('المحادثات'))]),
+      caption('اختر موقفًا مناسبًا لمستواك. يُحفظ كل ردّ.'),
       if(current.isNotEmpty)...[
         const SizedBox(height:20),heading('أكمل محادثتك'),const SizedBox(height:10),
         for(final s in current) sceneTile(s),
@@ -270,17 +239,28 @@ class _ShellState extends State<Shell>{
     ];
   }
 
-  Widget talkTool(IconData icon,String name,String hint,Color background,Color foreground,VoidCallback tap) =>
-    Expanded(child:Material(color:background,borderRadius:BorderRadius.circular(19),
-      child:InkWell(onTap:tap,borderRadius:BorderRadius.circular(19),
-        child:Padding(padding:const EdgeInsets.symmetric(horizontal:10,vertical:14),
-          child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[
-            Icon(icon,size:29,color:foreground),
-            const SizedBox(height:8),
-            Text(name,textAlign:TextAlign.center,style:TextStyle(fontWeight:FontWeight.w800,fontSize:16,color:foreground)),
-            const SizedBox(height:2),Text(hint,textAlign:TextAlign.center,
-              style:const TextStyle(fontSize:12,color:ink)),
-          ])))));
+  List<Widget> practiceHome(){
+    final pending=l.activeChallenge(l.challengeKey());
+    return [
+      title('تدرّب مع لينا','اختر المهارة التي تحتاجها اليوم.'),
+      const SizedBox(height:16),
+      panel(Column(children:[
+        practiceTile(Icons.forum_outlined,'المحادثات','مواقف واقعية',()=>setState(()=>showConversations=true)),
+        const Divider(height:1),
+        practiceTile(Icons.mic_none,'مختبر النطق','اسمع وسجّل وقارن',()=>openExtra(LinaMethodHub(l:l,soundsOnly:true))),
+        const Divider(height:1),
+        practiceTile(Icons.bolt_outlined,pending==null?'تحدي اليوم':'تابع التحدّي','تدريب قصير',()=>openExtra(DailyHub(l:l))),
+        const Divider(height:1),
+        practiceTile(Icons.local_library_outlined,'المكتبة','استماع وفيديو وقواعد وقراءة',()=>library()),
+        const Divider(height:1),
+        practiceTile(Icons.map_outlined,'دليل الحياة','عبارات تحتاجها في ألمانيا',()=>openExtra(LifeGuide(l:l))),
+      ])),
+    ];
+  }
+  Widget practiceTile(IconData icon,String label,String sub,VoidCallback tap)=>ListTile(
+    contentPadding:EdgeInsets.zero,leading:Icon(icon,color:teal),
+    title:Text(label,style:const TextStyle(fontWeight:FontWeight.w700)),subtitle:Text(sub),
+    trailing:const Icon(Icons.chevron_left),onTap:tap);
 
   Widget sceneTile(Scenario scene) {
     final resume=l.dialogueDrafts.containsKey(scene.id);
