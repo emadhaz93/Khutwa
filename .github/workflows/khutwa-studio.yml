@@ -1,7 +1,7 @@
 name: Khutwa Flutter Studio
 on:
   push:
-    branches: [flutter-studio, 'codex/khutwa-lina']
+    branches: [flutter-studio, 'codex/khutwa-lina', 'codex/lina-advanced-dialogues', 'codex/lina-active-recall', 'codex/lina-speech-feedback']
     paths: ['studio/**', 'next/engine*', 'next/import_academy.py', 'upgrade*/*.json', 'khutwa64-*.bin', '.github/workflows/khutwa-studio.yml']
   workflow_dispatch:
 permissions:
@@ -32,11 +32,13 @@ jobs:
       - name: Prepare licensed offline Arabic typeface
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y fonts-noto-core python3-pil
+          sudo apt-get install -y fonts-noto-core python3-pil ffmpeg
           mkdir -p studio/assets/fonts
           for family in NotoSansArabic NotoSans; do for weight in Regular Bold; do font=$(find /usr/share/fonts -name "$family-$weight.ttf" -print -quit); test -n "$font"; cp "$font" studio/assets/fonts/; done; done
           icon=$(find "$FLUTTER_ROOT/bin/cache/artifacts" -name MaterialIcons-Regular.otf -print -quit); test -n "$icon"; cp "$icon" studio/assets/fonts/
           cp /usr/share/doc/fonts-noto-core/copyright studio/assets/font-license.txt
+      - name: Render and verify offline illustrated video lessons
+        run: python3 studio/render_videos.py
       - name: Generate separate native Android host
         run: |
           # Hosted runners have different preview signing keys. Let a learner
@@ -46,6 +48,15 @@ jobs:
           if [ "$GITHUB_REF_NAME" = "codex/khutwa-lina" ]; then
             org=app.khutwa.lina.v07
             export KHUTWA_LABEL="خطوة لينا 0.7"
+          elif [ "$GITHUB_REF_NAME" = "codex/lina-advanced-dialogues" ]; then
+            org=app.khutwa.lina.advanced
+            export KHUTWA_LABEL="خطوة لينا - محادثات"
+          elif [ "$GITHUB_REF_NAME" = "codex/lina-active-recall" ]; then
+            org=app.khutwa.lina.recall
+            export KHUTWA_LABEL="خطوة لينا - مراجعة"
+          elif [ "$GITHUB_REF_NAME" = "codex/lina-speech-feedback" ]; then
+            org=app.khutwa.lina.speech
+            export KHUTWA_LABEL="خطوة لينا"
           fi
           echo "STUDIO_PACKAGE=$org.studio" >> "$GITHUB_ENV"
           flutter create --no-pub --platforms android --org "$org" --project-name studio build/studio
@@ -62,6 +73,18 @@ jobs:
           s=s.replace('<application','<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.INTERNET" />\n    <application',1)
           s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.speech.RecognitionService" /></intent>',1)
           p.write_text(s)
+          # The record plugin requires API 23; the pinned Flutter template
+          # defaults to API 21 and NDK 26, whereas current plugins use NDK 27.
+          gradle=Path('build/studio/android/app/build.gradle.kts')
+          config=gradle.read_text()
+          for old,new in (
+              ('minSdk = flutter.minSdkVersion','minSdk = 23'),
+              ('ndkVersion = flutter.ndkVersion','ndkVersion = "27.0.12077973"'),
+          ):
+              if config.count(old)!=1:
+                  raise ValueError(f'Unexpected Android template: {old}')
+              config=config.replace(old,new)
+          gradle.write_text(config)
           import base64,re
           from PIL import Image
           import io
@@ -120,6 +143,7 @@ jobs:
           "$tool" verify --verbose "$apk"
           "$(dirname "$tool")/aapt" dump badging "$apk" > "$RUNNER_TEMP/khutwa-manifest.txt"
           grep -F "package: name='$STUDIO_PACKAGE' " "$RUNNER_TEMP/khutwa-manifest.txt"
+          grep -Fx "sdkVersion:'23'" "$RUNNER_TEMP/khutwa-manifest.txt"
           mkdir -p output
           cp "$apk" output/Khutwa-Studio-0.7.apk
       - uses: actions/upload-artifact@v4

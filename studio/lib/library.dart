@@ -53,6 +53,15 @@ class _StudioLibraryState extends State<StudioLibrary> {
               title: const Text('حوارات مسموعة'), subtitle: const Text('صوت بشري مع ترجمة · دون إنترنت'),
               trailing: const Icon(Icons.chevron_left), onTap: () => visit(const ListeningLibrary())),
             const Divider(height: 1, indent: 16, endIndent: 16),
+            ListTile(leading: const Icon(Icons.video_library_outlined, color: teal),
+              title: const Text('دروس مصوّرة'), subtitle: const Text('فيديوهات تعليمية بالتسجيلات الأصلية'),
+              trailing: const Icon(Icons.chevron_left), onTap: () => visit(const IllustratedVideoLibrary())),
+            const Divider(height: 1, indent: 16, endIndent: 16),
+            ListTile(leading: const Icon(Icons.school_outlined, color: teal),
+              title: const Text('مرجع القواعد'),
+              subtitle: const Text('شرح الدروس بحسب المستوى والموضوع'),
+              trailing: const Icon(Icons.chevron_left), onTap: () => visit(GrammarLibrary(l: l, initialLevel: level))),
+            const Divider(height: 1, indent: 16, endIndent: 16),
             ListTile(leading: const Icon(Icons.bookmarks_outlined, color: teal),
               title: const Text('دليل الحياة في ألمانيا'),
               subtitle: Text('48 عبارة · ${l.favorites.length} في المفضلة'),
@@ -79,5 +88,61 @@ class _StudioLibraryState extends State<StudioLibrary> {
                 ]))))),
         ])),
     )));
+  }
+}
+
+class GrammarLibrary extends StatefulWidget {
+  const GrammarLibrary({super.key, required this.l, required this.initialLevel});
+  final Learning l;
+  final String initialLevel;
+  @override
+  State<GrammarLibrary> createState()=>_GrammarLibraryState();
+}
+
+class _GrammarLibraryState extends State<GrammarLibrary>{
+  late String level=widget.initialLevel;
+  String query='';
+  @override
+  Widget build(BuildContext context){
+    final lessons=widget.l.forLevel(level).where((u)=>u.kind=='lesson'&&u.grammar.trim().isNotEmpty).toList();
+    final visible=lessons.where((u)=>[u.title,u.subtitle,u.grammar,u.goal,...u.pairs.expand((p)=>p)]
+      .join(' ').toLowerCase().contains(query)).toList();
+    return Scaffold(appBar:AppBar(title:const Text('مرجع القواعد')),
+      body:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),
+        child:ListView(padding:const EdgeInsets.all(16),children:[
+          Row(children:[Expanded(child:heading('القواعد في سياقها')),LevelMenu(value:level,onPick:(v)=>setState(()=>level=v))]),
+          const SizedBox(height:8),
+          caption('ارجع إلى شرح أي درس دون تغيير تقدمك، ثم افتح أمثلته وتمارينه عند الحاجة.'),
+          const SizedBox(height:12),
+          TextField(onChanged:(s)=>setState(()=>query=s.trim().toLowerCase()),
+            decoration:const InputDecoration(prefixIcon:Icon(Icons.search),hintText:'ابحث في القواعد',border:OutlineInputBorder())),
+          const SizedBox(height:12),
+          caption('${visible.length} / ${lessons.length} دروس تحتوي على شرح قواعد'),
+          if(visible.isEmpty)Padding(padding:const EdgeInsets.symmetric(vertical:20),child:caption('لا يوجد شرح مطابق في هذا المستوى.')),
+          for(final unit in visible)
+            Padding(padding:const EdgeInsets.only(bottom:10),child:panel(
+              ExpansionTile(key:ValueKey(unit.id),tilePadding:EdgeInsets.zero,
+                title:Text(unit.title,style:const TextStyle(fontWeight:FontWeight.w700)),
+                subtitle:german(unit.subtitle,size:14),
+                childrenPadding:const EdgeInsets.only(bottom:10),
+                expandedCrossAxisAlignment:CrossAxisAlignment.stretch,
+                children:[
+                  Text(unit.grammar,style:const TextStyle(height:1.75)),
+                  const SizedBox(height:10),
+                  if(unit.pairs.isNotEmpty)...[
+                    caption('مثال من الدرس'),
+                    Row(children:[Expanded(child:german(unit.pairs.first[0],size:16)),
+                      IconButton(tooltip:'استمع إلى المثال',onPressed:()=>speak(context,unit.pairs.first[0]),icon:const Icon(Icons.volume_up_outlined))]),
+                    Text(unit.pairs.first[1]),
+                  ],
+                  const SizedBox(height:10),
+                  OutlinedButton(onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>BriefPage(l:widget.l,unit:unit))),
+                    child:const Text('افتح الدرس')),
+                ],
+              ),
+            )),
+        ]),
+      ))),
+    );
   }
 }

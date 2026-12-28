@@ -98,7 +98,18 @@ void main(){
     expect(latest.favorites,contains('first:0'));
     expect(latest.completed.length,1);
     expect(phraseGroups.fold<int>(0,(n,g)=>n+g.phrases.length),48);
-    expect(scenarios.length,8);
+    expect(scenarios.length,12);
+    expect(scenarios.map((s)=>s.id).toSet().length,scenarios.length);
+    expect(scenarios.map((s)=>s.level).toSet(),Learning.levels.toSet());
+    for(final scene in scenarios.where((s)=>['B1','B2','C1','C2'].contains(s.level))){
+      expect(scene.turns.map((t)=>t.correct).toSet(),{0,1,2});
+      expect(replyMeanings[scene.id]?.length,scene.turns.length);
+      for(final turn in scene.turns){
+        expect(turn.task?.trim(),isNotEmpty);
+        expect(turn.options.toSet().length,3);
+        expect(turn.explanation.trim(),isNotEmpty);
+      }
+    }
     for(final scene in scenarios){expect(scene.turns.length,3);for(final turn in scene.turns){expect(turn.correct,inInclusiveRange(0,turn.options.length-1));}}
 
   });
@@ -267,6 +278,165 @@ void main(){
     await done.save();
     expect((await tester.runAsync(()=>Learning.load()))!.wordsDue(),isEmpty);
   });
+  testWidgets('advanced C2 dialogue shows the task before answering and saves the result', (tester) async {
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    final scene=scenarios.firstWhere((s)=>s.id=='nuance_c2');
+    tester.view.physicalSize=const Size(390,844);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(home:DialoguePage(l:l,scene:scene)));
+    await tester.pumpAndSettle();
+    for(final turn in scene.turns){
+      final task=find.text(turn.task!);
+      if(task.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(task,120,scrollable:find.byType(Scrollable).first);
+      }
+      expect(task,findsOneWidget);
+      final answer=find.text(turn.options[turn.correct]);
+      if(answer.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(answer,120,scrollable:find.byType(Scrollable).first);
+      }
+      await tester.ensureVisible(answer);
+      await tester.tap(answer);
+      await tester.pumpAndSettle();
+      final feedback=find.text('رد مناسب!');
+      if(feedback.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(feedback,120,scrollable:find.byType(Scrollable).first);
+      }
+      expect(feedback,findsOneWidget);
+      await tester.tap(find.text('متابعة'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(),isNull);
+    }
+    expect(find.text('أكملت المحادثة!'),findsOneWidget);
+    final restored=(await tester.runAsync(()=>Learning.load()))!;
+    expect(restored.conversations[scene.id],3);
+    expect(restored.dialogueDrafts.containsKey(scene.id),isFalse);
+  });
+  testWidgets('typed vocabulary recall schedules a match but keeps a missed card due', (tester) async {
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    l.replyCards['recall:1']=['schön','جميل'];
+    l.replyCards['recall:2']=['Guten Morgen!','صباح الخير'];
+    final words=l.wordsDue();
+    tester.view.physicalSize=const Size(390,844);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(home:VocabularyPage(l:l,words:words)));
+    await tester.pumpAndSettle();
+    Future<void> tap(String label) async {
+      final item=find.text(label);
+      if(item.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(item,120,scrollable:find.byType(Scrollable).first);
+      }
+      await tester.ensureVisible(item);
+      await tester.tap(item);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(),isNull);
+    }
+    await tap('اختبر نفسك بالكتابة');
+    expect(find.text('جميل'),findsOneWidget);
+    expect(find.text('schön'),findsNothing);
+    await tester.enterText(find.byType(TextField),'schoen');
+    await tap('تحقق من الكتابة');
+    expect(find.text('طابقت النموذج!'),findsOneWidget);
+    await tap('متابعة');
+    await tester.enterText(find.byType(TextField),'Guten Abend');
+    await tap('تحقق من الكتابة');
+    expect(find.text('راجع الإجابة النموذجية'),findsOneWidget);
+    await tap('متابعة');
+    expect(find.text('أكملت مراجعة المفردات'),findsOneWidget);
+    final restored=(await tester.runAsync(()=>Learning.load()))!;
+    expect(restored.cards['recall:1']?['stage'],1);
+    expect(restored.cards['recall:2']?['stage'],0);
+    expect(restored.wordsDue().map((w)=>w.id),['recall:2']);
+  });
+
+  testWidgets('grammar reference opens and searches original lesson explanations without changing progress', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    final unit=l.forLevel('A1').firstWhere((u)=>u.kind=='lesson'&&u.grammar.trim().isNotEmpty);
+    tester.view.physicalSize=const Size(390,844);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(home:GrammarLibrary(l:l,initialLevel:'A1')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField),unit.title);
+    tester.testTextInput.hide();
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    final tile=find.byKey(ValueKey(unit.id));
+    final title=find.descendant(of:tile,matching:find.text(unit.title));
+    await tester.ensureVisible(title);
+    await tester.tap(title);
+    await tester.pumpAndSettle();
+    expect(find.text(unit.grammar),findsOneWidget);
+    expect(l.completed,isEmpty);
+    expect(l.attempted,0);
+    expect(tester.takeException(),isNull);
+    await tester.enterText(find.byType(TextField),'xyz-no-rule-match-123');
+    await tester.pumpAndSettle();
+    expect(find.text('لا يوجد شرح مطابق في هذا المستوى.'),findsOneWidget);
+  });
+
+  testWidgets('voice replay is opt-in, can record, replay and delete a local take', (tester)async{
+    final audio=FakePracticeAudio();
+    tester.view.physicalSize=const Size(390,844);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(home:VoiceReplayPage(model:'Guten Morgen!',translation:'صباح الخير',audio:audio)));
+    await tester.pumpAndSettle();
+    expect(audio.starts,0);
+    await tester.tap(find.text('ابدأ التسجيل'));
+    await tester.pumpAndSettle();
+    expect(audio.starts,1);
+    expect(find.text('جارٍ تسجيل المحاولة'),findsOneWidget);
+    await tester.tap(find.text('أوقف التسجيل'));
+    await tester.pumpAndSettle();
+    expect(audio.finishes,1);
+    await tester.tap(find.text('استمع إلى تسجيلك'));
+    await tester.pumpAndSettle();
+    expect(audio.plays,1);
+    await tester.tap(find.text('احذف التسجيل'));
+    await tester.pumpAndSettle();
+    expect(audio.erases,1);
+    expect(find.text('استمع إلى تسجيلك'),findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+    expect(audio.closed,isTrue);
+  });
+
+  test('illustrated videos are bundled and match the original listening sessions',()async{
+    final videos=await IllustratedVideoLesson.load();
+    final sessions=await const ListeningLibrary().load();
+    expect(videos.length,sessions.length);
+    expect(videos.map((v)=>v.asset).toSet().length,videos.length);
+    for(final v in videos){
+      expect(v.title,sessions[v.sourceIndex].title);
+      expect((await rootBundle.load('assets/${v.asset}')).lengthInBytes,greaterThan(1000));
+    }
+  });
+
+  test('ordered speech transcript comparison handles replacements, repeated words and punctuation',(){
+    final replacement=SpokenWordComparison.compare('Einen Kaffee, bitte!','Ein Kaffee bitte');
+    expect(replacement.expected,['einen']);
+    expect(replacement.extra,['ein']);
+    final repeated=SpokenWordComparison.compare('sehr sehr gut','sehr gut');
+    expect(repeated.expected,['sehr']);
+    expect(repeated.extra,isEmpty);
+    final exact=SpokenWordComparison.compare('Guten Morgen!','guten morgen');
+    expect(exact.expected,isEmpty);
+    expect(exact.extra,isEmpty);
+    final umlaut=SpokenWordComparison.compare('schön','schon');
+    expect(umlaut.expected,['schön']);
+    expect(umlaut.extra,['schon']);
+    final inserted=SpokenWordComparison.compare('Ich lerne Deutsch','Ich lerne heute Deutsch');
+    expect(inserted.expected,isEmpty);
+    expect(inserted.extra,['heute']);
+  });
+
   test('saved guide phrases become scheduled cards and do not duplicate or leak after removal', () async {
     final l = await Learning.load();
     l.favorites.add('housing:3');
@@ -615,4 +785,14 @@ void main(){
     await capture(tester,shot,'28-c2');
     expect(tester.takeException(),isNull);
   });
+}
+
+class FakePracticeAudio implements PracticeAudio {
+  int starts=0,finishes=0,plays=0,erases=0;
+  bool closed=false;
+  @override Future<bool> start()async{starts++;return true;}
+  @override Future<bool> finish()async{finishes++;return true;}
+  @override Future<void> play()async{plays++;}
+  @override Future<void> erase()async{erases++;}
+  @override Future<void> close()async{closed=true;}
 }

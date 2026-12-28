@@ -1,12 +1,13 @@
 """Drive only the isolated CI emulator. The installed release contains no test hooks."""
 from pathlib import Path
+import os
 import re
 import subprocess
 import time
 import unicodedata
 import xml.etree.ElementTree as ET
 
-PACKAGE = 'app.khutwa.lina.v07.studio'
+PACKAGE = os.environ.get('KHUTWA_TEST_PACKAGE', 'app.khutwa.lina.v07.studio')
 OUT = Path('evidence')
 OUT.mkdir(exist_ok=True)
 
@@ -70,8 +71,52 @@ def tap(needle, *, scroll=False):
     time.sleep(.65)
 
 
+def video_progress(items):
+    percentages = [int(m.group(1)) for label, _ in items
+                   if (m := re.fullmatch(r'التشغيل:\s*(\d{1,3})[%٪]', label))]
+    assert percentages, f'Explicit played-position label unavailable: {items!r}'
+    assert all(0 <= p <= 100 for p in percentages), percentages
+    assert len(set(percentages)) == 1, percentages
+    return percentages[0]
+
+
+def verify_video():
+    # UIAutomator waits for an idle accessibility tree. A short video can
+    # finish before the first dump, so verify advancement and completion
+    # rather than requiring a transient pause label.
+    start = locate('شغل الفيديو', scroll=True)
+    initial = video_progress(nodes())
+    assert initial == 0, f'Video must initially be at zero: {initial}'
+    capture('15-video-before')
+    shell('input', 'tap', *start)
+    for _ in range(12):
+        items = nodes()
+        percent = video_progress(items)
+        print(f'Offline video playback: {percent}%', flush=True)
+        assert not any(clean('حدث خطأ في تشغيل الفيديو') in x[0] or
+                       clean('تعذّر تشغيل الفيديو') in x[0] for x in items), items
+        if percent == 100 and any(clean('شغل الفيديو') in x[0] for x in items):
+            capture('16-video-complete')
+            print('Offline video advanced from 0% to 100% and returned to play.', flush=True)
+            return
+        time.sleep(1)
+    raise AssertionError('Video did not complete with the expected play control')
+
+
 def launch():
-    shell('am', 'start', '-W', '-n', PACKAGE + '/.MainActivity')
+    # The release applicationId need not equal the Kotlin namespace.
+    # Resolve the exported launcher exactly as Android does.
+    result = shell('cmd', 'package', 'resolve-activity', '--brief',
+                   '-a', 'android.intent.action.MAIN',
+                   '-c', 'android.intent.category.LAUNCHER', PACKAGE)
+    matches = [line.strip() for line in result.splitlines()
+               if line.strip().startswith(PACKAGE + '/')]
+    assert len(matches) == 1, f'Cannot resolve launcher: {result}'
+    component = matches[0]
+    print('Resolved launcher:', component, flush=True)
+    started = shell('am', 'start', '-W', '-n', component)
+    print(started, flush=True)
+    assert 'Status: ok' in started, started
     time.sleep(2)
 
 
@@ -134,6 +179,12 @@ def run():
     tap('استمع')
     locate('إيقاف مؤقت', attempts=2)
     capture('11-local-audio')
+    if PACKAGE in {'app.khutwa.lina.speech.studio', 'app.khutwa.validation.lina'}:
+        shell('input', 'keyevent', 'BACK')
+        shell('input', 'keyevent', 'BACK')
+        tap('دروس مصورة', scroll=True)
+        tap('التحية والسؤال عن الحال', scroll=True)
+        verify_video()
     assert shell('settings', 'get', 'global', 'airplane_mode_on') == '1'
     print('Offline install, restart, notebook and playback state verified.')
 

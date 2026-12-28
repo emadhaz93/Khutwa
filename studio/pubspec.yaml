@@ -13,6 +13,8 @@ dependencies:
   flutter_tts: 4.2.2
   speech_to_text: 7.0.0
   audioplayers: 6.1.0
+  video_player: 2.10.1
+  record: 6.0.0
 dev_dependencies:
   flutter_lints: 5.0.0
   flutter_test:
@@ -23,6 +25,8 @@ flutter:
     - assets/curriculum.json
     - assets/art/
     - assets/listening.json
+    - assets/video.json
+    - assets/video/
     - assets/sound/
     - assets/credits.tsv
     - assets/font-license.txt

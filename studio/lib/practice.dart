@@ -1,7 +1,8 @@
 part of 'main.dart';
 
 class Turn {
-  const Turn(this.question,this.translation,this.options,this.correct,this.explanation);
+  const Turn(this.question,this.translation,this.options,this.correct,this.explanation,{this.task});
+  final String? task;
   final String question,translation,explanation;
   final List<String> options;
   final int correct;
@@ -51,6 +52,50 @@ const scenarios=<Scenario>[
     Turn('Guten Tag, was kann ich für Sie tun?','نهارك سعيد، كيف يمكنني مساعدتك؟',['Ich möchte einen Termin vereinbaren.','Ich hätte gern einen Tee.'],0,'einen Termin vereinbaren = يحجز موعدًا.'),
     Turn('Passt Ihnen Dienstag um zehn Uhr?','هل يناسبك الثلاثاء الساعة العاشرة؟',['Die Jacke ist zu groß.','Ja, das passt mir gut.'],1,'Das passt mir gut = هذا يناسبني.'),
     Turn('Bringen Sie bitte Ihren Ausweis mit.','أحضر هويتك من فضلك.',['In Ordnung, vielen Dank.','Ich esse kein Fleisch.'],0,'mitbringen = يحضر معه.')
+  ]),
+  Scenario('complaint_b1','الشكوى من خدمة','موظف خدمة العملاء','A1-08.webp','B1',[
+    Turn('Was genau ist mit Ihrer Bestellung passiert?','ماذا حدث لطلبك تحديدًا؟',[
+      'Die Bestellung ist zwei Tage zu spät angekommen.','Ich habe gestern eine neue Bestellung aufgegeben.','Die Bestellung kommt bestimmt morgen.'
+    ],0,'تصف جملة ist … angekommen حدثًا انتهى، وتحدّد zu spät المشكلة.',task:'وضّح أن الطلب وصل متأخرًا يومين.'),
+    Turn('Wir könnten Ihnen einen Gutschein anbieten.','يمكننا أن نقدّم لك قسيمة شراء.',[
+      'Vielen Dank, ich nehme den Gutschein gern an.','Wäre stattdessen eine Rückerstattung möglich?','Ich brauche keine weitere Auskunft.'
+    ],1,'تُستخدم Wäre … möglich? لطلب بديل بأدب، وstattdessen تعني بدلًا من ذلك.',task:'اطلب استرداد المبلغ بدل القسيمة.'),
+    Turn('Wir prüfen das und melden uns bei Ihnen.','سنراجع الأمر ونتواصل معك.',[
+      'Dann ist die Sache bereits erledigt.','Ich werde mich nicht mehr melden.','Bis wann kann ich mit einer Antwort rechnen?'
+    ],2,'تسأل Bis wann عن الموعد النهائي، دون افتراض أن الشكوى حُلّت بالفعل.',task:'اسأل عن موعد الرد المتوقع.')
+  ]),
+  Scenario('meeting_b2','التفاوض على موعد تسليم','زميل العمل','B2-01.webp','B2',[
+    Turn('Können wir die Ergebnisse schon am Montag vorstellen?','هل يمكننا عرض النتائج يوم الاثنين؟',[
+      'Montag ist ausgeschlossen, darüber diskutiere ich nicht.','Grundsätzlich ja, sofern wir die Daten bis Freitag geprüft haben.','Ja, die Daten wurden bereits vollständig geprüft.'
+    ],1,'تفيد sofern شرطًا: الموافقة مرتبطة بمراجعة البيانات، لا بادعاء أنها روجعت بالفعل.',task:'وافق مبدئيًا بشرط مراجعة البيانات حتى الجمعة.'),
+    Turn('Was schlagen Sie vor, falls die Prüfung länger dauert?','ما اقتراحك إذا استغرقت المراجعة وقتًا أطول؟',[
+      'In diesem Fall könnten wir zunächst nur die vorläufigen Ergebnisse vorstellen.','Dann sollten wir die ungeprüften Daten als endgültig ausgeben.','Die Prüfung ist auf jeden Fall schon abgeschlossen.'
+    ],0,'In diesem Fall تربط الحل بالشرط، وvorläufig تعني مؤقتًا أو أوليًا.',task:'اقترح عرض النتائج الأولية فقط عند التأخر.'),
+    Turn('Können wir uns darauf einigen?','هل يمكن أن نتفق على ذلك؟',[
+      'Ja, wir verzichten auf die Prüfung.','Nein, wir haben noch nie darüber gesprochen.','Ja, wir halten den Montag fest und entscheiden am Freitag über den Umfang.'
+    ],2,'تؤكد الجملة الموعد وتؤجل قرار نطاق العرض إلى الجمعة دون إلغاء المراجعة.',task:'ثبّت الاثنين واتفق على تحديد نطاق العرض يوم الجمعة.')
+  ]),
+  Scenario('evidence_c1','مناقشة نتائج دراسة','زميلة في ندوة','B2-01.webp','C1',[
+    Turn('Die Studie zeigt einen Zusammenhang. Ist damit auch die Ursache geklärt?','تُظهر الدراسة ارتباطًا. فهل يثبت ذلك السبب أيضًا؟',[
+      'Ja, jeder statistische Zusammenhang beweist eine Ursache.','Nicht unbedingt; aus einem Zusammenhang lässt sich noch keine Kausalität ableiten.','Nein, die Studie ist deshalb grundsätzlich wertlos.'
+    ],1,'تعبير lässt sich … ableiten يميّز بين الاستنتاج الممكن والادعاء غير المدعوم.',task:'ميّز بين الارتباط والسببية دون رفض الدراسة.'),
+    Turn('Wie beurteilen Sie die kleine Stichprobe?','كيف تقيّم حجم العينة الصغير؟',[
+      'Sie beweist, dass sämtliche Ergebnisse falsch sind.','Sie hat keinerlei Einfluss auf die Aussagekraft.','Sie schränkt die Verallgemeinerbarkeit der Ergebnisse ein, ohne sie zwangsläufig zu entwerten.'
+    ],2,'Verallgemeinerbarkeit هي قابلية التعميم، وohne … zu تحافظ على التوازن في الحكم.',task:'اذكر حدود التعميم دون إسقاط قيمة النتائج بالكامل.'),
+    Turn('Welche weitere Untersuchung wäre sinnvoll?','ما البحث الإضافي الذي سيكون مفيدًا؟',[
+      'Eine Folgestudie mit einer größeren und vielfältigeren Stichprobe wäre aufschlussreich.','Wir sollten dieselben Daten so lange auswerten, bis die Hypothese stimmt.','Weitere Untersuchungen sind unter keinen Umständen nötig.'
+    ],0,'Konjunktiv II في wäre يقدّم اقتراحًا بحثيًا، وvielfältiger تعني أكثر تنوعًا.',task:'اقترح دراسة متابعة بعينة أكبر وأكثر تنوعًا.')
+  ]),
+  Scenario('nuance_c2','نقل قرار بحذر ودقة','زميلة في التحرير','B2-01.webp','C2',[
+    Turn('Die Leitung hält eine Verlängerung für denkbar, hat aber noch nichts beschlossen. Wie formulieren wir das?','ترى الإدارة أن التمديد وارد، لكنها لم تقرر شيئًا بعد. كيف نصوغ ذلك؟',[
+      'Die Leitung hat die Verlängerung endgültig beschlossen.','Die Leitung hat eine Verlängerung kategorisch ausgeschlossen.','Die Leitung zieht eine Verlängerung in Betracht; eine Entscheidung steht jedoch noch aus.'
+    ],2,'in Betracht ziehen تنقل الاحتمال، وsteht noch aus توضح أن القرار لم يصدر.',task:'انقل الاحتمال والتحفّظ دون تحويلهما إلى قرار.'),
+    Turn('Ein Kollege schreibt: Die Verlängerung dürfte sicher sein. Ist das angemessen?','كتب زميل: من المرجّح أن يكون التمديد مؤكدًا. هل هذه صياغة ملائمة؟',[
+      'Das geht über den bisherigen Kenntnisstand hinaus; die Formulierung sollte offener bleiben.','Das ist angemessen, denn die Leitung hat bereits zugestimmt.','Das Gegenteil steht zweifelsfrei fest.'
+    ],0,'über den Kenntnisstand hinausgehen تعني تجاوز ما تسمح به المعلومات المتاحة.',task:'اعترض على درجة اليقين الزائدة دون الجزم بعكسها.'),
+    Turn('Was sagen wir, wenn uns jemand nach einer verbindlichen Zusage fragt?','ماذا نقول إذا طلب أحدهم تأكيدًا ملزمًا؟',[
+      'Eine Zusage ist nicht nötig, weil die Verlängerung automatisch gilt.','Eine verbindliche Zusage können wir erst nach der offiziellen Entscheidung geben.','Wir können Ihnen die Verlängerung schon jetzt garantieren.'
+    ],1,'erst nach يحدد متى تصبح الموافقة الملزمة ممكنة، دون تقديم ضمان مبكر.',task:'وضّح أن التأكيد الملزم لا يكون إلا بعد القرار الرسمي.')
   ])
 ];
 
@@ -74,6 +119,10 @@ const replyMeanings = {
   'work': ['لديّ سنتان من الخبرة المهنية.', 'أودّ أن أتطوّر مهنيًا.', 'ابتداءً من الأسبوع القادم.'],
   'housing': ['نعم، كم الإيجار؟', 'هل التكاليف الإضافية مشمولة؟', 'يوم الجمعة إن أمكن.'],
   'appointment': ['أودّ حجز موعد.', 'نعم، الوقت مناسب لي.', 'حسنًا، شكرًا جزيلًا!'],
+  'complaint_b1': ['وصل الطلب متأخرًا يومين.', 'هل يمكن استرداد المبلغ بدلًا من ذلك؟', 'متى يمكنني توقع الرد؟'],
+  'meeting_b2': ['نعم مبدئيًا، بشرط أن نكون قد راجعنا البيانات بحلول الجمعة.', 'في هذه الحالة يمكننا أولًا عرض النتائج الأولية فقط.', 'نعم، نثبّت الاثنين ونقرر يوم الجمعة نطاق العرض.'],
+  'evidence_c1': ['ليس بالضرورة؛ لا يمكن استنتاج السببية من مجرد ارتباط.', 'إنها تحدّ من قابلية تعميم النتائج دون أن تفقدها قيمتها بالضرورة.', 'ستكون دراسة متابعة بعينة أكبر وأكثر تنوعًا مفيدة لفهم المسألة.'],
+  'nuance_c2': ['تدرس الإدارة إمكانية التمديد، لكن القرار لم يصدر بعد.', 'هذا يتجاوز ما نعرفه حتى الآن؛ ينبغي أن تبقى الصياغة أكثر انفتاحًا.', 'لا يمكننا إعطاء تأكيد ملزم إلا بعد القرار الرسمي.'],
 };
 
 Widget sceneArt(Scenario s, {double height=100, bool thumbnail=false}) => ClipRRect(
@@ -248,7 +297,7 @@ class _DialoguePageState extends State<DialoguePage> {
                 ])))),
           ]),
           Row(children:[
-            Expanded(child:Text(coffee?'اطلب قهوة بأدب':'اختر ردّك',style:const TextStyle(fontWeight:FontWeight.bold,fontSize:17))),
+            Expanded(child:Text(turn.task ?? (coffee?'اطلب قهوة بأدب':'اختر ردّك'),style:const TextStyle(fontWeight:FontWeight.bold,fontSize:17))),
             TextButton.icon(onPressed:()=>setState(()=>hint=!hint),icon:const Icon(Icons.translate,size:18),label:Text(hint?'أخفِ الترجمة':'أظهر المعنى')),
           ]),
           for(int i=0;i<turn.options.length;i++)
@@ -290,21 +339,81 @@ class VocabularyPage extends StatefulWidget{
   @override State<VocabularyPage> createState()=>_VocabularyPageState();
 }
 class _VocabularyPageState extends State<VocabularyPage>{
-  int at=0,known=0;bool reveal=false,saving=false;
+  int at=0,known=0;
+  bool reveal=false,saving=false,writing=false,matched=false;
+  final typed=TextEditingController();
+  @override void dispose(){typed.dispose();super.dispose();}
+
+  void compare(){
+    if(saving||reveal||typed.text.trim().isEmpty)return;
+    final word=widget.words[at];
+    FocusScope.of(context).unfocus();
+    final target=Exercise.normalize(word.german);
+    final pattern=RegExp.escape(target).replaceAll('ä','(?:ä|ae)').replaceAll('ö','(?:ö|oe)')
+      .replaceAll('ü','(?:ü|ue)').replaceAll('ß','(?:ß|ss)');
+    setState((){
+      matched=RegExp('^$pattern\$').hasMatch(Exercise.normalize(typed.text));
+      reveal=true;
+    });
+  }
+
   Future<void> rate(bool yes)async{
     if(!reveal||saving||at>=widget.words.length)return;
-    setState(()=>saving=true);widget.l.rate(widget.words[at],yes);
-    try{await widget.l.save();}catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذر حفظ موعد المراجعة.')));}
-    if(mounted)setState((){if(yes)known++;at++;reveal=false;saving=false;});
+    final word=widget.words[at];
+    final previous=widget.l.cards[word.id];
+    setState(()=>saving=true);
+    widget.l.rate(word,yes);
+    try{
+      await widget.l.save();
+    }catch(_){
+      if(previous==null){widget.l.cards.remove(word.id);}else{widget.l.cards[word.id]=previous;}
+      if(mounted){
+        setState(()=>saving=false);
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذّر حفظ موعد المراجعة. حاول مرة أخرى.')));
+      }
+      return;
+    }
+    if(mounted)setState((){if(yes)known++;at++;reveal=false;matched=false;typed.clear();saving=false;});
   }
   @override Widget build(BuildContext context){
     final total=widget.words.length;
     if(at==total)return Scaffold(appBar:AppBar(title:const Text('المفردات')),body:ListView(padding:const EdgeInsets.all(20),children:[
-      const SizedBox(height:30),const CircleAvatar(radius:45,backgroundColor:mint,child:Icon(Icons.auto_awesome,color:teal,size:42)),const SizedBox(height:20),Text('أكملت مراجعة المفردات',textAlign:TextAlign.center,style:Theme.of(context).textTheme.headlineMedium),const SizedBox(height:15),panel(Column(children:[heading('$known / $total'),caption('بطاقات تذكرتها بحسب تقييمك الشخصي')])),const SizedBox(height:15),fullButton('العودة للمراجعة',()=>Navigator.pop(context))]));
+      const SizedBox(height:30),const CircleAvatar(radius:45,backgroundColor:mint,child:Icon(Icons.auto_awesome,color:teal,size:42)),const SizedBox(height:20),Text('أكملت مراجعة المفردات',textAlign:TextAlign.center,style:Theme.of(context).textTheme.headlineMedium),const SizedBox(height:15),panel(Column(children:[heading('$known / $total'),caption('بطاقات تذكرتها في هذه الجولة')])),const SizedBox(height:15),fullButton('العودة للمراجعة',()=>Navigator.pop(context))]));
     final w=widget.words[at];
-    return Scaffold(appBar:AppBar(title:const Text('بطاقات المفردات')),body:ListView(padding:const EdgeInsets.all(20),children:[
+    return Scaffold(appBar:AppBar(title:const Text('بطاقات المفردات')),body:ListView(key:ValueKey(at),padding:const EdgeInsets.all(20),children:[
       progress(at/total),const SizedBox(height:9),caption('${at+1} / $total'),const SizedBox(height:18),
-      panel(Column(children:[const SizedBox(height:30),const Icon(Icons.style_outlined,color:teal,size:37),const SizedBox(height:16),german(w.german,size:30,weight:FontWeight.w800),const SizedBox(height:8),IconButton.filledTonal(onPressed:()=>speak(context,w.german),icon:const Icon(Icons.volume_up_rounded),tooltip:'استمع'),const SizedBox(height:18),if(reveal)Text(w.arabic,style:const TextStyle(fontSize:25,fontWeight:FontWeight.bold,color:teal))else caption('حاول تذكّر المعنى قبل الكشف'),const SizedBox(height:30)])),
-      const SizedBox(height:20),if(!reveal)fullButton('اكشف المعنى',()=>setState(()=>reveal=true))else ...[fullButton('تذكرتها',saving?null:()=>rate(true)),const SizedBox(height:10),OutlinedButton(onPressed:saving?null:()=>rate(false),child:const Text('لم أتذكرها'))],const SizedBox(height:12),caption('المفردات التي تتذكرها تعود بعد 1، 3، 7 ثم 14 يومًا.')]));
+      if(!reveal)TextButton.icon(onPressed:saving?null:()=>setState((){writing=!writing;typed.clear();}),icon:Icon(writing?Icons.style_outlined:Icons.keyboard_outlined),label:Text(writing?'المراجعة بالبطاقات':'اختبر نفسك بالكتابة')),
+      panel(Column(children:[
+        const SizedBox(height:20),const Icon(Icons.style_outlined,color:teal,size:37),const SizedBox(height:16),
+        if(writing) ...[
+          Text(w.arabic,textAlign:TextAlign.center,style:const TextStyle(fontSize:25,fontWeight:FontWeight.bold,color:teal)),
+          if(!reveal)...[
+            const SizedBox(height:16),
+            TextField(controller:typed,textDirection:TextDirection.ltr,autocorrect:false,enableSuggestions:false,
+              onSubmitted:(_)=>compare(),decoration:const InputDecoration(labelText:'اكتب بالألمانية',border:OutlineInputBorder())),
+          ]else ...[
+            const SizedBox(height:12),caption('إجابتك'),german(typed.text,size:18),
+            const SizedBox(height:8),heading(matched?'طابقت النموذج!':'راجع الإجابة النموذجية'),
+            german(w.german,size:25,weight:FontWeight.w800),
+          ],
+        ]else ...[
+          german(w.german,size:30,weight:FontWeight.w800),
+          const SizedBox(height:8),
+          if(reveal)Text(w.arabic,style:const TextStyle(fontSize:25,fontWeight:FontWeight.bold,color:teal))else caption('حاول تذكّر المعنى قبل الكشف'),
+        ],
+        if(!writing||reveal)IconButton.filledTonal(onPressed:()=>speak(context,w.german),icon:const Icon(Icons.volume_up_rounded),tooltip:'استمع'),
+        const SizedBox(height:20),
+      ])),
+      const SizedBox(height:20),
+      if(!reveal)fullButton(writing?'تحقق من الكتابة':'اكشف المعنى',writing?compare:()=>setState(()=>reveal=true))
+      else if(writing)...[
+        fullButton('متابعة',saving?null:()=>rate(matched)),
+        caption('المقارنة مع النص النموذجي تتجاهل حالة الأحرف وبعض علامات الترقيم. قد توجد إجابات أخرى صحيحة.'),
+      ]else ...[
+        fullButton('تذكرتها',saving?null:()=>rate(true)),const SizedBox(height:10),
+        OutlinedButton(onPressed:saving?null:()=>rate(false),child:const Text('لم أتذكرها')),
+      ],
+      const SizedBox(height:12),caption('المفردات التي تتذكرها تعود بعد 1، 3، 7 ثم 14 يومًا. وما لم تتذكره يبقى مستحقًا اليوم.'),
+    ]));
   }
 }

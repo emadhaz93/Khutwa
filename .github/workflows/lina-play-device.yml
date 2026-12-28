@@ -1,0 +1,122 @@
+name: Khutwa Play bundle device acceptance
+on:
+  push:
+    branches: ['codex/lina-speech-feedback']
+    paths: ['.github/workflows/lina-play-device.yml', 'checks/android/**', 'studio/**', 'release-prep/lina/**', '.github/workflows/lina-play-candidate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: lina-play-device-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  offline-16kb:
+    if: github.ref_name == 'codex/lina-speech-feedback'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      KHUTWA_TEST_PACKAGE: app.khutwa.validation.lina
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Fetch exact successful unsigned validation bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BUNDLE_SHA=$(git log -1 --format=%H -- studio release-prep/lina .github/workflows/lina-play-candidate.yml)
+          test -n "$BUNDLE_SHA"
+          for _ in {1..30}; do
+            BUNDLE_RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/lina-play-candidate.yml/runs?head_sha=$BUNDLE_SHA&event=push" --jq '.workflow_runs[0].id // empty')
+            if [ -n "$BUNDLE_RUN" ]; then break; fi
+            sleep 5
+          done
+          test -n "$BUNDLE_RUN"
+          echo "Verifying exact source $BUNDLE_SHA via bundle run $BUNDLE_RUN"
+          for _ in {1..180}; do
+            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUNDLE_RUN" --jq '.conclusion // .status')
+            case "$status" in
+              success) break ;;
+              queued|in_progress|waiting|pending|requested) sleep 10 ;;
+              *) echo "Bundle build ended with $status"; exit 1 ;;
+            esac
+          done
+          test "$status" = success
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUNDLE_RUN" --jq '.head_sha')" = "$BUNDLE_SHA"
+          gh run download "$BUNDLE_RUN" --name Khutwa-Lina-1.0-UNSIGNED-VALIDATION --dir bundle
+          test -s bundle/Khutwa-Lina-1.0-UNSIGNED.aab
+          sha256sum bundle/*.aab
+      - name: Convert AAB to test-only signed APK and check alignment
+        run: |
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "$sdk" --install 'build-tools;36.0.0'
+          curl --fail --location --retry 3 https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar -o "$RUNNER_TEMP/bundletool.jar"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/disposable.jks" -storepass android -keypass android -alias validation -dname "CN=Khutwa CI validation only" -keyalg RSA -keysize 2048 -validity 2
+          java -jar "$RUNNER_TEMP/bundletool.jar" build-apks --bundle=bundle/Khutwa-Lina-1.0-UNSIGNED.aab --output="$RUNNER_TEMP/test.apks" --mode=universal --ks="$RUNNER_TEMP/disposable.jks" --ks-key-alias=validation --ks-pass=pass:android --key-pass=pass:android
+          unzip -p "$RUNNER_TEMP/test.apks" universal.apk > "$RUNNER_TEMP/test.apk"
+          test -s "$RUNNER_TEMP/test.apk"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$RUNNER_TEMP/test.apk"
+          "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 -v 4 "$RUNNER_TEMP/test.apk" > "$RUNNER_TEMP/alignment.txt"
+          tail -1 "$RUNNER_TEMP/alignment.txt"
+      - name: Boot Android experimental 16KB x86_64 image and verify real page size
+        run: |
+          test -c /dev/kvm
+          sudo chown "$USER" /dev/kvm
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "$sdk" --list > "$RUNNER_TEMP/packages.txt"
+          image=$(awk -F'|' '{gsub(/[[:space:]]/,"",$1); if ($1 ~ /^system-images;android-(35|36);[^;]*16[kK][^;]*;x86_64$/) print $1}' "$RUNNER_TEMP/packages.txt" | sort -Vr | sed -n '1p')
+          if [ -z "$image" ]; then
+            echo "No official 16KB x86_64 Android 15/16 image exposed by SDK manager"
+            exit 1
+          fi
+          echo "Selected $image"
+          "$sdk" --install "$image" emulator platform-tools
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          adb start-server
+          export ANDROID_USER_HOME="$RUNNER_TEMP/android-user"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME" evidence
+          avd_dir="$ANDROID_AVD_HOME/lina16.avd"
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd --name lina16 --package "$image" --path "$avd_dir" --force
+          test -s "$avd_dir/config.ini"
+          api=$(printf '%s' "$image" | cut -d';' -f2)
+          printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=%s\n' "$avd_dir" "$api" > "$ANDROID_AVD_HOME/lina16.ini"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd lina16 -no-window -no-audio -gpu swiftshader_indirect -no-boot-anim -no-snapshot -no-metrics -memory 3072 -cores 2 > "$RUNNER_TEMP/emulator.log" 2>&1 </dev/null &
+          pid=$!
+          for _ in {1..100}; do
+            if ! kill -0 "$pid" 2>/dev/null; then break; fi
+            if adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; then break; fi
+            sleep 3
+          done
+          adb shell getprop sys.boot_completed | grep -q 1 || { tail -80 "$RUNNER_TEMP/emulator.log"; exit 1; }
+          pages=$(adb shell getconf PAGE_SIZE | tr -d '\r')
+          echo "Runtime PAGE_SIZE=$pages"
+          test "$pages" = 16384
+          adb shell input keyevent 82
+          adb shell wm size 720x1536
+          adb shell wm density 320
+          adb shell cmd connectivity airplane-mode enable
+          adb shell svc wifi disable
+          adb shell svc data disable
+      - name: Install exact bundle-derived APK and test offline journey
+        run: |
+          adb install "$RUNNER_TEMP/test.apk"
+          python3 checks/android/offline.py
+      - name: Preserve test evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Khutwa-Play-16KB-device-evidence
+          path: |
+            evidence/
+            ${{ runner.temp }}/alignment.txt
+            ${{ runner.temp }}/emulator.log
+          if-no-files-found: warn
+          retention-days: 14
