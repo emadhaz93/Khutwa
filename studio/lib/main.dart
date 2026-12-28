@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:async';
 import 'dart:io';
+import 'dart:ui' as ui;
 import 'package:record/record.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:video_player/video_player.dart';
@@ -21,10 +22,11 @@ part 'reference_ui.dart';
 part 'speaking.dart';
 part 'voice_replay.dart';
 part 'lina_method.dart';
+part 'glass_ui.dart';
 part 'daily_life.dart';
 part 'lesson.dart';
 
-const ink=Color(0xff132e45), teal=Color(0xff007b66), cream=Color(0xfff5f8fc), mint=Color(0xffe0f4ed), line=Color(0xffdce7e0), muted=Color(0xff536c6b), gold=Color(0xfff9d48d), navy=Color(0xff183f4a);
+const ink=Color(0xff182842), teal=Color(0xff165b75), cream=Color(0xffedf2fa), mint=Color(0xffdeedf9), line=Color(0xffd4ddeb), muted=Color(0xff475970), gold=Color(0xfff9d48d), navy=Color(0xff233557);
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -45,19 +47,19 @@ class KhutwaApp extends StatelessWidget{
     localizationsDelegates:GlobalMaterialLocalizations.delegates,
     theme:ThemeData(useMaterial3:true,colorScheme:ColorScheme.fromSeed(seedColor:teal,surface:cream),scaffoldBackgroundColor:cream,fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans'],
       appBarTheme: const AppBarTheme(
-        backgroundColor:cream,foregroundColor:ink,
+        backgroundColor:cream,foregroundColor:ink,surfaceTintColor:Colors.transparent,elevation:0,
         systemOverlayStyle:SystemUiOverlayStyle(statusBarColor:Colors.transparent,
           statusBarIconBrightness:Brightness.dark,statusBarBrightness:Brightness.light)),
       textTheme:const TextTheme(headlineMedium:TextStyle(fontSize:27,fontWeight:FontWeight.w800,color:ink),titleLarge:TextStyle(fontSize:20,fontWeight:FontWeight.w700,color:ink),bodyMedium:TextStyle(fontSize:15,color:ink,height:1.5)),
-      filledButtonTheme:FilledButtonThemeData(style:FilledButton.styleFrom(backgroundColor:teal,foregroundColor:Colors.white,minimumSize:const Size.fromHeight(53),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(16)),textStyle:const TextStyle(fontFamily:'NotoSansArabic',fontFamilyFallback:['NotoSans'],fontWeight:FontWeight.bold,fontSize:16))),
-      navigationBarTheme:NavigationBarThemeData(backgroundColor:Colors.white,indicatorColor:mint,height:70,labelTextStyle:WidgetStateProperty.all(const TextStyle(fontSize:10,fontWeight:FontWeight.w600)))),
+      filledButtonTheme:FilledButtonThemeData(style:FilledButton.styleFrom(backgroundColor:teal,foregroundColor:Colors.white,minimumSize:const Size.fromHeight(53),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(22)),textStyle:const TextStyle(fontFamily:'NotoSansArabic',fontFamilyFallback:['NotoSans'],fontWeight:FontWeight.bold,fontSize:16))),
+      navigationBarTheme:NavigationBarThemeData(backgroundColor:Colors.transparent,surfaceTintColor:Colors.transparent,indicatorColor:const Color(0xffd3e5fa),height:66,elevation:0,labelTextStyle:WidgetStateProperty.all(const TextStyle(fontSize:11,fontWeight:FontWeight.w700)))),
     home:Shell(learning:learning));
 }
 Widget german(String text,{double size=18,FontWeight weight=FontWeight.w600})=>Text(text,textDirection:TextDirection.ltr,textAlign:TextAlign.left,style:TextStyle(fontFamily:'NotoSans',fontSize:size,fontWeight:weight,color:ink,height:1.45));
 Widget caption(String text)=>Text(text,style:const TextStyle(color:muted,fontSize:12,height:1.5));
 Widget heading(String text)=>Text(text,style:const TextStyle(fontSize:19,fontWeight:FontWeight.w800,color:ink));
 Widget art(Unit u,{double height=160})=>ClipRRect(borderRadius:BorderRadius.circular(18),child:Image.asset(u.image,height:height,width:double.infinity,fit:BoxFit.cover,errorBuilder:(_,__,___)=>Container(height:height,color:mint,child:const Center(child:Icon(Icons.auto_stories_rounded,color:teal,size:54)))));
-Widget panel(Widget child,{Color color=Colors.white,EdgeInsets padding=const EdgeInsets.all(16)})=>Container(padding:padding,decoration:BoxDecoration(color:color,borderRadius:BorderRadius.circular(21),border:Border.all(color:line)),child:child);
+Widget panel(Widget child,{Color color=Colors.white,EdgeInsets padding=const EdgeInsets.all(16)})=>GlassPanel(color:color,padding:padding,child:child);
 Widget badge(String label,{Color color=mint})=>Container(padding:const EdgeInsets.symmetric(horizontal:10,vertical:5),decoration:BoxDecoration(color:color,borderRadius:BorderRadius.circular(30)),child:Text(label,style:const TextStyle(fontSize:12,color:teal,fontWeight:FontWeight.w700)));
 Widget progress(double value)=>ClipRRect(borderRadius:BorderRadius.circular(9),child:LinearProgressIndicator(value:value.clamp(0.0,1.0).toDouble(),minHeight:9,backgroundColor:line,color:teal));
 Widget fullButton(String text,VoidCallback? tap,{IconData? icon})=>SizedBox(width:double.infinity,child:FilledButton(onPressed:tap,child:Row(mainAxisAlignment:MainAxisAlignment.center,children:[if(icon!=null)...[Icon(icon,size:20),const SizedBox(width:8)],Flexible(child:Text(text))])));
@@ -101,12 +103,13 @@ class _ShellState extends State<Shell>{
   @override Widget build(BuildContext context){
     if(!l.started){if(!welcomed)return WelcomePage(onStart:()=>setState(()=>welcomed=true));return SetupPage(l:l,onDone:()=>setState((){}),onBack:()=>setState(()=>welcomed=false));}
     return Scaffold(
-      body:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:ListView(key:ValueKey('$tab-$showPath-$showConversations'),padding:const EdgeInsets.fromLTRB(18,16,18,22),children: switch(tab){0=>showPath?path():home(),1=>reviews(),2=>showConversations?conversations():practiceHome(),_=>profile()})))),
-      bottomNavigationBar:NavigationBar(selectedIndex:tab,onDestinationSelected:selectTab,destinations:const [
+      extendBody:true,
+      body:GlassBackdrop(child:SafeArea(bottom:false,child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:ListView(key:ValueKey('$tab-$showPath-$showConversations'),padding:EdgeInsets.fromLTRB(20,20,20,108+MediaQuery.paddingOf(context).bottom),children: switch(tab){0=>showPath?path():home(),1=>reviews(),2=>showConversations?conversations():practiceHome(),_=>profile()}))))),
+      bottomNavigationBar:GlassDock(child:NavigationBar(selectedIndex:tab,onDestinationSelected:selectTab,destinations:const [
         NavigationDestination(icon:Icon(Icons.home_outlined),selectedIcon:Icon(Icons.home_rounded),label:'الرئيسية'),
         NavigationDestination(icon:Icon(Icons.refresh_rounded),label:'المراجعة'),
         NavigationDestination(icon:Icon(Icons.forum_outlined),selectedIcon:Icon(Icons.forum_rounded),label:'تدرّب'),
-        NavigationDestination(icon:Icon(Icons.person_outline_rounded),selectedIcon:Icon(Icons.person_rounded),label:'ملفي')]));
+        NavigationDestination(icon:Icon(Icons.person_outline_rounded),selectedIcon:Icon(Icons.person_rounded),label:'ملفي')])));
   }
   Widget title(String h,String sub)=>Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(h,style:Theme.of(context).textTheme.headlineMedium),caption(sub)])),badge(l.level)]);
   Future<void> openExtra(Widget page)async{
@@ -123,45 +126,33 @@ class _ShellState extends State<Shell>{
     final draft = l.draft(u);
     final due = l.due().length + l.wordsDue().length;
     return [
-      Row(children: [
-        brandLogo(size: 42), const SizedBox(width: 10),
-        Expanded(child: Text(l.name.isEmpty ? 'أهلًا بك' : 'أهلًا ${l.name}',
-          maxLines: 1, overflow: TextOverflow.ellipsis,
-          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: ink))),
+      Row(children:[
+        const GlassMark(),
+        const SizedBox(width:12),
+        Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+          caption('KHUTWA · LINA'),
+          Text(l.name.isEmpty?'أهلًا بك':'أهلًا ${l.name}',maxLines:1,overflow:TextOverflow.ellipsis,
+            style:const TextStyle(fontSize:24,fontWeight:FontWeight.w800,color:ink)),
+        ])),
         badge(l.level),
       ]),
-      const SizedBox(height: 8),
-      Row(children: [
-        Icon(goalMet ? Icons.check_circle : Icons.track_changes_rounded, color: teal, size: 20),
-        const SizedBox(width: 6),
-        Expanded(child: Text(goalMet ? 'أكملت هدف اليوم' : l.today==0 ? 'هدف اليوم · ${goalLabels[l.goal-1]}' : 'هدف اليوم  ${l.today} من ${l.goal}',
-          style: const TextStyle(fontSize: 13, color: ink, fontWeight: FontWeight.w700))),
-        const Icon(Icons.local_fire_department_rounded, color: Color(0xffdd842b), size: 21),
-        const SizedBox(width: 4),
-        Text(l.streak == 0 ? 'ابدأ اليوم' : l.streak==1?'يوم واحد':l.streak==2?'يومان متتاليان':l.streak>10?'${l.streak} يومًا':'${l.streak} أيام متتالية',
-          style: const TextStyle(fontSize: 12, color: muted)),
-      ]),
-      const SizedBox(height: 13),
-      Container(clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(23),
-          border: Border.all(color: line)),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          AspectRatio(aspectRatio:2.19,child:Image.asset(u.image,fit:BoxFit.cover,alignment:const Alignment(0,-.42))),
-          Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 14), child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [
-                Expanded(child: Text(draft != null ? 'تابع الدرس' : done == band.length ? 'مراجعة المستوى' : 'خطوتك اليوم',
-                  style: const TextStyle(color: teal, fontSize: 12, fontWeight: FontWeight.w700))),
-                badge(l.level),
-              ]),
-              const SizedBox(height: 4),
-              Text(u.title, style: const TextStyle(fontSize: 22, color: ink, height: 1.45, fontWeight: FontWeight.w800)),
-              caption(draft == null ? u.goal : 'التمرين ${(draft["at"] as int) + 1} من ${u.steps.length}'),
-              const SizedBox(height: 12),
-              fullButton(draft != null ? 'تابع من حيث توقفت' : l.completed.containsKey(u.id) ? 'أعد التدريب' : 'ابدأ التعلم',
-                () => draft != null ? resume(u) : open(u), icon: Icons.arrow_forward_rounded),
-            ])),
-        ])),
+      const SizedBox(height:16),
+      GlassPanel(padding:const EdgeInsets.symmetric(horizontal:14,vertical:12),child:Row(children:[
+        Icon(goalMet?Icons.check_circle_outline:Icons.track_changes_rounded,color:teal,size:22),
+        const SizedBox(width:8),
+        Expanded(child:Text(goalMet?'أكملت هدف اليوم':l.today==0?'هدف اليوم · ${goalLabels[l.goal-1]}':'هدف اليوم  ${l.today} من ${l.goal}',style:const TextStyle(fontSize:13,fontWeight:FontWeight.w700))),
+        const Icon(Icons.local_fire_department_outlined,color:Color(0xff946025),size:21),
+        const SizedBox(width:4),Text(l.streak==0?'ابدأ اليوم':'${l.streak} يومًا',style:const TextStyle(fontSize:12,color:muted)),
+      ])),
+      const SizedBox(height:18),
+      GlassLessonHero(
+        image:u.image,
+        eyebrow:draft!=null?'تابع الدرس':done==band.length?'مراجعة المستوى':'خطوتك اليوم',
+        title:u.title,
+        detail:draft==null?u.goal:'التمرين ${(draft["at"] as int)+1} من ${u.steps.length}',
+        action:draft!=null?'تابع من حيث توقفت':l.completed.containsKey(u.id)?'أعد التدريب':'ابدأ التعلم',
+        onTap:()=>draft!=null?resume(u):open(u),
+      ),
       if (due > 0) ...[
         const SizedBox(height: 16),
         ListTile(tileColor: mint, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
