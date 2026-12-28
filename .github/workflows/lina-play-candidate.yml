@@ -1,0 +1,58 @@
+name: Khutwa Play bundle verification
+on:
+  push:
+    branches: ['codex/lina-speech-feedback']
+    paths:
+      - 'release-prep/lina/**'
+      - '.github/workflows/lina-play-candidate.yml'
+      - 'studio/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lina-play-candidate-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify-unsigned-bundle:
+    if: github.ref_name == 'codex/lina-speech-feedback'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.38.0'
+          channel: stable
+          cache: true
+      - name: Prepare Android 36 and offline media toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-core python3-pil ffmpeg
+          sdkmanager --install 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358'
+      - name: Obtain pinned official Android bundletool
+        run: |
+          curl --fail --location --retry 3 https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar --output "$RUNNER_TEMP/bundletool.jar"
+          java -jar "$RUNNER_TEMP/bundletool.jar" version
+          echo "BUNDLETOOL_JAR=$RUNNER_TEMP/bundletool.jar" >> "$GITHUB_ENV"
+      - name: Verify scripts and build unsigned internal validation bundle
+        run: |
+          bash -n release-prep/lina/build_candidate.sh
+          python3 -m py_compile release-prep/lina/verify_candidate.py
+          # Disposable identity for verification only. Never register it in Play.
+          bash release-prep/lina/build_candidate.sh app.khutwa.validation.lina 1
+      - name: Upload verified unsigned validation bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: Khutwa-Lina-1.0-UNSIGNED-VALIDATION
+          path: build/lina-play-candidate/output/
+          if-no-files-found: error
+          retention-days: 14
