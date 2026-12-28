@@ -1,4 +1,7 @@
 import 'dart:convert';
+import 'dart:async';
+import 'dart:io';
+import 'package:record/record.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:video_player/video_player.dart';
 import 'package:flutter/services.dart';
@@ -16,6 +19,7 @@ part 'illustrated_video.dart';
 part 'reference_art.dart';
 part 'reference_ui.dart';
 part 'speaking.dart';
+part 'voice_replay.dart';
 part 'daily_life.dart';
 part 'lesson.dart';
 
