@@ -19,7 +19,7 @@ const atlasConcepts=['Guten Morgen','heißen / sein','aus / in','Zahlen','Wo? / 
 List<AtlasNode> atlasFor(String level){
  if(level=='A1'){
   final units=khutwaChapters.where((c)=>c.level=='A1').expand((c)=>c.lessons).toList();
-  return List.generate(units.length,(i){return AtlasNode(units[i],atlasLabels[i],atlasConcepts[i],i.isEven?.27:.73,(i+1)/(units.length+1));});
+  return List.generate(units.length,(i){return AtlasNode(units[i],atlasLabels[i],atlasConcepts[i],i.isEven ? .27 : .73,(i+1)/(units.length+1));});
  }
  final units=originalCourseUnits.where((u)=>u.level==level).toList();
  return List.generate(units.length,(i)=>AtlasNode(units[i],units[i].name,units[i].level,.5, .18+(i+1)*.55/(units.length+1)));

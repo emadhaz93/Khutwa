@@ -221,6 +221,8 @@ class _StudyDeskState extends State<StudyDesk> {
   final completed=units.where((u)=>lessonExerciseReady(store,u)&&lessonVocabularyReady(store,u)).length;
   final due=store.dueToday(level);
   final wordDue=store.dueWords(level);
+  final words=lessonWords(unit);
+  final preview=words.where((w)=>store.wordMemory(w)==null||store.wordMemory(w)!.failed).firstOrNull??words.firstOrNull;
   final errors=reviewSources.where((u)=>u.level==level).fold<int>(0,(sum,u)=>sum+store.mistakes(u).length);
   return Scaffold(bottomNavigationBar:NavigationBar(height:66,selectedIndex:tab,backgroundColor:bg,indicatorColor:tint,
     onDestinationSelected:(i)=>setState(()=>tab=i),destinations:const [
@@ -254,22 +256,40 @@ class _StudyDeskState extends State<StudyDesk> {
       ])))),icon:const Icon(Icons.expand_more,size:18),label:Text(level)),
     IconButton(key:const ValueKey('desk-settings'),tooltip:'إعدادات القراءة',onPressed:()=>readerSettings(context,store),icon:const Icon(Icons.tune_rounded)),
    ]),
-   gap(10),over('رحلتك في الألمانية'),gap(4),
-   Row(children:[Expanded(child:title('خطوتك التالية',size:24)),TextButton(onPressed:()=>directory(context,3),child:Text('$completed / ${units.length}',textDirection:TextDirection.ltr))]),
-   Container(padding:const EdgeInsets.all(16),decoration:BoxDecoration(color:ink,borderRadius:BorderRadius.circular(19)),
-    child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-     Row(children:[Expanded(child:Text(unit.name,style:const TextStyle(color:Colors.white,fontSize:22,fontWeight:FontWeight.bold))),
-      const SizedBox(width:10),const Icon(Icons.auto_stories_outlined,color:Color(0xffb6e5cc),size:32)]),
-     gap(6),Text(unit.goal,style:const TextStyle(color:Colors.white70,fontSize:13,height:1.5)),gap(12),
-     FilledButton.icon(key:const ValueKey('desk-lesson'),style:FilledButton.styleFrom(backgroundColor:const Color(0xffc4efc7),foregroundColor:ink),
-      onPressed:()=>pushPage(context,unit.exam?AcademyBrief(unit:unit,store:store):LearningJourney(unit:unit,store:store)),icon:const Icon(Icons.play_arrow_rounded),label:Text(unit.exam?'ابدأ الاختبار':'تابع الدرس')),
-    ])),gap(10),
+   gap(10),
    Row(children:[
-    Expanded(child:OutlinedButton.icon(key:const ValueKey('desk-practice'),onPressed:()=>practice(context),icon:const Icon(Icons.forum_outlined,size:20),label:const Text('طبّق اللغة'))),
-    const SizedBox(width:8),
-    Expanded(child:OutlinedButton.icon(key:const ValueKey('desk-review'),onPressed:()=>setState(()=>tab=3),
-      icon:const Icon(Icons.history_rounded,size:20),label:Text(due.length+wordDue.length>0?'راجع (${due.length+wordDue.length})':'راجع'))),
-   ]),gap(19),
+    Expanded(child:Text('الألمانية · $level',style:const TextStyle(color:subdued,fontSize:13,fontWeight:FontWeight.w600))),
+    TextButton(onPressed:()=>directory(context,3),child:Text('$completed من ${units.length} دروس',style:const TextStyle(fontSize:13))),
+   ]),
+   LinearProgressIndicator(value:units.isEmpty?0.0:completed/units.length,minHeight:4,borderRadius:BorderRadius.circular(4)),
+   gap(16),
+   if(preview!=null) ...[
+     DecoratedBox(decoration:const BoxDecoration(border:Border(bottom:BorderSide(color:ruleColor))),
+      child:Padding(padding:const EdgeInsets.only(bottom:16),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+        over('عبارتك التالية'),gap(6),
+        Text(preview.term.german,textDirection:TextDirection.ltr,textAlign:TextAlign.left,
+         style:const TextStyle(fontFamily:'NotoSans',color:ink,fontSize:29,height:1.22,fontWeight:FontWeight.w800)),
+        gap(8),Text(preview.term.arabic,style:const TextStyle(fontSize:15,color:subdued,height:1.5)),
+      ]))),
+     gap(12),
+   ],
+   Row(crossAxisAlignment:CrossAxisAlignment.start,children:[
+     Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+       over(unit.exam?'مهمة الفصل':'درسك التالي'),gap(3),title(unit.name,size:22),small(unit.goal),
+     ])),
+     const SizedBox(width:10),
+     FilledButton(key:const ValueKey('desk-lesson'),style:FilledButton.styleFrom(minimumSize:const Size(90,54),padding:const EdgeInsets.symmetric(horizontal:14)),
+       onPressed:()=>pushPage(context,unit.exam?AcademyBrief(unit:unit,store:store):LearningJourney(unit:unit,store:store)),
+       child:Text(unit.exam?'اختبر':'ابدأ')),
+   ]),
+   gap(12),
+   Row(children:[
+    Expanded(child:TextButton.icon(key:const ValueKey('desk-practice'),onPressed:()=>practice(context),icon:const Icon(Icons.forum_outlined,size:19),label:const Text('محادثة تطبيقية',style:TextStyle(fontSize:13)))),
+    const SizedBox(width:4),
+    Expanded(child:TextButton.icon(key:const ValueKey('desk-review'),onPressed:()=>setState(()=>tab=3),
+      icon:const Icon(Icons.history_rounded,size:19),label:Text(due.length+wordDue.length>0?'راجع (${due.length+wordDue.length})':'المراجعة',style:const TextStyle(fontSize:13)))),
+   ]),
+   const Divider(),gap(6),
    Row(children:[Expanded(child:title('مسار التعلّم',size:22)),TextButton(onPressed:()=>setState(()=>tab=1),child:const Text('كل الدروس'))]),
    for(final chapter in khutwaChapters.where((c)=>c.level==level))...[
     CourseTrail(name:chapter.name,number:chapter.number,units:[...chapter.lessons,chapter.transfer],store:store,current:unit,
@@ -305,26 +325,37 @@ class CourseTrail extends StatelessWidget {
  final ValueChanged<AcademyUnit> onOpen;
  bool done(AcademyUnit u)=>lessonExerciseReady(store,u)&&(u.exam||lessonVocabularyReady(store,u));
  @override Widget build(BuildContext context)=>Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-   Container(padding:const EdgeInsets.symmetric(horizontal:12,vertical:10),decoration:BoxDecoration(color:tint,borderRadius:BorderRadius.circular(12)),
-     child:Row(children:[Expanded(child:title(name,size:17)),Text('${units.where(done).length}/${units.length}',textDirection:TextDirection.ltr,style:const TextStyle(color:accent,fontWeight:FontWeight.bold))])),
-   gap(8),
-   for(int row=0;row<(units.length+2)~/3;row++)...[
-     Row(crossAxisAlignment:CrossAxisAlignment.start,children:[
-       for(int col=0;col<3;col++)Expanded(child:row*3+col>=units.length?const SizedBox.shrink():node(units[row*3+col],row*3+col)),
-     ]),gap(8),
-   ],
+   Row(children:[
+     Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+       over('الفصل $number'),gap(3),title(name,size:18),
+     ])),
+     Text('${units.where(done).length} من ${units.length}',style:const TextStyle(fontSize:12,fontWeight:FontWeight.w600,color:subdued)),
+   ]),gap(10),
+   for(int i=0;i<units.length;i++)node(units[i],i),
  ]);
  Widget node(AcademyUnit u,int i){
    final passed=done(u),active=u.id==current.id;
    return Semantics(button:true,label:'${u.name}، ${passed?'اجتزت المعيار':active?'الدرس التالي':'متاح'}',
-     child:InkWell(key:ValueKey('trail-${u.id}'),onTap:()=>onOpen(u),borderRadius:BorderRadius.circular(12),child:Padding(
-       padding:const EdgeInsets.symmetric(horizontal:3,vertical:8),child:Column(children:[
-        Container(width:54,height:54,decoration:BoxDecoration(color:active?accent:passed?tint:surface,
-          shape:BoxShape.circle,border:Border.all(color:active?accent:passed?positive:ruleColor,width:active?3:1.5)),
-          child:Icon(passed?Icons.check_rounded:u.exam?Icons.flag_outlined:active?Icons.play_arrow_rounded:Icons.menu_book_outlined,
-            color:active?Colors.white:passed?positive:ink,size:25)),
-        gap(6),Text(u.name,textAlign:TextAlign.center,style:TextStyle(fontSize:12,height:1.5,fontWeight:active?FontWeight.bold:FontWeight.w500,color:active?accent:ink)),
-        if(active)Text('التالي',style:const TextStyle(color:accent,fontSize:11,fontWeight:FontWeight.bold)),
-       ]))));
+    child:InkWell(key:ValueKey('trail-${u.id}'),onTap:()=>onOpen(u),borderRadius:BorderRadius.circular(10),
+      child:IntrinsicHeight(child:Row(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+        SizedBox(width:34,child:Column(children:[
+          Container(width:30,height:30,alignment:Alignment.center,decoration:BoxDecoration(
+           color:active?accent:passed?tint:bg,shape:BoxShape.circle,border:Border.all(color:active?accent:passed?positive:ruleColor,width:1.5)),
+           child:passed?const Icon(Icons.check_rounded,size:17,color:positive):Text('${i+1}'.padLeft(2,'0'),
+            style:TextStyle(fontFamily:'NotoSans',fontWeight:FontWeight.bold,fontSize:11,color:active?Colors.white:subdued))),
+          if(i+1<units.length)Expanded(child:Container(width:1.5,color:ruleColor)),
+        ])),
+        const SizedBox(width:10),
+        Expanded(child:Padding(padding:const EdgeInsets.only(bottom:10),child:Container(
+          padding:const EdgeInsets.symmetric(horizontal:12,vertical:9),decoration:BoxDecoration(color:active?tint:Colors.transparent,borderRadius:BorderRadius.circular(10)),
+          child:Row(children:[
+           Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisAlignment:MainAxisAlignment.center,children:[
+            Text(u.name,style:TextStyle(fontSize:15,height:1.5,fontWeight:active?FontWeight.bold:FontWeight.w500,color:ink)),
+            Text(u.exam?'اختبار مستقل':active?'تابع من هنا':passed?'اجتزت المعيار':'شرح وتطبيق',style:const TextStyle(fontSize:11,color:subdued)),
+           ])),
+           const SizedBox(width:5),
+           Icon(active?Icons.play_arrow_rounded:u.exam?Icons.flag_outlined:Icons.chevron_left_rounded,color:active?accent:subdued,size:20),
+          ]))))),
+      ]))));
  }
 }

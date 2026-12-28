@@ -1,8 +1,8 @@
 part of 'main.dart';
 
-const bg=Color(0xfff8faf7), surface=Color(0xffedf1eb), accent=Color(0xff126357),
-  subdued=Color(0xff4d615c), ink=Color(0xff152f31), rust=Color(0xffa52e24),
-  marker=Color(0xffb8502a), ruleColor=Color(0xffc5d0c9), tint=Color(0xffdcece4),
+const bg=Color(0xfffcfaf7), surface=Color(0xfff1eeea), accent=Color(0xff5639b5),
+  subdued=Color(0xff625b70), ink=Color(0xff241d35), rust=Color(0xffa52e24),
+  marker=Color(0xffb8502a), ruleColor=Color(0xffd9d3df), tint=Color(0xffeee9fb),
   positive=Color(0xff00624e);
 
 // Measured from the date of an actual recall. Opening a page never earns credit.

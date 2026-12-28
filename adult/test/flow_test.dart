@@ -241,6 +241,7 @@ void main(){
   expect(find.byKey(const ValueKey('desk-lesson')),findsOneWidget);
   expect(find.byKey(const ValueKey('desk-practice')),findsOneWidget);
   expect(find.byKey(const ValueKey('trail-a1-kh01-01')),findsOneWidget);
+  expect(find.text('Guten Tag!'),findsOneWidget);
   await tapControl(t,'desk-lesson');expect(find.byType(LearningJourney),findsOneWidget);
   await tapControl(t,'journey-lesson');expect(find.byType(AcademyBrief),findsOneWidget);
   await t.tap(find.byType(BackButton));await t.pumpAndSettle();
