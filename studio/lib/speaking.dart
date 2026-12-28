@@ -1,4 +1,31 @@
 part of 'main.dart';
+// Ordered word comparison only; it does not analyze acoustic pronunciation.
+class SpokenWordComparison {
+  const SpokenWordComparison(this.expected,this.extra);
+  final List<String> expected,extra;
+  static List<String> _tokens(String s)=>s.toLowerCase()
+    .split(RegExp(r'[\s.,!?;:…„“”"()،؟]+')).where((w)=>w.isNotEmpty).toList();
+  static SpokenWordComparison compare(String model,String response){
+    final a=_tokens(model),b=_tokens(response);
+    final dp=List.generate(a.length+1,(_)=>List<int>.filled(b.length+1,0));
+    for(int i=a.length-1;i>=0;i--){
+      for(int j=b.length-1;j>=0;j--){
+        dp[i][j]=a[i]==b[j]?1+dp[i+1][j+1]:
+          (dp[i+1][j]>=dp[i][j+1]?dp[i+1][j]:dp[i][j+1]);
+      }
+    }
+    final missing=<String>[],extra=<String>[];
+    int i=0,j=0;
+    while(i<a.length&&j<b.length){
+      if(a[i]==b[j]){i++;j++;}
+      else if(dp[i+1][j]>=dp[i][j+1]){missing.add(a[i++]);}
+      else{extra.add(b[j++]);}
+    }
+    missing.addAll(a.skip(i));extra.addAll(b.skip(j));
+    return SpokenWordComparison(List.unmodifiable(missing),List.unmodifiable(extra));
+  }
+}
+
 class SpeakingPage extends StatefulWidget{
   const SpeakingPage({super.key,required this.unit,required this.phrases,this.title,this.level});
   final String? title,level;
@@ -58,6 +85,7 @@ class _SpeakingPageState extends State<SpeakingPage>{
     final exact=finalResult&&heard.isNotEmpty&&Exercise.normalize(heard)==Exercise.normalize(phrase[0]);
     final articleTip=finalResult && !exact && Exercise.normalize(phrase[0]).contains('einen kaffee') &&
       RegExp(r'\bein kaffee\b').hasMatch(Exercise.normalize(heard));
+    final difference=finalResult && heard.isNotEmpty && !exact ? SpokenWordComparison.compare(phrase[0],heard) : null;
     return Scaffold(appBar:AppBar(title:Text(widget.title ?? widget.unit.title),actions:[Padding(padding:const EdgeInsetsDirectional.only(end:14),child:Center(child:badge(widget.level ?? widget.unit.level)))]),
       body:ListView(padding:const EdgeInsets.all(20),children:[
         progress((at+1)/widget.phrases.length),const SizedBox(height:35),
@@ -83,6 +111,26 @@ class _SpeakingPageState extends State<SpeakingPage>{
           onPressed:busy?null:switchMode,icon:Icon(writing?Icons.mic_none:Icons.keyboard_outlined),
           label:Text(writing?'استخدم الميكروفون':'تدرّب بالكتابة'))),
         if(heard.isNotEmpty)...[const SizedBox(height:12),panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[caption(writing?'كتبت':'النص الذي التقطه الجهاز'),german(heard),if(finalResult)Text(exact?'طابقت الجملة المطلوبة.':articleTip?'نقول einen Kaffee لأن Kaffee اسم مذكّر في حالة النصب.':'قارن إجابتك بالمثال وحاول مجددًا.')]),color:exact?mint:Colors.white)],
+        if(difference!=null && (difference.expected.isNotEmpty||difference.extra.isNotEmpty))...[
+          const SizedBox(height:12),
+          panel(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+            heading('قارن الكلمات'),
+            if(difference.expected.isNotEmpty)...[
+              caption('كلمات النموذج التي لم تطابق ترتيب إجابتك'),
+              Wrap(spacing:6,runSpacing:6,children:[
+                for(final word in difference.expected)
+                  OutlinedButton.icon(onPressed:listening?null:()=>speak(context,word),
+                    icon:const Icon(Icons.volume_up_outlined,size:16),label:german(word,size:15)),
+              ]),
+            ],
+            if(difference.extra.isNotEmpty)...[
+              const SizedBox(height:8),caption('كلمات إضافية أو مختلفة في إجابتك'),
+              german(difference.extra.join(' '),size:17),
+            ],
+            const SizedBox(height:8),
+            caption('هذه مقارنة نصية للكلمات، وليست تحديدًا لأخطاء الأصوات أو تقييمًا للنطق.'),
+          ])),
+        ],
         if(message.isNotEmpty)...[const SizedBox(height:12),panel(Text(message),color:const Color(0xffffeee4))],
         const SizedBox(height:16),Row(children:[Expanded(child:OutlinedButton.icon(onPressed:listening?null:()=>speak(context,phrase[0]),icon:const Icon(Icons.volume_up_outlined),label:const Text('استمع'))),const SizedBox(width:9),Expanded(child:OutlinedButton.icon(onPressed:()=>setState(()=>translation=!translation),icon:const Icon(Icons.translate),label:const Text('ترجمة')))]),
         const SizedBox(height:15),caption('التعرّف على النص يعتمد على خدمة الكلام في جهازك وقد يحتاج إلى اتصال. ليس تقييمًا علميًا لدقة النطق ولا يمنح نقاطًا للدرس.')
