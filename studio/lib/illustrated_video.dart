@@ -73,9 +73,13 @@ class _IllustratedVideoPageState extends State<IllustratedVideoPage>{
         if(snap.connectionState!=ConnectionState.done)return const Center(child:CircularProgressIndicator());
         return ValueListenableBuilder<VideoPlayerValue>(valueListenable:player,builder:(context,value,_){
           if(value.hasError)return panel(const Text('حدث خطأ في تشغيل الفيديو.'));
+          final duration=value.duration.inMilliseconds;
+          if(duration<=0)return panel(const Text('مدة الفيديو غير متاحة.'));
+          final played=(100*value.position.inMilliseconds/duration).floor().clamp(0,100);
           return Column(children:[
             AspectRatio(aspectRatio:value.aspectRatio,child:VideoPlayer(player)),
             VideoProgressIndicator(player,allowScrubbing:true,padding:const EdgeInsets.symmetric(vertical:10)),
+            Text('التشغيل: $played%',textDirection:TextDirection.rtl),
             OutlinedButton.icon(onPressed:playOrPause,
               icon:Icon(value.isPlaying?Icons.pause_rounded:Icons.play_arrow_rounded),
               label:Text(value.isPlaying?'إيقاف الفيديو مؤقتًا':'شغّل الفيديو')),
