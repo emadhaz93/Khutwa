@@ -236,6 +236,9 @@ class _StudyDeskState extends State<StudyDesk> {
      _=>Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[title('مراجعتك',size:24),gap(8),small('استرجع ما تعلّمته وصحّح أخطاءك.'),gap(16),
        if(due.isNotEmpty)FilledButton.icon(key:const ValueKey('tab-due'),onPressed:()=>practice(context,scene:due.first),icon:const Icon(Icons.history_rounded),label:Text('راجع الآن · ${due.length}'))
        else small('لا توجد مراجعات مستحقة للمواقف الآن.'),gap(12),
+       if(store.dueWords(level).isNotEmpty)...[
+         FilledButton.icon(key:const ValueKey('tab-vocab'),onPressed:()=>pushPage(context,WordPractice(store:store,items:store.dueWords(level))),icon:const Icon(Icons.psychology_outlined),label:Text('كلمات للمراجعة · ${store.dueWords(level).length}')),gap(10),
+       ],
        OutlinedButton.icon(key:const ValueKey('tab-errors'),onPressed:()=>directory(context,5),icon:const Icon(Icons.edit_note),label:Text('دفتر الأخطاء · $errors')),gap(12),
        OutlinedButton.icon(onPressed:()=>directory(context,3),icon:const Icon(Icons.insights_outlined),label:const Text('سجل الإتقان والنتائج')),gap(16),
        for(final item in season(level))ListTile(title:Text(item.title),subtitle:small(reviewDate(store,item)),leading:const Icon(Icons.history_edu_outlined),onTap:()=>practice(context,scene:item)),
@@ -258,7 +261,7 @@ class _StudyDeskState extends State<StudyDesk> {
       const SizedBox(width:10),const Icon(Icons.auto_stories_outlined,color:Color(0xffb6e5cc),size:32)]),
      gap(6),Text(unit.goal,style:const TextStyle(color:Colors.white70,fontSize:13,height:1.5)),gap(12),
      FilledButton.icon(key:const ValueKey('desk-lesson'),style:FilledButton.styleFrom(backgroundColor:const Color(0xffc4efc7),foregroundColor:ink),
-      onPressed:()=>pushPage(context,AcademyBrief(unit:unit,store:store)),icon:const Icon(Icons.play_arrow_rounded),label:Text(unit.exam?'ابدأ الاختبار':'تابع الدرس')),
+      onPressed:()=>pushPage(context,unit.exam?AcademyBrief(unit:unit,store:store):LearningJourney(unit:unit,store:store)),icon:const Icon(Icons.play_arrow_rounded),label:Text(unit.exam?'ابدأ الاختبار':'تابع الدرس')),
     ])),gap(10),
    Row(children:[
     Expanded(child:OutlinedButton.icon(key:const ValueKey('desk-practice'),onPressed:()=>practice(context),icon:const Icon(Icons.forum_outlined,size:20),label:const Text('طبّق اللغة'))),
@@ -269,10 +272,10 @@ class _StudyDeskState extends State<StudyDesk> {
    Row(children:[Expanded(child:title('مسار التعلّم',size:22)),TextButton(onPressed:()=>setState(()=>tab=1),child:const Text('كل الدروس'))]),
    for(final chapter in khutwaChapters.where((c)=>c.level==level))...[
     CourseTrail(name:chapter.name,number:chapter.number,units:[...chapter.lessons,chapter.transfer],store:store,current:unit,
-      onOpen:(u)=>pushPage(context,AcademyBrief(unit:u,store:store))),gap(16),
+      onOpen:(u)=>pushPage(context,u.exam?AcademyBrief(unit:u,store:store):LearningJourney(unit:u,store:store))),gap(16),
    ],
    CourseTrail(name:level=='A1'?'تدريبات إضافية':'وحدات المستوى',number:level,units:academyUnits.where((u)=>u.level==level).toList(),
-     store:store,current:unit,onOpen:(u)=>pushPage(context,AcademyBrief(unit:u,store:store))),
+     store:store,current:unit,onOpen:(u)=>pushPage(context,u.exam?AcademyBrief(unit:u,store:store):LearningJourney(unit:u,store:store))),
    gap(12),small('المسار يعرض المحتوى المتاح حاليًا؛ لا يمثل منهجًا مكتملًا أو شهادة مستوى.'),
    gap(10),Row(children:[Expanded(child:TextButton.icon(onPressed:()=>directory(context,6),icon:const Icon(Icons.hub_outlined),label:const Text('خريطة المفاهيم'))),
      Expanded(child:TextButton.icon(onPressed:()=>directory(context,7),icon:const Icon(Icons.auto_stories_outlined),label:const Text('المراجع')))]),

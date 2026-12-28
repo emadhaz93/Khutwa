@@ -232,7 +232,9 @@ void main(){
   expect(find.byKey(const ValueKey('desk-lesson')),findsOneWidget);
   expect(find.byKey(const ValueKey('desk-practice')),findsOneWidget);
   expect(find.byKey(const ValueKey('trail-a1-kh01-01')),findsOneWidget);
-  await tapControl(t,'desk-lesson');expect(find.byType(AcademyBrief),findsOneWidget);
+  await tapControl(t,'desk-lesson');expect(find.byType(LearningJourney),findsOneWidget);
+  await tapControl(t,'journey-lesson');expect(find.byType(AcademyBrief),findsOneWidget);
+  await t.tap(find.byType(BackButton));await t.pumpAndSettle();
   await t.tap(find.byType(BackButton));await t.pumpAndSettle();
   await tapControl(t,'desk-level-menu');await tapControl(t,'desk-level-A2');expect(p.studyLevel,'A2');
   await tapControl(t,'desk-practice');expect(find.text(season('A2').first.title),findsOneWidget);
@@ -252,6 +254,24 @@ void main(){
   expect(find.byKey(const ValueKey('tab-errors')),findsOneWidget);await capture(t,key,'48-review-tab');
   await t.tap(find.byKey(const ValueKey('main-tab-0')));await t.pumpAndSettle();
   expect(find.byKey(const ValueKey('study-desk')),findsOneWidget);expect(t.takeException(),isNull);
+ });
+ test('word scheduling resets mistakes and never advances early',(){
+  final first=WordMemory.record(null,100,true);
+  expect(first.due,101);expect(WordMemory.record(first,100,true).due,101);
+  final next=WordMemory.record(first,101,true);expect(next.due,104);
+  final wrong=WordMemory.record(next,102,false);expect(wrong.due,102);expect(wrong.box,0);
+  for(final unit in originalCourseUnits){expect(lessonWords(unit),isNotEmpty);}
+ });
+ testWidgets('vocabulary recall records real answers',(t)async{
+  final p=Progress(await SharedPreferences.getInstance()),items=lessonWords(khutwaChapter01.lessons.first);
+  await t.pumpWidget(MaterialApp(home:WordPractice(store:p,items:items)));await t.pumpAndSettle();
+  await t.enterText(find.byKey(const ValueKey('word-input')),items.first.term.german);
+  await tapControl(t,'word-action');
+  expect(p.wordMemory(items.first)?.due,p.currentDay+1);
+  await tapControl(t,'word-action');
+  await t.enterText(find.byKey(const ValueKey('word-input')),'wrong');
+  await tapControl(t,'word-action');expect(p.wordDue(items[1]),isTrue);
+  expect(p.dueWords('A1').map((w)=>w.id),contains(items[1].id));
  });
  testWidgets('reader opens on a real exercise and routes the index to voice and world',(t)async{
   t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);

@@ -25,6 +25,7 @@ part 'identity.dart';
 part 'story_data.dart';
 part 'reading.dart';
 part 'stories.dart';
+part 'learning_journey.dart';
 
 void main() async {WidgetsFlutterBinding.ensureInitialized();SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(statusBarColor:Colors.transparent,statusBarIconBrightness:Brightness.dark,statusBarBrightness:Brightness.light,systemNavigationBarColor:bg,systemNavigationBarIconBrightness:Brightness.dark));runApp(AdultApp(store:Progress(await SharedPreferences.getInstance())));}
 class Progress extends ChangeNotifier{
