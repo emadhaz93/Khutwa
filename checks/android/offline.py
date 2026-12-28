@@ -73,10 +73,11 @@ def tap(needle, *, scroll=False):
 
 def video_progress(items):
     percentages = [int(m.group(1)) for label, _ in items
-                   if (m := re.fullmatch(r'(\d{1,3})[%٪]', label))]
-    assert percentages, f'Video progress is unavailable: {items!r}'
+                   if (m := re.fullmatch(r'التشغيل:\s*(\d{1,3})[%٪]', label))]
+    assert percentages, f'Explicit played-position label unavailable: {items!r}'
     assert all(0 <= p <= 100 for p in percentages), percentages
-    return max(percentages)
+    assert len(set(percentages)) == 1, percentages
+    return percentages[0]
 
 
 def verify_video():
