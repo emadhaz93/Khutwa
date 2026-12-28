@@ -49,8 +49,6 @@ class _StudioLibraryState extends State<StudioLibrary> {
       child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 600),
         child: ListView(padding: const EdgeInsets.fromLTRB(18, 6, 18, 28), children: [
           Material(color: mint, borderRadius: BorderRadius.circular(18), child: Column(children: [
-            ListTile(leading: const Icon(Icons.auto_stories_outlined,color:teal),title:const Text('منهج لينا الخاص'),subtitle:const Text('خطوات لينا الخمس · دروس أصلية'),trailing:const Icon(Icons.chevron_left),onTap:()=>visit(LinaMethodHub(l:l))),
-            const Divider(height: 1, indent: 16, endIndent: 16),
             ListTile(leading: const Icon(Icons.headphones_rounded, color: teal),
               title: const Text('حوارات مسموعة'), subtitle: const Text('صوت بشري مع ترجمة · دون إنترنت'),
               trailing: const Icon(Icons.chevron_left), onTap: () => visit(const ListeningLibrary())),
@@ -63,11 +61,6 @@ class _StudioLibraryState extends State<StudioLibrary> {
               title: const Text('مرجع القواعد'),
               subtitle: const Text('شرح الدروس بحسب المستوى والموضوع'),
               trailing: const Icon(Icons.chevron_left), onTap: () => visit(GrammarLibrary(l: l, initialLevel: level))),
-            const Divider(height: 1, indent: 16, endIndent: 16),
-            ListTile(leading: const Icon(Icons.bookmarks_outlined, color: teal),
-              title: const Text('دليل الحياة في ألمانيا'),
-              subtitle: Text('48 عبارة · ${l.favorites.length} في المفضلة'),
-              trailing: const Icon(Icons.chevron_left), onTap: () => visit(LifeGuide(l: l))),
           ])),
           const SizedBox(height: 18),
           Row(children: [Expanded(child: heading('قصص ومقالات')),
