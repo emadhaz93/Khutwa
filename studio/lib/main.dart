@@ -16,6 +16,7 @@ part 'review.dart';
 part 'setup.dart';
 part 'library.dart';
 part 'listening.dart';
+part 'human_voice.dart';
 part 'illustrated_video.dart';
 part 'reference_art.dart';
 part 'reference_ui.dart';
