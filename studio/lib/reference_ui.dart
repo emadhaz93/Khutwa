@@ -5,51 +5,36 @@ class WelcomePage extends StatelessWidget {
   final VoidCallback onStart;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body:DecoratedBox(decoration:const BoxDecoration(gradient:LinearGradient(
-      begin:Alignment.topCenter,end:Alignment.bottomCenter,
-      colors:[Color(0xffdceefe),cream,cream],stops:[0,.56,1])),
-      child:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:560),
-        child:LayoutBuilder(builder:(context,size) {
-          final small=size.maxHeight<690;
-          final heroHeight=(size.maxHeight*.42).clamp(195.0,365.0).toDouble();
-          return SingleChildScrollView(child:ConstrainedBox(
-            constraints:BoxConstraints(minHeight:size.maxHeight),
-            child:Column(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[
-              Column(children:[
-                SizedBox(height:small?10:22),
-                brandLogo(size:small?49:60),
-                const SizedBox(height:7),
-                const Text('خطوة',style:TextStyle(fontWeight:FontWeight.w800,fontSize:32,color:ink,height:1.3)),
-                const Text('Khutwa',textDirection:TextDirection.ltr,
-                  style:TextStyle(fontFamily:'NotoSans',fontWeight:FontWeight.bold,fontSize:18,height:1.35,color:ink)),
-                const SizedBox(height:9),
-                Stack(children:[
-                  berlinPicture(height:heroHeight),
-                  const Positioned.fill(child:DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(
-                    begin:Alignment.topCenter,end:Alignment.bottomCenter,
-                    colors:[Color(0xffe3f0fc),Colors.transparent,Colors.transparent,cream],stops:[0,.1,.8,1])))),
-                ]),
-              ]),
-              const Padding(padding:EdgeInsets.fromLTRB(19,4,19,2),child:Column(children:[
-                Text('تعلّم الألمانية للحياة الحقيقية',textAlign:TextAlign.center,
-                  style:TextStyle(fontSize:23,fontWeight:FontWeight.w800,color:ink,height:1.5)),
-                SizedBox(height:7),
-                Text('أنا لينا. لنتدرّب معًا على مواقف من الحياة في ألمانيا.',
-                  textAlign:TextAlign.center,style:TextStyle(fontSize:15,height:1.6,color:muted)),
-              ])),
-              Column(children:[
-                Padding(padding:const EdgeInsets.fromLTRB(22,16,22,0),child:
-                  fullButton('ابدأ الآن',onStart,icon:Icons.arrow_forward_rounded)),
-                const SizedBox(height:10),
-                caption('تقدّمك محفوظ على جهازك دون حساب.'),
-                const SizedBox(height:4),const GermanRibbon(),
-              ]),
-            ])));
-        }),
-      ))),
-    ),
-  );
+  Widget build(BuildContext context)=>Scaffold(body:GlassBackdrop(
+    child:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:520),
+      child:LayoutBuilder(builder:(context,size)=>SingleChildScrollView(
+        padding:const EdgeInsets.fromLTRB(24,24,24,16),
+        child:ConstrainedBox(constraints:BoxConstraints(minHeight:(size.maxHeight-40).clamp(0.0,double.infinity).toDouble()),
+          child:Column(mainAxisAlignment:MainAxisAlignment.spaceBetween,crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+            const Center(child:GlassMark()),
+            const SizedBox(height:14),
+            const Text('KHUTWA · LINA',textDirection:TextDirection.ltr,textAlign:TextAlign.center,
+              style:TextStyle(fontSize:14,fontWeight:FontWeight.w800,letterSpacing:2,color:teal)),
+            const SizedBox(height:7),
+            const Text('خطوة لينا',textAlign:TextAlign.center,style:TextStyle(fontSize:32,fontWeight:FontWeight.w800,color:ink)),
+            const SizedBox(height:18),
+            GlassPanel(padding:const EdgeInsets.all(12),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+              ClipRRect(borderRadius:BorderRadius.circular(19),child:berlinPicture(height:(size.maxHeight*.29).clamp(150.0,245.0).toDouble())),
+              const SizedBox(height:15),
+              const Text('تعلّم الألمانية للحياة الحقيقية',textAlign:TextAlign.center,style:TextStyle(fontSize:23,fontWeight:FontWeight.w800,color:ink,height:1.5)),
+              const SizedBox(height:8),
+              const Text('أنا لينا. خطوة صغيرة كل يوم، نحو لغة تستخدمها بثقة.',textAlign:TextAlign.center,style:TextStyle(fontSize:15,color:muted,height:1.6)),
+              const SizedBox(height:14),
+            ])),
+            const SizedBox(height:20),
+            fullButton('ابدأ الآن',onStart,icon:Icons.arrow_forward_rounded),
+            const SizedBox(height:10),
+            Center(child:caption('تقدّمك محفوظ على جهازك دون حساب.')),
+          ]),
+        ),
+      )),
+    ))),
+  ));
 }
 
 class GermanRibbon extends StatelessWidget {
