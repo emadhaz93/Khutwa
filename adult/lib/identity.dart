@@ -355,7 +355,7 @@ class CourseTrail extends StatelessWidget {
            ])),
            const SizedBox(width:5),
            Icon(active?Icons.play_arrow_rounded:u.exam?Icons.flag_outlined:Icons.chevron_left_rounded,color:active?accent:subdued,size:20),
-          ]))))),
+          ])))),
       ]))));
  }
 }
