@@ -237,6 +237,19 @@ void main(){
   expect(find.byType(StudyDesk),findsOneWidget);
   expect(t.takeException(),isNull);
  });
+ testWidgets('persistent learning tabs open real course training and review screens',(t)async{
+  t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
+  final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey();
+  await t.pumpWidget(RepaintBoundary(key:key,child:AdultApp(store:p)));await t.pumpAndSettle();
+  await t.tap(find.byKey(const ValueKey('main-tab-1')));await t.pumpAndSettle();
+  expect(find.byType(AcademyPanel),findsOneWidget);await capture(t,key,'46-course-tab');
+  await t.tap(find.byKey(const ValueKey('main-tab-2')));await t.pumpAndSettle();
+  expect(find.byType(CoachSpace),findsOneWidget);await capture(t,key,'47-training-tab');
+  await t.tap(find.byKey(const ValueKey('main-tab-3')));await t.pumpAndSettle();
+  expect(find.byKey(const ValueKey('tab-errors')),findsOneWidget);await capture(t,key,'48-review-tab');
+  await t.tap(find.byKey(const ValueKey('main-tab-0')));await t.pumpAndSettle();
+  expect(find.byKey(const ValueKey('study-desk')),findsOneWidget);expect(t.takeException(),isNull);
+ });
  testWidgets('reader opens on a real exercise and routes the index to voice and world',(t)async{
   t.view.physicalSize=const Size(390,844);t.view.devicePixelRatio=1;addTearDown(t.view.resetPhysicalSize);addTearDown(t.view.resetDevicePixelRatio);
   final p=Progress(await SharedPreferences.getInstance()),key=GlobalKey();

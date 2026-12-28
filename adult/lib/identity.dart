@@ -195,9 +195,14 @@ class LevelStrip extends StatelessWidget {
   ]));
  });
 }
-class StudyDesk extends StatelessWidget {
+class StudyDesk extends StatefulWidget {
  const StudyDesk({super.key,required this.store});
  final Progress store;
+ @override State<StudyDesk> createState()=>_StudyDeskState();
+}
+class _StudyDeskState extends State<StudyDesk> {
+ Progress get store=>widget.store;
+ int tab=0;
  void practice(BuildContext context,{Scene? scene})=>Navigator.of(context).push(MaterialPageRoute<void>(
   builder:(_)=>ListenableBuilder(listenable:store,builder:(context,_)=>FocusSpace(
    key:ValueKey(store.studyLevel),store:store,initial:scene?.level==store.studyLevel?scene:null,
@@ -217,7 +222,26 @@ class StudyDesk extends StatelessWidget {
   final due=store.dueToday(level);
   final errors=reviewSources.where((u)=>u.level==level).fold<int>(0,(sum,u)=>sum+store.mistakes(u).length);
   final scene=store.initialScene(level);
-  return Scaffold(body:SafeArea(child:SingleChildScrollView(key:const ValueKey('study-desk'),padding:const EdgeInsets.fromLTRB(18,8,18,24),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+  return Scaffold(bottomNavigationBar:NavigationBar(height:66,selectedIndex:tab,backgroundColor:bg,indicatorColor:tint,
+    onDestinationSelected:(i)=>setState(()=>tab=i),destinations:const [
+      NavigationDestination(key:ValueKey('main-tab-0'),icon:Icon(Icons.home_outlined),selectedIcon:Icon(Icons.home_rounded),label:'الرئيسية'),
+      NavigationDestination(key:ValueKey('main-tab-1'),icon:Icon(Icons.menu_book_outlined),selectedIcon:Icon(Icons.menu_book_rounded),label:'المنهج'),
+      NavigationDestination(key:ValueKey('main-tab-2'),icon:Icon(Icons.record_voice_over_outlined),selectedIcon:Icon(Icons.record_voice_over_rounded),label:'تدريب'),
+      NavigationDestination(key:ValueKey('main-tab-3'),icon:Icon(Icons.history_rounded),label:'مراجعة'),
+    ]),body:SafeArea(child:tab!=0?SingleChildScrollView(key:ValueKey('desk-tab-$tab'),padding:const EdgeInsets.fromLTRB(18,12,18,24),child:switch(tab){
+     1=>AcademyPanel(store:store),
+     2=>Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[title('طبّق اللغة',size:24),gap(10),
+        FilledButton.icon(onPressed:()=>practice(context),icon:const Icon(Icons.forum_outlined),label:const Text('ابدأ موقفًا تفاعليًا')),
+        gap(10),OutlinedButton.icon(onPressed:()=>directory(context,2),icon:const Icon(Icons.near_me_outlined),label:const Text('مواقف الحياة')),
+        gap(24),CoachSpace(store:store)]),
+     _=>Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[title('مراجعتك',size:24),gap(8),small('استرجع ما تعلّمته وصحّح أخطاءك.'),gap(16),
+       if(due.isNotEmpty)FilledButton.icon(key:const ValueKey('tab-due'),onPressed:()=>practice(context,scene:due.first),icon:const Icon(Icons.history_rounded),label:Text('راجع الآن · ${due.length}'))
+       else small('لا توجد مراجعات مستحقة للمواقف الآن.'),gap(12),
+       OutlinedButton.icon(key:const ValueKey('tab-errors'),onPressed:()=>directory(context,5),icon:const Icon(Icons.edit_note),label:Text('دفتر الأخطاء · $errors')),gap(12),
+       OutlinedButton.icon(onPressed:()=>directory(context,3),icon:const Icon(Icons.insights_outlined),label:const Text('سجل الإتقان والنتائج')),gap(16),
+       for(final item in season(level))ListTile(title:Text(item.title),subtitle:small(reviewDate(store,item)),leading:const Icon(Icons.history_edu_outlined),onTap:()=>practice(context,scene:item)),
+     ]),
+    }):SingleChildScrollView(key:const ValueKey('study-desk'),padding:const EdgeInsets.fromLTRB(18,8,18,24),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
    Row(children:[
     const SizedBox(width:30,height:30,child:CustomPaint(painter:PrintMark())),const SizedBox(width:8),
     Expanded(child:Text('خطوة',style:const TextStyle(fontSize:24,fontWeight:FontWeight.bold,color:ink))),
@@ -232,15 +256,15 @@ class StudyDesk extends StatelessWidget {
        style:const TextStyle(color:accent,fontFamily:'NotoSans',fontWeight:FontWeight.bold)),const SizedBox(width:8),const Icon(Icons.chevron_left,size:18,color:accent)]),
      gap(7),LinearProgressIndicator(value:units.isEmpty?0.0:completed/units.length,backgroundColor:surface,color:accent,borderRadius:BorderRadius.circular(4)),
     ])))),
-   gap(8),Row(children:[Expanded(child:title('جلسة الدراسة',size:20)),TextButton(onPressed:()=>directory(context,1),child:const Text('كل الدروس'))]),
+   gap(8),Row(children:[Expanded(child:title('جلسة الدراسة',size:20)),TextButton(onPressed:()=>setState(()=>tab=1),child:const Text('كل الدروس'))]),
    DeskStep(key:const ValueKey('desk-lesson'),number:'01',label:'تعلّم',detail:unit.name,caption:unit.exam?'اختبار الفصل':'شرح · أمثلة · تمرين',icon:Icons.menu_book_outlined,onTap:()=>pushPage(context,AcademyBrief(unit:unit,store:store))),
    DeskStep(key:const ValueKey('desk-practice'),number:'02',label:'طبّق',detail:scene.title,caption:'فهم · تركيب · كتابة',icon:Icons.forum_outlined,onTap:()=>practice(context)),
    DeskStep(key:const ValueKey('desk-review'),number:'03',label:'راجع',
      detail:due.isNotEmpty?'مراجعة ${due.length} من المواقف':errors>0?'تصحيح $errors من الأخطاء':'لا توجد مراجعات مستحقة الآن',
      caption:due.isNotEmpty?'استرجاع من الذاكرة':errors>0?'دفتر الأخطاء':'تصفّح سجل التعلّم',icon:Icons.history_rounded,
      onTap:()=>due.isNotEmpty?practice(context,scene:due.first):directory(context,errors>0?5:3)),
-   gap(20),title('مختبر اللغة',size:20),gap(6),
-   for(final d in [(4,'المحادثة والنطق','تدريب صوتي',Icons.mic_none_rounded),(2,'مواقف الحياة','محاكاة تفاعلية',Icons.near_me_outlined),(1,'المنهج والاختبارات','دروس واختبارات تدريبية',Icons.fact_check_outlined),(3,'سجل التعلّم','نتائج ومراجعات',Icons.insights_outlined),(6,'خريطة المفاهيم','اربط ما تعلمته',Icons.hub_outlined),(7,'المراجع','مصادر التعلّم',Icons.auto_stories_outlined)])
+   gap(16),title('أدوات إضافية',size:19),gap(6),
+   for(final d in [(6,'خريطة المفاهيم','اربط ما تعلمته',Icons.hub_outlined),(7,'المراجع','مصادر التعلّم',Icons.auto_stories_outlined)])
     ListTile(key:ValueKey('desk-tool-${d.$1}'),contentPadding:EdgeInsets.zero,leading:Icon(d.$4,color:accent),title:Text(d.$2),subtitle:small(d.$3),trailing:const Icon(Icons.chevron_left),onTap:()=>directory(context,d.$1)),
   ]))));
  }
