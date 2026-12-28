@@ -85,7 +85,7 @@ class _HumanListeningDrillState extends State<HumanListeningDrill> with WidgetsB
   @override void dispose(){WidgetsBinding.instance.removeObserver(this);unawaited(player.close().catchError((Object _){}));super.dispose();}
   Future<void> play()async{
     if(busy||finished)return;
-    setState(()=>{busy=true,error=''});
+    setState((){busy=true;error='';});
     try{
       await player.play(widget.bank.questions[index].clip.file);
       if(mounted)setState(()=>heard=true);
