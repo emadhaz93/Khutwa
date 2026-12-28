@@ -54,6 +54,14 @@ class Contents extends StatelessWidget{
             final nav=Navigator.of(context);
             try{await store.selectLevel(l);if(context.mounted)nav.pop();}catch(_){if(context.mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذّر حفظ المستوى')));}
           })]),
+        gap(18),
+        if(due.isNotEmpty)...[
+          over('أولوية اليوم'),gap(6),
+          FilledButton.icon(key:const ValueKey('priority-review'),onPressed:()=>Navigator.pop(context,due.first),
+            icon:const Icon(Icons.history_rounded),label:Text('راجع الآن · ${due.length}')),
+          gap(12),
+        ],
+        FlatAction(number:level,name:'أكمل دراستك',detail:'ارجع إلى المشهد التالي غير المكتمل',onTap:()=>Navigator.pop(context,store.initialScene(level))),
         gap(18),over('رسائل من برلين'),
         for(final s in season(level))ListTile(key:ValueKey('story-${s.id}'),contentPadding:EdgeInsets.zero,
           leading:Text('0${s.panel+1}',style:const TextStyle(fontSize:17,fontFamily:'NotoSerif',color:accent,fontWeight:FontWeight.bold)),
