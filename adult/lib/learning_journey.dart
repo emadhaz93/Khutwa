@@ -108,6 +108,24 @@ class _WordPracticeState extends State<WordPractice>{
      child:Text(done?'العودة':checked?'التالي':'تحقق من الكلمة')))));
  }
 }
+// Initial vocabulary retrieval is part of the lesson. Later scheduled reviews
+// remain in the review queue rather than blocking new material.
+bool lessonExerciseReady(Progress store,AcademyUnit unit)=>
+ (store.academyBest(unit.id)??-1)>=(unit.tasks.length*.8).ceil()&&store.mistakes(unit).isEmpty;
+bool lessonVocabularyReady(Progress store,AcademyUnit unit)=>lessonWords(unit).every((item){
+ final memory=store.wordMemory(item);
+ return memory!=null&&!memory.failed;
+});
+AcademyUnit journeySuggestedUnit(Progress store,String level){
+ for(final chapter in khutwaChapters.where((c)=>c.level==level)){
+  for(final unit in chapter.lessons){
+   if(!lessonExerciseReady(store,unit)||!lessonVocabularyReady(store,unit))return unit;
+  }
+  if(!lessonExerciseReady(store,chapter.transfer))return chapter.transfer;
+ }
+ final units=academyUnits.where((u)=>u.level==level).toList();
+ return units.firstWhere((u)=>!lessonExerciseReady(store,u)||!lessonVocabularyReady(store,u),orElse:()=>units.first);
+}
 class LearningJourney extends StatelessWidget{
  const LearningJourney({super.key,required this.unit,required this.store});
  final AcademyUnit unit;
@@ -115,12 +133,12 @@ class LearningJourney extends StatelessWidget{
  void open(BuildContext context,Widget page)=>Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>page));
  @override Widget build(BuildContext context)=>ListenableBuilder(listenable:store,builder:(context,_){
   final words=lessonWords(unit);
-  final studied=(store.academyBest(unit.id)??-1)>=(unit.tasks.length*.8).ceil()&&store.mistakes(unit).isEmpty;
+  final studied=lessonExerciseReady(store,unit);
   final fresh=words.where(store.wordDue).toList();
-  final learned=words.where((w)=>!store.wordDue(w)).length;
+  final learned=words.where((w)=>store.wordMemory(w)!=null&&!store.wordMemory(w)!.failed).length;
   final chapter1=unit.id.startsWith('a1-kh01');
   final chapter2=unit.id.startsWith('a1-kh02')||unit.id=='a1-time';
-  final ready=words.isNotEmpty&&fresh.isEmpty;
+  final ready=lessonVocabularyReady(store,unit);
   final count=(studied?1:0)+(ready?1:0);
   final String next=!studied?'ابدأ بالشرح والتطبيق':!ready&&words.isNotEmpty?'ثبّت مفردات الدرس':'جرّب الكلام والموقف العملي';
   return Scaffold(appBar:AppBar(title:Text('جلسة متكاملة · ${unit.level}')),body:ListView(padding:const EdgeInsets.fromLTRB(20,8,20,24),children:[
@@ -133,7 +151,7 @@ class LearningJourney extends StatelessWidget{
    stage(context,1,'افهم وطبّق','الشرح والقواعد والقراءة والاستماع والكتابة',studied?'اجتزت معيار التدريب':'ابدأ الدرس',
     Icons.menu_book_outlined,()=>open(context,AcademyBrief(unit:unit,store:store)),key:const ValueKey('journey-lesson')),
    if(words.isNotEmpty)...[
-    stage(context,2,'ثبّت الكلمات','${words.length} عبارات مرتبطة بالموضوع · $learned مجدولة للمراجعة',fresh.isEmpty?'تدرّب مرة أخرى':'استرجع من الذاكرة',
+    stage(context,2,'ثبّت الكلمات','${words.length} عبارات مرتبطة بالموضوع · $learned تم استرجاعها بنجاح',fresh.isEmpty?'تدرّب مرة أخرى':'استرجع من الذاكرة',
       Icons.psychology_outlined,()=>open(context,WordStudy(store:store,items:fresh.isEmpty?words:fresh)),key:const ValueKey('journey-words')),
     stage(context,3,'تكلّم','استمع ثم قارن الكلمات التي يتعرف عليها الجهاز. ليس تقييمًا دقيقًا للمخارج.', 'جرّب صوتك',Icons.mic_none_rounded,
       ()=>open(context,VoiceStudio(level:unit.level,customPhrases:words.map((w)=>VoicePhrase(w.term.german,w.term.arabic,w.term.tip)).toList())),key:const ValueKey('journey-voice')),
@@ -163,15 +181,16 @@ class WordStudy extends StatefulWidget{
 class _WordStudyState extends State<WordStudy> with WidgetsBindingObserver{
  int at=0,epoch=0;
  bool playing=false;
- final tts=FlutterTts();
+ FlutterTts? voice;
  String? problem;
  StudyTerm get term=>widget.items[at].term;
  @override void initState(){super.initState();WidgetsBinding.instance.addObserver(this);}
- Future<void> quiet()async{try{await tts.stop().timeout(const Duration(seconds:2));}catch(_){}}
+ Future<void> quiet()async{final tts=voice;if(tts==null)return;try{await tts.stop().timeout(const Duration(seconds:2));}catch(_){}}
  @override void didChangeAppLifecycleState(AppLifecycleState state){if(state!=AppLifecycleState.resumed){epoch++;unawaited(quiet());if(mounted)setState(()=>playing=false);}}
  Future<void> speak()async{
   if(playing)return;
   final token=++epoch,words=term.german;
+  final tts=voice??=FlutterTts();
   setState((){playing=true;problem=null;});
   try{
    await quiet();if(!mounted||token!=epoch)return;

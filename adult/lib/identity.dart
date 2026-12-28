@@ -216,10 +216,11 @@ class _StudyDeskState extends State<StudyDesk> {
   if(context.mounted&&result is Scene&&result.level==store.studyLevel)practice(context,scene:result);
  }
  @override Widget build(BuildContext context){
-  final level=store.studyLevel, unit=suggestedUnit(store,store.studyLevel);
+  final level=store.studyLevel, unit=journeySuggestedUnit(store,store.studyLevel);
   final units=originalCourseUnits.where((u)=>u.level==level).toList();
-  final completed=units.where((u)=>(store.academyBest(u.id)??-1)>=(u.tasks.length*.8).ceil()&&store.mistakes(u).isEmpty).length;
+  final completed=units.where((u)=>lessonExerciseReady(store,u)&&lessonVocabularyReady(store,u)).length;
   final due=store.dueToday(level);
+  final wordDue=store.dueWords(level);
   final errors=reviewSources.where((u)=>u.level==level).fold<int>(0,(sum,u)=>sum+store.mistakes(u).length);
   return Scaffold(bottomNavigationBar:NavigationBar(height:66,selectedIndex:tab,backgroundColor:bg,indicatorColor:tint,
     onDestinationSelected:(i)=>setState(()=>tab=i),destinations:const [
@@ -266,8 +267,8 @@ class _StudyDeskState extends State<StudyDesk> {
    Row(children:[
     Expanded(child:OutlinedButton.icon(key:const ValueKey('desk-practice'),onPressed:()=>practice(context),icon:const Icon(Icons.forum_outlined,size:20),label:const Text('طبّق اللغة'))),
     const SizedBox(width:8),
-    Expanded(child:OutlinedButton.icon(key:const ValueKey('desk-review'),onPressed:()=>due.isNotEmpty?practice(context,scene:due.first):directory(context,errors>0?5:3),
-      icon:const Icon(Icons.history_rounded,size:20),label:Text(due.isNotEmpty?'راجع (${due.length})':'راجع'))),
+    Expanded(child:OutlinedButton.icon(key:const ValueKey('desk-review'),onPressed:()=>setState(()=>tab=3),
+      icon:const Icon(Icons.history_rounded,size:20),label:Text(due.length+wordDue.length>0?'راجع (${due.length+wordDue.length})':'راجع'))),
    ]),gap(19),
    Row(children:[Expanded(child:title('مسار التعلّم',size:22)),TextButton(onPressed:()=>setState(()=>tab=1),child:const Text('كل الدروس'))]),
    for(final chapter in khutwaChapters.where((c)=>c.level==level))...[
@@ -302,7 +303,7 @@ class CourseTrail extends StatelessWidget {
  final Progress store;
  final AcademyUnit current;
  final ValueChanged<AcademyUnit> onOpen;
- bool done(AcademyUnit u)=>(store.academyBest(u.id)??-1)>=(u.tasks.length*.8).ceil()&&store.mistakes(u).isEmpty;
+ bool done(AcademyUnit u)=>lessonExerciseReady(store,u)&&(u.exam||lessonVocabularyReady(store,u));
  @override Widget build(BuildContext context)=>Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
    Container(padding:const EdgeInsets.symmetric(horizontal:12,vertical:10),decoration:BoxDecoration(color:tint,borderRadius:BorderRadius.circular(12)),
      child:Row(children:[Expanded(child:title(name,size:17)),Text('${units.where(done).length}/${units.length}',textDirection:TextDirection.ltr,style:const TextStyle(color:accent,fontWeight:FontWeight.bold))])),

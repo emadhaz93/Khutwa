@@ -262,6 +262,17 @@ void main(){
   final wrong=WordMemory.record(next,102,false);expect(wrong.due,102);expect(wrong.box,0);expect(WordMemory.record(wrong,102,true).due,103);
   for(final unit in originalCourseUnits){expect(lessonWords(unit),isNotEmpty);}
  });
+ test('journey keeps the lesson until initial vocabulary recall succeeds',()async{
+  final p=Progress(await SharedPreferences.getInstance());
+  final first=khutwaChapter01.lessons.first;
+  expect(journeySuggestedUnit(p,'A1').id,first.id);
+  await p.saveAcademy(first.id,first.tasks.length,first.tasks.length);
+  expect(journeySuggestedUnit(p,'A1').id,first.id);
+  for(final item in lessonWords(first)){await p.saveWord(item,true);}
+  expect(journeySuggestedUnit(p,'A1').id,khutwaChapter01.lessons[1].id);
+  await p.saveWord(lessonWords(first).first,false);
+  expect(journeySuggestedUnit(p,'A1').id,first.id);
+ });
  testWidgets('word study teaches terms before recall without claiming credit',(t)async{
   final p=Progress(await SharedPreferences.getInstance()),items=lessonWords(khutwaChapter01.lessons.first);
   await t.pumpWidget(MaterialApp(home:WordStudy(store:p,items:items)));await t.pumpAndSettle();
@@ -270,6 +281,7 @@ void main(){
   for(final item in items){expect(p.wordMemory(item),isNull);await tapControl(t,'word-study-next');}
   expect(find.byType(WordPractice),findsOneWidget);
   expect(find.byKey(const ValueKey('word-input')),findsOneWidget);
+  await t.pumpWidget(const SizedBox());await t.pumpAndSettle();
  });
  testWidgets('vocabulary recall records real answers',(t)async{
   final p=Progress(await SharedPreferences.getInstance()),items=lessonWords(khutwaChapter01.lessons.first);
