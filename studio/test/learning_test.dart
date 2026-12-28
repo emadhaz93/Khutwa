@@ -314,6 +314,45 @@ void main(){
     expect(restored.conversations[scene.id],3);
     expect(restored.dialogueDrafts.containsKey(scene.id),isFalse);
   });
+  testWidgets('typed vocabulary recall schedules a match but keeps a missed card due', (tester) async {
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    l.replyCards['recall:1']=['schön','جميل'];
+    l.replyCards['recall:2']=['Guten Morgen!','صباح الخير'];
+    final words=l.wordsDue();
+    tester.view.physicalSize=const Size(390,844);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(home:VocabularyPage(l:l,words:words)));
+    await tester.pumpAndSettle();
+    Future<void> tap(String label) async {
+      final item=find.text(label);
+      if(item.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(item,120,scrollable:find.byType(Scrollable).first);
+      }
+      await tester.ensureVisible(item);
+      await tester.tap(item);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(),isNull);
+    }
+    await tap('اختبر نفسك بالكتابة');
+    expect(find.text('جميل'),findsOneWidget);
+    expect(find.text('schön'),findsNothing);
+    await tester.enterText(find.byType(TextField),'schoen');
+    await tap('تحقق من الكتابة');
+    expect(find.text('طابقت النموذج!'),findsOneWidget);
+    await tap('متابعة');
+    await tester.enterText(find.byType(TextField),'Guten Abend');
+    await tap('تحقق من الكتابة');
+    expect(find.text('راجع الإجابة النموذجية'),findsOneWidget);
+    await tap('متابعة');
+    expect(find.text('أكملت مراجعة المفردات'),findsOneWidget);
+    final restored=(await tester.runAsync(()=>Learning.load()))!;
+    expect(restored.cards['recall:1']?['stage'],1);
+    expect(restored.cards['recall:2']?['stage'],0);
+    expect(restored.wordsDue().map((w)=>w.id),['recall:2']);
+  });
+
   test('saved guide phrases become scheduled cards and do not duplicate or leak after removal', () async {
     final l = await Learning.load();
     l.favorites.add('housing:3');
