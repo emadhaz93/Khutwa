@@ -49,6 +49,8 @@ class _StudioLibraryState extends State<StudioLibrary> {
       child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 600),
         child: ListView(padding: const EdgeInsets.fromLTRB(18, 6, 18, 28), children: [
           Material(color: mint, borderRadius: BorderRadius.circular(18), child: Column(children: [
+            ListTile(leading: const Icon(Icons.auto_stories_outlined,color:teal),title:const Text('منهج لينا الخاص'),subtitle:const Text('خطوات لينا الخمس · دروس أصلية'),trailing:const Icon(Icons.chevron_left),onTap:()=>visit(LinaMethodHub(l:l))),
+            const Divider(height: 1, indent: 16, endIndent: 16),
             ListTile(leading: const Icon(Icons.headphones_rounded, color: teal),
               title: const Text('حوارات مسموعة'), subtitle: const Text('صوت بشري مع ترجمة · دون إنترنت'),
               trailing: const Icon(Icons.chevron_left), onTap: () => visit(const ListeningLibrary())),
