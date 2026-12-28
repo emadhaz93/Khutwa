@@ -7,8 +7,8 @@ class LinaCheck {
   final int correct;
 }
 class LinaModule {
-  const LinaModule(this.id,this.title,this.goal,this.notice,this.examples,this.checks,this.task,this.model,this.translation);
-  final String id,title,goal,notice,task,model,translation;
+  const LinaModule(this.id,this.title,this.goal,this.notice,this.examples,this.checks,this.task,this.model,this.translation,{this.level='A1'});
+  final String id,title,goal,notice,task,model,translation,level;
   final List<List<String>> examples;
   final List<LinaCheck> checks;
 }
@@ -31,6 +31,90 @@ const linaMission=LinaModule(
   'موعدك الجديد يوم الجمعة الساعة الحادية عشرة. قل إنك ستأتي، ثم قارن إجابتك بالنموذج.',
   'Am Freitag komme ich um elf Uhr.','سآتي يوم الجمعة الساعة الحادية عشرة.'
 );
+
+const linaMissions=<LinaModule>[
+  linaMission,
+  LinaModule('request_a2','أطلب إصلاحًا في منزلي · A2',
+    'تصف المشكلة وتطلب إصلاحها بأدب.',
+    'مع seit نذكر نقطة البداية أو المدة المستمرة حتى الآن، ونستخدم المضارع غالبًا. بعد weil يأتي الفعل المصرف في نهاية الجملة التابعة.',
+    [
+      ['Seit gestern funktioniert die Heizung nicht.','التدفئة لا تعمل منذ أمس.'],
+      ['Könnten Sie bitte jemanden schicken?','هل يمكنكم إرسال أحد من فضلكم؟'],
+      ['Ich bin zu Hause, weil ich krank bin.','أنا في المنزل لأنني مريض.'],
+      ['Der Hausmeister kommt morgen.','سيأتي المسؤول عن المبنى غدًا.'],
+    ],
+    [
+      LinaCheck('كيف تقول إن العطل مستمر منذ أمس؟',['Seit gestern funktioniert die Heizung nicht.','Bis gestern funktioniert die Heizung nicht.'],0,'seit تعني منذ، بينما bis تعني حتى.'),
+      LinaCheck('اختر ترتيب الجملة بعد weil.',['weil ich bin krank','weil ich krank bin'],1,'الفعل المصرف bin في نهاية الجملة التابعة.'),
+      LinaCheck('أي طلب ألطف؟',['Schicken Sie sofort jemanden!','Könnten Sie bitte jemanden schicken?'],1,'Könnten Sie مع bitte صيغة طلب مهذبة.'),
+    ],
+    'الماء الساخن لا يعمل منذ صباح اليوم. أبلغ المسؤول واطلب الإصلاح.',
+    'Seit heute Morgen gibt es kein warmes Wasser. Könnten Sie das bitte reparieren lassen?','لا يوجد ماء ساخن منذ صباح اليوم. هل يمكنكم ترتيب إصلاحه من فضلكم؟',level:'A2'),
+  LinaModule('appointment_change_b1','أعيد ترتيب موعد · B1',
+    'تشرح سبب تعذّر الحضور وتقترح موعدًا بديلًا.',
+    'deshalb تربط السبب بالنتيجة وتأتي في أول موقع من جملة فعلها المصرف في الموقع الثاني. مع obwohl يأتي الفعل في نهاية الجملة التابعة، وهي تعبّر عن معنى رغم أن.',
+    [
+      ['Leider kann ich den Termin nicht wahrnehmen.','للأسف لا أستطيع الحضور في الموعد.'],
+      ['Ich muss arbeiten. Deshalb kann ich erst am Freitag kommen.','يجب أن أعمل؛ لذلك لا أستطيع الحضور إلا يوم الجمعة.'],
+      ['Wäre ein anderer Termin möglich?','هل يمكن تحديد موعد آخر؟'],
+      ['Obwohl es dringend ist, muss ich warten.','رغم أن الأمر عاجل، يجب أن أنتظر.'],
+    ],
+    [
+      LinaCheck('أي ترتيب صحيح بعد deshalb؟',['Deshalb ich kann nicht kommen.','Deshalb kann ich nicht kommen.'],1,'deshalb في الموقع الأول وkann في الموقع الثاني.'),
+      LinaCheck('ما معنى obwohl؟',['رغم أن','لأن'],0,'obwohl تعبّر عن التنازل، لا عن السبب.'),
+      LinaCheck('اختر اقتراحًا مهذبًا لموعد آخر.',['Wäre Freitag möglich?','Freitag ist unmöglich!'],0,'السؤال بصيغة wäre يترك مجالًا لاقتراح الطرف الآخر.'),
+    ],
+    'عندك موعد الثلاثاء لكنك تعمل. اطلب موعدًا الخميس واشرح السبب.',
+    'Leider arbeite ich am Dienstag. Wäre ein Termin am Donnerstag möglich?','للأسف أعمل يوم الثلاثاء. هل يمكن تحديد موعد يوم الخميس؟',level:'B1'),
+  LinaModule('compare_b2','أفاوض على حل عملي · B2',
+    'تعرض بديلين وتوازن بين الفائدة والتكلفة.',
+    'zwar … aber تُقرّ بنقطة ثم تذكر قيدًا. einerseits … andererseits تعرض جانبين. استخدم würde مع المصدر لتقديم اقتراح دون الجزم بقبوله.',
+    [
+      ['Die erste Lösung ist zwar günstig, aber zeitaufwendig.','الحل الأول قليل التكلفة، لكنه يستغرق وقتًا.'],
+      ['Einerseits sparen wir Geld, andererseits verlieren wir Zeit.','من جهة نوفر المال، ومن جهة أخرى نخسر الوقت.'],
+      ['Ich würde eine gemeinsame Lösung vorschlagen.','أقترح إيجاد حل مشترك.'],
+      ['Unter diesen Bedingungen wäre das machbar.','في ظل هذه الشروط سيكون ذلك ممكنًا.'],
+    ],
+    [
+      LinaCheck('أي أداة تعبر عن الإقرار ثم الاستدراك؟',['zwar … aber','sowohl … als auch'],0,'zwar … aber تقابل بين نقطة وقيد.'),
+      LinaCheck('اختر عرضًا متوازنًا.',['Nur meine Lösung ist richtig.','Einerseits ist es günstig, andererseits kostet es Zeit.'],1,'الصياغة الثانية تذكر ميزتين متعارضتين أو جانبين.'),
+      LinaCheck('أي تعبير يقدم اقتراحًا مشروطًا؟',['Ich würde einen Kompromiss vorschlagen.','Sie müssen zustimmen.'],0,'würde + المصدر تُستخدم هنا لتلطيف الاقتراح.'),
+    ],
+    'اقترح طريقة عمل توفر المال لكنها تتطلب وقتًا، ثم اذكر شرطًا لقبولها.',
+    'Die Lösung spart zwar Geld, braucht aber Zeit. Ich würde sie wählen, wenn wir genug Zeit haben.','يوفر الحل المال لكنه يتطلب وقتًا. سأختاره إذا كان لدينا وقت كافٍ.',level:'B2'),
+  LinaModule('evidence_c1','ألخّص الأدلة وأقيّمها · C1',
+    'تميّز بين استنتاج تدعمه البيانات وادعاء يحتاج دليلًا.',
+    'laut وzufolge تنسبان المعلومة إلى مصدر. deutet darauf hin تعبر عن استدلال دون يقين. لا تخلط بين Zusammenhang (ارتباط) وUrsache (سبب).',
+    [
+      ['Laut dem Bericht ist die Zahl der Anmeldungen gestiegen.','وفقًا للتقرير، ارتفع عدد طلبات التسجيل.'],
+      ['Die Daten deuten darauf hin, dass das Angebot bekannter geworden ist.','تشير البيانات إلى أن العرض أصبح أكثر شهرة.'],
+      ['Ein Zusammenhang ist erkennbar, aber die Ursache bleibt unklar.','يمكن ملاحظة ارتباط، لكن السبب ما زال غير واضح.'],
+      ['Weitere Untersuchungen wären erforderlich.','ستكون هناك حاجة إلى دراسات إضافية.'],
+    ],
+    [
+      LinaCheck('أي عبارة لا تدّعي اليقين؟',['Die Daten beweisen eindeutig die Ursache.','Die Daten deuten auf einen Zusammenhang hin.'],1,'deuten auf تعني تشير إلى، وليس تثبت السبب.'),
+      LinaCheck('ما الفرق بين Ursache وZusammenhang؟',['السبب مقابل الارتباط','الارتباط مقابل السبب'],0,'Ursache = السبب، Zusammenhang = الارتباط.'),
+      LinaCheck('كيف تنسب النتيجة إلى مصدر؟',['Laut dem Bericht …','Ohne jeden Zweifel …'],0,'laut تبيّن مصدر المعلومة.'),
+    ],
+    'لديك تقرير عن ارتفاع التسجيل. لخّص النتيجة دون الجزم بسببها.',
+    'Laut dem Bericht sind die Anmeldungen gestiegen. Ob das neue Angebot dafür ausschlaggebend war, bleibt offen.','وفقًا للتقرير ارتفعت التسجيلات. ويبقى غير محسوم ما إذا كان العرض الجديد العامل الحاسم في ذلك.',level:'C1'),
+  LinaModule('register_c2','أختار الأسلوب والنبرة · C2',
+    'تفرّق بين النقد المباشر والتحفظ الدبلوماسي وتكيّف الخطاب مع الجمهور.',
+    'عبارات مثل nicht ganz وdürfte قد تخفف حدة الحكم؛ لكن لا توجد صيغة مهذبة دائمًا بمعزل عن السياق. عبارة nicht unproblematisch قد تشير إلى مشكلة فعلية بأسلوب متحفظ.',
+    [
+      ['Das ist falsch.','هذا خطأ.'],
+      ['Diese Einschätzung erscheint mir nicht ganz überzeugend.','يبدو لي أن هذا التقييم ليس مقنعًا تمامًا.'],
+      ['Die Entscheidung ist nicht unproblematisch.','القرار لا يخلو من إشكالات.'],
+      ['Ich würde empfehlen, die Folgen genauer abzuwägen.','أوصي بموازنة الآثار بعناية أكبر.'],
+    ],
+    [
+      LinaCheck('أي عبارة تناسب اعتراضًا مهنيًا متحفظًا؟',['Das ist Unsinn!','Diese Einschätzung erscheint mir nicht ganz überzeugend.'],1,'الصياغة الثانية تعترض على التقييم دون مهاجمة الشخص.'),
+      LinaCheck('ما الذي قد توحي به nicht unproblematisch؟',['لا توجد أي مشكلة إطلاقًا','هناك تحفظ أو إشكال'],1,'النفي هنا يلطّف الإشارة إلى وجود إشكالات.'),
+      LinaCheck('اختر توصية تدعو إلى المراجعة دون فرض النتيجة.',['Ich würde empfehlen, die Folgen genauer abzuwägen.','Sie dürfen das nicht mehr diskutieren.'],0,'الصياغة الأولى توصية وليست أمرًا يمنع النقاش.'),
+    ],
+    'أعد صياغة اعتراض مباشر بحيث يلائم رسالة إلى لجنة مهنية.',
+    'Die vorgeschlagene Lösung erscheint mir angesichts der möglichen Folgen nicht ganz überzeugend. Ich würde eine erneute Prüfung empfehlen.','لا يبدو لي الحل المقترح مقنعًا تمامًا في ضوء الآثار المحتملة. وأوصي بإعادة دراسته.',level:'C2'),
+];
 
 const linaSoundModules=<LinaModule>[
   LinaModule('ich_ach','صوتا ich و ach',
@@ -68,11 +152,47 @@ const linaSoundModules=<LinaModule>[
 ];
 
 String linaPassedKey(LinaModule m)=>'studio.lina.method.v1.${m.id}';
+String linaScheduleKey(LinaModule m)=>'studio.lina.review.v1.${m.id}';
+List<LinaModule> get linaAllModules=>[...linaMissions,...linaSoundModules];
+
+class LinaReviewPlan{
+  const LinaReviewPlan(this.stage,this.due);
+  final int stage;
+  final String due;
+  static const intervals=[1,3,7,14,30];
+  static LinaReviewPlan? read(Learning l,LinaModule m){
+    final raw=l.prefs.getString(linaScheduleKey(m));
+    if(raw==null)return null;
+    try{
+      final json=jsonDecode(raw);
+      final stage=json['stage'],due=json['due'];
+      if(stage is! int||stage< -1||stage>=intervals.length||due is! String)return null;
+      final date=DateTime.tryParse(due);
+      if(date==null||Learning.date(date)!=due)return null;
+      return LinaReviewPlan(stage,due);
+    }catch(_){return null;}
+  }
+  static bool isDue(Learning l,LinaModule m,{DateTime? now}){
+    final old=read(l,m);
+    if(old==null)return l.prefs.getBool(linaPassedKey(m))==true;
+    return old.due.compareTo(Learning.date(now??DateTime.now()))<=0;
+  }
+  static Future<void> record(Learning l,LinaModule m,bool correct,{DateTime? now})async{
+    final day=now??DateTime.now(),today=Learning.date(day),old=read(l,m);
+    if(correct&&old!=null&&old.due.compareTo(today)>0)return;
+    final stage=correct?((old?.stage?? -1)+1).clamp(0,intervals.length-1).toInt():-1;
+    final due=Learning.date(DateTime(day.year,day.month,day.day+(correct?intervals[stage]:0)));
+    if(!await l.prefs.setString(linaScheduleKey(m),jsonEncode({'stage':stage,'due':due})))throw StateError('Could not save review');
+    if(correct&&!await l.prefs.setBool(linaPassedKey(m),true))throw StateError('Could not save understanding');
+  }
+}
+List<LinaModule> linaDueModules(Learning l,{DateTime? now})=>linaAllModules.where((m)=>LinaReviewPlan.isDue(l,m,now:now)).toList();
 
 class LinaMethodHub extends StatefulWidget {
-  const LinaMethodHub({super.key,required this.l, this.soundsOnly=false});
+  const LinaMethodHub({super.key,required this.l,this.soundsOnly=false,this.initialLevel,this.reviewOnly=false});
   final Learning l;
-  final bool soundsOnly;
+  final bool soundsOnly,reviewOnly;
+  final String? initialLevel;
   @override State<LinaMethodHub> createState()=>_LinaMethodHubState();
 }
 class _LinaMethodHubState extends State<LinaMethodHub>{
@@ -81,8 +201,8 @@ class _LinaMethodHubState extends State<LinaMethodHub>{
     if(mounted)setState((){});
   }
   @override Widget build(BuildContext context){
-    final modules=widget.soundsOnly?linaSoundModules:[linaMission];
-    return Scaffold(appBar:AppBar(title:Text(widget.soundsOnly?'مختبر النطق':'منهج لينا الخاص')),
+    final modules=widget.reviewOnly?linaDueModules(widget.l):widget.soundsOnly?linaSoundModules:linaMissions.where((m)=>m.level==(widget.initialLevel??widget.l.level)).toList();
+    return Scaffold(appBar:AppBar(title:Text(widget.reviewOnly?'مراجعة منهج لينا':widget.soundsOnly?'مختبر النطق':'منهج لينا الخاص')),
       body:ListView(padding:const EdgeInsets.all(16),children:[
         panel(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           heading('خطوات لينا الخمس'),
@@ -92,13 +212,14 @@ class _LinaMethodHubState extends State<LinaMethodHub>{
           caption('النتيجة هنا تعكس فهم الأمثلة، وليست قياسًا آليًا لجودة النطق.'),
         ]),color:mint),
         const SizedBox(height:12),
+        if(modules.isEmpty)panel(const Text('أنهيت مراجعة منهج لينا.')),
         for(final m in modules)
           Padding(padding:const EdgeInsets.only(bottom:10),child:panel(ListTile(
             contentPadding:EdgeInsets.zero,title:Text(m.title),subtitle:Text(m.goal),
             leading:Icon(widget.l.prefs.getBool(linaPassedKey(m))==true?Icons.check_circle:Icons.school_outlined,color:teal),
             trailing:const Icon(Icons.chevron_left),onTap:()=>visit(m),
           ))),
-        if(!widget.soundsOnly)caption('مسار A1–C2 الحالي باقٍ كما هو. تأليف بقية المنهج الجديد ومراجعته قيد التطوير.'),
+        if(!widget.soundsOnly&&!widget.reviewOnly)caption('مهمة أصلية إضافية في هذا المستوى. تحتاج مواءمة مستويات المنهج إلى مراجعة مستقلة.'),
       ]));
   }
 }
@@ -118,10 +239,7 @@ class _LinaMethodPageState extends State<LinaMethodPage>{
     final score=List.generate(m.checks.length,(i)=>selected[i]==m.checks[i].correct).where((v)=>v).length;
     setState(()=>saving=true);
     try{
-      if(score==m.checks.length){
-        final ok=await widget.l.prefs.setBool(linaPassedKey(m),true);
-        if(!ok)throw StateError('Progress not saved');
-      }
+      await LinaReviewPlan.record(widget.l,m,score==m.checks.length);
       if(mounted)setState(()=>result=score==m.checks.length?'تم حفظ اجتياز اختبار الفهم.':'النتيجة: ${score} من ${m.checks.length}. راجع الشرح وأعد المحاولة.');
     }catch(_){if(mounted)setState(()=>result='تعذّر حفظ النتيجة. حاول مجددًا.');}
     finally{if(mounted)setState(()=>saving=false);}
@@ -158,7 +276,8 @@ class _LinaMethodPageState extends State<LinaMethodPage>{
         ],
       ])),
       const SizedBox(height:12),panel(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-        heading('5 · ثبّت'),caption('أعد الاختبار لاحقًا دون النظر إلى الشرح. هذه النسخة تحفظ اجتياز أسئلة الفهم فقط.'),
+        heading('5 · ثبّت'),caption('تُجدول المراجعة بعد اجتياز الفهم: بعد يوم، ثم 3 و7 و14 و30 يومًا. عند الخطأ يمكنك المحاولة من جديد.'),
+        if(LinaReviewPlan.read(widget.l,m) case final plan?)caption('المراجعة: ${reviewDate(plan.due)}'),
         fullButton('احفظ نتيجة الفهم',selected.length==m.checks.length&&!saving?check:null),
         if(result.isNotEmpty)Text(result),
       ])),
