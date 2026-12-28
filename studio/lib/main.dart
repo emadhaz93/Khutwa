@@ -24,6 +24,7 @@ part 'speaking.dart';
 part 'voice_replay.dart';
 part 'lina_method.dart';
 part 'glass_ui.dart';
+part 'dashboard.dart';
 part 'daily_life.dart';
 part 'lesson.dart';
 
@@ -77,6 +78,7 @@ class Shell extends StatefulWidget{
 }
 class _ShellState extends State<Shell>{
   int tab=0;bool welcomed=false;
+  late final Future<HumanVoiceBank> dailyVoice=HumanVoiceBank.load();
   bool showPath=false,showConversations=false;
   void selectTab(int value)=>setState((){tab=value;showPath=false;showConversations=false;});
   String? browseLevel;
@@ -104,13 +106,13 @@ class _ShellState extends State<Shell>{
   @override Widget build(BuildContext context){
     if(!l.started){if(!welcomed)return WelcomePage(onStart:()=>setState(()=>welcomed=true));return SetupPage(l:l,onDone:()=>setState((){}),onBack:()=>setState(()=>welcomed=false));}
     return Scaffold(
-      extendBody:true,
-      body:GlassBackdrop(child:SafeArea(bottom:false,child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:ListView(key:ValueKey('$tab-$showPath-$showConversations'),padding:EdgeInsets.fromLTRB(20,20,20,108+MediaQuery.paddingOf(context).bottom),children: switch(tab){0=>showPath?path():home(),1=>reviews(),2=>showConversations?conversations():practiceHome(),_=>profile()}))))),
-      bottomNavigationBar:GlassDock(child:NavigationBar(selectedIndex:tab,onDestinationSelected:selectTab,destinations:const [
+      extendBody:false,
+      body:GlassBackdrop(child:SafeArea(bottom:false,child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:ListView(key:ValueKey('$tab-$showPath-$showConversations'),padding:const EdgeInsets.fromLTRB(18,16,18,24),children: switch(tab){0=>showPath?path():home(),1=>reviews(),2=>showConversations?conversations():practiceHome(),_=>profile()}))))),
+      bottomNavigationBar:DecoratedBox(decoration:const BoxDecoration(gradient:LinearGradient(colors:[Color(0xffe8ebfa),Color(0xffeee7fb)])),child:GlassDock(child:NavigationBar(selectedIndex:tab,onDestinationSelected:selectTab,destinations:const [
         NavigationDestination(icon:Icon(Icons.home_outlined),selectedIcon:Icon(Icons.home_rounded),label:'الرئيسية'),
         NavigationDestination(icon:Icon(Icons.refresh_rounded),label:'المراجعة'),
         NavigationDestination(icon:Icon(Icons.forum_outlined),selectedIcon:Icon(Icons.forum_rounded),label:'تدرّب'),
-        NavigationDestination(icon:Icon(Icons.person_outline_rounded),selectedIcon:Icon(Icons.person_rounded),label:'ملفي')])));
+        NavigationDestination(icon:Icon(Icons.person_outline_rounded),selectedIcon:Icon(Icons.person_rounded),label:'ملفي')]))));
   }
   Widget title(String h,String sub)=>Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(h,style:Theme.of(context).textTheme.headlineMedium),caption(sub)])),badge(l.level)]);
   Future<void> openExtra(Widget page)async{
@@ -155,6 +157,7 @@ class _ShellState extends State<Shell>{
         action:draft!=null?'تابع من حيث توقفت':l.completed.containsKey(u.id)?'أعد التدريب':'ابدأ التعلم',
         onTap:()=>draft!=null?resume(u):open(u),
       ),
+      DailyHumanPhrase(bank:dailyVoice),
       if (due > 0) ...[
         const SizedBox(height: 16),
         ListTile(tileColor: mint, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -237,23 +240,22 @@ class _ShellState extends State<Shell>{
     return [
       title('تدرّب مع لينا','اختر المهارة التي تحتاجها اليوم.'),
       const SizedBox(height:16),
-      panel(Column(children:[
-        practiceTile(Icons.forum_outlined,'المحادثات','مواقف واقعية',()=>setState(()=>showConversations=true)),
-        const Divider(height:1),
-        practiceTile(Icons.mic_none,'مختبر النطق','اسمع وسجّل وقارن',()=>openExtra(LinaMethodHub(l:l,soundsOnly:true))),
-        const Divider(height:1),
-        practiceTile(Icons.bolt_outlined,pending==null?'تحدي اليوم':'تابع التحدّي','تدريب قصير',()=>openExtra(DailyHub(l:l))),
-        const Divider(height:1),
-        practiceTile(Icons.local_library_outlined,'المكتبة','استماع وفيديو وقواعد وقراءة',()=>library()),
-        const Divider(height:1),
-        practiceTile(Icons.map_outlined,'دليل الحياة','عبارات تحتاجها في ألمانيا',()=>openExtra(LifeGuide(l:l))),
-      ])),
+      skillPair(
+        SkillTile(icon:Icons.forum_outlined,title:'المحادثات',detail:'مواقف واقعية',color:const Color(0xffd6e7fc),onTap:()=>setState(()=>showConversations=true)),
+        SkillTile(icon:Icons.mic_none,title:'مختبر النطق',detail:'اسمع وسجّل وقارن',color:const Color(0xffe6dcfc),onTap:()=>openExtra(LinaMethodHub(l:l,soundsOnly:true))),
+      ),
+      const SizedBox(height:10),
+      skillPair(
+        SkillTile(icon:Icons.headphones_rounded,title:'الاستماع',detail:'صوت بشري',color:const Color(0xffd4eee9),onTap:()=>openExtra(const ListeningLibrary())),
+        SkillTile(icon:Icons.local_library_outlined,title:'المكتبة',detail:'قراءة وقواعد وفيديو',color:const Color(0xfff8e9cf),onTap:()=>library()),
+      ),
+      const SizedBox(height:10),
+      skillPair(
+        SkillTile(icon:Icons.bolt_outlined,title:pending==null?'تحدي اليوم':'تابع التحدّي',detail:'تدريب قصير',color:const Color(0xfffbe5d7),onTap:()=>openExtra(DailyHub(l:l))),
+        SkillTile(icon:Icons.map_outlined,title:'دليل الحياة',detail:'عبارات تحتاجها في ألمانيا',color:const Color(0xffdce4fb),onTap:()=>openExtra(LifeGuide(l:l))),
+      ),
     ];
   }
-  Widget practiceTile(IconData icon,String label,String sub,VoidCallback tap)=>ListTile(
-    contentPadding:EdgeInsets.zero,leading:Icon(icon,color:teal),
-    title:Text(label,style:const TextStyle(fontWeight:FontWeight.w700)),subtitle:Text(sub),
-    trailing:const Icon(Icons.chevron_left),onTap:tap);
 
   Widget sceneTile(Scenario scene) {
     final resume=l.dialogueDrafts.containsKey(scene.id);
@@ -325,6 +327,7 @@ class _ShellState extends State<Shell>{
         Expanded(child:profileMetric(Icons.star_rounded,'$points','النقاط',const Color(0xffe5ae2c)))]),
       const SizedBox(height:16),heading('إنجازاتي'),const SizedBox(height:10),panel(Row(children:[trophyTile('أول درس',Icons.star_rounded,l.lessonCount > 0),trophyTile('3 أيام',Icons.local_fire_department_rounded,l.streak>=3),trophyTile('أول محادثة',Icons.forum_rounded,l.conversations.isNotEmpty)])),
       const SizedBox(height:16),panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('آخر سبعة أيام'),const SizedBox(height:12),Row(children:weekly)])),
+      const SizedBox(height:14),LearningActivity(l:l),
       const SizedBox(height:12),caption('تكسب 10 نقاط لكل إجابة صحيحة في أفضل محاولة لوحدة مكتملة، و5 نقاط لكل ردّ صحيح في أفضل محاولة للمحادثة.'),const SizedBox(height:8),
       caption('بياناتك محفوظة على هذا الجهاز. الإصدار التجريبي لا يتضمن حسابًا سحابيًا.')
     ];
