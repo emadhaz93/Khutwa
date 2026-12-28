@@ -353,6 +353,30 @@ void main(){
     expect(restored.wordsDue().map((w)=>w.id),['recall:2']);
   });
 
+  testWidgets('grammar reference opens and searches original lesson explanations without changing progress', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    final unit=l.forLevel('A1').firstWhere((u)=>u.kind=='lesson'&&u.grammar.trim().isNotEmpty);
+    tester.view.physicalSize=const Size(390,844);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(home:GrammarLibrary(l:l,initialLevel:'A1')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField),unit.title);
+    await tester.pumpAndSettle();
+    final title=find.text(unit.title).first;
+    await tester.ensureVisible(title);
+    await tester.tap(title);
+    await tester.pumpAndSettle();
+    expect(find.text(unit.grammar),findsOneWidget);
+    expect(l.completed,isEmpty);
+    expect(l.attempted,0);
+    expect(tester.takeException(),isNull);
+    await tester.enterText(find.byType(TextField),'xyz-no-rule-match-123');
+    await tester.pumpAndSettle();
+    expect(find.text('لا يوجد شرح مطابق في هذا المستوى.'),findsOneWidget);
+  });
+
   test('ordered speech transcript comparison handles replacements, repeated words and punctuation',(){
     final replacement=SpokenWordComparison.compare('Einen Kaffee, bitte!','Ein Kaffee bitte');
     expect(replacement.expected,['einen']);
