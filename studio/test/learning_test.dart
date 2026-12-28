@@ -127,7 +127,7 @@ void main(){
     tester.testTextInput.hide();await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.scrollUntilVisible(find.text('ابدأ رحلتي'),180,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     expect(find.text('أهلًا أحمد'),findsOneWidget);await capture(tester,shot,'02-home');
-    await tester.tap(find.text('المسار'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    await tester.ensureVisible(find.text('المسار'));await tester.tap(find.text('المسار'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     expect(find.byType(LessonRoad),findsOneWidget);await capture(tester,shot,'03-path');
     await tester.tap(find.text('الرئيسية'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
 
@@ -161,6 +161,9 @@ void main(){
     addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
     final shot=GlobalKey();await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));await tester.pumpAndSettle();
     expect(tester.takeException(),isNull);
+    expect(find.byType(NavigationDestination),findsNWidgets(4));
+    expect(find.text('دليل الحياة'),findsNothing);
+    await tester.tap(find.text('تدرّب'));await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('دليل الحياة'));await tester.tap(find.text('دليل الحياة'));await tester.pumpAndSettle();
     expect(find.byType(LifeGuide),findsOneWidget);
     await tester.enterText(find.byType(TextField),'Kaution');tester.testTextInput.hide();await tester.pumpAndSettle();
@@ -172,7 +175,7 @@ void main(){
     await tester.ensureVisible(find.text('تحدي اليوم'));await tester.tap(find.text('تحدي اليوم'));await tester.pumpAndSettle();expect(find.byType(DailyHub),findsOneWidget);
     await capture(tester,shot,'08-daily');expect(tester.takeException(),isNull);
     await tester.tap(find.byType(BackButton));await tester.pumpAndSettle();
-    await tester.tap(find.text('المحادثة'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    await tester.tap(find.text('المحادثات'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await capture(tester,shot,'09-conversations');
     await tester.tap(find.text('ملفي').last);await tester.pumpAndSettle();expect(find.text('إنجازاتي'),findsOneWidget);
     await capture(tester,shot,'10-profile');expect(tester.takeException(),isNull);
@@ -233,10 +236,12 @@ void main(){
     }
     await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));
     await tester.pumpAndSettle();
+    await tap('تدرّب');
     await tap('المكتبة');
     expect(find.byType(StudioLibrary), findsOneWidget);
     await capture(tester,shot,'11-library');
     await back();
+    await tap('الرئيسية');
     await tap('المسار');
     await tap('في المقهى');
     await tap('تدرّب على المحادثة · طلب مشروب في المقهى');
@@ -507,6 +512,7 @@ void main(){
       await tester.pumpAndSettle();
     }
     await mount(l);
+    await tap('تدرّب');
     await tap('تحدي اليوم');
     await tap('ابدأ التحدي');
     final r=pinned.first;
@@ -519,6 +525,7 @@ void main(){
     final restored = (await tester.runAsync(()=>Learning.load()))!;
     expect(restored.dailyChallenge().map((r)=>r.key),pinned.map((r)=>r.key));
     await mount(restored);
+    await tap('تدرّب');
     await tap('تابع التحدّي');
     await capture(tester,shot,'15-daily-resume');
     await tap('استكمل التحدي');
