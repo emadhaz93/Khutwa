@@ -57,7 +57,7 @@ class _AcademyObjectPainter extends CustomPainter{
         fill.color=const Color(0xffde9c71);
         canvas.drawPath(shape,fill);canvas.drawPath(shape,line);
         canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(8,78,94,88),const Radius.circular(4)),Paint()..color=const Color(0xff483273));
-        for(int i=0;i<3;i++)canvas.drawLine(Offset(39+i*7,49+i*3),Offset(50+i*7,46+i*3),line);
+        for(int i=0;i<3;i++)canvas.drawLine(Offset(39.0+i*7.0,49.0+i*3.0),Offset(50.0+i*7.0,46.0+i*3.0),line);
         break;
       default: break;
     }
