@@ -39,6 +39,7 @@ part 'academy_foundation.dart';
 part 'academy_verbs.dart';
 part 'academy_privacy.dart';
 part 'academy_written.dart';
+part 'academy_progress.dart';
 part 'academy_dictation.dart';
 part 'lina_world.dart';
 part 'daily_life.dart';
@@ -427,6 +428,9 @@ class _ShellState extends State<Shell>{
       const SizedBox(height:10),panel(Row(children:[trophyTile('3 دروس أسبوعيًا',Icons.flag_rounded,weeklyLessons(l)>=3),trophyTile('وحدة لينا',Icons.auto_awesome_rounded,linaAllModules.any((m)=>l.prefs.getBool(linaPassedKey(m))==true)),trophyTile('10 إجابات صحيحة',Icons.check_circle_outline,l.correct>=10)])),
       const SizedBox(height:12),panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('آخر سبعة أيام'),const SizedBox(height:8),PrismWeekChart(l:l)])),
       const SizedBox(height:14),LearningActivity(l:l),
+      const SizedBox(height:10),GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.insights_outlined),
+        title:const Text('تقدّمي في الأكاديمية'),subtitle:caption('نتائج فعلية ومراجعة نقاط الضعف'),
+        trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyProgressPage(l:l)))),
       const SizedBox(height:10),PrismPersonalPlan(l:l,open:openFocus,edit:editPersonalPlan),
       const SizedBox(height:12),WeeklyMission(l:l,onTap:()=>selectTab(0)),
       const SizedBox(height:10),GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.verified_rounded,color:teal),title:const Text('جواز مدينة لينا'),subtitle:caption('${worldCompleted(l)} من ${scenarios.length} أختام'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(WorldPage(l:l)))),
