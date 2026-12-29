@@ -43,7 +43,7 @@ void main(){
     }
     await tester.enterText(find.byType(TextField),'sein');
     FocusManager.instance.primaryFocus?.unfocus();await tester.pumpAndSettle();
-    await tap(find.text('sein'));
+    await tap(find.widgetWithText(ListTile,'sein'));
     await tap(find.text('جرّب بنفسك'));
     for(int i=0;i<verb.forms.length;i++){
       await tester.enterText(find.byType(TextField),verb.forms[i]);
