@@ -621,7 +621,9 @@ await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();
     await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));
     await tester.pumpAndSettle();
     Future<void> tap(String value) async {
-      final item=find.text(value).first;
+      final candidates=find.text(value);
+      if(candidates.evaluate().isEmpty)await tester.scrollUntilVisible(candidates,120,scrollable:find.byType(Scrollable).first);
+      final item=candidates.first;
       await tester.ensureVisible(item);
       await tester.pumpAndSettle();
       await tester.tap(item);
