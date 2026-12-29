@@ -129,6 +129,9 @@ def run():
     tap('ابدأ الآن')
     locate('C2')
     capture('02-setup')
+    if PACKAGE == 'app.khutwa.lina.world.studio':
+        tap('التالي')
+        tap('التالي')
     tap('ابدأ رحلتي', scroll=True)
     locate('ابدأ التعلم', scroll=True)
     capture('03-home')
