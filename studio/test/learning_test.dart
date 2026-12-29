@@ -805,4 +805,27 @@ class FakePracticeAudio implements PracticeAudio {
   @override Future<void> play()async{plays++;}
   @override Future<void> erase()async{erases++;}
   @override Future<void> close()async{closed=true;}
+  testWidgets('actual compact dashboard in both palettes',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!..started=true;
+    final shot=GlobalKey();
+    tester.view.physicalSize=const Size(360,780);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));
+    await tester.pumpAndSettle();
+    expect(find.byType(WeekPulse),findsOneWidget);
+    expect(find.byType(GlassLessonHero),findsOneWidget);
+    final cta=find.text('ابدأ التعلم');
+    expect(cta.hitTestable(),findsOneWidget);
+    expect(tester.getSize(find.byType(GlassLessonHero)).height,lessThan(250));
+    expect(Theme.of(tester.element(find.byType(GlassDock))).brightness,Brightness.dark);
+    await capture(tester,shot,'20-actual-midnight-home');
+    await tester.tap(find.byTooltip('الوضع الليلي للواجهة'));
+    await tester.pumpAndSettle();
+    expect(Theme.of(tester.element(find.byType(GlassDock))).brightness,Brightness.light);
+    await capture(tester,shot,'21-actual-day-home');
+    expect(tester.takeException(),isNull);
+  });
+
 }
