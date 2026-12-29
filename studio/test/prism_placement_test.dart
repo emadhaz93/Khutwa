@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:studio/main.dart';
 
@@ -15,4 +16,43 @@ void main(){
     }
     expect(prismPlacementItems.every((q)=>q.options.toSet().length==3&&q.correct>=0&&q.correct<3),isTrue);
   });
+  testWidgets('screening returns a recommendation only after explicit acceptance',(tester)async{
+    tester.view.physicalSize=const Size(360,768);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    String? chosen;
+    await tester.pumpWidget(MaterialApp(home:Builder(builder:(context)=>Scaffold(
+      body:TextButton(onPressed:()async{
+        chosen=await Navigator.push<String>(context,MaterialPageRoute(builder:(_)=>const Directionality(
+          textDirection:TextDirection.rtl,child:PrismPlacementPage())));
+      },child:const Text('Open screening')),
+    ))));
+    await tester.tap(find.text('Open screening'));await tester.pumpAndSettle();
+    expect(tester.widget<PrismAction>(find.byType(PrismAction)).onTap,isNull);
+    for(final item in prismPlacementItems){
+      final option=find.text(item.options[item.correct]);
+      if(option.evaluate().isEmpty)await tester.scrollUntilVisible(option,120);
+      await tester.ensureVisible(option);await tester.pumpAndSettle();
+      await tester.tap(option);await tester.pumpAndSettle();
+      final next=find.text('التالي');
+      if(next.evaluate().isEmpty)await tester.scrollUntilVisible(next,120);
+      await tester.ensureVisible(next);await tester.pumpAndSettle();
+      expect(next.hitTestable(),findsOneWidget);
+      await tester.tap(next);await tester.pumpAndSettle();
+      expect(tester.takeException(),isNull);
+    }
+    expect(chosen,isNull);
+    expect(find.text('B2'),findsOneWidget);
+    final accept=find.text('اعتمد المستوى المقترح');
+    if(accept.evaluate().isEmpty)await tester.scrollUntilVisible(accept,120);
+    await tester.ensureVisible(accept);await tester.pumpAndSettle();
+    await tester.tap(accept);await tester.pumpAndSettle();
+    expect(chosen,'B2');
+    expect(find.text('Open screening'),findsOneWidget);
+    await tester.tap(find.text('Open screening'));await tester.pumpAndSettle();
+    await tester.tap(find.byType(BackButton));await tester.pumpAndSettle();
+    expect(chosen,isNull);
+  });
+
 }
