@@ -62,7 +62,10 @@ void main(){
     await tester.scrollUntilVisible(find.text('نشاطك التعليمي'),180);
     expect(find.text('وحدات لينا المجتازة'),findsOneWidget);
     await tester.scrollUntilVisible(find.text('الوضع الليلي للواجهة'),180,scrollable:find.byType(Scrollable).first);
-    await tester.tap(find.text('الوضع الليلي للواجهة'));await tester.pumpAndSettle();
+    final themeSwitch=find.widgetWithText(SwitchListTile,'الوضع الليلي للواجهة');
+    await tester.ensureVisible(themeSwitch);await tester.pumpAndSettle();
+    expect(themeSwitch.hitTestable(),findsOneWidget);
+    await tester.tap(themeSwitch);await tester.pumpAndSettle();
     expect(l.prefs.getBool(nightPreference),isTrue);
     final dock=find.byType(GlassDock);
     expect(Theme.of(tester.element(dock)).brightness,Brightness.dark);
