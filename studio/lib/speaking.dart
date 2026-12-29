@@ -37,6 +37,7 @@ class _SpeakingPageState extends State<SpeakingPage>{
   int at=0;bool busy=false,ready=false,translation=true,finalResult=false;
   final typed = TextEditingController();
   bool writing = false;
+  bool speechDisclosureAccepted=false;
   int request = 0;
   String heard='',message='';
   List<String> get phrase=>widget.phrases[at];
@@ -57,6 +58,13 @@ class _SpeakingPageState extends State<SpeakingPage>{
   Future<void> toggle()async{
     if(busy)return;
     if(speech.isListening){await speech.stop();if(mounted)setState((){});return;}
+    if(!speechDisclosureAccepted){
+      setState(()=>busy=true);
+      final agreed=await academyConfirmSpeech(context);
+      if(!mounted)return;
+      setState((){busy=false;speechDisclosureAccepted=agreed;});
+      if(!agreed||writing)return;
+    }
     final id = ++request;
     setState((){busy=true;heard='';message='';finalResult=false;});
     try{
