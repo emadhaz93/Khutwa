@@ -203,7 +203,7 @@ class _AcademyFoundationPageState extends State<AcademyFoundationPage>{
       for(final topic in foundationTopics)Padding(padding:const EdgeInsets.only(bottom:8),child:GlassPanel(child:ListTile(
         contentPadding:EdgeInsets.zero,leading:Icon(foundationDone(widget.l,topic)?Icons.check_circle_outline:Icons.school_outlined),
         title:Text(topic.title),subtitle:caption('أمثلة · 3 تدريبات'),trailing:const Icon(Icons.chevron_left),
-        onTap:()=>openTopic(topic))),
+        onTap:()=>openTopic(topic)))),
     ])))));
 }
 class FoundationTopicPage extends StatefulWidget {
