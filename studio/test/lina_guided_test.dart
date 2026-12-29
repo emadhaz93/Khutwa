@@ -9,11 +9,12 @@ void main(){
   setUp(()=>SharedPreferences.setMockInitialValues({}));
   test('guided pilot maps to existing A1 lessons and practices both recognition and production',()async{
     final l=await Learning.load();
-    expect(linaGuidedLessons.keys.toSet(),{'greetings','cafe','station','introduce','family','numbers'});
+    expect(linaGuidedLessons.keys.toSet(),{'greetings','cafe','station','introduce','family','numbers','time','food','shopping','directions','routine','work','health'});
     for(final entry in linaGuidedLessons.entries){
       expect(l.byId(entry.key)?.level,'A1');
-      expect(entry.value.length,4);
-      expect(entry.value.where((s)=>s.options.isEmpty).length,2);
+      expect(entry.value.length,5);
+      expect(entry.value.where((s)=>s.options.isEmpty&&s.tokens.isEmpty).length,2);
+      expect(entry.value.where((s)=>s.tokens.isNotEmpty).length,1);
       for(final s in entry.value){
         expect(s.accepts(s.answer),isTrue);
         expect(s.accepts('xyz'),isFalse);
@@ -21,6 +22,11 @@ void main(){
           expect(s.options.where(s.accepts).length,1);
         }
         for(final alias in s.aliases){expect(s.accepts(alias),isTrue);}
+        if(s.tokens.isNotEmpty){
+          final expected=s.answer.split(' ')..sort();
+          expect(List<String>.of(s.tokens)..sort(),expected);
+          expect(s.tokens.join(' '),isNot(s.answer));
+        }
       }
     }
     expect(linaGuidedLessons['greetings']![1].accepts('Ich heisse Samer.'),isTrue);
@@ -63,7 +69,11 @@ void main(){
     for(int i=0;i<steps.length;i++){
       if(i>0)await tap(find.text('جرّب بنفسك'));
       final step=steps[i];
-      if(step.options.isEmpty){
+      if(step.tokens.isNotEmpty){
+        for(final word in step.answer.split(' ')){
+          await tap(find.widgetWithText(OutlinedButton,word));
+        }
+      }else if(step.options.isEmpty){
         final field=find.byType(TextField);
         if(field.evaluate().isEmpty)await tester.scrollUntilVisible(field,100,scrollable:find.byType(Scrollable).first);
         await tester.ensureVisible(field);await tester.enterText(field,step.answer);
