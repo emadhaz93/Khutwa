@@ -1,7 +1,7 @@
 name: Khutwa offline Android check
 on:
   push:
-    branches: ['codex/khutwa-lina', 'codex/lina-active-recall', 'codex/lina-speech-feedback', 'codex/lina-original-method', 'codex/lina-world']
+    branches: ['codex/khutwa-lina', 'codex/lina-active-recall', 'codex/lina-speech-feedback', 'codex/lina-original-method', 'codex/lina-world', 'codex/academy-foundation']
     paths:
       - 'checks/android/**'
       - '.github/workflows/khutwa-emulator.yml'
@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   offline:
-    if: github.ref_name == 'codex/khutwa-lina' || github.ref_name == 'codex/lina-active-recall' || github.ref_name == 'codex/lina-speech-feedback' || github.ref_name == 'codex/lina-original-method' || github.ref_name == 'codex/lina-world'
+    if: github.ref_name == 'codex/khutwa-lina' || github.ref_name == 'codex/lina-active-recall' || github.ref_name == 'codex/lina-speech-feedback' || github.ref_name == 'codex/lina-original-method' || github.ref_name == 'codex/lina-world' || github.ref_name == 'codex/academy-foundation'
     runs-on: ubuntu-24.04
     timeout-minutes: 24
     steps:
@@ -105,6 +105,8 @@ jobs:
             export KHUTWA_TEST_PACKAGE=app.khutwa.lina.method.studio
           elif [ "$GITHUB_REF_NAME" = "codex/lina-world" ]; then
             export KHUTWA_TEST_PACKAGE=app.khutwa.lina.world.studio
+          elif [ "$GITHUB_REF_NAME" = "codex/academy-foundation" ]; then
+            export KHUTWA_TEST_PACKAGE=app.khutwa.lina.academy.studio
           fi
           python3 checks/android/offline.py
       - name: Preserve emulator screenshots
