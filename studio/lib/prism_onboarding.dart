@@ -141,3 +141,78 @@ class PrismAction extends StatelessWidget{
     ),
   );
 }
+
+/// Extra practice respects the selected band and purpose; it never replaces
+/// the next core lesson or the existing due-review queue.
+class PrismFocusPlan {
+  const PrismFocusPlan(this.skill,this.label,{this.scene,this.unit,this.refs=const []});
+  final String skill,label;
+  final Scenario? scene;
+  final Unit? unit;
+  final List<QuestionRef> refs;
+}
+List<PrismFocusPlan> prismFocusPlans(Learning l){
+  final result=<PrismFocusPlan>[];
+  final selected=l.focusSkills.isEmpty?prismSkills.keys.toSet():l.focusSkills;
+  for(final skill in prismSkills.keys.where(selected.contains)){
+    switch(skill){
+      case 'talk':
+        final pool=scenarios.where((s)=>s.level==l.level).toList();
+        final preferred=const {
+          'life':['intro','order','shop','doctor','housing'],
+          'travel':['travel','order','appointment'],
+          'work':['work','meeting_b2','appointment'],
+          'study':['evidence_c1','meeting_b2'],
+          'exam':<String>[],
+        }[l.learningPurpose]??const <String>[];
+        if(pool.isNotEmpty){
+          final matches=pool.where((s)=>preferred.contains(s.id)).toList();
+          final candidates=matches.isEmpty?pool:matches;
+          final scene=candidates.firstWhere((s)=>!worldMastered(l,s),orElse:()=>candidates.first);
+          result.add(PrismFocusPlan(skill,scene.title,scene:scene));
+        }
+        break;
+      case 'listen':
+        result.add(const PrismFocusPlan('listen','تسجيلات بشرية'));
+        break;
+      case 'pronounce':
+        result.add(const PrismFocusPlan('pronounce','مختبر النطق'));
+        break;
+      case 'read':
+        final pool=l.forLevel(l.level,reading:true);
+        if(pool.isNotEmpty){
+          final u=pool.firstWhere((u)=>!l.completed.containsKey(u.id),orElse:()=>pool.first);
+          result.add(PrismFocusPlan(skill,u.title,unit:u));
+        }
+        break;
+      case 'write':
+        final refs=[for(final u in l.forLevel(l.level))for(int i=0;i<u.steps.length;i++)if(u.steps[i].kind=='write')QuestionRef(u,i)];
+        if(refs.isNotEmpty)result.add(PrismFocusPlan(skill,'استرجاع وكتابة',refs:refs.take(5).toList()));
+        break;
+    }
+  }
+  return result;
+}
+
+class PrismPersonalPlan extends StatelessWidget{
+  const PrismPersonalPlan({super.key,required this.l,required this.open,required this.edit});
+  final Learning l;
+  final ValueChanged<PrismFocusPlan> open;
+  final VoidCallback edit;
+  @override Widget build(BuildContext context){
+    final plans=prismFocusPlans(l);
+    return GlassPanel(padding:const EdgeInsets.all(12),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+      Row(children:[
+        const LinaAvatar(size:44),const SizedBox(width:8),
+        Expanded(child:heading('خطتي الشخصية')),
+        IconButton(tooltip:'تعديل الخطة الشخصية',onPressed:edit,icon:const Icon(Icons.tune_rounded)),
+      ]),
+      caption('${prismPurposes[l.learningPurpose]} · ${l.dailyMinutes} دقيقة مستهدفة · ${l.level}'),
+      const SizedBox(height:5),
+      if(plans.isEmpty)caption('تابع الدرس التالي؛ لا توجد تدريبات إضافية مطابقة للاختيار حاليًا.'),
+      for(final plan in plans)ListTile(contentPadding:EdgeInsets.zero,dense:true,
+        title:Text(plan.label),subtitle:caption(prismSkills[plan.skill]??''),trailing:const Icon(Icons.chevron_left),onTap:()=>open(plan)),
+      caption('تدريب اختياري بعد درسك؛ مراجعاتك المستحقة تبقى كما هي.'),
+    ]));
+  }
+}
