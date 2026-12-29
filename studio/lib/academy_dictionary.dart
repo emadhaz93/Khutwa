@@ -99,6 +99,9 @@ class _AcademyDictionaryPageState extends State<AcademyDictionaryPage>{
         Padding(padding:const EdgeInsets.fromLTRB(16,12,16,4),child:TextField(onChanged:(value)=>setState(()=>query=value),
           decoration:const InputDecoration(prefixIcon:Icon(Icons.search),labelText:'ابحث بالألمانية أو العربية',border:OutlineInputBorder()))),
         Padding(padding:const EdgeInsets.all(8),child:caption(widget.unit==null?'أسماء المنهج التأسيسي · ${entries.length} نتيجة':widget.unit!.title)),
+        if(query.trim().isEmpty)Padding(padding:const EdgeInsets.symmetric(horizontal:16),child:OutlinedButton.icon(
+          onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>widget.unit==null?AcademyMatchHub(l:widget.l):AcademyMatchPage(l:widget.l,unit:widget.unit!.id))),
+          icon:const Icon(Icons.extension_outlined),label:const Text('طابق الكلمات ومعانيها'))),
         Expanded(child:ListView(padding:const EdgeInsets.fromLTRB(16,4,16,16),children:[
           if(entries.isEmpty)caption('لا توجد نتيجة مطابقة.'),
           for(final noun in entries)Padding(padding:const EdgeInsets.only(bottom:10),child:GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
