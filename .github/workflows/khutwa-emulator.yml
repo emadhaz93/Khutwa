@@ -17,7 +17,7 @@ permissions:
   contents: read
 concurrency:
   group: khutwa-device-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref_name != 'codex/academy-foundation' }}
 jobs:
   offline:
     if: github.ref_name == 'codex/khutwa-lina' || github.ref_name == 'codex/lina-active-recall' || github.ref_name == 'codex/lina-speech-feedback' || github.ref_name == 'codex/lina-original-method' || github.ref_name == 'codex/lina-world' || github.ref_name == 'codex/academy-foundation'

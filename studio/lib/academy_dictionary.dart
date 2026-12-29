@@ -102,6 +102,9 @@ class _AcademyDictionaryPageState extends State<AcademyDictionaryPage>{
         if(query.trim().isEmpty)Padding(padding:const EdgeInsets.symmetric(horizontal:16),child:OutlinedButton.icon(
           onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>widget.unit==null?AcademyMatchHub(l:widget.l):AcademyMatchPage(l:widget.l,unit:widget.unit!.id))),
           icon:const Icon(Icons.extension_outlined),label:const Text('طابق الكلمات ومعانيها'))),
+        if(query.trim().isEmpty&&widget.unit==null)Padding(padding:const EdgeInsets.symmetric(horizontal:16),child:OutlinedButton.icon(
+          onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyPicturePage(l:widget.l))),
+          icon:const Icon(Icons.image_outlined),label:const Text('القاموس المصوّر'))),
         Expanded(child:ListView(padding:const EdgeInsets.fromLTRB(16,4,16,16),children:[
           if(entries.isEmpty)caption('لا توجد نتيجة مطابقة.'),
           for(final noun in entries)Padding(padding:const EdgeInsets.only(bottom:10),child:GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[

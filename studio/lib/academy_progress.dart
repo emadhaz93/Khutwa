@@ -67,6 +67,10 @@ class _AcademyProgressPageState extends State<AcademyProgressPage>{
           'فصول أُكملت تدريبات الفهم والكتابة فيها.',AcademyStoriesPage(l:l)),
         evidence('الاستماع والفهم',listen,'فهم جمل قصيرة، وليس اختبار استماع شامل.',(){if(listenUnit!=null)open(AcademyListeningPage(l:l,unit:listenUnit));}),
         evidence('الإملاء',dictate,'مطابقة النص المسموع مع بدائل لوحة المفاتيح.',()=>open(AcademyDictationPage(l:l))),
+        evidence('تعرّف الأشياء بالصور',academyEvidence(l,'picture',academyPictureWords),
+          'اختيار الاسم الألماني من رسم تعليمي.',()=>open(AcademyPicturePage(l:l,practice:true))),
+        evidence('أدوات تعريف الأشياء',academyEvidence(l,'picture_article',academyPictureWords),
+          'استرجاع der وdie وdas بعد معرفة الاسم.',()=>open(AcademyPicturePage(l:l,practice:true))),
         completion('المحادثات الكتابية',academyWrittenScenes.where((s)=>academyWrittenBest(l,s)!=null).length,academyWrittenScenes.length,
           'مواقف تم إنهاؤها، وليست اختبار محادثة شفوية.',AcademyWrittenHub(l:l)),
         GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[

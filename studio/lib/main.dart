@@ -33,6 +33,7 @@ part 'prism_placement.dart';
 part 'lina_guided.dart';
 part 'academy_listening.dart';
 part 'academy_dictionary.dart';
+part 'academy_pictures.dart';
 part 'academy_match.dart';
 part 'academy_check.dart';
 part 'academy_stories.dart';

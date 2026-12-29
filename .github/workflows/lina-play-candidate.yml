@@ -11,7 +11,7 @@ permissions:
   contents: read
 concurrency:
   group: lina-play-candidate-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref_name != 'codex/academy-foundation' }}
 jobs:
   verify-unsigned-bundle:
     if: github.ref_name == 'codex/lina-speech-feedback' || github.ref_name == 'codex/academy-foundation'

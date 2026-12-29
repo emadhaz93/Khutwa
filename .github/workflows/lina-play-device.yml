@@ -9,7 +9,7 @@ permissions:
   actions: read
 concurrency:
   group: lina-play-device-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref_name != 'codex/academy-foundation' }}
 jobs:
   offline-16kb:
     if: github.ref_name == 'codex/lina-speech-feedback' || github.ref_name == 'codex/academy-foundation'
