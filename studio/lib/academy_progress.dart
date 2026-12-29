@@ -1,0 +1,85 @@
+part of 'main.dart';
+
+/// Last scored practice answer per unique item; no CEFR or fluency estimate.
+String academyAnswerKey(String kind,String unit)=>'studio.academy.answer.v1.$kind.$unit';
+bool? academyLastAnswer(Learning l,String kind,String unit){
+  final v=l.prefs.get(academyAnswerKey(kind,unit));
+  return v is bool?v:null;
+}
+Future<void> saveAcademyAnswer(Learning l,String kind,String unit,bool correct)async{
+  if(!await l.prefs.setBool(academyAnswerKey(kind,unit),correct))throw StateError('save failed');
+}
+class AcademyEvidence{
+  const AcademyEvidence(this.attempted,this.correct,this.total);
+  final int attempted,correct,total;
+  int get notAttempted=>total-attempted;
+}
+AcademyEvidence academyEvidence(Learning l,String kind,Iterable<String> ids){
+  final unique=ids.toSet();
+  final answers=unique.map((id)=>academyLastAnswer(l,kind,id)).whereType<bool>().toList();
+  return AcademyEvidence(answers.length,answers.where((a)=>a).length,unique.length);
+}
+
+class AcademyProgressPage extends StatefulWidget{
+  const AcademyProgressPage({super.key,required this.l});
+  final Learning l;
+  @override State<AcademyProgressPage> createState()=>_AcademyProgressPageState();
+}
+class _AcademyProgressPageState extends State<AcademyProgressPage>{
+  Learning get l=>widget.l;
+  Future<void> open(Widget page)async{
+    await Navigator.push(context,MaterialPageRoute(builder:(_)=>page));
+    if(mounted)setState((){});
+  }
+  Widget completion(String title,int done,int total,String note,Widget page)=>Padding(
+    padding:const EdgeInsets.only(bottom:8),child:GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+      Row(children:[Expanded(child:heading(title)),PrismRatio(done:done,total:total)]),
+      const SizedBox(height:6),progress(total==0?0:done/total),
+      const SizedBox(height:6),caption(note),
+      TextButton(onPressed:()=>open(page),child:const Text('تابع التدريب')),
+    ])));
+  Widget evidence(String title,AcademyEvidence e,String note,VoidCallback onTap)=>Padding(
+    padding:const EdgeInsets.only(bottom:8),child:GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+      heading(title),const SizedBox(height:6),
+      Text(e.attempted==0?'لم تبدأ هذا التدريب بعد':'${e.correct} من ${e.attempted} إجابة صحيحة في آخر محاولاتك لكل سؤال'),
+      caption('${e.attempted} من ${e.total} أسئلة مجرّبة · ${e.notAttempted} لم تُجرّب'),
+      const SizedBox(height:6),caption(note),
+      TextButton(onPressed:onTap,child:const Text('تابع التدريب')),
+    ])));
+  @override Widget build(BuildContext context)=>Theme(data:auroraTheme(Theme.of(context),l.prefs.getBool(nightPreference)??true),child:Builder(builder:(context){
+    final listen=academyEvidence(l,'listen',academyListening.keys);
+    final dictate=academyEvidence(l,'dictation',academyDictation.map((i)=>i.unit));
+    final saved=academyNouns.where((n)=>l.replyCards.containsKey(academyNounCardId(n))).length;
+    final check=AcademyCheckResult.load(l);
+    final nextListen=academyListening.keys.where((k)=>academyLastAnswer(l,'listen',k)!=true).firstOrNull;
+    final listenUnit=nextListen==null?l.byId(academyListening.keys.first):l.byId(nextListen);
+    return Scaffold(appBar:AppBar(title:const Text('تقدّمي في الأكاديمية')),
+      body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
+        LinaCoach(title:'اعرف ماذا تتدرّب بعد',message:'هذه نتائج تمارينك المسجلة على الجهاز. لا تمثل نسبة طلاقتك أو مستواك المعتمد.',mood:'welcome'),
+        const SizedBox(height:12),
+        completion('التأسيس والقواعد',foundationTopics.where((t)=>foundationDone(l,t)).length,foundationTopics.length,
+          'موضوعات أُكملت بعد تصحيح جميع الإجابات.',AcademyFoundationPage(l:l)),
+        completion('تصريف الأفعال',academyVerbs.where((v)=>foundationDone(l,v.topic)).length,academyVerbs.length,
+          'أفعال أكملت تدريبات تصريفها في المضارع.',AcademyVerbPage(l:l)),
+        completion('المفردات المحفوظة',saved,academyNouns.length,
+          'كلمات اخترت حفظها؛ لا يعني حفظها إتقانها.',AcademyDictionaryPage(l:l)),
+        completion('القراءة والقصص',academyStories.where((s)=>academyStoryDone(l,s)).length,academyStories.length,
+          'فصول أُكملت تدريبات الفهم والكتابة فيها.',AcademyStoriesPage(l:l)),
+        evidence('الاستماع والفهم',listen,'فهم جمل قصيرة، وليس اختبار استماع شامل.',()=>listenUnit==null?null:open(AcademyListeningPage(l:l,unit:listenUnit))),
+        evidence('الإملاء',dictate,'مطابقة النص المسموع مع بدائل لوحة المفاتيح.',()=>open(AcademyDictationPage(l:l))),
+        completion('المحادثات الكتابية',academyWrittenScenes.where((s)=>academyWrittenBest(l,s)!=null).length,academyWrittenScenes.length,
+          'مواقف تم إنهاؤها، وليست اختبار محادثة شفوية.',AcademyWrittenHub(l:l)),
+        GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          heading('اختبار الأساسيات المكتوب'),const SizedBox(height:8),
+          Text(check==null?'لم تُكمل الاختبار بعد':'آخر نتيجة: ${check.score} / ${academyCheckItems.length}'),
+          if(check!=null&&check.reviewUnits.isNotEmpty)...[
+            const SizedBox(height:8),caption('موضوعات تحتاج مراجعتها بناءً على آخر اختبار:'),
+            for(final id in check.reviewUnits)if(l.byId(id) case final u?)
+              TextButton(onPressed:()=>open(BriefPage(l:l,unit:u)),child:Text(u.title)),
+          ],
+          TextButton(onPressed:()=>open(AcademyCheckPage(l:l)),child:const Text('اختبار الأساسيات')),
+        ])),
+        const SizedBox(height:12),caption('لا توجد نتيجة رقمية للنطق أو المحادثة الحرة؛ لم نُقيّمهما آليًا.'),
+      ])));
+  }));
+}
