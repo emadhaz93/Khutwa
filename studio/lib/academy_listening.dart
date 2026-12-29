@@ -65,6 +65,15 @@ class _AcademyListeningPageState extends State<AcademyListeningPage>{
     }catch(_){if(mounted)setState(()=>status='الصوت غير متاح الآن. يمكنك العودة إلى الدرس أو إعادة المحاولة.');}
     finally{if(mounted)setState(()=>busy=false);}
   }
+  Future<void> choose(String choice)async{
+    if(!heard||busy||answer!=null)return;
+    setState((){busy=true;status='';});
+    try{
+      await saveAcademyAnswer(widget.l,'listen',widget.unit.id,choice==item.ar);
+      if(mounted)setState(()=>answer=choice);
+    }catch(_){if(mounted)setState(()=>status='تعذّر حفظ الإجابة. حاول مرة أخرى.');}
+    finally{if(mounted)setState(()=>busy=false);}
+  }
   @override Widget build(BuildContext context)=>Theme(data:auroraTheme(Theme.of(context),widget.l.prefs.getBool(nightPreference)??true),
     child:Builder(builder:(context)=>Scaffold(appBar:AppBar(title:const Text('استمع وافهم')),
       body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
@@ -82,13 +91,13 @@ class _AcademyListeningPageState extends State<AcademyListeningPage>{
         }),
         const SizedBox(height:12),
         for(final choice in item.choices)Padding(padding:const EdgeInsets.only(bottom:8),child:OutlinedButton(
-          onPressed:!heard||busy||answer!=null?null:()=>setState(()=>answer=choice),
+          onPressed:!heard||busy||answer!=null?null:()=>choose(choice),
           child:Text(choice))),
         if(answer!=null)GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           heading(answer==item.ar?'أحسنت!':'استمع مرة أخرى'),
           german(item.de),Text(item.ar),Text(item.reason),
           TextButton(onPressed:()=>setState((){answer=null;heard=false;}),child:const Text('أعد المحاولة')),
         ])),
-        const SizedBox(height:10),caption('تدريب فهم اختياري؛ لا يغيّر نتيجة الدرس ولا يدّعي قياس الاستماع المعتمد.'),
+        const SizedBox(height:10),caption('تدريب فهم اختياري؛ تُحفظ آخر إجابة في لوحة الأكاديمية ولا تتغير نتيجة الدرس.'),
       ])))));
 }
