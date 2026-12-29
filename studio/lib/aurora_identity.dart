@@ -5,20 +5,20 @@ const coachPreference='studio.aurora.voice.v1';
 bool auroraNight(BuildContext context)=>Theme.of(context).brightness==Brightness.dark;
 Color auroraInk(BuildContext context)=>auroraNight(context)?const Color(0xffedf3ff):ink;
 Color auroraMuted(BuildContext context)=>auroraNight(context)?const Color(0xffb5c4db):muted;
-Color auroraAccent(BuildContext context)=>auroraNight(context)?const Color(0xff9de3e7):teal;
+Color auroraAccent(BuildContext context)=>auroraNight(context)?const Color(0xffd2b3ff):teal;
 
 ThemeData auroraTheme(ThemeData base,bool night){
   if(!night)return base;
-  final scheme=ColorScheme.fromSeed(seedColor:const Color(0xffa0c5ff),brightness:Brightness.dark,surface:const Color(0xff141e36));
-  return base.copyWith(brightness:Brightness.dark,colorScheme:scheme,scaffoldBackgroundColor:const Color(0xff10182e),
+  final scheme=ColorScheme.fromSeed(seedColor:const Color(0xffc391f5),brightness:Brightness.dark,surface:const Color(0xff1b1932));
+  return base.copyWith(brightness:Brightness.dark,colorScheme:scheme,scaffoldBackgroundColor:const Color(0xff111123),
     textTheme:base.textTheme.apply(bodyColor:const Color(0xffedf3ff),displayColor:const Color(0xffedf3ff)),
     navigationBarTheme:base.navigationBarTheme.copyWith(
-      backgroundColor:Colors.transparent,indicatorColor:const Color(0xff385877),
+      backgroundColor:Colors.transparent,indicatorColor:const Color(0xff574080),
       labelTextStyle:WidgetStateProperty.all(const TextStyle(color:Color(0xffeaf2ff),fontSize:11,fontWeight:FontWeight.w700)),
       iconTheme:WidgetStateProperty.all(const IconThemeData(color:Color(0xffeaf2ff),size:24))),
     iconTheme:const IconThemeData(color:Color(0xffd9e8fb)),
     filledButtonTheme:FilledButtonThemeData(style:FilledButton.styleFrom(
-      backgroundColor:const Color(0xffa0e6df),foregroundColor:const Color(0xff102b38),minimumSize:const Size.fromHeight(50),
+      backgroundColor:const Color(0xffef94bc),foregroundColor:const Color(0xff332033),minimumSize:const Size.fromHeight(50),
       shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(20)))),
   );
 }
