@@ -1,7 +1,7 @@
 name: Khutwa Play bundle device acceptance
 on:
   push:
-    branches: ['codex/lina-speech-feedback']
+    branches: ['codex/lina-speech-feedback', 'codex/academy-foundation']
     paths: ['.github/workflows/lina-play-device.yml', 'checks/android/**', 'studio/**', 'release-prep/lina/**', '.github/workflows/lina-play-candidate.yml']
   workflow_dispatch:
 permissions:
@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   offline-16kb:
-    if: github.ref_name == 'codex/lina-speech-feedback'
+    if: github.ref_name == 'codex/lina-speech-feedback' || github.ref_name == 'codex/academy-foundation'
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     env:
