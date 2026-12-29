@@ -67,8 +67,8 @@ class SkillTile extends StatelessWidget {
     color:Colors.transparent,borderRadius:BorderRadius.circular(23),child:InkWell(
       onTap:onTap,borderRadius:BorderRadius.circular(23),
       child:Container(padding:const EdgeInsets.all(12),decoration:BoxDecoration(
-        gradient:LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:auroraNight(context)?[Color.alphaBlend(color.withValues(alpha:.16),const Color(0xff263451)),const Color(0xff1c2942)]:[color,Colors.white.withValues(alpha:.92)]),
-        border:Border.all(color:auroraNight(context)?const Color(0xff536583):Colors.white),borderRadius:BorderRadius.circular(23)),
+        gradient:LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:auroraNight(context)?[Color.alphaBlend(color.withValues(alpha:.40),const Color(0xff2b193f)),Color.alphaBlend(color.withValues(alpha:.12),const Color(0xff1a1831))]:[color,Colors.white.withValues(alpha:.92)]),
+        border:Border.all(color:auroraNight(context)?const Color(0xff78618e):Colors.white),borderRadius:BorderRadius.circular(23)),
         child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
           Row(children:[
             LinaGlyph(icon:icon,accent:color),
@@ -139,7 +139,7 @@ class WeekPulse extends StatelessWidget{
             Text(const ['','ن','ث','ر','خ','ج','س','ح'][d.weekday],style:TextStyle(fontSize:10,color:auroraMuted(context))),
             const SizedBox(height:4),
             Container(width:25,height:25,decoration:BoxDecoration(shape:BoxShape.circle,
-              color:n>0?(night?const Color(0xffa0e6df):teal):night?const Color(0xff3e4b65):const Color(0xffe5eaf3),
+              color:n>0?(night?const Color(0xffd494f4):teal):night?const Color(0xff3e4b65):const Color(0xffe5eaf3),
               border:Border.all(color:i==6?const Color(0xffe9a277):Colors.transparent,width:1.5)),
               child:Icon(n>0?Icons.check_rounded:Icons.remove_rounded,size:14,color:n>0?(night?ink:Colors.white):auroraMuted(context))),
           ]);
