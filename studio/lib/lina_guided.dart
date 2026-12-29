@@ -53,6 +53,50 @@ const linaGuidedLessons=<String,List<LinaMicroStep>>{
     LinaMicroStep('٤ · استخدم السعر','مع Das يأتي kostet ثم المبلغ ثم Euro.','Das kostet fünfzehn Euro.','هذا يكلف خمسة عشر يورو.','اكتب: هذا يكلف أربعة وعشرين يورو.','Das kostet vierundzwanzig Euro.','24 = vierundzwanzig. Euro اسم يُكتب بحرف كبير.',aliases:['Das kostet 24 Euro.']),
   ],
 
+
+  'time':[
+    LinaMicroStep('١ · الساعة الآن','نسأل Wie spät ist es? ونجيب Es ist … Uhr.','Es ist neun Uhr.','الساعة التاسعة.','الساعة العاشرة الآن. اختر الجملة.','Es ist zehn Uhr.','zehn عشرة، وEs ist تُستخدم لوصف الوقت الآن.',options:['Es ist zehn Uhr.','Um neun Uhr.','Es ist zwei Uhr.']),
+    LinaMicroStep('٢ · وقت الموعد','عند تحديد موعد استخدم um قبل الساعة.','Ich komme um acht Uhr.','سآتي الساعة الثامنة.','أكمل: Ich komme ___ zehn Uhr.','um','um تسبق الوقت المحدد للموعد.'),
+    LinaMicroStep('٣ · نصف الساعة','halb neun تعني الثامنة والنصف: نصف الطريق نحو الساعة التاسعة.','Es ist halb neun.','الساعة الثامنة والنصف.','كيف تقول الساعة السابعة والنصف؟','Es ist halb acht.','نذكر الساعة التالية بعد halb، وهنا هي الثامنة.',options:['Es ist halb sieben.','Es ist halb acht.','Es ist acht Uhr.']),
+    LinaMicroStep('٤ · اتفق على موعد','يمكن أن تبدأ بالفاعل أو بالوقت، مع بقاء الفعل المصرف ثاني عنصر في الجملة.','Ich komme um halb neun.','سآتي الثامنة والنصف.','اكتب: سآتي الساعة السادسة.','Ich komme um sechs Uhr.','um تحدد وقت الوصول وsechs تعني ستة.',aliases:['Um sechs Uhr komme ich.']),
+  ],
+  'food':[
+    LinaMicroStep('١ · اطلب الطعام','بعد möchte نستخدم eine مع الاسم المؤنث، مثل die Suppe، وein مع المحايد مثل das Brot.','Ich möchte eine Suppe.','أودّ حساءً.','تريد خبزًا. اختر الطلب المناسب.','Ich möchte ein Brot.','Brot اسم محايد، فتأتي ein في هذا الطلب.',options:['Ich möchte eine Suppe.','Ich möchte einen Kaffee.','Ich möchte ein Brot.']),
+    LinaMicroStep('٢ · اطلب بأدب','bitte تجعل الطلب ألطف، ويمكن وضعها في آخر العبارة.','Ein Brot, bitte.','رغيف خبز من فضلك.','أكمل: Eine Suppe, ___.','bitte','نضيف bitte عند الطلب المهذب.'),
+    LinaMicroStep('٣ · اقبل أو ارفض','Ja, gern تعني نعم بكل سرور، وNein, danke تعني لا شكرًا.','Ja, gern.','نعم، بكل سرور.','يعرض عليك النادل خبزًا إضافيًا وأنت لا تريده. ماذا تقول؟','Nein, danke.','الرفض المهذب يبدأ بـ Nein.',options:['Nein, danke.','Ja, gern.','Guten Morgen.']),
+    LinaMicroStep('٤ · ادفع الحساب','Die Rechnung تعني الحساب. Die Speisekarte تعني قائمة الطعام.','Die Speisekarte, bitte.','قائمة الطعام من فضلك.','اكتب بالألمانية: الحساب من فضلك.','Die Rechnung, bitte.','Rechnung مؤنثة ونستخدم die هنا لطلب الحساب المعروف.',aliases:['Die Rechnung bitte.','Ich möchte die Rechnung, bitte.','Ich möchte bitte die Rechnung.']),
+  ],
+  'shopping':[
+    LinaMicroStep('١ · اسأل عن المقاس','في السؤال بنعم أو لا نضع الفعل المصرف أولًا. Haben Sie …? سؤال رسمي عن التوفر.','Haben Sie die Jacke in Größe M?','هل تتوفر السترة بمقاس M؟','تبحث عن السترة بمقاس L. اختر السؤال.','Haben Sie die Jacke in Größe L?','غيّر المقاس إلى L، وابدأ بـ Haben Sie.',options:['Die Jacke ist teuer.','Haben Sie die Jacke in Größe L?','Ich habe die Jacke in Größe M.']),
+    LinaMicroStep('٢ · صف السعر','teuer تعني غاليًا وgünstig تعني معتدل الثمن. بعد ist لا نضيف نهاية صفة هنا.','Die Jacke ist teuer.','السترة غالية.','أكمل: Die Jacke ist ___. (معتدلة الثمن)','günstig','günstig وصف للسعر المناسب في هذا السياق.'),
+    LinaMicroStep('٣ · اطلب الإذن','Kann ich …? تعني هل يمكنني؟ ومع kann يأتي مصدر الفعل في نهاية السؤال.','Kann ich die Jacke anprobieren?','هل يمكنني تجربة السترة؟','أي فعل يعني تجربة قطعة ملابس؟','anprobieren','anprobieren للتجربة قبل الشراء، وzurückgeben للإرجاع.',options:['zurückgeben','anprobieren','wohnen']),
+    LinaMicroStep('٤ · جرّب قطعة أخرى','die Hose تعني البنطال. في السؤال Kann ich …? يبقى المصدر آخر الجملة.','Kann ich die Jacke anprobieren?','هل يمكنني تجربة السترة؟','اكتب: هل يمكنني تجربة البنطال؟','Kann ich die Hose anprobieren?','Kann أولًا ثم ich، ثم القطعة، والمصدر anprobieren أخيرًا.',aliases:['Kann ich bitte die Hose anprobieren?','Kann ich die Hose bitte anprobieren?']),
+  ],
+  'directions':[
+    LinaMicroStep('١ · افهم الاتجاه','links يسار، rechts يمين، geradeaus إلى الأمام مباشرة.','Gehen Sie nach links.','اذهب إلى اليسار.','تريد أن تطلب من شخص الاتجاه إلى اليمين. اختر الجملة.','Gehen Sie nach rechts.','rechts تعني اليمين.',options:['Gehen Sie geradeaus.','Gehen Sie nach links.','Gehen Sie nach rechts.']),
+    LinaMicroStep('٢ · حدّد نقطة الطريق','bis zur Ampel تعني حتى إشارة المرور. zur اختصار zu der مع الاسم المؤنث.','Gehen Sie bis zur Apotheke.','اذهب حتى الصيدلية.','أكمل: Gehen Sie bis zur ___. (إشارة المرور)','Ampel','die Ampel تعني إشارة المرور.'),
+    LinaMicroStep('٣ · انعطف','abbiegen فعل منفصل: Biegen Sie rechts ab. في الأمر الرسمي يأتي Sie بعد الفعل.','Biegen Sie links ab.','انعطف يسارًا.','اختر أمر الانعطاف يمينًا.','Biegen Sie rechts ab.','يأتي ab في نهاية الأمر، وrechts تعني يمينًا.',options:['Biegen Sie links ab.','Biegen Sie rechts ab.','Wo ist die Ampel?']),
+    LinaMicroStep('٤ · اربط خطوتين','dann تعني ثم. مع الأمرين نستطيع الربط بـ und dann.','Gehen Sie geradeaus und biegen Sie dann rechts ab.','اذهب مستقيمًا ثم انعطف يمينًا.','اكتب: اذهب مستقيمًا ثم انعطف يسارًا.','Gehen Sie geradeaus und biegen Sie dann links ab.','نغيّر الاتجاه إلى links مع إبقاء ab في النهاية.',aliases:['Gehen Sie geradeaus. Biegen Sie dann links ab.','Gehen Sie geradeaus und dann nach links.']),
+  ],
+  'routine':[
+    LinaMicroStep('١ · ابدأ يومك','aufstehen يعني ينهض. مع ich نقول stehe … auf. الجزء المنفصل في النهاية.','Ich stehe um sieben Uhr auf.','أنهض الساعة السابعة.','تنهض الساعة السادسة. اختر الجملة.','Ich stehe um sechs Uhr auf.','sechs تعني السادسة؛ الجزء auf يبقى في النهاية.',options:['Ich schlafe um sechs Uhr.','Ich stehe um sechs Uhr auf.','Ich stehe um sieben Uhr auf.']),
+    LinaMicroStep('٢ · الفعل في الموقع الثاني','إذا بدأت الجملة بوقت، يأتي الفعل المصرف بعده مباشرة ثم الفاعل.','Heute arbeite ich zu Hause.','اليوم أعمل في المنزل.','أكمل: Heute ___ ich Deutsch. (أتعلم)','lerne','Heute في الموقع الأول، وlerne في الموقع الثاني.'),
+    LinaMicroStep('٣ · رتب أحداثك','dann ثم، morgens صباحًا عادةً، abends مساءً عادةً.','Ich frühstücke. Dann arbeite ich.','أتناول الفطور ثم أعمل.','اختر الجملة التي تعني أنني أتناول الفطور صباحًا.','Morgens frühstücke ich.','morgens تصف عادة صباحية، والفعل يأتي بعدها.',options:['Abends schlafe ich.','Morgens frühstücke ich.','Heute arbeite ich.']),
+    LinaMicroStep('٤ · تكلم عن روتينك','ابدأ بوقت النهوض ثم ضع stehe وبعده ich، وأخيرًا auf.','Um sieben Uhr stehe ich auf.','في السابعة أنهض.','ابدأ بالوقت واكتب: في الثامنة أنهض.','Um acht Uhr stehe ich auf.','عبارة Um acht Uhr عنصر واحد، وبعدها stehe ثم ich ثم auf.'),
+  ],
+  'work':[
+    LinaMicroStep('١ · اذكر المهنة','بعد sein نذكر المهنة غالبًا دون أداة: Ich bin Lehrer أو Ich bin Lehrerin.','Ich bin Lehrerin.','أنا معلمة.','أنت تتحدث بصفة رجل مهندس (Ingenieur). اختر الجملة.','Ich bin Ingenieur.','نستخدم bin مع ich، واسم المهنة هنا دون أداة.',options:['Ich arbeite in Berlin.','Ich bin Ingenieur.','Ich bin Lehrerin.']),
+    LinaMicroStep('٢ · اذكر مكان العمل','arbeiten تعني يعمل. نقول ich arbeite، ثم in مع المدينة.','Ich arbeite in Berlin.','أعمل في برلين.','أكمل: Ich ___ in Hamburg. (أعمل)','arbeite','صيغة arbeiten مع ich هي arbeite.'),
+    LinaMicroStep('٣ · افهم السؤال','Was machst du beruflich? يسأل عن المهنة. Wo arbeitest du? يسأل عن مكان العمل.','Was machst du beruflich?','ما مهنتك؟','أي سؤال تسأله لمعرفة مكان العمل؟','Wo arbeitest du?','Wo تسأل عن المكان.',options:['Wie heißt du?','Wo arbeitest du?','Was machst du beruflich?']),
+    LinaMicroStep('٤ · قدم معلومتين','اربط جملتين بـ und. مع ich نقول arbeite وlerne.','Ich arbeite in Berlin und lerne Deutsch.','أعمل في برلين وأتعلم الألمانية.','اكتب: أعمل في كولونيا وأتعلم الألمانية.','Ich arbeite in Köln und lerne Deutsch.','in قبل مدينة العمل وlerne بعد und، ويمكن تكرار ich.',aliases:['Ich arbeite in Köln und ich lerne Deutsch.','Ich arbeite in Köln. Ich lerne Deutsch.']),
+  ],
+  'health':[
+    LinaMicroStep('١ · صف الأعراض','Ich habe … تصف أعراضًا، مثل Fieber الحمى وKopfschmerzen الصداع.','Ich habe Fieber.','لدي حمى.','تشكو من الصداع. اختر العبارة.','Ich habe Kopfschmerzen.','Kopfschmerzen تعني الصداع، وhabe تأتي مع ich.',options:['Ich habe Fieber.','Ich habe Kopfschmerzen.','Ich brauche Wasser.']),
+    LinaMicroStep('٢ · منذ متى؟','seit تربط نقطة بداية بالحاضر. منذ أمس = seit gestern.','Ich habe seit gestern Fieber.','لدي حمى منذ أمس.','أكمل: Ich habe ___ gestern Kopfschmerzen.','seit','seit تعني منذ وتلائم الحالة المستمرة.'),
+    LinaMicroStep('٣ · انْفِ عرضًا','مع الاسم غير المعدود Fieber نستعمل kein في هذا السياق.','Ich habe kein Fieber.','ليست لدي حمى.','الطبيب يسأل Haben Sie auch Fieber? وأنت لا تعاني حمى. اختر الرد.','Nein, ich habe kein Fieber.','kein Fieber نفي لوجود الحمى.',options:['Ja, ich habe Fieber.','Nein, ich habe kein Fieber.','Seit gestern.']),
+    LinaMicroStep('٤ · اشرح حالتك','اجمع العرض مع وقت بدايته، واستعمل المضارع مع seit للحالة المستمرة.','Ich habe seit gestern Kopfschmerzen.','لدي صداع منذ أمس.','اكتب: لدي حمى منذ أمس.','Ich habe seit gestern Fieber.','seit gestern تعني منذ أمس، ويمكن تقديمها مع بقاء الفعل ثانيًا.',aliases:['Seit gestern habe ich Fieber.','Ich habe Fieber seit gestern.']),
+  ],
+
 };
 
 String linaGuidedProgressKey(Unit u)=>'studio.lina.guided.v1.${u.id}';
