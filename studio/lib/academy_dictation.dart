@@ -62,10 +62,16 @@ class _AcademyDictationPageState extends State<AcademyDictationPage>{
     }catch(_){if(mounted)setState(()=>error='الصوت غير متاح. فعّل الصوت الألماني ثم حاول مجددًا.');}
     finally{if(mounted)setState(()=>busy=false);}
   }
-  void check(){
+  Future<void> check()async{
     if(busy||checked||!heard||input.text.trim().isEmpty)return;
     FocusScope.of(context).unfocus();
-    setState((){checked=true;right=item.accepts(input.text);if(right)score++;});
+    final result=item.accepts(input.text);
+    setState((){busy=true;error='';});
+    try{
+      await saveAcademyAnswer(widget.l,'dictation',item.unit,result);
+      if(mounted)setState((){checked=true;right=result;if(right)score++;});
+    }catch(_){if(mounted)setState(()=>error='تعذّر حفظ الإجابة. حاول مرة أخرى.');}
+    finally{if(mounted)setState(()=>busy=false);}
   }
   Future<void> next()async{
     if(busy||!checked)return;
