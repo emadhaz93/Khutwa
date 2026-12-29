@@ -66,24 +66,36 @@ class GlassDock extends StatelessWidget{
       ))));
   }
 }
+/// Compact editorial lesson banner: the large photograph no longer controls
+/// the height of the dashboard. The only primary action remains the lesson.
 class GlassLessonHero extends StatelessWidget{
   const GlassLessonHero({super.key,required this.image,required this.eyebrow,required this.title,required this.detail,required this.action,required this.onTap});
   final String image,eyebrow,title,detail,action;
   final VoidCallback onTap;
   @override Widget build(BuildContext context)=>Container(
     clipBehavior:Clip.antiAlias,
-    decoration:BoxDecoration(borderRadius:BorderRadius.circular(31),border:Border.all(color:auroraNight(context)?const Color(0xff4b6788):Colors.white),
-      gradient:LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:auroraNight(context)?const [Color(0xff263b5d),Color(0xff202c49),Color(0xff204a52)]:const [Color(0xffe1ecff),Color(0xfff9fbff),Color(0xffdbf1f1)]),
-      boxShadow:const [BoxShadow(color:Color(0x263c5f98),blurRadius:27,offset:Offset(0,10))]),
-    child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-      Padding(padding:const EdgeInsets.fromLTRB(14,14,14,0),child:ClipRRect(borderRadius:BorderRadius.circular(23),child:AspectRatio(aspectRatio:2.8,
-        child:Image.asset(image,fit:BoxFit.cover,alignment:const Alignment(0,-.42),errorBuilder:(_,__,___)=>const ColoredBox(color:mint,child:Center(child:Icon(Icons.auto_stories,color:teal,size:45))))))),
-      Padding(padding:const EdgeInsets.fromLTRB(18,17,18,19),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-        Text(eyebrow,style:TextStyle(color:auroraAccent(context),fontSize:13,fontWeight:FontWeight.w700)),
-        const SizedBox(height:6),Text(title,style:TextStyle(color:auroraInk(context),fontWeight:FontWeight.w800,fontSize:23,height:1.45)),
-        const SizedBox(height:4),caption(detail),const SizedBox(height:16),
-        fullButton(action,onTap,icon:Icons.arrow_forward_rounded),
-      ])),
-    ]),
+    decoration:BoxDecoration(borderRadius:BorderRadius.circular(24),
+      gradient:const LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:[Color(0xff38305e),Color(0xff202c49),Color(0xff173f49)]),
+      border:Border.all(color:const Color(0xff7774a3)),
+      boxShadow:const [BoxShadow(color:Color(0x40332e68),blurRadius:22,offset:Offset(0,9))]),
+    child:Padding(padding:const EdgeInsets.all(14),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+      Row(crossAxisAlignment:CrossAxisAlignment.center,children:[
+        Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+          Text(eyebrow,style:const TextStyle(color:Color(0xffffc5a7),fontSize:12,fontWeight:FontWeight.w700)),
+          const SizedBox(height:4),
+          Text(title,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w800,fontSize:21,height:1.35)),
+          const SizedBox(height:5),
+          Text(detail,style:const TextStyle(color:Color(0xffe0e4f3),fontSize:12,height:1.45)),
+        ])),
+        const SizedBox(width:10),
+        SizedBox(width:76,height:82,child:ClipRRect(borderRadius:BorderRadius.circular(17),
+          child:Image.asset(image,fit:BoxFit.cover,errorBuilder:(_,__,___)=>const ColoredBox(color:Color(0xff625c94),child:Icon(Icons.auto_stories,color:Colors.white,size:34))))),
+      ]),
+      const SizedBox(height:12),
+      FilledButton.icon(onPressed:onTap,style:FilledButton.styleFrom(
+        backgroundColor:const Color(0xffffbc9b),foregroundColor:const Color(0xff34243d),
+        minimumSize:const Size.fromHeight(45),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(15))),
+        icon:const Icon(Icons.play_arrow_rounded),label:Text(action)),
+    ])),
   );
 }
