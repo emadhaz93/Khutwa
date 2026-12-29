@@ -28,6 +28,7 @@ part 'dashboard.dart';
 part 'aurora_identity.dart';
 part 'prism_art.dart';
 part 'prism_onboarding.dart';
+part 'prism_placement.dart';
 part 'lina_world.dart';
 part 'daily_life.dart';
 part 'lesson.dart';
