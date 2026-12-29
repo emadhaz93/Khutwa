@@ -36,6 +36,7 @@ part 'academy_match.dart';
 part 'academy_check.dart';
 part 'academy_stories.dart';
 part 'academy_foundation.dart';
+part 'academy_verbs.dart';
 part 'academy_dictation.dart';
 part 'lina_world.dart';
 part 'daily_life.dart';
