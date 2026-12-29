@@ -90,5 +90,5 @@ class _AcademyListeningPageState extends State<AcademyListeningPage>{
           TextButton(onPressed:()=>setState((){answer=null;heard=false;}),child:const Text('أعد المحاولة')),
         ])),
         const SizedBox(height:10),caption('تدريب فهم اختياري؛ لا يغيّر نتيجة الدرس ولا يدّعي قياس الاستماع المعتمد.'),
-      ]))));
+      ])))));
 }
