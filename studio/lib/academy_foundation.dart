@@ -176,6 +176,10 @@ class _AcademyFoundationPageState extends State<AcademyFoundationPage>{
     body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
       LinaCoach(title:'أساسيات الألمانية',message:'تعلّم الأصوات وبنية الجملة خطوة بخطوة، ثم طبّقها في مسارك.',mood:'welcome'),
       const SizedBox(height:12),
+      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.edit_note_rounded),
+        title:const Text('مختبر تصريف الأفعال'),subtitle:caption('12 فعلًا · المضارع · كتابة من الذاكرة'),
+        trailing:const Icon(Icons.chevron_left),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyVerbPage(l:widget.l))))),
+      const SizedBox(height:12),
       caption('أنجزت ${foundationTopics.where((t)=>foundationDone(widget.l,t)).length} من ${foundationTopics.length} موضوعات'),
       const SizedBox(height:8),
       for(final topic in foundationTopics)Padding(padding:const EdgeInsets.only(bottom:8),child:GlassPanel(child:ListTile(
