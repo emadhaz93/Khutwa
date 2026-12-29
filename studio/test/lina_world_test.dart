@@ -35,6 +35,36 @@ void main(){
     l.record(u,0,true,now:now);
     expect(makeCoachPlan(l,now:now).kind,'lesson');
   });
+  test('personal practice respects level, goal, and selected skills',()async{
+    final l=await Learning.load();
+    l.level='A1';
+    l.learningPurpose='travel';
+    l.focusSkills={'talk'};
+    final plan=prismFocusPlans(l).single;
+    expect(plan.scene?.id,'order');
+    expect(plan.scene?.level,l.level);
+    l.finishConversation(plan.scene!.id,plan.scene!.turns.length);
+    expect(prismFocusPlans(l).single.scene?.id,'travel');
+    l.level='B2';
+    l.learningPurpose='work';
+    expect(prismFocusPlans(l).single.scene?.id,'meeting_b2');
+    l.focusSkills={'write','listen'};
+    final plans=prismFocusPlans(l);
+    expect(plans.map((p)=>p.skill),contains('listen'));
+    for(final p in plans.where((p)=>p.skill=='write')){
+      expect(p.refs,isNotEmpty);
+      expect(p.refs.length,lessThanOrEqualTo(5));
+      expect(p.refs.every((r)=>r.unit.level=='B2'&&r.unit.steps[r.index].kind=='write'),isTrue);
+    }
+    final next=l.next.id;
+    final due=l.due().length;
+    await l.save();
+    final restored=await Learning.load();
+    expect(restored.next.id,next);
+    expect(restored.due().length,due);
+    expect(restored.learningPurpose,'work');
+    expect(restored.focusSkills,{'write','listen'});
+  });
   testWidgets('city destinations open genuine existing scenarios', (tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!;
     await tester.pumpWidget(MaterialApp(home:WorldPage(l:l)));
