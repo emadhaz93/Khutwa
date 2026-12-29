@@ -40,14 +40,14 @@ void main(){
     await tester.pumpWidget(MaterialApp(home:WorldPage(l:l)));
     await tester.pumpAndSettle();
     expect(find.text('جواز مدينة لينا'),findsOneWidget);
-    await tester.scrollUntilVisible(find.text('المقهى'),150);
+    await tester.scrollUntilVisible(find.text('المقهى'),150,scrollable:find.byType(Scrollable).first);
     await tester.tap(find.text('المقهى'));await tester.pumpAndSettle();
     expect(find.text('طلب مشروب في المقهى'),findsOneWidget);
     await tester.tap(find.text('ردّ بأسلوبك'));await tester.pumpAndSettle();
     expect(find.text('نموذج ممكن'),findsNothing);
     await tester.enterText(find.byType(TextField),'Einen Kaffee, bitte.');
     await tester.tap(find.text('قارن بالنموذج'));await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('نموذج ممكن'),150);
+    await tester.scrollUntilVisible(find.text('نموذج ممكن'),150,scrollable:find.byType(Scrollable).first);
     expect(find.text('نموذج ممكن'),findsOneWidget);
     expect(worldCompleted(l),0);
     expect(l.attempted,0);
