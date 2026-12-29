@@ -39,7 +39,7 @@ class ReviewHome extends StatelessWidget {
       const SizedBox(height:16),
       Container(padding:const EdgeInsets.all(18),
         decoration:BoxDecoration(borderRadius:BorderRadius.circular(22),
-          gradient:const LinearGradient(colors:[navy,Color(0xff006553)],
+          gradient:const LinearGradient(colors:[Color(0xff293d75),Color(0xff4a578f)],
             begin:Alignment.topRight,end:Alignment.bottomLeft)),
         child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           Row(children:[
@@ -84,6 +84,18 @@ class ReviewHome extends StatelessWidget {
           ])),
         ]),color:mint),
       ],
+      const SizedBox(height:14),
+      GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+        heading('خطة التثبيت'),
+        const SizedBox(height:8),
+        caption(total==0?'لا توجد مراجعات مستحقة الآن. تعلّم شيئًا جديدًا لتنشئ بطاقاتك وأسئلتك.':'ابدأ بالمراجعة المستحقة، ثم عُد إلى التعلم.'),
+        const SizedBox(height:12),
+        Wrap(spacing:7,runSpacing:7,children:[
+          for(final days in [1,3,7,14,30])badge('$days يوم',color:const Color(0xffe5e9fb)),
+        ]),
+        const SizedBox(height:10),
+        Text('المجدول لاحقًا: ${future.length}',style:const TextStyle(fontWeight:FontWeight.w700)),
+      ])),
       const SizedBox(height:14),
       caption('تتباعد مراجعة الأسئلة والبطاقات إلى يوم، ثم 3 و7 و14 يومًا. وتصل مراجعة وحدات لينا إلى 30 يومًا.'),
     ]);
