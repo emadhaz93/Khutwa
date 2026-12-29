@@ -34,6 +34,7 @@ part 'academy_listening.dart';
 part 'academy_dictionary.dart';
 part 'academy_check.dart';
 part 'academy_stories.dart';
+part 'academy_foundation.dart';
 part 'lina_world.dart';
 part 'daily_life.dart';
 part 'lesson.dart';
@@ -263,6 +264,10 @@ class _ShellState extends State<Shell>{
         decoration: const InputDecoration(hintText: 'ابحث عن درس أو مفردة', border: OutlineInputBorder())),
       if (visible.isEmpty) const Padding(padding: EdgeInsets.all(24), child: Text('لم نجد درسًا مطابقًا. جرّب كلمة أخرى.')),
       if(query.isEmpty) Padding(padding:const EdgeInsets.only(bottom:12),child:panel(ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.auto_stories_outlined,color:teal),title:const Text('منهج لينا الخاص'),subtitle:const Text('مهمة إضافية · خطوات لينا الخمس'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(LinaMethodHub(l:l,initialLevel:band))))),
+      if(band=='A1'&&query.isEmpty)Padding(padding:const EdgeInsets.only(bottom:12),child:GlassPanel(child:ListTile(
+        contentPadding:EdgeInsets.zero,leading:const Icon(Icons.school_outlined),
+        title:const Text('ابدأ من الصفر'),subtitle:caption('الأحرف والأصوات والقواعد · ${foundationTopics.where((t)=>foundationDone(l,t)).length} من ${foundationTopics.length}'),
+        trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyFoundationPage(l:l))))),
       LessonRoad(units: visible, learning: l, onOpen: open),
       if(band=='A1'&&query.isEmpty)Padding(padding:const EdgeInsets.only(top:12),child:GlassPanel(child:ListTile(
         contentPadding:EdgeInsets.zero,leading:const Icon(Icons.auto_stories_rounded),
