@@ -57,29 +57,32 @@ class _DailyHumanPhraseState extends State<DailyHumanPhrase> with WidgetsBinding
 }
 
 /// Visual skill tiles grow with text; no fixed-height label clipping.
-class SkillTile extends StatelessWidget {
-  const SkillTile({super.key,required this.icon,required this.title,required this.detail,required this.color,required this.onTap});
+class SkillTile extends StatelessWidget{
+  const SkillTile({super.key,required this.icon,required this.title,required this.detail,required this.color,required this.onTap,this.wide=false});
   final IconData icon;
   final String title,detail;
   final Color color;
   final VoidCallback onTap;
-  @override Widget build(BuildContext context)=>Material(
-    color:Colors.transparent,borderRadius:BorderRadius.circular(23),child:InkWell(
-      onTap:onTap,borderRadius:BorderRadius.circular(23),
-      child:Container(padding:const EdgeInsets.all(12),decoration:BoxDecoration(
-        gradient:LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:auroraNight(context)?[Color.alphaBlend(color.withValues(alpha:.40),const Color(0xff2b193f)),Color.alphaBlend(color.withValues(alpha:.12),const Color(0xff1a1831))]:[color,Colors.white.withValues(alpha:.92)]),
-        border:Border.all(color:auroraNight(context)?const Color(0xff78618e):Colors.white),borderRadius:BorderRadius.circular(23)),
-        child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-          Row(children:[
-            LinaGlyph(icon:icon,accent:color),
-            const Spacer(),const Icon(Icons.chevron_left,color:muted,size:18),
-          ]),
-          const SizedBox(height:10),
-          Text(title,style:TextStyle(fontSize:16,fontWeight:FontWeight.w800,color:auroraInk(context))),
-          caption(detail),
-        ]),
-      ),
-    ));
+  final bool wide;
+  @override Widget build(BuildContext context){
+    final night=auroraNight(context);
+    final art=PrismSkillArt(icon:icon,accent:color);
+    final labels=Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:wide?CrossAxisAlignment.start:CrossAxisAlignment.center,children:[
+      Text(title,textAlign:wide?TextAlign.start:TextAlign.center,style:TextStyle(fontSize:15,fontWeight:FontWeight.w800,color:auroraInk(context))),
+      Text(detail,textAlign:wide?TextAlign.start:TextAlign.center,style:TextStyle(fontSize:11,color:auroraMuted(context),height:1.4)),
+    ]);
+    return Material(color:Colors.transparent,borderRadius:BorderRadius.circular(20),child:InkWell(
+      onTap:onTap,borderRadius:BorderRadius.circular(20),child:Container(
+        padding:const EdgeInsets.all(10),decoration:BoxDecoration(
+          gradient:LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:night?
+            [Color.alphaBlend(color.withValues(alpha:.46),const Color(0xff241635)),Color.alphaBlend(color.withValues(alpha:.10),const Color(0xff141329))]:
+            [Color.alphaBlend(color.withValues(alpha:.55),Colors.white),const Color(0xfff8f6fc)]),
+          border:Border.all(color:night?color.withValues(alpha:.58):color.withValues(alpha:.85)),borderRadius:BorderRadius.circular(20),
+          boxShadow:const [BoxShadow(color:Color(0x26090420),blurRadius:10,offset:Offset(0,4))]),
+        child:wide?Row(children:[art,const SizedBox(width:10),Expanded(child:labels),Icon(Icons.chevron_left,color:auroraAccent(context))]):
+          Column(mainAxisAlignment:MainAxisAlignment.center,children:[art,const SizedBox(height:5),labels]),
+      )));
+  }
 }
 Widget skillPair(Widget a,Widget b)=>IntrinsicHeight(child:Row(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
   Expanded(child:a),const SizedBox(width:10),Expanded(child:b),
@@ -142,7 +145,7 @@ class WeekPulse extends StatelessWidget{
           CircularProgressIndicator(value:ratio,strokeWidth:5,color:active,backgroundColor:night?const Color(0xff554361):line),
           Text('${(100*ratio).round()}%',style:TextStyle(fontSize:11,fontWeight:FontWeight.w800,color:auroraInk(context)),textDirection:TextDirection.ltr),
         ])),
-        const SizedBox(height:3),caption('${l.today} / $goal'),
+        const SizedBox(height:3),PrismRatio(done:l.today,total:goal),
       ]))),
     ]));
   }
