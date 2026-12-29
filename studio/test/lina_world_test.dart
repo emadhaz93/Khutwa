@@ -46,6 +46,13 @@ void main(){
     await tester.tap(find.text('ردّ بأسلوبك'));await tester.pumpAndSettle();
     expect(find.text('نموذج ممكن'),findsNothing);
     await tester.enterText(find.byType(TextField),'Einen Kaffee, bitte.');
+    FocusManager.instance.primaryFocus?.unfocus();
+    tester.testTextInput.hide();
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('قارن بالنموذج'),100,scrollable:find.byType(Scrollable).first);
+    await tester.ensureVisible(find.text('قارن بالنموذج'));
+    await tester.pumpAndSettle();
+    expect(find.text('قارن بالنموذج').hitTestable(),findsOneWidget);
     await tester.tap(find.text('قارن بالنموذج'));await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('نموذج ممكن'),150,scrollable:find.byType(Scrollable).first);
     expect(find.text('نموذج ممكن'),findsOneWidget);
