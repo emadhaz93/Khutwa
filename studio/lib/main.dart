@@ -142,25 +142,24 @@ class _ShellState extends State<Shell>{
     final due = l.due().length + l.wordsDue().length+linaDue;
     return [
       Row(children:[
-        const LinaAvatar(size:56),
+        const LinaAvatar(size:68),
         const SizedBox(width:12),
         Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
           caption('KHUTWA · LINA'),
           Text(l.name.isEmpty?'أهلًا بك':'أهلًا ${l.name}',maxLines:1,overflow:TextOverflow.ellipsis,
-            style:TextStyle(fontSize:24,fontWeight:FontWeight.w800,color:shellInk)),
+            style:TextStyle(fontSize:23,fontWeight:FontWeight.w800,color:shellInk)),
+          caption(draft!=null?'نكمّل من آخر تمرين معًا.':'أنا لينا، جاهزة لخطوتك اليوم.'),
         ])),
-        IconButton(tooltip:'الوضع الليلي للواجهة',onPressed:()=>preference(nightPreference,!night),icon:Icon(night?Icons.light_mode_outlined:Icons.dark_mode_outlined,color:shellInk)),
+        IconButton(tooltip:'الوضع الليلي للواجهة',onPressed:()=>preference(nightPreference,!night),icon:Icon(night?Icons.light_mode_outlined:Icons.dark_mode_outlined,color:shellInk),constraints:const BoxConstraints(minWidth:44,minHeight:48),padding:EdgeInsets.zero),
         badge(l.level),
       ]),
-      const SizedBox(height:12),
-      LinaCoach(title:'أنا لينا، رفيقتك في الألمانية',message:draft!=null?'نكمّل من آخر تمرين معًا.':'كل يوم خطوة صغيرة. جاهز لدرس اليوم؟'),
       const SizedBox(height:12),
       GlassPanel(padding:const EdgeInsets.symmetric(horizontal:14,vertical:12),child:Row(children:[
         Icon(goalMet?Icons.check_circle_outline:Icons.track_changes_rounded,color:teal,size:22),
         const SizedBox(width:8),
         Expanded(child:Text(goalMet?'أكملت هدف اليوم':l.today==0?'هدف اليوم · ${goalLabels[l.goal-1]}':'هدف اليوم  ${l.today} من ${l.goal}',style:const TextStyle(fontSize:13,fontWeight:FontWeight.w700))),
         const Icon(Icons.local_fire_department_outlined,color:Color(0xff946025),size:21),
-        const SizedBox(width:4),Text(l.streak==0?'ابدأ اليوم':'${l.streak} يومًا',style:const TextStyle(fontSize:12,color:muted)),
+        const SizedBox(width:4),Text(l.streak==0?'ابدأ اليوم':'${l.streak} يومًا',style:TextStyle(fontSize:12,color:shellMuted)),
       ])),
       const SizedBox(height:18),
       GlassLessonHero(
@@ -171,9 +170,6 @@ class _ShellState extends State<Shell>{
         action:draft!=null?'تابع من حيث توقفت':l.completed.containsKey(u.id)?'أعد التدريب':'ابدأ التعلم',
         onTap:()=>draft!=null?resume(u):open(u),
       ),
-      DailyHumanPhrase(bank:dailyVoice),
-      const SizedBox(height:12),
-      WeeklyMission(l:l,onTap:()=>draft!=null?resume(u):open(u)),
       if (due > 0) ...[
         const SizedBox(height: 16),
         ListTile(tileColor: night?const Color(0xff293d56):mint, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -187,6 +183,9 @@ class _ShellState extends State<Shell>{
           Row(children: [Expanded(child: heading('المسار')), caption('$done من ${band.length}'),const SizedBox(width:6),const Icon(Icons.chevron_left,color:teal)]),
           const SizedBox(height: 10), progress(done / band.length),
         ]))),
+      DailyHumanPhrase(bank:dailyVoice),
+      const SizedBox(height:12),
+      WeeklyMission(l:l,onTap:()=>draft!=null?resume(u):open(u)),
     ];
   }
 
@@ -447,8 +446,7 @@ class _ExercisePageState extends State<ExercisePage>{
   }
   Future<void> next()async{
     if(!checked||saving)return;
-    try{await coachTts?.stop();}catch(_){}
-    if(!mounted)return;
+    if(coachTts!=null)unawaited(coachTts!.stop().then<void>((_){}).catchError((Object _){}));
     if(at+1==widget.items.length){setState(()=>saving=true);if(widget.unit!=null){widget.l.finish(widget.unit!,score);widget.l.drafts.remove(widget.unit!.id);}if(widget.challengeKey!=null)widget.l.finishChallenge(widget.challengeKey!,score);await persist();if(mounted)setState((){finished=true;saving=false;});return;}
     setState((){at++;hint=false;checked=false;right=false;selected='';order.clear();controller.clear();saving=true;checkpoint();});await persist();if(mounted)setState(()=>saving=false);
   }
