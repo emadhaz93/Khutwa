@@ -40,9 +40,10 @@ void main(){
     final recorded=find.text('1 من 1 إجابة صحيحة في آخر محاولاتك لكل سؤال');
     await tester.scrollUntilVisible(recorded,180,scrollable:find.byType(Scrollable).first);
     expect(recorded,findsOneWidget);
-    final noEvidence=find.text('لم تبدأ هذا التدريب بعد').first;
+    final noEvidence=find.byKey(const ValueKey('academy-evidence:الإملاء'));
     if(noEvidence.evaluate().isEmpty)await tester.scrollUntilVisible(noEvidence,140,scrollable:find.byType(Scrollable).first);
     expect(noEvidence,findsOneWidget);
+    expect(tester.widget<Text>(noEvidence).data,'لم تبدأ هذا التدريب بعد');
     expect(tester.takeException(),isNull);
   });
 }

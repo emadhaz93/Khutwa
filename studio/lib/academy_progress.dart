@@ -41,7 +41,7 @@ class _AcademyProgressPageState extends State<AcademyProgressPage>{
   Widget evidence(String title,AcademyEvidence e,String note,VoidCallback onTap)=>Padding(
     padding:const EdgeInsets.only(bottom:8),child:GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
       heading(title),const SizedBox(height:6),
-      Text(e.attempted==0?'لم تبدأ هذا التدريب بعد':'${e.correct} من ${e.attempted} إجابة صحيحة في آخر محاولاتك لكل سؤال'),
+      Text(e.attempted==0?'لم تبدأ هذا التدريب بعد':'${e.correct} من ${e.attempted} إجابة صحيحة في آخر محاولاتك لكل سؤال',key:ValueKey('academy-evidence:$title')),
       caption('${e.attempted} من ${e.total} أسئلة مجرّبة · ${e.notAttempted} لم تُجرّب'),
       const SizedBox(height:6),caption(note),
       TextButton(onPressed:onTap,child:const Text('تابع التدريب')),
