@@ -137,7 +137,7 @@ const foundationTopics=[
     ['Kann ich die Jacke anprobieren?','هل يمكنني تجربة السترة؟'],
   ],[
     AcademyStoryTask('أكمل: Du ___ hier warten.','kannst','مع du نستخدم kannst.',options:['kann','kannst','können']),
-    AcademyStoryTask('اختر الترتيب الصحيح.','Ich kann heute kommen.','الفعل المصرف kann ثاني عنصر والمصدر kommen في النهاية.',options:['Ich kann heute kommen.','Ich kommen heute kann.','Ich kann kommen heute.']),
+    AcademyStoryTask('اختر الترتيب الصحيح.','Ich kann heute kommen.','الفعل المصرف kann ثاني عنصر والمصدر kommen في النهاية.',options:['Ich kann heute kommen.','Ich kommen heute kann.','Ich können heute kommen.']),
     AcademyStoryTask('اكتب: نحن نستطيع تعلم الألمانية.','Wir können Deutsch lernen.','مع wir نقول können، والمصدر lernen في النهاية.'),
   ]),
   FoundationTopic('separable','الأفعال المنفصلة','الفعل aufstehen ينفصل في الجملة الرئيسية عند تصريفه: ich stehe … auf. مع فعل مساعد مثل kann يبقى المصدر aufstehen متصلًا في النهاية.',[
@@ -150,7 +150,7 @@ const foundationTopics=[
     AcademyStoryTask('اختر الجملة الصحيحة.','Heute stehe ich früh auf.','Heute أول عنصر ثم stehe، والجزء المنفصل في النهاية.',options:['Heute ich stehe früh auf.','Heute stehe ich früh auf.','Heute aufstehe ich früh.']),
     AcademyStoryTask('صحح: Ich kann früh stehe auf.','Ich kann früh aufstehen.','بعد kann نستخدم المصدر الكامل المتصل.'),
   ]),
-  FoundationTopic('question_words','أدوات الاستفهام','Wer لمن، Was لمَـا أو ماذا عند السؤال عن الشيء، Wo لأين، Woher لمن أين، Wann لمتى، Wie لكيف. يلي أداة الاستفهام الفعل المصرف عادةً.',[
+  FoundationTopic('question_words','أدوات الاستفهام','Wer لمن، Was بمعنى ماذا أو ما عند السؤال عن الشيء، Wo لأين، Woher لمن أين، Wann لمتى، Wie لكيف. يلي أداة الاستفهام الفعل المصرف عادةً.',[
     ['Wo wohnst du?','أين تسكن؟'],
     ['Woher kommst du?','من أين أنت؟'],
     ['Wann kommst du?','متى تأتي؟'],
