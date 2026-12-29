@@ -1,40 +1,39 @@
 part of 'main.dart';
 
-class WelcomePage extends StatelessWidget {
-  const WelcomePage({super.key,required this.onStart});
+class WelcomePage extends StatelessWidget{
+  const WelcomePage({super.key,required this.onStart,this.night=false,this.onToggle});
   final VoidCallback onStart;
-
-  @override
-  Widget build(BuildContext context)=>Scaffold(body:GlassBackdrop(
-    child:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:520),
-      child:LayoutBuilder(builder:(context,size)=>SingleChildScrollView(
-        padding:const EdgeInsets.fromLTRB(24,24,24,16),
-        child:ConstrainedBox(constraints:BoxConstraints(minHeight:(size.maxHeight-40).clamp(0.0,double.infinity).toDouble()),
-          child:Column(mainAxisAlignment:MainAxisAlignment.spaceBetween,crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-            const Center(child:LinaAvatar(size:104)),
-            const SizedBox(height:14),
-            const Text('KHUTWA · LINA',textDirection:TextDirection.ltr,textAlign:TextAlign.center,
-              style:TextStyle(fontSize:14,fontWeight:FontWeight.w800,letterSpacing:2,color:teal)),
-            const SizedBox(height:7),
-            const Text('خطوة لينا',textAlign:TextAlign.center,style:TextStyle(fontSize:32,fontWeight:FontWeight.w800,color:ink)),
-            const SizedBox(height:18),
-            GlassPanel(padding:const EdgeInsets.all(12),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-              ClipRRect(borderRadius:BorderRadius.circular(19),child:berlinPicture(height:(size.maxHeight*.29).clamp(150.0,245.0).toDouble())),
-              const SizedBox(height:15),
-              const Text('تعلّم الألمانية للحياة الحقيقية',textAlign:TextAlign.center,style:TextStyle(fontSize:23,fontWeight:FontWeight.w800,color:ink,height:1.5)),
-              const SizedBox(height:8),
-              const Text('أنا لينا. خطوة صغيرة كل يوم، نحو لغة تستخدمها بثقة.',textAlign:TextAlign.center,style:TextStyle(fontSize:15,color:muted,height:1.6)),
-              const SizedBox(height:14),
-            ])),
-            const SizedBox(height:20),
-            fullButton('ابدأ الآن',onStart,icon:Icons.arrow_forward_rounded),
-            const SizedBox(height:10),
-            Center(child:caption('تقدّمك محفوظ على جهازك دون حساب.')),
-          ]),
-        ),
-      )),
-    ))),
-  ));
+  final bool night;
+  final VoidCallback? onToggle;
+  @override Widget build(BuildContext context)=>Scaffold(body:GlassBackdrop(child:SafeArea(child:Center(child:ConstrainedBox(
+    constraints:const BoxConstraints(maxWidth:500),
+    child:SingleChildScrollView(padding:const EdgeInsets.all(20),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+      Row(children:[
+        Text('KHUTWA · LINA',textDirection:TextDirection.ltr,style:TextStyle(fontSize:13,letterSpacing:1.5,fontWeight:FontWeight.w800,color:auroraAccent(context))),
+        const Spacer(),
+        if(onToggle!=null)IconButton(tooltip:night?'الثيم النهاري':'الثيم الليلي',onPressed:onToggle,icon:Icon(night?Icons.light_mode_outlined:Icons.dark_mode_outlined,color:auroraInk(context))),
+      ]),
+      const SizedBox(height:14),
+      const Center(child:LinaAvatar(size:112)),
+      const SizedBox(height:14),
+      Text('خطوة لينا',textAlign:TextAlign.center,style:TextStyle(fontSize:32,fontWeight:FontWeight.w800,color:auroraInk(context))),
+      const SizedBox(height:6),
+      Text('رحلتك إلى الألمانية تبدأ هنا',textAlign:TextAlign.center,style:TextStyle(color:auroraMuted(context),fontSize:15)),
+      const SizedBox(height:20),
+      GlassPanel(padding:const EdgeInsets.all(10),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+        ClipRRect(borderRadius:BorderRadius.circular(15),child:berlinPicture(height:130)),
+        const SizedBox(height:12),
+        Text('تعلّم الألمانية للحياة الحقيقية',textAlign:TextAlign.center,style:TextStyle(fontSize:20,fontWeight:FontWeight.w800,color:auroraInk(context))),
+        const SizedBox(height:6),
+        Text('أنا لينا. خطوة صغيرة كل يوم، نحو لغة تستخدمها بثقة.',textAlign:TextAlign.center,style:TextStyle(color:auroraMuted(context),fontSize:13,height:1.5)),
+        const SizedBox(height:6),
+      ])),
+      const SizedBox(height:18),
+      fullButton('ابدأ الآن',onStart,icon:Icons.arrow_forward_rounded),
+      const SizedBox(height:10),
+      Center(child:caption('تقدّمك محفوظ على جهازك دون حساب.')),
+    ])),
+  )))));
 }
 
 class GermanRibbon extends StatelessWidget {
