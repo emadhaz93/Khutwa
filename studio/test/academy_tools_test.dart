@@ -82,8 +82,10 @@ void main(){
     expect(find.text('der Bahnhof'),findsOneWidget);
     expect(find.text('die Bahnhöfe'),findsOneWidget);
     expect(find.text('Wo ist der Bahnhof?'),findsOneWidget);
-    final save=find.widgetWithText(TextButton,'احفظ للمراجعة');
-    if(save.evaluate().isEmpty)await tester.scrollUntilVisible(save,100,scrollable:find.byType(Scrollable).first);
+    final save=find.text('احفظ للمراجعة');
+    FocusManager.instance.primaryFocus?.unfocus();await tester.pumpAndSettle();
+    final list=find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable));
+    if(save.evaluate().isEmpty)await tester.scrollUntilVisible(save,100,scrollable:list);
     await tester.ensureVisible(save);await tester.pumpAndSettle();
     await tester.tap(save);await tester.pumpAndSettle();
     expect(find.text('محفوظ للمراجعة'),findsOneWidget);
