@@ -109,6 +109,58 @@ const foundationTopics=[
     AcademyStoryTask('أي سؤال صحيح؟','Lernst du Deutsch?','الفعل أولًا في سؤال نعم أو لا.',options:['Du Deutsch lernst?','Deutsch du lernst?','Lernst du Deutsch?']),
     AcademyStoryTask('اكتب السؤال: أين تسكن؟ (غير رسمي)','Wo wohnst du?','Wo ثم wohnst ثم du.'),
   ]),
+
+  FoundationTopic('accusative','المفعول به وأداة النكرة','في جملة الطلب يتغير ein للمذكر إلى einen في حالة النصب. تبقى eine للمؤنث وein للمحايد. احفظ جنس الاسم مع مفرداته.',[
+    ['Ich möchte einen Kaffee.','أود قهوة.'],
+    ['Ich möchte eine Suppe.','أود حساءً.'],
+    ['Ich möchte ein Brot.','أود خبزًا.'],
+    ['Ich habe einen Bruder.','لدي أخ.'],
+  ],[
+    AcademyStoryTask('أكمل: Ich möchte ___ Kaffee.','einen','Kaffee مذكر ومفعول به، لذلك einen.',options:['ein','einen','eine']),
+    AcademyStoryTask('أكمل: Ich möchte ___ Suppe.','eine','Suppe مؤنثة، وتبقى eine في النصب.',options:['einen','ein','eine']),
+    AcademyStoryTask('صحح: Ich möchte einen Brot.','Ich möchte ein Brot.','Brot محايد، فتكون الأداة ein.'),
+  ]),
+  FoundationTopic('negation','النفي مع kein وnicht','نستخدم kein غالبًا لنفي اسم غير معرف، ويتغير حسب الجنس والحالة. نستخدم nicht لنفي صفة أو فعل أو عنصر محدد.',[
+    ['Ich habe kein Fieber.','ليست لدي حمى.'],
+    ['Ich habe keinen Bruder.','ليس لدي أخ.'],
+    ['Ich habe keine Schwester.','ليست لدي أخت.'],
+    ['Das ist nicht teuer.','هذا ليس غاليًا.'],
+  ],[
+    AcademyStoryTask('أكمل: Ich habe ___ Bruder.','keinen','Bruder مذكر في النصب، لذلك keinen.',options:['kein','keine','keinen']),
+    AcademyStoryTask('أكمل: Das ist ___ teuer.','nicht','نستخدم nicht لنفي الصفة teuer.',options:['nicht','kein','keine']),
+    AcademyStoryTask('اكتب: ليست لدي أخت.','Ich habe keine Schwester.','Schwester مؤنثة، لذلك keine.'),
+  ]),
+  FoundationTopic('modal','الفعل المساعد kann','مع können نصرّف الفعل بحسب الضمير، ونضع المصدر الآخر في نهاية الجملة الرئيسية: ich kann، du kannst، er kann، wir können، ihr könnt، sie/Sie können.',[
+    ['Ich kann Deutsch lernen.','أستطيع تعلم الألمانية.'],
+    ['Du kannst hier warten.','يمكنك الانتظار هنا.'],
+    ['Wir können heute kommen.','يمكننا القدوم اليوم.'],
+    ['Kann ich die Jacke anprobieren?','هل يمكنني تجربة السترة؟'],
+  ],[
+    AcademyStoryTask('أكمل: Du ___ hier warten.','kannst','مع du نستخدم kannst.',options:['kann','kannst','können']),
+    AcademyStoryTask('اختر الترتيب الصحيح.','Ich kann heute kommen.','الفعل المصرف kann ثاني عنصر والمصدر kommen في النهاية.',options:['Ich kann heute kommen.','Ich kommen heute kann.','Ich kann kommen heute.']),
+    AcademyStoryTask('اكتب: نحن نستطيع تعلم الألمانية.','Wir können Deutsch lernen.','مع wir نقول können، والمصدر lernen في النهاية.'),
+  ]),
+  FoundationTopic('separable','الأفعال المنفصلة','الفعل aufstehen ينفصل في الجملة الرئيسية عند تصريفه: ich stehe … auf. مع فعل مساعد مثل kann يبقى المصدر aufstehen متصلًا في النهاية.',[
+    ['Ich stehe um sieben Uhr auf.','أنهض الساعة السابعة.'],
+    ['Du stehst früh auf.','تنهض باكرًا.'],
+    ['Um acht Uhr stehe ich auf.','في الثامنة أنهض.'],
+    ['Ich kann früh aufstehen.','أستطيع النهوض باكرًا.'],
+  ],[
+    AcademyStoryTask('أكمل: Ich stehe um sieben Uhr ___.','auf','الجزء auf في نهاية الجملة.',options:['aus','an','auf']),
+    AcademyStoryTask('اختر الجملة الصحيحة.','Heute stehe ich früh auf.','Heute أول عنصر ثم stehe، والجزء المنفصل في النهاية.',options:['Heute ich stehe früh auf.','Heute stehe ich früh auf.','Heute aufstehe ich früh.']),
+    AcademyStoryTask('صحح: Ich kann früh stehe auf.','Ich kann früh aufstehen.','بعد kann نستخدم المصدر الكامل المتصل.'),
+  ]),
+  FoundationTopic('question_words','أدوات الاستفهام','Wer لمن، Was لمَـا أو ماذا عند السؤال عن الشيء، Wo لأين، Woher لمن أين، Wann لمتى، Wie لكيف. يلي أداة الاستفهام الفعل المصرف عادةً.',[
+    ['Wo wohnst du?','أين تسكن؟'],
+    ['Woher kommst du?','من أين أنت؟'],
+    ['Wann kommst du?','متى تأتي؟'],
+    ['Wie heißt du?','ما اسمك؟'],
+  ],[
+    AcademyStoryTask('أي أداة تسأل عن وقت الموعد؟','Wann','Wann تعني متى.',options:['Wo','Wann','Wer']),
+    AcademyStoryTask('أي سؤال يطلب بلد المنشأ؟','Woher kommst du?','Woher تسأل عن الأصل.',options:['Wo wohnst du?','Wie heißt du?','Woher kommst du?']),
+    AcademyStoryTask('اكتب: متى تأتي؟ (غير رسمي)','Wann kommst du?','Wann ثم الفعل kommst ثم du.'),
+  ]),
+
 ];
 
 String foundationKey(FoundationTopic topic)=>'studio.academy.start.v1.'+topic.id;
