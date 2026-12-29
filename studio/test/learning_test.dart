@@ -795,16 +795,6 @@ void main(){
     await capture(tester,shot,'28-c2');
     expect(tester.takeException(),isNull);
   });
-}
-
-class FakePracticeAudio implements PracticeAudio {
-  int starts=0,finishes=0,plays=0,erases=0;
-  bool closed=false;
-  @override Future<bool> start()async{starts++;return true;}
-  @override Future<bool> finish()async{finishes++;return true;}
-  @override Future<void> play()async{plays++;}
-  @override Future<void> erase()async{erases++;}
-  @override Future<void> close()async{closed=true;}
   testWidgets('actual compact dashboard in both palettes',(tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!..started=true;
     final shot=GlobalKey();
@@ -827,5 +817,16 @@ class FakePracticeAudio implements PracticeAudio {
     await capture(tester,shot,'21-actual-day-home');
     expect(tester.takeException(),isNull);
   });
+}
+
+class FakePracticeAudio implements PracticeAudio {
+  int starts=0,finishes=0,plays=0,erases=0;
+  bool closed=false;
+  @override Future<bool> start()async{starts++;return true;}
+  @override Future<bool> finish()async{finishes++;return true;}
+  @override Future<void> play()async{plays++;}
+  @override Future<void> erase()async{erases++;}
+  @override Future<void> close()async{closed=true;}
+
 
 }
