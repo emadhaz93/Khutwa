@@ -55,6 +55,13 @@ const linaGuidedLessons=<String,List<LinaMicroStep>>{
 
 };
 
+String linaGuidedProgressKey(Unit u)=>'studio.lina.guided.v1.${u.id}';
+int linaGuidedStage(Learning l,Unit u){
+  final length=linaGuidedLessons[u.id]?.length??0;
+  final saved=l.prefs.getInt(linaGuidedProgressKey(u))??0;
+  return saved>=0&&saved<length?saved:0;
+}
+
 class LinaGuidedPage extends StatefulWidget {
   const LinaGuidedPage({super.key,required this.l,required this.unit});
   final Learning l;
@@ -63,8 +70,9 @@ class LinaGuidedPage extends StatefulWidget {
 }
 class _LinaGuidedPageState extends State<LinaGuidedPage>{
   final input=TextEditingController();
-  int at=0;
-  bool practice=false,checked=false,right=false,showModel=false;
+  late int at=linaGuidedStage(widget.l,widget.unit);
+  bool practice=false,checked=false,right=false,showModel=false,saving=false;
+  String saveError='';
   String selected='';
   List<LinaMicroStep> get steps=>linaGuidedLessons[widget.unit.id]!;
   LinaMicroStep get step=>steps[at];
@@ -81,19 +89,26 @@ class _LinaGuidedPageState extends State<LinaGuidedPage>{
       items:List.generate(widget.unit.steps.length,(i)=>QuestionRef(widget.unit,i)))));
     if(mounted)Navigator.pop(context);
   }
-  void next(){
+  Future<void> next()async{
+    if(saving)return;
     if(!practice){setState(()=>practice=true);return;}
     if(!checked){
       FocusScope.of(context).unfocus();
       setState((){checked=true;right=step.accepts(answer);});return;
     }
     if(!right){retry();return;}
-    if(at+1==steps.length){finish();return;}
-    setState((){at++;practice=false;checked=false;right=false;showModel=false;input.clear();selected='';});
+    if(at+1==steps.length){await finish();return;}
+    setState((){saving=true;saveError='';});
+    try{
+      if(!await widget.l.prefs.setInt(linaGuidedProgressKey(widget.unit),at+1))throw StateError('save failed');
+    }catch(_){
+      if(mounted)setState((){saving=false;saveError='تعذّر حفظ المرحلة. حاول مجددًا.';});return;
+    }
+    if(mounted)setState((){at++;saving=false;practice=false;checked=false;right=false;showModel=false;input.clear();selected='';});
   }
   @override Widget build(BuildContext context)=>Theme(data:auroraTheme(Theme.of(context),widget.l.prefs.getBool(nightPreference)??true),
     child:Builder(builder:(context)=>Scaffold(
-      appBar:AppBar(title:Text(widget.unit.title),actions:[TextButton(onPressed:()=>openReference(context),child:const Text('الشرح والأمثلة'))]),
+      appBar:AppBar(title:Text(widget.unit.title),actions:[TextButton(onPressed:saving?null:()=>openReference(context),child:const Text('الشرح والأمثلة'))]),
       body:GlassBackdrop(child:ListView(key:ValueKey('$at-$practice'),padding:const EdgeInsets.all(16),children:[
         Row(children:[Expanded(child:progress((at+(checked&&right?1:0))/steps.length)),const SizedBox(width:10),PrismRatio(done:at+1,total:steps.length)]),
         const SizedBox(height:12),
@@ -122,10 +137,11 @@ class _LinaGuidedPageState extends State<LinaGuidedPage>{
             if(showModel)...[german(step.example),Text(step.translation)],
           ])),
         ],
-        const SizedBox(height:12),caption('هذه مرحلة تعلّم وتدريب. اختبار الدرس بعدها هو الذي يحتسب نتيجتك.'),
+        if(saveError.isNotEmpty)Text(saveError),
+        const SizedBox(height:12),caption('تُحفظ المرحلة المكتملة على جهازك. اختبار الدرس بعدها هو الذي يحتسب نتيجتك.'),
       ])),
       bottomNavigationBar:SafeArea(child:Padding(padding:const EdgeInsets.all(16),child:PrismAction(
         label:!practice?'جرّب بنفسك':!checked?'تحقق من الإجابة':!right?'أعد المحاولة':at+1==steps.length?'ابدأ التمارين':'الخطوة التالية',
-        onTap:practice&&!checked&&answer.trim().isEmpty?null:next,icon:Icons.arrow_forward_rounded))),
+        onTap:saving||practice&&!checked&&answer.trim().isEmpty?null:next,icon:Icons.arrow_forward_rounded))),
     )));
 }
