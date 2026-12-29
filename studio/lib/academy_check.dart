@@ -14,13 +14,13 @@ class AcademyCheckItem{
 }
 const academyCheckItems=[
   AcademyCheckItem('greetings','تلتقي بشخص لا تعرفه في المساء. اكتب تحية المساء.','Guten Abend','Abend تعني المساء، أما Morgen فتعني الصباح.'),
-  AcademyCheckItem('introduce','أنا من لبنان (Libanon). اختر الجملة الصحيحة.','Ich komme aus dem Libanon.','مع Libanon تُستخدم أداة التعريف في هذا المثال: aus dem Libanon.',options:['Ich wohne im Libanon.','Ich komme aus dem Libanon.','Ich komme nach Libanon.']),
+  AcademyCheckItem('introduce','أنا من المغرب (Marokko). اختر الجملة الصحيحة.','Ich komme aus Marokko.','aus تحدد بلد المنشأ، أما in فتدل على مكان الإقامة.',options:['Ich wohne in Marokko.','Ich komme aus Marokko.','Ich fahre nach Marokko.']),
   AcademyCheckItem('family','اكتب: هذه أختي.','Das ist meine Schwester.','Schwester مؤنثة؛ في جملة التعريف نستخدم meine.'),
   AcademyCheckItem('work','يسألك زميل Wo arbeitest du? وأنت تعمل في ميونخ (München).','Ich arbeite in München.','السؤال عن مكان العمل، فتستخدم arbeiten in مع المدينة.',aliases:['Ich arbeite in München','In München.']),
   AcademyCheckItem('cafe','تريد قهوة دون حليب. اختر الطلب.','Einen Kaffee ohne Milch, bitte.','Kaffee مذكر في المفعول به: einen. وohne تعني دون.',options:['Einen Kaffee mit Milch, bitte.','Ein Wasser ohne Milch, bitte.','Einen Kaffee ohne Milch, bitte.']),
   AcademyCheckItem('food','انتهيت من الأكل. كيف تطلب الحساب؟','Die Rechnung, bitte.','Rechnung الحساب، وSpeisekarte قائمة الطعام.',options:['Die Rechnung, bitte.','Die Speisekarte, bitte.','Eine Suppe, bitte.']),
   AcademyCheckItem('shopping','أكمل: Kann ich die Jacke ___? (أجرّبها)','anprobieren','بعد kann يأتي المصدر anprobieren في نهاية السؤال.'),
-  AcademyCheckItem('numbers','السعر 34 يورو. اختر العدد بالحروف.','vierunddreißig','الآحاد vier ثم und ثم العشرات dreißig.',options:['dreiundvierzig','vierunddreißig','vierzehn']),
+  AcademyCheckItem('numbers','السعر 45 يورو. اختر العدد بالحروف.','fünfundvierzig','الآحاد fünf ثم und ثم العشرات vierzig.',options:['vierundfünfzig','fünfundvierzig','vierzehn']),
   AcademyCheckItem('station','أكمل: Eine Fahrkarte ___ München, bitte.','nach','مع وجهة السفر المعبّر عنها باسم مدينة نستخدم nach.'),
   AcademyCheckItem('time','موعدك الساعة العاشرة والنصف. أي تعبير مناسب؟','um halb elf','halb elf تعني نصف الطريق إلى الحادية عشرة: 10:30.',options:['um halb zehn','um elf Uhr','um halb elf']),
   AcademyCheckItem('directions','اكتب أمرًا رسميًا: انعطف يسارًا.','Biegen Sie links ab.','الفعل abbiegen منفصل؛ Biegen ثم Sie ثم links ثم ab.',aliases:['Biegen Sie nach links ab.','Biegen Sie bitte links ab.']),
@@ -106,7 +106,7 @@ class _AcademyCheckPageState extends State<AcademyCheckPage>{
           ])),
           if(error.isNotEmpty)Text(error),
         ]else...[
-          LinaCoach(title:result!.meetsTarget?'حققت هدف التدريب':'نعرف الآن ما تحتاج إلى مراجعته',message:'راجع المواضيع التالية قبل إعادة الاختبار.',mood:result!.meetsTarget?'cheer':'welcome'),
+          LinaCoach(title:result!.meetsTarget?'حققت هدف التدريب':'نعرف الآن ما تحتاج إلى مراجعته',message:result!.reviewUnits.isEmpty?'أجبت عن جميع الأسئلة. واصل التدريب على الاستماع والمحادثة.':'راجع المواضيع التالية قبل إعادة الاختبار.',mood:result!.meetsTarget?'cheer':'welcome'),
           const SizedBox(height:12),
           GlassPanel(child:Column(children:[
             Text('${result!.score} / ${academyCheckItems.length}',textDirection:TextDirection.ltr,style:TextStyle(fontSize:36,fontWeight:FontWeight.w800,color:auroraAccent(context))),
