@@ -67,15 +67,15 @@ class SkillTile extends StatelessWidget {
     color:Colors.transparent,borderRadius:BorderRadius.circular(23),child:InkWell(
       onTap:onTap,borderRadius:BorderRadius.circular(23),
       child:Container(padding:const EdgeInsets.all(12),decoration:BoxDecoration(
-        gradient:LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:[color,Colors.white.withValues(alpha:.92)]),
-        border:Border.all(color:Colors.white),borderRadius:BorderRadius.circular(23)),
+        gradient:LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:auroraNight(context)?[Color.alphaBlend(color.withValues(alpha:.16),const Color(0xff263451)),const Color(0xff1c2942)]:[color,Colors.white.withValues(alpha:.92)]),
+        border:Border.all(color:auroraNight(context)?const Color(0xff536583):Colors.white),borderRadius:BorderRadius.circular(23)),
         child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
           Row(children:[
-            Container(width:42,height:42,decoration:BoxDecoration(color:Colors.white.withValues(alpha:.9),borderRadius:BorderRadius.circular(15)),child:Icon(icon,color:ink,size:24)),
+            LinaGlyph(icon:icon,accent:color),
             const Spacer(),const Icon(Icons.chevron_left,color:muted,size:18),
           ]),
           const SizedBox(height:10),
-          Text(title,style:const TextStyle(fontSize:16,fontWeight:FontWeight.w800,color:ink)),
+          Text(title,style:TextStyle(fontSize:16,fontWeight:FontWeight.w800,color:auroraInk(context))),
           caption(detail),
         ]),
       ),
