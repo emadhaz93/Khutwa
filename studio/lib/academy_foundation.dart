@@ -10,8 +10,8 @@ class FoundationTopic {
 }
 const foundationTopics=[
   FoundationTopic('alphabet','الأحرف الألمانية','تتكوّن الأبجدية الأساسية من 26 حرفًا، وتستخدم الألمانية أيضًا ä وö وü وß. انتبه إلى الفرق بين اسم الحرف وصوته داخل الكلمة.',[
-    ['ABCDEFGHIJKLMNOPQRSTUVWXYZ','الأحرف الكبيرة من A إلى Z'],
-    ['abcdefghijklmnopqrstuvwxyz','الأحرف الصغيرة'],
+    ['A B C D E F G H I J K L M N O P Q R S T U V W X Y Z','الأحرف الكبيرة من A إلى Z'],
+    ['a b c d e f g h i j k l m n o p q r s t u v w x y z','الأحرف الصغيرة'],
     ['Ä Ö Ü ß','رموز إضافية؛ توجد أيضًا ẞ الكبيرة'],
     ['Name','اسم — يبدأ بحرف N'],
   ],[
@@ -49,7 +49,7 @@ const foundationTopics=[
     AcademyStoryTask('اختر كلمة باب.','Tür','Tür تكتب ü.',options:['Tür','Tour','Tag']),
     AcademyStoryTask('اكتب كلمة جميل بالألمانية.','schön','يمكن كتابة schoen عند عدم توفر ö؛ schon لها معنى مختلف.'),
   ]),
-  FoundationTopic('pronouns','الضمائر الشخصية','ich أنا، du أنت بصيغة غير رسمية، er هو، sie هي، es هو/هي لغير العاقل حسب الجنس النحوي، wir نحن، ihr أنتم غير رسمي، sie هم/هن، وSie للمخاطبة الرسمية.',[
+  FoundationTopic('pronouns','الضمائر الشخصية','ich أنا، du أنت بصيغة غير رسمية، er هو، sie هي، es ضمير للمحايد نحويًا، وقد يشير إلى شخص أو شيء، wir نحن، ihr أنتم غير رسمي، sie هم/هن، وSie للمخاطبة الرسمية.',[
     ['Ich bin Lina.','أنا لينا.'],
     ['Du bist hier.','أنت هنا.'],
     ['Wir sind hier.','نحن هنا.'],
