@@ -27,6 +27,7 @@ part 'glass_ui.dart';
 part 'dashboard.dart';
 part 'aurora_identity.dart';
 part 'prism_art.dart';
+part 'prism_onboarding.dart';
 part 'lina_world.dart';
 part 'daily_life.dart';
 part 'lesson.dart';
@@ -122,7 +123,7 @@ class _ShellState extends State<Shell>{
     if(mounted)setState((){});
   }
   @override Widget build(BuildContext context){
-    if(!l.started){if(!welcomed)return Theme(data:auroraTheme(Theme.of(context),night),child:WelcomePage(onStart:()=>setState(()=>welcomed=true),night:night,onToggle:()=>preference(nightPreference,!night)));return SetupPage(l:l,onDone:()=>setState((){}),onBack:()=>setState(()=>welcomed=false));}
+    if(!l.started){if(!welcomed)return Theme(data:auroraTheme(Theme.of(context),night),child:WelcomePage(onStart:()=>setState(()=>welcomed=true),night:night,onToggle:()=>preference(nightPreference,!night)));return Theme(data:auroraTheme(Theme.of(context),night),child:PrismOnboarding(l:l,onDone:()=>setState((){}),onBack:()=>setState(()=>welcomed=false)));}
     return Theme(data:auroraTheme(Theme.of(context),night),child:AnnotatedRegion<SystemUiOverlayStyle>(
       value:night?SystemUiOverlayStyle.light.copyWith(statusBarColor:Colors.transparent,systemNavigationBarColor:const Color(0xff121e35)):SystemUiOverlayStyle.dark.copyWith(statusBarColor:Colors.transparent,systemNavigationBarColor:const Color(0xffeee7fb)),
       child:Scaffold(
