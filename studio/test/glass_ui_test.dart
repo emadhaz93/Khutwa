@@ -15,6 +15,18 @@ void main(){
     l.days['2026-12-27']={'routine'};
     expect(weeklyLessons(l,now:now),3);
   });
+  testWidgets('welcome honors the palette and allows choosing the other one',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    await l.prefs.setBool(nightPreference,true);
+    await tester.pumpWidget(KhutwaApp(learning:l));
+    await tester.pumpAndSettle();
+    expect(find.byType(WelcomePage),findsOneWidget);
+    expect(Theme.of(tester.element(find.byType(WelcomePage))).brightness,Brightness.dark);
+    await tester.tap(find.byTooltip('الثيم النهاري'));await tester.pumpAndSettle();
+    expect(l.prefs.getBool(nightPreference),isFalse);
+    expect(Theme.of(tester.element(find.byType(WelcomePage))).brightness,Brightness.light);
+    expect(tester.takeException(),isNull);
+  });
   testWidgets('glass shell stays readable and navigable at 320px with large text',(tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!..started=true;
     await l.prefs.setBool(nightPreference,false);
@@ -32,6 +44,7 @@ void main(){
     expect(find.byType(GlassDock),findsOneWidget);
     expect(find.byType(NavigationDestination),findsNWidgets(4));
     expect(find.byType(WeekPulse),findsOneWidget);
+    expect(tester.widget<Text>(find.descendant(of:find.byType(PrismRatio).first,matching:find.byType(Text))).textDirection,TextDirection.ltr);
     expect(find.byType(GlassLessonHero),findsOneWidget);
     expect(tester.widget<Scaffold>(find.byType(Scaffold).first).extendBody,isFalse);
     await tester.scrollUntilVisible(find.byType(DailyHumanPhrase),180,scrollable:find.byType(Scrollable).first);
@@ -41,6 +54,7 @@ void main(){
     await tester.pumpAndSettle();
     expect(find.text('مختبر النطق'),findsOneWidget);
     expect(find.text('المحادثات'),findsOneWidget);
+    expect(find.byType(PrismSkillArt),findsWidgets);
     await tester.scrollUntilVisible(find.text('الكتابة'),180,scrollable:find.byType(Scrollable).first);
     expect(find.text('الكتابة'),findsOneWidget);
     await tester.tap(find.text('ملفي'));await tester.pumpAndSettle();
