@@ -26,6 +26,17 @@ void main(){
     expect(linaGuidedLessons['greetings']![1].accepts('Ich heisse Samer.'),isTrue);
     expect(linaGuidedLessons['cafe']![2].accepts('Mit Milch, bitte.'),isFalse);
   });
+  test('out-of-range guided progress is ignored and unrelated progress stays intact',()async{
+    final l=await Learning.load();
+    final u=l.byId('greetings')!;
+    await l.prefs.setInt(linaGuidedProgressKey(u),99);
+    expect(linaGuidedStage(l,u),0);
+    await l.prefs.setInt(linaGuidedProgressKey(u),2);
+    expect(linaGuidedStage(l,u),2);
+    expect(linaGuidedStage(l,l.byId('cafe')!),0);
+    expect(l.completed,isEmpty);
+    expect(l.due(),isEmpty);
+  });
   testWidgets('guided lesson teaches then practices, retries errors and hands off to assessment', (tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!;
     final u=l.byId('greetings')!;
@@ -63,6 +74,11 @@ void main(){
       expect(l.attempted,0);
       expect(l.due(),isEmpty);
       await tap(find.text(i==steps.length-1?'ابدأ التمارين':'الخطوة التالية'));
+      if(i<steps.length-1){
+        expect(linaGuidedStage(l,u),i+1);
+        final restored=(await tester.runAsync(()=>Learning.load()))!;
+        expect(linaGuidedStage(restored,restored.byId(u.id)!),i+1);
+      }
     }
     expect(find.byType(ExercisePage),findsOneWidget);
     expect(l.completed,isEmpty);
