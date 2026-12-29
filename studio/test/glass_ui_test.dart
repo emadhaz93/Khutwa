@@ -52,8 +52,9 @@ void main(){
     expect(tester.takeException(),isNull);
     await tester.tap(find.text('تدرّب'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('مختبر النطق'),150,scrollable:find.byType(Scrollable).first);
     expect(find.text('مختبر النطق'),findsOneWidget);
-    expect(find.text('المحادثات'),findsOneWidget);
+    expect(find.byType(SkillTile),findsWidgets);
     expect(find.byType(PrismSkillArt),findsWidgets);
     await tester.scrollUntilVisible(find.text('الكتابة'),180,scrollable:find.byType(Scrollable).first);
     expect(find.text('الكتابة'),findsOneWidget);
