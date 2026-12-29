@@ -28,7 +28,7 @@ const linaGuidedLessons=<String,List<LinaMicroStep>>{
     LinaMicroStep('٤ · اطلب مشروبًا جديدًا','اجمع المشروب والإضافة في طلب واحد.','Einen Kaffee ohne Milch, bitte.','قهوة من دون حليب، من فضلك.','اكتب: شايًا مع الحليب، من فضلك.','Einen Tee mit Milch, bitte.','Tee مذكّر في الطلب، لذا einen. استخدم mit لأنك تريد الحليب.',aliases:['Ich möchte einen Tee mit Milch, bitte.','Ich möchte einen Tee mit Milch.']),
   ],
   'station':[
-    LinaMicroStep('١ · اسأل عن المكان','Wo ist …? تسأل عن مكان ثابت. Bahnhof تعني محطة القطار، Zug تعني القطار.','Wo ist der Bahnhof?','أين محطة القطار؟','اختر السؤال عن مكان المحطة.','Wo ist der Bahnhof?','Wo ist يطلب مكانًا، وBahnhof هو اسم المحطة.',options:['Wo ist der Bahnhof?','Wann fährt der Zug?','Wie viel kostet das?']),
+    LinaMicroStep('١ · اسأل عن المكان','Wo ist …? تسأل عن مكان ثابت. Bahnhof تعني محطة القطار، Zug تعني القطار.','Wo ist die Apotheke?','أين الصيدلية؟','اختر السؤال عن مكان محطة القطار.','Wo ist der Bahnhof?','Wo ist يطلب مكانًا، وBahnhof هو اسم المحطة. احفظه مع der.',options:['Wo ist der Bahnhof?','Wann fährt der Zug?','Wie viel kostet das?']),
     LinaMicroStep('٢ · اختر وجهتك','مع أسماء المدن نستخدم nach عند الذهاب إليها، وin عندما نصف مكان وجودنا.','Eine Fahrkarte nach Berlin, bitte.','تذكرة إلى برلين، من فضلك.','أكمل: Eine Fahrkarte ___ Hamburg, bitte.','nach','nach تعني إلى هنا، لأن هامبورغ وجهة السفر.'),
     LinaMicroStep('٣ · ذهاب أم عودة؟','einfach تعني ذهابًا فقط في سياق التذاكر، hin und zurück تعني ذهابًا وإيابًا.','Hin und zurück, bitte.','ذهابًا وإيابًا، من فضلك.','ستذهب اليوم وتعود غدًا. اختر نوع التذكرة.','Hin und zurück, bitte.','تحتاج رحلة عودة، لذلك اختر hin und zurück.',options:['Einfach, bitte.','Hin und zurück, bitte.','Hier, danke.']),
     LinaMicroStep('٤ · اطلب تذكرة بنفسك','اجمع التذكرة ووجهة السفر، وأضف bitte.','Eine Fahrkarte nach Hamburg, bitte.','تذكرة إلى هامبورغ، من فضلك.','اكتب: تذكرة إلى كولونيا (Köln)، من فضلك.','Eine Fahrkarte nach Köln, bitte.','Fahrkarte مؤنثة: eine. وتسبق nach اسم المدينة الوجهة.',aliases:['Ich möchte eine Fahrkarte nach Köln, bitte.','Ich möchte eine Fahrkarte nach Köln.']),
@@ -51,6 +51,11 @@ class _LinaGuidedPageState extends State<LinaGuidedPage>{
   String get answer=>step.options.isEmpty?input.text:selected;
   @override void dispose(){input.dispose();super.dispose();}
   void retry()=>setState((){checked=false;right=false;showModel=false;input.clear();selected='';});
+  Future<void> openReference(BuildContext context)async{
+    final before=widget.l.attempted;
+    await Navigator.push(context,MaterialPageRoute(builder:(_)=>BriefPage(l:widget.l,unit:widget.unit)));
+    if(mounted&&(widget.l.attempted!=before||widget.l.draft(widget.unit)!=null))Navigator.pop(context);
+  }
   Future<void> finish()async{
     await Navigator.push(context,MaterialPageRoute(builder:(_)=>ExercisePage(l:widget.l,unit:widget.unit,
       items:List.generate(widget.unit.steps.length,(i)=>QuestionRef(widget.unit,i)))));
@@ -68,7 +73,7 @@ class _LinaGuidedPageState extends State<LinaGuidedPage>{
   }
   @override Widget build(BuildContext context)=>Theme(data:auroraTheme(Theme.of(context),widget.l.prefs.getBool(nightPreference)??true),
     child:Builder(builder:(context)=>Scaffold(
-      appBar:AppBar(title:Text(widget.unit.title),actions:[TextButton(onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>BriefPage(l:widget.l,unit:widget.unit))),child:const Text('الشرح والأمثلة'))]),
+      appBar:AppBar(title:Text(widget.unit.title),actions:[TextButton(onPressed:()=>openReference(context),child:const Text('الشرح والأمثلة'))]),
       body:GlassBackdrop(child:ListView(key:ValueKey('$at-$practice'),padding:const EdgeInsets.all(16),children:[
         Row(children:[Expanded(child:progress((at+(checked&&right?1:0))/steps.length)),const SizedBox(width:10),PrismRatio(done:at+1,total:steps.length)]),
         const SizedBox(height:12),
