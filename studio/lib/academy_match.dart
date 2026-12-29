@@ -60,7 +60,7 @@ class _AcademyMatchPageState extends State<AcademyMatchPage>{
                 onPressed:matched.contains(i)||busy?null:()=>choose(i),
                 style:OutlinedButton.styleFrom(minimumSize:const Size(0,62),backgroundColor:selected==i?const Color(0xff7250b3):Colors.transparent,foregroundColor:selected==i?Colors.white:auroraInk(context)),
                 child:Text(matched.contains(i)?'✓ ${nouns[i].singular}':nouns[i].singular,textDirection:TextDirection.ltr,textAlign:TextAlign.center))),
-              )),
+              ),
             ])),
             const SizedBox(width:8),
             Expanded(child:Column(children:[
@@ -68,7 +68,7 @@ class _AcademyMatchPageState extends State<AcademyMatchPage>{
                 onPressed:selected==null||matched.contains(i)||busy?null:()=>match(i),
                 style:OutlinedButton.styleFrom(minimumSize:const Size(0,62)),
                 child:Text(matched.contains(i)?'✓ ${nouns[i].ar}':nouns[i].ar,textAlign:TextAlign.center))),
-              )),
+              ),
             ])),
           ]),
           if(feedback.isNotEmpty)GlassPanel(child:Text(feedback,style:TextStyle(color:wrong?auroraInk(context):auroraAccent(context)))),
@@ -83,4 +83,21 @@ class _AcademyMatchPageState extends State<AcademyMatchPage>{
         ],
       ])));
   }));
+}
+
+class AcademyMatchHub extends StatelessWidget{
+  const AcademyMatchHub({super.key,required this.l});
+  final Learning l;
+  @override Widget build(BuildContext context)=>Theme(data:auroraTheme(Theme.of(context),l.prefs.getBool(nightPreference)??true),child:Builder(builder:(context)=>Scaffold(
+    appBar:AppBar(title:const Text('مطابقة المفردات')),
+    body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
+      LinaCoach(title:'اختبر ذاكرتك',message:'اختر موضوعًا وطابق الكلمات الألمانية مع معانيها.',mood:'welcome'),
+      const SizedBox(height:12),
+      for(final u in l.forLevel('A1').where((u)=>academyMatchNouns(u.id).isNotEmpty))
+        Padding(padding:const EdgeInsets.only(bottom:8),child:GlassPanel(child:ListTile(
+          contentPadding:EdgeInsets.zero,title:Text(u.title),subtitle:caption('${academyMatchNouns(u.id).length} أزواج'),
+          leading:const Icon(Icons.extension_outlined),trailing:const Icon(Icons.chevron_left),
+          onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyMatchPage(l:l,unit:u.id))),
+        ))),
+    ])))));
 }
