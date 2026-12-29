@@ -74,9 +74,10 @@ class _SpeakingPageState extends State<SpeakingPage>{
       if(!mounted || id != request)return;
       if(!ready)throw StateError('Speech unavailable');
       final locales=await speech.locales();
-      final german=locales.where((v)=>v.localeId.toLowerCase().startsWith('de')).toList();
-      if(german.isEmpty)throw StateError('German unavailable');
-      final locale=german.firstWhere((v)=>v.localeId.replaceAll('_','-').toLowerCase()=='de-de',orElse:()=>german.first);
+      final supported=locales.where((v)=>germanCourseLanguage.matchesLocale(v.localeId)).toList();
+      final preferred=germanCourseLanguage.preferredLocale(supported.map((v)=>v.localeId));
+      if(preferred==null)throw StateError('Course language unavailable');
+      final locale=supported.firstWhere((v)=>v.localeId==preferred);
       if(!mounted || id != request)return;
       await speech.listen(localeId:locale.localeId,listenFor:const Duration(seconds:15),pauseFor:const Duration(seconds:3),onResult:(r){if(mounted && id==request)setState((){heard=r.recognizedWords;finalResult=r.finalResult;});});
     }catch(_){if(mounted && !writing)setState(()=>message='التعرّف على الألمانية غير متاح. فعّل اللغة الألمانية وأذونات الميكروفون في جهازك.');}

@@ -53,9 +53,9 @@ class _AcademyListeningPageState extends State<AcademyListeningPage>{
       }else if(clip!=null){
         await player.play(clip.file);
       }else{
-        final available=await tts.isLanguageAvailable('de-DE');
+        final available=await tts.isLanguageAvailable(germanCourseLanguage.voiceLocale);
         if(available!=true&&available!=1)throw StateError('voice unavailable');
-        await tts.setLanguage('de-DE');
+        await tts.setLanguage(germanCourseLanguage.voiceLocale);
         await tts.setSpeechRate(.40);
         if(!mounted)return;
         final result=await tts.speak(item.de);

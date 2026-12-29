@@ -11,6 +11,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 import 'learning.dart';
+import 'course_language.dart';
 part 'practice.dart';
 part 'review.dart';
 part 'setup.dart';
@@ -91,9 +92,9 @@ Widget progress(double value)=>Builder(builder:(context){
 Widget fullButton(String text,VoidCallback? tap,{IconData? icon})=>SizedBox(width:double.infinity,child:FilledButton(onPressed:tap,child:Row(mainAxisAlignment:MainAxisAlignment.center,children:[if(icon!=null)...[Icon(icon,size:20),const SizedBox(width:8)],Flexible(child:Text(text))])));
 Future<void> speak(BuildContext context,String text,{bool slow=false}) async {
   try{
-    final tts=FlutterTts();final ready=await tts.isLanguageAvailable('de-DE');
+    final tts=FlutterTts();final ready=await tts.isLanguageAvailable(germanCourseLanguage.voiceLocale);
     if(ready!=true&&ready!=1){throw StateError('German voice unavailable');}
-    await tts.setLanguage('de-DE');await tts.setSpeechRate(slow ? .29 : .43);await tts.speak(text);
+    await tts.setLanguage(germanCourseLanguage.voiceLocale);await tts.setSpeechRate(slow ? .29 : .43);await tts.speak(text);
   }catch(_){if(context.mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('الصوت الألماني غير متاح. فعّله من إعدادات النطق في جهازك.')));}
 }
 class Shell extends StatefulWidget{
