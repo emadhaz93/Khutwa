@@ -7,9 +7,9 @@ import 'package:studio/main.dart';
 void main(){
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(()=>SharedPreferences.setMockInitialValues({}));
-  test('ten beginner topics contain valid authored recognition and production tasks',(){
-    expect(foundationTopics.length,10);
-    expect(foundationTopics.map((t)=>t.id).toSet().length,10);
+  test('fifteen beginner topics contain valid authored recognition and production tasks',(){
+    expect(foundationTopics.length,15);
+    expect(foundationTopics.map((t)=>t.id).toSet().length,15);
     for(final topic in foundationTopics){
       expect(topic.examples.length,4);
       expect(topic.tasks.length,3);
