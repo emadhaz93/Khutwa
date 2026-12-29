@@ -1,7 +1,7 @@
 name: Khutwa Play bundle verification
 on:
   push:
-    branches: ['codex/lina-speech-feedback']
+    branches: ['codex/lina-speech-feedback', 'codex/academy-foundation']
     paths:
       - 'release-prep/lina/**'
       - '.github/workflows/lina-play-candidate.yml'
@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   verify-unsigned-bundle:
-    if: github.ref_name == 'codex/lina-speech-feedback'
+    if: github.ref_name == 'codex/lina-speech-feedback' || github.ref_name == 'codex/academy-foundation'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
