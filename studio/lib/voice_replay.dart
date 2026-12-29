@@ -146,6 +146,8 @@ class _VoiceReplayPageState extends State<VoiceReplayPage> with WidgetsBindingOb
         const SizedBox(height:12),
         heading(recording?'جارٍ تسجيل المحاولة':'قارن صوتك بنفسك'),
         const SizedBox(height:12),
+        const Text('اختياري: تسجيل محلي مؤقت للمقارنة بنفسك. يمكنك حذف التسجيل في أي وقت.'),
+        const SizedBox(height:8),
         fullButton(recording?'أوقف التسجيل':hasTake?'أعد التسجيل':'ابدأ التسجيل',busy?null:recording?stop:start),
         if(hasTake&&!recording)...[
           const SizedBox(height:8),
