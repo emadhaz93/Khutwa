@@ -26,6 +26,7 @@ part 'lina_method.dart';
 part 'glass_ui.dart';
 part 'dashboard.dart';
 part 'aurora_identity.dart';
+part 'prism_art.dart';
 part 'lina_world.dart';
 part 'daily_life.dart';
 part 'lesson.dart';
@@ -121,7 +122,7 @@ class _ShellState extends State<Shell>{
     if(mounted)setState((){});
   }
   @override Widget build(BuildContext context){
-    if(!l.started){if(!welcomed)return WelcomePage(onStart:()=>setState(()=>welcomed=true));return SetupPage(l:l,onDone:()=>setState((){}),onBack:()=>setState(()=>welcomed=false));}
+    if(!l.started){if(!welcomed)return Theme(data:auroraTheme(Theme.of(context),night),child:WelcomePage(onStart:()=>setState(()=>welcomed=true),night:night,onToggle:()=>preference(nightPreference,!night)));return SetupPage(l:l,onDone:()=>setState((){}),onBack:()=>setState(()=>welcomed=false));}
     return Theme(data:auroraTheme(Theme.of(context),night),child:AnnotatedRegion<SystemUiOverlayStyle>(
       value:night?SystemUiOverlayStyle.light.copyWith(statusBarColor:Colors.transparent,systemNavigationBarColor:const Color(0xff121e35)):SystemUiOverlayStyle.dark.copyWith(statusBarColor:Colors.transparent,systemNavigationBarColor:const Color(0xffeee7fb)),
       child:Scaffold(
@@ -185,7 +186,7 @@ class _ShellState extends State<Shell>{
         child: GlassPanel(padding:const EdgeInsets.all(12),child:Row(children:[
           const LinaGlyph(icon:Icons.local_library_outlined,accent:Color(0xffbcb8ec)),const SizedBox(width:10),
           Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-            Row(children:[Expanded(child:heading('المسار')),caption('$done من ${band.length}')]),
+            Row(children:[Expanded(child:heading('المسار')),PrismRatio(done:done,total:band.length)]),
             const SizedBox(height:6),progress(done / band.length),
           ])),const SizedBox(width:8),Icon(Icons.chevron_left,color:night?const Color(0xffd2b3ff):teal),
         ]))),
@@ -279,24 +280,23 @@ class _ShellState extends State<Shell>{
       const SizedBox(height:10),
       skillPair(
         SkillTile(icon:Icons.forum_outlined,title:'المحادثات',detail:'مواقف واقعية',color:const Color(0xffeb9c9f),onTap:()=>setState(()=>showConversations=true)),
-        SkillTile(icon:Icons.mic_none,title:'مختبر النطق',detail:'اسمع وسجّل وقارن',color:const Color(0xffe6a076),onTap:()=>openExtra(LinaMethodHub(l:l,soundsOnly:true))),
-      ),
-      const SizedBox(height:10),
-      skillPair(
         SkillTile(icon:Icons.headphones_rounded,title:'الاستماع',detail:'صوت بشري',color:const Color(0xffad93ee),onTap:()=>openExtra(const ListeningLibrary())),
-        SkillTile(icon:Icons.local_library_outlined,title:'المكتبة',detail:'قراءة وقواعد وفيديو',color:const Color(0xff83cbb8),onTap:()=>library()),
       ),
-      const SizedBox(height:10),
+      const SizedBox(height:8),
       skillPair(
+        SkillTile(icon:Icons.mic_none,title:'مختبر النطق',detail:'اسمع وسجّل وقارن',color:const Color(0xffe6a076),onTap:()=>openExtra(LinaMethodHub(l:l,soundsOnly:true))),
         SkillTile(icon:Icons.edit_note_rounded,title:'الكتابة',detail:'استرجع واكتب',color:const Color(0xff8dc5e9),onTap:(){final refs=[for(final u in l.forLevel(l.level))for(int i=0;i<u.steps.length;i++)if(u.steps[i].kind=='write')QuestionRef(u,i)];if(refs.isNotEmpty)openExtra(ExercisePage(l:l,items:refs.take(5).toList()));}),
-        SkillTile(icon:Icons.map_outlined,title:'دليل الحياة',detail:'عبارات تحتاجها في ألمانيا',color:const Color(0xffdce4fb),onTap:()=>openExtra(LifeGuide(l:l))),
       ),
-      const SizedBox(height:10),
+      const SizedBox(height:8),
+      SkillTile(icon:Icons.local_library_outlined,title:'المكتبة',detail:'قراءة وقواعد وفيديو',color:const Color(0xff83cbb8),onTap:()=>library(),wide:true),
+      const SizedBox(height:8),
       GlassPanel(child:Row(children:[
         SizedBox(width:86,height:80,child:CustomPaint(painter:_BuildingPainter(const Color(0xffb5b2f4)),child:const Icon(Icons.location_city_rounded,color:ink,size:32))),
         const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[heading('مدينة لينا'),caption('12 مهمة · ${worldCompleted(l)} ختم'),TextButton(onPressed:()=>openExtra(WorldPage(l:l)),child:const Text('ادخل المدينة'))])),
       ])),
-      const SizedBox(height:12),
+      const SizedBox(height:8),
+      SkillTile(icon:Icons.map_outlined,title:'دليل الحياة',detail:'عبارات تحتاجها في ألمانيا',color:const Color(0xffb6b8e8),onTap:()=>openExtra(LifeGuide(l:l)),wide:true),
+      const SizedBox(height:8),
       GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const LinaGlyph(icon:Icons.bolt_outlined,accent:Color(0xfff8dfaa)),title:Text(pending==null?'تحدي اليوم':'تابع التحدّي'),subtitle:caption('خمس أسئلة مركزة'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(DailyHub(l:l)))),
     ];
   }
