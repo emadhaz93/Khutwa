@@ -798,6 +798,10 @@ void main(){
   testWidgets('actual compact dashboard in both palettes',(tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!..started=true;
     final shot=GlobalKey();
+    await l.prefs.setBool(nightPreference,true);
+    final codec=await tester.runAsync(()=>ui.instantiateImageCodec(linaConceptPortrait));
+    expect(codec,isNotNull);
+    codec!.dispose();
     tester.view.physicalSize=const Size(360,780);
     tester.view.devicePixelRatio=1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -810,11 +814,17 @@ void main(){
     expect(cta.hitTestable(),findsOneWidget);
     expect(tester.getSize(find.byType(GlassLessonHero)).height,lessThan(250));
     expect(Theme.of(tester.element(find.byType(GlassDock))).brightness,Brightness.dark);
-    await capture(tester,shot,'20-actual-midnight-home');
+    await capture(tester,shot,'40-prism-home-night');
+    for(final entry in const [('المراجعة','41-prism-review-night'),('تدرّب','42-prism-practice-night'),('ملفي','43-prism-profile-night')]){
+      await tester.tap(find.text(entry.$1).last);await tester.pumpAndSettle();
+      await capture(tester,shot,entry.$2);
+      expect(tester.takeException(),isNull);
+    }
+    await tester.tap(find.text('الرئيسية').last);await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('الوضع الليلي للواجهة'));
     await tester.pumpAndSettle();
     expect(Theme.of(tester.element(find.byType(GlassDock))).brightness,Brightness.light);
-    await capture(tester,shot,'21-actual-day-home');
+    await capture(tester,shot,'44-prism-home-day');
     expect(tester.takeException(),isNull);
   });
 }
