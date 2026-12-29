@@ -25,6 +25,7 @@ part 'voice_replay.dart';
 part 'lina_method.dart';
 part 'glass_ui.dart';
 part 'dashboard.dart';
+part 'aurora_identity.dart';
 part 'daily_life.dart';
 part 'lesson.dart';
 
@@ -57,9 +58,9 @@ class KhutwaApp extends StatelessWidget{
       navigationBarTheme:NavigationBarThemeData(backgroundColor:Colors.transparent,surfaceTintColor:Colors.transparent,indicatorColor:const Color(0xffd3e5fa),height:66,elevation:0,labelTextStyle:WidgetStateProperty.all(const TextStyle(fontSize:11,fontWeight:FontWeight.w700)))),
     home:Shell(learning:learning));
 }
-Widget german(String text,{double size=18,FontWeight weight=FontWeight.w600})=>Text(text,textDirection:TextDirection.ltr,textAlign:TextAlign.left,style:TextStyle(fontFamily:'NotoSans',fontSize:size,fontWeight:weight,color:ink,height:1.45));
-Widget caption(String text)=>Text(text,style:const TextStyle(color:muted,fontSize:12,height:1.5));
-Widget heading(String text)=>Text(text,style:const TextStyle(fontSize:19,fontWeight:FontWeight.w800,color:ink));
+Widget german(String text,{double size=18,FontWeight weight=FontWeight.w600})=>Builder(builder:(context)=>Text(text,textDirection:TextDirection.ltr,textAlign:TextAlign.left,style:TextStyle(fontFamily:'NotoSans',fontSize:size,fontWeight:weight,color:auroraInk(context),height:1.45)));
+Widget caption(String text)=>Builder(builder:(context)=>Text(text,style:TextStyle(color:auroraMuted(context),fontSize:12,height:1.5)));
+Widget heading(String text)=>Builder(builder:(context)=>Text(text,style:TextStyle(fontSize:19,fontWeight:FontWeight.w800,color:auroraInk(context))));
 Widget art(Unit u,{double height=160})=>ClipRRect(borderRadius:BorderRadius.circular(18),child:Image.asset(u.image,height:height,width:double.infinity,fit:BoxFit.cover,errorBuilder:(_,__,___)=>Container(height:height,color:mint,child:const Center(child:Icon(Icons.auto_stories_rounded,color:teal,size:54)))));
 Widget panel(Widget child,{Color color=Colors.white,EdgeInsets padding=const EdgeInsets.all(16)})=>GlassPanel(color:color,padding:padding,child:child);
 Widget badge(String label,{Color color=mint})=>Container(padding:const EdgeInsets.symmetric(horizontal:10,vertical:5),decoration:BoxDecoration(color:color,borderRadius:BorderRadius.circular(30)),child:Text(label,style:const TextStyle(fontSize:12,color:teal,fontWeight:FontWeight.w700)));
@@ -79,6 +80,14 @@ class Shell extends StatefulWidget{
 class _ShellState extends State<Shell>{
   int tab=0;bool welcomed=false;
   late final Future<HumanVoiceBank> dailyVoice=HumanVoiceBank.load();
+  bool get night=>l.prefs.getBool(nightPreference)??false;
+  bool get coachVoice=>l.prefs.getBool(coachPreference)??false;
+  Color get shellInk=>night?const Color(0xffedf3ff):ink;
+  Color get shellMuted=>night?const Color(0xffb5c4db):muted;
+  Future<void> preference(String key,bool value)async{
+    try{if(!await l.prefs.setBool(key,value))throw StateError('Save failed');if(mounted)setState((){});}
+    catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذّر حفظ الإعداد.')));}
+  }
   bool showPath=false,showConversations=false;
   void selectTab(int value)=>setState((){tab=value;showPath=false;showConversations=false;});
   String? browseLevel;
@@ -105,16 +114,18 @@ class _ShellState extends State<Shell>{
   }
   @override Widget build(BuildContext context){
     if(!l.started){if(!welcomed)return WelcomePage(onStart:()=>setState(()=>welcomed=true));return SetupPage(l:l,onDone:()=>setState((){}),onBack:()=>setState(()=>welcomed=false));}
-    return Scaffold(
+    return Theme(data:auroraTheme(Theme.of(context),night),child:AnnotatedRegion<SystemUiOverlayStyle>(
+      value:night?SystemUiOverlayStyle.light.copyWith(statusBarColor:Colors.transparent,systemNavigationBarColor:const Color(0xff121e35)):SystemUiOverlayStyle.dark.copyWith(statusBarColor:Colors.transparent,systemNavigationBarColor:const Color(0xffeee7fb)),
+      child:Scaffold(
       extendBody:false,
-      body:GlassBackdrop(child:SafeArea(bottom:false,child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:ListView(key:ValueKey('$tab-$showPath-$showConversations'),padding:const EdgeInsets.fromLTRB(18,16,18,24),children: switch(tab){0=>showPath?path():home(),1=>reviews(),2=>showConversations?conversations():practiceHome(),_=>profile()}))))),
-      bottomNavigationBar:DecoratedBox(decoration:const BoxDecoration(gradient:LinearGradient(colors:[Color(0xffe8ebfa),Color(0xffeee7fb)])),child:GlassDock(child:NavigationBar(selectedIndex:tab,onDestinationSelected:selectTab,destinations:const [
+      body:GlassBackdrop(child:SafeArea(bottom:false,child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:AuroraReveal(identity:'$tab-$showPath-$showConversations',child:ListView(key:ValueKey('$tab-$showPath-$showConversations'),padding:const EdgeInsets.fromLTRB(18,16,18,24),children: switch(tab){0=>showPath?path():home(),1=>reviews(),2=>showConversations?conversations():practiceHome(),_=>profile()})))))),
+      bottomNavigationBar:DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(colors:night?const [Color(0xff15233b),Color(0xff241e3d)]:const [Color(0xffe8ebfa),Color(0xffeee7fb)])),child:GlassDock(child:NavigationBar(selectedIndex:tab,onDestinationSelected:selectTab,destinations:const [
         NavigationDestination(icon:Icon(Icons.home_outlined),selectedIcon:Icon(Icons.home_rounded),label:'الرئيسية'),
         NavigationDestination(icon:Icon(Icons.refresh_rounded),label:'المراجعة'),
         NavigationDestination(icon:Icon(Icons.forum_outlined),selectedIcon:Icon(Icons.forum_rounded),label:'تدرّب'),
-        NavigationDestination(icon:Icon(Icons.person_outline_rounded),selectedIcon:Icon(Icons.person_rounded),label:'ملفي')]))));
+        NavigationDestination(icon:Icon(Icons.person_outline_rounded),selectedIcon:Icon(Icons.person_rounded),label:'ملفي')]))))));
   }
-  Widget title(String h,String sub)=>Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(h,style:Theme.of(context).textTheme.headlineMedium),caption(sub)])),badge(l.level)]);
+  Widget title(String h,String sub)=>Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(h,style:TextStyle(fontSize:27,fontWeight:FontWeight.w800,color:shellInk)),caption(sub)])),badge(l.level)]);
   Future<void> openExtra(Widget page)async{
     await Navigator.push(context,MaterialPageRoute(builder:(_)=>page));
     if(mounted)setState((){});
@@ -131,16 +142,19 @@ class _ShellState extends State<Shell>{
     final due = l.due().length + l.wordsDue().length+linaDue;
     return [
       Row(children:[
-        const GlassMark(),
+        const LinaAvatar(size:56),
         const SizedBox(width:12),
         Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
           caption('KHUTWA · LINA'),
           Text(l.name.isEmpty?'أهلًا بك':'أهلًا ${l.name}',maxLines:1,overflow:TextOverflow.ellipsis,
-            style:const TextStyle(fontSize:24,fontWeight:FontWeight.w800,color:ink)),
+            style:TextStyle(fontSize:24,fontWeight:FontWeight.w800,color:shellInk)),
         ])),
+        IconButton(tooltip:'الوضع الليلي للواجهة',onPressed:()=>preference(nightPreference,!night),icon:Icon(night?Icons.light_mode_outlined:Icons.dark_mode_outlined,color:shellInk)),
         badge(l.level),
       ]),
-      const SizedBox(height:16),
+      const SizedBox(height:12),
+      LinaCoach(title:'أنا لينا، رفيقتك في الألمانية',message:draft!=null?'نكمّل من آخر تمرين معًا.':'كل يوم خطوة صغيرة. جاهز لدرس اليوم؟'),
+      const SizedBox(height:12),
       GlassPanel(padding:const EdgeInsets.symmetric(horizontal:14,vertical:12),child:Row(children:[
         Icon(goalMet?Icons.check_circle_outline:Icons.track_changes_rounded,color:teal,size:22),
         const SizedBox(width:8),
@@ -158,9 +172,11 @@ class _ShellState extends State<Shell>{
         onTap:()=>draft!=null?resume(u):open(u),
       ),
       DailyHumanPhrase(bank:dailyVoice),
+      const SizedBox(height:12),
+      WeeklyMission(l:l,onTap:()=>draft!=null?resume(u):open(u)),
       if (due > 0) ...[
         const SizedBox(height: 16),
-        ListTile(tileColor: mint, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        ListTile(tileColor: night?const Color(0xff293d56):mint, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           leading: const Icon(Icons.refresh, color: teal), title: const Text('مراجعة اليوم'),
           subtitle: Text('${l.due().length} تمارين · ${l.wordsDue().length} بطاقات${linaDue>0?' · $linaDue وحدات لينا':''}'),
           trailing: const Icon(Icons.chevron_left), onTap: () => selectTab(1)),
@@ -190,7 +206,7 @@ class _ShellState extends State<Shell>{
       const SizedBox(height: 7),
       Row(children: [
         Text('$band · ${(100 * done / all.length).round()}%', textDirection: TextDirection.ltr,
-          style: const TextStyle(color: ink, fontWeight: FontWeight.bold)),
+          style: TextStyle(color: shellInk, fontWeight: FontWeight.bold)),
         const SizedBox(width: 12), Expanded(child: progress(done / all.length)),
       ]),
       const SizedBox(height: 6),
@@ -239,7 +255,9 @@ class _ShellState extends State<Shell>{
     final pending=l.activeChallenge(l.challengeKey());
     return [
       title('تدرّب مع لينا','اختر المهارة التي تحتاجها اليوم.'),
-      const SizedBox(height:16),
+      const SizedBox(height:12),
+      LinaCoach(title:'مختبر المهارات',message:'تدرّب على مهارة واحدة في كل مرة.',mood:'cheer'),
+      const SizedBox(height:12),
       skillPair(
         SkillTile(icon:Icons.forum_outlined,title:'المحادثات',detail:'مواقف واقعية',color:const Color(0xffd6e7fc),onTap:()=>setState(()=>showConversations=true)),
         SkillTile(icon:Icons.mic_none,title:'مختبر النطق',detail:'اسمع وسجّل وقارن',color:const Color(0xffe6dcfc),onTap:()=>openExtra(LinaMethodHub(l:l,soundsOnly:true))),
@@ -251,9 +269,11 @@ class _ShellState extends State<Shell>{
       ),
       const SizedBox(height:10),
       skillPair(
-        SkillTile(icon:Icons.bolt_outlined,title:pending==null?'تحدي اليوم':'تابع التحدّي',detail:'تدريب قصير',color:const Color(0xfffbe5d7),onTap:()=>openExtra(DailyHub(l:l))),
+        SkillTile(icon:Icons.edit_note_rounded,title:'الكتابة',detail:'استرجع واكتب',color:const Color(0xfffbe5d7),onTap:(){final refs=[for(final u in l.forLevel(l.level))for(int i=0;i<u.steps.length;i++)if(u.steps[i].kind=='write')QuestionRef(u,i)];if(refs.isNotEmpty)openExtra(ExercisePage(l:l,items:refs.take(5).toList()));}),
         SkillTile(icon:Icons.map_outlined,title:'دليل الحياة',detail:'عبارات تحتاجها في ألمانيا',color:const Color(0xffdce4fb),onTap:()=>openExtra(LifeGuide(l:l))),
       ),
+      const SizedBox(height:12),
+      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const LinaGlyph(icon:Icons.bolt_outlined,accent:Color(0xfff8dfaa)),title:Text(pending==null?'تحدي اليوم':'تابع التحدّي'),subtitle:caption('خمس أسئلة مركزة'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(DailyHub(l:l)))),
     ];
   }
 
@@ -261,18 +281,18 @@ class _ShellState extends State<Shell>{
     final resume=l.dialogueDrafts.containsKey(scene.id);
     final best=l.conversations[scene.id];
     return Padding(padding:const EdgeInsets.only(bottom:11),child:Material(
-      color:Colors.white,shape:RoundedRectangleBorder(side:BorderSide(color:resume?teal:line),
+      color:night?const Color(0xff293d56):Colors.white,shape:RoundedRectangleBorder(side:BorderSide(color:resume?teal:line),
         borderRadius:BorderRadius.circular(20)),
       child:InkWell(onTap:()=>openScenario(scene),borderRadius:BorderRadius.circular(20),
         child:Padding(padding:const EdgeInsets.all(10),child:Row(children:[
           SizedBox(width:76,child:sceneArt(scene,height:82,thumbnail:true)),
           const SizedBox(width:12),
           Expanded(child: Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-            Text(scene.title,style:const TextStyle(fontWeight:FontWeight.w800,fontSize:16,height:1.45,color:ink)),
+            Text(scene.title,style:TextStyle(fontWeight:FontWeight.w800,fontSize:16,height:1.45,color:shellInk)),
             const SizedBox(height:5),
-            Text('${scene.level}  ·  ${scene.turns.length} أدوار',style:const TextStyle(fontSize:12,color:muted)),
+            Text('${scene.level}  ·  ${scene.turns.length} أدوار',style:TextStyle(fontSize:12,color:shellMuted)),
             if(resume||best!=null) Text(resume?'تابع المحادثة':'أفضل نتيجة  $best / ${scene.turns.length}',
-              style:const TextStyle(fontWeight:FontWeight.w700,fontSize:12,color:teal)),
+              style:TextStyle(fontWeight:FontWeight.w700,fontSize:12,color:night?const Color(0xff9de3e7):teal)),
           ])),
           const SizedBox(width:7),
           const CircleAvatar(radius:16,backgroundColor:mint,child:Icon(Icons.play_arrow_rounded,color:teal,size:21)),
@@ -289,7 +309,7 @@ class _ShellState extends State<Shell>{
     final all=l.forLevel(l.level),done=all.where((u)=>l.completed.containsKey(u.id)).length,points=l.completed.values.fold<int>(0,(n,v)=>n+v*10)+l.conversations.values.fold<int>(0,(n,v)=>n+v*5);
     final weekly=List.generate(7,(i){final now=DateTime.now(),d=DateTime(now.year,now.month,now.day+i-6),n=l.lessonsOn(d);return Expanded(child:Column(children:[caption(['','ن','ث','ر','خ','ج','س','ح'][d.weekday]),const SizedBox(height:5),CircleAvatar(radius:14,backgroundColor:n>0?teal:line,child:Text(n>0?'$n':'–',style:TextStyle(color:n>0?Colors.white:muted,fontSize:11)))]));});
     return [
-      Row(children:[Expanded(child:Text('ملفي',style:Theme.of(context).textTheme.headlineMedium)),IconButton(onPressed:setup,tooltip:'الإعدادات',icon:const Icon(Icons.settings_outlined))]),
+      Row(children:[Expanded(child:Text('ملفي',style:TextStyle(fontSize:27,fontWeight:FontWeight.w800,color:shellInk))),IconButton(onPressed:setup,tooltip:'الإعدادات',icon:const Icon(Icons.settings_outlined))]),
       const SizedBox(height:12),
       Container(padding:const EdgeInsets.all(17),
         decoration:BoxDecoration(borderRadius:BorderRadius.circular(22),
@@ -326,13 +346,19 @@ class _ShellState extends State<Shell>{
         Expanded(child:profileMetric(Icons.track_changes_rounded,'${l.lessonCount}','دروس مكتملة',const Color(0xffcd4847))),const SizedBox(width:6),
         Expanded(child:profileMetric(Icons.star_rounded,'$points','النقاط',const Color(0xffe5ae2c)))]),
       const SizedBox(height:16),heading('إنجازاتي'),const SizedBox(height:10),panel(Row(children:[trophyTile('أول درس',Icons.star_rounded,l.lessonCount > 0),trophyTile('3 أيام',Icons.local_fire_department_rounded,l.streak>=3),trophyTile('أول محادثة',Icons.forum_rounded,l.conversations.isNotEmpty)])),
+      const SizedBox(height:10),panel(Row(children:[trophyTile('3 دروس أسبوعيًا',Icons.flag_rounded,weeklyLessons(l)>=3),trophyTile('وحدة لينا',Icons.auto_awesome_rounded,linaAllModules.any((m)=>l.prefs.getBool(linaPassedKey(m))==true)),trophyTile('10 إجابات صحيحة',Icons.check_circle_outline,l.correct>=10)])),
       const SizedBox(height:16),panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('آخر سبعة أيام'),const SizedBox(height:12),Row(children:weekly)])),
       const SizedBox(height:14),LearningActivity(l:l),
+      const SizedBox(height:12),WeeklyMission(l:l,onTap:()=>selectTab(0)),
+      const SizedBox(height:12),GlassPanel(child:Column(children:[
+        SwitchListTile(contentPadding:EdgeInsets.zero,title:const Text('الوضع الليلي للواجهة'),subtitle:caption('الرئيسية والمراجعة والتدريب والملف والمسار'),value:night,onChanged:(v)=>preference(nightPreference,v)),
+        SwitchListTile(contentPadding:EdgeInsets.zero,title:const Text('تشجيع صوتي من لينا'),subtitle:caption('صوت عربي آلي اختياري بعد الإجابة'),value:coachVoice,onChanged:(v)=>preference(coachPreference,v)),
+      ])),
       const SizedBox(height:12),caption('تكسب 10 نقاط لكل إجابة صحيحة في أفضل محاولة لوحدة مكتملة، و5 نقاط لكل ردّ صحيح في أفضل محاولة للمحادثة.'),const SizedBox(height:8),
       caption('بياناتك محفوظة على هذا الجهاز. الإصدار التجريبي لا يتضمن حسابًا سحابيًا.')
     ];
   }
-  Widget profileMetric(IconData icon,String number,String label,Color color)=>panel(Column(children:[Icon(icon,color:color,size:26),const SizedBox(height:4),FittedBox(fit:BoxFit.scaleDown,child:Text(number,textDirection:TextDirection.ltr,style:const TextStyle(color:ink,fontSize:23,fontWeight:FontWeight.w800))),Text(label,textAlign:TextAlign.center,style:const TextStyle(color:muted,fontSize:10))]),padding:const EdgeInsets.symmetric(horizontal:5,vertical:12));
+  Widget profileMetric(IconData icon,String number,String label,Color color)=>panel(Column(children:[Icon(icon,color:color,size:26),const SizedBox(height:4),FittedBox(fit:BoxFit.scaleDown,child:Text(number,textDirection:TextDirection.ltr,style:TextStyle(color:shellInk,fontSize:23,fontWeight:FontWeight.w800))),Text(label,textAlign:TextAlign.center,style:TextStyle(color:shellMuted,fontSize:10))]),padding:const EdgeInsets.symmetric(horizontal:5,vertical:12));
 
 }
 class QuestionRef{const QuestionRef(this.unit,this.index);final Unit unit;final int index;Exercise get exercise=>unit.steps[index];}
@@ -342,6 +368,11 @@ class ExercisePage extends StatefulWidget{
 }
 class _ExercisePageState extends State<ExercisePage>{
   final feedbackKey=GlobalKey();
+  FlutterTts? coachTts;
+  Future<void> cheer()async{
+    if(widget.l.prefs.getBool(coachPreference)!=true)return;
+    try{final tts=coachTts??=FlutterTts();final available=await tts.isLanguageAvailable('ar');if(!mounted||(available!=true&&available!=1))return;await tts.setLanguage('ar');await tts.setSpeechRate(.43);if(mounted)await tts.speak(right?'أحسنت! خطوة رائعة.':'محاولة جيدة. تعلّم من الخطأ وجرب مرة أخرى.');}catch(_){}
+  }
   bool hint=false;
   void revealFeedback(){
     WidgetsBinding.instance.addPostFrameCallback((_){
@@ -391,7 +422,7 @@ class _ExercisePageState extends State<ExercisePage>{
       };
     }
   }
-  @override void dispose(){controller.dispose();super.dispose();}
+  @override void dispose(){unawaited(coachTts?.stop().then<void>((_){}).catchError((Object _) {})??Future<void>.value());controller.dispose();super.dispose();}
   bool saveFailed=false;
   Future<void> persist() async {
     try {
@@ -412,10 +443,12 @@ class _ExercisePageState extends State<ExercisePage>{
   Future<void> check() async{
     if(saving||checked||!ready)return;
     FocusScope.of(context).unfocus();
-    setState((){right=e.accepts(answer);checked=true;saving=true;if(right)score++;journal.add({'answer':answer,'expected':e.solution??e.answer,'why':e.usage==null?e.why:'${e.usage}\n${e.why}','right':right?'yes':'no'});widget.l.record(ref.unit,ref.index,right,answer:answer);checkpoint();});revealFeedback();if(right){HapticFeedback.lightImpact();}await persist();if(mounted)setState(()=>saving=false);
+    setState((){right=e.accepts(answer);checked=true;saving=true;if(right)score++;journal.add({'answer':answer,'expected':e.solution??e.answer,'why':e.usage==null?e.why:'${e.usage}\n${e.why}','right':right?'yes':'no'});widget.l.record(ref.unit,ref.index,right,answer:answer);checkpoint();});revealFeedback();if(right){HapticFeedback.lightImpact();}unawaited(cheer());await persist();if(mounted)setState(()=>saving=false);
   }
   Future<void> next()async{
     if(!checked||saving)return;
+    try{await coachTts?.stop();}catch(_){}
+    if(!mounted)return;
     if(at+1==widget.items.length){setState(()=>saving=true);if(widget.unit!=null){widget.l.finish(widget.unit!,score);widget.l.drafts.remove(widget.unit!.id);}if(widget.challengeKey!=null)widget.l.finishChallenge(widget.challengeKey!,score);await persist();if(mounted)setState((){finished=true;saving=false;});return;}
     setState((){at++;hint=false;checked=false;right=false;selected='';order.clear();controller.clear();saving=true;checkpoint();});await persist();if(mounted)setState(()=>saving=false);
   }
@@ -456,7 +489,7 @@ class _ExercisePageState extends State<ExercisePage>{
         const SizedBox(height:9),KeyedSubtree(key:feedbackKey,
           child:panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
             Row(children:[
-              Icon(right?Icons.check_circle:Icons.info_outline,color:right?teal:Colors.brown),
+              LinaAvatar(size:46,mood:right?'cheer':'retry'),
               const SizedBox(width:8),Expanded(child:heading(right?'أحسنت!':'تعلّم من الخطأ')),
               if(e.solution!=null) IconButton(tooltip:'استمع إلى الجملة كاملة',
                 onPressed:()=>speak(context,e.solution!),icon:const Icon(Icons.volume_up_rounded,color:teal)),
@@ -475,7 +508,7 @@ class _ExercisePageState extends State<ExercisePage>{
     final passed=widget.unit==null?score==widget.items.length:score>=widget.unit!.threshold;
     final title=widget.challengeKey!=null?'نتيجة التحدّي':passed?'خطوة رائعة!':widget.unit==null?'انتهت المراجعة':'حاول مجددًا';
     final returnText=widget.challengeKey!=null?'العودة إلى التحدّي':widget.unit==null?'العودة للمراجعة':'العودة إلى المسار';
-    return Scaffold(body:SafeArea(child:ListView(padding:const EdgeInsets.all(22),children:[const SizedBox(height:24),CircleAvatar(radius:55,backgroundColor:passed?mint:gold,child:Icon(passed?Icons.emoji_events_rounded:Icons.refresh_rounded,color:teal,size:55)),const SizedBox(height:18),Text(title,textAlign:TextAlign.center,style:Theme.of(context).textTheme.headlineMedium),const SizedBox(height:12),panel(Column(children:[Text('$score / ${widget.items.length}',textDirection:TextDirection.ltr,style:const TextStyle(fontSize:38,fontWeight:FontWeight.w800,color:teal)),progress(score/widget.items.length),const SizedBox(height:9),caption(saveFailed?'لم تُحفظ النتيجة على الجهاز.':widget.challengeKey!=null?'تم تسجيل نتيجتك في تحدي اليوم.':widget.unit==null?'تم تحديث مواعيد المراجعة.':passed?'تم حفظ إكمال الدرس.':'أخطاؤك محفوظة للمراجعة.') ])),const SizedBox(height:18),if(saveFailed)...[
+    return Scaffold(body:SafeArea(child:ListView(padding:const EdgeInsets.all(22),children:[const SizedBox(height:24),LinaAvatar(size:110,mood:passed?'cheer':'retry'),const SizedBox(height:18),Text(title,textAlign:TextAlign.center,style:Theme.of(context).textTheme.headlineMedium),const SizedBox(height:12),panel(Column(children:[Text('$score / ${widget.items.length}',textDirection:TextDirection.ltr,style:const TextStyle(fontSize:38,fontWeight:FontWeight.w800,color:teal)),progress(score/widget.items.length),const SizedBox(height:9),caption(saveFailed?'لم تُحفظ النتيجة على الجهاز.':widget.challengeKey!=null?'تم تسجيل نتيجتك في تحدي اليوم.':widget.unit==null?'تم تحديث مواعيد المراجعة.':passed?'تم حفظ إكمال الدرس.':'أخطاؤك محفوظة للمراجعة.') ])),const SizedBox(height:18),if(saveFailed)...[
       fullButton('أعد محاولة الحفظ',saving?null:retrySave),
       const SizedBox(height:14),
     ],heading('دفتر الجلسة'),const SizedBox(height:8),...journal.map((j)=>Padding(padding:const EdgeInsets.only(bottom:8),child:panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(j['expected']!,style:const TextStyle(fontWeight:FontWeight.bold)),caption(j['why']!),if(j['right']=='no')caption('إجابتك: ${j['answer']}')]),color:j['right']=='yes'?mint:const Color(0xffffeee4)))),const SizedBox(height:16),fullButton(returnText,()=>Navigator.pop(context))])));}
