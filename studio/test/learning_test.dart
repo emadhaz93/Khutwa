@@ -123,6 +123,8 @@ void main(){
     await tester.scrollUntilVisible(find.text('ابدأ الآن'),140);
     await tester.tap(find.text('ابدأ الآن'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await capture(tester,shot,'20-setup');
+    await tester.scrollUntilVisible(find.byType(TextField),140,scrollable:find.byType(Scrollable).first);
+    await tester.ensureVisible(find.byType(TextField));await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField),'أحمد');
     tester.testTextInput.hide();await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.tap(find.text('التالي'));await tester.pumpAndSettle();
