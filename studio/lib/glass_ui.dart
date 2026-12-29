@@ -8,7 +8,7 @@ class GlassBackdrop extends StatelessWidget{
   @override Widget build(BuildContext context)=>Stack(fit:StackFit.expand,children:[
     DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(
       begin:Alignment.topRight,end:Alignment.bottomLeft,
-      colors:auroraNight(context)?const [Color(0xff10172d),Color(0xff142b40),Color(0xff211c38)]:const [Color(0xffdbe8fa),Color(0xffeaf7f9),Color(0xffeee5fa)]))),
+      colors:auroraNight(context)?const [Color(0xff101021),Color(0xff18132e),Color(0xff20182e)]:const [Color(0xffdbe8fa),Color(0xffeaf7f9),Color(0xffeee5fa)]))),
     const IgnorePointer(child:CustomPaint(painter:_GlassGlow())),
     child,
   ]);
@@ -17,9 +17,9 @@ class _GlassGlow extends CustomPainter{
   const _GlassGlow();
   @override void paint(Canvas canvas,Size size){
     for(final item in [
-      (Offset(size.width*.84,size.height*.13),size.width*.72,const Color(0x664c79df)),
-      (Offset(size.width*.08,size.height*.48),size.width*.68,const Color(0x5952c5cb)),
-      (Offset(size.width*.86,size.height*.9),size.width*.73,const Color(0x598c75d7)),
+      (Offset(size.width*.84,size.height*.13),size.width*.72,const Color(0x555d45ae)),
+      (Offset(size.width*.08,size.height*.48),size.width*.68,const Color(0x44976bc9)),
+      (Offset(size.width*.86,size.height*.9),size.width*.73,const Color(0x555b65ad)),
     ]){
       final rect=Rect.fromCircle(center:item.$1,radius:item.$2);
       canvas.drawCircle(item.$1,item.$2,Paint()..shader=RadialGradient(colors:[item.$3,item.$3.withValues(alpha:0)]).createShader(rect));
@@ -35,9 +35,9 @@ class GlassPanel extends StatelessWidget{
   @override Widget build(BuildContext context)=>Container(
     padding:padding,
     decoration:BoxDecoration(
-      color:auroraNight(context)&&color.computeLuminance()>.42?const Color(0xe6273851):color==Colors.white?const Color(0xe0ffffff):color,
+      color:auroraNight(context)&&color.computeLuminance()>.42?const Color(0xe62a2341):color==Colors.white?const Color(0xe0ffffff):color,
       borderRadius:BorderRadius.circular(24),
-      border:Border.all(color:auroraNight(context)?const Color(0xff455776):const Color(0xfaffffff)),
+      border:Border.all(color:auroraNight(context)?const Color(0xff5e4d7a):const Color(0xfaffffff)),
       boxShadow:[BoxShadow(color:const Color(0xff24456e).withValues(alpha:.075),blurRadius:18,offset:const Offset(0,7))]),
     child:child,
   );
@@ -61,7 +61,7 @@ class GlassDock extends StatelessWidget{
         decoration:BoxDecoration(borderRadius:BorderRadius.circular(29),boxShadow:const [BoxShadow(color:Color(0x29233960),blurRadius:24,offset:Offset(0,6))]),
         child:ClipRRect(borderRadius:BorderRadius.circular(29),child:BackdropFilter(
           filter:ui.ImageFilter.blur(sigmaX:reduce?0:16,sigmaY:reduce?0:16),
-          child:DecoratedBox(decoration:BoxDecoration(color:auroraNight(context)?const Color(0xf225354f):reduce?Colors.white:const Color(0xe8ffffff),border:Border.all(color:auroraNight(context)?const Color(0xff55718d):Colors.white),borderRadius:BorderRadius.circular(29)),child:child),
+          child:DecoratedBox(decoration:BoxDecoration(color:auroraNight(context)?const Color(0xf21f1a32):reduce?Colors.white:const Color(0xe8ffffff),border:Border.all(color:auroraNight(context)?const Color(0xff55456f):Colors.white),borderRadius:BorderRadius.circular(29)),child:child),
         )),
       ))));
   }
@@ -93,7 +93,7 @@ class GlassLessonHero extends StatelessWidget{
       ]),
       const SizedBox(height:12),
       FilledButton.icon(onPressed:onTap,style:FilledButton.styleFrom(
-        backgroundColor:const Color(0xffffbc9b),foregroundColor:const Color(0xff34243d),
+        backgroundColor:const Color(0xffef94bc),foregroundColor:const Color(0xff332033),
         minimumSize:const Size.fromHeight(45),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(15))),
         icon:const Icon(Icons.play_arrow_rounded),label:Text(action)),
     ])),
