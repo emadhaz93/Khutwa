@@ -27,21 +27,34 @@ class _GlassGlow extends CustomPainter{
   }
   @override bool shouldRepaint(covariant _GlassGlow oldDelegate)=>false;
 }
+/// Lina Prism: a satin glass core, iridescent bevel and a tiny reflected
+/// light band. No expensive per-card live blur or distracting idle animation.
 class GlassPanel extends StatelessWidget{
   const GlassPanel({super.key,required this.child,this.color=Colors.white,this.padding=const EdgeInsets.all(16)});
   final Widget child;
   final Color color;
   final EdgeInsets padding;
-  @override Widget build(BuildContext context)=>Container(
-    padding:padding,
-    decoration:BoxDecoration(
-      color:auroraNight(context)&&color.computeLuminance()>.42?const Color(0xe62a2341):color==Colors.white?const Color(0xe0ffffff):color,
-      borderRadius:BorderRadius.circular(24),
-      border:Border.all(color:auroraNight(context)?const Color(0xff5e4d7a):const Color(0xfaffffff)),
-      boxShadow:[BoxShadow(color:const Color(0xff24456e).withValues(alpha:.075),blurRadius:18,offset:const Offset(0,7))]),
-    child:child,
-  );
+  @override Widget build(BuildContext context){
+    final night=auroraNight(context),contrast=MediaQuery.highContrastOf(context);
+    final bright=color.computeLuminance()>.42;
+    final core=night&&bright?const Color(0xff28213c):color==Colors.white?const Color(0xfffaf8ff):color;
+    return DecoratedBox(
+      decoration:BoxDecoration(borderRadius:BorderRadius.circular(21),
+        gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,
+          colors:night?const [Color(0xff9b76ca),Color(0xff514064),Color(0xff414163),Color(0xff765194)]:
+            const [Colors.white,Color(0xffc5b9e4),Color(0xffa4d9dc),Colors.white]),
+        boxShadow:contrast?[]:[BoxShadow(color:night?const Color(0x55060316):const Color(0x182c235a),blurRadius:13,offset:const Offset(0,5))]),
+      child:Padding(padding:const EdgeInsets.all(1),child:Container(padding:padding,
+        decoration:BoxDecoration(borderRadius:BorderRadius.circular(20),
+          gradient:contrast?null:LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,
+            colors:[Color.alphaBlend((night?const Color(0xff9670d5):Colors.white).withValues(alpha:.14),core),core,Color.alphaBlend((night?const Color(0xff544182):const Color(0xffb6ddeb)).withValues(alpha:.14),core)]),
+          color:contrast?core:null),
+        child:child,
+      )),
+    );
+  }
 }
+
 class GlassMark extends StatelessWidget{
   const GlassMark({super.key});
   @override Widget build(BuildContext context)=>Container(width:49,height:49,
