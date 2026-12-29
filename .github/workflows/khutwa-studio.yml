@@ -8,7 +8,8 @@ permissions:
   contents: read
 concurrency:
   group: khutwa-studio-${{ github.ref }}
-  cancel-in-progress: true
+  # Preserve the running Academy APK build while newer changes queue.
+  cancel-in-progress: ${{ github.ref_name != 'codex/academy-foundation' }}
 jobs:
   native-preview:
     runs-on: ubuntu-24.04
