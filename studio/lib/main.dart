@@ -32,6 +32,7 @@ part 'prism_placement.dart';
 part 'lina_guided.dart';
 part 'academy_listening.dart';
 part 'academy_dictionary.dart';
+part 'academy_check.dart';
 part 'lina_world.dart';
 part 'daily_life.dart';
 part 'lesson.dart';
@@ -262,6 +263,13 @@ class _ShellState extends State<Shell>{
       if (visible.isEmpty) const Padding(padding: EdgeInsets.all(24), child: Text('لم نجد درسًا مطابقًا. جرّب كلمة أخرى.')),
       if(query.isEmpty) Padding(padding:const EdgeInsets.only(bottom:12),child:panel(ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.auto_stories_outlined,color:teal),title:const Text('منهج لينا الخاص'),subtitle:const Text('مهمة إضافية · خطوات لينا الخمس'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(LinaMethodHub(l:l,initialLevel:band))))),
       LessonRoad(units: visible, learning: l, onOpen: open),
+      if(band=='A1'&&query.isEmpty)Padding(padding:const EdgeInsets.only(top:12),child:GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+        heading('اختبار الأساسيات A1'),
+        const SizedBox(height:6),
+        caption('13 سؤالًا في الموضوعات التأسيسية · راجع أخطاءك بعد الاختبار.'),
+        if(AcademyCheckResult.load(l) case final result?)caption('آخر نتيجة: ${result.score} / ${academyCheckItems.length}'),
+        OutlinedButton.icon(onPressed:()=>openExtra(AcademyCheckPage(l:l)),icon:const Icon(Icons.assignment_turned_in_outlined),label:const Text('ابدأ اختبار الأساسيات')),
+      ]))),
     ];
   }
 
