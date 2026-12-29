@@ -26,6 +26,7 @@ part 'lina_method.dart';
 part 'glass_ui.dart';
 part 'dashboard.dart';
 part 'aurora_identity.dart';
+part 'lina_world.dart';
 part 'daily_life.dart';
 part 'lesson.dart';
 
@@ -140,6 +141,7 @@ class _ShellState extends State<Shell>{
     final draft = l.draft(u);
     final linaDue=linaDueModules(l).length;
     final due = l.due().length + l.wordsDue().length+linaDue;
+    final coach=makeCoachPlan(l);
     return [
       Row(children:[
         const LinaAvatar(size:68),
@@ -183,10 +185,25 @@ class _ShellState extends State<Shell>{
           Row(children: [Expanded(child: heading('المسار')), caption('$done من ${band.length}'),const SizedBox(width:6),const Icon(Icons.chevron_left,color:teal)]),
           const SizedBox(height: 10), progress(done / band.length),
         ]))),
+      const SizedBox(height:12),
+      GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+        Row(children:[const LinaAvatar(size:54),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[caption('مدرب لينا الشخصي'),heading(coach.title)]))]),
+        const SizedBox(height:8),caption(coach.reason),const SizedBox(height:6),
+        OutlinedButton.icon(onPressed:()=>runCoach(coach),icon:const Icon(Icons.auto_awesome),label:const Text('ابدأ تدريبك الموصى به')),
+      ])),
       DailyHumanPhrase(bank:dailyVoice),
       const SizedBox(height:12),
       WeeklyMission(l:l,onTap:()=>draft!=null?resume(u):open(u)),
     ];
+  }
+
+  void runCoach(CoachPlan plan){
+    switch(plan.kind){
+      case 'errors':openExtra(ExercisePage(l:l,items:plan.refs));break;
+      case 'words':openWords();break;
+      case 'lina':openExtra(LinaMethodHub(l:l,reviewOnly:true));break;
+      default:if(l.draft(l.next)!=null){resume(l.next);}else{open(l.next);}
+    }
   }
 
   List<Widget> path() {
@@ -255,7 +272,10 @@ class _ShellState extends State<Shell>{
     return [
       title('تدرّب مع لينا','اختر المهارة التي تحتاجها اليوم.'),
       const SizedBox(height:12),
-      LinaCoach(title:'مختبر المهارات',message:'تدرّب على مهارة واحدة في كل مرة.',mood:'cheer'),
+      GlassPanel(child:Row(children:[
+        SizedBox(width:86,height:80,child:CustomPaint(painter:_BuildingPainter(const Color(0xffb5b2f4)),child:const Icon(Icons.location_city_rounded,color:ink,size:32))),
+        const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[heading('مدينة لينا'),caption('12 مهمة · ${worldCompleted(l)} ختم'),TextButton(onPressed:()=>openExtra(WorldPage(l:l)),child:const Text('ادخل المدينة'))])),
+      ])),
       const SizedBox(height:12),
       skillPair(
         SkillTile(icon:Icons.forum_outlined,title:'المحادثات',detail:'مواقف واقعية',color:const Color(0xffd6e7fc),onTap:()=>setState(()=>showConversations=true)),
@@ -349,6 +369,7 @@ class _ShellState extends State<Shell>{
       const SizedBox(height:16),panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('آخر سبعة أيام'),const SizedBox(height:12),Row(children:weekly)])),
       const SizedBox(height:14),LearningActivity(l:l),
       const SizedBox(height:12),WeeklyMission(l:l,onTap:()=>selectTab(0)),
+      const SizedBox(height:10),GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.verified_rounded,color:teal),title:const Text('جواز مدينة لينا'),subtitle:caption('${worldCompleted(l)} من ${scenarios.length} أختام'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(WorldPage(l:l)))),
       const SizedBox(height:12),GlassPanel(child:Column(children:[
         SwitchListTile(contentPadding:EdgeInsets.zero,title:const Text('الوضع الليلي للواجهة'),subtitle:caption('الرئيسية والمراجعة والتدريب والملف والمسار'),value:night,onChanged:(v)=>preference(nightPreference,v)),
         SwitchListTile(contentPadding:EdgeInsets.zero,title:const Text('تشجيع صوتي من لينا'),subtitle:caption('صوت عربي آلي اختياري بعد الإجابة'),value:coachVoice,onChanged:(v)=>preference(coachPreference,v)),
