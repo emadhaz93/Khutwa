@@ -9,7 +9,7 @@ void main(){
   setUp(()=>SharedPreferences.setMockInitialValues({}));
   test('guided pilot maps to existing A1 lessons and practices both recognition and production',()async{
     final l=await Learning.load();
-    expect(linaGuidedLessons.length,3);
+    expect(linaGuidedLessons.keys.toSet(),{'greetings','cafe','station','introduce','family','numbers'});
     for(final entry in linaGuidedLessons.entries){
       expect(l.byId(entry.key)?.level,'A1');
       expect(entry.value.length,4);
