@@ -17,6 +17,7 @@ void main(){
   });
   testWidgets('glass shell stays readable and navigable at 320px with large text',(tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!..started=true;
+    await l.prefs.setBool(nightPreference,false);
     tester.view.physicalSize=const Size(320,640);
     tester.view.devicePixelRatio=1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -30,6 +31,7 @@ void main(){
     expect(find.byType(GlassBackdrop),findsOneWidget);
     expect(find.byType(GlassDock),findsOneWidget);
     expect(find.byType(NavigationDestination),findsNWidgets(4));
+    expect(find.byType(WeekPulse),findsOneWidget);
     expect(find.byType(GlassLessonHero),findsOneWidget);
     expect(tester.widget<Scaffold>(find.byType(Scaffold).first).extendBody,isFalse);
     await tester.scrollUntilVisible(find.byType(DailyHumanPhrase),180,scrollable:find.byType(Scrollable).first);
