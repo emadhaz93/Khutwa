@@ -33,10 +33,10 @@ class _DailyHumanPhraseState extends State<DailyHumanPhrase> with WidgetsBinding
       final day=DateTime.utc(now.year,now.month,now.day).difference(DateTime.utc(2026,1,1)).inDays;
       final clip=clips[day%clips.length].clip;
       return Padding(padding:const EdgeInsets.only(top:12),child:GlassPanel(
-        color:const Color(0xffe9e6fc),padding:const EdgeInsets.all(14),
+        color:const Color(0xffe9e6fc),padding:const EdgeInsets.all(12),
         child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           Row(children:[
-            const Icon(Icons.graphic_eq_rounded,color:Color(0xff5947a0),size:22),
+            Icon(Icons.graphic_eq_rounded,color:auroraNight(context)?const Color(0xffc1b5fa):const Color(0xff5947a0),size:20),
             const SizedBox(width:8),Expanded(child:heading('عبارة اليوم')),
             caption('صوت بشري'),
           ]),
@@ -108,4 +108,43 @@ class LearningActivity extends StatelessWidget {
     Row(children:[Expanded(child:Text(label)),caption('$count / $total')]),
     const SizedBox(height:6),progress(total==0?0:count/total),
   ]);
+}
+
+class WeekPulse extends StatelessWidget{
+  const WeekPulse({super.key,required this.l});
+  final Learning l;
+  @override Widget build(BuildContext context){
+    final now=DateTime.now(),night=auroraNight(context);
+    final active=auroraAccent(context);
+    final goal=l.goal<1?1:l.goal;
+    return GlassPanel(padding:const EdgeInsets.all(12),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+      Row(children:[
+        Container(width:38,height:38,decoration:BoxDecoration(borderRadius:BorderRadius.circular(13),color:night?const Color(0xff5b3e58):const Color(0xffffe5d7)),child:const Icon(Icons.local_fire_department_rounded,color:Color(0xffe77a4b),size:25)),
+        const SizedBox(width:9),
+        Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+          Text(l.streak==0?'ابدأ سلسلة تعلّمك':'${l.streak} يومًا متتاليًا',style:TextStyle(fontSize:15,fontWeight:FontWeight.w800,color:auroraInk(context))),
+          caption(l.today>=goal?'أكملت هدف اليوم':'هدف اليوم · ${l.today} من $goal'),
+        ])),
+        SizedBox(width:40,height:40,child:Stack(alignment:Alignment.center,children:[
+          CircularProgressIndicator(value:(l.today/goal).clamp(0.0,1.0).toDouble(),color:active,backgroundColor:night?const Color(0xff45546d):line,strokeWidth:4),
+          Icon(l.today>=goal?Icons.check_rounded:Icons.bolt_rounded,color:active,size:20),
+        ])),
+      ]),
+      const SizedBox(height:9),
+      Row(children:[
+        for(int i=0;i<7;i++)Expanded(child:Builder(builder:(context){
+          final d=DateTime(now.year,now.month,now.day+i-6);
+          final n=l.lessonsOn(d);
+          return Column(children:[
+            Text(const ['','ن','ث','ر','خ','ج','س','ح'][d.weekday],style:TextStyle(fontSize:10,color:auroraMuted(context))),
+            const SizedBox(height:4),
+            Container(width:25,height:25,decoration:BoxDecoration(shape:BoxShape.circle,
+              color:n>0?(night?const Color(0xffa0e6df):teal):night?const Color(0xff3e4b65):const Color(0xffe5eaf3),
+              border:Border.all(color:i==6?const Color(0xffe9a277):Colors.transparent,width:1.5)),
+              child:Icon(n>0?Icons.check_rounded:Icons.remove_rounded,size:14,color:n>0?(night?ink:Colors.white):auroraMuted(context))),
+          ]);
+        })),
+      ]),
+    ]));
+  }
 }
