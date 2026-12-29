@@ -30,6 +30,8 @@ part 'prism_art.dart';
 part 'prism_onboarding.dart';
 part 'prism_placement.dart';
 part 'lina_guided.dart';
+part 'academy_listening.dart';
+part 'academy_dictionary.dart';
 part 'lina_world.dart';
 part 'daily_life.dart';
 part 'lesson.dart';
@@ -308,6 +310,8 @@ class _ShellState extends State<Shell>{
       ),
       const SizedBox(height:8),
       SkillTile(icon:Icons.local_library_outlined,title:'المكتبة',detail:'قراءة وقواعد وفيديو',color:const Color(0xff83cbb8),onTap:()=>library(),wide:true),
+      const SizedBox(height:8),
+      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.menu_book_rounded),title:const Text('قاموس لينا'),subtitle:caption('أسماء A1 · أدوات التعريف والجمع والأمثلة'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyDictionaryPage(l:l)))),
       const SizedBox(height:8),
       GlassPanel(child:Row(children:[
         SizedBox(width:86,height:80,child:CustomPaint(painter:_BuildingPainter(const Color(0xffb5b2f4)),child:const Icon(Icons.location_city_rounded,color:ink,size:32))),
