@@ -6,7 +6,11 @@ class AcademyListeningItem {
   const AcademyListeningItem(this.de,this.ar,this.distractors,this.reason);
   final String de,ar,reason;
   final List<String> distractors;
-  List<String> get choices=>[distractors.first,ar,distractors.last];
+  List<String> get choices{
+    final result=List<String>.of(distractors);
+    result.insert(de.runes.fold<int>(0,(n,c)=>n+c)%3,ar);
+    return result;
+  }
 }
 const academyListening={
   'greetings':AcademyListeningItem('Guten Abend! Ich heiße Anna.','مساء الخير! اسمي آنا.',['صباح الخير! اسمي آنا.','مساء الخير! أسكن في برلين.'],'Abend مساء، وheiße تعني اسمي.'),
@@ -39,7 +43,7 @@ class _AcademyListeningPageState extends State<AcademyListeningPage>{
   String? answer;
   String status='';
   AcademyListeningItem get item=>academyListening[widget.unit.id]!;
-  @override void dispose(){unawaited(player.close().catchError((Object _){}));unawaited(tts.stop().then<void>((_){}).catchError((Object _){}));super.dispose();}
+  @override void dispose(){unawaited(player.close().catchError((Object _){}));if(widget.playOverride==null)unawaited(tts.stop().then<void>((_){}).catchError((Object _){}));super.dispose();}
   Future<void> play(HumanClip? clip)async{
     if(busy)return;
     setState((){busy=true;status='';});
@@ -83,8 +87,8 @@ class _AcademyListeningPageState extends State<AcademyListeningPage>{
         if(answer!=null)GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           heading(answer==item.ar?'أحسنت!':'استمع مرة أخرى'),
           german(item.de),Text(item.ar),Text(item.reason),
-          TextButton(onPressed:()=>setState(()=>answer=null),child:const Text('أعد المحاولة')),
+          TextButton(onPressed:()=>setState((){answer=null;heard=false;}),child:const Text('أعد المحاولة')),
         ])),
         const SizedBox(height:10),caption('تدريب فهم اختياري؛ لا يغيّر نتيجة الدرس ولا يدّعي قياس الاستماع المعتمد.'),
-      ])))));
+      ]))));
 }
