@@ -207,6 +207,13 @@ class _LinaGuidedPageState extends State<LinaGuidedPage>{
             if(showModel)...[german(step.example),Text(step.translation)],
           ])),
         ],
+        if(!practice)...[
+          const SizedBox(height:8),
+          GlassPanel(padding:const EdgeInsets.all(10),child:Column(children:[
+            ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.headphones_rounded),title:const Text('استمع وافهم'),subtitle:caption('تدريب سمعي لهذا الموضوع'),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyListeningPage(l:widget.l,unit:widget.unit)))),
+            ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.menu_book_rounded),title:const Text('مفردات الدرس'),subtitle:caption('الأسماء مع الأداة والجمع'),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyDictionaryPage(l:widget.l,unit:widget.unit)))),
+          ])),
+        ],
         if(saveError.isNotEmpty)Text(saveError),
         const SizedBox(height:12),caption('تُحفظ المرحلة المكتملة على جهازك. اختبار الدرس بعدها هو الذي يحتسب نتيجتك.'),
       ])),
