@@ -67,7 +67,7 @@ class _PrismPlacementPageState extends State<PrismPlacementPage>{
           PrismAction(label:'التالي',onTap:selected==null?null:()=>setState((){answers.add(selected!);selected=null;}),icon:Icons.arrow_forward_rounded),
         ]else...[
           GlassPanel(child:Column(children:[
-            Text(result,style:TextStyle(fontSize:42,fontWeight:FontWeight.w800,color:auroraAccent(context))),
+            Text(result!,style:TextStyle(fontSize:42,fontWeight:FontWeight.w800,color:auroraAccent(context))),
             const SizedBox(height:8),
             const Text('اقتراح بداية مبني على أسئلة قواعد وفهم مكتوبة فقط. لا يقيس الاستماع أو المحادثة أو الكتابة الحرة، ولا يثبت مستوى CEFR. أقصى اقتراح هنا B2.'),
           ])),
