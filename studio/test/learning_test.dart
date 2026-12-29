@@ -502,8 +502,9 @@ void main(){
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     Future<void> tap(String value) async {
-      final item=find.text(value).first;
-      if(item.evaluate().isEmpty)await tester.scrollUntilVisible(item,160,scrollable:find.byType(Scrollable).first,maxScrolls:20);
+      final candidates=find.text(value);
+      if(candidates.evaluate().isEmpty)await tester.scrollUntilVisible(candidates,160,scrollable:find.byType(Scrollable).first,maxScrolls:20);
+      final item=candidates.first;
       await tester.ensureVisible(item);
       await tester.pumpAndSettle();
       await tester.tap(item);
