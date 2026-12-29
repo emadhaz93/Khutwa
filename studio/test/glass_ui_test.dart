@@ -23,11 +23,17 @@ void main(){
     expect(find.byType(GlassDock),findsOneWidget);
     expect(find.byType(NavigationDestination),findsNWidgets(4));
     expect(find.byType(GlassLessonHero),findsOneWidget);
+    expect(tester.widget<Scaffold>(find.byType(Scaffold).first).extendBody,isFalse);
+    expect(find.byType(DailyHumanPhrase),findsOneWidget);
     expect(tester.takeException(),isNull);
     await tester.tap(find.text('تدرّب'));
     await tester.pumpAndSettle();
     expect(find.text('مختبر النطق'),findsOneWidget);
     expect(find.text('المحادثات'),findsOneWidget);
+    expect(find.byType(SkillTile),findsNWidgets(6));
+    await tester.tap(find.text('ملفي'));await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('نشاطك التعليمي'),180);
+    expect(find.text('وحدات لينا المجتازة'),findsOneWidget);
     expect(tester.takeException(),isNull);
   });
 }
