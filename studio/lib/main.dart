@@ -38,6 +38,7 @@ part 'academy_stories.dart';
 part 'academy_foundation.dart';
 part 'academy_verbs.dart';
 part 'academy_privacy.dart';
+part 'academy_written.dart';
 part 'academy_dictation.dart';
 part 'lina_world.dart';
 part 'daily_life.dart';
@@ -303,6 +304,11 @@ class _ShellState extends State<Shell>{
     return [
       Row(children:[IconButton(tooltip:'رجوع إلى التدريب',onPressed:()=>setState(()=>showConversations=false),icon:const Icon(Icons.arrow_back)),Expanded(child:heading('المحادثات'))]),
       caption('اختر موقفًا مناسبًا لمستواك. يُحفظ كل ردّ.'),
+      const SizedBox(height:10),
+      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.edit_note_rounded),
+        title:const Text('محادثات بالكتابة'),subtitle:caption('5 مواقف · 15 ردًا دون خيارات'),
+        trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyWrittenHub(l:l)))),
+
       if(current.isNotEmpty)...[
         const SizedBox(height:20),heading('أكمل محادثتك'),const SizedBox(height:10),
         for(final s in current) sceneTile(s),
