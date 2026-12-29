@@ -11,7 +11,7 @@ class WelcomePage extends StatelessWidget {
         padding:const EdgeInsets.fromLTRB(24,24,24,16),
         child:ConstrainedBox(constraints:BoxConstraints(minHeight:(size.maxHeight-40).clamp(0.0,double.infinity).toDouble()),
           child:Column(mainAxisAlignment:MainAxisAlignment.spaceBetween,crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-            const Center(child:GlassMark()),
+            const Center(child:LinaAvatar(size:104)),
             const SizedBox(height:14),
             const Text('KHUTWA · LINA',textDirection:TextDirection.ltr,textAlign:TextAlign.center,
               style:TextStyle(fontSize:14,fontWeight:FontWeight.w800,letterSpacing:2,color:teal)),
@@ -67,29 +67,34 @@ class LessonRoad extends StatelessWidget{
     if(units.isEmpty)return const SizedBox.shrink();
     final next=learning.nextIn(units.first.level);
     final ordered=learning.forLevel(units.first.level);
-    return LayoutBuilder(builder:(context,c){
-      final w=c.maxWidth;final rowHeight=105.0 + (MediaQuery.textScalerOf(context).scale(15)-15).clamp(0, 48) * 4;
-      final centers=List.generate(units.length,(i)=>Offset(w*(i.isEven ? 0.27 : 0.73),rowHeight*(i+.5)));
-      return Stack(children:[
-        Positioned.fill(child:CustomPaint(painter:RoadPainter(centers,learning,units))),
-        Column(children:List.generate(units.length,(i){
-          final u=units[i],done=learning.completed.containsKey(u.id),current=u.id==next.id && (!done || learning.draft(u)!=null);
-          return SizedBox(height:rowHeight,child:Stack(children:[
-            Positioned(left:centers[i].dx-39,top:rowHeight*.5-39,child:Semantics(button:true,label:u.title,child:InkWell(onTap:()=>onOpen(u),customBorder:const CircleBorder(),child:Stack(clipBehavior:Clip.none,children:[
-              Container(width:78,height:78,padding:const EdgeInsets.all(4),decoration:BoxDecoration(shape:BoxShape.circle,color:done?const Color(0xffd1eddf):current?const Color(0xffffe9b5):const Color(0xffe4e9ef),border:Border.all(color:done||current?teal:const Color(0xffc6d0d9),width:current?3:1.5),boxShadow:[BoxShadow(color:ink.withValues(alpha:.13),blurRadius:9,offset:const Offset(0,4))]),child:ClipOval(child:ColorFiltered(colorFilter:ColorFilter.mode(done||current?Colors.transparent:const Color(0x1edce3eb),BlendMode.srcATop),child:Image.asset(u.image,fit:BoxFit.cover,alignment:u.id=='greetings'?Alignment.centerLeft:Alignment.center)))),
-              if(done||current)Positioned(right:-3,bottom:-2,child:CircleAvatar(radius:12,backgroundColor:teal,child:Icon(done?Icons.check_rounded:Icons.play_arrow_rounded,color:Colors.white,size:16))),
-            ])))),
-            Positioned(left:i.isEven?w*.49:0,right:i.isEven?0:w*.49,top:19,bottom:10,child:InkWell(onTap:()=>onOpen(u),borderRadius:BorderRadius.circular(12),child:Column(mainAxisAlignment:MainAxisAlignment.center,crossAxisAlignment:CrossAxisAlignment.center,children:[
-              Text('الدرس ${ordered.indexOf(u)+1}',style:TextStyle(fontSize:11.5,color:current?teal:muted,fontWeight:FontWeight.w700)),
-              Text(u.title,textAlign:TextAlign.center,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(color:ink,fontWeight:FontWeight.w800,fontSize:15,height:1.3)),
-              if(current)const Text('خطوتك التالية',style:TextStyle(color:teal,fontSize:11,fontWeight:FontWeight.bold)),
-            ]))),
-          ]));
-        }))
-      ]);
-    });
+    return Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+      for(final u in units)...[
+        if(ordered.indexOf(u)%4==0)
+          Padding(padding:const EdgeInsets.fromLTRB(0,12,0,8),child:Row(children:[
+            const Icon(Icons.flag_outlined,color:Color(0xffad8644),size:19),const SizedBox(width:7),
+            Expanded(child:heading('المرحلة ${ordered.indexOf(u)~/4+1}')),
+            caption('${ordered.skip((ordered.indexOf(u)~/4)*4).take(4).where((v)=>learning.completed.containsKey(v.id)).length} / ${ordered.skip((ordered.indexOf(u)~/4)*4).take(4).length}'),
+          ])),
+        Padding(padding:const EdgeInsets.only(bottom:8),child:Material(color:Colors.transparent,child:InkWell(
+          onTap:()=>onOpen(u),borderRadius:BorderRadius.circular(22),
+          child:GlassPanel(padding:const EdgeInsets.all(10),color:u.id==next.id?mint:Colors.white,
+            child:Row(children:[
+              SizedBox(width:52,height:52,child:ClipRRect(borderRadius:BorderRadius.circular(15),child:Image.asset(u.image,fit:BoxFit.cover,errorBuilder:(_,__,___)=>const ColoredBox(color:mint,child:Icon(Icons.book,color:teal))))),
+              const SizedBox(width:10),
+              Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+                caption('الدرس ${ordered.indexOf(u)+1}'),
+                Text(u.title,style:TextStyle(color:auroraInk(context),fontSize:16,fontWeight:FontWeight.w800)),
+                if(u.id==next.id)caption('خطوتك التالية')else if(learning.completed.containsKey(u.id))caption('مكتمل'),
+              ])),
+              Icon(learning.completed.containsKey(u.id)?Icons.check_circle_rounded:u.id==next.id?Icons.play_circle_fill:Icons.chevron_left,color:auroraAccent(context),size:25),
+            ])),
+        ))),
+      ],
+      caption('يمكنك فتح أي درس. نوصي باتباع الترتيب لتثبيت المهارات.'),
+    ]);
   }
 }
+
 class RoadPainter extends CustomPainter{
   RoadPainter(this.points,this.learning,this.units);
   final List<Offset> points;final Learning learning;final List<Unit> units;
@@ -118,5 +123,5 @@ Widget trophyTile(String name,IconData icon,bool earned)=>Expanded(child:Semanti
         child:Icon(earned?Icons.check:Icons.lock_rounded,color:Colors.white,size:12))),
     ]),
     const SizedBox(height:8),Text(name,textAlign:TextAlign.center,
-      style:const TextStyle(fontSize:12,color:ink,fontWeight:FontWeight.w700)),
+      style:const TextStyle(fontSize:12,fontWeight:FontWeight.w700)),
   ])));
