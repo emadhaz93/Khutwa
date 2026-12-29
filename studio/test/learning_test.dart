@@ -230,11 +230,12 @@ await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();
     addTearDown(tester.view.resetPhysicalSize); addTearDown(tester.view.resetDevicePixelRatio);
     final shot = GlobalKey();
     Future<void> tap(String text) async {
-      final item = find.text(text).first;
-      if (item.evaluate().isEmpty) {
-        await tester.scrollUntilVisible(item, 180,
+      final candidates = find.text(text);
+      if (candidates.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(candidates, 180,
           scrollable: find.byType(Scrollable).first, maxScrolls: 10);
       }
+      final item=candidates.first;
       await tester.ensureVisible(item);
       await tester.pumpAndSettle();
       await tester.tap(item);
@@ -255,6 +256,7 @@ await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();
     await tap('الرئيسية');
     await tap('المسار');
     await tap('في المقهى');
+    await tap('الشرح والأمثلة');
     await tap('تدرّب على المحادثة · طلب مشروب في المقهى');
     await tap('أظهر المعنى');
     expect(find.text('ماذا تود أن تشرب؟'), findsOneWidget);
