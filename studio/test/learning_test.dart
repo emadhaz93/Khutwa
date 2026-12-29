@@ -138,6 +138,9 @@ await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();
     await tester.tap(find.text('الرئيسية'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
 
     await tester.scrollUntilVisible(find.text('ابدأ التعلم'),160,scrollable:find.byType(Scrollable).first);await tester.tap(find.text('ابدأ التعلم'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    expect(find.byType(LinaGuidedPage),findsOneWidget);
+    await capture(tester,shot,'60-guided-first-example');
+    await tester.tap(find.text('الشرح والأمثلة'));await tester.pumpAndSettle();
     expect(find.text('Guten Morgen! Ich heiße Lina.'),findsOneWidget);await capture(tester,shot,'04-brief');
     await tester.tap(find.text('ابدأ التمارين'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.tap(find.text('مساء الخير'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
