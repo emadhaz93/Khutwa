@@ -37,6 +37,7 @@ part 'academy_check.dart';
 part 'academy_stories.dart';
 part 'academy_foundation.dart';
 part 'academy_verbs.dart';
+part 'academy_privacy.dart';
 part 'academy_dictation.dart';
 part 'lina_world.dart';
 part 'daily_life.dart';
@@ -428,7 +429,11 @@ class _ShellState extends State<Shell>{
         SwitchListTile(contentPadding:EdgeInsets.zero,title:const Text('تشجيع صوتي من لينا'),subtitle:caption('صوت عربي آلي اختياري بعد الإجابة'),value:coachVoice,onChanged:(v)=>preference(coachPreference,v)),
       ])),
       const SizedBox(height:12),caption('تكسب 10 نقاط لكل إجابة صحيحة في أفضل محاولة لوحدة مكتملة، و5 نقاط لكل ردّ صحيح في أفضل محاولة للمحادثة.'),const SizedBox(height:8),
-      caption('بياناتك محفوظة على هذا الجهاز. الإصدار التجريبي لا يتضمن حسابًا سحابيًا.')
+      caption('الإصدار التجريبي لا يتضمن حسابًا لدى خطوة لينا.'),
+      const SizedBox(height:8),
+      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.privacy_tip_outlined),
+        title:const Text('الخصوصية وبياناتك'),subtitle:caption('التخزين المحلي واستخدام الميكروفون'),
+        trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyPrivacyPage(l:l))))
     ];
   }
   Widget profileMetric(IconData icon,String number,String label,Color color)=>panel(Column(children:[Icon(icon,color:color,size:26),const SizedBox(height:4),FittedBox(fit:BoxFit.scaleDown,child:Text(number,textDirection:TextDirection.ltr,style:TextStyle(color:shellInk,fontSize:23,fontWeight:FontWeight.w800))),Text(label,textAlign:TextAlign.center,style:TextStyle(color:shellMuted,fontSize:10))]),padding:const EdgeInsets.symmetric(horizontal:5,vertical:12));
