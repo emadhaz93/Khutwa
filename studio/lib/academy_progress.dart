@@ -65,7 +65,7 @@ class _AcademyProgressPageState extends State<AcademyProgressPage>{
           'كلمات اخترت حفظها؛ لا يعني حفظها إتقانها.',AcademyDictionaryPage(l:l)),
         completion('القراءة والقصص',academyStories.where((s)=>academyStoryDone(l,s)).length,academyStories.length,
           'فصول أُكملت تدريبات الفهم والكتابة فيها.',AcademyStoriesPage(l:l)),
-        evidence('الاستماع والفهم',listen,'فهم جمل قصيرة، وليس اختبار استماع شامل.',()=>listenUnit==null?null:open(AcademyListeningPage(l:l,unit:listenUnit))),
+        evidence('الاستماع والفهم',listen,'فهم جمل قصيرة، وليس اختبار استماع شامل.',(){if(listenUnit!=null)open(AcademyListeningPage(l:l,unit:listenUnit));}),
         evidence('الإملاء',dictate,'مطابقة النص المسموع مع بدائل لوحة المفاتيح.',()=>open(AcademyDictationPage(l:l))),
         completion('المحادثات الكتابية',academyWrittenScenes.where((s)=>academyWrittenBest(l,s)!=null).length,academyWrittenScenes.length,
           'مواقف تم إنهاؤها، وليست اختبار محادثة شفوية.',AcademyWrittenHub(l:l)),
