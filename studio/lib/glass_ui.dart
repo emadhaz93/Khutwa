@@ -6,9 +6,9 @@ class GlassBackdrop extends StatelessWidget{
   const GlassBackdrop({super.key,required this.child});
   final Widget child;
   @override Widget build(BuildContext context)=>Stack(fit:StackFit.expand,children:[
-    const DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(
+    DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(
       begin:Alignment.topRight,end:Alignment.bottomLeft,
-      colors:[Color(0xffe2e9ff),Color(0xffeaf7f9),Color(0xfff4ecff)]))),
+      colors:auroraNight(context)?const [Color(0xff10172d),Color(0xff142b40),Color(0xff211c38)]:const [Color(0xffdbe8fa),Color(0xffeaf7f9),Color(0xffeee5fa)]))),
     const IgnorePointer(child:CustomPaint(painter:_GlassGlow())),
     child,
   ]);
@@ -35,9 +35,9 @@ class GlassPanel extends StatelessWidget{
   @override Widget build(BuildContext context)=>Container(
     padding:padding,
     decoration:BoxDecoration(
-      color:color==Colors.white?const Color(0xeaffffff):color,
+      color:auroraNight(context)&&color.computeLuminance()>.42?const Color(0xe6273851):color==Colors.white?const Color(0xe0ffffff):color,
       borderRadius:BorderRadius.circular(24),
-      border:Border.all(color:color==Colors.white?const Color(0xfaffffff):line),
+      border:Border.all(color:auroraNight(context)?const Color(0xff455776):const Color(0xfaffffff)),
       boxShadow:[BoxShadow(color:const Color(0xff24456e).withValues(alpha:.075),blurRadius:18,offset:const Offset(0,7))]),
     child:child,
   );
@@ -61,7 +61,7 @@ class GlassDock extends StatelessWidget{
         decoration:BoxDecoration(borderRadius:BorderRadius.circular(29),boxShadow:const [BoxShadow(color:Color(0x29233960),blurRadius:24,offset:Offset(0,6))]),
         child:ClipRRect(borderRadius:BorderRadius.circular(29),child:BackdropFilter(
           filter:ui.ImageFilter.blur(sigmaX:reduce?0:16,sigmaY:reduce?0:16),
-          child:DecoratedBox(decoration:BoxDecoration(color:reduce?Colors.white:const Color(0xe8ffffff),border:Border.all(color:Colors.white),borderRadius:BorderRadius.circular(29)),child:child),
+          child:DecoratedBox(decoration:BoxDecoration(color:auroraNight(context)?const Color(0xf225354f):reduce?Colors.white:const Color(0xe8ffffff),border:Border.all(color:auroraNight(context)?const Color(0xff55718d):Colors.white),borderRadius:BorderRadius.circular(29)),child:child),
         )),
       ))));
   }
@@ -72,15 +72,15 @@ class GlassLessonHero extends StatelessWidget{
   final VoidCallback onTap;
   @override Widget build(BuildContext context)=>Container(
     clipBehavior:Clip.antiAlias,
-    decoration:BoxDecoration(borderRadius:BorderRadius.circular(31),border:Border.all(color:Colors.white),
-      gradient:const LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:[Color(0xffe8f0ff),Color(0xfff9fbff),Color(0xffe0f3f4)]),
+    decoration:BoxDecoration(borderRadius:BorderRadius.circular(31),border:Border.all(color:auroraNight(context)?const Color(0xff4b6788):Colors.white),
+      gradient:LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:auroraNight(context)?const [Color(0xff263b5d),Color(0xff202c49),Color(0xff204a52)]:const [Color(0xffe1ecff),Color(0xfff9fbff),Color(0xffdbf1f1)]),
       boxShadow:const [BoxShadow(color:Color(0x263c5f98),blurRadius:27,offset:Offset(0,10))]),
     child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-      Padding(padding:const EdgeInsets.fromLTRB(14,14,14,0),child:ClipRRect(borderRadius:BorderRadius.circular(23),child:AspectRatio(aspectRatio:2.5,
+      Padding(padding:const EdgeInsets.fromLTRB(14,14,14,0),child:ClipRRect(borderRadius:BorderRadius.circular(23),child:AspectRatio(aspectRatio:2.8,
         child:Image.asset(image,fit:BoxFit.cover,alignment:const Alignment(0,-.42),errorBuilder:(_,__,___)=>const ColoredBox(color:mint,child:Center(child:Icon(Icons.auto_stories,color:teal,size:45))))))),
       Padding(padding:const EdgeInsets.fromLTRB(18,17,18,19),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-        Text(eyebrow,style:const TextStyle(color:teal,fontSize:13,fontWeight:FontWeight.w700)),
-        const SizedBox(height:6),Text(title,style:const TextStyle(color:ink,fontWeight:FontWeight.w800,fontSize:25,height:1.45)),
+        Text(eyebrow,style:TextStyle(color:auroraAccent(context),fontSize:13,fontWeight:FontWeight.w700)),
+        const SizedBox(height:6),Text(title,style:TextStyle(color:auroraInk(context),fontWeight:FontWeight.w800,fontSize:23,height:1.45)),
         const SizedBox(height:4),caption(detail),const SizedBox(height:16),
         fullButton(action,onTap,icon:Icons.arrow_forward_rounded),
       ])),
