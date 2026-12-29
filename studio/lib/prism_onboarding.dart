@@ -119,6 +119,25 @@ class _PrismOnboardingState extends State<PrismOnboarding>{
         if(error.isNotEmpty)Text(error),
       ])),
     ]))))),
-    bottomNavigationBar:SafeArea(top:false,child:Padding(padding:const EdgeInsets.fromLTRB(16,7,16,12),child:fullButton(step==2?'ابدأ رحلتي':'التالي',busy?null:next,icon:step==2?Icons.rocket_launch_outlined:Icons.arrow_forward_rounded))),
+    bottomNavigationBar:SafeArea(top:false,child:Padding(padding:const EdgeInsets.fromLTRB(16,7,16,12),child:PrismAction(label:step==2?'ابدأ رحلتي':'التالي',onTap:busy?null:next,icon:step==2?Icons.rocket_launch_outlined:Icons.arrow_forward_rounded))),
   ));
+}
+
+class PrismAction extends StatelessWidget{
+  const PrismAction({super.key,required this.label,required this.onTap,required this.icon});
+  final String label;
+  final VoidCallback? onTap;
+  final IconData icon;
+  @override Widget build(BuildContext context)=>Container(
+    decoration:BoxDecoration(borderRadius:BorderRadius.circular(26),
+      gradient:LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:onTap==null?const [Color(0xff777584),Color(0xff555362)]:const [Color(0xff7354ad),Color(0xff235b83),Color(0xff227b90)]),
+      border:Border.all(color:const Color(0xffd4c6f6),width:1.4),
+      boxShadow:const [BoxShadow(color:Color(0x446d65cc),blurRadius:16,offset:Offset(0,5))]),
+    child:FilledButton.icon(
+      onPressed:onTap,icon:Icon(icon,size:20),label:Text(label),
+      style:FilledButton.styleFrom(backgroundColor:Colors.transparent,disabledBackgroundColor:Colors.transparent,
+        foregroundColor:Colors.white,disabledForegroundColor:const Color(0xffe3dfee),
+        minimumSize:const Size.fromHeight(52),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(25))),
+    ),
+  );
 }
