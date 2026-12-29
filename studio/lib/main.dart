@@ -187,6 +187,12 @@ class _ShellState extends State<Shell>{
         action:draft!=null?'تابع من حيث توقفت':l.completed.containsKey(u.id)?'أعد التدريب':'ابدأ التعلم',
         onTap:()=>draft!=null?resume(u):open(u),
       ),
+      if(l.level=='A1'&&draft==null&&done==0&&nextFoundationTopic(l)!=null)...[
+        const SizedBox(height:8),
+        GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.school_outlined),
+          title:const Text('جديد على الألمانية؟'),subtitle:caption('ابدأ بالأحرف والأصوات ثم تعلّم تكوين الجمل.'),
+          trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyFoundationPage(l:l)))),
+      ],
       DailyHumanPhrase(bank:dailyVoice),
       if (due > 0) ...[
         const SizedBox(height: 16),

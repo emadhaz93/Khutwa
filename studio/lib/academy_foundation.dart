@@ -165,17 +165,35 @@ const foundationTopics=[
 
 String foundationKey(FoundationTopic topic)=>'studio.academy.start.v1.'+topic.id;
 bool foundationDone(Learning l,FoundationTopic topic)=>l.prefs.getBool(foundationKey(topic))==true;
+FoundationTopic? nextFoundationTopic(Learning l)=>foundationTopics.where((topic)=>!foundationDone(l,topic)).firstOrNull;
 class AcademyFoundationPage extends StatefulWidget {
   const AcademyFoundationPage({super.key,required this.l});
   final Learning l;
   @override State<AcademyFoundationPage> createState()=>_AcademyFoundationPageState();
 }
 class _AcademyFoundationPageState extends State<AcademyFoundationPage>{
+  Future<void> openTopic(FoundationTopic topic)async{
+    await Navigator.push(context,MaterialPageRoute(builder:(_)=>FoundationTopicPage(l:widget.l,topic:topic)));
+    if(mounted)setState((){});
+  }
   @override Widget build(BuildContext context)=>Theme(data:auroraTheme(Theme.of(context),widget.l.prefs.getBool(nightPreference)??true),child:Builder(builder:(context)=>Scaffold(
     appBar:AppBar(title:const Text('ابدأ من الصفر')),
     body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
       LinaCoach(title:'أساسيات الألمانية',message:'تعلّم الأصوات وبنية الجملة خطوة بخطوة، ثم طبّقها في مسارك.',mood:'welcome'),
       const SizedBox(height:12),
+      if(nextFoundationTopic(widget.l) case final next?)...[
+        GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          caption('خطوتك التالية'),const SizedBox(height:4),heading(next.title),
+          const SizedBox(height:6),caption('شرح قصير ثم 3 تمارين. يمكنك اختيار أي موضوع آخر من القائمة.'),
+          const SizedBox(height:8),PrismAction(label:'ابدأ الموضوع التالي',onTap:()=>openTopic(next),icon:Icons.arrow_forward_rounded),
+        ])),
+        const SizedBox(height:12),
+      ]else...[
+        GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          heading('أكملت موضوعات التأسيس!'),const SizedBox(height:6),caption('تابع المسار التعليمي وطبّق ما تعلّمته. ويمكنك إعادة أي موضوع.'),
+        ])),
+        const SizedBox(height:12),
+      ],
       GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.edit_note_rounded),
         title:const Text('مختبر تصريف الأفعال'),subtitle:caption('12 فعلًا · المضارع · كتابة من الذاكرة'),
         trailing:const Icon(Icons.chevron_left),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyVerbPage(l:widget.l))))),
@@ -185,10 +203,7 @@ class _AcademyFoundationPageState extends State<AcademyFoundationPage>{
       for(final topic in foundationTopics)Padding(padding:const EdgeInsets.only(bottom:8),child:GlassPanel(child:ListTile(
         contentPadding:EdgeInsets.zero,leading:Icon(foundationDone(widget.l,topic)?Icons.check_circle_outline:Icons.school_outlined),
         title:Text(topic.title),subtitle:caption('أمثلة · 3 تدريبات'),trailing:const Icon(Icons.chevron_left),
-        onTap:()async{
-          await Navigator.push(context,MaterialPageRoute(builder:(_)=>FoundationTopicPage(l:widget.l,topic:topic)));
-          if(mounted)setState((){});
-        }))),
+        onTap:()=>openTopic(topic))),
     ])))));
 }
 class FoundationTopicPage extends StatefulWidget {
