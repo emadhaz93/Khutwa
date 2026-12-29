@@ -38,6 +38,11 @@ class _PrismOnboardingState extends State<PrismOnboarding>{
     }
     if(mounted)widget.onDone();
   }
+  Future<void> placement()async{
+    final result=await Navigator.push<String>(context,MaterialPageRoute(builder:(pageContext)=>Theme(
+      data:auroraTheme(Theme.of(pageContext),auroraNight(context)),child:const PrismPlacementPage())));
+    if(mounted&&result!=null&&Learning.levels.contains(result))setState(()=>level=result);
+  }
   Widget pick(String title,bool selected,VoidCallback? tap,{IconData? icon}){
     final night=auroraNight(context);
     return Semantics(selected:selected,child:ChoiceChip(
@@ -68,12 +73,13 @@ class _PrismOnboardingState extends State<PrismOnboarding>{
     section('مستواك الحالي',Icons.bar_chart_rounded,[
       choices([for(final band in Learning.levels)pick(band,level==band,()=>setState(()=>level=band))]),
       caption(bandHints[Learning.levels.indexOf(level)]),
-      caption('اختيار ذاتي، وليس نتيجة اختبار تحديد مستوى. إذا كنت مبتدئًا اختر A1.'),
+      caption('إذا كنت مبتدئًا اختر A1. وإذا لم تعرف مستواك، جرّب اختبار البداية الاختياري.'),
+      OutlinedButton.icon(onPressed:busy?null:placement,icon:const Icon(Icons.quiz_outlined),label:const Text('ساعدني في اختيار المستوى')),
     ]),
     GlassPanel(padding:const EdgeInsets.all(10),child:TextField(controller:name,maxLength:30,enabled:!busy,decoration:const InputDecoration(labelText:'الاسم (اختياري)',hintText:'كيف نناديك؟',counterText:'',border:OutlineInputBorder()))),
   ];
   List<Widget> goals()=>[
-    section('ما هدفك من التعلّم؟',Icons.flag_outlined,[
+    section('سبب التعلّم',Icons.flag_outlined,[
       choices([for(final entry in prismPurposes.entries)pick(entry.value,purpose==entry.key,()=>setState(()=>purpose=entry.key),icon:const {'life':Icons.local_cafe_outlined,'work':Icons.work_outline,'study':Icons.school_outlined,'travel':Icons.flight_takeoff,'exam':Icons.workspace_premium_outlined}[entry.key])]),
     ]),
     section('كم دقيقة يوميًا؟',Icons.schedule,[
@@ -91,7 +97,7 @@ class _PrismOnboardingState extends State<PrismOnboarding>{
       Text('الهدف: ${prismPurposes[purpose]}'),
       Text('الوقت المستهدف: $minutes دقيقة يوميًا · ${goalLabels[goal-1]}'),
       Text('التركيز: ${skills.isEmpty?'جميع المهارات':skills.map((s)=>prismSkills[s]).join('، ')}'),
-      caption('المستوى المختار ذاتيًا. يمكنك تعديله لاحقًا دون فقد تقدمك.'),
+      caption('مستوى بداية تختاره بنفسك أو بمساعدة الاختبار الكتابي. يمكنك تعديله دون فقد تقدمك.'),
     ]),
     section('لمحة عن رحلتك الأولى',Icons.route_outlined,[
       for(final u in widget.l.forLevel(level).take(3))Padding(padding:const EdgeInsets.only(bottom:7),child:Row(children:[
