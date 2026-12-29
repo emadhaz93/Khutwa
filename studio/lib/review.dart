@@ -79,7 +79,7 @@ class ReviewHome extends StatelessWidget {
           const Icon(Icons.event_available_outlined,color:teal),
           const SizedBox(width:12),
           Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-            Text('المراجعة التالية ${reviewDate(next)}',style:const TextStyle(fontSize:16,color:ink,fontWeight:FontWeight.w700)),
+            Text('المراجعة التالية ${reviewDate(next)}',style:TextStyle(fontSize:16,color:auroraInk(context),fontWeight:FontWeight.w700)),
             caption('عدد الأسئلة والبطاقات المتوقعة ${future.where((d)=>d==next).length}'),
           ])),
         ]),color:mint),
@@ -107,17 +107,17 @@ class ReviewHome extends StatelessWidget {
   ]);
 
   Widget tile(IconData icon,String name,String text,String count,VoidCallback tap)=>
-    Material(color:Colors.white,shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(18),
+    Builder(builder:(context)=>Material(color:auroraNight(context)?const Color(0xff293d56):Colors.white,shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(18),
       side:const BorderSide(color:line)),child:InkWell(onTap:tap,borderRadius:BorderRadius.circular(18),
         child:Padding(padding:const EdgeInsets.symmetric(horizontal:12,vertical:15),child:Row(children:[
           CircleAvatar(radius:21,backgroundColor:mint,child:Icon(icon,color:teal,size:23)),
           const SizedBox(width:10),
           Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-            Text(name,style:const TextStyle(fontSize:16,fontWeight:FontWeight.w800,color:ink)),
+            Text(name,style:TextStyle(fontSize:16,fontWeight:FontWeight.w800,color:auroraInk(context))),
             const SizedBox(height:3),caption(text),
           ])),
           const SizedBox(width:6),if(count.isNotEmpty)badge(count),const Icon(Icons.chevron_left,color:teal,size:19),
-        ]))));
+        ])))));
 }
 
 class ErrorNotebook extends StatefulWidget {
