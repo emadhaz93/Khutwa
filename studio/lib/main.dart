@@ -29,6 +29,7 @@ part 'aurora_identity.dart';
 part 'prism_art.dart';
 part 'prism_onboarding.dart';
 part 'prism_placement.dart';
+part 'lina_guided.dart';
 part 'lina_world.dart';
 part 'daily_life.dart';
 part 'lesson.dart';
@@ -111,7 +112,7 @@ class _ShellState extends State<Shell>{
     if(mounted&&result==true)setState((){browseLevel=l.level;});
   }
   Future<void> open(Unit unit)async{
-    await Navigator.push(context,MaterialPageRoute(builder:(_)=>BriefPage(l:l,unit:unit)));
+    await Navigator.push(context,MaterialPageRoute(builder:(_)=>linaGuidedLessons.containsKey(unit.id)&&!l.completed.containsKey(unit.id)?LinaGuidedPage(l:l,unit:unit):BriefPage(l:l,unit:unit)));
     if(mounted)setState((){});
   }
   void resume(Unit unit) => openExtra(ExercisePage(
