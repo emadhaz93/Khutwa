@@ -199,7 +199,23 @@ class _ShellState extends State<Shell>{
       ])),
       const SizedBox(height:12),
       WeeklyMission(l:l,onTap:()=>draft!=null?resume(u):open(u)),
+      const SizedBox(height:10),PrismPersonalPlan(l:l,open:openFocus,edit:editPersonalPlan),
     ];
+  }
+
+  Future<void> editPersonalPlan()async{
+    await Navigator.push(context,MaterialPageRoute(builder:(pageContext)=>Theme(
+      data:auroraTheme(Theme.of(pageContext),night),
+      child:PrismOnboarding(l:l,onDone:()=>Navigator.pop(pageContext),onBack:()=>Navigator.pop(pageContext)),
+    )));
+    if(mounted)setState((){browseLevel=l.level;});
+  }
+  void openFocus(PrismFocusPlan plan){
+    if(plan.scene!=null){openExtra(DialoguePage(l:l,scene:plan.scene!));return;}
+    if(plan.unit!=null){open(plan.unit!);return;}
+    if(plan.refs.isNotEmpty){openExtra(ExercisePage(l:l,items:plan.refs));return;}
+    if(plan.skill=='listen'){openExtra(const ListeningLibrary());}
+    else if(plan.skill=='pronounce'){openExtra(LinaMethodHub(l:l,soundsOnly:true));}
   }
 
   void runCoach(CoachPlan plan){
@@ -374,6 +390,7 @@ class _ShellState extends State<Shell>{
       const SizedBox(height:10),panel(Row(children:[trophyTile('3 دروس أسبوعيًا',Icons.flag_rounded,weeklyLessons(l)>=3),trophyTile('وحدة لينا',Icons.auto_awesome_rounded,linaAllModules.any((m)=>l.prefs.getBool(linaPassedKey(m))==true)),trophyTile('10 إجابات صحيحة',Icons.check_circle_outline,l.correct>=10)])),
       const SizedBox(height:12),panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('آخر سبعة أيام'),const SizedBox(height:8),PrismWeekChart(l:l)])),
       const SizedBox(height:14),LearningActivity(l:l),
+      const SizedBox(height:10),PrismPersonalPlan(l:l,open:openFocus,edit:editPersonalPlan),
       const SizedBox(height:12),WeeklyMission(l:l,onTap:()=>selectTab(0)),
       const SizedBox(height:10),GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.verified_rounded,color:teal),title:const Text('جواز مدينة لينا'),subtitle:caption('${worldCompleted(l)} من ${scenarios.length} أختام'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(WorldPage(l:l)))),
       const SizedBox(height:12),GlassPanel(child:Column(children:[
