@@ -81,7 +81,7 @@ class Shell extends StatefulWidget{
 class _ShellState extends State<Shell>{
   int tab=0;bool welcomed=false;
   late final Future<HumanVoiceBank> dailyVoice=HumanVoiceBank.load();
-  bool get night=>l.prefs.getBool(nightPreference)??false;
+  bool get night=>l.prefs.getBool(nightPreference)??true;
   bool get coachVoice=>l.prefs.getBool(coachPreference)??false;
   Color get shellInk=>night?const Color(0xffedf3ff):ink;
   Color get shellMuted=>night?const Color(0xffb5c4db):muted;
@@ -137,33 +137,26 @@ class _ShellState extends State<Shell>{
     final u = l.next;
     final band = l.forLevel(l.level);
     final done = band.where((v) => l.completed.containsKey(v.id)).length;
-    final goalMet = l.today >= l.goal;
     final draft = l.draft(u);
     final linaDue=linaDueModules(l).length;
     final due = l.due().length + l.wordsDue().length+linaDue;
     final coach=makeCoachPlan(l);
     return [
       Row(children:[
-        const LinaAvatar(size:68),
+        const LinaAvatar(size:54),
         const SizedBox(width:12),
         Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
           caption('KHUTWA · LINA'),
           Text(l.name.isEmpty?'أهلًا بك':'أهلًا ${l.name}',maxLines:1,overflow:TextOverflow.ellipsis,
             style:TextStyle(fontSize:23,fontWeight:FontWeight.w800,color:shellInk)),
-          caption(draft!=null?'نكمّل من آخر تمرين معًا.':'أنا لينا، جاهزة لخطوتك اليوم.'),
+          caption(draft!=null?'نكمل من آخر تمرين.':'خطوة صغيرة كل يوم.'),
         ])),
         IconButton(tooltip:'الوضع الليلي للواجهة',onPressed:()=>preference(nightPreference,!night),icon:Icon(night?Icons.light_mode_outlined:Icons.dark_mode_outlined,color:shellInk),constraints:const BoxConstraints(minWidth:44,minHeight:48),padding:EdgeInsets.zero),
         badge(l.level),
       ]),
       const SizedBox(height:12),
-      GlassPanel(padding:const EdgeInsets.symmetric(horizontal:14,vertical:12),child:Row(children:[
-        Icon(goalMet?Icons.check_circle_outline:Icons.track_changes_rounded,color:teal,size:22),
-        const SizedBox(width:8),
-        Expanded(child:Text(goalMet?'أكملت هدف اليوم':l.today==0?'هدف اليوم · ${goalLabels[l.goal-1]}':'هدف اليوم  ${l.today} من ${l.goal}',style:const TextStyle(fontSize:13,fontWeight:FontWeight.w700))),
-        const Icon(Icons.local_fire_department_outlined,color:Color(0xff946025),size:21),
-        const SizedBox(width:4),Text(l.streak==0?'ابدأ اليوم':'${l.streak} يومًا',style:TextStyle(fontSize:12,color:shellMuted)),
-      ])),
-      const SizedBox(height:18),
+      WeekPulse(l:l),
+      const SizedBox(height:12),
       GlassLessonHero(
         image:u.image,
         eyebrow:draft!=null?'تابع الدرس':done==band.length?'مراجعة المستوى':'خطوتك اليوم',
@@ -172,6 +165,7 @@ class _ShellState extends State<Shell>{
         action:draft!=null?'تابع من حيث توقفت':l.completed.containsKey(u.id)?'أعد التدريب':'ابدأ التعلم',
         onTap:()=>draft!=null?resume(u):open(u),
       ),
+      DailyHumanPhrase(bank:dailyVoice),
       if (due > 0) ...[
         const SizedBox(height: 16),
         ListTile(tileColor: night?const Color(0xff293d56):mint, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -181,17 +175,19 @@ class _ShellState extends State<Shell>{
       ],
       const SizedBox(height: 14),
       InkWell(onTap: () => setState(() {showPath=true;browseLevel=l.level;search.clear();searching=false;}), borderRadius: BorderRadius.circular(20),
-        child: panel(Column(children: [
-          Row(children: [Expanded(child: heading('المسار')), caption('$done من ${band.length}'),const SizedBox(width:6),const Icon(Icons.chevron_left,color:teal)]),
-          const SizedBox(height: 10), progress(done / band.length),
+        child: GlassPanel(padding:const EdgeInsets.all(12),child:Row(children:[
+          const LinaGlyph(icon:Icons.local_library_outlined,accent:Color(0xffbcb8ec)),const SizedBox(width:10),
+          Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+            Row(children:[Expanded(child:heading('المسار')),caption('$done من ${band.length}')]),
+            const SizedBox(height:6),progress(done / band.length),
+          ])),const SizedBox(width:8),Icon(Icons.chevron_left,color:night?const Color(0xffa0e6df):teal),
         ]))),
       const SizedBox(height:12),
-      GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+      if(coach.kind!='lesson')GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
         Row(children:[const LinaAvatar(size:54),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[caption('مدرب لينا الشخصي'),heading(coach.title)]))]),
         const SizedBox(height:8),caption(coach.reason),const SizedBox(height:6),
         OutlinedButton.icon(onPressed:()=>runCoach(coach),icon:const Icon(Icons.auto_awesome),label:const Text('ابدأ تدريبك الموصى به')),
       ])),
-      DailyHumanPhrase(bank:dailyVoice),
       const SizedBox(height:12),
       WeeklyMission(l:l,onTap:()=>draft!=null?resume(u):open(u)),
     ];
