@@ -18,6 +18,7 @@ class MainActivity : FlutterActivity() {
             when (call.method) {
                 "status" -> result.success(FocusReminder.enabled(this) && FocusReminder.allowed(this))
                 "disable" -> { FocusReminder.disable(this); result.success(false) }
+                "preview" -> result.success(FocusReminder.preview(this))
                 "enable" -> {
                     if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                         if (permissionResult != null) { result.error("BUSY", "Permission request already open", null) }
@@ -45,6 +46,7 @@ object FocusReminder {
     private const val PREF = "lina_focus_local"
     private const val CHANNEL = "lina_focus_questions"
     private const val ID = 823
+    private const val PREVIEW_ID = 824
     private val questions = listOf(
         FocusQuestion("ما معنى Guten Abend؟", "مساء الخير", "صباح الخير", 0, "Guten Abend = مساء الخير."),
         FocusQuestion("أكمل: Ich ___ Zeit.", "hast", "habe", 1, "مع ich نقول habe."),
@@ -71,7 +73,7 @@ object FocusReminder {
         alarm(c).setInexactRepeating(AlarmManager.RTC_WAKEUP, next.timeInMillis, AlarmManager.INTERVAL_DAY, tick(c))
     }
     fun enable(c: Context) { prefs(c).edit().putBoolean("enabled",true).apply(); schedule(c) }
-    fun disable(c: Context) { prefs(c).edit().putBoolean("enabled",false).remove("question_day").apply(); alarm(c).cancel(tick(c)); manager(c).cancel(ID) }
+    fun disable(c: Context) { prefs(c).edit().putBoolean("enabled",false).remove("question_day").apply(); alarm(c).cancel(tick(c)); manager(c).cancel(ID); manager(c).cancel(PREVIEW_ID); prefs(c).edit().remove("preview_pending").apply() }
     private fun day(): Int { val d=Calendar.getInstance();return d.get(Calendar.YEAR)*1000+d.get(Calendar.DAY_OF_YEAR) }
     private fun builder(c: Context): Notification.Builder {
         if (Build.VERSION.SDK_INT >= 26) {
@@ -100,6 +102,40 @@ object FocusReminder {
                 .addAction(Notification.Action.Builder(android.R.drawable.ic_menu_edit,q.b,answer(c,d,i,1)).build()).build())
         } catch (_: SecurityException) {}
     }
+    // A manually requested preview is separate from the scheduled daily question.
+    // It does not consume today's question or change its answer.
+    private fun previewAnswer(c: Context, nonce: Long, selected: Int): PendingIntent =
+        PendingIntent.getBroadcast(c, 120+selected, Intent(c,FocusReceiver::class.java)
+            .setAction("khutwa.focus.previewAnswer").putExtra("nonce",nonce).putExtra("choice",selected),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+    fun preview(c: Context): Boolean {
+        if (!enabled(c)||!allowed(c)) return false
+        val q=questions[1]
+        val nonce=System.nanoTime()
+        prefs(c).edit().putLong("preview_pending",nonce).apply()
+        return try {
+            manager(c).notify(PREVIEW_ID,builder(c).setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setContentTitle("Khutwa Lina · سؤال تجريبي").setContentText(q.prompt)
+                .setStyle(Notification.BigTextStyle().bigText(q.prompt)).setContentIntent(open(c))
+                .setAutoCancel(true).setOnlyAlertOnce(true)
+                .addAction(Notification.Action.Builder(android.R.drawable.ic_menu_edit,q.a,previewAnswer(c,nonce,0)).build())
+                .addAction(Notification.Action.Builder(android.R.drawable.ic_menu_edit,q.b,previewAnswer(c,nonce,1)).build()).build())
+            true
+        } catch (_: SecurityException) { prefs(c).edit().remove("preview_pending").apply(); false }
+    }
+    fun respondPreview(c: Context,intent: Intent) {
+        if (!enabled(c)||!allowed(c)) return
+        val nonce=intent.getLongExtra("nonce",Long.MIN_VALUE)
+        val choice=intent.getIntExtra("choice",-1)
+        if (nonce==Long.MIN_VALUE||nonce!=prefs(c).getLong("preview_pending",Long.MIN_VALUE)||choice !in 0..1) return
+        prefs(c).edit().remove("preview_pending").apply()
+        val q=questions[1]
+        try { manager(c).notify(PREVIEW_ID,builder(c).setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setContentTitle(if(choice==q.correct) "أحسنت!" else "تعلّم من الإجابة")
+            .setContentText(q.explanation).setStyle(Notification.BigTextStyle().bigText(q.explanation))
+            .setContentIntent(open(c)).setAutoCancel(true).setOnlyAlertOnce(true).build()) }
+        catch (_: SecurityException) {}
+    }
     fun respond(c: Context, intent: Intent) {
         if(!enabled(c)||!allowed(c))return
         val d=intent.getIntExtra("day",-1);val i=intent.getIntExtra("index",-1);val a=intent.getIntExtra("choice",-1)
@@ -118,6 +154,7 @@ class FocusReceiver : BroadcastReceiver() {
         when(intent.action) {
             "khutwa.focus.tick" -> FocusReminder.show(context)
             "khutwa.focus.answer" -> FocusReminder.respond(context,intent)
+            "khutwa.focus.previewAnswer" -> FocusReminder.respondPreview(context,intent)
             Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED -> FocusReminder.schedule(context)
         }
     }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:studio/learning.dart';
@@ -19,6 +20,24 @@ void main(){
     await saveMemoryBest(l,'A1',6,6,20);await saveMemoryBest(l,'A1',6,6,30);
     expect(memoryBest(await Learning.load(),'A1'),20);
     await saveMemoryBest(l,'A1',6,6,15);expect(memoryBest(l,'A1'),15);
+  });
+  testWidgets('focus preview is opt-in and sends a real platform request',(tester)async{
+    const channel=MethodChannel('khutwa/focus');
+    final calls=<String>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,(call)async{
+      calls.add(call.method);return call.method=='enable'||call.method=='preview';
+    });
+    addTearDown(()=>TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,null));
+    await tester.pumpWidget(const MaterialApp(home:AcademyFocusSettings()));await tester.pumpAndSettle();
+    expect(calls,['status']);
+    expect(tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,isFalse);
+    await tester.tap(find.byType(SwitchListTile));await tester.pumpAndSettle();
+    expect(calls,['status','enable']);
+    await tester.ensureVisible(find.text('جرّب إشعارًا الآن'));await tester.tap(find.text('جرّب إشعارًا الآن'));await tester.pumpAndSettle();
+    expect(calls,['status','enable','preview']);
+    expect(find.textContaining('أرسلنا سؤالًا تجريبيًا'),findsOneWidget);
+    await tester.ensureVisible(find.byType(SwitchListTile));await tester.tap(find.byType(SwitchListTile));await tester.pumpAndSettle();
+    expect(calls.last,'disable');
   });
   testWidgets('English greeting uses real logo and dismisses to existing app',(tester)async{
     await tester.pumpWidget(const MaterialApp(home:LinaLaunchGreeting(child:Text('Existing shell'))));

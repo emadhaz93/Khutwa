@@ -32,14 +32,14 @@ def clean(text):
                    if unicodedata.category(c) not in {'Mn', 'Cf'}).strip()
 
 
-def nodes():
+def nodes(package=PACKAGE):
     shell('uiautomator', 'dump', '/sdcard/view.xml')
     raw = adb('exec-out', 'cat', '/sdcard/view.xml')
     root = ET.fromstring(raw)
     result = []
     for element in root.iter('node'):
         attrs = element.attrib
-        if attrs.get('package') != PACKAGE:
+        if attrs.get('package') != package:
             continue
         label = clean(attrs.get('content-desc') or attrs.get('text') or '')
         bounds = [int(x) for x in re.findall(r'\d+', attrs['bounds'])]
@@ -48,12 +48,12 @@ def nodes():
     return result
 
 
-def locate(needle, *, scroll=False, attempts=4):
+def locate(needle, *, scroll=False, attempts=4, package=PACKAGE):
     target = clean(needle)
     items = []
     for attempt in range(attempts):
         try:
-            items = nodes()
+            items = nodes(package)
         except (subprocess.CalledProcessError, ET.ParseError):
             time.sleep(1)
             continue
@@ -67,8 +67,8 @@ def locate(needle, *, scroll=False, attempts=4):
     raise AssertionError(f'Cannot locate {needle!r}. Visible controls: {items!r}')
 
 
-def tap(needle, *, scroll=False):
-    shell('input', 'tap', *locate(needle, scroll=scroll))
+def tap(needle, *, scroll=False, package=PACKAGE):
+    shell('input', 'tap', *locate(needle, scroll=scroll, package=package))
     time.sleep(.65)
 
 
@@ -121,6 +121,42 @@ def launch():
     time.sleep(2)
 
 
+def verify_game_city_and_focus():
+    # On the CI emulator only, grant the ordinary runtime permission rather
+    # than relying on locale-specific Android permission-dialog labels.
+    shell('pm', 'grant', PACKAGE, 'android.permission.POST_NOTIFICATIONS')
+    tap('Lina Game City', scroll=True)
+    locate('حديقة الذاكرة')
+    capture('70-game-city')
+    tap('منارة التركيز', scroll=True)
+    locate('تفعيل السؤال اليومي')
+    tap('تفعيل السؤال اليومي')
+    tap('جرّب إشعارًا الآن', scroll=True)
+    locate('أرسلنا سؤالًا تجريبيًا', scroll=True)
+    shell('cmd', 'statusbar', 'expand-notifications')
+    time.sleep(1)
+    systemui='com.android.systemui'
+    locate('سؤال تجريبي', package=systemui)
+    # Android may show the actions only after expanding the notification.
+    try:
+        answer=locate('habe',package=systemui,attempts=2)
+    except AssertionError:
+        x,y=locate('سؤال تجريبي',package=systemui)
+        shell('input','swipe',x,y,x,y+220,350)
+        answer=locate('habe',package=systemui)
+    capture('71-focus-question')
+    shell('input','tap',*answer)
+    locate('مع ich نقول habe',package=systemui,attempts=6)
+    capture('72-focus-correction')
+    shell('cmd','statusbar','collapse')
+    time.sleep(.7)
+    tap('تفعيل السؤال اليومي')
+    shell('input','keyevent','BACK')
+    shell('input','keyevent','BACK')
+    tap('الرئيسية')
+    print('Game city and real Android notification action verified.',flush=True)
+
+
 def run():
     assert shell('getprop', 'ro.kernel.qemu') == '1'
     assert shell('settings', 'get', 'global', 'airplane_mode_on') == '1'
@@ -136,6 +172,8 @@ def run():
     tap('ابدأ رحلتي', scroll=True)
     locate('ابدأ التعلم', scroll=True)
     capture('03-home')
+    if PACKAGE == 'app.khutwa.lina.academy.studio':
+        verify_game_city_and_focus()
     tap('المسار', scroll=True)
     locate('في المقهى', scroll=True)
     capture('04-path')

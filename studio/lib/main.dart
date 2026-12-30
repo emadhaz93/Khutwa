@@ -214,6 +214,10 @@ class _ShellState extends State<Shell>{
         const SizedBox(height:8),
         GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.edit_note_rounded),title:const Text('مختبر اللغة المتقدمة'),subtitle:caption('نصوص وتحليل وكتابة · ${l.level}'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyAdvancedHub(l:l,level:l.level)))),
       ],
+      const SizedBox(height:8),
+      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.extension_outlined),
+        title:const Text('Lina Game City'),subtitle:caption('العب وتعلّم · ذاكرة ومفردات ومغامرات'),
+        trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyGameCity(l:l)))),
       DailyHumanPhrase(bank:dailyVoice),
       if (due > 0) ...[
         const SizedBox(height: 16),

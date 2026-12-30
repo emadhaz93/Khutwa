@@ -172,10 +172,20 @@ class _AcademyFocusSettingsState extends State<AcademyFocusSettings>{
     catch(_){if(mounted)setState(()=>status='تعذّر تغيير الإعداد.');}
     finally{if(mounted)setState(()=>loading=false);}
   }
+  Future<void> preview()async{
+    if(!enabled||loading)return;
+    setState((){loading=true;status='';});
+    try{final shown=await channel.invokeMethod<bool>('preview')??false;
+      if(mounted)setState(()=>status=shown?'أرسلنا سؤالًا تجريبيًا. اسحب لوحة الإشعارات من أعلى الهاتف للإجابة.':'تعذّر عرض الإشعار. تحقق من إذن Android.');
+    }catch(_){if(mounted)setState(()=>status='تعذّر عرض السؤال التجريبي.');}
+    finally{if(mounted)setState(()=>loading=false);}
+  }
   @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('سؤال التركيز اليومي')),body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
     LinaCoach(title:'لحظة قصيرة للتعلّم',message:'عند تفعيل الخيار، يظهر سؤال ألماني قصير مرة يوميًا تقريبًا حول الساعة السابعة مساءً. اختر الإجابة من الإشعار نفسه، ثم اقرأ التصحيح.',mood:'welcome'),
     const SizedBox(height:12),
     GlassPanel(child:SwitchListTile(title:const Text('تفعيل السؤال اليومي'),subtitle:caption('إيقافه متاح في أي وقت'),value:enabled,onChanged:loading?null:toggle)),
+    const SizedBox(height:10),
+    PrismAction(label:'جرّب إشعارًا الآن',onTap:enabled&&!loading?preview:null,icon:Icons.notifications_active_outlined),
     if(loading)const LinearProgressIndicator(),
     if(status.isNotEmpty)Text(status),
     const SizedBox(height:8),caption('قد يؤخر Android الإشعار لتوفير البطارية. لا يحتاج إلى الإنترنت، ولا يرسل إجاباتك إلى الخادم. لا توجد عقوبة على تجاهل السؤال.'),
