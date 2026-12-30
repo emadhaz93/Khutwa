@@ -5,6 +5,10 @@ begin;
 create table public.lina_connect_profiles (
   user_id uuid primary key references auth.users(id) on delete cascade,
   display_name text not null check (char_length(btrim(display_name)) between 1 and 50),
+  username text not null unique check (username ~ '^[a-z0-9_]{3,24}$'),
+  -- Public app identifier, NOT a phone number, authentication factor, or secret.
+  lina_number bigint not null unique default (floor(random()*900000000000+100000000000)::bigint)
+    check (lina_number between 100000000000 and 999999999999),
   native_language text not null check (native_language ~ '^[a-z]{2,3}$'),
   learning_language text not null check (learning_language ~ '^[a-z]{2,3}$'),
   level text not null check (level in ('A1','A2','B1','B2','C1','C2')),
@@ -58,7 +62,7 @@ alter table public.lina_connect_messages enable row level security;
 alter table public.lina_connect_reports enable row level security;
 revoke all on public.lina_connect_profiles,public.lina_connect_blocks,public.lina_connect_friends,public.lina_connect_messages,public.lina_connect_reports from public,anon,authenticated;
 grant select on public.lina_connect_profiles,public.lina_connect_blocks,public.lina_connect_friends,public.lina_connect_messages to authenticated;
-grant insert(user_id,display_name,native_language,learning_language,level,adult_pilot_opt_in) on public.lina_connect_profiles to authenticated;
+grant insert(user_id,display_name,username,native_language,learning_language,level,adult_pilot_opt_in) on public.lina_connect_profiles to authenticated;
 grant update(display_name,native_language,learning_language,level) on public.lina_connect_profiles to authenticated;
 grant delete on public.lina_connect_profiles to authenticated;
 grant insert(blocker,blocked),delete on public.lina_connect_blocks to authenticated;

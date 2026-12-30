@@ -50,6 +50,7 @@ part 'academy_sentence_game.dart';
 part 'academy_cinema.dart';
 part 'academy_support.dart';
 part 'academy_advanced.dart';
+part 'academy_game_city.dart';
 part 'lina_first_experience.dart';
 part 'academy_dictation.dart';
 part 'lina_world.dart';
@@ -60,14 +61,15 @@ const ink=Color(0xff182842), teal=Color(0xff165b75), cream=Color(0xffedf2fa), mi
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  try{runApp(KhutwaApp(learning:await Learning.load()));}
+  try{runApp(KhutwaApp(learning:await Learning.load(),showGreeting:true));}
   catch(_){runApp(const MaterialApp(home:Scaffold(body:Center(child:Text('تعذر تحميل المحتوى التعليمي. أعد تثبيت النسخة الصحيحة.')))));}
 }
 class KhutwaApp extends StatelessWidget{
-  const KhutwaApp({super.key,required this.learning});
+  const KhutwaApp({super.key,required this.learning,this.showGreeting=false});
   final Learning learning;
+  final bool showGreeting;
   @override Widget build(BuildContext context)=>MaterialApp(
-    title:'خطوة',debugShowCheckedModeBanner:false,locale:const Locale('ar'),
+    title:'Khutwa Lina',debugShowCheckedModeBanner:false,locale:const Locale('ar'),
     builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark.copyWith(
         statusBarColor:Colors.transparent, statusBarIconBrightness:Brightness.dark,
@@ -83,7 +85,7 @@ class KhutwaApp extends StatelessWidget{
       textTheme:const TextTheme(headlineMedium:TextStyle(fontSize:27,fontWeight:FontWeight.w800,color:ink),titleLarge:TextStyle(fontSize:20,fontWeight:FontWeight.w700,color:ink),bodyMedium:TextStyle(fontSize:15,color:ink,height:1.5)),
       filledButtonTheme:FilledButtonThemeData(style:FilledButton.styleFrom(backgroundColor:teal,foregroundColor:Colors.white,minimumSize:const Size.fromHeight(53),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(22)),textStyle:const TextStyle(fontFamily:'NotoSansArabic',fontFamilyFallback:['NotoSans'],fontWeight:FontWeight.bold,fontSize:16))),
       navigationBarTheme:NavigationBarThemeData(backgroundColor:Colors.transparent,surfaceTintColor:Colors.transparent,indicatorColor:const Color(0xffd3e5fa),height:66,elevation:0,labelTextStyle:WidgetStateProperty.all(const TextStyle(fontSize:11,fontWeight:FontWeight.w700)))),
-    home:Shell(learning:learning));
+    home:showGreeting?LinaLaunchGreeting(child:Shell(learning:learning)):Shell(learning:learning));
 }
 Widget german(String text,{double size=18,FontWeight weight=FontWeight.w600})=>Builder(builder:(context)=>Text(text,textDirection:TextDirection.ltr,textAlign:TextAlign.left,style:TextStyle(fontFamily:'NotoSans',fontSize:size,fontWeight:weight,color:auroraInk(context),height:1.45)));
 Widget caption(String text)=>Builder(builder:(context)=>Text(text,style:TextStyle(color:auroraMuted(context),fontSize:12,height:1.5)));
@@ -390,8 +392,8 @@ class _ShellState extends State<Shell>{
       const SizedBox(height:8),
       SkillTile(icon:Icons.map_outlined,title:'دليل الحياة',detail:'عبارات تحتاجها في ألمانيا',color:const Color(0xffb6b8e8),onTap:()=>openExtra(LifeGuide(l:l)),wide:true),
       const SizedBox(height:8),
-      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.extension_outlined),title:const Text('ألعاب لينا'),
-        subtitle:caption('تركيب الجمل · مطابقة الكلمات · تحديات'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyGamesHub(l:l)))),
+      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.extension_outlined),title:const Text('Lina Game City'),
+        subtitle:caption('مدينة الألعاب · ذاكرة وسرعة ومهارات'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyGameCity(l:l)))),
       const SizedBox(height:8),
       GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const LinaGlyph(icon:Icons.bolt_outlined,accent:Color(0xfff8dfaa)),title:Text(pending==null?'تحدي اليوم':'تابع التحدّي'),subtitle:caption('خمس أسئلة مركزة'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(DailyHub(l:l)))),
     ];
@@ -474,6 +476,7 @@ class _ShellState extends State<Shell>{
         trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyProgressPage(l:l)))),
       const SizedBox(height:10),PrismPersonalPlan(l:l,open:openFocus,edit:editPersonalPlan),
       const SizedBox(height:12),WeeklyMission(l:l,onTap:()=>selectTab(0)),
+      const SizedBox(height:10),GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.notifications_none),title:const Text('سؤال التركيز اليومي'),subtitle:caption('إشعار اختياري بسؤال ألماني قابل للإجابة'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(const AcademyFocusSettings()))),
       const SizedBox(height:10),GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.verified_rounded,color:teal),title:const Text('جواز مدينة لينا'),subtitle:caption('${worldCompleted(l)} من ${scenarios.length} أختام'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(WorldPage(l:l)))),
       const SizedBox(height:12),GlassPanel(child:Column(children:[
         SwitchListTile(contentPadding:EdgeInsets.zero,title:const Text('الوضع الليلي للواجهة'),subtitle:caption('الرئيسية والمراجعة والتدريب والملف والمسار'),value:night,onChanged:(v)=>preference(nightPreference,v)),

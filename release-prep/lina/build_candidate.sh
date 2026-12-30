@@ -52,7 +52,7 @@ for pattern,replacement in (
         raise ValueError(f'Unexpected Flutter template for {pattern}')
 gradle.write_text(s)
 manifest=root/'android/app/src/main/AndroidManifest.xml'
-s=manifest.read_text().replace('android:label="studio"','android:label="خطوة لينا"')
+s=manifest.read_text().replace('android:label="studio"','android:label="Khutwa Lina"')
 s=s.replace('<application','<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.INTERNET" />\n    <application android:allowBackup="false"',1)
 s=s.replace('<queries>','<queries>\n        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>\n        <intent><action android:name="android.speech.RecognitionService" /></intent>',1)
 manifest.write_text(s)
@@ -63,6 +63,7 @@ for density,size in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhd
     p=root/'android/app/src/main/res'/('mipmap-'+density)/'ic_launcher.png'
     img.resize((size,size),Image.Resampling.LANCZOS).save(p)
 PY
+python3 studio/install_focus_android.py "$dest"
 (
 cd "$dest"
 flutter pub get

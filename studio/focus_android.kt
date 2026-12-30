@@ -1,0 +1,124 @@
+package __PACKAGE__
+
+import android.Manifest
+import android.app.*
+import android.content.*
+import android.content.pm.PackageManager
+import android.os.Build
+import java.util.Calendar
+import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
+
+class MainActivity : FlutterActivity() {
+    private var permissionResult: MethodChannel.Result? = null
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "khutwa/focus").setMethodCallHandler { call, result ->
+            when (call.method) {
+                "status" -> result.success(FocusReminder.enabled(this) && FocusReminder.allowed(this))
+                "disable" -> { FocusReminder.disable(this); result.success(false) }
+                "enable" -> {
+                    if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                        if (permissionResult != null) { result.error("BUSY", "Permission request already open", null) }
+                        else { permissionResult = result; requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 734) }
+                    } else if (FocusReminder.allowed(this)) { FocusReminder.enable(this); result.success(true) }
+                    else { result.success(false) }
+                }
+                else -> result.notImplemented()
+            }
+        }
+        if (FocusReminder.enabled(this) && FocusReminder.allowed(this)) FocusReminder.schedule(this)
+    }
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 734) {
+            val ok = grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED && FocusReminder.allowed(this)
+            if (ok) FocusReminder.enable(this)
+            permissionResult?.success(ok)
+            permissionResult = null
+        }
+    }
+}
+data class FocusQuestion(val prompt: String, val a: String, val b: String, val correct: Int, val explanation: String)
+object FocusReminder {
+    private const val PREF = "lina_focus_local"
+    private const val CHANNEL = "lina_focus_questions"
+    private const val ID = 823
+    private val questions = listOf(
+        FocusQuestion("ما معنى Guten Abend؟", "مساء الخير", "صباح الخير", 0, "Guten Abend = مساء الخير."),
+        FocusQuestion("أكمل: Ich ___ Zeit.", "hast", "habe", 1, "مع ich نقول habe."),
+        FocusQuestion("كم الساعة؟ halb acht", "7:30", "8:30", 0, "halb acht تعني السابعة والنصف."),
+        FocusQuestion("ما أداة تعريف Bahnhof؟", "die", "der", 1, "der Bahnhof = محطة القطار."),
+        FocusQuestion("أكمل: Ich fahre ___ Berlin.", "nach", "aus", 0, "nach Berlin تعني إلى برلين."),
+        FocusQuestion("ما معنى trotzdem؟", "مع ذلك", "لأن", 0, "trotzdem رابط استدراك."),
+        FocusQuestion("أكمل: Wir fahren mit ___ Bus.", "den", "dem", 1, "mit يتبعه Dativ: dem Bus.")
+    )
+    private fun prefs(c: Context) = c.getSharedPreferences(PREF, Context.MODE_PRIVATE)
+    private fun manager(c: Context) = c.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+    private fun alarm(c: Context) = c.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+    fun enabled(c: Context) = prefs(c).getBoolean("enabled", false)
+    fun allowed(c: Context): Boolean {
+        if (Build.VERSION.SDK_INT >= 33 && c.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return false
+        if (Build.VERSION.SDK_INT >= 24 && !manager(c).areNotificationsEnabled()) return false
+        if (Build.VERSION.SDK_INT >= 26 && manager(c).getNotificationChannel(CHANNEL)?.importance == NotificationManager.IMPORTANCE_NONE) return false
+        return true
+    }
+    private fun tick(c: Context): PendingIntent = PendingIntent.getBroadcast(c, 101, Intent(c, FocusReceiver::class.java).setAction("khutwa.focus.tick"), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+    fun schedule(c: Context) {
+        if (!enabled(c)) return
+        val next = Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY,19); set(Calendar.MINUTE,0); set(Calendar.SECOND,0); set(Calendar.MILLISECOND,0); if(timeInMillis <= System.currentTimeMillis()) add(Calendar.DAY_OF_YEAR,1) }
+        alarm(c).setInexactRepeating(AlarmManager.RTC_WAKEUP, next.timeInMillis, AlarmManager.INTERVAL_DAY, tick(c))
+    }
+    fun enable(c: Context) { prefs(c).edit().putBoolean("enabled",true).apply(); schedule(c) }
+    fun disable(c: Context) { prefs(c).edit().putBoolean("enabled",false).remove("question_day").apply(); alarm(c).cancel(tick(c)); manager(c).cancel(ID) }
+    private fun day(): Int { val d=Calendar.getInstance();return d.get(Calendar.YEAR)*1000+d.get(Calendar.DAY_OF_YEAR) }
+    private fun builder(c: Context): Notification.Builder {
+        if (Build.VERSION.SDK_INT >= 26) {
+            manager(c).createNotificationChannel(NotificationChannel(CHANNEL,"Lina daily focus",NotificationManager.IMPORTANCE_DEFAULT))
+            return Notification.Builder(c,CHANNEL)
+        }
+        @Suppress("DEPRECATION")
+        return Notification.Builder(c)
+    }
+    private fun open(c: Context): PendingIntent = PendingIntent.getActivity(c,104,Intent(c,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+    private fun answer(c: Context, day: Int, index: Int, selected: Int): PendingIntent = PendingIntent.getBroadcast(c,110+selected,
+        Intent(c,FocusReceiver::class.java).setAction("khutwa.focus.answer").putExtra("day",day).putExtra("index",index).putExtra("choice",selected),PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+    fun show(c: Context) {
+        if (!enabled(c)||!allowed(c)) return
+        val d=day()
+        if(prefs(c).getInt("last_shown",-1)==d)return
+        val i=d%questions.size
+        val q=questions[i]
+        prefs(c).edit().putInt("last_shown",d).putInt("question_day",d).putInt("question_index",i).apply()
+        try {
+            manager(c).notify(ID,builder(c).setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setContentTitle("Khutwa Lina · سؤال اليوم").setContentText(q.prompt)
+                .setStyle(Notification.BigTextStyle().bigText(q.prompt))
+                .setContentIntent(open(c)).setAutoCancel(true)
+                .addAction(Notification.Action.Builder(android.R.drawable.ic_menu_edit,q.a,answer(c,d,i,0)).build())
+                .addAction(Notification.Action.Builder(android.R.drawable.ic_menu_edit,q.b,answer(c,d,i,1)).build()).build())
+        } catch (_: SecurityException) {}
+    }
+    fun respond(c: Context, intent: Intent) {
+        if(!enabled(c)||!allowed(c))return
+        val d=intent.getIntExtra("day",-1);val i=intent.getIntExtra("index",-1);val a=intent.getIntExtra("choice",-1)
+        if(d!=day()||d!=prefs(c).getInt("question_day",-2)||i!=prefs(c).getInt("question_index",-2)||i !in questions.indices||a !in 0..1)return
+        prefs(c).edit().remove("question_day").apply()
+        val q=questions[i]
+        try { manager(c).notify(ID,builder(c).setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setContentTitle(if(a==q.correct) "أحسنت!" else "تعلّم من الإجابة")
+            .setContentText(q.explanation).setStyle(Notification.BigTextStyle().bigText(q.explanation))
+            .setContentIntent(open(c)).setAutoCancel(true).setOnlyAlertOnce(true).build()) }
+        catch (_: SecurityException) {}
+    }
+}
+class FocusReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        when(intent.action) {
+            "khutwa.focus.tick" -> FocusReminder.show(context)
+            "khutwa.focus.answer" -> FocusReminder.respond(context,intent)
+            Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED -> FocusReminder.schedule(context)
+        }
+    }
+}
