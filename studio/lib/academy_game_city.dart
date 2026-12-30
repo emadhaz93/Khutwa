@@ -1,25 +1,89 @@
 part of 'main.dart';
 
 class LinaLaunchGreeting extends StatefulWidget{
-  const LinaLaunchGreeting({super.key,required this.child,this.duration=const Duration(milliseconds:2200)});
+  const LinaLaunchGreeting({super.key,required this.child,this.duration=const Duration(milliseconds:2200),this.playVideo=true});
   final Widget child;
   final Duration duration;
+  final bool playVideo;
   @override State<LinaLaunchGreeting> createState()=>_LinaLaunchGreetingState();
 }
-class _LinaLaunchGreetingState extends State<LinaLaunchGreeting>{
+class _LinaLaunchGreetingState extends State<LinaLaunchGreeting> with WidgetsBindingObserver{
   Timer? timer;
-  bool ready=false;
-  @override void initState(){super.initState();timer=Timer(widget.duration,finish);}
-  void finish(){timer?.cancel();if(mounted&&!ready)setState(()=>ready=true);}
-  @override void dispose(){timer?.cancel();super.dispose();}
+  VideoPlayerController? video;
+  bool ready=false,videoReady=false,started=false;
+  @override void initState(){super.initState();WidgetsBinding.instance.addObserver(this);}
+  @override void didChangeDependencies(){
+    super.didChangeDependencies();
+    if(started)return;
+    started=true;
+    if(!widget.playVideo||MediaQuery.disableAnimationsOf(context)){
+      timer=Timer(widget.duration,finish);
+    }else{
+      // A broken or slow media engine cannot prevent access to learning.
+      timer=Timer(const Duration(seconds:6),finish);
+      unawaited(startVideo());
+    }
+  }
+  Future<void> startVideo()async{
+    final controller=VideoPlayerController.asset('assets/video/welcome.mp4');
+    video=controller;
+    try{
+      await controller.initialize();
+      if(!mounted||ready)return;
+      await controller.setVolume(0);
+      if(!mounted||ready)return;
+      controller.addListener(onVideo);
+      setState(()=>videoReady=true);
+      await controller.play();
+    }catch(_){
+      if(!mounted||ready)return;
+      setState(()=>videoReady=false);
+      timer?.cancel();
+      timer=Timer(widget.duration,finish);
+    }
+  }
+  void onVideo(){
+    final value=video?.value;
+    if(value==null||ready)return;
+    if(value.hasError||(value.isInitialized&&value.duration>Duration.zero&&value.position>=value.duration))finish();
+  }
+  void finish(){
+    timer?.cancel();
+    if(!mounted||ready)return;
+    final controller=video;
+    controller?.removeListener(onVideo);
+    video=null;
+    setState(()=>ready=true);
+    if(controller!=null)unawaited(controller.dispose().catchError((Object _){}));
+  }
+  @override void didChangeAppLifecycleState(AppLifecycleState state){
+    if(state==AppLifecycleState.paused||state==AppLifecycleState.detached)finish();
+  }
+  @override void dispose(){
+    WidgetsBinding.instance.removeObserver(this);
+    timer?.cancel();
+    video?.removeListener(onVideo);
+    final controller=video;
+    video=null;
+    if(controller!=null)unawaited(controller.dispose().catchError((Object _){}));
+    super.dispose();
+  }
+  Widget staticGreeting()=>Column(mainAxisSize:MainAxisSize.min,children:[
+    brandLogo(size:112),const SizedBox(height:18),
+    const Text('Khutwa Lina',textDirection:TextDirection.ltr,textAlign:TextAlign.center,style:TextStyle(color:Colors.white,fontSize:32,fontWeight:FontWeight.w800)),
+    const SizedBox(height:8),const Text('Learn. Play. Connect.',textDirection:TextDirection.ltr,textAlign:TextAlign.center,style:TextStyle(color:Color(0xfff9d48d),fontSize:18,fontWeight:FontWeight.w700)),
+    const SizedBox(height:10),const Text('أهلًا بك في عالم لينا! تعلّم الألمانية والعب وتقدّم خطوة كل يوم.',textAlign:TextAlign.center,style:TextStyle(color:Color(0xffe3d8f8),fontSize:16)),
+  ]);
   @override Widget build(BuildContext context)=>ready?widget.child:Scaffold(
-    backgroundColor:const Color(0xff211a35),body:SafeArea(child:Center(child:Padding(padding:const EdgeInsets.all(20),child:Column(mainAxisSize:MainAxisSize.min,children:[
-      brandLogo(size:112),const SizedBox(height:18),
-      const Text('Khutwa Lina',textDirection:TextDirection.ltr,textAlign:TextAlign.center,style:TextStyle(color:Colors.white,fontSize:32,fontWeight:FontWeight.w800)),
-      const SizedBox(height:8),const Text('Learn. Play. Connect.',textDirection:TextDirection.ltr,textAlign:TextAlign.center,style:TextStyle(color:Color(0xfff9d48d),fontSize:18,fontWeight:FontWeight.w700)),
-      const SizedBox(height:10),const Text('أهلًا بك في عالم لينا! تعلّم الألمانية والعب وتقدّم خطوة كل يوم.',textAlign:TextAlign.center,style:TextStyle(color:Color(0xffe3d8f8),fontSize:16)),
-      const SizedBox(height:14),TextButton(onPressed:finish,child:const Text('متابعة',style:TextStyle(color:Colors.white))),
-    ])))));
+    backgroundColor:const Color(0xff211a35),
+    body:SafeArea(child:Column(children:[
+      Expanded(child:Center(child:videoReady&&video!=null?
+        Semantics(label:'Khutwa Lina · أهلًا بك في عالم لينا',image:true,child:AspectRatio(aspectRatio:9/16,child:VideoPlayer(video!))):
+        SingleChildScrollView(padding:const EdgeInsets.all(20),child:staticGreeting()))),
+      Padding(padding:const EdgeInsets.only(bottom:12),child:TextButton(
+        onPressed:finish,child:const Text('متابعة',style:TextStyle(color:Colors.white)))),
+    ])),
+  );
 }
 
 class MemoryWord{

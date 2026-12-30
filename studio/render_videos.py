@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import subprocess
+from render_welcome import main as render_welcome
 
 ASSETS = Path(__file__).resolve().parent / 'assets'
 
@@ -47,6 +48,12 @@ def main():
         manifest.append({'title':s['title'],'subtitle':s['subtitle'],'level':s['level'],
                          'art':s['art'],'video':'video/'+dest.name,'sourceIndex':i})
         print(f'Verified {dest.name}: {duration:.1f}s')
+    render_welcome()
+    result=probe(out/'welcome.mp4')
+    streams=result['streams']
+    if len(streams)!=1 or streams[0]['codec_name']!='h264' or streams[0]['width']!=540 or streams[0]['height']!=960 or abs(float(result['format']['duration'])-3.5)>0.1:
+        raise ValueError('Invalid welcome video')
+    print('Verified silent portrait welcome.mp4: 3.5s')
     if len(manifest)!=6:
         raise ValueError('Expected all six listening sessions')
     (ASSETS/'video.json').write_text(json.dumps(manifest,ensure_ascii=False),encoding='utf-8')

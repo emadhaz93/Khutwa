@@ -82,8 +82,14 @@ void main(){
     expect(find.text('سباق الذاكرة'),findsOneWidget);
     expect(tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,isTrue);
   });
+  testWidgets('static fallback advances automatically', (tester)async{
+    await tester.pumpWidget(const MaterialApp(home:LinaLaunchGreeting(playVideo:false,duration:Duration(milliseconds:300),child:Text('Learning ready'))));
+    expect(find.text('Khutwa Lina'),findsOneWidget);
+    await tester.pump(const Duration(milliseconds:301));
+    expect(find.text('Learning ready'),findsOneWidget);
+  });
   testWidgets('English greeting uses real logo and dismisses to existing app',(tester)async{
-    await tester.pumpWidget(const MaterialApp(home:LinaLaunchGreeting(child:Text('Existing shell'))));
+    await tester.pumpWidget(const MaterialApp(home:LinaLaunchGreeting(playVideo:false,child:Text('Existing shell'))));
     expect(find.text('Khutwa Lina'),findsOneWidget);
     expect(find.text('Learn. Play. Connect.'),findsOneWidget);
     expect(find.byType(Image),findsOneWidget);
