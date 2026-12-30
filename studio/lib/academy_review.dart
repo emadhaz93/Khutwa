@@ -33,6 +33,10 @@ List<AcademyWeakness> academyWeaknesses(Learning l){
     final n=s.questions.indexed.where((e)=>academyLastAnswer(l,'advanced',advancedQuestionId(s,e.$1))==false).length;
     if(n>0)result.add(AcademyWeakness('advanced:${s.id}','مختبر اللغة المتقدمة',s.title,n,()=>AcademyAdvancedPage(l:l,lesson:s)));
   }
+  for(final level in Learning.levels){
+    final wrong=memoryWords(l,level).where((w)=>academyLastAnswer(l,'memory_recall',recallWordId(level,w))==false).toList();
+    if(wrong.isNotEmpty)result.add(AcademyWeakness('memory-recall:$level','الاسترجاع الكتابي','مفردات · $level',wrong.length,()=>AcademyRecallGame(l:l,initialLevel:level,initialWords:wrong.take(6).toList())));
+  }
   for(final task in academyTransferTasks){
     if(academyLastAnswer(l,'transfer',task.id)==false)result.add(AcademyWeakness('transfer:${task.id}','التطبيق الإضافي',l.byId(task.unit)?.title??task.unit,1,()=>AcademyTransferPage(l:l,tasks:[task])));
   }

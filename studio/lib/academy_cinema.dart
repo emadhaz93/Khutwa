@@ -80,7 +80,7 @@ class _AcademyCinemaHubState extends State<AcademyCinemaHub>{
           const SizedBox(height:6),
           Row(children:[Expanded(child:progress(cinemaCorrect(widget.l,s)/s.questions.length)),const SizedBox(width:8),PrismRatio(done:cinemaCorrect(widget.l,s),total:s.questions.length)]),
           const SizedBox(height:8),
-          PrismAction(label:'شاهد المشهد',onTap:()=>watch(s),icon:Icons.play_circle_outline),
+          PrismAction(label:'شاهد المشهد: ${s.video.title}',onTap:()=>watch(s),icon:Icons.play_circle_outline),
           TextButton(onPressed:()=>practice(s),child:const Text('تدرّب على المشهد')),
         ]))),
         caption('المقاطع رسومات توضيحية مصحوبة بتسجيلات بشرية، وليست أفلامًا تمثيلية أو ترجمة متزامنة. النتائج لا تقيس الطلاقة.'),

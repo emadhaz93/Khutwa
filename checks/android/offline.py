@@ -250,7 +250,10 @@ def run():
         shell('input', 'keyevent', 'BACK')
         shell('input', 'keyevent', 'BACK')
         tap('دروس مصورة', scroll=True)
-        tap('التحية والسؤال عن الحال', scroll=True)
+        if PACKAGE in ACADEMY_PACKAGES:
+            tap('شاهد المشهد: التحية والسؤال عن الحال', scroll=True)
+        else:
+            tap('التحية والسؤال عن الحال', scroll=True)
         verify_video()
     assert shell('settings', 'get', 'global', 'airplane_mode_on') == '1'
     print('Offline install, restart, notebook and playback state verified.')

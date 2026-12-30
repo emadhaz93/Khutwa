@@ -21,6 +21,19 @@ void main(){
     expect(memoryBest(await Learning.load(),'A1'),20);
     await saveMemoryBest(l,'A1',6,6,15);expect(memoryBest(l,'A1'),15);
   });
+  test('written recall prioritizes failed words and then unseen words',()async{
+    final l=await Learning.load();
+    final pool=memoryWords(l,'A1'),wrong=pool.last,done=pool.first;
+    expect(acceptsMemoryWord(wrong,wrong.de),isTrue);
+    expect(acceptsMemoryWord(wrong,''),isFalse);
+    await saveAcademyAnswer(l,'memory_recall',recallWordId('A1',wrong),false);
+    await saveAcademyAnswer(l,'memory_recall',recallWordId('A1',done),true);
+    final restored=await Learning.load();
+    expect(recallQueue(restored,'A1').first.de,wrong.de);
+    expect(recallQueue(restored,'A1').any((w)=>w.de==done.de),isFalse);
+    expect(academyWeaknesses(restored).any((v)=>v.id=='memory-recall:A1'),isTrue);
+    expect(restored.attempted,0);
+  });
   testWidgets('focus preview is opt-in and sends a real platform request',(tester)async{
     const channel=MethodChannel('khutwa/focus');
     final calls=<String>[];

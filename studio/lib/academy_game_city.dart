@@ -59,6 +59,7 @@ class AcademyGameCity extends StatelessWidget{
       const SizedBox(height:12),
       for(final zone in <(String,String,IconData,Color,Widget)>[
         ('حديقة الذاكرة','احفظ 6 كلمات من مستواك ثم استرجع معانيها',Icons.psychology_outlined,const Color(0xffb5b2f4),AcademyMemoryGame(l:l)),
+        ('مختبر الاسترجاع','استرجع الكلمة الألمانية كتابةً من معناها',Icons.edit_note_rounded,const Color(0xfff5d486),AcademyRecallGame(l:l)),
         ('برج الجمل','كوّن جملًا صحيحة من A1 إلى C2',Icons.extension_outlined,const Color(0xff8ddbd7),AcademyGamesHub(l:l)),
         ('سوق المفردات','طابق الكلمات وترجمها',Icons.storefront_outlined,const Color(0xfff3b686),AcademyMatchHub(l:l)),
         ('معرض الصور','تعرّف على الأشياء وأدوات التعريف',Icons.image_outlined,const Color(0xffe6b1d8),AcademyPicturePage(l:l,practice:true)),
@@ -190,4 +191,86 @@ class _AcademyFocusSettingsState extends State<AcademyFocusSettings>{
     if(status.isNotEmpty)Text(status),
     const SizedBox(height:8),caption('قد يؤخر Android الإشعار لتوفير البطارية. لا يحتاج إلى الإنترنت، ولا يرسل إجاباتك إلى الخادم. لا توجد عقوبة على تجاهل السؤال.'),
   ])));
+}
+
+String recallWordId(String level,MemoryWord word)=>'$level:${word.de}';
+bool acceptsMemoryWord(MemoryWord word,String input)=>Exercise({'kind':'write','q':word.ar,'answer':word.de,'why':''}).accepts(input);
+List<MemoryWord> recallQueue(Learning l,String level){
+  final pool=memoryWords(l,level);
+  return [
+    ...pool.where((w)=>academyLastAnswer(l,'memory_recall',recallWordId(level,w))==false),
+    ...pool.where((w)=>academyLastAnswer(l,'memory_recall',recallWordId(level,w))==null),
+    ...pool.where((w)=>academyLastAnswer(l,'memory_recall',recallWordId(level,w))==true),
+  ].take(6).toList();
+}
+
+class AcademyRecallGame extends StatefulWidget{
+  const AcademyRecallGame({super.key,required this.l,this.initialLevel,this.initialWords});
+  final Learning l;
+  final String? initialLevel;
+  final List<MemoryWord>? initialWords;
+  @override State<AcademyRecallGame> createState()=>_AcademyRecallGameState();
+}
+class _AcademyRecallGameState extends State<AcademyRecallGame>{
+  late String level=widget.initialLevel??widget.l.level;
+  late List<MemoryWord> cards=widget.initialWords??recallQueue(widget.l,level);
+  final input=TextEditingController();
+  int stage=0,at=0,score=0;
+  bool busy=false,hint=false;
+  bool? right;
+  String error='';
+  MemoryWord get word=>cards[at];
+  @override void dispose(){input.dispose();super.dispose();}
+  void reset({String? band}){
+    setState((){level=band??level;cards=recallQueue(widget.l,level);stage=0;at=0;score=0;right=null;hint=false;error='';input.clear();});
+  }
+  Future<void> check()async{
+    if(busy||right!=null||input.text.trim().isEmpty)return;
+    FocusScope.of(context).unfocus();
+    final ok=acceptsMemoryWord(word,input.text);
+    setState((){busy=true;error='';});
+    try{await saveAcademyAnswer(widget.l,'memory_recall',recallWordId(level,word),ok);
+      if(mounted)setState((){right=ok;if(ok)score++;});
+    }catch(_){if(mounted)setState(()=>error='تعذّر حفظ الإجابة. حاول مرة أخرى.');}
+    finally{if(mounted)setState(()=>busy=false);}
+  }
+  void next(){
+    if(busy||right==null)return;
+    setState((){if(at+1==cards.length){stage=2;return;}at++;right=null;hint=false;error='';input.clear();});
+  }
+  @override Widget build(BuildContext context)=>Theme(data:auroraTheme(Theme.of(context),widget.l.prefs.getBool(nightPreference)??true),child:Builder(builder:(context)=>Scaffold(
+    appBar:AppBar(title:const Text('مختبر الاسترجاع')),
+    body:GlassBackdrop(child:ListView(key:ValueKey('$stage-$at'),padding:const EdgeInsets.all(16),children:[
+      if(stage==0)...[
+        LinaCoach(title:'اقرأ ثم اكتب من ذاكرتك',message:'نبدأ بالكلمات التي أخطأت فيها سابقًا، ثم الكلمات الجديدة. اقرأ الألمانية ومعناها قبل إخفاء الكلمات وكتابتها بنفسك.',mood:'welcome'),
+        if(widget.initialWords==null)Wrap(spacing:6,children:[for(final v in Learning.levels)ChoiceChip(label:Text(v),selected:level==v,onSelected:(_)=>reset(band:v))]),
+        for(final w in cards)Padding(padding:const EdgeInsets.only(bottom:8),child:GlassPanel(child:Row(children:[
+          Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[german(w.de),Text(w.ar)])),
+          IconButton(onPressed:()=>speak(context,w.de),icon:const Icon(Icons.volume_up_outlined)),
+        ]))),
+        if(cards.isEmpty)const Text('لا توجد كلمات متاحة.'),
+        PrismAction(label:'أخفِ الكلمات وابدأ',onTap:cards.isEmpty?null:()=>setState(()=>stage=1),icon:Icons.edit_note_rounded),
+      ]else if(stage==1)...[
+        Row(children:[Expanded(child:progress(at/cards.length)),const SizedBox(width:8),PrismRatio(done:at+1,total:cards.length)]),
+        const SizedBox(height:12),
+        GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          heading('اكتب بالألمانية'),Text(word.ar),const SizedBox(height:8),
+          if(right==null)TextButton(onPressed:()=>setState(()=>hint=!hint),child:Text(hint?'أخفِ التلميح':'أحتاج تلميحًا')),
+          if(hint&&right==null)caption('تبدأ بـ ${word.de.characters.first} · ${word.de.trim().split(RegExp(r"\s+")).length} كلمة'),
+          TextField(controller:input,enabled:!busy&&right==null,textDirection:TextDirection.ltr,autocorrect:false,enableSuggestions:false,onChanged:(_)=>setState((){}),decoration:const InputDecoration(labelText:'Deutsch',border:OutlineInputBorder())),
+          if(right!=null)...[const Divider(),heading(right!?'أحسنت!':'راجع الكتابة'),german(word.de),Text(word.ar),TextButton.icon(onPressed:()=>speak(context,word.de),icon:const Icon(Icons.volume_up_outlined),label:const Text('استمع إلى الكلمة'))],
+          if(error.isNotEmpty)Text(error),
+        ])),
+        const SizedBox(height:8),caption('نحفظ آخر نتيجة لهذا التعبير. قد توجد ترجمات أخرى صحيحة غير النموذج المحدد.'),
+      ]else...[
+        LinaCoach(title:'أكملت جولة الاسترجاع',message:'كتبت $score من ${cards.length} تعبيرات وفق النموذج. الكلمات التي أخطأت فيها تظهر في المراجعة.',mood:'cheer'),
+        const SizedBox(height:12),
+        if(widget.initialWords==null)PrismAction(label:'جولة مراجعة أخرى',onTap:()=>reset(),icon:Icons.refresh),
+        TextButton(onPressed:()=>Navigator.pop(context),child:const Text('العودة إلى المدينة')),
+      ],
+    ])),
+    bottomNavigationBar:stage!=1?null:SafeArea(child:Padding(padding:const EdgeInsets.all(12),child:PrismAction(
+      label:right==null?'تحقق من الكتابة':at+1==cards.length?'النتيجة':'الكلمة التالية',
+      onTap:busy?null:right!=null?next:input.text.trim().isNotEmpty?check:null,icon:Icons.arrow_forward_rounded))),
+  )));
 }
