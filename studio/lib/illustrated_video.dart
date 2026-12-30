@@ -37,21 +37,23 @@ class IllustratedVideoLibrary extends StatelessWidget{
 }
 
 class IllustratedVideoPage extends StatefulWidget{
-  const IllustratedVideoPage({super.key,required this.lesson});
+  const IllustratedVideoPage({super.key,required this.lesson,this.onPractice});
   final IllustratedVideoLesson lesson;
+  final Future<void> Function()? onPractice;
   @override State<IllustratedVideoPage> createState()=>_IllustratedVideoPageState();
 }
-class _IllustratedVideoPageState extends State<IllustratedVideoPage>{
+class _IllustratedVideoPageState extends State<IllustratedVideoPage> with WidgetsBindingObserver{
   late final VideoPlayerController player;
   late final Future<void> initialized;
   late final Future<List<ListeningSession>> sessions;
   @override void initState(){
-    super.initState();
+    super.initState();WidgetsBinding.instance.addObserver(this);
     player=VideoPlayerController.asset('assets/${widget.lesson.asset}');
     initialized=player.initialize();
     sessions=const ListeningLibrary().load();
   }
-  @override void dispose(){player.dispose();super.dispose();}
+  @override void didChangeAppLifecycleState(AppLifecycleState state){if(state==AppLifecycleState.paused||state==AppLifecycleState.detached){unawaited(player.pause().catchError((Object _){}));}}
+  @override void dispose(){WidgetsBinding.instance.removeObserver(this);unawaited(player.dispose());super.dispose();}
   Future<void> playOrPause()async{
     try{
       if(player.value.isPlaying){await player.pause();}
@@ -86,11 +88,16 @@ class _IllustratedVideoPageState extends State<IllustratedVideoPage>{
           ]);
         });
       }),
+      if(widget.onPractice!=null)...[
+        const SizedBox(height:12),
+        PrismAction(label:'ابدأ تدريب فهم المشهد',onTap:()async{try{await player.pause();}catch(_){}if(mounted)await widget.onPractice!();},icon:Icons.school_outlined),
+      ],
       const SizedBox(height:18),heading('النص والترجمة'),const SizedBox(height:8),
       caption('النص مرجع للدرس، وليس ترجمة متزامنة مع توقيت الفيديو.'),
       FutureBuilder<List<ListeningSession>>(future:sessions,builder:(context,snap){
         if(snap.hasError)return const Text('تعذّر فتح النص.');
         if(!snap.hasData)return const Center(child:CircularProgressIndicator());
+        if(widget.lesson.sourceIndex<0||widget.lesson.sourceIndex>=snap.data!.length)return const Text('لا يوجد نص مطابق لهذا المشهد.');
         final s=snap.data![widget.lesson.sourceIndex];
         return Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           if(s.prompt.isNotEmpty)panel(Text(s.prompt),color:mint),

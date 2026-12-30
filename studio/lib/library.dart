@@ -55,7 +55,7 @@ class _StudioLibraryState extends State<StudioLibrary> {
             const Divider(height: 1, indent: 16, endIndent: 16),
             ListTile(leading: const Icon(Icons.video_library_outlined, color: teal),
               title: const Text('دروس مصوّرة'), subtitle: const Text('فيديوهات تعليمية بالتسجيلات الأصلية'),
-              trailing: const Icon(Icons.chevron_left), onTap: () => visit(const IllustratedVideoLibrary())),
+              trailing: const Icon(Icons.chevron_left), onTap: () => visit(AcademyCinemaHub(l:l))),
             const Divider(height: 1, indent: 16, endIndent: 16),
             ListTile(leading: const Icon(Icons.school_outlined, color: teal),
               title: const Text('مرجع القواعد'),

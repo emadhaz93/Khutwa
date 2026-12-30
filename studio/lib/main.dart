@@ -47,6 +47,7 @@ part 'academy_modules.dart';
 part 'academy_review.dart';
 part 'academy_shadowing.dart';
 part 'academy_sentence_game.dart';
+part 'academy_cinema.dart';
 part 'lina_first_experience.dart';
 part 'academy_dictation.dart';
 part 'lina_world.dart';
@@ -367,7 +368,10 @@ class _ShellState extends State<Shell>{
         SkillTile(icon:Icons.work_outline,title:'اللغة المهنية',detail:'6 مسارات · مواقف العمل',color:const Color(0xff83cbb8),onTap:()=>openExtra(AcademyModuleHub(l:l,exam:false))),
       ),
       const SizedBox(height:8),
-      SkillTile(icon:Icons.local_library_outlined,title:'المكتبة',detail:'قراءة وقواعد وفيديو',color:const Color(0xff83cbb8),onTap:()=>library(),wide:true),
+      skillPair(
+        SkillTile(icon:Icons.local_library_outlined,title:'المكتبة',detail:'قراءة وقواعد',color:const Color(0xff83cbb8),onTap:()=>library()),
+        SkillTile(icon:Icons.video_library_outlined,title:'سينما لينا',detail:'شاهد وافهم وكرّر',color:const Color(0xffeb9c9f),onTap:()=>openExtra(AcademyCinemaHub(l:l))),
+      ),
       const SizedBox(height:8),
       GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.menu_book_rounded),title:const Text('قاموس لينا'),subtitle:caption('أسماء A1 · أدوات التعريف والجمع والأمثلة'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyDictionaryPage(l:l)))),
       const SizedBox(height:8),
