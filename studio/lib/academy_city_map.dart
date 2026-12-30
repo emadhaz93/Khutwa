@@ -39,8 +39,8 @@ class LinaDistrict{
   final IconData icon;
   final int column,row;
   final List<int> activities;
-  Offset get building=>Offset(column==0?90:270,64+row*128);
-  Offset get door=>Offset(building.dx,115+row*128);
+  Offset get building=>Offset(column==0?90.0:270.0,(64+row*128).toDouble());
+  Offset get door=>Offset(building.dx,(115+row*128).toDouble());
 }
 const linaDistricts=[
   LinaDistrict('home','المنزل','Zuhause',Color(0xfff0bd78),Icons.home_rounded,0,0,[5,1,9]),
@@ -206,7 +206,7 @@ class LinaCityPainter extends CustomPainter{
         circle(Offset(x+dx-2,y+5),6,const Color(0xff76a96b));
       }
     }
-    for(int i=0;i<5;i++)fill(Rect.fromLTWH(162+i*8,235,4,16),const Color(0xffe6e9d9),1);
+    for(int i=0;i<5;i++)fill(Rect.fromLTWH((162+i*8).toDouble(),235,4,16),const Color(0xffe6e9d9),1);
     c.restore();
   }
   @override bool shouldRepaint(covariant LinaCityPainter oldDelegate)=>oldDelegate.selected!=selected;
