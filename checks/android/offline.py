@@ -137,7 +137,9 @@ def verify_game_city_and_focus():
     for _ in range(3):
         shell('input', 'swipe', 370, 490, 370, 1250, 400)
     tap('ابدأ جولة البريد', scroll=True, min_height=45)
-    locate('Hole den Brief zu Hause ab.', scroll=True)
+    for _ in range(3):
+        shell('input', 'swipe', 370, 490, 370, 1250, 400)
+    locate('Hole den Brief zu Hause ab.')
     tap('نفّذ المهمة هنا', scroll=True, min_height=45)
     locate('Hier ist dein Brief!', scroll=True)
     capture('74-city-first-delivery')
@@ -162,13 +164,11 @@ def verify_game_city_and_focus():
     # Close and reopen the real screen to verify saved progress.
     shell('input', 'keyevent', 'BACK')
     tap('Lina Game City', scroll=True, min_height=60)
-    locate('Gehe zum Radio und frage nach der Nachricht.', scroll=True)
+    locate('Gehe zum Radio und frage nach der Nachricht.')
     capture('77-city-resumed')
     for _ in range(4):
         shell('input', 'swipe', 370, 490, 370, 1250, 400)
-    tap('Beruf', min_height=40)
-    locate('وصلت إلى الحياة والعمل', scroll=True)
-    tap('منارة التركيز', scroll=True)
+    tap('سؤال التركيز اليومي', min_height=40)
     locate('تفعيل السؤال اليومي')
     tap('تفعيل السؤال اليومي')
     tap('جرّب إشعارًا الآن', scroll=True)

@@ -156,10 +156,9 @@ class _AcademyGameCityState extends State<AcademyGameCity>{
         caption('مهمة A1–A2: اقرأ التوجيه بالألمانية، وابحث عن المكان على الخريطة، وسلّم الرسالة أو استلمها.'),
         PrismAction(label:'ابدأ جولة البريد',icon:Icons.explore_outlined,onTap:()=>setState(()=>trailStarted=true)),
       ]else if(clue!=null)...[
-        german(clue.clue,size:19),
+        caption('اتبع الدليل أعلى الخريطة. اختر المبنى ثم نفّذ المهمة.'),
         TextButton.icon(onPressed:()=>speak(context,clue.clue),icon:const Icon(Icons.volume_up_outlined),label:const Text('استمع إلى الدليل')),
         TextButton(onPressed:()=>setState(()=>hint=!hint),child:Text(hint?'أخفِ الترجمة':'أحتاج ترجمة')),
-        if(hint)Text(clue.translation),
         if(district!=null&&!moving)PrismAction(label:'نفّذ المهمة هنا',icon:Icons.local_post_office_outlined,onTap:saving?null:deliver),
       ],
       if(trailMessage.isNotEmpty)...[const SizedBox(height:6),Text(trailMessage)],
@@ -186,7 +185,7 @@ class _AcademyGameCityState extends State<AcademyGameCity>{
     )));
   }
   @override Widget build(BuildContext context)=>Theme(data:auroraTheme(Theme.of(context),widget.l.prefs.getBool(nightPreference)??true),child:Builder(builder:(context)=>Scaffold(
-    appBar:AppBar(title:const Text('Lina Game City'),actions:[
+    appBar:AppBar(title:const Text('Lina City',maxLines:1),actions:[
       IconButton(tooltip:'شخصيتي',onPressed:moving||saving?null:customize,icon:const Icon(Icons.checkroom_outlined)),
       IconButton(tooltip:night?'خريطة نهارية':'خريطة ليلية',onPressed:moving||saving?null:setNight,icon:Icon(night?Icons.wb_sunny_outlined:Icons.nights_stay_outlined)),
       IconButton(tooltip:all?'عرض الخريطة':'كل الألعاب',onPressed:moving||saving?null:()=>setState(()=>all=!all),icon:Icon(all?Icons.map_outlined:Icons.list)),
@@ -194,8 +193,17 @@ class _AcademyGameCityState extends State<AcademyGameCity>{
     body:GlassBackdrop(child:ListView(padding:const EdgeInsets.fromLTRB(12,8,12,16),children:[
       heading('Meine Stadt'),
       caption('المس مبنى لتتحرك إليه · ${linaPassportStamps(widget.l).where((s)=>s.done).length} أختام · ${linaCoinsBalance(widget.l)} عملة'),
+      Align(alignment:AlignmentDirectional.centerStart,child:TextButton.icon(key:const ValueKey('city-focus-shortcut'),onPressed:moving||saving?null:()=>open(27),icon:const Icon(Icons.notifications_none),label:const Text('سؤال التركيز اليومي'))),
       const SizedBox(height:8),
       if(!all)...[
+        if(trailActive&&trailAt<linaCityDeliveries.length)Padding(padding:const EdgeInsets.only(bottom:8),child:GlassPanel(child:Row(children:[
+          const Icon(Icons.mail_outline,size:20),
+          const SizedBox(width:8),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+            caption('وجهتك التالية · ${trailAt+1}/${linaCityDeliveries.length}'),
+            german(linaCityDeliveries[trailAt].clue,size:16),
+            if(hint)Text(linaCityDeliveries[trailAt].translation),
+          ])),
+        ]))),
         ClipRRect(borderRadius:BorderRadius.circular(20),child:AspectRatio(aspectRatio:360/416,child:LayoutBuilder(builder:(context,box){
           final sx=box.maxWidth/360,sy=box.maxHeight/416;
           return TweenAnimationBuilder<double>(
@@ -297,6 +305,19 @@ class LinaCityPainter extends CustomPainter{
         if(d.id=='arcade'){fill(Rect.fromLTWH(x-24,y-34,48,12),const Color(0xfff5d78e),3);}
       }
       for(final wx in [x-35,x+18]){fill(Rect.fromLTWH(wx,y-2,17,15),night?const Color(0xffffd78a):const Color(0xff3f656f),2);line(Offset(wx+8,y-2),Offset(wx+8,y+13),const Color(0xffd9edf0),1);}
+      if(d.id=='school'){
+        fill(Rect.fromLTWH(x-8,y-41,16,19),const Color(0xffe9edf2),2);
+        circle(Offset(x,y-32),5,const Color(0xff384d57));
+        line(Offset(x,y-32),Offset(x,y-35),Colors.white,1);
+        line(Offset(x,y-32),Offset(x+3,y-32),Colors.white,1);
+      }
+      if(d.id=='home'){
+        fill(Rect.fromLTWH(x+24,y-47,10,23),side,1);
+      }
+      if(d.id=='work'){
+        fill(Rect.fromLTWH(x-40,y-21,68,9),side,1);
+        for(final dx in [-27.0,-5.0,17.0])fill(Rect.fromLTWH(x+dx,y-19,12,5),night?const Color(0xffffd78a):const Color(0xff628b98),1);
+      }
       fill(Rect.fromLTWH(x-9,y+12,18,23),const Color(0xff485960),2);
       fill(Rect.fromLTWH(x-10,y+36,20,6),const Color(0xffeddfb2),2);
       // Doorways, planters and lit street lanterns give every parcel a street-level detail.

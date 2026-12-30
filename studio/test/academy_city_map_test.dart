@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:studio/main.dart';
@@ -41,6 +42,17 @@ void main(){
     expect(l.prefs.getBool(linaCityNightKey),isTrue);
     expect(find.byTooltip('خريطة نهارية'),findsOneWidget);
     expect(tester.takeException(),isNull);
+  });
+  testWidgets('focus shortcut opens settings without scrolling through activities',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    await tester.pumpWidget(MaterialApp(home:AcademyGameCity(l:l)));await tester.pumpAndSettle();
+    const channel=MethodChannel('khutwa/focus');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,(_)async=>false);
+    addTearDown(()=>TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel,null));
+    final shortcut=find.byKey(const ValueKey('city-focus-shortcut'));
+    expect(shortcut,findsOneWidget);
+    await tester.tap(shortcut);await tester.pumpAndSettle();
+    expect(find.byType(AcademyFocusSettings),findsOneWidget);
   });
   testWidgets('tap building and enter existing home activity',(tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!;
