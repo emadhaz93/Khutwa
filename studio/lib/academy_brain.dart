@@ -165,7 +165,8 @@ class _AcademyLocalBattleState extends State<AcademyLocalBattle>{
   void reset([String? band])=>setState((){if(band!=null)level=band;round=create();handover=true;});
   @override Widget build(BuildContext context)=>Theme(data:auroraTheme(Theme.of(context),widget.l.prefs.getBool(nightPreference)??true),child:Scaffold(
     appBar:AppBar(title:const Text('Lina Battle')),
-    body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
+    bottomNavigationBar:round.done||handover||round.selected==null?null:SafeArea(child:Padding(padding:const EdgeInsets.all(12),child:PrismAction(label:round.at+1==round.questions.length?'النتيجة':'سلّم الهاتف للاعب الآخر',icon:Icons.arrow_forward,onTap:()=>setState((){round.next();handover=true;})))),
+    body:GlassBackdrop(child:ListView(key:ValueKey('battle-${round.at}-$handover'),padding:const EdgeInsets.all(16),children:[
       LinaCoach(title:'تحدي لاعبين على هاتف واحد',message:'يتناوب لاعبان على عشرة أسئلة مختلفة من المستوى نفسه. كل لاعب يجيب عن خمسة أسئلة. الدقة أهم من السرعة.',mood:'cheer'),
       const SizedBox(height:10),
       if(round.at==0&&handover)Wrap(spacing:6,children:[for(final band in Learning.levels)ChoiceChip(label:Text(band),selected:band==level,onSelected:(_)=>reset(band))]),
@@ -191,7 +192,6 @@ class _AcademyLocalBattleState extends State<AcademyLocalBattle>{
             Text('المعنى الصحيح: ${round.questions[round.at].word.ar}'),
           ],
         ])),
-        if(round.selected!=null)PrismAction(label:round.at+1==round.questions.length?'النتيجة':'سلّم الهاتف للاعب الآخر',icon:Icons.arrow_forward,onTap:()=>setState((){round.next();handover=true;})),
       ],
       const SizedBox(height:12),caption('منافسة محلية فقط، دون حسابات أو اتصال بالأصدقاء عبر الشبكة. لا تحفظ نتائج اللاعبين في سجل الطالب.'),
     ])),

@@ -53,7 +53,7 @@ class _AcademyWeeklyCupState extends State<AcademyWeeklyCup>{
   }
   @override Widget build(BuildContext context){
     final at=shown??marks.length,done=at>=questions.length,score=linaCupScore(questions,marks);
-    return Scaffold(appBar:AppBar(title:const Text('Lina Championship')),body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
+    return Scaffold(appBar:AppBar(title:const Text('Lina Championship')),bottomNavigationBar:shown==null?null:SafeArea(child:Padding(padding:const EdgeInsets.all(12),child:PrismAction(label:marks.length==questions.length?'النتيجة':'التالي',icon:Icons.arrow_forward,onTap:()=>setState(()=>shown=null)))),body:GlassBackdrop(child:ListView(key:ValueKey('cup-$at'),padding:const EdgeInsets.all(16),children:[
       LinaCoach(title:'بطولة الأسبوع الشخصية',message:'عشرة أسئلة ثابتة لمستواك هذا الأسبوع. احفظ تقدمك وأكمل متى شئت. لا يوجد ترتيب عام أو منافسون عبر الإنترنت.',mood:'welcome'),
       const SizedBox(height:12),caption('$level · أسبوع ${dailyStudyDate(linaWeekStart(date))}'),
       if(questions.isEmpty)const Text('لا توجد مفردات كافية لهذا المستوى.')
@@ -72,7 +72,6 @@ class _AcademyWeeklyCupState extends State<AcademyWeeklyCup>{
             key:ValueKey('cup-option:${e.$1}'),onPressed:busy||shown!=null?null:()=>answer(e.$1),child:Text(e.$2))),
           if(shown!=null)...[heading(marks[at]==questions[at].correct?'أحسنت!':'راجع الإجابة'),Text(questions[at].word.ar)],
         ])),
-        if(shown!=null)PrismAction(label:marks.length==questions.length?'النتيجة':'التالي',icon:Icons.arrow_forward,onTap:()=>setState(()=>shown=null)),
       ],
       if(error.isNotEmpty)Text(error),
     ])));
@@ -230,7 +229,7 @@ class _AcademyTalePageState extends State<AcademyTalePage>{
   }
   @override Widget build(BuildContext context){
     final scene=widget.tale.scenes[at];
-    return Scaffold(appBar:AppBar(title:Text(widget.tale.title)),body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
+    return Scaffold(appBar:AppBar(title:Text(widget.tale.title)),body:GlassBackdrop(child:ListView(key:ValueKey('tale-$at'),padding:const EdgeInsets.all(16),children:[
       Icon(widget.tale.icon,size:90,color:auroraAccent(context)),
       if(feedback.isNotEmpty)caption(feedback),
       GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[

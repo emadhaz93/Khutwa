@@ -59,11 +59,11 @@ void main(){
     await tester.pumpAndSettle();
     expect(find.text('دور اللاعب 1'),findsOneWidget);
     final ready=find.text('أنا جاهز');
-    await tester.ensureVisible(ready);await tester.tap(ready);await tester.pumpAndSettle();
+    await tester.ensureVisible(ready);await tester.pumpAndSettle();await tester.tap(ready);await tester.pumpAndSettle();
     final option=find.byKey(const ValueKey('battle-option:0'));
-    await tester.ensureVisible(option);await tester.tap(option);await tester.pumpAndSettle();
+    await tester.ensureVisible(option);await tester.pumpAndSettle();await tester.tap(option);await tester.pumpAndSettle();
     final hand=find.text('سلّم الهاتف للاعب الآخر');
-    await tester.ensureVisible(hand);await tester.tap(hand);await tester.pumpAndSettle();
+    await tester.ensureVisible(hand);await tester.pumpAndSettle();await tester.tap(hand);await tester.pumpAndSettle();
     expect(find.text('دور اللاعب 2'),findsOneWidget);
     expect(find.byKey(const ValueKey('battle-option:0')),findsNothing);
     expect(tester.takeException(),isNull);

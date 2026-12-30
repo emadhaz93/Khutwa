@@ -41,12 +41,12 @@ void main(){
     final l=(await tester.runAsync(()=>Learning.load()))!,t=academyInteractiveTales.first;
     await tester.pumpWidget(MaterialApp(home:AcademyTalePage(l:l,tale:t)));await tester.pumpAndSettle();
     final choice=find.text(t.scenes[0].choices[1].text);
-    await tester.ensureVisible(choice);await tester.tap(choice);await tester.pumpAndSettle();
+    await tester.ensureVisible(choice);await tester.pumpAndSettle();await tester.tap(choice);await tester.pumpAndSettle();
     expect(find.text(t.scenes[2].de),findsOneWidget);
     final ending=find.text(t.scenes[2].choices[0].text);
-    await tester.ensureVisible(ending);await tester.tap(ending);await tester.pumpAndSettle();
+    await tester.ensureVisible(ending);await tester.pumpAndSettle();await tester.tap(ending);await tester.pumpAndSettle();
     final finish=find.text('أكمل القصة واحفظ الإنجاز');
-    await tester.ensureVisible(finish);await tester.tap(finish);await tester.pumpAndSettle();
+    await tester.ensureVisible(finish);await tester.pumpAndSettle();await tester.tap(finish);await tester.pumpAndSettle();
     expect(linaTaleComplete(l,t),isTrue);
     expect(linaCoinsBalance(l),10);
     expect(tester.takeException(),isNull);
