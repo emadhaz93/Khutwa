@@ -85,6 +85,8 @@ class _AcademyProgressPageState extends State<AcademyProgressPage>{
         const SizedBox(height:8),
         completion('التطبيق الإضافي A1',academyTransferTasks.where((t)=>academyLastAnswer(l,'transfer',t.id)==true).length,academyTransferTasks.length,
           'تطبيقات كتابية مستقلة عن درجة الدرس.',AcademyTransferHub(l:l)),
+        if(advancedFor(l.level).isNotEmpty)completion('مختبر اللغة المتقدمة',advancedFor(l.level).where((s)=>advancedCorrect(l,s)==s.questions.length).length,advancedFor(l.level).length,
+          'دروس اكتملت إجابات فهمها وتحليلها. الكتابة الحرة تُراجع ذاتيًا.',AcademyAdvancedHub(l:l,level:l.level)),
         completion('تركيب الجمل',academySentencesFor(l.level).where((s)=>academyLastAnswer(l,'sentence_game',s.id)==true).length,academySentencesFor(l.level).length,
           'جمل مستواك التي رتّبتها بصورة صحيحة في آخر محاولة.',AcademyGamesHub(l:l)),
         completion('نماذج الامتحانات',academyModulesFor(true).where((m)=>academyModuleMarks(l,m)!=null).length,academyModulesFor(true).length,

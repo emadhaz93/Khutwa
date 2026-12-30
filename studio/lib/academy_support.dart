@@ -69,6 +69,7 @@ class AcademyStudySupport extends StatelessWidget{
       ])),
       const SizedBox(height:12),
       if(transferFor(unit).isNotEmpty)PrismAction(label:'تطبيق إضافي لهذا الدرس',onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyTransferPage(l:l,tasks:transferFor(unit)))),icon:Icons.edit_note_rounded),
+      if(advancedFor(unit.level).isNotEmpty)PrismAction(label:'تطبيق متقدم لهذا المستوى',onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyAdvancedHub(l:l,level:unit.level))),icon:Icons.edit_note_rounded),
       if(unit.kind!='lesson')TextButton(onPressed:()=>showReading(context,unit),child:const Text('ارجع إلى النص')),
       const SizedBox(height:8),
       caption('المساعدة متاحة أثناء التعلّم والمراجعة. لا تضيف درجات أو تغيّر نتيجة السؤال السابق.'),

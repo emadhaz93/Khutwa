@@ -29,6 +29,10 @@ List<AcademyWeakness> academyWeaknesses(Learning l){
         'سؤال الصورة ${academyPictureWords.indexOf(word)+1}',1,()=>AcademyPicturePage(l:l,practice:true,onlyWord:word,onlyArticle:article)));
     }
   }
+  for(final s in advancedLessons){
+    final n=s.questions.indexed.where((e)=>academyLastAnswer(l,'advanced',advancedQuestionId(s,e.$1))==false).length;
+    if(n>0)result.add(AcademyWeakness('advanced:${s.id}','مختبر اللغة المتقدمة',s.title,n,()=>AcademyAdvancedPage(l:l,lesson:s)));
+  }
   for(final task in academyTransferTasks){
     if(academyLastAnswer(l,'transfer',task.id)==false)result.add(AcademyWeakness('transfer:${task.id}','التطبيق الإضافي',l.byId(task.unit)?.title??task.unit,1,()=>AcademyTransferPage(l:l,tasks:[task])));
   }

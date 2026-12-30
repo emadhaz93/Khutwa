@@ -49,6 +49,7 @@ part 'academy_shadowing.dart';
 part 'academy_sentence_game.dart';
 part 'academy_cinema.dart';
 part 'academy_support.dart';
+part 'academy_advanced.dart';
 part 'lina_first_experience.dart';
 part 'academy_dictation.dart';
 part 'lina_world.dart';
@@ -207,6 +208,10 @@ class _ShellState extends State<Shell>{
       GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.school_outlined),
         title:const Text('معلم لينا الشخصي'),subtitle:caption('شرح وتطبيق · ${academyTeacherNext(l,l.level).title}'),
         trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyTeacherPage(l:l)))),
+      if(advancedFor(l.level).isNotEmpty)...[
+        const SizedBox(height:8),
+        GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.edit_note_rounded),title:const Text('مختبر اللغة المتقدمة'),subtitle:caption('نصوص وتحليل وكتابة · ${l.level}'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyAdvancedHub(l:l,level:l.level)))),
+      ],
       DailyHumanPhrase(bank:dailyVoice),
       if (due > 0) ...[
         const SizedBox(height: 16),
@@ -358,6 +363,8 @@ class _ShellState extends State<Shell>{
         SkillTile(icon:Icons.mic_none,title:'مختبر النطق',detail:'اسمع وسجّل وقارن',color:const Color(0xffe6a076),onTap:()=>openExtra(LinaMethodHub(l:l,soundsOnly:true))),
         SkillTile(icon:Icons.edit_note_rounded,title:'الكتابة',detail:'استرجع واكتب',color:const Color(0xff8dc5e9),onTap:(){final refs=[for(final u in l.forLevel(l.level))for(int i=0;i<u.steps.length;i++)if(u.steps[i].kind=='write')QuestionRef(u,i)];if(refs.isNotEmpty)openExtra(ExercisePage(l:l,items:refs.take(5).toList()));}),
       ),
+      const SizedBox(height:8),
+      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.edit_note_rounded),title:const Text('مختبر اللغة المتقدمة'),subtitle:caption('B1–C2 · قراءة وتحليل وكتابة'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyAdvancedHub(l:l,level:l.level)))),
       const SizedBox(height:8),
       GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.record_voice_over_outlined),title:const Text('Shadowing · التقليد الصوتي'),
         subtitle:caption('استمع وكرّر مع التسجيلات البشرية'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyShadowingHub(l:l)))),
