@@ -197,6 +197,10 @@ class _ShellState extends State<Shell>{
           title:const Text('جديد على الألمانية؟'),subtitle:caption('ابدأ بالأحرف والأصوات ثم تعلّم تكوين الجمل.'),
           trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyFoundationPage(l:l)))),
       ],
+      const SizedBox(height:10),
+      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.school_outlined),
+        title:const Text('معلم لينا الشخصي'),subtitle:caption('شرح وتطبيق · ${academyTeacherNext(l,l.level).title}'),
+        trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyTeacherPage(l:l)))),
       DailyHumanPhrase(bank:dailyVoice),
       if (due > 0) ...[
         const SizedBox(height: 16),

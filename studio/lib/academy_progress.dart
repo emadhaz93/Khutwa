@@ -57,7 +57,8 @@ class _AcademyProgressPageState extends State<AcademyProgressPage>{
       body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
         LinaCoach(title:'اعرف ماذا تتدرّب بعد',message:'هذه نتائج تمارينك المسجلة على الجهاز. لا تمثل نسبة طلاقتك أو مستواك المعتمد.',mood:'welcome'),
         const SizedBox(height:12),
-        TextButton.icon(onPressed:()=>open(AcademyTeacherPage(l:l)),icon:const Icon(Icons.school_outlined),label:const Text('معلم لينا الشخصي')),
+        completion('معلم لينا الشخصي',academyTeacherFor(l.level).where((t)=>academyTeacherMastered(l,t)).length,academyTeacherFor(l.level).length,
+          'موضوعات مستواك التي أجبت عن تدريباتها بشكل صحيح في آخر محاولة.',AcademyTeacherPage(l:l)),
         completion('التأسيس والقواعد',foundationTopics.where((t)=>foundationDone(l,t)).length,foundationTopics.length,
           'موضوعات أُكملت بعد تصحيح جميع الإجابات.',AcademyFoundationPage(l:l)),
         completion('تصريف الأفعال',academyVerbs.where((v)=>foundationDone(l,v.topic)).length,academyVerbs.length,

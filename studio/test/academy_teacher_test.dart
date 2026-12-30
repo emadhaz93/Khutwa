@@ -4,15 +4,34 @@ import 'package:studio/main.dart';
 import 'package:studio/learning.dart';
 void main(){
   TestWidgetsFlutterBinding.ensureInitialized();
-  test('teacher covers six levels and has unambiguous answers',()async{
-    SharedPreferences.setMockInitialValues({});
-    final l=await Learning.load();
-    expect(academyTeacherTasks.map((t)=>t.level).toList(),['A1','A2','B1','B2','C1','C2']);
+  setUp(()=>SharedPreferences.setMockInitialValues({}));
+  test('36 teacher topics cover six bands with unique stable ids and correct options',()async{
+    expect(academyTeacherTasks.length,36);
+    expect(academyTeacherTasks.map(academyTeacherId).toSet().length,36);
+    for(final level in Learning.levels)expect(academyTeacherFor(level).length,6);
     for(final task in academyTeacherTasks){
+      expect(task.options.toSet().length,3);
       expect(task.options.where((o)=>o==task.answer).length,1);
-      expect(academyTeacherNext(l,task.level),task);
+      if(task.recallPrompt.isNotEmpty){
+        expect(task.recallAnswer,isNotEmpty);
+        expect(task.acceptsRecall(task.recallAnswer),isTrue);
+        expect(task.acceptsRecall(''),isFalse);
+      }
     }
-    await saveAcademyAnswer(l,'teacher','B2',true);
-    expect(academyLastAnswer(await Learning.load(),'teacher','B2'),isTrue);
+  });
+  test('next topic requires successful recall when present and survives restart',()async{
+    final l=await Learning.load();
+    final topics=academyTeacherFor('A2');
+    expect(academyTeacherNext(l,'A2'),topics.first);
+    await saveAcademyAnswer(l,'teacher',academyTeacherId(topics.first),true);
+    expect(academyTeacherNext(l,'A2'),topics[1]);
+    final t=topics[1],id=academyTeacherId(topics[1]);
+    await saveAcademyAnswer(l,'teacher',id,true);
+    expect(academyTeacherMastered(l,t),isFalse);
+    await saveAcademyAnswer(l,'teacher_recall',id,true);
+    final restored=await Learning.load();
+    expect(academyTeacherMastered(restored,t),isTrue);
+    expect(academyTeacherNext(restored,'A2'),topics[2]);
+    expect(restored.attempted,0);
   });
 }
