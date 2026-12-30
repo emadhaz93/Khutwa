@@ -43,6 +43,7 @@ part 'academy_privacy.dart';
 part 'academy_written.dart';
 part 'academy_progress.dart';
 part 'academy_teacher.dart';
+part 'lina_first_experience.dart';
 part 'academy_dictation.dart';
 part 'lina_world.dart';
 part 'daily_life.dart';
@@ -139,7 +140,7 @@ class _ShellState extends State<Shell>{
     if(mounted)setState((){});
   }
   @override Widget build(BuildContext context){
-    if(!l.started){if(!welcomed)return Theme(data:auroraTheme(Theme.of(context),night),child:WelcomePage(onStart:()=>setState(()=>welcomed=true),night:night,onToggle:()=>preference(nightPreference,!night)));return Theme(data:auroraTheme(Theme.of(context),night),child:PrismOnboarding(l:l,onDone:()=>setState((){}),onBack:()=>setState(()=>welcomed=false)));}
+    if(!l.started){if(!welcomed)return Theme(data:auroraTheme(Theme.of(context),night),child:WelcomePage(onStart:()=>setState(()=>welcomed=true),onTry:()async{final start=await Navigator.push<bool>(context,MaterialPageRoute(builder:(_)=>Theme(data:auroraTheme(Theme.of(context),night),child:LinaFirstExperience(l:l))));if(mounted&&start==true)setState(()=>welcomed=true);},night:night,onToggle:()=>preference(nightPreference,!night)));return Theme(data:auroraTheme(Theme.of(context),night),child:PrismOnboarding(l:l,onDone:()=>setState((){}),onBack:()=>setState(()=>welcomed=false)));}
     return Theme(data:auroraTheme(Theme.of(context),night),child:AnnotatedRegion<SystemUiOverlayStyle>(
       value:night?SystemUiOverlayStyle.light.copyWith(statusBarColor:Colors.transparent,systemNavigationBarColor:const Color(0xff121e35)):SystemUiOverlayStyle.dark.copyWith(statusBarColor:Colors.transparent,systemNavigationBarColor:const Color(0xffeee7fb)),
       child:Scaffold(

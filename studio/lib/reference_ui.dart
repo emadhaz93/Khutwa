@@ -1,10 +1,10 @@
 part of 'main.dart';
 
 class WelcomePage extends StatelessWidget{
-  const WelcomePage({super.key,required this.onStart,this.night=false,this.onToggle});
+  const WelcomePage({super.key,required this.onStart,this.night=false,this.onToggle,this.onTry});
   final VoidCallback onStart;
   final bool night;
-  final VoidCallback? onToggle;
+  final VoidCallback? onToggle,onTry;
   @override Widget build(BuildContext context)=>Scaffold(body:GlassBackdrop(child:SafeArea(child:Center(child:ConstrainedBox(
     constraints:const BoxConstraints(maxWidth:500),
     child:SingleChildScrollView(padding:const EdgeInsets.all(20),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
@@ -29,7 +29,11 @@ class WelcomePage extends StatelessWidget{
         const SizedBox(height:6),
       ])),
       const SizedBox(height:18),
-      PrismAction(label:'ابدأ الآن',onTap:onStart,icon:Icons.arrow_forward_rounded),
+      if(onTry!=null)...[
+        PrismAction(label:'جرّب أول محادثة الآن',onTap:onTry,icon:Icons.play_circle_outline),
+        const SizedBox(height:6),
+        TextButton(onPressed:onStart,child:const Text('ابدأ الآن')),
+      ]else PrismAction(label:'ابدأ الآن',onTap:onStart,icon:Icons.arrow_forward_rounded),
       const SizedBox(height:10),
       Center(child:caption('تقدّمك محفوظ على جهازك دون حساب.')),
     ])),
