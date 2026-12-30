@@ -19,6 +19,12 @@ class MainActivity : FlutterActivity() {
                 "status" -> result.success(FocusReminder.enabled(this) && FocusReminder.allowed(this))
                 "disable" -> { FocusReminder.disable(this); result.success(false) }
                 "preview" -> result.success(FocusReminder.preview(this))
+                "settings" -> result.success(FocusReminder.settings(this))
+                "setTime" -> {
+                    val hour = call.argument<Int>("hour")
+                    val minute = call.argument<Int>("minute")
+                    result.success(hour != null && minute != null && FocusReminder.setTime(this, hour, minute))
+                }
                 "enable" -> {
                     if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                         if (permissionResult != null) { result.error("BUSY", "Permission request already open", null) }
@@ -54,7 +60,19 @@ object FocusReminder {
         FocusQuestion("ما أداة تعريف Bahnhof؟", "die", "der", 1, "der Bahnhof = محطة القطار."),
         FocusQuestion("أكمل: Ich fahre ___ Berlin.", "nach", "aus", 0, "nach Berlin تعني إلى برلين."),
         FocusQuestion("ما معنى trotzdem؟", "مع ذلك", "لأن", 0, "trotzdem رابط استدراك."),
-        FocusQuestion("أكمل: Wir fahren mit ___ Bus.", "den", "dem", 1, "mit يتبعه Dativ: dem Bus.")
+        FocusQuestion("أكمل: Wir fahren mit ___ Bus.", "den", "dem", 1, "mit يتبعه Dativ: dem Bus."),
+        FocusQuestion("ما معنى geschlossen؟", "مغلق", "مفتوح", 0, "geschlossen = مغلق."),
+        FocusQuestion("أكمل: Du ___ Deutsch.", "lerne", "lernst", 1, "مع du نقول lernst."),
+        FocusQuestion("ما جمع das Buch؟", "Bücher", "Buche", 0, "die Bücher = الكتب."),
+        FocusQuestion("ما معنى pünktlich؟", "في الموعد", "متأخر", 0, "pünktlich تعني في الموعد."),
+        FocusQuestion("أكمل: Ich warte ___ den Bus.", "mit", "auf", 1, "warten auf + Akkusativ."),
+        FocusQuestion("أي جملة صحيحة؟", "Heute ich arbeite.", "Heute arbeite ich.", 1, "الفعل المصرف في الموقع الثاني."),
+        FocusQuestion("ما معنى obwohl؟", "رغم أن", "لكي", 0, "obwohl تربط بين أمرين متناقضين."),
+        FocusQuestion("أكمل: Der Brief ___ geschrieben.", "wird", "hat", 0, "المبني للمجهول: wird geschrieben."),
+        FocusQuestion("ما معنى spätestens؟", "على أبعد تقدير", "في وقت مبكر", 0, "spätestens = على أبعد تقدير."),
+        FocusQuestion("اختر معنى lediglich.", "دائمًا", "فقط", 1, "lediglich = فقط."),
+        FocusQuestion("ما معنى nicht zwangsläufig؟", "ليس بالضرورة", "مستحيل", 0, "ينفي ضرورة النتيجة، لا إمكانها."),
+        FocusQuestion("أكمل: Ich habe vor, Deutsch ___ lernen.", "zu", "um", 0, "vorhaben + Infinitiv mit zu.")
     )
     private fun prefs(c: Context) = c.getSharedPreferences(PREF, Context.MODE_PRIVATE)
     private fun manager(c: Context) = c.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -67,9 +85,21 @@ object FocusReminder {
         return true
     }
     private fun tick(c: Context): PendingIntent = PendingIntent.getBroadcast(c, 101, Intent(c, FocusReceiver::class.java).setAction("khutwa.focus.tick"), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+    fun settings(c: Context): Map<String, Int> = mapOf(
+        "hour" to prefs(c).getInt("hour",19),
+        "minute" to prefs(c).getInt("minute",0),
+        "answered" to prefs(c).getInt("answered",0),
+        "correct" to prefs(c).getInt("correct",0)
+    )
+    fun setTime(c: Context, hour: Int, minute: Int): Boolean {
+        if (hour !in 0..23 || minute !in 0..59) return false
+        val ok = prefs(c).edit().putInt("hour",hour).putInt("minute",minute).commit()
+        if (ok && enabled(c)) schedule(c)
+        return ok
+    }
     fun schedule(c: Context) {
         if (!enabled(c)) return
-        val next = Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY,19); set(Calendar.MINUTE,0); set(Calendar.SECOND,0); set(Calendar.MILLISECOND,0); if(timeInMillis <= System.currentTimeMillis()) add(Calendar.DAY_OF_YEAR,1) }
+        val next = Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY,prefs(c).getInt("hour",19)); set(Calendar.MINUTE,prefs(c).getInt("minute",0)); set(Calendar.SECOND,0); set(Calendar.MILLISECOND,0); if(timeInMillis <= System.currentTimeMillis()) add(Calendar.DAY_OF_YEAR,1) }
         alarm(c).setInexactRepeating(AlarmManager.RTC_WAKEUP, next.timeInMillis, AlarmManager.INTERVAL_DAY, tick(c))
     }
     fun enable(c: Context) { prefs(c).edit().putBoolean("enabled",true).apply(); schedule(c) }
@@ -140,8 +170,11 @@ object FocusReminder {
         if(!enabled(c)||!allowed(c))return
         val d=intent.getIntExtra("day",-1);val i=intent.getIntExtra("index",-1);val a=intent.getIntExtra("choice",-1)
         if(d!=day()||d!=prefs(c).getInt("question_day",-2)||i!=prefs(c).getInt("question_index",-2)||i !in questions.indices||a !in 0..1)return
-        prefs(c).edit().remove("question_day").apply()
         val q=questions[i]
+        val stored = prefs(c).edit().remove("question_day")
+            .putInt("answered",prefs(c).getInt("answered",0)+1)
+            .putInt("correct",prefs(c).getInt("correct",0)+(if(a==q.correct) 1 else 0)).commit()
+        if(!stored)return
         try { manager(c).notify(ID,builder(c).setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentTitle(if(a==q.correct) "أحسنت!" else "تعلّم من الإجابة")
             .setContentText(q.explanation).setStyle(Notification.BigTextStyle().bigText(q.explanation))

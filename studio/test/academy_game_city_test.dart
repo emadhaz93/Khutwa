@@ -75,9 +75,17 @@ void main(){
     await tester.ensureVisible(find.byType(SwitchListTile));await tester.tap(find.byType(SwitchListTile));await tester.pumpAndSettle();
     expect(calls.last,'disable');
   });
+  testWidgets('memory sprint starts in timed mode', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    await tester.pumpWidget(MaterialApp(home:AcademyMemoryGame(l:l,initialTimed:true)));
+    await tester.pumpAndSettle();
+    expect(find.text('سباق الذاكرة'),findsOneWidget);
+    expect(tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,isTrue);
+  });
   testWidgets('English greeting uses real logo and dismisses to existing app',(tester)async{
     await tester.pumpWidget(const MaterialApp(home:LinaLaunchGreeting(child:Text('Existing shell'))));
     expect(find.text('Khutwa Lina'),findsOneWidget);
+    expect(find.text('Learn. Play. Connect.'),findsOneWidget);
     expect(find.byType(Image),findsOneWidget);
     await tester.tap(find.text('متابعة'));await tester.pumpAndSettle();
     expect(find.text('Existing shell'),findsOneWidget);

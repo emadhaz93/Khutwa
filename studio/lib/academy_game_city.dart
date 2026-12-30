@@ -1,7 +1,7 @@
 part of 'main.dart';
 
 class LinaLaunchGreeting extends StatefulWidget{
-  const LinaLaunchGreeting({super.key,required this.child,this.duration=const Duration(milliseconds:1200)});
+  const LinaLaunchGreeting({super.key,required this.child,this.duration=const Duration(milliseconds:2200)});
   final Widget child;
   final Duration duration;
   @override State<LinaLaunchGreeting> createState()=>_LinaLaunchGreetingState();
@@ -16,7 +16,8 @@ class _LinaLaunchGreetingState extends State<LinaLaunchGreeting>{
     backgroundColor:const Color(0xff211a35),body:SafeArea(child:Center(child:Padding(padding:const EdgeInsets.all(20),child:Column(mainAxisSize:MainAxisSize.min,children:[
       brandLogo(size:112),const SizedBox(height:18),
       const Text('Khutwa Lina',textDirection:TextDirection.ltr,textAlign:TextAlign.center,style:TextStyle(color:Colors.white,fontSize:32,fontWeight:FontWeight.w800)),
-      const SizedBox(height:10),const Text('أهلًا بك! كل خطوة تقرّبك من لغة جديدة.',textAlign:TextAlign.center,style:TextStyle(color:Color(0xffe3d8f8),fontSize:16)),
+      const SizedBox(height:8),const Text('Learn. Play. Connect.',textDirection:TextDirection.ltr,textAlign:TextAlign.center,style:TextStyle(color:Color(0xfff9d48d),fontSize:18,fontWeight:FontWeight.w700)),
+      const SizedBox(height:10),const Text('أهلًا بك في عالم لينا! تعلّم الألمانية والعب وتقدّم خطوة كل يوم.',textAlign:TextAlign.center,style:TextStyle(color:Color(0xffe3d8f8),fontSize:16)),
       const SizedBox(height:14),TextButton(onPressed:finish,child:const Text('متابعة',style:TextStyle(color:Colors.white))),
     ])))));
 }
@@ -61,6 +62,7 @@ class AcademyGameCity extends StatelessWidget{
         ('عِش في ألمانيا','مهمات واقعية متعددة الخطوات مع وثائق ورسائل ألمانية',Icons.map_outlined,const Color(0xffa8c8fb),AcademyLifeHub(l:l,detective:false)),
         ('المحقق الألماني','اقرأ الأدلة واستنتج الحل دون تخمين',Icons.search_rounded,const Color(0xfff5d486),AcademyLifeHub(l:l,detective:true)),
         ('توصيات لينا','تدريب شخصي مبني على أخطائك المسجلة',Icons.auto_awesome_outlined,const Color(0xffb5b2f4),AcademyLifeCoach(l:l)),
+        ('سباق الذاكرة','اختبر سرعتك دون عدّ تنازلي، وحاول تحسين رقمك الشخصي',Icons.speed_rounded,const Color(0xfff5d486),AcademyMemoryGame(l:l,initialTimed:true)),
         ('حديقة الذاكرة','احفظ 6 كلمات من مستواك ثم استرجع معانيها',Icons.psychology_outlined,const Color(0xffb5b2f4),AcademyMemoryGame(l:l)),
         ('مختبر الاسترجاع','استرجع الكلمة الألمانية كتابةً من معناها',Icons.edit_note_rounded,const Color(0xfff5d486),AcademyRecallGame(l:l)),
         ('برج الجمل','كوّن جملًا صحيحة من A1 إلى C2',Icons.extension_outlined,const Color(0xff8ddbd7),AcademyGamesHub(l:l)),
@@ -79,8 +81,9 @@ class AcademyGameCity extends StatelessWidget{
 }
 
 class AcademyMemoryGame extends StatefulWidget{
-  const AcademyMemoryGame({super.key,required this.l});
+  const AcademyMemoryGame({super.key,required this.l,this.initialTimed=false});
   final Learning l;
+  final bool initialTimed;
   @override State<AcademyMemoryGame> createState()=>_AcademyMemoryGameState();
 }
 class _AcademyMemoryGameState extends State<AcademyMemoryGame> with WidgetsBindingObserver{
@@ -88,7 +91,8 @@ class _AcademyMemoryGameState extends State<AcademyMemoryGame> with WidgetsBindi
   late List<MemoryWord> pool=memoryWords(widget.l,level);
   late List<MemoryWord> cards=memoryRound(pool,0);
   int round=0,at=0,score=0,stage=0,seconds=0;
-  bool timed=false,busy=false;
+  late bool timed=widget.initialTimed;
+  bool busy=false;
   bool? right;
   String error='';
   final watch=Stopwatch();
@@ -121,7 +125,7 @@ class _AcademyMemoryGameState extends State<AcademyMemoryGame> with WidgetsBindi
     if(mounted)setState((){busy=false;stage=2;});
   }
   @override Widget build(BuildContext context)=>Theme(data:auroraTheme(Theme.of(context),widget.l.prefs.getBool(nightPreference)??true),child:Builder(builder:(context)=>Scaffold(
-    appBar:AppBar(title:const Text('حديقة الذاكرة')),
+    appBar:AppBar(title:Text(widget.initialTimed?'سباق الذاكرة':'حديقة الذاكرة')),
     body:GlassBackdrop(child:ListView(key:ValueKey('$stage-$at'),padding:const EdgeInsets.all(16),children:[
       if(stage==0)...[
         LinaCoach(title:'لاحظ ثم استرجع',message:'ادرس الكلمات دون حد زمني. بعد ذلك اختر معناها من الذاكرة. يمكنك اختيار قياس سرعة الإجابات دون عدّ تنازلي.',mood:'welcome'),
@@ -184,12 +188,45 @@ class _AcademyFocusSettingsState extends State<AcademyFocusSettings>{
     }catch(_){if(mounted)setState(()=>status='تعذّر عرض السؤال التجريبي.');}
     finally{if(mounted)setState(()=>loading=false);}
   }
+  Future<void> focusOptions()async{
+    if(loading)return;
+    setState(()=>loading=true);
+    try{
+      final config=await channel.invokeMapMethod<String,int>('settings')??{};
+      if(!mounted)return;
+      final hour=(config['hour']??19).clamp(0,23).toInt();
+      final minute=(config['minute']??0).clamp(0,59).toInt();
+      final count=config['answered']??0;
+      final correct=config['correct']??0;
+      final result=await showDialog<int>(context:context,builder:(ctx)=>AlertDialog(
+        title:const Text('وقت التركيز ونتائجك'),
+        content:Column(mainAxisSize:MainAxisSize.min,children:[
+          Text('أجبت عن $count سؤالًا يوميًا · $correct صحيحة'),
+          const SizedBox(height:12),
+          Text('وقت الإشعار الحالي: ${hour.toString().padLeft(2,'0')}:${minute.toString().padLeft(2,'0')}'),
+          const SizedBox(height:8),
+          TextButton(onPressed:()async{
+            final time=await showTimePicker(context:ctx,initialTime:TimeOfDay(hour:hour,minute:minute));
+            if(time!=null&&ctx.mounted)Navigator.pop(ctx,time.hour*60+time.minute);
+          },child:const Text('اختر وقتًا مناسبًا')),
+        ]),
+        actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('إغلاق'))],
+      ));
+      if(!mounted)return;
+      if(result!=null){
+        final saved=await channel.invokeMethod<bool>('setTime',{'hour':result~/60,'minute':result%60})??false;
+        if(mounted)setState(()=>status=saved?'تم حفظ وقت السؤال اليومي.':'تعذّر حفظ الوقت.');
+      }
+    }catch(_){if(mounted)setState(()=>status='تعذّر قراءة إعدادات التركيز.');}
+    finally{if(mounted)setState(()=>loading=false);}
+  }
   @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('سؤال التركيز اليومي')),body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
-    LinaCoach(title:'لحظة قصيرة للتعلّم',message:'عند تفعيل الخيار، يظهر سؤال ألماني قصير مرة يوميًا تقريبًا حول الساعة السابعة مساءً. اختر الإجابة من الإشعار نفسه، ثم اقرأ التصحيح.',mood:'welcome'),
+    LinaCoach(title:'لحظة قصيرة للتعلّم',message:'عند تفعيل الخيار، يظهر سؤال ألماني قصير مرة يوميًا في الوقت الذي تختاره (السابعة مساءً افتراضيًا). اختر الإجابة من الإشعار نفسه، ثم اقرأ التصحيح.',mood:'welcome'),
     const SizedBox(height:12),
     GlassPanel(child:SwitchListTile(title:const Text('تفعيل السؤال اليومي'),subtitle:caption('إيقافه متاح في أي وقت'),value:enabled,onChanged:loading?null:toggle)),
     const SizedBox(height:10),
     PrismAction(label:'جرّب إشعارًا الآن',onTap:enabled&&!loading?preview:null,icon:Icons.notifications_active_outlined),
+    TextButton.icon(onPressed:loading?null:focusOptions,icon:const Icon(Icons.schedule),label:const Text('وقت التركيز ونتائجي')),
     if(loading)const LinearProgressIndicator(),
     if(status.isNotEmpty)Text(status),
     const SizedBox(height:8),caption('قد يؤخر Android الإشعار لتوفير البطارية. لا يحتاج إلى الإنترنت، ولا يرسل إجاباتك إلى الخادم. لا توجد عقوبة على تجاهل السؤال.'),
