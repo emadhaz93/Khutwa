@@ -48,6 +48,7 @@ part 'academy_review.dart';
 part 'academy_shadowing.dart';
 part 'academy_sentence_game.dart';
 part 'academy_cinema.dart';
+part 'academy_support.dart';
 part 'lina_first_experience.dart';
 part 'academy_dictation.dart';
 part 'lina_world.dart';
@@ -576,7 +577,7 @@ class _ExercisePageState extends State<ExercisePage>{
   Widget themed(BuildContext context){
     if(finished)return result(context);
     final kind={'listen':'استماع','choose':'فهم واختيار','order':'ترتيب الجملة','write':'كتابة'}[e.kind]??'تدريب';
-    return Scaffold(appBar:AppBar(leading:IconButton(icon:const Icon(Icons.close_rounded),onPressed:()=>Navigator.pop(context)),title:progress((at+(checked?1:0))/widget.items.length),actions:[Padding(padding:const EdgeInsetsDirectional.only(end:18),child:Text('${at+1} / ${widget.items.length}',textDirection:TextDirection.ltr))]),body:GlassBackdrop(child:SingleChildScrollView(key:ValueKey(at),padding:const EdgeInsets.all(18),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+    return Scaffold(appBar:AppBar(leading:IconButton(icon:const Icon(Icons.close_rounded),onPressed:()=>Navigator.pop(context)),title:progress((at+(checked?1:0))/widget.items.length),actions:[if(widget.challengeKey==null)IconButton(tooltip:'مساعدة في الدرس',onPressed:saving?null:()=>openStudySupport(context,widget.l,ref.unit),icon:const Icon(Icons.help_outline)),Padding(padding:const EdgeInsetsDirectional.only(end:18),child:Text('${at+1} / ${widget.items.length}',textDirection:TextDirection.ltr))]),body:GlassBackdrop(child:SingleChildScrollView(key:ValueKey(at),padding:const EdgeInsets.all(18),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
       panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[Flexible(child:badge(widget.challengeKey!=null?'تحدي اليوم':widget.unit==null?'مراجعة':'${ref.unit.level} · $kind',color:Colors.white)),const SizedBox(width:8),const Icon(Icons.auto_awesome,color:gold)]),const SizedBox(height:10),Text(ref.unit.title,style:const TextStyle(color:Colors.white,fontSize:21,fontWeight:FontWeight.w800)),Text(ref.unit.goal,style:const TextStyle(color:Color(0xffcbe7df),fontSize:13))]),color:navy),
       const SizedBox(height:18),heading(e.question),
       if(ref.unit.kind!='lesson')

@@ -83,6 +83,8 @@ class _AcademyProgressPageState extends State<AcademyProgressPage>{
           title:const Text('سينما لينا'),subtitle:caption('فهم المشاهد واسترجاع العبارات'),
           trailing:const Icon(Icons.chevron_left),onTap:()=>open(AcademyCinemaHub(l:l)))),
         const SizedBox(height:8),
+        completion('التطبيق الإضافي A1',academyTransferTasks.where((t)=>academyLastAnswer(l,'transfer',t.id)==true).length,academyTransferTasks.length,
+          'تطبيقات كتابية مستقلة عن درجة الدرس.',AcademyTransferHub(l:l)),
         completion('تركيب الجمل',academySentencesFor(l.level).where((s)=>academyLastAnswer(l,'sentence_game',s.id)==true).length,academySentencesFor(l.level).length,
           'جمل مستواك التي رتّبتها بصورة صحيحة في آخر محاولة.',AcademyGamesHub(l:l)),
         completion('نماذج الامتحانات',academyModulesFor(true).where((m)=>academyModuleMarks(l,m)!=null).length,academyModulesFor(true).length,

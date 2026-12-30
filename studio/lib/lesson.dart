@@ -179,7 +179,7 @@ class _BriefPageState extends State<BriefPage> {
   Widget themed(BuildContext context) => DefaultTabController(length:3,
     child:Scaffold(appBar:AppBar(
       title:Text(u.title,maxLines:2,style:const TextStyle(fontSize:17,fontWeight:FontWeight.w800)),
-      actions:[Padding(padding:const EdgeInsetsDirectional.only(end:14),child:badge(u.level))],
+      actions:[IconButton(tooltip:'مساعدة في الدرس',onPressed:()=>openStudySupport(context,widget.l,u),icon:const Icon(Icons.help_outline)),Padding(padding:const EdgeInsetsDirectional.only(end:14),child:badge(u.level))],
       bottom:TabBar(labelColor:auroraAccent(context),unselectedLabelColor:auroraMuted(context),indicatorColor:auroraAccent(context),
         labelPadding:const EdgeInsets.symmetric(horizontal:3),tabs:[
           Tab(text:reading?'النص':dialogue?'الحوار':'الأمثلة'),

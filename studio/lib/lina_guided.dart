@@ -210,6 +210,7 @@ class _LinaGuidedPageState extends State<LinaGuidedPage>{
         if(!practice)...[
           const SizedBox(height:8),
           GlassPanel(padding:const EdgeInsets.all(10),child:Column(children:[
+            ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.school_outlined),title:const Text('مساعدة وتطبيق إضافي'),subtitle:caption('شرح ومواقف جديدة دون درجات'),onTap:()=>openStudySupport(context,widget.l,widget.unit)),
             ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.headphones_rounded),title:const Text('استمع وافهم'),subtitle:caption('تدريب سمعي لهذا الموضوع'),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyListeningPage(l:widget.l,unit:widget.unit)))),
             ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.menu_book_rounded),title:const Text('مفردات الدرس'),subtitle:caption('الأسماء مع الأداة والجمع'),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyDictionaryPage(l:widget.l,unit:widget.unit)))),
           ])),
