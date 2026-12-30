@@ -61,6 +61,8 @@ class _AcademyProgressPageState extends State<AcademyProgressPage>{
           title:const Text('حصتي اليومية مع لينا'),subtitle:caption(dailyStudyStatus(l)),
           trailing:const Icon(Icons.chevron_left),onTap:()=>open(AcademyDailyStudyPage(l:l)))),
         const SizedBox(height:8),
+        evidence('طبيب القواعد',academyEvidence(l,'grammar_doctor',grammarDoctorItems.where((item)=>item.level==l.level).map((item)=>item.id)),
+          'تصحيح نماذج نحوية محددة، وليس تحليلًا عامًا للنصوص.',()=>open(AcademyGrammarDoctor(l:l))),
         for(final mode in TypingMode.values)evidence('الكتابة · ${typingModeLabel(mode)}',
           academyEvidence(l,typingKind(mode),[for(final sentences in [false,true])...typingItems(l,l.level,sentences).map((item)=>item.id)]),
           'مطابقة النموذج الإملائي لمستواك؛ لا تقيس مهارة التعبير الحر.',()=>open(AcademyTypingHub(l:l))),

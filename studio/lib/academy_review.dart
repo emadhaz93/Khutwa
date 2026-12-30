@@ -64,6 +64,10 @@ List<AcademyWeakness> academyWeaknesses(Learning l){
       }
     }
   }
+  for(final level in Learning.levels){
+    final wrong=grammarDoctorItems.where((item)=>item.level==level&&academyLastAnswer(l,'grammar_doctor',item.id)==false).toList();
+    if(wrong.isNotEmpty)result.add(AcademyWeakness('grammar-doctor:$level','طبيب القواعد',level,wrong.length,()=>AcademyGrammarDoctor(l:l,initialLevel:level,items:wrong)));
+  }
   final check=AcademyCheckResult.load(l);
   if(check!=null&&check.reviewUnits.isNotEmpty)result.add(AcademyWeakness('foundation-check','الاختبارات','اختبار الأساسيات A1',check.reviewUnits.length,()=>AcademyCheckPage(l:l)));
   return result;

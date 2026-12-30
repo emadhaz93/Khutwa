@@ -1,10 +1,12 @@
 part of 'main.dart';
 
-enum TypingMode { copy, missing, recall }
+enum TypingMode { copy, missing, recall, listen, race }
 String typingModeLabel(TypingMode mode)=>switch(mode){
   TypingMode.copy=>'نسخ النموذج',
   TypingMode.missing=>'الأحرف الناقصة',
   TypingMode.recall=>'استرجاع من الذاكرة',
+  TypingMode.listen=>'الإملاء السمعي',
+  TypingMode.race=>'سباق الكتابة',
 };
 String typingKind(TypingMode mode)=>'typing_${mode.name}';
 /// Orthography exercise: preserve German letters, case and punctuation.
@@ -77,7 +79,7 @@ class _AcademyTypingHubState extends State<AcademyTypingHub>{
     for(final mode in TypingMode.values)Padding(padding:const EdgeInsets.only(top:8),child:GlassPanel(child:ListTile(
       leading:Icon(mode==TypingMode.copy?Icons.copy:mode==TypingMode.missing?Icons.extension_outlined:Icons.psychology_outlined),
       title:Text(typingModeLabel(mode)),
-      subtitle:caption(mode==TypingMode.copy?'النموذج ظاهر طوال التدريب':mode==TypingMode.missing?'أكمل الحروف الناقصة واكتب النص بالكامل':'اقرأ ثم أخفِ النموذج واكتبه دون النظر'),
+      subtitle:caption(switch(mode){TypingMode.copy=>'النموذج ظاهر طوال التدريب',TypingMode.missing=>'أكمل الحروف الناقصة واكتب النص بالكامل',TypingMode.recall=>'اقرأ ثم أخفِ النموذج واكتبه دون النظر',TypingMode.listen=>'استمع إلى صوت الجهاز ثم اكتب النص دون رؤيته',TypingMode.race=>'انسخ النص وقِس زمن الكتابة الفعلي ودقتها'}),
       trailing:const Icon(Icons.chevron_left),
       onTap:()async{await Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyTypingPage(l:widget.l,level:level,sentences:sentences,mode:mode)));if(mounted)setState((){});},
     ))),
@@ -93,24 +95,55 @@ class AcademyTypingPage extends StatefulWidget{
   final List<TypingItem>? items;
   @override State<AcademyTypingPage> createState()=>_AcademyTypingPageState();
 }
-class _AcademyTypingPageState extends State<AcademyTypingPage>{
+class _AcademyTypingPageState extends State<AcademyTypingPage> with WidgetsBindingObserver{
   late List<TypingItem> items=widget.items??typingQueue(widget.l,widget.level,widget.sentences,widget.mode);
   final input=TextEditingController();
   int at=0,score=0;
-  bool hidden=false,busy=false,done=false;
+  bool hidden=false,busy=false,done=false,heard=false,playing=false;
+  final watch=Stopwatch();
+  final tts=FlutterTts();
+  bool get race=>widget.mode==TypingMode.race;
+  bool get listening=>widget.mode==TypingMode.listen;
+  bool get canType=>!listening||heard;
+  bool get canShow=>widget.mode==TypingMode.copy||race;
   bool? right;
   String error='';
   TypingItem get current=>items[at];
-  @override void dispose(){input.dispose();super.dispose();}
+  @override void initState(){super.initState();WidgetsBinding.instance.addObserver(this);}
+  @override void didChangeAppLifecycleState(AppLifecycleState state){
+    if(state!=AppLifecycleState.resumed){watch.stop();if(listening)unawaited(tts.stop().then<void>((_){}).catchError((Object _){}));}
+  }
+  @override void dispose(){
+    WidgetsBinding.instance.removeObserver(this);watch.stop();input.dispose();
+    if(listening)unawaited(tts.stop().then<void>((_){}).catchError((Object _){}));
+    super.dispose();
+  }
+  void changed(){if(race&&right==null&&!busy&&!done&&input.text.isNotEmpty)watch.start();setState((){});}
+  Future<void> listen()async{
+    if(playing||busy||right!=null||done)return;
+    setState((){playing=true;error='';});
+    try{
+      final available=await tts.isLanguageAvailable(germanCourseLanguage.voiceLocale);
+      if(available!=true&&available!=1)throw StateError('Unavailable');
+      await tts.setLanguage(germanCourseLanguage.voiceLocale);
+      await tts.setSpeechRate(.36);
+      if(!mounted)return;
+      final result=await tts.speak(current.de);
+      if(result!=1&&result!=true)throw StateError('Unavailable');
+      if(mounted)setState(()=>heard=true);
+    }catch(_){if(mounted)setState(()=>error='الصوت الألماني غير متاح على جهازك. فعّله ثم حاول مجددًا.');}
+    finally{if(mounted)setState(()=>playing=false);}
+  }
   void insert(String c){
-    if(busy||right!=null)return;
+    if(busy||right!=null||!canType||playing)return;
     final value=input.value,sel=value.selection;
     final start=sel.isValid?sel.start:value.text.length,end=sel.isValid?sel.end:value.text.length;
     input.value=TextEditingValue(text:value.text.replaceRange(start,end,c),selection:TextSelection.collapsed(offset:start+c.length));
-    setState((){});
+    changed();
   }
   Future<void> check()async{
-    if(busy||right!=null||input.text.trim().isEmpty||items.isEmpty||done)return;
+    if(busy||playing||!canType||right!=null||input.text.trim().isEmpty||items.isEmpty||done)return;
+    watch.stop();
     final ok=typingMatches(current.de,input.text);
     FocusScope.of(context).unfocus();
     setState((){busy=true;error='';});
@@ -122,11 +155,12 @@ class _AcademyTypingPageState extends State<AcademyTypingPage>{
   }
   void next(){
     if(busy||right==null)return;
-    setState((){if(at+1==items.length){done=true;return;}at++;right=null;hidden=false;input.clear();error='';});
+    if(listening)unawaited(tts.stop().then<void>((_){}).catchError((Object _){}));
+    setState((){if(at+1==items.length){done=true;return;}at++;right=null;hidden=false;heard=false;input.clear();error='';});
   }
   void restart(){
     if(busy)return;
-    setState((){items=widget.items??typingQueue(widget.l,widget.level,widget.sentences,widget.mode);at=0;score=0;right=null;hidden=false;done=false;error='';input.clear();});
+    setState((){items=widget.items??typingQueue(widget.l,widget.level,widget.sentences,widget.mode);at=0;score=0;right=null;hidden=false;heard=false;done=false;error='';input.clear();watch.reset();});
   }
   Widget model(String text)=>Directionality(textDirection:TextDirection.ltr,child:widget.sentences?german(text,size:24):Wrap(
     spacing:4,runSpacing:4,children:[for(final c in text.characters)if(c==' ')const SizedBox(width:8)else Container(
@@ -138,11 +172,12 @@ class _AcademyTypingPageState extends State<AcademyTypingPage>{
     return Scaffold(appBar:AppBar(title:Text(typingModeLabel(widget.mode))),
       bottomNavigationBar:items.isEmpty||done?null:SafeArea(child:Padding(padding:const EdgeInsets.all(12),child:PrismAction(
         label:study?'أخفِ النموذج وابدأ':right==null?'تحقق من الكتابة':at+1==items.length?'النتيجة':'التالي',
-        icon:Icons.arrow_forward,onTap:busy?null:study?()=>setState(()=>hidden=true):right!=null?next:input.text.trim().isEmpty?null:check))),
+        icon:Icons.arrow_forward,onTap:busy||playing?null:study?()=>setState(()=>hidden=true):right!=null?next:!canType||input.text.trim().isEmpty?null:check))),
       body:GlassBackdrop(child:ListView(key:ValueKey('typing-$at-$done'),padding:const EdgeInsets.all(16),children:[
         if(items.isEmpty)const Text('لا توجد نماذج كتابة مناسبة لهذا المستوى.')
         else if(done)...[
           LinaCoach(title:'أكملت جولة الكتابة!',message:'طابقت $score من ${items.length} نماذج. الأخطاء محفوظة في مراجعة الأكاديمية.',mood:'cheer'),
+          if(race)GlassPanel(child:Column(children:[heading('زمن الكتابة: ${(watch.elapsedMilliseconds/1000).toStringAsFixed(1)} ثانية'),Text('الدقة: ${(100*score/items.length).round()}%'),caption('الوقت من أول إدخال إلى التحقق، ولا يشمل قراءة التصحيح أو وقت الخلفية. ليس مقياسًا للطلاقة.')])),
           PrismAction(label:'جولة أخرى',icon:Icons.refresh,onTap:restart),
           TextButton(onPressed:()=>Navigator.pop(context),child:const Text('العودة')),
         ]else...[
@@ -150,21 +185,22 @@ class _AcademyTypingPageState extends State<AcademyTypingPage>{
           const SizedBox(height:12),
           GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
             heading(widget.sentences?'اكتب الجملة':'اكتب الكلمة'),
-            Text(current.ar),
+            if(!listening||right!=null)Text(current.ar),
             const SizedBox(height:10),
-            if(widget.mode==TypingMode.copy||study||right!=null)model(current.de)
+            if(canShow||study||right!=null)model(current.de)
             else if(widget.mode==TypingMode.missing)model(typingMask(current.de))
+            else if(listening)TextButton.icon(onPressed:playing||busy?null:listen,icon:const Icon(Icons.headphones),label:Text(playing?'جارٍ تشغيل الصوت':'استمع إلى الإملاء'))
             else caption('النموذج مخفي الآن. استرجعه من ذاكرتك.'),
-            if(study||right!=null||widget.mode==TypingMode.copy)
+            if(study||right!=null||canShow)
               TextButton.icon(onPressed:()=>speak(context,current.de),icon:const Icon(Icons.volume_up_outlined),label:const Text('استمع إلى النموذج')),
           ])),
           if(!study)...[
             const SizedBox(height:12),
-            TextField(key:const ValueKey('typing-input'),controller:input,enabled:!busy&&right==null,textDirection:TextDirection.ltr,
+            TextField(key:const ValueKey('typing-input'),controller:input,enabled:!busy&&!playing&&canType&&right==null,textDirection:TextDirection.ltr,
               keyboardType:TextInputType.text,autocorrect:false,enableSuggestions:false,textCapitalization:TextCapitalization.none,
-              maxLines:widget.sentences?3:1,onChanged:(_)=>setState((){}),
+              maxLines:widget.sentences?3:1,onChanged:(_)=>changed(),
               decoration:const InputDecoration(labelText:'Deutsch',hintText:'اكتب النص كاملاً',border:OutlineInputBorder())),
-            if(right==null)Wrap(spacing:4,children:[for(final c in ['ä','ö','ü','ß','Ä','Ö','Ü','ẞ'])TextButton(onPressed:busy?null:()=>insert(c),child:Text(c))]),
+            if(right==null)Wrap(spacing:4,children:[for(final c in ['ä','ö','ü','ß','Ä','Ö','Ü','ẞ'])TextButton(onPressed:busy||playing||!canType?null:()=>insert(c),child:Text(c))]),
             if(right!=null)GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
               heading(right!?'أحسنت!':'لنصحح الكتابة'),
               if(!right!)Text(typingDifference(current.de,input.text)),
