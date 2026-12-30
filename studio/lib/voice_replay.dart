@@ -58,13 +58,15 @@ class LocalPracticeAudio implements PracticeAudio {
 }
 
 class VoiceReplayPage extends StatefulWidget{
-  const VoiceReplayPage({super.key,required this.model,required this.translation,this.audio});
+  const VoiceReplayPage({super.key,required this.model,required this.translation,this.audio,this.reference});
   final String model,translation;
   final PracticeAudio? audio;
+  final HumanClip? reference;
   @override State<VoiceReplayPage> createState()=>_VoiceReplayPageState();
 }
 class _VoiceReplayPageState extends State<VoiceReplayPage> with WidgetsBindingObserver{
   late final PracticeAudio audio=widget.audio??LocalPracticeAudio();
+  final referencePlayer=HumanReferencePlayer();
   bool recording=false,hasTake=false,busy=false,foreground=true;
   String message='';
   Timer? limit;
@@ -95,6 +97,7 @@ class _VoiceReplayPageState extends State<VoiceReplayPage> with WidgetsBindingOb
 
   void start()=>perform(()async{
     if(!foreground)return;
+    await referencePlayer.stop();
     final ok=await audio.start();
     if(!mounted||!foreground){await audio.erase();return;}
     setState((){recording=ok;hasTake=false;message=ok?'':'يلزم السماح باستخدام الميكروفون.';});
@@ -116,6 +119,7 @@ class _VoiceReplayPageState extends State<VoiceReplayPage> with WidgetsBindingOb
   @override void didChangeAppLifecycleState(AppLifecycleState state){
     if(state==AppLifecycleState.resumed){foreground=true;return;}
     if(state==AppLifecycleState.paused||state==AppLifecycleState.detached){
+      unawaited(referencePlayer.stop().catchError((Object _){}));
       foreground=false;
       if(!busy)erase();
     }
@@ -123,6 +127,7 @@ class _VoiceReplayPageState extends State<VoiceReplayPage> with WidgetsBindingOb
   @override void dispose(){
     WidgetsBinding.instance.removeObserver(this);
     limit?.cancel();
+    unawaited(referencePlayer.close().catchError((Object _){}));
     final pending=operation;
     ()async{try{await pending;}finally{try{await audio.close();}catch(_){}}}();
     super.dispose();
@@ -137,8 +142,9 @@ class _VoiceReplayPageState extends State<VoiceReplayPage> with WidgetsBindingOb
         german(widget.model,size:25,weight:FontWeight.w800),
         const SizedBox(height:6),Text(widget.translation),
         const SizedBox(height:12),
-        OutlinedButton.icon(onPressed:busy||recording?null:()=>speak(context,widget.model,slow:true),
-          icon:const Icon(Icons.volume_up_outlined),label:const Text('استمع إلى النموذج ببطء')),
+        OutlinedButton.icon(onPressed:busy||recording?null:()=>perform(()async{
+          if(widget.reference!=null){await referencePlayer.play(widget.reference!.file);}else{await speak(context,widget.model,slow:true);}
+        }),icon:const Icon(Icons.volume_up_outlined),label:Text(widget.reference==null?'استمع إلى النموذج ببطء':'استمع إلى التسجيل البشري')),
       ]),color:mint),
       const SizedBox(height:16),
       panel(Column(children:[

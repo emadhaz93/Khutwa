@@ -45,6 +45,7 @@ part 'academy_progress.dart';
 part 'academy_teacher.dart';
 part 'academy_modules.dart';
 part 'academy_review.dart';
+part 'academy_shadowing.dart';
 part 'lina_first_experience.dart';
 part 'academy_dictation.dart';
 part 'lina_world.dart';
@@ -354,6 +355,9 @@ class _ShellState extends State<Shell>{
         SkillTile(icon:Icons.mic_none,title:'مختبر النطق',detail:'اسمع وسجّل وقارن',color:const Color(0xffe6a076),onTap:()=>openExtra(LinaMethodHub(l:l,soundsOnly:true))),
         SkillTile(icon:Icons.edit_note_rounded,title:'الكتابة',detail:'استرجع واكتب',color:const Color(0xff8dc5e9),onTap:(){final refs=[for(final u in l.forLevel(l.level))for(int i=0;i<u.steps.length;i++)if(u.steps[i].kind=='write')QuestionRef(u,i)];if(refs.isNotEmpty)openExtra(ExercisePage(l:l,items:refs.take(5).toList()));}),
       ),
+      const SizedBox(height:8),
+      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.record_voice_over_outlined),title:const Text('Shadowing · التقليد الصوتي'),
+        subtitle:caption('استمع وكرّر مع التسجيلات البشرية'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyShadowingHub(l:l)))),
       const SizedBox(height:8),
       GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.hearing_outlined),title:const Text('الإملاء الألماني'),subtitle:caption('13 جملة · استمع واكتب دون رؤية النص'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyDictationPage(l:l)))),
       const SizedBox(height:8),
