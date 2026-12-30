@@ -46,6 +46,7 @@ part 'academy_teacher.dart';
 part 'academy_modules.dart';
 part 'academy_review.dart';
 part 'academy_shadowing.dart';
+part 'academy_sentence_game.dart';
 part 'lina_first_experience.dart';
 part 'academy_dictation.dart';
 part 'lina_world.dart';
@@ -376,6 +377,9 @@ class _ShellState extends State<Shell>{
       ])),
       const SizedBox(height:8),
       SkillTile(icon:Icons.map_outlined,title:'دليل الحياة',detail:'عبارات تحتاجها في ألمانيا',color:const Color(0xffb6b8e8),onTap:()=>openExtra(LifeGuide(l:l)),wide:true),
+      const SizedBox(height:8),
+      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.extension_outlined),title:const Text('ألعاب لينا'),
+        subtitle:caption('تركيب الجمل · مطابقة الكلمات · تحديات'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyGamesHub(l:l)))),
       const SizedBox(height:8),
       GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const LinaGlyph(icon:Icons.bolt_outlined,accent:Color(0xfff8dfaa)),title:Text(pending==null?'تحدي اليوم':'تابع التحدّي'),subtitle:caption('خمس أسئلة مركزة'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(DailyHub(l:l)))),
     ];

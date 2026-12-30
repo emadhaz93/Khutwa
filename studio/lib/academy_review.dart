@@ -29,6 +29,10 @@ List<AcademyWeakness> academyWeaknesses(Learning l){
         'سؤال الصورة ${academyPictureWords.indexOf(word)+1}',1,()=>AcademyPicturePage(l:l,practice:true,onlyWord:word,onlyArticle:article)));
     }
   }
+  for(final level in Learning.levels){
+    final n=academySentencesFor(level).where((s)=>academyLastAnswer(l,'sentence_game',s.id)==false).length;
+    if(n>0)result.add(AcademyWeakness('sentence-game:$level','تركيب الجمل','تركيب الجمل · $level',n,()=>AcademySentenceGame(l:l,level:level)));
+  }
   for(final m in academyModules){
     final marks=academyModuleMarks(l,m);
     final n=marks?.where((v)=>!v).length??0;

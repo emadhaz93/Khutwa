@@ -80,7 +80,7 @@ class _AcademyShadowingPageState extends State<AcademyShadowingPage> with Widget
     if(busy||!foreground||finished)return;
     if(playing){
       setState((){playing=false;busy=true;});
-      try{await player.stop();}finally{if(mounted)setState(()=>busy=false);}
+      try{await player.stop();}catch(_){if(mounted)setState(()=>error='تعذّر إيقاف التسجيل.');}finally{if(mounted)setState(()=>busy=false);}
       return;
     }
     setState((){busy=true;playing=true;error='';heard=false;});

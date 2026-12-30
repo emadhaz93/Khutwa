@@ -79,6 +79,8 @@ class _AcademyProgressPageState extends State<AcademyProgressPage>{
           title:const Text('التقليد الصوتي'),subtitle:caption('تكرار التسجيلات البشرية ومراجعة صوتك بنفسك'),
           trailing:const Icon(Icons.chevron_left),onTap:()=>open(AcademyShadowingHub(l:l)))),
         const SizedBox(height:8),
+        completion('تركيب الجمل',academySentencesFor(l.level).where((s)=>academyLastAnswer(l,'sentence_game',s.id)==true).length,academySentencesFor(l.level).length,
+          'جمل مستواك التي رتّبتها بصورة صحيحة في آخر محاولة.',AcademyGamesHub(l:l)),
         completion('نماذج الامتحانات',academyModulesFor(true).where((m)=>academyModuleMarks(l,m)!=null).length,academyModulesFor(true).length,
           'نماذج قصيرة مكتملة، وليست شهادة مستوى.',AcademyModuleHub(l:l,exam:true)),
         completion('اللغة المهنية',academyModulesFor(false).where((m)=>academyModuleMarks(l,m)!=null).length,academyModulesFor(false).length,
