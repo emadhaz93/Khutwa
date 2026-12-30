@@ -22,8 +22,9 @@ const academyDictation=[
 ];
 
 class AcademyDictationPage extends StatefulWidget{
-  const AcademyDictationPage({super.key,required this.l,this.playOverride});
+  const AcademyDictationPage({super.key,required this.l,this.playOverride,this.onlyUnit});
   final Learning l;
+  final String? onlyUnit;
   final Future<bool> Function(String)? playOverride;
   @override State<AcademyDictationPage> createState()=>_AcademyDictationPageState();
 }
@@ -35,7 +36,8 @@ class _AcademyDictationPageState extends State<AcademyDictationPage>{
   int at=0,score=0;
   bool heard=false,busy=false,checked=false,right=false,finished=false;
   String error='';
-  AcademyDictationItem get item=>academyDictation[at];
+  late final items=widget.onlyUnit==null?academyDictation:academyDictation.where((i)=>i.unit==widget.onlyUnit).toList();
+  AcademyDictationItem get item=>items[at];
   @override void dispose(){
     input.dispose();
     unawaited(player.close().catchError((Object _){}));
@@ -78,7 +80,7 @@ class _AcademyDictationPageState extends State<AcademyDictationPage>{
     setState(()=>busy=true);
     try{await player.stop();if(widget.playOverride==null)await tts.stop();}catch(_){}
     if(!mounted)return;
-    setState((){busy=false;if(at+1==academyDictation.length){finished=true;}else{
+    setState((){busy=false;if(at+1==items.length){finished=true;}else{
       at++;input.clear();heard=false;checked=false;right=false;error='';
     }});
   }
@@ -86,11 +88,11 @@ class _AcademyDictationPageState extends State<AcademyDictationPage>{
     child:Builder(builder:(context)=>Scaffold(appBar:AppBar(title:const Text('الإملاء الألماني')),
       body:GlassBackdrop(child:ListView(key:ValueKey(at),padding:const EdgeInsets.all(16),children:[
         if(finished)...[
-          LinaCoach(title:'أكملت تدريب الإملاء',message:'أجبت عن $score من ${academyDictation.length} جملة دون رؤية النص.',mood:'cheer'),
+          LinaCoach(title:'أكملت تدريب الإملاء',message:'أجبت عن $score من ${items.length} جملة دون رؤية النص.',mood:'cheer'),
           const SizedBox(height:12),
           PrismAction(label:'العودة إلى التدريب',onTap:()=>Navigator.pop(context),icon:Icons.arrow_back_rounded),
         ]else...[
-          Row(children:[Expanded(child:progress(at/academyDictation.length)),const SizedBox(width:8),PrismRatio(done:at+1,total:academyDictation.length)]),
+          Row(children:[Expanded(child:progress(at/items.length)),const SizedBox(width:8),PrismRatio(done:at+1,total:items.length)]),
           const SizedBox(height:12),
           GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
             heading('استمع واكتب ما تسمعه'),
@@ -114,7 +116,7 @@ class _AcademyDictationPageState extends State<AcademyDictationPage>{
         ],
       ])),
       bottomNavigationBar:finished?null:SafeArea(child:Padding(padding:const EdgeInsets.all(16),child:PrismAction(
-        label:checked?(at+1==academyDictation.length?'النتيجة':'التالي'):'تحقق من الإملاء',
+        label:checked?(at+1==items.length?'النتيجة':'التالي'):'تحقق من الإملاء',
         onTap:busy?null:checked?next:heard&&input.text.trim().isNotEmpty?check:null,icon:Icons.arrow_forward_rounded))),
     )));
 }

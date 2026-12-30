@@ -55,12 +55,13 @@ AcademyTeacherTask academyTeacherNext(Learning l,String level){
   return candidates.firstWhere((t)=>!academyTeacherMastered(l,t),orElse:()=>candidates.first);
 }
 class AcademyTeacherPage extends StatefulWidget{
-  const AcademyTeacherPage({super.key,required this.l});
+  const AcademyTeacherPage({super.key,required this.l,this.initialTask});
   final Learning l;
+  final AcademyTeacherTask? initialTask;
   @override State<AcademyTeacherPage> createState()=>_AcademyTeacherPageState();
 }
 class _AcademyTeacherPageState extends State<AcademyTeacherPage>{
-  late AcademyTeacherTask task=academyTeacherNext(widget.l,widget.l.level);
+  late AcademyTeacherTask task=widget.initialTask??academyTeacherNext(widget.l,widget.l.level);
   final input=TextEditingController();
   String? chosen,typed;
   bool busy=false;

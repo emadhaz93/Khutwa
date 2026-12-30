@@ -11,10 +11,10 @@ String reviewDate(String value) {
 
 class ReviewHome extends StatelessWidget {
   const ReviewHome({super.key, required this.learning, required this.questions,
-    required this.words, required this.notebook, required this.learn, required this.guide,this.linaReview});
+    required this.words, required this.notebook, required this.learn, required this.guide,this.linaReview,this.academyReview});
   final Learning learning;
   final VoidCallback questions, words, notebook, learn, guide;
-  final VoidCallback? linaReview;
+  final VoidCallback? linaReview,academyReview;
 
   @override
   Widget build(BuildContext context) {
@@ -77,6 +77,12 @@ class ReviewHome extends StatelessWidget {
             label:Text(due>0?'ابدأ المراجعة':cards>0?'راجع البطاقات':lina>0?'راجع منهج لينا':hasActivity?'تابع تعلّمك':'ابدأ الدرس الأول')),
         ])),
       const SizedBox(height:16),
+      if(academyReview!=null)...[
+        tile(Icons.psychology_outlined,'مراجعة الأكاديمية',
+          academyWeaknesses(l).isEmpty?'لا توجد أخطاء مسجلة في التدريبات الإضافية.':'أعد تدريب نقاط ضعفك من المعلم والاستماع والصور والاختبارات.',
+          '${academyWeaknesses(l).length}',academyReview!),
+        const SizedBox(height:10),
+      ],
       tile(Icons.menu_book_rounded,'دفتر أخطائي',
         all.isEmpty?'هنا تجد السؤال والتصحيح معًا.':'اطّلع على إجابتك والتصحيح وموعد التكرار.',
         all.isEmpty?'':'${all.length}',notebook),

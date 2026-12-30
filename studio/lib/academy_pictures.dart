@@ -67,15 +67,21 @@ class _AcademyObjectPainter extends CustomPainter{
 }
 
 class AcademyPicturePage extends StatefulWidget{
-  const AcademyPicturePage({super.key,required this.l,this.practice=false});
+  const AcademyPicturePage({super.key,required this.l,this.practice=false,this.onlyWord,this.onlyArticle=false});
   final Learning l;
-  final bool practice;
+  final bool practice,onlyArticle;
+  final String? onlyWord;
   @override State<AcademyPicturePage> createState()=>_AcademyPicturePageState();
 }
 class _AcademyPicturePageState extends State<AcademyPicturePage>{
-  late bool practice=widget.practice;
-  bool article=false,finished=false,busy=false;
-  int at=0,score=0;
+  late bool practice=widget.practice||widget.onlyWord!=null;
+  late bool article=widget.onlyWord!=null&&widget.onlyArticle;
+  bool finished=false,busy=false;
+  late int at=widget.onlyWord==null?0:academyPictureWords.indexOf(widget.onlyWord!);
+  int score=0;
+  int get total=>widget.onlyWord==null?academyPictureWords.length*2:1;
+  int get position=>widget.onlyWord==null?at*2+(article?1:0):0;
+  void restart(){setState((){at=widget.onlyWord==null?0:academyPictureWords.indexOf(widget.onlyWord!);score=0;article=widget.onlyWord!=null&&widget.onlyArticle;finished=false;chosen=null;error='';});}
   String? chosen;
   String error='';
   AcademyNoun get noun=>academyPictureNoun(academyPictureWords[at]);
@@ -93,6 +99,7 @@ class _AcademyPicturePageState extends State<AcademyPicturePage>{
     if(chosen==null||busy)return;
     setState((){
       chosen=null;error='';
+      if(widget.onlyWord!=null){finished=true;return;}
       if(!article){article=true;return;}
       if(at+1==academyPictureWords.length){finished=true;return;}
       at++;article=false;
@@ -113,12 +120,12 @@ class _AcademyPicturePageState extends State<AcademyPicturePage>{
           german(academyPictureNoun(word).example,size:16),Text(academyPictureNoun(word).translation),
         ]))),
       ]else if(finished)...[
-        LinaCoach(title:'أكملت تدريب الصور',message:'أجبت عن $score من ${academyPictureWords.length*2} سؤالًا بشكل صحيح. يمكنك إعادة التدريب.',mood:'cheer'),
+        LinaCoach(title:'أكملت تدريب الصور',message:'أجبت عن $score من $total سؤالًا بشكل صحيح. يمكنك إعادة التدريب.',mood:'cheer'),
         const SizedBox(height:12),
-        PrismAction(label:'أعد التدريب',onTap:()=>setState((){at=0;score=0;article=false;finished=false;chosen=null;}),icon:Icons.refresh),
-        TextButton(onPressed:()=>setState((){practice=false;at=0;score=0;article=false;finished=false;chosen=null;}),child:const Text('راجع الصور')),
+        PrismAction(label:'أعد التدريب',onTap:restart,icon:Icons.refresh),
+        if(widget.onlyWord==null)TextButton(onPressed:()=>setState((){practice=false;at=0;score=0;article=false;finished=false;chosen=null;}),child:const Text('راجع الصور')),
       ]else...[
-        Row(children:[Expanded(child:progress((at*2+(article?1:0))/(academyPictureWords.length*2))),const SizedBox(width:10),PrismRatio(done:at*2+(article?2:1),total:academyPictureWords.length*2)]),
+        Row(children:[Expanded(child:progress(position/total)),const SizedBox(width:10),PrismRatio(done:position+1,total:total)]),
         const SizedBox(height:12),
         GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           heading(article?'اختر أداة التعريف':'ما اسم الشيء في الصورة؟'),
@@ -137,6 +144,6 @@ class _AcademyPicturePageState extends State<AcademyPicturePage>{
       ],
     ])),
     bottomNavigationBar:!practice||finished?null:SafeArea(child:Padding(padding:const EdgeInsets.all(16),child:PrismAction(
-      label:article?'التالي':'تدرّب على أداة التعريف',onTap:chosen==null||busy?null:next,icon:Icons.arrow_forward_rounded))),
+      label:widget.onlyWord!=null?'النتيجة':article?'التالي':'تدرّب على أداة التعريف',onTap:chosen==null||busy?null:next,icon:Icons.arrow_forward_rounded))),
   )));
 }

@@ -44,6 +44,7 @@ part 'academy_written.dart';
 part 'academy_progress.dart';
 part 'academy_teacher.dart';
 part 'academy_modules.dart';
+part 'academy_review.dart';
 part 'lina_first_experience.dart';
 part 'academy_dictation.dart';
 part 'lina_world.dart';
@@ -400,7 +401,7 @@ class _ShellState extends State<Shell>{
 
   List<Widget> reviews()=>[
     ReviewHome(learning:l, questions:review, words:openWords,
-      notebook:()=>openExtra(ErrorNotebook(l:l)),
+      notebook:()=>openExtra(ErrorNotebook(l:l)),academyReview:()=>openExtra(AcademyReviewPage(l:l)),
       learn:()=>l.draft(l.next)==null?open(l.next):resume(l.next),
       guide:()=>openExtra(LifeGuide(l:l)),linaReview:()=>openExtra(LinaMethodHub(l:l,reviewOnly:true))),
   ];
