@@ -58,6 +58,7 @@ part 'academy_typing.dart';
 part 'academy_writing_plus.dart';
 part 'academy_adventure.dart';
 part 'academy_radio_career.dart';
+part 'academy_time_machine.dart';
 part 'academy_life_missions.dart';
 part 'academy_daily_study.dart';
 part 'lina_first_experience.dart';

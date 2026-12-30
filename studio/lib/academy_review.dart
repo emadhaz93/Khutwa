@@ -75,6 +75,10 @@ List<AcademyWeakness> academyWeaknesses(Learning l){
   for(final episode in linaRadioEpisodes){
     if(academyLastAnswer(l,'radio',episode.id)==false)result.add(AcademyWeakness('radio:${episode.id}','راديو لينا',episode.title,1,()=>AcademyRadioPage(l:l,episode:episode)));
   }
+  for(final trip in linaTimeTrips){
+    final n=trip.gates.indexed.where((e)=>academyLastAnswer(l,'time_machine',timeGateId(trip,e.$1))==false).length;
+    if(n>0)result.add(AcademyWeakness('time:${trip.id}','آلة الزمن اللغوية',trip.title,n,()=>AcademyTimePage(l:l,trip:trip)));
+  }
   final check=AcademyCheckResult.load(l);
   if(check!=null&&check.reviewUnits.isNotEmpty)result.add(AcademyWeakness('foundation-check','الاختبارات','اختبار الأساسيات A1',check.reviewUnits.length,()=>AcademyCheckPage(l:l)));
   return result;
