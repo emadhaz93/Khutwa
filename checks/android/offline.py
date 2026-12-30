@@ -48,7 +48,7 @@ def nodes(package=PACKAGE):
     return result
 
 
-def locate(needle, *, scroll=False, attempts=8, package=PACKAGE):
+def locate(needle, *, scroll=False, attempts=8, package=PACKAGE, min_height=1):
     target = clean(needle)
     items = []
     for attempt in range(attempts):
@@ -60,7 +60,7 @@ def locate(needle, *, scroll=False, attempts=8, package=PACKAGE):
         for label, (x, y, right, bottom) in sorted(items, key=lambda v: len(v[0])):
             # Ignore clipped slivers of scrolling cards; their center may
             # lie outside the interactive control even if accessibility lists them.
-            if target in label and bottom > y and right > x and (not scroll or bottom-y >= 60):
+            if target in label and bottom > y and right > x and bottom-y >= min_height:
                 print('Found', needle, flush=True)
                 return (x + right) // 2, (y + bottom) // 2
         if scroll and items and attempt >= 1:
@@ -69,8 +69,8 @@ def locate(needle, *, scroll=False, attempts=8, package=PACKAGE):
     raise AssertionError(f'Cannot locate {needle!r}. Visible controls: {items!r}')
 
 
-def tap(needle, *, scroll=False, package=PACKAGE):
-    shell('input', 'tap', *locate(needle, scroll=scroll, package=package))
+def tap(needle, *, scroll=False, package=PACKAGE, min_height=1):
+    shell('input', 'tap', *locate(needle, scroll=scroll, package=package, min_height=min_height))
     time.sleep(.65)
 
 
@@ -127,7 +127,7 @@ def verify_game_city_and_focus():
     # On the CI emulator only, grant the ordinary runtime permission rather
     # than relying on locale-specific Android permission-dialog labels.
     shell('pm', 'grant', PACKAGE, 'android.permission.POST_NOTIFICATIONS')
-    tap('Lina Game City', scroll=True)
+    tap('Lina Game City', scroll=True, min_height=60)
     locate('حديقة الذاكرة')
     capture('70-game-city')
     tap('منارة التركيز', scroll=True)
