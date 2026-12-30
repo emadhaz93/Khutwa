@@ -75,6 +75,10 @@ class _AcademyProgressPageState extends State<AcademyProgressPage>{
           'استرجاع der وdie وdas بعد معرفة الاسم.',()=>open(AcademyPicturePage(l:l,practice:true))),
         completion('المحادثات الكتابية',academyWrittenScenes.where((s)=>academyWrittenBest(l,s)!=null).length,academyWrittenScenes.length,
           'مواقف تم إنهاؤها، وليست اختبار محادثة شفوية.',AcademyWrittenHub(l:l)),
+        completion('نماذج الامتحانات',academyModulesFor(true).where((m)=>academyModuleMarks(l,m)!=null).length,academyModulesFor(true).length,
+          'نماذج قصيرة مكتملة، وليست شهادة مستوى.',AcademyModuleHub(l:l,exam:true)),
+        completion('اللغة المهنية',academyModulesFor(false).where((m)=>academyModuleMarks(l,m)!=null).length,academyModulesFor(false).length,
+          'مسارات لغوية مكتملة، لا تعني اعتمادًا مهنيًا.',AcademyModuleHub(l:l,exam:false)),
         GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           heading('اختبار الأساسيات المكتوب'),const SizedBox(height:8),
           Text(check==null?'لم تُكمل الاختبار بعد':'آخر نتيجة: ${check.score} / ${academyCheckItems.length}'),

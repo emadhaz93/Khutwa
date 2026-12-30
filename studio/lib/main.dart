@@ -43,6 +43,7 @@ part 'academy_privacy.dart';
 part 'academy_written.dart';
 part 'academy_progress.dart';
 part 'academy_teacher.dart';
+part 'academy_modules.dart';
 part 'lina_first_experience.dart';
 part 'academy_dictation.dart';
 part 'lina_world.dart';
@@ -354,6 +355,11 @@ class _ShellState extends State<Shell>{
       ),
       const SizedBox(height:8),
       GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.hearing_outlined),title:const Text('الإملاء الألماني'),subtitle:caption('13 جملة · استمع واكتب دون رؤية النص'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyDictationPage(l:l)))),
+      const SizedBox(height:8),
+      skillPair(
+        SkillTile(icon:Icons.assignment_outlined,title:'مركز الامتحانات',detail:'A1–C2 · نماذج قصيرة',color:const Color(0xffad93ee),onTap:()=>openExtra(AcademyModuleHub(l:l,exam:true))),
+        SkillTile(icon:Icons.work_outline,title:'اللغة المهنية',detail:'6 مسارات · مواقف العمل',color:const Color(0xff83cbb8),onTap:()=>openExtra(AcademyModuleHub(l:l,exam:false))),
+      ),
       const SizedBox(height:8),
       SkillTile(icon:Icons.local_library_outlined,title:'المكتبة',detail:'قراءة وقواعد وفيديو',color:const Color(0xff83cbb8),onTap:()=>library(),wide:true),
       const SizedBox(height:8),
