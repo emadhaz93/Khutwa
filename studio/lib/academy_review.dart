@@ -44,7 +44,7 @@ List<AcademyWeakness> academyWeaknesses(Learning l){
     final n=academySentencesFor(level).where((s)=>academyLastAnswer(l,'sentence_game',s.id)==false).length;
     if(n>0)result.add(AcademyWeakness('sentence-game:$level','تركيب الجمل','تركيب الجمل · $level',n,()=>AcademySentenceGame(l:l,level:level)));
   }
-  for(final m in academyModules){
+  for(final m in [...academyModules,...linaNewCareerModules,...linaDrivingModules]){
     final marks=academyModuleMarks(l,m);
     final n=marks?.where((v)=>!v).length??0;
     if(n>0)result.add(AcademyWeakness(m.id,m.exam?'نماذج الامتحانات':'اللغة المهنية',m.title,n,()=>AcademyModulePage(l:l,module:m)));
@@ -71,6 +71,9 @@ List<AcademyWeakness> academyWeaknesses(Learning l){
   for(final room in linaEscapeRooms){
     final errors=room.steps.where((s)=>academyLastAnswer(l,'escape_room','${room.id}:${s.id}')==false).length;
     if(errors>0)result.add(AcademyWeakness('escape:${room.id}','غرفة الهروب',room.title,errors,()=>AcademyEscapePage(l:l,room:room)));
+  }
+  for(final episode in linaRadioEpisodes){
+    if(academyLastAnswer(l,'radio',episode.id)==false)result.add(AcademyWeakness('radio:${episode.id}','راديو لينا',episode.title,1,()=>AcademyRadioPage(l:l,episode:episode)));
   }
   final check=AcademyCheckResult.load(l);
   if(check!=null&&check.reviewUnits.isNotEmpty)result.add(AcademyWeakness('foundation-check','الاختبارات','اختبار الأساسيات A1',check.reviewUnits.length,()=>AcademyCheckPage(l:l)));

@@ -100,7 +100,7 @@ const academyModules=[
     AcademyModuleItem("","أكمل: Diese Annahme bedarf weiterer ___. (البحث)",[],"Forschung","bedürfen يتطلب المضاف إليه: weiterer Forschung.",[]),
   ]),
 ];
-List<AcademyModule> academyModulesFor(bool exam)=>academyModules.where((m)=>m.exam==exam).toList();
+List<AcademyModule> academyModulesFor(bool exam)=>[...academyModules,...linaNewCareerModules].where((m)=>m.exam==exam).toList();
 String academyModuleKey(AcademyModule m)=>'studio.academy.module.v1.${m.id}';
 List<bool>? academyModuleMarks(Learning l,AcademyModule m){
   try{

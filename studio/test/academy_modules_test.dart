@@ -5,13 +5,13 @@ import 'package:studio/main.dart';
 void main(){
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(()=>SharedPreferences.setMockInitialValues({}));
-  test('six independent written exam bands and six career modules have valid questions',(){
+  test('six independent written exam bands and ten career modules have valid questions',(){
     expect(academyModulesFor(true).map((m)=>m.band).toList(),Learning.levels);
-    expect(academyModulesFor(false).length,6);
+    expect(academyModulesFor(false).length,10);
     expect(academyModules.map((m)=>m.id).toSet().length,12);
     expect(academyModulesFor(true).expand((m)=>m.items).length,36);
-    expect(academyModulesFor(false).expand((m)=>m.items).length,24);
-    for(final m in academyModules)for(final item in m.items){
+    expect(academyModulesFor(false).expand((m)=>m.items).length,36);
+    for(final m in [...academyModules,...linaNewCareerModules,...linaDrivingModules])for(final item in m.items){
       expect(item.accepts(item.model),isTrue);
       expect(item.accepts(''),isFalse);
       if(!item.written)expect(item.options.where(item.accepts).length,1);
