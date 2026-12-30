@@ -53,6 +53,17 @@ List<AcademyWeakness> academyWeaknesses(Learning l){
     final errors=mission.steps.where((s)=>academyLastAnswer(l,'life_mission',lifeStepId(mission,s))==false).length;
     if(errors>0)result.add(AcademyWeakness('life:${mission.id}',mission.detective?'المحقق الألماني':'عِش في ألمانيا',mission.title,errors,()=>AcademyLifePage(l:l,mission:mission)));
   }
+  for(final level in Learning.levels){
+    for(final sentences in [false,true]){
+      final pool=typingItems(l,level,sentences);
+      for(final mode in TypingMode.values){
+        final wrong=pool.where((item)=>academyLastAnswer(l,typingKind(mode),item.id)==false).toList();
+        if(wrong.isNotEmpty)result.add(AcademyWeakness('typing:$level:$sentences:${mode.name}','مختبر الكتابة',
+          '$level · ${sentences?'جمل':'كلمات'} · ${typingModeLabel(mode)}',wrong.length,
+          ()=>AcademyTypingPage(l:l,level:level,sentences:sentences,mode:mode,items:wrong.take(5).toList())));
+      }
+    }
+  }
   final check=AcademyCheckResult.load(l);
   if(check!=null&&check.reviewUnits.isNotEmpty)result.add(AcademyWeakness('foundation-check','الاختبارات','اختبار الأساسيات A1',check.reviewUnits.length,()=>AcademyCheckPage(l:l)));
   return result;

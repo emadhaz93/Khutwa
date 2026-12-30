@@ -129,6 +129,7 @@ class AcademyGameCity extends StatelessWidget{
         ('Lina Home','زيّن منزلك بعملات الإنجاز المكتسبة من الدراسة',Icons.home_outlined,const Color(0xffa9d9b4),AcademyLinaHome(l:l)),
         ('Lina Championship','بطولة أسبوعية شخصية · عشرة أسئلة وكأس إنجاز',Icons.emoji_events_outlined,const Color(0xfff5d486),AcademyWeeklyCup(l:l)),
         ('Lina TV','قصص ألمانية تفاعلية تتغير أحداثها باختياراتك',Icons.movie_outlined,const Color(0xffe6b1d8),AcademyInteractiveStories(l:l)),
+        ('Lina Typing','اكتب الكلمات والجمل بلوحة المفاتيح · نسخ وإكمال واسترجاع',Icons.keyboard_outlined,const Color(0xffa8c8fb),AcademyTypingHub(l:l)),
         ('Lina Brain','بطاقات مقلوبة لتقوية استرجاع مواقع الكلمات ومعانيها',Icons.grid_view_rounded,const Color(0xffb5b2f4),AcademyBrainGame(l:l)),
         ('Lina Battle','منافسة لاعبين على نفس الهاتف · دون حسابات أو إنترنت',Icons.emoji_events_outlined,const Color(0xfff5d486),AcademyLocalBattle(l:l)),
         ('سباق الذاكرة','اختبر سرعتك دون عدّ تنازلي، وحاول تحسين رقمك الشخصي',Icons.speed_rounded,const Color(0xfff5d486),AcademyMemoryGame(l:l,initialTimed:true)),

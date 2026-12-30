@@ -54,6 +54,7 @@ part 'academy_advanced.dart';
 part 'academy_game_city.dart';
 part 'academy_brain.dart';
 part 'academy_social_world.dart';
+part 'academy_typing.dart';
 part 'academy_life_missions.dart';
 part 'academy_daily_study.dart';
 part 'lina_first_experience.dart';
@@ -368,6 +369,7 @@ class _ShellState extends State<Shell>{
       title('تدرّب مع لينا','اختر المهارة التي تحتاجها اليوم.'),
       const SizedBox(height:12),
       LinaCoach(title:'مختبر المهارات',message:'تدرّب على مهارات اللغة بطريقة ممتعة.',mood:'cheer'),
+      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.keyboard_outlined),title:const Text('Lina Typing · مختبر الكتابة'),subtitle:caption('انسخ الكلمات والجمل، أكمل الأحرف واكتب من الذاكرة'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyTypingHub(l:l)))),
       const SizedBox(height:10),
       skillPair(
         SkillTile(icon:Icons.forum_outlined,title:'المحادثات',detail:'مواقف واقعية',color:const Color(0xffeb9c9f),onTap:()=>setState(()=>showConversations=true)),
