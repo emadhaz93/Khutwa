@@ -114,6 +114,7 @@ begin
   perform lina_private.consume_limit('lookup',30);
   return query select p.user_id,p.username,p.lina_id from public.lina_profiles p
   where lina_private.is_member() and p.user_id<>auth.uid()
+  and exists(select 1 from lina_private.beta_members b join auth.users u on u.id=b.user_id where b.user_id=p.user_id and u.email_confirmed_at is not null)
   and (p.username=lower(btrim(term)) or p.lina_id::text=btrim(term))
   and not exists(select 1 from public.lina_blocks b where (b.blocker,b.blocked) in ((auth.uid(),p.user_id),(p.user_id,auth.uid()))) limit 1;
 end $;

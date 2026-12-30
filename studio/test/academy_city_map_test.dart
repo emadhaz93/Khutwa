@@ -61,6 +61,7 @@ void main(){
     await tester.pumpWidget(MaterialApp(home:AcademyGameCity(l:l)));await tester.pumpAndSettle();
     expect(find.text('Meine Stadt'),findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('city-district:home')));await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('وصلت إلى المنزل'),140,scrollable:find.byType(Scrollable).first);await tester.pumpAndSettle();
     expect(find.text('وصلت إلى المنزل'),findsOneWidget);
     final home=find.text('Lina Home');
     await tester.scrollUntilVisible(home,160,scrollable:find.byType(Scrollable).first);await tester.pumpAndSettle();await tester.tap(home);await tester.pumpAndSettle();

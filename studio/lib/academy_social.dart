@@ -135,7 +135,7 @@ class _AcademySocialPageState extends State<AcademySocialPage>{
   @override void dispose(){api.dispose();for(final c in [email,otp,username,search]){c.dispose();}super.dispose();}
   Future<void> run(Future<void> Function() action)async{
     if(busy)return;setState(()=>busy=true);
-    try{await action();}catch(e){if(mounted)setState(()=>status=socialError(e));}
+    try{await action();}catch(e){if(mounted)setState((){if(!api.signedIn&&profile!=null)reset();status=socialError(e);});}
     finally{if(mounted)setState(()=>busy=false);}
   }
   Future<void> load()async{
@@ -145,8 +145,8 @@ class _AcademySocialPageState extends State<AcademySocialPage>{
   Future<void> confirm()async{
     final address=verifiedEmail;
     if(address==null||!RegExp(r'^\d{6,10}$').hasMatch(otp.text.trim()))return;
-    await api.verify(address,otp.text.trim());otp.clear();
-    if(mounted)setState(()=>status='تم التحقق من البريد.');await load();
+    await api.verify(address,otp.text.trim());if(!mounted)return;
+    otp.clear();setState((){profile=null;matches=[];friends=[];status='تم التحقق من البريد.';});await load();
   }
   void reset(){profile=null;matches=[];friends=[];sent=false;verifiedEmail=null;otp.clear();email.clear();username.clear();search.clear();status='';}
   @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('Lina Social')),body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
