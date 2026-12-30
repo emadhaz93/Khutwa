@@ -17,8 +17,8 @@ Scope: academy-foundation Flutter Android, local-first preview. Do not label a f
 ## Stage 2 — Visual and play quality (not yet complete)
 Acceptance: a polished 2D map with distinguishable building silhouettes, real character movement, clear district names, legible day/night palettes, accessible controls, and at least one complete repeatable educational adventure. Test small screens and reduced motion; improve using real screen captures. Character art, sound design, and professional 3D graphics are separate work, not delivered yet.
 
-## Stage 3 — Private account and social foundation (blocked)
-Verify backend ownership, restore database connectivity, review RLS and rate limiting, implement email verification/recovery, user IDs, consent-based friend requests, block/report/delete. Test two authorized accounts and an unrelated third account against unauthorized reads/writes. Do not ship fake accounts or claim online multiplayer. Local progress migration and privacy policy required.
+## Stage 3 — Private account and social foundation (client staged; deployment blocked)
+Closed-pilot client and updated schema are staged but not deployed. Verify backend ownership, restore database connectivity, review RLS and rate limiting, implement email verification/recovery, user IDs, consent-based friend requests, block/report/delete. Test two authorized accounts and an unrelated third account against unauthorized reads/writes. Do not ship fake accounts or claim online multiplayer. Local progress migration and privacy policy required.
 
 ## Stage 4 — Monetization (proposal, no payments active)
 Keep basic study and local city access free. Validate usefulness with testers before selecting subscription price; consider optional advanced learning services and cosmetic upgrades. Publish pricing/renewal/cancellation terms, integrate appropriate store billing and verify purchases server-side before activating premium. No ads or payments are implemented by this document. No revenue forecasts treated as guarantees.
