@@ -124,7 +124,7 @@ class _AcademyRadioPageState extends State<AcademyRadioPage> with WidgetsBinding
       }else{
         final available=await tts.isLanguageAvailable(germanCourseLanguage.voiceLocale);
         if(available!=true&&available!=1)throw StateError('Unavailable');
-        await tts.setLanguage(germanCourseLanguage.voiceLocale);await tts.setSpeechRate(slow?.29:.43);
+        await tts.setLanguage(germanCourseLanguage.voiceLocale);await tts.setSpeechRate(slow ? .29 : .43);
         await tts.awaitSpeakCompletion(true);
         if(!mounted||token!=generation)return;
         final result=await tts.speak(e.de);
