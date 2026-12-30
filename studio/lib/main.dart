@@ -42,6 +42,7 @@ part 'academy_verbs.dart';
 part 'academy_privacy.dart';
 part 'academy_written.dart';
 part 'academy_progress.dart';
+part 'academy_teacher.dart';
 part 'academy_dictation.dart';
 part 'lina_world.dart';
 part 'daily_life.dart';
