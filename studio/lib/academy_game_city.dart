@@ -58,6 +58,9 @@ class AcademyGameCity extends StatelessWidget{
       LinaCoach(title:'أهلًا بمدينة الألعاب!',message:'اختر منطقة تدريب ممتعة. السرعة اختيارية، والدقة أهم. يمكنك التوقف أو العودة متى أردت.',mood:'cheer'),
       const SizedBox(height:12),
       for(final zone in <(String,String,IconData,Color,Widget)>[
+        ('عِش في ألمانيا','مهمات واقعية متعددة الخطوات مع وثائق ورسائل ألمانية',Icons.map_outlined,const Color(0xffa8c8fb),AcademyLifeHub(l:l,detective:false)),
+        ('المحقق الألماني','اقرأ الأدلة واستنتج الحل دون تخمين',Icons.search_rounded,const Color(0xfff5d486),AcademyLifeHub(l:l,detective:true)),
+        ('توصيات لينا','تدريب شخصي مبني على أخطائك المسجلة',Icons.auto_awesome_outlined,const Color(0xffb5b2f4),AcademyLifeCoach(l:l)),
         ('حديقة الذاكرة','احفظ 6 كلمات من مستواك ثم استرجع معانيها',Icons.psychology_outlined,const Color(0xffb5b2f4),AcademyMemoryGame(l:l)),
         ('مختبر الاسترجاع','استرجع الكلمة الألمانية كتابةً من معناها',Icons.edit_note_rounded,const Color(0xfff5d486),AcademyRecallGame(l:l)),
         ('برج الجمل','كوّن جملًا صحيحة من A1 إلى C2',Icons.extension_outlined,const Color(0xff8ddbd7),AcademyGamesHub(l:l)),

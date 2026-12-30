@@ -49,6 +49,10 @@ List<AcademyWeakness> academyWeaknesses(Learning l){
     final n=marks?.where((v)=>!v).length??0;
     if(n>0)result.add(AcademyWeakness(m.id,m.exam?'نماذج الامتحانات':'اللغة المهنية',m.title,n,()=>AcademyModulePage(l:l,module:m)));
   }
+  for(final mission in academyLifeMissions){
+    final errors=mission.steps.where((s)=>academyLastAnswer(l,'life_mission',lifeStepId(mission,s))==false).length;
+    if(errors>0)result.add(AcademyWeakness('life:${mission.id}',mission.detective?'المحقق الألماني':'عِش في ألمانيا',mission.title,errors,()=>AcademyLifePage(l:l,mission:mission)));
+  }
   final check=AcademyCheckResult.load(l);
   if(check!=null&&check.reviewUnits.isNotEmpty)result.add(AcademyWeakness('foundation-check','الاختبارات','اختبار الأساسيات A1',check.reviewUnits.length,()=>AcademyCheckPage(l:l)));
   return result;
