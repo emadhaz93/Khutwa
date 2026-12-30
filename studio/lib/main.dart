@@ -200,6 +200,10 @@ class _ShellState extends State<Shell>{
         action:draft!=null?'تابع من حيث توقفت':l.completed.containsKey(u.id)?'أعد التدريب':'ابدأ التعلم',
         onTap:()=>draft!=null?resume(u):open(u),
       ),
+      const SizedBox(height:8),
+      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.extension_outlined),
+        title:const Text('Lina Game City'),subtitle:caption('العب وتعلّم · ذاكرة ومفردات ومغامرات'),
+        trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyGameCity(l:l)))),
       if(l.level=='A1'&&draft==null&&done==0&&nextFoundationTopic(l)!=null)...[
         const SizedBox(height:8),
         GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.school_outlined),
@@ -214,10 +218,6 @@ class _ShellState extends State<Shell>{
         const SizedBox(height:8),
         GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.edit_note_rounded),title:const Text('مختبر اللغة المتقدمة'),subtitle:caption('نصوص وتحليل وكتابة · ${l.level}'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyAdvancedHub(l:l,level:l.level)))),
       ],
-      const SizedBox(height:8),
-      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.extension_outlined),
-        title:const Text('Lina Game City'),subtitle:caption('العب وتعلّم · ذاكرة ومفردات ومغامرات'),
-        trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyGameCity(l:l)))),
       DailyHumanPhrase(bank:dailyVoice),
       if (due > 0) ...[
         const SizedBox(height: 16),

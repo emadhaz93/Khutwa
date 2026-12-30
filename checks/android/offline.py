@@ -48,7 +48,7 @@ def nodes(package=PACKAGE):
     return result
 
 
-def locate(needle, *, scroll=False, attempts=4, package=PACKAGE):
+def locate(needle, *, scroll=False, attempts=8, package=PACKAGE):
     target = clean(needle)
     items = []
     for attempt in range(attempts):
@@ -58,7 +58,9 @@ def locate(needle, *, scroll=False, attempts=4, package=PACKAGE):
             time.sleep(1)
             continue
         for label, (x, y, right, bottom) in sorted(items, key=lambda v: len(v[0])):
-            if target in label and bottom > y and right > x:
+            # Ignore clipped slivers of scrolling cards; their center may
+            # lie outside the interactive control even if accessibility lists them.
+            if target in label and bottom > y and right > x and (not scroll or bottom-y >= 60):
                 print('Found', needle, flush=True)
                 return (x + right) // 2, (y + bottom) // 2
         if scroll and items and attempt >= 1:

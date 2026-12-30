@@ -34,6 +34,29 @@ void main(){
     expect(academyWeaknesses(restored).any((v)=>v.id=='memory-recall:A1'),isTrue);
     expect(restored.attempted,0);
   });
+  testWidgets('recall game shows study cards, saves wrong and corrected answers',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    const word=MemoryWord('Bahnhof','محطة القطار');
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(home:AcademyRecallGame(l:l,initialLevel:'A1',initialWords:[word])));
+    await tester.pumpAndSettle();
+    expect(find.text('Bahnhof'),findsOneWidget);
+    await tester.tap(find.text('أخفِ الكلمات وابدأ'));await tester.pumpAndSettle();
+    expect(find.text('Bahnhof'),findsNothing);
+    await tester.enterText(find.byType(TextField),'Flughafen');await tester.pumpAndSettle();
+    await tester.tap(find.text('تحقق من الكتابة'));await tester.pumpAndSettle();
+    expect(academyLastAnswer(l,'memory_recall',recallWordId('A1',word)),isFalse);
+    expect(find.text('Bahnhof'),findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());await tester.pumpAndSettle();
+    await tester.pumpWidget(MaterialApp(home:AcademyRecallGame(l:l,initialLevel:'A1',initialWords:[word])));await tester.pumpAndSettle();
+    await tester.tap(find.text('أخفِ الكلمات وابدأ'));await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField),'Bahnhof');await tester.pumpAndSettle();
+    await tester.tap(find.text('تحقق من الكتابة'));await tester.pumpAndSettle();
+    expect(academyLastAnswer(l,'memory_recall',recallWordId('A1',word)),isTrue);
+    expect(l.attempted,0);
+    expect(tester.takeException(),isNull);
+  });
   testWidgets('focus preview is opt-in and sends a real platform request',(tester)async{
     const channel=MethodChannel('khutwa/focus');
     final calls=<String>[];
