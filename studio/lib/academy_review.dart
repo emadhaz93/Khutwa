@@ -68,6 +68,10 @@ List<AcademyWeakness> academyWeaknesses(Learning l){
     final wrong=grammarDoctorItems.where((item)=>item.level==level&&academyLastAnswer(l,'grammar_doctor',item.id)==false).toList();
     if(wrong.isNotEmpty)result.add(AcademyWeakness('grammar-doctor:$level','طبيب القواعد',level,wrong.length,()=>AcademyGrammarDoctor(l:l,initialLevel:level,items:wrong)));
   }
+  for(final room in linaEscapeRooms){
+    final errors=room.steps.where((s)=>academyLastAnswer(l,'escape_room','${room.id}:${s.id}')==false).length;
+    if(errors>0)result.add(AcademyWeakness('escape:${room.id}','غرفة الهروب',room.title,errors,()=>AcademyEscapePage(l:l,room:room)));
+  }
   final check=AcademyCheckResult.load(l);
   if(check!=null&&check.reviewUnits.isNotEmpty)result.add(AcademyWeakness('foundation-check','الاختبارات','اختبار الأساسيات A1',check.reviewUnits.length,()=>AcademyCheckPage(l:l)));
   return result;

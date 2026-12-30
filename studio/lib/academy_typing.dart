@@ -99,7 +99,7 @@ class _AcademyTypingPageState extends State<AcademyTypingPage> with WidgetsBindi
   late List<TypingItem> items=widget.items??typingQueue(widget.l,widget.level,widget.sentences,widget.mode);
   final input=TextEditingController();
   int at=0,score=0;
-  bool hidden=false,busy=false,done=false,heard=false,playing=false;
+  bool hidden=false,busy=false,done=false,heard=false,playing=false,internalKeyboard=false,upper=false;
   final watch=Stopwatch();
   final tts=FlutterTts();
   bool get race=>widget.mode==TypingMode.race;
@@ -140,6 +140,10 @@ class _AcademyTypingPageState extends State<AcademyTypingPage> with WidgetsBindi
     final start=sel.isValid?sel.start:value.text.length,end=sel.isValid?sel.end:value.text.length;
     input.value=TextEditingValue(text:value.text.replaceRange(start,end,c),selection:TextSelection.collapsed(offset:start+c.length));
     changed();
+  }
+  void erase(){
+    if(busy||right!=null||!canType||playing)return;
+    input.value=linaErase(input.value);changed();
   }
   Future<void> check()async{
     if(busy||playing||!canType||right!=null||input.text.trim().isEmpty||items.isEmpty||done)return;
@@ -197,10 +201,14 @@ class _AcademyTypingPageState extends State<AcademyTypingPage> with WidgetsBindi
           if(!study)...[
             const SizedBox(height:12),
             TextField(key:const ValueKey('typing-input'),controller:input,enabled:!busy&&!playing&&canType&&right==null,textDirection:TextDirection.ltr,
-              keyboardType:TextInputType.text,autocorrect:false,enableSuggestions:false,textCapitalization:TextCapitalization.none,
+              keyboardType:TextInputType.text,readOnly:internalKeyboard,showCursor:true,autocorrect:false,enableSuggestions:false,textCapitalization:TextCapitalization.none,
               maxLines:widget.sentences?3:1,onChanged:(_)=>changed(),
               decoration:const InputDecoration(labelText:'Deutsch',hintText:'اكتب النص كاملاً',border:OutlineInputBorder())),
-            if(right==null)Wrap(spacing:4,children:[for(final c in ['ä','ö','ü','ß','Ä','Ö','Ü','ẞ'])TextButton(onPressed:busy||playing||!canType?null:()=>insert(c),child:Text(c))]),
+            if(right==null)...[
+              SwitchListTile(contentPadding:EdgeInsets.zero,title:const Text('Lina Keyboard · لوحة ألمانية'),value:internalKeyboard,onChanged:busy||playing||!canType?null:(v){FocusScope.of(context).unfocus();setState(()=>internalKeyboard=v);}),
+              if(internalKeyboard)LinaGermanKeyboard(upper:upper,enabled:!busy&&!playing&&canType,onKey:insert,onErase:erase,onShift:()=>setState(()=>upper=!upper))
+              else Wrap(spacing:4,children:[for(final c in ['ä','ö','ü','ß','Ä','Ö','Ü','ẞ'])TextButton(onPressed:busy||playing||!canType?null:()=>insert(c),child:Text(c))]),
+            ],
             if(right!=null)GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
               heading(right!?'أحسنت!':'لنصحح الكتابة'),
               if(!right!)Text(typingDifference(current.de,input.text)),
