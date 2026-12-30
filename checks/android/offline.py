@@ -128,8 +128,9 @@ def verify_game_city_and_focus():
     # than relying on locale-specific Android permission-dialog labels.
     shell('pm', 'grant', PACKAGE, 'android.permission.POST_NOTIFICATIONS')
     tap('Lina Game City', scroll=True, min_height=60)
-    locate('حديقة الذاكرة')
+    locate('Meine Stadt')
     capture('70-game-city')
+    tap('كل الألعاب', scroll=True)
     tap('منارة التركيز', scroll=True)
     locate('تفعيل السؤال اليومي')
     tap('تفعيل السؤال اليومي')

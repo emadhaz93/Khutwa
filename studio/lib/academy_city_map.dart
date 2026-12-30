@@ -1,0 +1,226 @@
+part of 'main.dart';
+
+typedef CityActivity=(String,String,IconData,Color,Widget);
+List<CityActivity> linaCityActivities(Learning l)=><CityActivity>[
+        ('Lina Time Machine','غيّر خط الزمن بالجمل الألمانية وأصلح أحداث القصة',Icons.history_rounded,const Color(0xffb5b2f4),AcademyTimeHub(l:l)),
+        ('Lina Passport','جواز إنجازاتك الحقيقي من الدروس والألعاب',Icons.badge_outlined,const Color(0xfff5d486),AcademyPassport(l:l)),
+        ('عِش في ألمانيا','مهمات واقعية متعددة الخطوات مع وثائق ورسائل ألمانية',Icons.map_outlined,const Color(0xffa8c8fb),AcademyLifeHub(l:l,detective:false)),
+        ('المحقق الألماني','اقرأ الأدلة واستنتج الحل دون تخمين',Icons.search_rounded,const Color(0xfff5d486),AcademyLifeHub(l:l,detective:true)),
+        ('توصيات لينا','تدريب شخصي مبني على أخطائك المسجلة',Icons.auto_awesome_outlined,const Color(0xffb5b2f4),AcademyLifeCoach(l:l)),
+        ('Lina Home','زيّن منزلك بعملات الإنجاز المكتسبة من الدراسة',Icons.home_outlined,const Color(0xffa9d9b4),AcademyLinaHome(l:l)),
+        ('Lina Championship','بطولة أسبوعية شخصية · عشرة أسئلة وكأس إنجاز',Icons.emoji_events_outlined,const Color(0xfff5d486),AcademyWeeklyCup(l:l)),
+        ('Lina TV','قصص ألمانية تفاعلية تتغير أحداثها باختياراتك',Icons.movie_outlined,const Color(0xffe6b1d8),AcademyInteractiveStories(l:l)),
+        ('Lina Grammar Doctor','صحّح الجمل الألمانية واكتشف القاعدة',Icons.healing_outlined,const Color(0xffa9d9b4),AcademyGrammarDoctor(l:l)),
+        ('Lina Diary','دفتر يوميات خاص للتعبير بالألمانية',Icons.book_outlined,const Color(0xffe6b1d8),AcademyDiary(l:l)),
+        ('Lina Radio','حلقات قصيرة حسب المستوى وتسجيلات بشرية مع النص والفهم',Icons.radio_outlined,const Color(0xffa8c8fb),AcademyRadioHub(l:l)),
+        ('Lina Driving','مصطلحات المركبات واللافتات والمواقف اللغوية',Icons.directions_car_outlined,const Color(0xfff5d486),AcademyDrivingHub(l:l)),
+        ('Lina Career','تدريبات مهنية ولغة العمل في 10 مسارات',Icons.work_outline,const Color(0xffa9d9b4),AcademyModuleHub(l:l,exam:false)),
+        ('Lina Crossword','كلمات ألمانية متقاطعة · تلميحات عربية وكتابة في الشبكة',Icons.grid_on,const Color(0xffb5b2f4),AcademyCrosswordHub(l:l)),
+        ('Lina Escape Room','افتح الأبواب بحل ألغاز ألمانية متسلسلة',Icons.lock_open_rounded,const Color(0xfff5d486),AcademyEscapeHub(l:l)),
+        ('Lina Writer','تدرّب على كتابة المراسلات ثم قارن بالنموذج',Icons.mail_outline,const Color(0xffa9d9b4),AcademyWriterHub(l:l)),
+        ('Lina Typing','اكتب الكلمات والجمل بلوحة المفاتيح · نسخ وإكمال واسترجاع',Icons.keyboard_outlined,const Color(0xffa8c8fb),AcademyTypingHub(l:l)),
+        ('Lina Brain','بطاقات مقلوبة لتقوية استرجاع مواقع الكلمات ومعانيها',Icons.grid_view_rounded,const Color(0xffb5b2f4),AcademyBrainGame(l:l)),
+        ('Lina Battle','منافسة لاعبين على نفس الهاتف · دون حسابات أو إنترنت',Icons.emoji_events_outlined,const Color(0xfff5d486),AcademyLocalBattle(l:l)),
+        ('سباق الذاكرة','اختبر سرعتك دون عدّ تنازلي، وحاول تحسين رقمك الشخصي',Icons.speed_rounded,const Color(0xfff5d486),AcademyMemoryGame(l:l,initialTimed:true)),
+        ('حديقة الذاكرة','احفظ 6 كلمات من مستواك ثم استرجع معانيها',Icons.psychology_outlined,const Color(0xffb5b2f4),AcademyMemoryGame(l:l)),
+        ('مختبر الاسترجاع','استرجع الكلمة الألمانية كتابةً من معناها',Icons.edit_note_rounded,const Color(0xfff5d486),AcademyRecallGame(l:l)),
+        ('برج الجمل','كوّن جملًا صحيحة من A1 إلى C2',Icons.extension_outlined,const Color(0xff8ddbd7),AcademyGamesHub(l:l)),
+        ('سوق المفردات','طابق الكلمات وترجمها',Icons.storefront_outlined,const Color(0xfff3b686),AcademyMatchHub(l:l)),
+        ('معرض الصور','تعرّف على الأشياء وأدوات التعريف',Icons.image_outlined,const Color(0xffe6b1d8),AcademyPicturePage(l:l,practice:true)),
+        ('ساحة المغامرات','تحديات المحادثة في مدينة لينا',Icons.location_city_rounded,const Color(0xffa8c8fb),WorldPage(l:l)),
+        ('تحدّي اليوم','خمسة أسئلة من المنهج',Icons.bolt_outlined,const Color(0xfff5d486),DailyHub(l:l)),
+        ('منارة التركيز','إشعار يومي اختياري بسؤال قصير',Icons.notifications_none,const Color(0xffa9d9b4),const AcademyFocusSettings()),
+      ];
+
+class LinaDistrict{
+  const LinaDistrict(this.id,this.name,this.german,this.color,this.icon,this.column,this.row,this.activities);
+  final String id,name,german;
+  final Color color;
+  final IconData icon;
+  final int column,row;
+  final List<int> activities;
+  Offset get building=>Offset(column==0?90:270,64+row*128);
+  Offset get door=>Offset(building.dx,115+row*128);
+}
+const linaDistricts=[
+  LinaDistrict('home','المنزل','Zuhause',Color(0xfff0bd78),Icons.home_rounded,0,0,[5,1,9]),
+  LinaDistrict('school','الأكاديمية','Akademie',Color(0xff7c9fdf),Icons.school_rounded,1,0,[4,15,8,16,21,22]),
+  LinaDistrict('adventure','المغامرات','Abenteuer',Color(0xffad97dc),Icons.explore_rounded,0,1,[0,2,3,14,25]),
+  LinaDistrict('arcade','الألعاب','Spielpark',Color(0xffe397b4),Icons.sports_esports_rounded,1,1,[6,13,17,18,19,20,23,24]),
+  LinaDistrict('media','الإعلام','Medien',Color(0xff89bfc7),Icons.radio_rounded,0,2,[7,10]),
+  LinaDistrict('work','الحياة والعمل','Beruf',Color(0xff86be9d),Icons.work_rounded,1,2,[11,12,26,27]),
+];
+Offset linaCityWalk(Offset from,Offset to,double fraction){
+  final points=[from,Offset(180,from.dy),Offset(180,to.dy),to];
+  final lengths=List.generate(3,(i)=>(points[i+1]-points[i]).distance);
+  final total=lengths.fold<double>(0,(a,b)=>a+b);
+  if(total==0)return to;
+  double remaining=total*fraction.clamp(0.0,1.0).toDouble();
+  for(int i=0;i<lengths.length;i++){
+    if(lengths[i]>0&&remaining<=lengths[i])return Offset.lerp(points[i],points[i+1],remaining/lengths[i])!;
+    remaining-=lengths[i];
+  }
+  return to;
+}
+
+class AcademyGameCity extends StatefulWidget{
+  const AcademyGameCity({super.key,required this.l});
+  final Learning l;
+  @override State<AcademyGameCity> createState()=>_AcademyGameCityState();
+}
+class _AcademyGameCityState extends State<AcademyGameCity>{
+  static const initial=Offset(180,243);
+  Offset from=initial,to=initial;
+  LinaDistrict? district;
+  int journey=0;
+  bool moving=false,all=false;
+  late final activities=linaCityActivities(widget.l);
+  void travel(LinaDistrict next){
+    if(moving)return;
+    if(district==next){setState(()=>all=false);return;}
+    final noMotion=MediaQuery.disableAnimationsOf(context);
+    setState((){from=to;to=next.door;district=next;all=false;journey++;moving=!noMotion;});
+  }
+  void arrive(){if(mounted&&moving)setState(()=>moving=false);}
+  Future<void> open(int i)async{
+    if(moving)return;
+    await Navigator.push(context,MaterialPageRoute(builder:(_)=>activities[i].$5));
+    if(mounted)setState((){});
+  }
+  Widget activity(int i){
+    final z=activities[i];
+    return Padding(padding:const EdgeInsets.only(bottom:8),child:GlassPanel(child:ListTile(
+      contentPadding:EdgeInsets.zero,leading:SizedBox(width:44,height:44,child:CustomPaint(painter:_BuildingPainter(z.$4),child:Icon(z.$3,color:ink,size:22))),
+      title:Text(z.$1),subtitle:caption(z.$2),trailing:const Icon(Icons.chevron_left),onTap:()=>open(i),
+    )));
+  }
+  @override Widget build(BuildContext context)=>Theme(data:auroraTheme(Theme.of(context),widget.l.prefs.getBool(nightPreference)??true),child:Builder(builder:(context)=>Scaffold(
+    appBar:AppBar(title:const Text('Lina Game City'),actions:[
+      IconButton(tooltip:all?'عرض الخريطة':'كل الألعاب',onPressed:moving?null:()=>setState(()=>all=!all),icon:Icon(all?Icons.map_outlined:Icons.list)),
+    ]),
+    body:GlassBackdrop(child:ListView(padding:const EdgeInsets.fromLTRB(12,8,12,16),children:[
+      heading('Meine Stadt'),
+      caption('المس مبنى لتتحرك إليه · ${linaPassportStamps(widget.l).where((s)=>s.done).length} أختام · ${linaCoinsBalance(widget.l)} عملة'),
+      const SizedBox(height:8),
+      if(!all)...[
+        ClipRRect(borderRadius:BorderRadius.circular(20),child:AspectRatio(aspectRatio:360/416,child:LayoutBuilder(builder:(context,box){
+          final sx=box.maxWidth/360,sy=box.maxHeight/416;
+          return TweenAnimationBuilder<double>(
+            key:ValueKey(journey),tween:Tween(begin:moving?0.0:1.0,end:1.0),
+            duration:moving?const Duration(milliseconds:850):Duration.zero,curve:Curves.easeInOut,
+            onEnd:arrive,builder:(context,fraction,_){
+              final avatar=linaCityWalk(from,to,fraction);
+              return Stack(children:[
+                Positioned.fill(child:CustomPaint(painter:LinaCityPainter(district?.id))),
+                for(final d in linaDistricts)Positioned(
+                  left:(d.building.dx-70)*sx,top:(d.building.dy-52)*sy,width:140*sx,height:94*sy,
+                  child:Semantics(button:true,label:d.name,selected:district==d,child:InkWell(
+                    key:ValueKey('city-district:${d.id}'),borderRadius:BorderRadius.circular(10),onTap:moving?null:()=>travel(d),
+                    child:Column(mainAxisAlignment:MainAxisAlignment.end,children:[
+                      Icon(d.icon,color:const Color(0xff263b46),size:19),
+                      const SizedBox(height:5),
+                      Container(padding:const EdgeInsets.symmetric(horizontal:6,vertical:3),
+                        decoration:BoxDecoration(color:district==d?const Color(0xfff7e3a0):const Color(0xff173c3c),borderRadius:BorderRadius.circular(7)),
+                        child:Text(d.german,textDirection:TextDirection.ltr,maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:11,fontWeight:FontWeight.bold,color:district==d?const Color(0xff173c3c):Colors.white))),
+                    ]),
+                  )),
+                ),
+                Positioned(left:avatar.dx*sx-16,top:avatar.dy*sy-29,width:32,height:38,child:IgnorePointer(child:Semantics(
+                  label:'شخصيتك على الخريطة',child:CustomPaint(painter:const _CityAvatarPainter()),
+                ))),
+              ]);
+            },
+          );
+        }))),
+        const SizedBox(height:10),
+        GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          if(district==null)...[
+            heading('ابدأ جولتك'),caption('اختر أحد الأحياء الستة. ستسير شخصيتك إلى المدخل، ثم تستطيع فتح الأنشطة هناك.'),
+          ]else...[
+            heading(moving?'في الطريق إلى ${district!.name}':'وصلت إلى ${district!.name}'),
+            caption(district!.german),
+            if(!moving)Text('${district!.activities.length} أنشطة في هذا الحي'),
+          ],
+        ])),
+        if(!moving&&district!=null)...[
+          const SizedBox(height:8),
+          for(final i in district!.activities)activity(i),
+        ],
+      ]else...[
+        heading('كل الألعاب'),
+        caption('قائمة بديلة للوصول المباشر إلى جميع الأنشطة.'),
+        for(final i in List.generate(activities.length,(i)=>i))activity(i),
+      ],
+      if(!all)TextButton.icon(onPressed:moving?null:()=>setState(()=>all=true),icon:const Icon(Icons.list),label:const Text('كل الألعاب')),
+      if(all)TextButton.icon(onPressed:()=>setState(()=>all=false),icon:const Icon(Icons.map_outlined),label:const Text('عرض الخريطة')),
+      caption('مدينة ثنائية الأبعاد تعمل دون إنترنت. اضغط على مبنى للتنقل؛ لا يوجد عالم جماعي متصل بعد.'),
+    ])),
+  )));
+}
+
+class LinaCityPainter extends CustomPainter{
+  const LinaCityPainter(this.selected);
+  final String? selected;
+  @override void paint(Canvas c,Size size){
+    c.save();c.scale(size.width/360,size.height/416);
+    final paint=Paint()..isAntiAlias=true;
+    void fill(Rect rect,Color color,double radius){paint.color=color;c.drawRRect(RRect.fromRectAndRadius(rect,Radius.circular(radius)),paint);}
+    void line(Offset a,Offset b,Color color,double width){paint.color=color;paint.strokeWidth=width;paint.strokeCap=StrokeCap.round;c.drawLine(a,b,paint);}
+    void polygon(List<Offset> points,Color color){final path=Path()..moveTo(points.first.dx,points.first.dy);for(final p in points.skip(1)){path.lineTo(p.dx,p.dy);}path.close();paint.color=color;c.drawPath(path,paint);}
+    void circle(Offset p,double r,Color color){paint.color=color;c.drawCircle(p,r,paint);}
+    fill(const Rect.fromLTWH(0,0,360,416),const Color(0xff8fbd8d),0);
+    for(final d in linaDistricts){
+      final x=d.building.dx,y=d.building.dy;
+      fill(Rect.fromLTWH(x-78,y-58,156,103),const Color(0xffabd0a1),13);
+      fill(Rect.fromLTWH(x-66,y-45,132,83),selected==d.id?const Color(0xffffdf89):const Color(0xffd6d1a5),10);
+    }
+    line(const Offset(180,0),const Offset(180,416),const Color(0xffc4c7b7),43);
+    line(const Offset(180,0),const Offset(180,416),const Color(0xff667c7a),31);
+    for(final y in [115.0,243.0,371.0]){
+      line(Offset(12,y),Offset(348,y),const Color(0xffc4c7b7),35);
+      line(Offset(12,y),Offset(348,y),const Color(0xff667c7a),24);
+      for(double x=18;x<346;x+=24){line(Offset(x,y),Offset(x+10,y),const Color(0xfff4dd9d),1.6);}
+    }
+    for(double y=4;y<410;y+=23){line(Offset(180,y),Offset(180,y+9),const Color(0xfff4dd9d),1.6);}
+    for(final d in linaDistricts){
+      final x=d.building.dx,y=d.building.dy;
+      final front=d.color,side=Color.lerp(front,const Color(0xff26394e),.34)!,roof=Color.lerp(front,Colors.white,.37)!;
+      fill(Rect.fromLTWH(x-48,y+19,108,18),const Color(0x330b3238),8);
+      fill(Rect.fromLTWH(x-48,y-11,90,46),front,3);
+      polygon([Offset(x+42,y-11),Offset(x+58,y-27),Offset(x+58,y+19),Offset(x+42,y+35)],side);
+      if(d.id=='home'||d.id=='school'){
+        polygon([Offset(x-54,y-10),Offset(x-5,y-47),Offset(x+48,y-10)],roof);
+        polygon([Offset(x-5,y-47),Offset(x+13,y-58),Offset(x+63,y-28),Offset(x+48,y-10)],side);
+      }else{
+        polygon([Offset(x-48,y-11),Offset(x-32,y-27),Offset(x+58,y-27),Offset(x+42,y-11)],roof);
+        if(d.id=='media'){line(Offset(x+10,y-30),Offset(x+10,y-50),const Color(0xff384d57),3);circle(Offset(x+10,y-51),4,const Color(0xffffd67a));}
+        if(d.id=='adventure'){circle(Offset(x,y-25),11,const Color(0xfff5d78e));circle(Offset(x,y-25),6,const Color(0xff8166b4));}
+        if(d.id=='arcade'){fill(Rect.fromLTWH(x-24,y-34,48,12),const Color(0xfff5d78e),3);}
+      }
+      for(final wx in [x-35,x+18]){fill(Rect.fromLTWH(wx,y-2,17,15),const Color(0xff3f656f),2);line(Offset(wx+8,y-2),Offset(wx+8,y+13),const Color(0xffd9edf0),1);}
+      fill(Rect.fromLTWH(x-9,y+12,18,23),const Color(0xff485960),2);
+      fill(Rect.fromLTWH(x-10,y+36,20,6),const Color(0xffeddfb2),2);
+      for(final dx in [-65.0,65.0]){
+        line(Offset(x+dx,y+13),Offset(x+dx,y+23),const Color(0xff786649),3);
+        circle(Offset(x+dx,y+9),9,const Color(0xff457a55));
+        circle(Offset(x+dx-2,y+5),6,const Color(0xff76a96b));
+      }
+    }
+    for(int i=0;i<5;i++)fill(Rect.fromLTWH(162+i*8,235,4,16),const Color(0xffe6e9d9),1);
+    c.restore();
+  }
+  @override bool shouldRepaint(covariant LinaCityPainter oldDelegate)=>oldDelegate.selected!=selected;
+}
+class _CityAvatarPainter extends CustomPainter{
+  const _CityAvatarPainter();
+  @override void paint(Canvas c,Size s){
+    final p=Paint()..isAntiAlias=true;
+    p.color=const Color(0x44000000);c.drawOval(Rect.fromCenter(center:Offset(s.width/2,s.height-4),width:25,height:8),p);
+    p.color=const Color(0xff322c56);c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(7,20,7,13),const Radius.circular(3)),p);c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(18,20,7,13),const Radius.circular(3)),p);
+    p.color=const Color(0xff7651ae);c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(5,14,22,13),const Radius.circular(6)),p);
+    p.color=const Color(0xfff4ceaa);c.drawCircle(const Offset(16,10),9,p);
+    p.color=const Color(0xff4a3440);c.drawArc(const Rect.fromLTWH(7,0,18,16),math.pi,math.pi,true,p);
+    p.color=const Color(0xff322c56);c.drawCircle(const Offset(13,11),1,p);c.drawCircle(const Offset(19,11),1,p);
+  }
+  @override bool shouldRepaint(covariant _CityAvatarPainter oldDelegate)=>false;
+}

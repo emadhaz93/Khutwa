@@ -114,52 +114,6 @@ Future<void> saveMemoryBest(Learning l,String level,int correct,int total,int se
   final prev=memoryBest(l,level);
   if(prev==null||seconds<prev){if(!await l.prefs.setInt(memoryBestKey(level),seconds))throw StateError('save failed');}
 }
-class AcademyGameCity extends StatelessWidget{
-  const AcademyGameCity({super.key,required this.l});
-  final Learning l;
-  @override Widget build(BuildContext context)=>Theme(data:auroraTheme(Theme.of(context),l.prefs.getBool(nightPreference)??true),child:Builder(builder:(context)=>Scaffold(
-    appBar:AppBar(title:const Text('Lina Game City')),
-    body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
-      LinaCoach(title:'أهلًا بمدينة الألعاب!',message:'اختر منطقة تدريب ممتعة. السرعة اختيارية، والدقة أهم. يمكنك التوقف أو العودة متى أردت.',mood:'cheer'),
-      const SizedBox(height:12),
-      for(final zone in <(String,String,IconData,Color,Widget)>[
-        ('Lina Time Machine','غيّر خط الزمن بالجمل الألمانية وأصلح أحداث القصة',Icons.history_rounded,const Color(0xffb5b2f4),AcademyTimeHub(l:l)),
-        ('Lina Passport','جواز إنجازاتك الحقيقي من الدروس والألعاب',Icons.badge_outlined,const Color(0xfff5d486),AcademyPassport(l:l)),
-        ('عِش في ألمانيا','مهمات واقعية متعددة الخطوات مع وثائق ورسائل ألمانية',Icons.map_outlined,const Color(0xffa8c8fb),AcademyLifeHub(l:l,detective:false)),
-        ('المحقق الألماني','اقرأ الأدلة واستنتج الحل دون تخمين',Icons.search_rounded,const Color(0xfff5d486),AcademyLifeHub(l:l,detective:true)),
-        ('توصيات لينا','تدريب شخصي مبني على أخطائك المسجلة',Icons.auto_awesome_outlined,const Color(0xffb5b2f4),AcademyLifeCoach(l:l)),
-        ('Lina Home','زيّن منزلك بعملات الإنجاز المكتسبة من الدراسة',Icons.home_outlined,const Color(0xffa9d9b4),AcademyLinaHome(l:l)),
-        ('Lina Championship','بطولة أسبوعية شخصية · عشرة أسئلة وكأس إنجاز',Icons.emoji_events_outlined,const Color(0xfff5d486),AcademyWeeklyCup(l:l)),
-        ('Lina TV','قصص ألمانية تفاعلية تتغير أحداثها باختياراتك',Icons.movie_outlined,const Color(0xffe6b1d8),AcademyInteractiveStories(l:l)),
-        ('Lina Grammar Doctor','صحّح الجمل الألمانية واكتشف القاعدة',Icons.healing_outlined,const Color(0xffa9d9b4),AcademyGrammarDoctor(l:l)),
-        ('Lina Diary','دفتر يوميات خاص للتعبير بالألمانية',Icons.book_outlined,const Color(0xffe6b1d8),AcademyDiary(l:l)),
-        ('Lina Radio','حلقات قصيرة حسب المستوى وتسجيلات بشرية مع النص والفهم',Icons.radio_outlined,const Color(0xffa8c8fb),AcademyRadioHub(l:l)),
-        ('Lina Driving','مصطلحات المركبات واللافتات والمواقف اللغوية',Icons.directions_car_outlined,const Color(0xfff5d486),AcademyDrivingHub(l:l)),
-        ('Lina Career','تدريبات مهنية ولغة العمل في 10 مسارات',Icons.work_outline,const Color(0xffa9d9b4),AcademyModuleHub(l:l,exam:false)),
-        ('Lina Crossword','كلمات ألمانية متقاطعة · تلميحات عربية وكتابة في الشبكة',Icons.grid_on,const Color(0xffb5b2f4),AcademyCrosswordHub(l:l)),
-        ('Lina Escape Room','افتح الأبواب بحل ألغاز ألمانية متسلسلة',Icons.lock_open_rounded,const Color(0xfff5d486),AcademyEscapeHub(l:l)),
-        ('Lina Writer','تدرّب على كتابة المراسلات ثم قارن بالنموذج',Icons.mail_outline,const Color(0xffa9d9b4),AcademyWriterHub(l:l)),
-        ('Lina Typing','اكتب الكلمات والجمل بلوحة المفاتيح · نسخ وإكمال واسترجاع',Icons.keyboard_outlined,const Color(0xffa8c8fb),AcademyTypingHub(l:l)),
-        ('Lina Brain','بطاقات مقلوبة لتقوية استرجاع مواقع الكلمات ومعانيها',Icons.grid_view_rounded,const Color(0xffb5b2f4),AcademyBrainGame(l:l)),
-        ('Lina Battle','منافسة لاعبين على نفس الهاتف · دون حسابات أو إنترنت',Icons.emoji_events_outlined,const Color(0xfff5d486),AcademyLocalBattle(l:l)),
-        ('سباق الذاكرة','اختبر سرعتك دون عدّ تنازلي، وحاول تحسين رقمك الشخصي',Icons.speed_rounded,const Color(0xfff5d486),AcademyMemoryGame(l:l,initialTimed:true)),
-        ('حديقة الذاكرة','احفظ 6 كلمات من مستواك ثم استرجع معانيها',Icons.psychology_outlined,const Color(0xffb5b2f4),AcademyMemoryGame(l:l)),
-        ('مختبر الاسترجاع','استرجع الكلمة الألمانية كتابةً من معناها',Icons.edit_note_rounded,const Color(0xfff5d486),AcademyRecallGame(l:l)),
-        ('برج الجمل','كوّن جملًا صحيحة من A1 إلى C2',Icons.extension_outlined,const Color(0xff8ddbd7),AcademyGamesHub(l:l)),
-        ('سوق المفردات','طابق الكلمات وترجمها',Icons.storefront_outlined,const Color(0xfff3b686),AcademyMatchHub(l:l)),
-        ('معرض الصور','تعرّف على الأشياء وأدوات التعريف',Icons.image_outlined,const Color(0xffe6b1d8),AcademyPicturePage(l:l,practice:true)),
-        ('ساحة المغامرات','تحديات المحادثة في مدينة لينا',Icons.location_city_rounded,const Color(0xffa8c8fb),WorldPage(l:l)),
-        ('تحدّي اليوم','خمسة أسئلة من المنهج',Icons.bolt_outlined,const Color(0xfff5d486),DailyHub(l:l)),
-        ('منارة التركيز','إشعار يومي اختياري بسؤال قصير',Icons.notifications_none,const Color(0xffa9d9b4),const AcademyFocusSettings()),
-      ])Padding(padding:const EdgeInsets.only(bottom:10),child:GlassPanel(child:ListTile(
-        contentPadding:EdgeInsets.zero,leading:SizedBox(width:62,height:62,child:CustomPaint(painter:_BuildingPainter(zone.$4),child:Icon(zone.$3,color:ink,size:30))),
-        title:Text(zone.$1),subtitle:caption(zone.$2),trailing:const Icon(Icons.chevron_left),
-        onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>zone.$5)),
-      ))),
-    ])),
-  )));
-}
-
 class AcademyMemoryGame extends StatefulWidget{
   const AcademyMemoryGame({super.key,required this.l,this.initialTimed=false});
   final Learning l;
