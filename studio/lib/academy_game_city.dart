@@ -126,6 +126,8 @@ class AcademyGameCity extends StatelessWidget{
         ('عِش في ألمانيا','مهمات واقعية متعددة الخطوات مع وثائق ورسائل ألمانية',Icons.map_outlined,const Color(0xffa8c8fb),AcademyLifeHub(l:l,detective:false)),
         ('المحقق الألماني','اقرأ الأدلة واستنتج الحل دون تخمين',Icons.search_rounded,const Color(0xfff5d486),AcademyLifeHub(l:l,detective:true)),
         ('توصيات لينا','تدريب شخصي مبني على أخطائك المسجلة',Icons.auto_awesome_outlined,const Color(0xffb5b2f4),AcademyLifeCoach(l:l)),
+        ('Lina Brain','بطاقات مقلوبة لتقوية استرجاع مواقع الكلمات ومعانيها',Icons.grid_view_rounded,const Color(0xffb5b2f4),AcademyBrainGame(l:l)),
+        ('Lina Battle','منافسة لاعبين على نفس الهاتف · دون حسابات أو إنترنت',Icons.emoji_events_outlined,const Color(0xfff5d486),AcademyLocalBattle(l:l)),
         ('سباق الذاكرة','اختبر سرعتك دون عدّ تنازلي، وحاول تحسين رقمك الشخصي',Icons.speed_rounded,const Color(0xfff5d486),AcademyMemoryGame(l:l,initialTimed:true)),
         ('حديقة الذاكرة','احفظ 6 كلمات من مستواك ثم استرجع معانيها',Icons.psychology_outlined,const Color(0xffb5b2f4),AcademyMemoryGame(l:l)),
         ('مختبر الاسترجاع','استرجع الكلمة الألمانية كتابةً من معناها',Icons.edit_note_rounded,const Color(0xfff5d486),AcademyRecallGame(l:l)),

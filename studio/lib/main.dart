@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:async';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:record/record.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -51,6 +52,7 @@ part 'academy_cinema.dart';
 part 'academy_support.dart';
 part 'academy_advanced.dart';
 part 'academy_game_city.dart';
+part 'academy_brain.dart';
 part 'academy_life_missions.dart';
 part 'academy_daily_study.dart';
 part 'lina_first_experience.dart';
