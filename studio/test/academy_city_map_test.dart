@@ -18,6 +18,30 @@ void main(){
     expect(linaCityWalk(a,b,1),b);
     expect(linaCityWalk(a,b,.5).dx,180);
   });
+  test('delivery route requires the correct district in order and earns the stamp once',()async{
+    final l=await Learning.load();
+    expect(linaDeliveryAt(l),0);
+    expect(await linaDeliver(l,0,'work'),isFalse);
+    for(final e in linaCityDeliveries.indexed){
+      expect(linaDistricts.any((d)=>d.id==e.$2.district),isTrue);
+      expect(await linaDeliver(l,e.$1,e.$2.district),isTrue);
+    }
+    final restored=await Learning.load();
+    expect(linaDeliveryAt(restored),linaCityDeliveries.length);
+    expect(await linaDeliver(restored,0,'home'),isFalse);
+    expect(linaPassportStamps(restored).firstWhere((s)=>s.title=='مستكشف المدينة').done,isTrue);
+  });
+  testWidgets('outfit selection persists and map theme can change',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    await tester.pumpWidget(MaterialApp(home:AcademyGameCity(l:l)));await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('شخصيتي'));await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('city-outfit:2')));await tester.pumpAndSettle();
+    expect(linaCityOutfit(l),2);
+    await tester.tap(find.byTooltip('خريطة ليلية'));await tester.pumpAndSettle();
+    expect(l.prefs.getBool(linaCityNightKey),isTrue);
+    expect(find.byTooltip('خريطة نهارية'),findsOneWidget);
+    expect(tester.takeException(),isNull);
+  });
   testWidgets('tap building and enter existing home activity',(tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!;
     tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
@@ -27,7 +51,7 @@ void main(){
     await tester.tap(find.byKey(const ValueKey('city-district:home')));await tester.pumpAndSettle();
     expect(find.text('وصلت إلى المنزل'),findsOneWidget);
     final home=find.text('Lina Home');
-    await tester.ensureVisible(home);await tester.pumpAndSettle();await tester.tap(home);await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(home,160,scrollable:find.byType(Scrollable).first);await tester.pumpAndSettle();await tester.tap(home);await tester.pumpAndSettle();
     expect(find.text('منزلك في مدينة لينا'),findsOneWidget);
     expect(tester.takeException(),isNull);
   });

@@ -205,6 +205,7 @@ List<LinaStamp> linaPassportStamps(Learning l)=>[
   LinaStamp('فاتح الأبواب','أكمل غرفة هروب',Icons.lock_open,linaEscapeRooms.any((r)=>linaEscapeAt(l,r)==r.steps.length)),
   LinaStamp('مستمع لينا','أجب بشكل صحيح عن إحدى حلقات الراديو',Icons.headphones,linaRadioEpisodes.any((e)=>academyLastAnswer(l,'radio',e.id)==true)),
   LinaStamp('راوي القصص','أكمل قصة تفاعلية',Icons.menu_book_outlined,academyInteractiveTales.any((t)=>linaTaleComplete(l,t))),
+  LinaStamp('مستكشف المدينة','أكمل جولة البريد في الأحياء الستة',Icons.local_post_office_outlined,linaDeliveryAt(l)==linaCityDeliveries.length),
   LinaStamp('منزلي الأول','اشتر قطعة أثاث بعملات التعلم',Icons.home_outlined,linaHomeItems(l).isNotEmpty),
 ];
 class AcademyPassport extends StatelessWidget{
