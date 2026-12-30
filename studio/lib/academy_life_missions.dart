@@ -53,6 +53,26 @@ const academyLifeMissions=<LifeMission>[
     LifeStep('evidence','Das Protokoll belegt lediglich den Zugang zum Raum, nicht die Einsicht in das Dokument.','ما حدود الدليل؟',['يثبت قراءة الوثيقة','ينفي دخول الغرفة','يثبت الدخول فقط'],2,'lediglich تعني فقط؛ nicht die Einsicht ينفي إثبات الاطلاع.'),
     LifeStep('conclusion','Weitere Belege liegen bislang nicht vor.','اختر الاستنتاج الحذر.',['Die Behauptung ist bisher nicht ausreichend belegt.','Die Behauptung ist definitiv falsch.','Das Dokument wurde sicher gelesen.'],0,'غياب أدلة إضافية لا يثبت أن الادعاء خاطئ، بل أنه غير مدعوم بما يكفي.'),
   ]),
+  LifeMission('contract','C1','قراءة عرض عمل','افهم الشروط والقيود في عرض عمل خيالي.',false,[
+    LifeStep('condition','Das Angebot steht unter dem Vorbehalt der Zustimmung des Betriebsrats.','هل العرض نهائي؟',['نعم، دون شروط','لا، مشروط بموافقة مجلس العاملين','أُلغي العرض'],1,'unter dem Vorbehalt تعني رهن الموافقة أو خاضعًا لشرط.'),
+    LifeStep('period','Die zunächst befristete Stelle kann bei entsprechendem Bedarf entfristet werden.','ما الذي ينص عليه العرض؟',['الوظيفة دائمة حتمًا','يمنع تمديد الوظيفة','قد تصبح الوظيفة غير محددة المدة عند الحاجة'],2,'kann يدل على الإمكان لا الضمان، وentfristet تعني إزالة التحديد الزمني.'),
+    LifeStep('request','Die Einzelheiten der Vergütung sind noch zu klären.','اختر طلب توضيح مناسبًا.',['Könnten Sie die Vergütungsbedingungen näher erläutern?','Die Vergütung wurde bereits überwiesen.','Ich verzichte auf jede Auskunft.'],0,'näher erläutern تعني شرحًا بمزيد من التفصيل.'),
+  ]),
+  LifeMission('civic','C2','حوار في المجلس البلدي','حلّل مقترحًا عامًا وحدود نتائجه.',false,[
+    LifeStep('proposal','Der Entwurf sieht vor, die Maßnahme zunächst probeweise einzuführen.','ما مضمون المقترح؟',['تطبيق دائم وفوري','تطبيق تجريبي في البداية','إلغاء الإجراء نهائيًا'],1,'probeweise تعني على سبيل التجربة، وzunächst تعني في البداية.'),
+    LifeStep('constraint','Eine Ausweitung käme allenfalls bei nachgewiesener Wirksamkeit in Betracht.','متى يمكن التفكير في التوسع؟',['حتى دون نتائج','عند اعتراض السكان فقط','على أقصى تقدير عند إثبات الفعالية'],2,'allenfalls تحدد الإمكان بشدة؛ nachgewiesen تعني مُثبت.'),
+    LifeStep('response','Die Stellungnahmen fallen durchaus unterschiedlich aus.','اختر تلخيصًا دقيقًا.',['Die Rückmeldungen sind keineswegs einheitlich.','Alle Rückmeldungen stimmen überein.','Es gab keinerlei Rückmeldungen.'],0,'keineswegs einheitlich تعني أنها ليست موحدة إطلاقًا؛ الآراء متباينة.'),
+  ]),
+  LifeMission('keys','A1','لغز المفتاح','استخدم وصف المفتاح ومكانه لتحديد المفتاح المناسب.',true,[
+    LifeStep('owner','Paul: Mein Schlüssel ist klein und silbern.','كيف يبدو مفتاح بول؟',['كبير وأسود','صغير وفضي','صغير وأحمر'],1,'klein صغير، وsilbern فضي.'),
+    LifeStep('location','Auf dem Tisch: ein großer Schlüssel. In der Schublade: ein kleiner silberner Schlüssel.','أين المفتاح المطابق؟',['في الدرج','على الطاولة','في الحديقة'],0,'Schublade تعني درجًا؛ فيها مفتاح صغير فضي.'),
+    LifeStep('return','Paul wartet vor der Tür.','أين ينتظر بول؟',['في السيارة','في المكتبة','أمام الباب'],2,'vor der Tür تعني أمام الباب.'),
+  ]),
+  LifeMission('parcel','B2','لغز الطرد المتأخر','افصل بين سجل الشحن وتوقعات وصول الطرد.',true,[
+    LifeStep('status','Die Sendung wurde am Montag angekündigt, jedoch erst am Mittwoch abgeholt.','متى استُلم الطرد للنقل؟',['الأربعاء','الاثنين','لم يُستلم قط'],0,'angekündigt يعني أُعلن عنه، وabgeholt يعني استُلم.'),
+    LifeStep('scan','Die Sendungsverfolgung weist lediglich einen Eingang im Verteilzentrum aus.','ما الذي يثبته التتبع؟',['أن المستلم وقّع','أنه وصل إلى مركز التوزيع فقط','أنه فُقد'],1,'lediglich تعني فقط؛ Verteilzentrum مركز التوزيع.'),
+    LifeStep('claim','Ein Zustellnachweis liegt noch nicht vor.','ما الاستنتاج الصحيح؟',['تم التسليم دون شك','الطرد مسروق دون شك','لا يوجد بعد إثبات تسليم'],2,'noch nicht vorliegen تعني أن الإثبات غير متوفر بعد، لا أن الطرد فُقد.'),
+  ]),
   LifeMission('research','C2','لغز الاستنتاج المتسرّع','حلل حججًا متعارضة وميّز السببية عن الارتباط.',true,[
     LifeStep('correlation','Seit der Umstellung gingen die Fehlermeldungen zurück; gleichzeitig sank die Zahl der Anfragen.','ما الذي يمكن الجزم به؟',['التغيير وحده سبب الانخفاض','تزامن انخفاض البلاغات والاستفسارات','لم يحدث أي انخفاض'],1,'gleichzeitig يدل على التزامن، لا يثبت السببية.'),
     LifeStep('alternative','Eine Kontrollgruppe fehlt; saisonale Einflüsse wurden nicht berücksichtigt.','ما النقص المنهجي؟',['غياب مجموعة ضابطة وعدم مراعاة الموسمية','وجود عينات كثيرة جدًا','عدم وجود أي بيانات'],0,'Kontrollgruppe مجموعة ضابطة؛ saisonale Einflüsse تأثيرات موسمية.'),
@@ -61,6 +81,35 @@ const academyLifeMissions=<LifeMission>[
 ];
 String lifeStepId(LifeMission m,LifeStep s)=>'${m.id}:${s.id}';
 AcademyEvidence lifeMissionEvidence(Learning l,LifeMission m)=>academyEvidence(l,'life_mission',m.steps.map((s)=>lifeStepId(m,s)));
+/// Round choices are separate from latest-answer review evidence.
+String lifeRoundKey(LifeMission m)=>'studio.academy.life-round.v1.${m.id}';
+List<int> loadLifeRound(Learning l,LifeMission m){
+  try{
+    final raw=jsonDecode(l.prefs.getString(lifeRoundKey(m))??'[]');
+    if(raw is List&&raw.length<=m.steps.length){
+      for(int i=0;i<raw.length;i++){
+        final choice=raw[i];
+        if(choice is! int||choice<0||choice>=m.steps[i].options.length)return [];
+      }
+      return List<int>.from(raw);
+    }
+  }catch(_){}
+  return [];
+}
+Future<void> saveLifeRound(Learning l,LifeMission m,List<int> choices)async{
+  if(choices.length>m.steps.length)throw StateError('Invalid round length');
+  for(int i=0;i<choices.length;i++){
+    if(choices[i]<0||choices[i]>=m.steps[i].options.length)throw StateError('Invalid choice');
+  }
+  if(!await l.prefs.setString(lifeRoundKey(m),jsonEncode(choices)))throw StateError('Save failed');
+}
+int lifeRoundScore(LifeMission m,List<int> choices)=>choices.indexed.where((e)=>e.$2==m.steps[e.$1].correct).length;
+String lifeRoundStatus(Learning l,LifeMission m){
+  final choices=loadLifeRound(l,m);
+  if(choices.isEmpty)return 'ابدأ المهمة';
+  if(choices.length==m.steps.length)return 'جولة مكتملة · ${lifeRoundScore(m,choices)}/${m.steps.length}';
+  return 'تابع من الخطوة ${choices.length+1}';
+}
 List<LifeMission> lifeMissionsFor(String level,bool detective){
   final missions=academyLifeMissions.where((m)=>m.detective==detective).toList();
   final index=Learning.levels.indexOf(level);
@@ -89,7 +138,7 @@ class _AcademyLifeHubState extends State<AcademyLifeHub>{
         Padding(padding:const EdgeInsets.only(bottom:8),child:GlassPanel(child:ListTile(
           key:ValueKey('life-mission:${m.id}'),contentPadding:EdgeInsets.zero,
           leading:Icon(widget.detective?Icons.search:Icons.map_outlined),
-          title:Text(m.title),subtitle:caption('${m.level} · ${m.goal}\n${lifeMissionEvidence(widget.l,m).correct} / ${m.steps.length} إجابة صحيحة'),
+          title:Text(m.title),subtitle:caption('${m.level} · ${m.goal}\n${lifeRoundStatus(widget.l,m)} · ${lifeMissionEvidence(widget.l,m).correct}/${m.steps.length} صحيحة في آخر المحاولات'),
           trailing:const Icon(Icons.chevron_left),
           onTap:()async{await Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyLifePage(l:widget.l,mission:m)));if(mounted)setState((){});},
         ))),
@@ -104,9 +153,12 @@ class AcademyLifePage extends StatefulWidget{
   @override State<AcademyLifePage> createState()=>_AcademyLifePageState();
 }
 class _AcademyLifePageState extends State<AcademyLifePage>{
-  int at=0,score=0;
+  late List<int> choices=loadLifeRound(widget.l,widget.mission);
+  late int at=choices.length<widget.mission.steps.length?choices.length:widget.mission.steps.length-1;
+  int get score=>lifeRoundScore(widget.mission,choices);
   int? selected;
-  bool busy=false,done=false;
+  bool busy=false;
+  late bool done=choices.length==widget.mission.steps.length;
   String error='';
   LifeStep get step=>widget.mission.steps[at];
   Future<void> answer(int option)async{
@@ -114,9 +166,20 @@ class _AcademyLifePageState extends State<AcademyLifePage>{
     final ok=option==step.correct;
     setState((){busy=true;error='';});
     try{
+      final updated=[...choices,option];
       await saveAcademyAnswer(widget.l,'life_mission',lifeStepId(widget.mission,step),ok);
-      if(mounted)setState((){selected=option;if(ok)score++;});
+      await saveLifeRound(widget.l,widget.mission,updated);
+      if(mounted)setState((){choices=updated;selected=option;});
     }catch(_){if(mounted)setState(()=>error='تعذّر حفظ الإجابة. أعد المحاولة.');}
+    finally{if(mounted)setState(()=>busy=false);}
+  }
+  Future<void> restart()async{
+    if(busy)return;
+    setState((){busy=true;error='';});
+    try{
+      await saveLifeRound(widget.l,widget.mission,[]);
+      if(mounted)setState((){choices=[];at=0;selected=null;done=false;});
+    }catch(_){if(mounted)setState(()=>error='تعذّر بدء جولة جديدة. حاول مرة أخرى.');}
     finally{if(mounted)setState(()=>busy=false);}
   }
   void next(){
@@ -132,12 +195,19 @@ class _AcademyLifePageState extends State<AcademyLifePage>{
         for(final s in widget.mission.steps)Padding(padding:const EdgeInsets.only(bottom:8),child:GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           german(s.evidence),Text(s.options[s.correct]),caption(s.explanation),
         ]))),
-        PrismAction(label:'أعد المهمة',icon:Icons.refresh,onTap:()=>setState((){at=0;score=0;selected=null;done=false;error='';})),
+        if(error.isNotEmpty)Text(error),
+        PrismAction(label:'أعد المهمة',icon:Icons.refresh,onTap:busy?null:restart),
         TextButton(onPressed:()=>Navigator.pop(context),child:const Text('العودة إلى المهمات')),
       ]else...[
         Text('${widget.mission.level} · الخطوة ${at+1} من ${widget.mission.steps.length}'),
         const SizedBox(height:6),progress(at/widget.mission.steps.length),
         const SizedBox(height:12),
+        if(at>0)GlassPanel(child:ExpansionTile(
+          title:Text(widget.mission.detective?'دفتر الأدلة السابقة':'الوثائق السابقة'),
+          children:[for(int i=0;i<at;i++)Padding(padding:const EdgeInsets.all(8),child:Column(
+            crossAxisAlignment:CrossAxisAlignment.stretch,children:[Text('الخطوة ${i+1}'),german(widget.mission.steps[i].evidence)]))],
+        )),
+        const SizedBox(height:8),
         GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           heading(widget.mission.detective?'الدليل':'الوثيقة الألمانية'),
           const SizedBox(height:8),german(step.evidence,size:20),
