@@ -130,7 +130,44 @@ def verify_game_city_and_focus():
     tap('Lina Game City', scroll=True, min_height=60)
     locate('Meine Stadt')
     capture('70-game-city')
-    tap('كل الألعاب', scroll=True)
+    # Exercise the actual shipped map, not just the menu or a test hook.
+    tap('Zuhause', min_height=40)
+    locate('وصلت إلى المنزل', scroll=True)
+    capture('73-city-arrival')
+    for _ in range(3):
+        shell('input', 'swipe', 370, 490, 370, 1250, 400)
+    tap('ابدأ جولة البريد', scroll=True, min_height=45)
+    locate('Hole den Brief zu Hause ab.', scroll=True)
+    tap('نفّذ المهمة هنا', scroll=True, min_height=45)
+    locate('Hier ist dein Brief!', scroll=True)
+    capture('74-city-first-delivery')
+    # Return to the map and exercise a wrong destination before the next
+    # correct one. The clue must not advance on the wrong destination.
+    for _ in range(4):
+        shell('input', 'swipe', 370, 490, 370, 1250, 400)
+    tap('Spielpark', min_height=40)
+    for _ in range(2):
+        shell('input', 'swipe', 370, 490, 370, 1250, 400)
+    tap('نفّذ المهمة هنا', scroll=True, min_height=45)
+    locate('هذا ليس المكان المطلوب', scroll=True)
+    capture('75-city-wrong-destination')
+    for _ in range(4):
+        shell('input', 'swipe', 370, 490, 370, 1250, 400)
+    tap('Akademie', min_height=40)
+    for _ in range(2):
+        shell('input', 'swipe', 370, 490, 370, 1250, 400)
+    tap('نفّذ المهمة هنا', scroll=True, min_height=45)
+    locate('Danke! Hier ist der nächste Hinweis.', scroll=True)
+    capture('76-city-second-delivery')
+    # Close and reopen the real screen to verify saved progress.
+    shell('input', 'keyevent', 'BACK')
+    tap('Lina Game City', scroll=True, min_height=60)
+    locate('Gehe zum Radio und frage nach der Nachricht.', scroll=True)
+    capture('77-city-resumed')
+    for _ in range(4):
+        shell('input', 'swipe', 370, 490, 370, 1250, 400)
+    tap('Beruf', min_height=40)
+    locate('وصلت إلى الحياة والعمل', scroll=True)
     tap('منارة التركيز', scroll=True)
     locate('تفعيل السؤال اليومي')
     tap('تفعيل السؤال اليومي')
