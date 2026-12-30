@@ -12,6 +12,8 @@ class ListeningLibrary extends StatelessWidget{
     if(!snap.hasData)return const Center(child:CircularProgressIndicator());
     return ListView(padding:const EdgeInsets.all(18),children:[
       panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('ألمانية كما تسمعها في الحياة'),const SizedBox(height:7),caption('تسجيلات بشرية مدمجة مع النص والترجمة، تعمل دون إنترنت.')]),color:mint),const SizedBox(height:14),
+      panel(ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.hearing,color:teal),title:const Text('اختبر فهمك بالصوت البشري'),subtitle:const Text('استمع دون نص، ثم اختر المعنى'),trailing:const Icon(Icons.chevron_left),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>HumanListeningDrill(bank:HumanVoiceBank(snap.data!)))))),
+      const SizedBox(height:12),
       ...snap.data!.map((s)=>Padding(padding:const EdgeInsets.only(bottom:10),child:InkWell(onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>ListeningPage(session:s))),borderRadius:BorderRadius.circular(20),child:panel(Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.headphones_rounded,color:teal)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(s.title),german(s.subtitle,size:13),caption(s.level)])),const Icon(Icons.chevron_left,color:teal)]))))),
     ]);
   }));

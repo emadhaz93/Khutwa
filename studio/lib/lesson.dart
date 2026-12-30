@@ -14,6 +14,9 @@ class _BriefPageState extends State<BriefPage> {
   bool get reading => u.kind != 'lesson';
   bool get dialogue => u.context.isNotEmpty;
   bool slow = false, revealed = false;
+  late final Future<HumanVoiceBank> voiceBank=HumanVoiceBank.load();
+  final referencePlayer=HumanReferencePlayer();
+  @override void dispose(){unawaited(referencePlayer.close().catchError((Object _){}));super.dispose();}
   late bool translated;
   @override
   void initState() {
@@ -22,16 +25,29 @@ class _BriefPageState extends State<BriefPage> {
   }
 
   Future<void> start() async {
+    try{await referencePlayer.stop();}catch(_){}
+    if(!mounted)return;
     await Navigator.push(context, MaterialPageRoute(builder: (_) => ExercisePage(
       l:widget.l, items:List.generate(u.steps.length,(i)=>QuestionRef(u,i)), unit:u)));
     if (mounted) Navigator.pop(context);
   }
 
-  Widget listen(String de) => IconButton(
-    tooltip:slow ? 'استمع ببطء' : 'استمع بالألمانية',
-    icon:const Icon(Icons.volume_up_rounded, color:teal),
-    onPressed:()=>speak(context,de,slow:slow),
-  );
+  Future<void> reference(String de,HumanClip? clip)async{
+    try{
+      await referencePlayer.stop();
+      if(!mounted)return;
+      if(clip!=null){await referencePlayer.play(clip.file);}
+      else{await speak(context,de,slow:slow);}
+    }catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذّر تشغيل التسجيل البشري.')));}
+  }
+  Widget listen(String de)=>FutureBuilder<HumanVoiceBank>(future:voiceBank,builder:(context,snap){
+    final clip=slow?null:snap.data?.match(de);
+    return IconButton(
+      tooltip:clip!=null?'استمع بصوت بشري':slow?'استمع ببطء بصوت الجهاز':'استمع بالألمانية بصوت الجهاز',
+      icon:Icon(clip!=null?Icons.headphones_rounded:Icons.volume_up_rounded,color:teal),
+      onPressed:()=>reference(de,clip),
+    );
+  });
 
   Widget lineCard(String de, String ar, {bool accent=false}) => Padding(
     padding:const EdgeInsets.only(bottom:9),
@@ -40,6 +56,7 @@ class _BriefPageState extends State<BriefPage> {
       const SizedBox(width:6),
       Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch, children:[
         german(de,size:16),
+        FutureBuilder<HumanVoiceBank>(future:voiceBank,builder:(context,snap)=>!slow&&snap.data?.match(de)!=null?caption('تسجيل بشري'):const SizedBox.shrink()),
         if(ar.isNotEmpty)...[
           const SizedBox(height:5),
           Text(ar,style:const TextStyle(fontSize:14,color:muted,height:1.55)),

@@ -11,24 +11,27 @@ String reviewDate(String value) {
 
 class ReviewHome extends StatelessWidget {
   const ReviewHome({super.key, required this.learning, required this.questions,
-    required this.words, required this.notebook, required this.learn, required this.guide});
+    required this.words, required this.notebook, required this.learn, required this.guide,this.linaReview});
   final Learning learning;
   final VoidCallback questions, words, notebook, learn, guide;
+  final VoidCallback? linaReview;
 
   @override
   Widget build(BuildContext context) {
     final l = learning;
     final due = l.due().length;
     final cards = l.wordsDue().length;
-    final total = due + cards;
+    final lina=linaDueModules(l).length;
+    final total = due + cards+lina;
     final all = l.scheduled;
     final today = Learning.date(DateTime.now());
     final future = <String>[
       for (final r in all) if (r.due.compareTo(today)>0) r.due,
       for (final w in l.allWords) if (l.cardDate(w).compareTo(today)>0) l.cardDate(w),
+      for(final m in linaAllModules)if(LinaReviewPlan.read(l,m) case final plan?)if(plan.due.compareTo(today)>0)plan.due,
     ]..sort();
     final next = future.isEmpty ? null : future.first;
-    final hasActivity = l.attempted>0 || l.allWords.isNotEmpty;
+    final hasActivity = l.attempted>0 || l.allWords.isNotEmpty || linaAllModules.any((m)=>LinaReviewPlan.read(l,m)!=null||l.prefs.getBool(linaPassedKey(m))==true);
     return Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
       Text('مراجعة اليوم',style:Theme.of(context).textTheme.headlineMedium),
       const SizedBox(height:5),
@@ -36,7 +39,7 @@ class ReviewHome extends StatelessWidget {
       const SizedBox(height:16),
       Container(padding:const EdgeInsets.all(18),
         decoration:BoxDecoration(borderRadius:BorderRadius.circular(22),
-          gradient:const LinearGradient(colors:[navy,Color(0xff006553)],
+          gradient:const LinearGradient(colors:[Color(0xff293d75),Color(0xff4a578f)],
             begin:Alignment.topRight,end:Alignment.bottomLeft)),
         child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           Row(children:[
@@ -51,14 +54,15 @@ class ReviewHome extends StatelessWidget {
               Expanded(child:metric(due,'أسئلة سابقة')),
               const SizedBox(height:38, child:VerticalDivider(color:Colors.white30)),
               Expanded(child:metric(cards,'بطاقات')),
+              if(lina>0)...[const SizedBox(height:38,child:VerticalDivider(color:Colors.white30)),Expanded(child:metric(lina,'وحدات لينا'))],
             ])
           else Text(next == null?'عندما تخطئ في سؤال أو تحفظ عبارة، ستجدها هنا.':
               'تعود البطاقات والأسئلة في مواعيدها. يمكنك الآن متابعة تعلّمك.',
               style:const TextStyle(fontSize:14,height:1.6,color:Colors.white)),
           const SizedBox(height:18),
           FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:Colors.white,foregroundColor:teal),
-            onPressed:due>0?questions:cards>0?words:learn,icon:const Icon(Icons.play_arrow_rounded),
-            label:Text(due>0?'ابدأ المراجعة':cards>0?'راجع البطاقات':hasActivity?'تابع تعلّمك':'ابدأ الدرس الأول')),
+            onPressed:due>0?questions:cards>0?words:lina>0?(linaReview??learn):learn,icon:const Icon(Icons.play_arrow_rounded),
+            label:Text(due>0?'ابدأ المراجعة':cards>0?'راجع البطاقات':lina>0?'راجع منهج لينا':hasActivity?'تابع تعلّمك':'ابدأ الدرس الأول')),
         ])),
       const SizedBox(height:16),
       tile(Icons.menu_book_rounded,'دفتر أخطائي',
@@ -68,19 +72,32 @@ class ReviewHome extends StatelessWidget {
       tile(Icons.style_outlined,'بطاقات الكلمات والعبارات',
         cards==0?'أضف عبارة من دليل الحياة إلى مفضّلتك.':'من دروسك ومحادثاتك وعباراتك المفضلة',
         cards==0?'':'$cards',cards>0?words:guide),
+      if(lina>0&&linaReview!=null)...[const SizedBox(height:10),tile(Icons.auto_stories_outlined,'مراجعة منهج لينا','استرجع ما تعلمته في وحدات لينا الأصلية.','$lina',linaReview!)],
       if(next != null)...[
         const SizedBox(height:20),
         panel(Row(children:[
           const Icon(Icons.event_available_outlined,color:teal),
           const SizedBox(width:12),
           Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-            Text('المراجعة التالية ${reviewDate(next)}',style:const TextStyle(fontSize:16,color:ink,fontWeight:FontWeight.w700)),
+            Text('المراجعة التالية ${reviewDate(next)}',style:TextStyle(fontSize:16,color:auroraInk(context),fontWeight:FontWeight.w700)),
             caption('عدد الأسئلة والبطاقات المتوقعة ${future.where((d)=>d==next).length}'),
           ])),
         ]),color:mint),
       ],
       const SizedBox(height:14),
-      caption('بعد الإجابة الصحيحة تتباعد المراجعات تدريجيًا إلى يوم، ثم 3 أيام، ثم 7، ثم 14 يومًا.'),
+      GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+        heading('خطة التثبيت'),
+        const SizedBox(height:8),
+        caption(total==0?'لا توجد مراجعات مستحقة الآن. تعلّم شيئًا جديدًا لتنشئ بطاقاتك وأسئلتك.':'ابدأ بالمراجعة المستحقة، ثم عُد إلى التعلم.'),
+        const SizedBox(height:12),
+        Wrap(spacing:7,runSpacing:7,children:[
+          for(final days in [1,3,7,14,30])badge('$days يوم',color:const Color(0xffe5e9fb)),
+        ]),
+        const SizedBox(height:10),
+        Text('المجدول لاحقًا: ${future.length}',style:const TextStyle(fontWeight:FontWeight.w700)),
+      ])),
+      const SizedBox(height:14),
+      caption('تتباعد مراجعة الأسئلة والبطاقات إلى يوم، ثم 3 و7 و14 يومًا. وتصل مراجعة وحدات لينا إلى 30 يومًا.'),
     ]);
   }
 
@@ -90,17 +107,17 @@ class ReviewHome extends StatelessWidget {
   ]);
 
   Widget tile(IconData icon,String name,String text,String count,VoidCallback tap)=>
-    Material(color:Colors.white,shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(18),
+    Builder(builder:(context)=>Material(color:auroraNight(context)?const Color(0xff293d56):Colors.white,shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(18),
       side:const BorderSide(color:line)),child:InkWell(onTap:tap,borderRadius:BorderRadius.circular(18),
         child:Padding(padding:const EdgeInsets.symmetric(horizontal:12,vertical:15),child:Row(children:[
           CircleAvatar(radius:21,backgroundColor:mint,child:Icon(icon,color:teal,size:23)),
           const SizedBox(width:10),
           Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-            Text(name,style:const TextStyle(fontSize:16,fontWeight:FontWeight.w800,color:ink)),
+            Text(name,style:TextStyle(fontSize:16,fontWeight:FontWeight.w800,color:auroraInk(context))),
             const SizedBox(height:3),caption(text),
           ])),
           const SizedBox(width:6),if(count.isNotEmpty)badge(count),const Icon(Icons.chevron_left,color:teal,size:19),
-        ]))));
+        ])))));
 }
 
 class ErrorNotebook extends StatefulWidget {
