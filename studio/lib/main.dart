@@ -68,6 +68,7 @@ part 'academy_social.dart';
 part 'academy_cloud.dart';
 part 'academy_camera.dart';
 part 'academy_online_cup.dart';
+part 'academy_ai.dart';
 part 'academy_life_missions.dart';
 part 'academy_daily_study.dart';
 part 'lina_first_experience.dart';
