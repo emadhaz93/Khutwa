@@ -235,7 +235,7 @@ def run():
     locate('في المقهى', scroll=True)
     capture('04-path')
     tap('المراجعة')
-    locate('دفتر أخطائي')
+    locate('دفتر أخطائي', scroll=True)
     capture('05-review')
     if PACKAGE in ACADEMY_PACKAGES | {'app.khutwa.lina.method.studio'}:
         tap('تدرّب')
@@ -303,7 +303,7 @@ def run():
     capture('09-resumed')
     shell('input', 'keyevent', 'BACK')
     tap('المراجعة')
-    tap('دفتر أخطائي')
+    tap('دفتر أخطائي', scroll=True)
     locate('صباح الخير')
     locate('مساء الخير')
     capture('10-notebook')
