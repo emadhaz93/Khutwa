@@ -254,6 +254,14 @@ def run():
     tap('ملفي')
     locate('إنجازاتي', scroll=True)
     capture('07-profile')
+    if os.environ.get('KHUTWA_TEST_UNIFIED') == '1':
+        tap('Lina Social', scroll=True, min_height=40)
+        locate('اختبار مغلق للبالغين المدعوين')
+        locate('البريد الإلكتروني', scroll=True)
+        locate('أرسل رمز الدخول', scroll=True)
+        capture('79-unified-account-offline')
+        shell('input', 'keyevent', 'BACK')
+        print('Unified APK account entry verified offline; no email sent.', flush=True)
     tap('الرئيسية')
     tap('ابدأ التعلم', scroll=True)
     if PACKAGE in ACADEMY_PACKAGES:

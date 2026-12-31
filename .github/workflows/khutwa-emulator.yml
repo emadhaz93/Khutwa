@@ -22,7 +22,7 @@ jobs:
   offline:
     if: github.ref_name == 'codex/khutwa-lina' || github.ref_name == 'codex/lina-active-recall' || github.ref_name == 'codex/lina-speech-feedback' || github.ref_name == 'codex/lina-original-method' || github.ref_name == 'codex/lina-world' || github.ref_name == 'codex/academy-foundation'
     runs-on: ubuntu-24.04
-    timeout-minutes: 24
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -83,7 +83,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for _ in {1..105}; do
+          for _ in {1..150}; do
             status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$APK_RUN" --jq '.conclusion // .status')
             case "$status" in
               success) break ;;
@@ -92,11 +92,18 @@ jobs:
             esac
           done
           test "$status" = success
-          gh run download "$APK_RUN" --name Khutwa-Studio-0.7-Preview --dir apk
-          sha256sum apk/*.apk
+          if [ "$GITHUB_REF_NAME" = "codex/academy-foundation" ]; then
+            gh run download "$APK_RUN" --name Khutwa-Lina-Unified --dir apk
+            echo "KHUTWA_TEST_UNIFIED=1" >> "$GITHUB_ENV"
+            echo "APK_PATH=apk/Khutwa-Lina-Unified.apk" >> "$GITHUB_ENV"
+          else
+            gh run download "$APK_RUN" --name Khutwa-Studio-0.7-Preview --dir apk
+            echo "APK_PATH=apk/Khutwa-Studio-0.7.apk" >> "$GITHUB_ENV"
+          fi
+          sha256sum apk/*.apk | tee evidence/apk-sha256.txt
       - name: Install the release APK and verify the offline learning journey
         run: |
-          adb install apk/Khutwa-Studio-0.7.apk
+          adb install "$APK_PATH"
           if [ "$GITHUB_REF_NAME" = "codex/lina-active-recall" ]; then
             export KHUTWA_TEST_PACKAGE=app.khutwa.lina.recall.studio
           elif [ "$GITHUB_REF_NAME" = "codex/lina-speech-feedback" ]; then
