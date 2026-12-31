@@ -114,6 +114,44 @@ class LearningActivity extends StatelessWidget {
 }
 
 /// Two compact tiles, matching the design board: streak and daily target.
+/// A daily route built from saved learning activity, not decorative progress.
+class LinaDailyRoute {
+  const LinaDailyRoute(this.lessonCount,this.lessonGoal,this.recallDone,this.challengeScore);
+  final int lessonCount,lessonGoal;
+  final bool recallDone;
+  final int? challengeScore;
+  bool get lessonDone=>lessonCount>=lessonGoal;
+  int get completed=>[lessonDone,recallDone,challengeScore!=null].where((v)=>v).length;
+}
+LinaDailyRoute linaDailyRoute(Learning l,DateTime now)=>LinaDailyRoute(
+  l.lessonsOn(now),math.max(1,l.goal),loadDailyStudy(l,now).complete,l.challenges[l.challengeKey(now)],
+);
+class LinaDailyJourney extends StatelessWidget{
+  const LinaDailyJourney({super.key,required this.l,required this.openLesson,required this.openRecall,required this.openChallenge});
+  final Learning l;
+  final VoidCallback openLesson,openRecall,openChallenge;
+  @override Widget build(BuildContext context){
+    final route=linaDailyRoute(l,DateTime.now());
+    Widget step(int number,IconData icon,String title,String detail,bool done,VoidCallback action)=>Padding(
+      padding:const EdgeInsets.only(top:6),child:ListTile(contentPadding:EdgeInsets.zero,dense:true,
+        leading:CircleAvatar(radius:20,backgroundColor:auroraAccent(context).withValues(alpha:.15),
+          child:Icon(done?Icons.check_rounded:icon,color:auroraAccent(context),size:21)),
+        title:Text('$number · $title',style:const TextStyle(fontWeight:FontWeight.w700)),
+        subtitle:caption(detail),trailing:const Icon(Icons.chevron_left),onTap:action));
+    return GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+      Row(children:[Expanded(child:heading('رحلتك اليوم')),PrismRatio(done:route.completed,total:3)]),
+      caption(route.completed==3?'أكملت مسارك اليوم! يمكنك مواصلة التعلم أو العودة غدًا.':'تعلّم ثم استرجع ثم اختبر نفسك. التقدم هنا مبني على نشاطك الفعلي.'),
+      const SizedBox(height:10),
+      progress(route.completed/3),
+      step(1,Icons.auto_stories_outlined,'درس من المنهج','${route.lessonCount} من ${route.lessonGoal} دروس اليوم',route.lessonDone,openLesson),
+      const Divider(height:1),
+      step(2,Icons.psychology_outlined,'حصتي اليومية مع لينا',dailyStudyStatus(l),route.recallDone,openRecall),
+      const Divider(height:1),
+      step(3,Icons.bolt_outlined,'اختبر نفسك اليوم',route.challengeScore==null?'خمس أسئلة تناسب مستواك':'نتيجتك ${route.challengeScore} من 5',route.challengeScore!=null,openChallenge),
+      const SizedBox(height:4),caption('هذه الأنشطة مستقلة؛ إكمالها لا يعني إتقان المستوى.'),
+    ]));
+  }
+}
 class WeekPulse extends StatelessWidget{
   const WeekPulse({super.key,required this.l});
   final Learning l;

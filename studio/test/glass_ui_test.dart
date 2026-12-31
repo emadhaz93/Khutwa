@@ -15,6 +15,20 @@ void main(){
     l.days['2026-12-27']={'routine'};
     expect(weeklyLessons(l,now:now),3);
   });
+  test('daily journey measures three real activities and resets by date',()async{
+    final l=await Learning.load(),now=DateTime(2026,12,31);
+    expect(linaDailyRoute(l,now).completed,0);
+    l.days['2026-12-31']={'greetings'};
+    expect(linaDailyRoute(l,now).completed,1);
+    final session=loadDailyStudy(l,now);
+    await saveDailyStudy(l,now,DailyStudy(session.unit,session.limit,List<bool>.filled(session.words.length,true)));
+    expect(linaDailyRoute(l,now).completed,2);
+    l.challenges[l.challengeKey(now)]=3;
+    final route=linaDailyRoute(l,now);
+    expect(route.completed,3);
+    expect(route.challengeScore,3);
+    expect(linaDailyRoute(l,DateTime(2027,1,1)).completed,0);
+  });
   testWidgets('welcome honors the palette and allows choosing the other one',(tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!;
     await l.prefs.setBool(nightPreference,true);
