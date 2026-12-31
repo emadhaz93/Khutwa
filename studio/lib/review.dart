@@ -35,20 +35,6 @@ class ReviewHome extends StatelessWidget {
     return Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
       Text('مراجعة اليوم',style:Theme.of(context).textTheme.headlineMedium),
       const SizedBox(height:10),
-      LinaCoach(title:'مراجعتك الذكية',message:'ثبّت ما تعلّمته في الوقت المناسب.',mood:'cheer'),
-      const SizedBox(height:10),
-      GlassPanel(padding:const EdgeInsets.all(12),child:Row(children:[
-        SizedBox(width:54,height:54,child:Stack(alignment:Alignment.center,children:[
-          CircularProgressIndicator(value:total+future.length==0?0:future.length/(total+future.length),strokeWidth:5,color:auroraAccent(context),backgroundColor:auroraNight(context)?const Color(0xff483c65):line),
-          Text('${future.length}',style:TextStyle(fontSize:17,fontWeight:FontWeight.w800,color:auroraInk(context))),
-        ])),
-        const SizedBox(width:12),
-        Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-          heading('جدول المراجعة'),
-          caption('$total مستحق الآن · ${future.length} مجدول لاحقًا'),
-        ])),
-      ])),
-      const SizedBox(height:10),
       Container(padding:const EdgeInsets.all(18),
         decoration:BoxDecoration(borderRadius:BorderRadius.circular(22),
           gradient:const LinearGradient(colors:[Color(0xff4f326f),Color(0xff35244e)],
@@ -77,12 +63,6 @@ class ReviewHome extends StatelessWidget {
             label:Text(due>0?'ابدأ المراجعة':cards>0?'راجع البطاقات':lina>0?'راجع منهج لينا':hasActivity?'تابع تعلّمك':'ابدأ الدرس الأول')),
         ])),
       const SizedBox(height:16),
-      if(academyReview!=null)...[
-        tile(Icons.psychology_outlined,'مراجعة الأكاديمية',
-          academyWeaknesses(l).isEmpty?'لا توجد أخطاء مسجلة في التدريبات الإضافية.':'أعد تدريب نقاط ضعفك من المعلم والاستماع والصور والاختبارات.',
-          '${academyWeaknesses(l).length}',academyReview!),
-        const SizedBox(height:10),
-      ],
       tile(Icons.menu_book_rounded,'دفتر أخطائي',
         all.isEmpty?'هنا تجد السؤال والتصحيح معًا.':'اطّلع على إجابتك والتصحيح وموعد التكرار.',
         all.isEmpty?'':'${all.length}',notebook),
@@ -91,31 +71,27 @@ class ReviewHome extends StatelessWidget {
         cards==0?'أضف عبارة من دليل الحياة إلى مفضّلتك.':'من دروسك ومحادثاتك وعباراتك المفضلة',
         cards==0?'':'$cards',cards>0?words:guide),
       if(lina>0&&linaReview!=null)...[const SizedBox(height:10),tile(Icons.auto_stories_outlined,'مراجعة منهج لينا','استرجع ما تعلمته في وحدات لينا الأصلية.','$lina',linaReview!)],
-      if(next != null)...[
-        const SizedBox(height:20),
-        panel(Row(children:[
-          const Icon(Icons.event_available_outlined,color:teal),
-          const SizedBox(width:12),
-          Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-            Text('المراجعة التالية ${reviewDate(next)}',style:TextStyle(fontSize:16,color:auroraInk(context),fontWeight:FontWeight.w700)),
-            caption('عدد الأسئلة والبطاقات المتوقعة ${future.where((d)=>d==next).length}'),
-          ])),
-        ]),color:mint),
-      ],
-      const SizedBox(height:14),
-      GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-        heading('خطة التثبيت'),
-        const SizedBox(height:8),
-        caption(total==0?'لا توجد مراجعات مستحقة الآن. تعلّم شيئًا جديدًا لتنشئ بطاقاتك وأسئلتك.':'ابدأ بالمراجعة المستحقة، ثم عُد إلى التعلم.'),
-        const SizedBox(height:12),
-        Wrap(spacing:7,runSpacing:7,children:[
-          for(final days in [1,3,7,14,30])badge('$days يوم',color:const Color(0xffe5e9fb)),
-        ]),
+      const SizedBox(height:10),
+      if(academyReview!=null)...[
+        tile(Icons.psychology_outlined,'مراجعة الأكاديمية',
+          academyWeaknesses(l).isEmpty?'لا توجد أخطاء مسجلة في التدريبات الإضافية.':'أعد تدريب نقاط ضعفك من المعلم والاستماع والصور والاختبارات.',
+          '${academyWeaknesses(l).length}',academyReview!),
         const SizedBox(height:10),
-        Text('المجدول لاحقًا: ${future.length}',style:const TextStyle(fontWeight:FontWeight.w700)),
-      ])),
-      const SizedBox(height:14),
-      caption('تتباعد مراجعة الأسئلة والبطاقات إلى يوم، ثم 3 و7 و14 يومًا. وتصل مراجعة وحدات لينا إلى 30 يومًا.'),
+      ],
+      GlassPanel(padding:EdgeInsets.zero,child:ExpansionTile(
+        shape:const Border(),collapsedShape:const Border(),
+        leading:const Icon(Icons.calendar_month_outlined),
+        title:Text(next==null?'جدول المراجعة':'المراجعة التالية ${reviewDate(next)}'),
+        subtitle:caption('$total مستحق الآن · ${future.length} مجدول لاحقًا'),
+        childrenPadding:const EdgeInsets.fromLTRB(16,0,16,16),
+        children:[
+          for(final day in future.toSet().take(7))
+            ListTile(contentPadding:EdgeInsets.zero,dense:true,
+              title:Text(reviewDate(day)),trailing:badge('${future.where((d)=>d==day).length}')),
+          if(future.toSet().length>7)caption('نعرض أول 7 مواعيد قادمة.'),
+          caption('تتباعد المراجعات مع كل إجابة صحيحة. ستظهر هنا مواعيد الأسئلة والبطاقات ووحدات لينا.'),
+        ],
+      )),
     ]);
   }
 

@@ -95,7 +95,10 @@ void main(){
     await tester.scrollUntilVisible(find.text('Lina Camera'),150,scrollable:find.byType(Scrollable).first);
     expect(find.text('Lina Camera'),findsOneWidget);
     await tester.tap(find.text('ملفي'));await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('نشاطك التعليمي'),180);
+    await tester.scrollUntilVisible(find.text('النشاط والتقدّم'),180);
+    await Scrollable.ensureVisible(tester.element(find.text('النشاط والتقدّم')),alignment:.25);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('النشاط والتقدّم'));await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('وحدات لينا المجتازة'),120,scrollable:find.byType(Scrollable).first);
     expect(find.text('وحدات لينا المجتازة'),findsOneWidget);
     await tester.scrollUntilVisible(find.text('الوضع الليلي للواجهة'),180,scrollable:find.byType(Scrollable).first);
@@ -108,6 +111,36 @@ void main(){
     expect(Theme.of(tester.element(dock)).brightness,Brightness.dark);
     await tester.tap(find.text('الرئيسية'));await tester.pumpAndSettle();
     expect(find.byType(LinaAvatar),findsWidgets);
+    expect(tester.takeException(),isNull);
+  });
+  testWidgets('Arabic search, pinning and shortcut navigation persist across a remount',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!..started=true;
+    tester.view.physicalSize=const Size(360,740);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    Future<void> tap(String label)async{
+      await tester.tap(find.text(label));await tester.pumpAndSettle();
+    }
+    Future<void> start()async{
+      await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();
+      await tap('تدرّب');
+    }
+    await start();
+    await tap('بحث');
+    await tester.enterText(find.byType(TextField),'كاميرا');
+    await tester.pumpAndSettle();
+    expect(find.text('Lina Camera'),findsOneWidget);
+    await tester.enterText(find.byType(TextField),'مُحادثَة');
+    tester.testTextInput.hide();await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('تثبيت اختصار').first);await tester.pumpAndSettle();
+    expect(l.prefs.getStringList('lina.training.shortcuts.v1'),['talk']);
+    await tester.binding.handlePopRoute();await tester.pumpAndSettle();
+    await tester.pumpWidget(const SizedBox.shrink());await tester.pumpAndSettle();
+    await start();
+    expect(find.text('اختصاراتي'),findsOneWidget);
+    await tap('المحادثات');
+    expect(find.text('محادثات بالكتابة'),findsOneWidget);
     expect(tester.takeException(),isNull);
   });
 }
