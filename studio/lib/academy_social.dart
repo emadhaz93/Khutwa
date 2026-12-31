@@ -199,6 +199,7 @@ class _AcademySocialPageState extends State<AcademySocialPage>{
         ])),
         if(friends.isEmpty)caption('لا توجد طلبات أو أصدقاء.'),
         if(participating)...[
+          GlassPanel(child:ListTile(title:const Text('Lina Online Cup'),subtitle:caption('بطولة أسبوعية تجريبية حسب المستوى'),leading:const Icon(Icons.emoji_events_outlined),onTap:busy?null:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyOnlineCup(api:api))))),
           heading('غرف مستوى اللغة الألمانية'),
           if(rooms.isEmpty)caption('لا توجد غرف مفعلة لمستواك في الاختبار المغلق.'),
           for(final room in rooms)GlassPanel(child:ListTile(title:Text('${room['title']}'),subtitle:caption('${room['prompt']}'),onTap:busy?null:()=>openChat(room['room_id'] as int,'${room['title']}',room:true))),
