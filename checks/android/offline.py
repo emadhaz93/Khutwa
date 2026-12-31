@@ -259,6 +259,8 @@ def run():
         locate('اختبار مغلق للبالغين المدعوين')
         locate('البريد الإلكتروني', scroll=True)
         locate('أرسل رمز الدخول', scroll=True)
+        tap('أرسل رمز الدخول')
+        locate('تحقق من صيغة البيانات المدخلة', scroll=True)
         capture('79-unified-account-offline')
         shell('input', 'keyevent', 'BACK')
         print('Unified APK account entry verified offline; no email sent.', flush=True)

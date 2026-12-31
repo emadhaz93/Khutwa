@@ -25,6 +25,10 @@ void main(){
       expect(find.text('البريد الإلكتروني'),findsOneWidget);
       expect(find.text('أرسل رمز الدخول'),findsOneWidget);
       expect(find.byType(TextField),findsOneWidget);
+      await tester.ensureVisible(find.text('أرسل رمز الدخول'));
+      await tester.tap(find.text('أرسل رمز الدخول'));
+      await tester.pumpAndSettle();
+      expect(find.text('تحقق من صيغة البيانات المدخلة وحاول مرة أخرى.'),findsOneWidget);
     }else{
       expect(find.text('الخدمة مغلقة مؤقتًا'),findsOneWidget);
       expect(find.byType(TextField),findsNothing);

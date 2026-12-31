@@ -175,7 +175,10 @@ class _AcademySocialPageState extends State<AcademySocialPage>{
     if(!linaSocialConfigured)...[
       const SizedBox(height:12),GlassPanel(child:Column(children:[const Icon(Icons.lock_outline,size:40),heading('الخدمة مغلقة مؤقتًا'),caption('لا نطلب بريدك ولا نرسل أي بيانات حتى يتم التحقق من الخادم.')])),
     ]else if(!api.signedIn)...[
-      TextField(controller:email,enabled:!busy&&!sent,keyboardType:TextInputType.emailAddress,textDirection:TextDirection.ltr,decoration:const InputDecoration(labelText:'البريد الإلكتروني')),
+      const SizedBox(height:12),
+      heading('البريد الإلكتروني'),
+      Semantics(label:'حقل البريد الإلكتروني',child:TextField(controller:email,enabled:!busy&&!sent,keyboardType:TextInputType.emailAddress,autocorrect:false,enableSuggestions:false,textDirection:TextDirection.ltr,decoration:const InputDecoration(hintText:'name@example.com',border:OutlineInputBorder()))),
+      caption('استخدم البريد الذي دُعيت به. لا تحتاج إلى كلمة مرور.'),
       if(sent)TextField(controller:otp,enabled:!busy,keyboardType:TextInputType.number,autocorrect:false,enableSuggestions:false,decoration:const InputDecoration(labelText:'رمز البريد')),
       PrismAction(label:sent?'تحقق من الرمز':'أرسل رمز الدخول',icon:Icons.mail_outline,onTap:busy?null:()=>run(()async{
         if(sent){await confirm();return;}

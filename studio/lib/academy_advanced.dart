@@ -6,6 +6,14 @@ class AdvancedQuestion{
   final List<String> options,aliases;
   bool accepts(String input)=>Exercise({'kind':options.isEmpty?'write':'choose','q':prompt,'answer':answer,'why':why,'aliases':aliases}).accepts(input);
 }
+/// Suggested length is a planning aid, not a language score.
+int advancedWordCount(String text)=>RegExp(r'\S+').allMatches(text.trim()).length;
+(int,int) advancedWordTarget(String id)=>switch(id){
+  'B1-appointment'=>(50,80), 'B1-experience'=>(70,100),
+  'B2-remote'=>(100,140), 'B2-complaint'=>(100,130),
+  'C1-research'||'C1-policy'||'C2-register'=>(120,160),
+  'C2-nuance'=>(130,170), _=>(0,0),
+};
 class AdvancedLesson{
   const AdvancedLesson(this.id,this.level,this.title,this.goal,this.passage,this.translation,this.rule,this.words,this.baseQuestions,this.writingPrompt,this.model,this.rubric);
   final String id,level,title,goal,passage,translation,rule,writingPrompt,model;
@@ -226,8 +234,9 @@ class _AcademyAdvancedPageState extends State<AcademyAdvancedPage>{
           const SizedBox(height:8),heading('مهمتك'),Text(s.writingPrompt),
           const SizedBox(height:10),
           ExpansionTile(tilePadding:EdgeInsets.zero,title:const Text('خطة كتابة خطوة بخطوة'),children:[for(final e in s.scaffold.outline.indexed)Padding(padding:const EdgeInsets.only(bottom:8),child:Text('${e.$1+1}. ${e.$2}'))]),
-          TextField(controller:draft,minLines:6,maxLines:12,enabled:!busy,textDirection:TextDirection.ltr,onChanged:(_)=>setState(()=>status=''),decoration:const InputDecoration(labelText:'مسودتك بالألمانية',border:OutlineInputBorder())),
-          caption('${draft.text.trim().isEmpty?0:draft.text.trim().split(RegExp(r"\s+")).length} كلمة تقريبًا'),
+          TextField(controller:draft,minLines:6,maxLines:12,enabled:!busy,textDirection:TextDirection.ltr,onChanged:(_)=>setState((){status='';rubricChecks.clear();}),decoration:const InputDecoration(labelText:'مسودتك بالألمانية',border:OutlineInputBorder())),
+          caption('${advancedWordCount(draft.text)} كلمة تقريبًا · المطلوب ${advancedWordTarget(s.id).$1}–${advancedWordTarget(s.id).$2}'),
+          if(advancedWordCount(draft.text)>0)Text(advancedWordCount(draft.text)<advancedWordTarget(s.id).$1?'أضف تفاصيل مرتبطة بالمهمة دون تكرار.':advancedWordCount(draft.text)>advancedWordTarget(s.id).$2?'راجع التكرار واختصر ما لا يخدم الفكرة.':'الطول ضمن النطاق المقترح. راجع المعنى واللغة أيضًا.'),
           const SizedBox(height:8),
           PrismAction(label:'احفظ المسودة',onTap:busy||draft.text.trim().isEmpty?null:save,icon:Icons.save_outlined),
         ])),

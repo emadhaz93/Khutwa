@@ -7,6 +7,13 @@ void main(){
   setUp(()=>SharedPreferences.setMockInitialValues({}));
   test('advanced lessons cover four bands with distinct original texts and valid keys',(){
     expect(advancedLessons.length,8);
+    expect(advancedWordCount('  Hallo!\nIch lerne Deutsch.  '),4);
+    expect(advancedWordCount('  '),0);
+    for(final lesson in advancedLessons){
+      final (low,high)=advancedWordTarget(lesson.id);
+      expect(low,greaterThan(0));expect(high,greaterThan(low));
+      expect(lesson.writingPrompt,contains('$low–$high'));
+    }
     expect(advancedLessons.map((s)=>s.id).toSet().length,8);
     expect(advancedScaffolds.keys.toSet(),advancedLessons.map((s)=>s.id).toSet());
     expect(advancedLessons.expand((s)=>s.questions).length,48);
