@@ -11,7 +11,7 @@ void main(){
     final l=await Learning.load();
     final ids=academyListening.keys;
     expect(academyEvidence(l,'listen',ids).attempted,0);
-    expect(academyEvidence(l,'listen',ids).notAttempted,13);
+    expect(academyEvidence(l,'listen',ids).notAttempted,16);
     await saveAcademyAnswer(l,'listen','cafe',false);
     await saveAcademyAnswer(l,'listen','station',true);
     await saveAcademyAnswer(l,'listen','cafe',true);
@@ -20,7 +20,7 @@ void main(){
     final listening=academyEvidence(restored,'listen',ids);
     expect(listening.attempted,2);
     expect(listening.correct,2);
-    expect(listening.notAttempted,11);
+    expect(listening.notAttempted,14);
     final dictation=academyEvidence(restored,'dictation',academyDictation.map((i)=>i.unit));
     expect(dictation.attempted,1);
     expect(dictation.correct,0);

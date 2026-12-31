@@ -26,6 +26,9 @@ const academyListening={
   'routine':AcademyListeningItem('Um sieben Uhr stehe ich auf.','أنهض الساعة السابعة.',['أنام الساعة السابعة.','أنهض الساعة الثامنة.'],'aufstehen يعني ينهض.'),
   'work':AcademyListeningItem('Ich arbeite in Hamburg und lerne Deutsch.','أعمل في هامبورغ وأتعلم الألمانية.',['أعمل في برلين وأتعلم الإنجليزية.','أدرس في هامبورغ ولا أعمل.'],'arbeite أعمل وlerne Deutsch أتعلم الألمانية.'),
   'health':AcademyListeningItem('Ich habe seit gestern Kopfschmerzen.','لدي صداع منذ أمس.',['لدي حمى منذ أمس.','لدي صداع منذ صباح اليوم.'],'seit gestern تعني منذ أمس.'),
+  'academy-lesson-3':AcademyListeningItem('Gestern bin ich mit dem Zug nach Bonn gefahren.','ذهبت أمس بالقطار إلى بون.',['ذهبت أمس بالحافلة إلى بون.','سأذهب غدًا بالقطار إلى بون.'],'Gestern تعني أمس، mit dem Zug بالقطار، وbin gefahren صيغة الماضي القريب هنا.'),
+  'academy-lesson-4':AcademyListeningItem('Ich kann am Montag nicht kommen, weil ich arbeiten muss. Können wir uns am Mittwoch treffen?','لا أستطيع الحضور يوم الاثنين لأن علي العمل. هل يمكننا اللقاء يوم الأربعاء؟',['لا أستطيع الحضور الأربعاء وأقترح الاثنين.','سآتي يوم الاثنين بعد انتهاء العمل.'],'weil تذكر السبب، Montag الاثنين وMittwoch الأربعاء؛ الموعد المقترح هو الأربعاء.'),
+  'academy-lesson-14':AcademyListeningItem('Seit drei Tagen funktioniert die Heizung nicht. Morgen bin ich ab zehn Uhr zu Hause.','التدفئة لا تعمل منذ ثلاثة أيام. سأكون غدًا في المنزل ابتداءً من العاشرة.',['التدفئة لا تعمل منذ يومين وسأكون في المنزل من التاسعة.','الثلاجة لا تعمل منذ ثلاثة أيام وسأكون في المنزل اليوم.'],'seit للمدة المستمرة، Heizung التدفئة، وab zehn Uhr ابتداءً من العاشرة.'),
 };
 
 class AcademyListeningPage extends StatefulWidget{

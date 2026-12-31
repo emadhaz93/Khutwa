@@ -7,17 +7,19 @@ import 'package:studio/main.dart';
 void main(){
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(()=>SharedPreferences.setMockInitialValues({}));
-  test('every foundation lesson has an authored listening task and four noun entries',()async{
+  test('guided lessons have authored listening tasks and A1 lessons have four noun entries',()async{
     final l=await Learning.load();
-    expect(academyListening.keys.toSet(),linaGuidedLessons.keys.where((id)=>!id.startsWith('academy-')).toSet());
+    expect(academyListening.keys.toSet(),linaGuidedLessons.keys.toSet());
+    expect(academyListening.length,16);
     expect(academyNouns.length,52);
     expect(academyNouns.map(academyNounCardId).toSet().length,52);
     for(final entry in academyListening.entries){
-      expect(l.byId(entry.key)?.level,'A1');
+      final isA2=entry.key.startsWith('academy-');
+      expect(l.byId(entry.key)?.level,isA2?'A2':'A1');
       expect(entry.value.choices.toSet().length,3);
       expect(entry.value.choices.where((a)=>a==entry.value.ar).length,1);
       final nouns=academyNounSearch('',unit:entry.key);
-      expect(nouns.length,4);
+      expect(nouns.length,isA2?0:4);
       expect(nouns.every((n)=>['der','die','das'].contains(n.article)&&n.plural.startsWith('die ')),isTrue);
     }
     expect(academyListening.values.map((q)=>q.choices.indexOf(q.ar)).toSet().length,greaterThan(1));
