@@ -60,13 +60,15 @@ void main(){
     expect(find.byType(GlassBackdrop),findsOneWidget);
     expect(find.byType(GlassDock),findsOneWidget);
     expect(find.byType(NavigationDestination),findsNWidgets(4));
-    expect(find.byType(WeekPulse),findsOneWidget);
-    expect(tester.widget<Text>(find.descendant(of:find.byType(PrismRatio).first,matching:find.byType(Text))).textDirection,TextDirection.ltr);
     expect(find.byType(GlassLessonHero),findsOneWidget);
+    await tester.scrollUntilVisible(find.byType(PrismRatio).first,120,scrollable:find.byType(Scrollable).first);
+    expect(tester.widget<Text>(find.descendant(of:find.byType(PrismRatio).first,matching:find.byType(Text))).textDirection,TextDirection.ltr);
+    await tester.scrollUntilVisible(find.byType(WeekPulse),120,scrollable:find.byType(Scrollable).first);
+    expect(find.byType(WeekPulse),findsOneWidget);
     expect(tester.widget<Scaffold>(find.byType(Scaffold).first).extendBody,isFalse);
     expect(find.byType(LinaDailyJourney),findsNothing);
     await tester.scrollUntilVisible(find.text('خطة اليوم'),150,scrollable:find.byType(Scrollable).first);
-    await tester.ensureVisible(find.text('خطة اليوم'));await tester.pumpAndSettle();
+    await Scrollable.ensureVisible(tester.element(find.text('خطة اليوم')),alignment:.25);await tester.pumpAndSettle();
     await tester.tap(find.text('خطة اليوم'));await tester.pumpAndSettle();
     expect(find.byType(LinaDailyJourney),findsOneWidget);
     await tester.scrollUntilVisible(find.byType(DailyHumanPhrase),180,scrollable:find.byType(Scrollable).first);
@@ -94,6 +96,7 @@ void main(){
     expect(find.text('Lina Camera'),findsOneWidget);
     await tester.tap(find.text('ملفي'));await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('نشاطك التعليمي'),180);
+    await tester.scrollUntilVisible(find.text('وحدات لينا المجتازة'),120,scrollable:find.byType(Scrollable).first);
     expect(find.text('وحدات لينا المجتازة'),findsOneWidget);
     await tester.scrollUntilVisible(find.text('الوضع الليلي للواجهة'),180,scrollable:find.byType(Scrollable).first);
     final themeSwitch=find.widgetWithText(SwitchListTile,'الوضع الليلي للواجهة');

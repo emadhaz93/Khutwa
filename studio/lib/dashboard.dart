@@ -138,17 +138,14 @@ class LinaDailyJourney extends StatelessWidget{
           child:Icon(done?Icons.check_rounded:icon,color:auroraAccent(context),size:21)),
         title:Text('$number · $title',style:const TextStyle(fontWeight:FontWeight.w700)),
         subtitle:caption(detail),trailing:const Icon(Icons.chevron_left),onTap:action));
-    return GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-      Row(children:[Expanded(child:heading('رحلتك اليوم')),PrismRatio(done:route.completed,total:3)]),
-      caption(route.completed==3?'أكملت مسارك اليوم! يمكنك مواصلة التعلم أو العودة غدًا.':'تعلّم ثم استرجع ثم اختبر نفسك. التقدم هنا مبني على نشاطك الفعلي.'),
-      const SizedBox(height:10),
+    return Padding(padding:const EdgeInsets.fromLTRB(16,0,16,12),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
       progress(route.completed/3),
       step(1,Icons.auto_stories_outlined,'درس من المنهج','${route.lessonCount} من ${route.lessonGoal} دروس اليوم',route.lessonDone,openLesson),
       const Divider(height:1),
       step(2,Icons.psychology_outlined,'حصتي اليومية مع لينا',dailyStudyStatus(l),route.recallDone,openRecall),
       const Divider(height:1),
-      step(3,Icons.bolt_outlined,'اختبر نفسك اليوم',route.challengeScore==null?'خمس أسئلة تناسب مستواك':'نتيجتك ${route.challengeScore} من 5',route.challengeScore!=null,openChallenge),
-      const SizedBox(height:4),caption('هذه الأنشطة مستقلة؛ إكمالها لا يعني إتقان المستوى.'),
+      step(3,Icons.bolt_outlined,'اختبر نفسك اليوم',route.challengeScore==null?'خمسة أسئلة تناسب مستواك':'نتيجتك ${route.challengeScore} من 5',route.challengeScore!=null,openChallenge),
+      if(route.completed==3) caption('أنجزت مهام اليوم كلها!'),
     ]));
   }
 }
