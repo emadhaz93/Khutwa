@@ -96,6 +96,11 @@ class LinaSocialClient{
   Future<void> report(int thread,int message,String reason,{bool room=false})async{
     await rpc(room?'report_learning_room':'report_partner_message',{(room?'room':'thread_id'):thread,(room?'message':'reported_message_id'):message,'reason_code':reason});
   }
+  Future<SocialRow?> backup()async{
+    final data=socialRows(await call('GET','/rest/v1/learning_backups',query:{'select':'revision,updated_at,snapshot','user_id':'eq.$userId','limit':'1'}));return data.isEmpty?null:data.first;
+  }
+  Future<void> saveBackup(int revision,Map<String,dynamic> snapshot)async{await rpc('save_learning_backup',{'expected_revision':revision,'new_snapshot':snapshot});}
+  Future<void> deleteBackup(int revision)async{await rpc('delete_learning_backup',{'expected_revision':revision});}
   Future<List<SocialRow>> rooms()async=>socialRows(await rpc('my_learning_rooms',{}));
 
 }
@@ -110,7 +115,8 @@ String socialError(Object e){
 }
 
 class AcademySocialPage extends StatefulWidget{
-  const AcademySocialPage({super.key});
+  const AcademySocialPage({super.key,this.l});
+  final Learning? l;
   @override State<AcademySocialPage> createState()=>_AcademySocialPageState();
 }
 class _AcademySocialPageState extends State<AcademySocialPage>{
@@ -166,6 +172,7 @@ class _AcademySocialPageState extends State<AcademySocialPage>{
       if(sent)TextButton(onPressed:busy?null:()=>setState(reset),child:const Text('استخدم بريدًا آخر')),
     ]else...[
       TextButton(onPressed:busy?null:()=>run(()async{try{await api.signOut();}finally{if(mounted)setState(reset);}}),child:const Text('تسجيل الخروج')),
+      if(allowed&&widget.l!=null)GlassPanel(child:ListTile(title:const Text('نسخة التقدم السحابية'),subtitle:caption('حفظ واستعادة نتائج الدروس فقط · اختياري'),leading:const Icon(Icons.cloud_upload_outlined),onTap:busy?null:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyCloudPage(l:widget.l!,api:api))))),
       if(!allowed)...[
         heading('عضوية تجريبية مطلوبة'),caption('الحساب غير مدعو إلى المجتمع المغلق. يمكنك متابعة التعلم دون حساب.'),
         TextButton(onPressed:busy?null:()=>run(load),child:const Text('تحقق من العضوية')),

@@ -63,6 +63,7 @@ part 'academy_city_map.dart';
 part 'academy_city_rooms.dart';
 part 'academy_update.dart';
 part 'academy_social.dart';
+part 'academy_cloud.dart';
 part 'academy_life_missions.dart';
 part 'academy_daily_study.dart';
 part 'lina_first_experience.dart';
@@ -508,7 +509,7 @@ class _ShellState extends State<Shell>{
       const SizedBox(height:12),caption('تكسب 10 نقاط لكل إجابة صحيحة في أفضل محاولة لوحدة مكتملة، و5 نقاط لكل ردّ صحيح في أفضل محاولة للمحادثة.'),const SizedBox(height:8),
       GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.people_outline),
         title:const Text('Lina Social'),subtitle:caption(linaSocialConfigured?'الحساب والأصدقاء · اختبار مغلق':'المجتمع التعليمي · غير مفعّل على الخادم بعد'),
-        trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(const AcademySocialPage()))),
+        trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademySocialPage(l:l)))),
       caption('التعلّم المحلي لا يحتاج إلى حساب. المراسلات السحابية منفصلة عن تقدمك المحلي.'),
       const SizedBox(height:8),
       GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.privacy_tip_outlined),
