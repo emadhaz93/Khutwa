@@ -1,0 +1,4 @@
+# Lina navigation and visual hierarchy
+Primary navigation remains four tabs to preserve familiar access: Home (today's learning, progress, path, exploration), Review (due work and tailored recommendation), Practice (five clearly separated categories), Profile (account, progress, goals and settings).
+Practice groups: language skills; academy/tutor; world and games; exams and work; library and tools. Each has a visible back action, and Android back returns from a group to its parent. Existing learning routes, data keys and package identity are unchanged. Game City and life scenario city are distinguished by their subtitles. Cloud-dependent services remain labelled as such.
+Acceptance: verify all category routes and back navigation, Arabic RTL, 320px/large text and dark/light theme; verify offline device journeys and updated package identity. No final visual or release approval before actual screenshots and CI results.

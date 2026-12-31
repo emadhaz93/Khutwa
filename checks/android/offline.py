@@ -200,6 +200,7 @@ def verify_game_city_and_focus():
 def verify_camera_sample():
     # The actual production feature renders and recognizes a German sample bitmap.
     tap('تدرّب')
+    tap('مكتبة وأدوات', scroll=True)
     tap('Lina Camera', scroll=True, min_height=45)
     tap('جرّب صورة تعليمية جاهزة', scroll=True, min_height=45)
     locate('تم استخراج النص', scroll=True, attempts=16)
@@ -236,6 +237,8 @@ def run():
     capture('05-review')
     if PACKAGE in ACADEMY_PACKAGES | {'app.khutwa.lina.method.studio'}:
         tap('تدرّب')
+        if PACKAGE in {'app.khutwa.lina.academy.studio', 'app.khutwa.validation.lina'}:
+            tap('مهارات اللغة', scroll=True)
         tap('المحادثات', scroll=True)
     else:
         tap('المحادثة')
@@ -243,6 +246,8 @@ def run():
     capture('06-talk')
     if PACKAGE in ACADEMY_PACKAGES:
         tap('تدرّب')
+        if PACKAGE in {'app.khutwa.lina.academy.studio', 'app.khutwa.validation.lina'}:
+            tap('العالم والألعاب', scroll=True)
         tap('ادخل المدينة', scroll=True)
         locate('جواز مدينة لينا')
         capture('17-world')
@@ -304,6 +309,8 @@ def run():
     tap('الرئيسية')
     if PACKAGE in ACADEMY_PACKAGES | {'app.khutwa.lina.method.studio'}:
         tap('تدرّب')
+        if PACKAGE in {'app.khutwa.lina.academy.studio', 'app.khutwa.validation.lina'}:
+            tap('مكتبة وأدوات', scroll=True)
     tap('المكتبة', scroll=True)
     tap('حوارات مسموعة')
     tap('التحية والسؤال عن الحال')

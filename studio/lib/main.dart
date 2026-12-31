@@ -144,7 +144,13 @@ class _ShellState extends State<Shell>{
     catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذّر حفظ الإعداد.')));}
   }
   bool showPath=false,showConversations=false;
-  void selectTab(int value)=>setState((){tab=value;showPath=false;showConversations=false;});
+  String? practiceGroup;
+  void selectTab(int value)=>setState((){tab=value;showPath=false;showConversations=false;practiceGroup=null;});
+  void backSection()=>setState((){
+    if(showPath){showPath=false;}
+    else if(showConversations){showConversations=false;}
+    else{practiceGroup=null;}
+  });
   String? browseLevel;
   final search = TextEditingController();
   bool searching = false;
@@ -171,14 +177,16 @@ class _ShellState extends State<Shell>{
     if(!l.started){if(!welcomed)return Theme(data:auroraTheme(Theme.of(context),night),child:WelcomePage(onStart:()=>setState(()=>welcomed=true),onTry:()async{final start=await Navigator.push<bool>(context,MaterialPageRoute(builder:(_)=>Theme(data:auroraTheme(Theme.of(context),night),child:LinaFirstExperience(l:l))));if(mounted&&start==true)setState(()=>welcomed=true);},night:night,onToggle:()=>preference(nightPreference,!night)));return Theme(data:auroraTheme(Theme.of(context),night),child:PrismOnboarding(l:l,onDone:()=>setState((){}),onBack:()=>setState(()=>welcomed=false)));}
     return Theme(data:auroraTheme(Theme.of(context),night),child:AnnotatedRegion<SystemUiOverlayStyle>(
       value:night?SystemUiOverlayStyle.light.copyWith(statusBarColor:Colors.transparent,systemNavigationBarColor:const Color(0xff121e35)):SystemUiOverlayStyle.dark.copyWith(statusBarColor:Colors.transparent,systemNavigationBarColor:const Color(0xffeee7fb)),
+      child:PopScope(canPop:!showPath&&!showConversations&&practiceGroup==null,
+      onPopInvokedWithResult:(didPop,_) {if(!didPop)backSection();},
       child:Scaffold(
       extendBody:false,
-      body:GlassBackdrop(child:SafeArea(bottom:false,child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:AuroraReveal(identity:'$tab-$showPath-$showConversations',child:ListView(key:ValueKey('$tab-$showPath-$showConversations'),padding:const EdgeInsets.fromLTRB(18,16,18,24),children: switch(tab){0=>showPath?path():home(),1=>reviews(),2=>showConversations?conversations():practiceHome(),_=>profile()})))))),
+      body:GlassBackdrop(child:SafeArea(bottom:false,child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:AuroraReveal(identity:'$tab-$showPath-$showConversations-$practiceGroup',child:ListView(key:ValueKey('$tab-$showPath-$showConversations-$practiceGroup'),padding:const EdgeInsets.fromLTRB(18,16,18,24),children: switch(tab){0=>showPath?path():home(),1=>reviews(),2=>showConversations?conversations():practiceHome(),_=>profile()})))))),
       bottomNavigationBar:DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(colors:night?const [Color(0xff111123),Color(0xff20182e)]:const [Color(0xffe8ebfa),Color(0xffeee7fb)])),child:GlassDock(child:NavigationBar(selectedIndex:tab,onDestinationSelected:selectTab,destinations:const [
         NavigationDestination(icon:Icon(Icons.home_outlined),selectedIcon:Icon(Icons.home_rounded),label:'الرئيسية'),
         NavigationDestination(icon:Icon(Icons.refresh_rounded),label:'المراجعة'),
         NavigationDestination(icon:Icon(Icons.forum_outlined),selectedIcon:Icon(Icons.forum_rounded),label:'تدرّب'),
-        NavigationDestination(icon:Icon(Icons.person_outline_rounded),selectedIcon:Icon(Icons.person_rounded),label:'ملفي')]))))));
+        NavigationDestination(icon:Icon(Icons.person_outline_rounded),selectedIcon:Icon(Icons.person_rounded),label:'ملفي')])))))));
   }
   Widget title(String h,String sub)=>Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(h,style:TextStyle(fontSize:27,fontWeight:FontWeight.w800,color:shellInk)),caption(sub)])),badge(l.level)]);
   Future<void> openExtra(Widget page)async{
@@ -194,7 +202,6 @@ class _ShellState extends State<Shell>{
     final draft = l.draft(u);
     final linaDue=linaDueModules(l).length;
     final due = l.due().length + l.wordsDue().length+linaDue;
-    final coach=makeCoachPlan(l);
     return [
       Row(children:[
         const LinaAvatar(size:54),
@@ -219,23 +226,11 @@ class _ShellState extends State<Shell>{
         action:draft!=null?'تابع من حيث توقفت':l.completed.containsKey(u.id)?'أعد التدريب':'ابدأ التعلم',
         onTap:()=>draft!=null?resume(u):open(u),
       ),
-      const SizedBox(height:8),
-      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.extension_outlined),
-        title:const Text('Lina Game City'),subtitle:caption('العب وتعلّم · ذاكرة ومفردات ومغامرات'),
-        trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyGameCity(l:l)))),
       if(l.level=='A1'&&draft==null&&done==0&&nextFoundationTopic(l)!=null)...[
         const SizedBox(height:8),
         GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.school_outlined),
           title:const Text('جديد على الألمانية؟'),subtitle:caption('ابدأ بالأحرف والأصوات ثم تعلّم تكوين الجمل.'),
           trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyFoundationPage(l:l)))),
-      ],
-      const SizedBox(height:10),
-      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.school_outlined),
-        title:const Text('معلم لينا الشخصي'),subtitle:caption('شرح وتطبيق · ${academyTeacherNext(l,l.level).title}'),
-        trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyTeacherPage(l:l)))),
-      if(advancedFor(l.level).isNotEmpty)...[
-        const SizedBox(height:8),
-        GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.edit_note_rounded),title:const Text('مختبر اللغة المتقدمة'),subtitle:caption('نصوص وتحليل وكتابة · ${l.level}'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyAdvancedHub(l:l,level:l.level)))),
       ],
       const SizedBox(height:8),
       LinaDailyJourney(l:l,openLesson:()=>draft!=null?resume(u):open(u),
@@ -258,14 +253,15 @@ class _ShellState extends State<Shell>{
           ])),const SizedBox(width:8),Icon(Icons.chevron_left,color:night?const Color(0xffd2b3ff):teal),
         ]))),
       const SizedBox(height:12),
-      if(coach.kind!='lesson')GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-        Row(children:[const LinaAvatar(size:54),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[caption('مدرب لينا الشخصي'),heading(coach.title)]))]),
-        const SizedBox(height:8),caption(coach.reason),const SizedBox(height:6),
-        OutlinedButton.icon(onPressed:()=>runCoach(coach),icon:const Icon(Icons.auto_awesome),label:const Text('ابدأ تدريبك الموصى به')),
-      ])),
-      const SizedBox(height:12),
-      WeeklyMission(l:l,onTap:()=>draft!=null?resume(u):open(u)),
-      const SizedBox(height:10),PrismPersonalPlan(l:l,open:openFocus,edit:editPersonalPlan),
+      heading('استكشف'),
+      const SizedBox(height:8),
+      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.extension_outlined),
+        title:const Text('Lina Game City'),subtitle:caption('مدينة لينا · مغامرات وألعاب تعليمية'),
+        trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyGameCity(l:l)))),
+      const SizedBox(height:8),
+      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.school_outlined),
+        title:const Text('جميع أقسام التدريب'),subtitle:caption('المهارات والأكاديمية والامتحانات والأدوات'),
+        trailing:const Icon(Icons.chevron_left),onTap:()=>selectTab(2))),
     ];
   }
 
@@ -375,55 +371,76 @@ class _ShellState extends State<Shell>{
     ];
   }
 
+  Widget sectionLink(String title,String detail,IconData icon,VoidCallback action)=>Padding(
+    padding:const EdgeInsets.only(bottom:10),child:GlassPanel(child:ListTile(
+      contentPadding:EdgeInsets.zero,
+      leading:CircleAvatar(radius:22,backgroundColor:auroraAccent(context).withValues(alpha:.14),
+        child:Icon(icon,color:auroraAccent(context),size:23)),
+      title:Text(title,style:const TextStyle(fontWeight:FontWeight.w700)),
+      subtitle:caption(detail),trailing:const Icon(Icons.chevron_left),onTap:action,
+    )));
+  void choosePractice(String group)=>setState((){practiceGroup=group;showConversations=false;});
   List<Widget> practiceHome(){
-    final pending=l.activeChallenge(l.challengeKey());
+    final group=practiceGroup;
+    if(group==null)return [
+      title('تدرّب مع لينا','اختر القسم ثم التدريب الذي يناسبك.'),
+      const SizedBox(height:18),
+      sectionLink('مهارات اللغة','محادثة · استماع · نطق · كتابة',Icons.forum_outlined,()=>choosePractice('skills')),
+      sectionLink('الأكاديمية والمدرّس','شرح · قواعد · تأسيس · منهج لينا',Icons.school_outlined,()=>choosePractice('academy')),
+      sectionLink('العالم والألعاب','المدينة · مغامرات · تحديات',Icons.location_city_outlined,()=>choosePractice('world')),
+      sectionLink('الامتحانات والعمل','نماذج تدريبية · لغة مهنية',Icons.assignment_outlined,()=>choosePractice('exam')),
+      sectionLink('مكتبة وأدوات','قاموس · كاميرا · قراءة · فيديو',Icons.local_library_outlined,()=>choosePractice('tools')),
+      const SizedBox(height:8),caption('تقدمك محفوظ في جميع الأقسام. اختر مهارة واحدة في كل جلسة.'),
+    ];
+    final label=switch(group){'skills'=>'مهارات اللغة','academy'=>'الأكاديمية والمدرّس','world'=>'العالم والألعاب','exam'=>'الامتحانات والعمل',_=>'مكتبة وأدوات'};
     return [
-      title('تدرّب مع لينا','اختر المهارة التي تحتاجها اليوم.'),
-      const SizedBox(height:12),
-      LinaCoach(title:'مختبر المهارات',message:'تدرّب على مهارات اللغة بطريقة ممتعة.',mood:'cheer'),
-      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.keyboard_outlined),title:const Text('Lina Typing · مختبر الكتابة'),subtitle:caption('انسخ الكلمات والجمل، أكمل الأحرف واكتب من الذاكرة'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyTypingHub(l:l)))),
-      const SizedBox(height:10),
-      skillPair(
-        SkillTile(icon:Icons.forum_outlined,title:'المحادثات',detail:'مواقف واقعية',color:const Color(0xffeb9c9f),onTap:()=>setState(()=>showConversations=true)),
-        SkillTile(icon:Icons.headphones_rounded,title:'الاستماع',detail:'صوت بشري',color:const Color(0xffad93ee),onTap:()=>openExtra(const ListeningLibrary())),
-      ),
-      const SizedBox(height:8),
-      skillPair(
-        SkillTile(icon:Icons.mic_none,title:'مختبر النطق',detail:'اسمع وسجّل وقارن',color:const Color(0xffe6a076),onTap:()=>openExtra(LinaMethodHub(l:l,soundsOnly:true))),
-        SkillTile(icon:Icons.edit_note_rounded,title:'الكتابة',detail:'استرجع واكتب',color:const Color(0xff8dc5e9),onTap:(){final refs=[for(final u in l.forLevel(l.level))for(int i=0;i<u.steps.length;i++)if(u.steps[i].kind=='write')QuestionRef(u,i)];if(refs.isNotEmpty)openExtra(ExercisePage(l:l,items:refs.take(5).toList()));}),
-      ),
-      const SizedBox(height:8),
-      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.edit_note_rounded),title:const Text('مختبر اللغة المتقدمة'),subtitle:caption('B1–C2 · قراءة وتحليل وكتابة'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyAdvancedHub(l:l,level:l.level)))),
-      const SizedBox(height:8),
-      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.record_voice_over_outlined),title:const Text('Shadowing · التقليد الصوتي'),
-        subtitle:caption('استمع وكرّر مع التسجيلات البشرية'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyShadowingHub(l:l)))),
-      const SizedBox(height:8),
-      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.hearing_outlined),title:const Text('الإملاء الألماني'),subtitle:caption('13 جملة · استمع واكتب دون رؤية النص'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyDictationPage(l:l)))),
-      const SizedBox(height:8),
-      skillPair(
-        SkillTile(icon:Icons.assignment_outlined,title:'مركز الامتحانات',detail:'A1–C2 · نماذج قصيرة',color:const Color(0xffad93ee),onTap:()=>openExtra(AcademyModuleHub(l:l,exam:true))),
-        SkillTile(icon:Icons.work_outline,title:'اللغة المهنية',detail:'6 مسارات · مواقف العمل',color:const Color(0xff83cbb8),onTap:()=>openExtra(AcademyModuleHub(l:l,exam:false))),
-      ),
-      const SizedBox(height:8),
-      skillPair(
-        SkillTile(icon:Icons.local_library_outlined,title:'المكتبة',detail:'قراءة وقواعد',color:const Color(0xff83cbb8),onTap:()=>library()),
-        SkillTile(icon:Icons.video_library_outlined,title:'سينما لينا',detail:'شاهد وافهم وكرّر',color:const Color(0xffeb9c9f),onTap:()=>openExtra(AcademyCinemaHub(l:l))),
-      ),
-      const SizedBox(height:8),
-      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.document_scanner_outlined),title:const Text('Lina Camera'),subtitle:caption('صوّر نصًا ألمانيًا أو اختر صورة، ثم اكتشف كلمات المنهج'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyCameraPage(l:l)))),
-      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.menu_book_rounded),title:const Text('قاموس لينا'),subtitle:caption('أسماء A1 · أدوات التعريف والجمع والأمثلة'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyDictionaryPage(l:l)))),
-      const SizedBox(height:8),
-      GlassPanel(child:Row(children:[
-        SizedBox(width:86,height:80,child:CustomPaint(painter:_BuildingPainter(const Color(0xffb5b2f4)),child:const Icon(Icons.location_city_rounded,color:ink,size:32))),
-        const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[heading('مدينة لينا'),caption('12 مهمة · ${worldCompleted(l)} ختم'),TextButton(onPressed:()=>openExtra(WorldPage(l:l)),child:const Text('ادخل المدينة'))])),
-      ])),
-      const SizedBox(height:8),
-      SkillTile(icon:Icons.map_outlined,title:'دليل الحياة',detail:'عبارات تحتاجها في ألمانيا',color:const Color(0xffb6b8e8),onTap:()=>openExtra(LifeGuide(l:l)),wide:true),
-      const SizedBox(height:8),
-      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.extension_outlined),title:const Text('Lina Game City'),
-        subtitle:caption('مدينة الألعاب · ذاكرة وسرعة ومهارات'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyGameCity(l:l)))),
-      const SizedBox(height:8),
-      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const LinaGlyph(icon:Icons.bolt_outlined,accent:Color(0xfff8dfaa)),title:Text(pending==null?'تحدي اليوم':'تابع التحدّي'),subtitle:caption('خمس أسئلة مركزة'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(DailyHub(l:l)))),
+      Row(children:[
+        IconButton(tooltip:'رجوع إلى أقسام التدريب',onPressed:backSection,icon:const Icon(Icons.arrow_back)),
+        Expanded(child:heading(label)),badge(l.level),
+      ]),
+      const SizedBox(height:14),
+      if(group=='skills')...[
+        skillPair(
+          SkillTile(icon:Icons.forum_outlined,title:'المحادثات',detail:'مواقف واقعية',color:const Color(0xffeb9c9f),onTap:()=>setState(()=>showConversations=true)),
+          SkillTile(icon:Icons.headphones_rounded,title:'الاستماع',detail:'صوت بشري',color:const Color(0xffad93ee),onTap:()=>openExtra(const ListeningLibrary())),
+        ),
+        const SizedBox(height:10),
+        skillPair(
+          SkillTile(icon:Icons.mic_none,title:'مختبر النطق',detail:'اسمع وسجّل وقارن',color:const Color(0xffe6a076),onTap:()=>openExtra(LinaMethodHub(l:l,soundsOnly:true))),
+          SkillTile(icon:Icons.edit_note_rounded,title:'الكتابة',detail:'استرجع واكتب',color:const Color(0xff8dc5e9),onTap:(){
+            final refs=[for(final u in l.forLevel(l.level))for(int i=0;i<u.steps.length;i++)if(u.steps[i].kind=='write')QuestionRef(u,i)];
+            if(refs.isNotEmpty)openExtra(ExercisePage(l:l,items:refs.take(5).toList()));
+          }),
+        ),
+        const SizedBox(height:12),
+        sectionLink('مختبر الكتابة','نسخ وإكمال واسترجاع',Icons.keyboard_outlined,()=>openExtra(AcademyTypingHub(l:l))),
+        sectionLink('التقليد الصوتي','Shadowing · تسجيلات بشرية',Icons.record_voice_over_outlined,()=>openExtra(AcademyShadowingHub(l:l))),
+        sectionLink('الإملاء الألماني','استمع واكتب دون رؤية النص',Icons.hearing_outlined,()=>openExtra(AcademyDictationPage(l:l))),
+      ],
+      if(group=='academy')...[
+        sectionLink('معلم لينا الشخصي','شرح وتطبيق حسب المستوى',Icons.school_outlined,()=>openExtra(AcademyTeacherPage(l:l))),
+        sectionLink('التأسيس من الصفر','الحروف والأصوات والقواعد',Icons.abc,()=>openExtra(AcademyFoundationPage(l:l))),
+        sectionLink('منهج لينا الخاص','خطوات لينا الخمس',Icons.auto_stories_outlined,()=>openExtra(LinaMethodHub(l:l))),
+        sectionLink('مختبر اللغة المتقدمة','B1–C2 · قراءة وتحليل وكتابة',Icons.edit_note_rounded,()=>openExtra(AcademyAdvancedHub(l:l,level:l.level))),
+        sectionLink('المدرس الذكي والحساب','Lina AI · الخدمات المتصلة عند تفعيلها',Icons.auto_awesome_outlined,()=>openExtra(AcademySocialPage(l:l))),
+      ],
+      if(group=='world')...[
+        sectionLink('Lina Game City','الخريطة والألعاب والمهمات اليومية',Icons.extension_outlined,()=>openExtra(AcademyGameCity(l:l))),
+        sectionLink('ادخل المدينة','مواقف الحياة وجواز مدينة لينا',Icons.map_outlined,()=>openExtra(WorldPage(l:l))),
+        sectionLink('دليل الحياة','عبارات تحتاجها في ألمانيا',Icons.travel_explore,()=>openExtra(LifeGuide(l:l))),
+        sectionLink('تحدي اليوم','خمس أسئلة مركزة',Icons.bolt_outlined,()=>openExtra(DailyHub(l:l))),
+        sectionLink('الأصدقاء والبطولات','Lina Social · الخدمات المتصلة',Icons.people_outline,()=>openExtra(AcademySocialPage(l:l))),
+      ],
+      if(group=='exam')...[
+        sectionLink('مركز الامتحانات','A1–C2 · نماذج تدريبية قصيرة',Icons.assignment_outlined,()=>openExtra(AcademyModuleHub(l:l,exam:true))),
+        sectionLink('اللغة المهنية','مواقف العمل حسب المسار',Icons.work_outline,()=>openExtra(AcademyModuleHub(l:l,exam:false))),
+      ],
+      if(group=='tools')...[
+        sectionLink('المكتبة','قراءة وقواعد ودروس مصورة',Icons.local_library_outlined,()=>library()),
+        sectionLink('سينما لينا','شاهد وافهم وكرّر',Icons.video_library_outlined,()=>openExtra(AcademyCinemaHub(l:l))),
+        sectionLink('Lina Camera','قراءة النص الألماني وحفظ الكلمات',Icons.document_scanner_outlined,()=>openExtra(AcademyCameraPage(l:l))),
+        sectionLink('قاموس لينا','الأسماء وأدوات التعريف والأمثلة',Icons.menu_book_rounded,()=>openExtra(AcademyDictionaryPage(l:l))),
+      ],
     ];
   }
 
@@ -449,12 +466,20 @@ class _ShellState extends State<Shell>{
         ])))));
   }
 
-  List<Widget> reviews()=>[
+  List<Widget> reviews(){
+    final coach=makeCoachPlan(l);
+    return [
+    if(coach.kind!='lesson')...[
+      GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+        heading('توصية لينا للمراجعة'),caption(coach.title),caption(coach.reason),
+        OutlinedButton.icon(onPressed:()=>runCoach(coach),icon:const Icon(Icons.auto_awesome),label:const Text('ابدأ تدريبك الموصى به')),
+      ])),const SizedBox(height:12),
+    ],
     ReviewHome(learning:l, questions:review, words:openWords,
       notebook:()=>openExtra(ErrorNotebook(l:l)),academyReview:()=>openExtra(AcademyReviewPage(l:l)),
       learn:()=>l.draft(l.next)==null?open(l.next):resume(l.next),
       guide:()=>openExtra(LifeGuide(l:l)),linaReview:()=>openExtra(LinaMethodHub(l:l,reviewOnly:true))),
-  ];
+  ];}
   List<Widget> profile(){
     final all=l.forLevel(l.level),done=all.where((u)=>l.completed.containsKey(u.id)).length,points=l.completed.values.fold<int>(0,(n,v)=>n+v*10)+l.conversations.values.fold<int>(0,(n,v)=>n+v*5);
 
