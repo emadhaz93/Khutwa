@@ -1,0 +1,69 @@
+part of 'main.dart';
+
+class LinaCameraWord{
+  const LinaCameraWord(this.german,this.arabic);
+  final String german,arabic;
+}
+String linaCameraNormalize(String text)=>text.toLowerCase().replaceAll(RegExp(r'[^a-zäöüß0-9]+'),' ').trim();
+List<LinaCameraWord> linaCameraMatches(Learning l,String text){
+  final normalized=' ${linaCameraNormalize(text)} ';
+  final found=<LinaCameraWord>[],seen=<String>{};
+  for(final unit in l.units){
+    for(final row in unit.words){
+      if(row.length<2)continue;
+      final term=linaCameraNormalize(row[0]),bare=term.replaceFirst(RegExp(r'^(der|die|das|ein|eine) '),'');
+      if(term.isEmpty||bare.length<2||!seen.add(term))continue;
+      if(normalized.contains(' $term ')||normalized.contains(' $bare '))found.add(LinaCameraWord(row[0],row[1]));
+      if(found.length>=40)return found;
+    }
+  }
+  return found;
+}
+class AcademyCameraPage extends StatefulWidget{
+  const AcademyCameraPage({super.key,required this.l});
+  final Learning l;
+  @override State<AcademyCameraPage> createState()=>_AcademyCameraPageState();
+}
+class _AcademyCameraPageState extends State<AcademyCameraPage>{
+  final picker=ImagePicker(),controller=TextEditingController();
+  bool busy=false;String status='';
+  List<LinaCameraWord> matches=[];
+  @override void dispose(){controller.dispose();super.dispose();}
+  void findWords(){setState(()=>matches=linaCameraMatches(widget.l,controller.text));}
+  Future<void> scan(ImageSource source)async{
+    if(busy)return;
+    setState((){busy=true;status='';});
+    XFile? photo;TextRecognizer? recognizer;
+    try{
+      photo=await picker.pickImage(source:source,maxWidth:2200,maxHeight:2200,imageQuality:95,requestFullMetadata:false);
+      if(photo==null)return;
+      recognizer=TextRecognizer(script:TextRecognitionScript.latin);
+      final result=await recognizer.processImage(InputImage.fromFilePath(photo.path));
+      if(!mounted)return;
+      final value=String.fromCharCodes(result.text.runes.take(5000));
+      controller.text=value;
+      setState((){matches=linaCameraMatches(widget.l,value);status=value.trim().isEmpty?'لم يتم العثور على نص واضح. جرّب صورة أقرب وإضاءة أفضل.':'تم استخراج النص. راجعه وعدّل أي خطأ قبل التدريب.';});
+    }catch(_){if(mounted)setState(()=>status='تعذر قراءة الصورة. يمكنك اختيار صورة أخرى أو كتابة النص بنفسك.');}
+    finally{
+      try{await recognizer?.close();}catch(_){}
+      // A camera capture is an app-cache file. Never remove a gallery original.
+      if(source==ImageSource.camera&&photo!=null){try{await File(photo.path).delete();}catch(_){}}
+      if(mounted)setState(()=>busy=false);
+    }
+  }
+  @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('Lina Camera')),body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
+    LinaCoach(title:'اكتشف الألمانية حولك',message:'التقط صورة للافتة أو قائمة أو نص ألماني. نستخرج الحروف اللاتينية على الهاتف، ونبحث عن كلمات موجودة في منهج لينا.',mood:'welcome'),
+    const SizedBox(height:12),
+    PrismAction(label:'التقط صورة',icon:Icons.camera_alt_outlined,onTap:busy?null:()=>scan(ImageSource.camera)),
+    PrismAction(label:'اختر صورة من الهاتف',icon:Icons.photo_library_outlined,onTap:busy?null:()=>scan(ImageSource.gallery)),
+    if(busy)const LinearProgressIndicator(),
+    if(status.isNotEmpty)Text(status),
+    const SizedBox(height:10),
+    TextField(controller:controller,enabled:!busy,maxLength:5000,minLines:3,maxLines:7,textDirection:TextDirection.ltr,decoration:const InputDecoration(labelText:'النص المستخرج أو المكتوب'),onChanged:(_)=>findWords()),
+    TextButton(onPressed:busy?null:()=>setState((){controller.clear();matches=[];status='';}),child:const Text('امحُ النص')),
+    heading('كلمات من المنهج · ${matches.length}'),
+    if(matches.isEmpty)caption('ستظهر الكلمات التي تعرف عليها قاموس المنهج هنا.'),
+    for(final w in matches)GlassPanel(child:ListTile(title:german(w.german,size:20),subtitle:Text(w.arabic),trailing:IconButton(tooltip:'اسمع الكلمة',onPressed:()=>speak(context,w.german),icon:const Icon(Icons.volume_up_outlined)))),
+    caption('قراءة النص ليست ترجمة كاملة للصورة ولا تعرّفًا على الأشياء. الصور لا تُرفع إلى الخادم؛ قد تبقى نسخة مؤقتة في ذاكرة الجهاز. لا تستخدم صور وثائق حساسة.'),
+  ])));
+}

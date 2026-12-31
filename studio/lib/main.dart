@@ -4,6 +4,8 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:record/record.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:video_player/video_player.dart';
 import 'package:flutter/services.dart';
@@ -64,6 +66,7 @@ part 'academy_city_rooms.dart';
 part 'academy_update.dart';
 part 'academy_social.dart';
 part 'academy_cloud.dart';
+part 'academy_camera.dart';
 part 'academy_life_missions.dart';
 part 'academy_daily_study.dart';
 part 'lina_first_experience.dart';
@@ -407,6 +410,7 @@ class _ShellState extends State<Shell>{
         SkillTile(icon:Icons.video_library_outlined,title:'سينما لينا',detail:'شاهد وافهم وكرّر',color:const Color(0xffeb9c9f),onTap:()=>openExtra(AcademyCinemaHub(l:l))),
       ),
       const SizedBox(height:8),
+      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.document_scanner_outlined),title:const Text('Lina Camera'),subtitle:caption('صوّر نصًا ألمانيًا أو اختر صورة، ثم اكتشف كلمات المنهج'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyCameraPage(l:l)))),
       GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.menu_book_rounded),title:const Text('قاموس لينا'),subtitle:caption('أسماء A1 · أدوات التعريف والجمع والأمثلة'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyDictionaryPage(l:l)))),
       const SizedBox(height:8),
       GlassPanel(child:Row(children:[
