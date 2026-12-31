@@ -21,10 +21,19 @@ void main(){
     await tester.pumpWidget(KhutwaApp(learning:l));
     await tester.pumpAndSettle();
     expect(find.byType(WelcomePage),findsOneWidget);
+    // The opening screen must never show a standalone Continue label.
+    expect(find.text('متابعة'),findsNothing);
+    expect(find.text('ابدأ الآن'),findsOneWidget);
     expect(Theme.of(tester.element(find.byType(WelcomePage))).brightness,Brightness.dark);
     await tester.tap(find.byTooltip('الثيم النهاري'));await tester.pumpAndSettle();
     expect(l.prefs.getBool(nightPreference),isFalse);
     expect(Theme.of(tester.element(find.byType(WelcomePage))).brightness,Brightness.light);
+    expect(find.text('متابعة'),findsNothing);
+    final start=find.text('ابدأ الآن');
+    await tester.ensureVisible(start);await tester.pumpAndSettle();
+    await tester.tap(start);await tester.pumpAndSettle();
+    expect(find.byType(PrismOnboarding),findsOneWidget);
+    expect(find.text('متابعة'),findsNothing);
     expect(tester.takeException(),isNull);
   });
   testWidgets('glass shell stays readable and navigable at 320px with large text',(tester)async{
@@ -42,6 +51,8 @@ void main(){
     await tester.pumpAndSettle();
     expect(find.byType(GlassBackdrop),findsOneWidget);
     expect(find.byType(GlassDock),findsOneWidget);
+    expect(find.byType(WelcomePage),findsNothing);
+    expect(find.byType(PrismOnboarding),findsNothing);
     expect(find.byType(NavigationDestination),findsNWidgets(4));
     expect(find.byType(WeekPulse),findsOneWidget);
     expect(tester.widget<Text>(find.descendant(of:find.byType(PrismRatio).first,matching:find.byType(Text))).textDirection,TextDirection.ltr);
