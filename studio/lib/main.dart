@@ -83,17 +83,21 @@ void main() async {
   try{runApp(KhutwaApp(learning:await Learning.load(),showGreeting:true));}
   catch(_){runApp(const MaterialApp(home:Scaffold(body:Center(child:Text('تعذر تحميل المحتوى التعليمي. أعد تثبيت النسخة الصحيحة.')))));}
 }
+final _themeChanges=ValueNotifier<int>(0);
 class KhutwaApp extends StatelessWidget{
   const KhutwaApp({super.key,required this.learning,this.showGreeting=false});
   final Learning learning;
   final bool showGreeting;
   @override Widget build(BuildContext context)=>MaterialApp(
     title:'Khutwa Lina',debugShowCheckedModeBanner:false,locale:const Locale('ar'),
-    builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark.copyWith(
+    builder:(context,child)=>ValueListenableBuilder<int>(valueListenable:_themeChanges,child:child,builder:(context,revision,child){
+      final dark=learning.prefs.getBool(nightPreference)??true;
+      return Theme(data:auroraTheme(Theme.of(context),dark),child:AnnotatedRegion<SystemUiOverlayStyle>(
+      value:dark?SystemUiOverlayStyle.light.copyWith(statusBarColor:Colors.transparent,systemNavigationBarColor:const Color(0xff111123)):
+      SystemUiOverlayStyle.dark.copyWith(
         statusBarColor:Colors.transparent, statusBarIconBrightness:Brightness.dark,
         systemNavigationBarColor:Colors.white,systemNavigationBarIconBrightness:Brightness.dark),
-      child:linaUpdateConfigured?LinaUpdateGate(child:child!,check:()=>linaCheckUpdate(learning),openStore:linaOpenUpdateStore):child!),
+      child:linaUpdateConfigured?LinaUpdateGate(child:child!,check:()=>linaCheckUpdate(learning),openStore:linaOpenUpdateStore):child!));}),
     supportedLocales:const [Locale('ar'),Locale('en')],
     localizationsDelegates:GlobalMaterialLocalizations.delegates,
     theme:ThemeData(useMaterial3:true,colorScheme:ColorScheme.fromSeed(seedColor:teal,surface:cream),scaffoldBackgroundColor:cream,fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans'],
@@ -104,7 +108,7 @@ class KhutwaApp extends StatelessWidget{
       textTheme:const TextTheme(headlineMedium:TextStyle(fontSize:27,fontWeight:FontWeight.w800,color:ink),titleLarge:TextStyle(fontSize:20,fontWeight:FontWeight.w700,color:ink),bodyMedium:TextStyle(fontSize:15,color:ink,height:1.5)),
       filledButtonTheme:FilledButtonThemeData(style:FilledButton.styleFrom(backgroundColor:teal,foregroundColor:Colors.white,minimumSize:const Size.fromHeight(53),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(22)),textStyle:const TextStyle(fontFamily:'NotoSansArabic',fontFamilyFallback:['NotoSans'],fontWeight:FontWeight.bold,fontSize:16))),
       navigationBarTheme:NavigationBarThemeData(backgroundColor:Colors.transparent,surfaceTintColor:Colors.transparent,indicatorColor:const Color(0xffd3e5fa),height:66,elevation:0,labelTextStyle:WidgetStateProperty.all(const TextStyle(fontSize:11,fontWeight:FontWeight.w700)))),
-    home:showGreeting?LinaLaunchGreeting(child:Shell(learning:learning)):Shell(learning:learning));
+    home:showGreeting?LinaLaunchGreeting(playVideo:false,child:Shell(learning:learning)):Shell(learning:learning));
 }
 Widget german(String text,{double size=18,FontWeight weight=FontWeight.w600})=>Builder(builder:(context)=>Text(text,textDirection:TextDirection.ltr,textAlign:TextAlign.left,style:TextStyle(fontFamily:'NotoSans',fontSize:size,fontWeight:weight,color:auroraInk(context),height:1.45)));
 Widget caption(String text)=>Builder(builder:(context)=>Text(text,style:TextStyle(color:auroraMuted(context),fontSize:12,height:1.5)));
@@ -140,7 +144,7 @@ class _ShellState extends State<Shell>{
   Color get shellInk=>night?const Color(0xffedf3ff):ink;
   Color get shellMuted=>night?const Color(0xffb5c4db):muted;
   Future<void> preference(String key,bool value)async{
-    try{if(!await l.prefs.setBool(key,value))throw StateError('Save failed');if(mounted)setState((){});}
+    try{if(!await l.prefs.setBool(key,value))throw StateError('Save failed');if(key==nightPreference)_themeChanges.value++;if(mounted)setState((){});}
     catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذّر حفظ الإعداد.')));}
   }
   bool showPath=false,showConversations=false;
@@ -394,6 +398,7 @@ class _ShellState extends State<Shell>{
     _Training('method','academy','منهج لينا الخاص','خطوات لينا الخمس',Icons.auto_stories_outlined,()=>openExtra(LinaMethodHub(l:l))),
     _Training('advanced','academy','مختبر اللغة المتقدمة','B1–C2 · قراءة وتحليل وكتابة',Icons.edit_note_rounded,()=>openExtra(AcademyAdvancedHub(l:l,level:l.level))),
     _Training('ai','academy','المدرس الذكي والحساب','Lina AI · الخدمات المتصلة عند تفعيلها',Icons.auto_awesome_outlined,()=>openExtra(AcademySocialPage(l:l))),
+    _Training('spatial','world','الحفظ السريع · 3D','حرّك المشهد وتذكّر مكان الكرة',Icons.view_in_ar_rounded,()=>openExtra(SpatialRecall(l:l))),
     _Training('game','world','Lina Game City','الخريطة والألعاب والمهمات اليومية',Icons.extension_outlined,()=>openExtra(AcademyGameCity(l:l))),
     _Training('city','world','ادخل المدينة','مواقف الحياة وجواز مدينة لينا',Icons.map_outlined,()=>openExtra(WorldPage(l:l))),
     _Training('life','world','دليل الحياة','عبارات تحتاجها في ألمانيا',Icons.travel_explore,()=>openExtra(LifeGuide(l:l))),
@@ -434,7 +439,7 @@ class _ShellState extends State<Shell>{
       const SizedBox(height:12),
       sectionLink('مهارات اللغة','محادثة · استماع · نطق · كتابة',Icons.forum_outlined,()=>choosePractice('skills')),
       sectionLink('الأكاديمية والمدرّس','شرح · قواعد · تأسيس · منهج لينا',Icons.school_outlined,()=>choosePractice('academy')),
-      sectionLink('العالم والألعاب','المدينة · مغامرات · تحديات',Icons.location_city_outlined,()=>choosePractice('world')),
+      sectionLink('العالم والألعاب','الحفظ السريع · المدينة · تحديات',Icons.location_city_outlined,()=>choosePractice('world')),
       sectionLink('الامتحانات والعمل','نماذج تدريبية · لغة مهنية',Icons.assignment_outlined,()=>choosePractice('exam')),
       sectionLink('مكتبة وأدوات','قاموس · كاميرا · قراءة · فيديو',Icons.local_library_outlined,()=>choosePractice('tools')),
     ];

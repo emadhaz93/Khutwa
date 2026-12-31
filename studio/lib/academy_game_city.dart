@@ -68,18 +68,39 @@ class _LinaLaunchGreetingState extends State<LinaLaunchGreeting> with WidgetsBin
     if(controller!=null)unawaited(controller.dispose().catchError((Object _){}));
     super.dispose();
   }
-  Widget staticGreeting()=>Column(mainAxisSize:MainAxisSize.min,children:[
-    brandLogo(size:112),const SizedBox(height:18),
-    const Text('Khutwa Lina',textDirection:TextDirection.ltr,textAlign:TextAlign.center,style:TextStyle(color:Colors.white,fontSize:32,fontWeight:FontWeight.w800)),
-    const SizedBox(height:8),const Text('Learn. Play. Connect.',textDirection:TextDirection.ltr,textAlign:TextAlign.center,style:TextStyle(color:Color(0xfff9d48d),fontSize:18,fontWeight:FontWeight.w700)),
-    const SizedBox(height:10),const Text('أهلًا بك في عالم لينا! تعلّم الألمانية والعب وتقدّم خطوة كل يوم.',textAlign:TextAlign.center,style:TextStyle(color:Color(0xffe3d8f8),fontSize:16)),
-  ]);
+  static const sets=[
+    ['Bienvenue · Benvenuto · Hola','Olá · Привет · 你好','こんにちは · 안녕하세요 · नमस्ते','Merhaba · Karibu'],
+    ['Welkom · Välkommen · Hej','خوش آمدید · שלום · Γεια σας','Xin chào · สวัสดี · Halo','Cześć · Ahoj · Bun venit'],
+    ['Selamat datang · Mabuhay','স্বাগতম · வணக்கம் · स्वागत छ','Ласкаво просимо · أهلاً','Tervetuloa · Velkommen'],
+  ];
+  late final greetings=sets[DateTime.now().second%sets.length];
+  Widget staticGreeting()=>TweenAnimationBuilder<double>(
+    tween:Tween(begin:0.0,end:1.0),duration:MediaQuery.disableAnimationsOf(context)?Duration.zero:widget.duration,
+    builder:(context,t,child){
+      final ease=Curves.easeOutCubic.transform((t*2.4).clamp(0.0,1.0));
+      return Stack(alignment:Alignment.center,children:[
+        for(final radius in [150.0,230.0,320.0])
+          Transform.translate(offset:const Offset(0,-150),child:Container(width:radius+18*t,height:radius+18*t,decoration:BoxDecoration(shape:BoxShape.circle,border:Border.all(color:Colors.white.withValues(alpha:.09))))),
+        Column(mainAxisSize:MainAxisSize.min,children:[
+          Transform.scale(scale:.78+.22*ease,child:brandLogo(size:108)),
+          const SizedBox(height:18),
+          const Text('Khutwa Lina',textDirection:TextDirection.ltr,style:TextStyle(color:Colors.white,fontSize:32,fontWeight:FontWeight.w800)),
+          const Text('Learn. Play. Connect.',textDirection:TextDirection.ltr,style:TextStyle(color:Color(0xfff9d48d),fontSize:17,fontWeight:FontWeight.w700)),
+          const SizedBox(height:28),
+          const Text('—  Welcome  —',style:TextStyle(color:Colors.white,fontSize:23,fontWeight:FontWeight.bold)),
+          for(final row in ['أهلًا وسهلًا · Willkommen',...greetings])
+            Opacity(opacity:ease,child:Transform.translate(offset:Offset(0,14*(1-ease)),child:Padding(padding:const EdgeInsets.symmetric(vertical:4),child:Text(row,textAlign:TextAlign.center,textDirection:TextDirection.ltr,style:const TextStyle(fontSize:17,color:Color(0xffefe7ff)))))),
+          const SizedBox(height:28),
+          Row(mainAxisAlignment:MainAxisAlignment.center,children:[for(int i=0;i<5;i++)Container(width:20,height:4,margin:const EdgeInsets.all(3),decoration:BoxDecoration(color:i<=t*5?const Color(0xffffd486):Colors.white24,borderRadius:BorderRadius.circular(6)))]),
+        ]),
+      ]);
+    });
   @override Widget build(BuildContext context)=>ready?widget.child:Scaffold(
     backgroundColor:const Color(0xff211a35),
     body:SafeArea(child:Column(children:[
       Expanded(child:Center(child:videoReady&&video!=null?
         Semantics(label:'Khutwa Lina · أهلًا بك في عالم لينا',image:true,child:AspectRatio(aspectRatio:9/16,child:VideoPlayer(video!))):
-        SingleChildScrollView(padding:const EdgeInsets.all(20),child:staticGreeting()))),
+        GestureDetector(onTap:finish,behavior:HitTestBehavior.opaque,child:SingleChildScrollView(padding:const EdgeInsets.all(20),child:staticGreeting())))),
     ])),
   );
 }
@@ -345,4 +366,109 @@ class _AcademyRecallGameState extends State<AcademyRecallGame>{
       label:right==null?'تحقق من الكتابة':at+1==cards.length?'النتيجة':'الكلمة التالية',
       onTap:busy?null:right!=null?next:input.text.trim().isNotEmpty?check:null,icon:Icons.arrow_forward_rounded))),
   )));
+}
+
+class SpatialRecall extends StatefulWidget{
+  const SpatialRecall({super.key,required this.l});
+  final Learning l;
+  @override State<SpatialRecall> createState()=>_SpatialRecallState();
+}
+class _SpatialRecallState extends State<SpatialRecall>{
+  static const de=['auf','unter','neben'],ar=['على الطاولة','تحت الطاولة','بجانب الطاولة'];
+  static const keyName='spatial.retry.v1';
+  late final queue=<int>[...{...(widget.l.prefs.getStringList(keyName)??[]).map(int.tryParse).whereType<int>().where((i)=>i>=0&&i<3),0,1,2}];
+  int at=0,stage=0;
+  int? answer;
+  double angle=.45;
+  bool saving=false;
+  final missed=<int>{};
+  Future<void> choose(int i)async{
+    if(saving||answer!=null)return;
+    final target=queue[at];
+    setState((){
+      answer=i;saving=true;
+      if(i!=target){missed.add(target);if(at<3)queue.add(target);}
+      else if(at>=3){missed.remove(target);}
+    });
+    try{
+      final pending={...missed,...queue.skip(at+1)};
+      if(!await widget.l.prefs.setStringList(keyName,pending.map((v)=>'$v').toList()))throw StateError('save');
+    }catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذّر حفظ التقدّم.')));}
+    finally{if(mounted)setState(()=>saving=false);}
+  }
+  @override Widget build(BuildContext context){
+    final done=at>=queue.length;
+    final target=done?0:queue[at];
+    final phrase='Der Ball ist ${de[target]} dem Tisch.';
+    final reveal=stage==0||answer!=null;
+    return Scaffold(appBar:AppBar(title:const Text('الحفظ السريع · 3D')),body:GlassBackdrop(child:SafeArea(child:ListView(padding:const EdgeInsets.all(18),children:[
+      if(done)...[
+        heading(missed.isEmpty?'تذكّرت الأماكن الثلاثة!':'سنبدأ بالأماكن الصعبة في المرة القادمة'),
+        for(int i=0;i<3;i++)ListTile(title:german(de[i]),subtitle:Text(ar[i]),leading:Icon(missed.contains(i)?Icons.refresh:Icons.check_circle_outline)),
+        fullButton('جولة جديدة',()=>setState((){queue..clear()..addAll({...missed,2,0,1});at=0;stage=0;answer=null;})),
+      ]else...[
+        progress(at/queue.length),const SizedBox(height:12),
+        heading(stage==0?'شاهد مكان الكرة':answer==null?'أكمل الجملة من الذاكرة':answer==target?'أحسنت!': 'لاحظ مكان الكرة وجرّبها لاحقًا'),
+        const SizedBox(height:12),
+        Semantics(label:ar[target],child:GestureDetector(onHorizontalDragUpdate:(d)=>setState(()=>angle=(angle+d.delta.dx*.012).clamp(-1.1,1.1).toDouble()),
+          child:ClipRRect(borderRadius:BorderRadius.circular(24),child:SizedBox(height:210,child:CustomPaint(painter:_TableScene(angle,target)))))),
+        const SizedBox(height:8),caption('اسحب يمينًا أو يسارًا لتدوير المشهد'),
+        const SizedBox(height:14),
+        GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          german(reveal?phrase:'Der Ball ist ___ dem Tisch.'),
+          if(reveal)...[
+            Text('الكرة ${ar[target]}'),
+            TextButton.icon(onPressed:()=>speak(context,phrase,slow:true),icon:const Icon(Icons.volume_up),label:const Text('اسمع الجملة')),
+          ],
+        ])),
+        const SizedBox(height:12),
+        if(stage==0)fullButton('أخفِ الجملة واختبرني',()=>setState(()=>stage=1))
+        else if(answer==null)Wrap(spacing:10,alignment:WrapAlignment.center,children:[
+          for(final i in [1,2,0])ActionChip(label:Text(de[i]),onPressed:()=>choose(i)),
+        ])else ...[
+          if(answer!=target)Text('اخترت ${de[answer!]} أي ${ar[answer!]}، والصحيح ${de[target]}.'),
+          fullButton(at+1==queue.length?'النتيجة':'المشهد التالي',saving?null:()=>setState((){at++;stage=at>=3?1:0;answer=null;angle=.45;})),
+        ],
+      ],
+    ]))));
+  }
+}
+class _TableScene extends CustomPainter{
+  const _TableScene(this.angle,this.target);
+  final double angle;
+  final int target;
+  @override bool shouldRepaint(_TableScene old)=>old.angle!=angle||old.target!=target;
+  @override void paint(Canvas canvas,Size size){
+    final bounds=Offset.zero&size;
+    canvas.drawRect(bounds,Paint()..shader=const RadialGradient(colors:[Color(0xff585080),Color(0xff211c40)],radius:.95).createShader(bounds));
+    final scale=math.min(size.width/6.2,size.height/4.5);
+    final c=math.cos(angle),s=math.sin(angle);
+    double depth(double x,double z)=>s*x+c*z;
+    Offset project(double x,double y,double z){
+      final d=depth(x,z),k=scale*10/(10-d*.94-y*.34);
+      return Offset(size.width*.46+(x*c-z*s)*k,size.height*.55+(d*.34-y*.94)*k);
+    }
+    final parts=<(double,VoidCallback)>[];
+    void box(double x,double y,double z,double w,double h,double d){
+      final vertices=[for(int i=0;i<8;i++)(x+((i&1)==0?-w:w),y+((i&2)==0?-h:h),z+((i&4)==0?-d:d))];
+      void face(List<int> ids,Color color){
+        final vs=ids.map((i)=>vertices[i]).toList();
+        final path=Path()..addPolygon([for(final v in vs)project(v.$1,v.$2,v.$3)],true);
+        parts.add((vs.fold<double>(0,(sum,v)=>sum+depth(v.$1,v.$3)+v.$2*.36)/4,()=>canvas.drawPath(path,Paint()..color=color)));
+      }
+      face([4,5,7,6],const Color(0xff9e633c));
+      face(s>=0?[1,3,7,5]:[0,2,6,4],const Color(0xff704029));
+      face([2,3,7,6],const Color(0xffffd294));
+    }
+    for(final x in [-1.05,1.05]){
+      for(final z in [-.6,.6]){box(x,-.4,z,.09,.76,.09);}
+    }
+    box(0,.43,0,1.36,.10,.88);
+    final x=target==2?2.0:0.0,y=target==0?.91:-.78;
+    final center=project(x,y,0),radius=.38*scale*10/(10-depth(x,0)*.94-y*.34);
+    parts.sort((a,b)=>a.$1.compareTo(b.$1));
+    for(final part in parts){part.$2();}
+    canvas.drawOval(Rect.fromCenter(center:project(x,y-.38,0),width:radius*2.4,height:radius*.58),Paint()..color=Colors.black38..maskFilter=const MaskFilter.blur(BlurStyle.normal,4));
+    canvas.drawCircle(center,radius,Paint()..shader=const RadialGradient(center:Alignment(-.4,-.5),radius:.8,colors:[Color(0xffffecd2),Color(0xffff5677),Color(0xff930b46)],stops:[0,.4,1]).createShader(Rect.fromCircle(center:center,radius:radius)));
+  }
 }

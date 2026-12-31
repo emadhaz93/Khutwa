@@ -101,4 +101,16 @@ void main(){
     await tester.pumpAndSettle();
     expect(find.text('Existing shell'),findsOneWidget);
   });
+  testWidgets('spatial recall requeues mistakes and keeps dark mode on a new route',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!..started=true;
+    await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();
+    Navigator.of(tester.element(find.byType(Shell))).push(MaterialPageRoute<void>(builder:(_)=>SpatialRecall(l:l)));
+    await tester.pumpAndSettle();
+    expect(Theme.of(tester.element(find.byType(SpatialRecall))).brightness,Brightness.dark);
+    await tester.ensureVisible(find.text('أخفِ الجملة واختبرني'));
+    await tester.tap(find.text('أخفِ الجملة واختبرني'));await tester.pumpAndSettle();
+    await tester.tap(find.text('unter'));await tester.pumpAndSettle();
+    expect(l.prefs.getStringList('spatial.retry.v1'),contains('0'));
+    expect(find.text('Der Ball ist auf dem Tisch.'),findsOneWidget);
+  });
 }

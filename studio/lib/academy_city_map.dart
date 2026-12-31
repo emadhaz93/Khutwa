@@ -22,6 +22,7 @@ List<CityActivity> linaCityActivities(Learning l)=><CityActivity>[
         ('Lina Brain','بطاقات مقلوبة لتقوية استرجاع مواقع الكلمات ومعانيها',Icons.grid_view_rounded,const Color(0xffb5b2f4),AcademyBrainGame(l:l)),
         ('Lina Battle','منافسة لاعبين على نفس الهاتف · دون حسابات أو إنترنت',Icons.emoji_events_outlined,const Color(0xfff5d486),AcademyLocalBattle(l:l)),
         ('سباق الذاكرة','اختبر سرعتك دون عدّ تنازلي، وحاول تحسين رقمك الشخصي',Icons.speed_rounded,const Color(0xfff5d486),AcademyMemoryGame(l:l,initialTimed:true)),
+        ('الحفظ السريع · 3D','شاهد الكرة وتذكّر حرف الجر',Icons.view_in_ar_rounded,const Color(0xffb5b2f4),SpatialRecall(l:l)),
         ('حديقة الذاكرة','احفظ 6 كلمات من مستواك ثم استرجع معانيها',Icons.psychology_outlined,const Color(0xffb5b2f4),AcademyMemoryGame(l:l)),
         ('مختبر الاسترجاع','استرجع الكلمة الألمانية كتابةً من معناها',Icons.edit_note_rounded,const Color(0xfff5d486),AcademyRecallGame(l:l)),
         ('برج الجمل','كوّن جملًا صحيحة من A1 إلى C2',Icons.extension_outlined,const Color(0xff8ddbd7),AcademyGamesHub(l:l)),

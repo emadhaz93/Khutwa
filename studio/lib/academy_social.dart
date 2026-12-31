@@ -239,10 +239,25 @@ class _LinaChat extends StatefulWidget{
 }
 class _LinaChatState extends State<_LinaChat>{
   final message=TextEditingController();List<SocialRow> rows=[];bool busy=false,blocked=false;String status='';
-  @override void initState(){super.initState();unawaited(refresh());}
-  @override void dispose(){message.dispose();super.dispose();}
+  Timer? polling;
+  int revision=0;
+  bool fetching=false,disconnected=false;
+  @override void initState(){
+    super.initState();unawaited(refresh());
+    polling=Timer.periodic(const Duration(seconds:5),(_)async{
+      if(!mounted||busy||blocked||fetching||WidgetsBinding.instance.lifecycleState!=AppLifecycleState.resumed||ModalRoute.of(context)?.isCurrent!=true)return;
+      final ticket=revision;
+      fetching=true;
+      try{
+        final data=await widget.api.messages(widget.thread,room:widget.room);
+        if(mounted&&!blocked&&ticket==revision)setState((){rows=data;disconnected=false;});
+      }catch(_){if(mounted&&ticket==revision)setState(()=>disconnected=true);}
+      finally{fetching=false;}
+    });
+  }
+  @override void dispose(){polling?.cancel();message.dispose();super.dispose();}
   Future<void> run(Future<void> Function() action)async{
-    if(busy||blocked)return;setState(()=>busy=true);
+    if(busy||blocked)return;revision++;setState(()=>busy=true);
     try{await action();}catch(e){if(mounted)setState(()=>status=socialError(e));}
     finally{if(mounted)setState(()=>busy=false);}
   }
@@ -265,7 +280,7 @@ class _LinaChatState extends State<_LinaChat>{
     IconButton(tooltip:'تحديث الرسائل',onPressed:busy||blocked?null:refresh,icon:const Icon(Icons.refresh)),
     if(!widget.room)IconButton(tooltip:'حظر',onPressed:busy||blocked?null:()=>block(),icon:const Icon(Icons.block)),
   ]),body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
-    caption('آخر 50 رسالة · حدّث القائمة يدويًا'),
+    caption(disconnected?'تعذّر التحديث، نحاول مجددًا':'آخر 50 رسالة · تحديث تلقائي كل 5 ثوانٍ'),
     for(final r in rows)Align(alignment:r['mine']==true?AlignmentDirectional.centerEnd:AlignmentDirectional.centerStart,child:Padding(padding:const EdgeInsets.symmetric(vertical:4),child:GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
       if(widget.room&&r['username']!=null)caption('${r['username']}'),
       Text('${r['body']}'),
@@ -275,6 +290,10 @@ class _LinaChatState extends State<_LinaChat>{
     if(status.isNotEmpty)Text(status),
     if(busy)const LinearProgressIndicator(),
     if(!blocked)...[
+      if(message.text.isEmpty)Wrap(spacing:6,children:[
+        for(final phrase in ['Hallo! Wie geht’s?','Wollen wir zusammen üben?','Kannst du mir ein Beispiel geben?'])
+          ActionChip(label:Text(phrase,textDirection:TextDirection.ltr),onPressed:busy?null:()=>setState(()=>message.value=TextEditingValue(text:phrase,selection:TextSelection.collapsed(offset:phrase.length)))),
+      ]),
       TextField(controller:message,enabled:!busy,maxLength:widget.room?500:1000,minLines:1,maxLines:4,onChanged:(_)=>setState((){}),decoration:const InputDecoration(labelText:'رسالتك')),
       PrismAction(label:'إرسال',icon:Icons.send,onTap:busy||message.text.trim().isEmpty?null:()=>run(()async{await widget.api.send(widget.thread,message.text,room:widget.room);if(mounted)message.clear();await load();})),
     ],

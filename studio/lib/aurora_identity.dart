@@ -12,7 +12,13 @@ Color auroraAccent(BuildContext context)=>auroraNight(context)?const Color(0xffd
 ThemeData auroraTheme(ThemeData base,bool night){
   if(!night)return base;
   final scheme=ColorScheme.fromSeed(seedColor:const Color(0xffc391f5),brightness:Brightness.dark,surface:const Color(0xff1b1932));
-  return base.copyWith(brightness:Brightness.dark,colorScheme:scheme,scaffoldBackgroundColor:const Color(0xff111123),
+  return base.copyWith(brightness:Brightness.dark,
+    appBarTheme:base.appBarTheme.copyWith(backgroundColor:const Color(0xff17142b),foregroundColor:scheme.onSurface,systemOverlayStyle:SystemUiOverlayStyle.light),
+    canvasColor:scheme.surface,cardColor:scheme.surfaceContainer,
+    dividerColor:scheme.outlineVariant,
+    bottomSheetTheme:BottomSheetThemeData(backgroundColor:scheme.surface),
+    inputDecorationTheme:InputDecorationTheme(filled:true,fillColor:scheme.surfaceContainerHigh,hintStyle:TextStyle(color:scheme.onSurfaceVariant)),
+    colorScheme:scheme,scaffoldBackgroundColor:const Color(0xff111123),
     textTheme:base.textTheme.apply(bodyColor:const Color(0xffedf3ff),displayColor:const Color(0xffedf3ff)),
     navigationBarTheme:base.navigationBarTheme.copyWith(
       backgroundColor:Colors.transparent,indicatorColor:const Color(0xff574080),
