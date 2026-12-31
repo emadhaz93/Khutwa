@@ -54,6 +54,13 @@ const cityRooms=[
 ];
 String cityObjectId(CityRoom room,CityObject object)=>'${room.id}:${object.id}';
 String cityRoomKey(CityRoom room)=>'studio.lina.room.v1.${room.id}';
+String linaCityDailyRoomKey(CityRoom room)=>'studio.lina.room.last-completed.v1.${room.id}';
+List<CityRoom> linaCityDailyRooms(DateTime date){
+  final day=DateTime.utc(date.year,date.month,date.day).difference(DateTime.utc(2026,1,1)).inDays;
+  final start=(day*3)%cityRooms.length;
+  return List.generate(3,(i)=>cityRooms[(start+i)%cityRooms.length]);
+}
+bool linaCityRoomToday(Learning l,CityRoom room,DateTime date)=>l.prefs.getString(linaCityDailyRoomKey(room))==Learning.date(date);
 bool cityRoomDone(Learning l,CityRoom room)=>l.prefs.getBool(cityRoomKey(room))==true;
 List<CityObject> cityRoomQueue(Learning l,CityRoom room){
   final items=List<CityObject>.of(room.objects);
@@ -64,9 +71,10 @@ List<CityObject> cityRoomQueue(Learning l,CityRoom room){
   });
   return items;
 }
-Future<void> saveCityRoom(Learning l,CityRoom room,Set<String> solved)async{
+Future<void> saveCityRoom(Learning l,CityRoom room,Set<String> solved,{DateTime? now})async{
   if(!room.objects.every((o)=>solved.contains(o.id)))throw StateError('Incomplete room');
   if(!await l.prefs.setBool(cityRoomKey(room),true))throw StateError('Save failed');
+  if(!await l.prefs.setString(linaCityDailyRoomKey(room),Learning.date(now??DateTime.now())))throw StateError('Daily save failed');
 }
 class AcademyCityRoom extends StatefulWidget{
   const AcademyCityRoom({super.key,required this.l,required this.room});

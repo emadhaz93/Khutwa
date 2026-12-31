@@ -149,28 +149,39 @@ class AcademyModulePage extends StatefulWidget{
 class _AcademyModulePageState extends State<AcademyModulePage>{
   final input=TextEditingController();
   final marks=<bool>[];
+  final submitted=<String>[];
+  final elapsed=Stopwatch();
+  Timer? clock;
   int at=0;
+  @override void initState(){
+    super.initState();
+    if(m.exam){elapsed.start();clock=Timer.periodic(const Duration(seconds:1),(_){if(mounted&&!finished)setState((){});});}
+  }
+  String get elapsedLabel{
+    final seconds=elapsed.elapsed.inSeconds;
+    return '${(seconds~/60).toString().padLeft(2,'0')}:${(seconds%60).toString().padLeft(2,'0')}';
+  }
   String selected='',error='';
   bool checked=false,busy=false,finished=false;
   AcademyModule get m=>widget.module;
   AcademyModuleItem get item=>m.items[at];
   String get response=>item.written?input.text:selected;
-  @override void dispose(){input.dispose();super.dispose();}
+  @override void dispose(){clock?.cancel();elapsed.stop();input.dispose();super.dispose();}
   Future<void> next()async{
     if(busy||finished||response.trim().isEmpty)return;
     FocusScope.of(context).unfocus();
     final correct=item.accepts(response);
     if(!m.exam&&!checked){setState(()=>checked=true);return;}
     if(at+1<m.items.length){
-      setState((){marks.add(correct);at++;selected='';input.clear();checked=false;error='';});
+      setState((){submitted.add(response.trim());marks.add(correct);at++;selected='';input.clear();checked=false;error='';});
       return;
     }
     setState((){busy=true;error='';});
     try{await saveAcademyModule(widget.l,m,[...marks,correct]);}
     catch(_){if(mounted)setState((){busy=false;error='تعذّر حفظ النتيجة. حاول مرة أخرى.';});return;}
-    if(mounted)setState((){marks.add(correct);busy=false;finished=true;});
+    if(mounted)setState((){submitted.add(response.trim());marks.add(correct);busy=false;finished=true;elapsed.stop();});
   }
-  void restart()=>setState((){at=0;marks.clear();input.clear();selected='';error='';checked=false;finished=false;});
+  void restart()=>setState((){at=0;marks.clear();submitted.clear();input.clear();selected='';error='';checked=false;finished=false;elapsed.reset();if(m.exam)elapsed.start();});
   @override Widget build(BuildContext context)=>Theme(data:auroraTheme(Theme.of(context),widget.l.prefs.getBool(nightPreference)??true),child:Builder(builder:(context)=>Scaffold(
     appBar:AppBar(title:Text(m.title)),
     body:GlassBackdrop(child:ListView(key:ValueKey('$at-$finished'),padding:const EdgeInsets.all(16),children:[
@@ -178,15 +189,17 @@ class _AcademyModulePageState extends State<AcademyModulePage>{
         LinaCoach(title:'أكملت التدريب',message:'هذه نتيجة محاولتك. راجع تفسير الإجابات، ثم أعد التدريب عند الحاجة.',mood:'cheer'),
         const SizedBox(height:12),
         GlassPanel(child:Column(children:[heading('${marks.where((v)=>v).length} / ${m.items.length}'),progress(marks.where((v)=>v).length/m.items.length),caption('نتيجة هذا النموذج القصير فقط.')])),
+        if(m.exam)caption('مدة المحاولة: $elapsedLabel · مؤقت تدريبي دون حد زمني رسمي.'),
         for(final entry in m.items.indexed)Padding(padding:const EdgeInsets.only(top:8),child:GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           Row(children:[Icon(marks[entry.$1]?Icons.check_circle_outline:Icons.info_outline),const SizedBox(width:8),Expanded(child:Text(marks[entry.$1]?'إجابة صحيحة':'تحتاج مراجعة'))]),
           if(entry.$2.passage.isNotEmpty)german(entry.$2.passage,size:16),Text(entry.$2.prompt),
-          Text(entry.$2.model),Text(entry.$2.why),
+          caption('إجابتك'),SelectableText(submitted[entry.$1]),caption('النموذج الصحيح'),Text(entry.$2.model),Text(entry.$2.why),
           if(!m.exam&&entry.$2.written)TextButton.icon(onPressed:()=>speak(context,entry.$2.model),icon:const Icon(Icons.volume_up_outlined),label:const Text('استمع للجملة')),
         ]))),
         const SizedBox(height:10),PrismAction(label:'أعد التدريب',onTap:restart,icon:Icons.refresh),
       ]else...[
         Row(children:[Expanded(child:progress(at/m.items.length)),const SizedBox(width:8),PrismRatio(done:at+1,total:m.items.length)]),
+        if(m.exam)caption('الوقت المنقضي: $elapsedLabel'),
         const SizedBox(height:10),
         if(item.passage.isNotEmpty)GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           caption(m.exam?'اقرأ النص':'الموقف'),const SizedBox(height:8),german(item.passage,size:19),

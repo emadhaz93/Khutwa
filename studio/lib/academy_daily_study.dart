@@ -23,6 +23,24 @@ class DailyStudy {
   bool get complete=>words.isNotEmpty&&marks.length==words.length;
   int get correct=>marks.where((v)=>v).length;
 }
+Unit linaAdaptiveStudyUnit(Learning l,DateTime date){
+  final next=l.next;
+  if(l.draft(next)!=null)return next;
+  final counts=<String,int>{};
+  for(final item in l.due(date)){
+    final unit=l.byId(item.unit);
+    if(item.stage==0&&unit!=null&&unit.level==l.level&&unit.kind=='lesson'&&dailyStudyWords(unit,3).isNotEmpty){
+      counts.update(unit.id,(n)=>n+1,ifAbsent:()=>1);
+    }
+  }
+  Unit? best;
+  int highest=0;
+  for(final unit in l.forLevel(l.level)){
+    final n=counts[unit.id]??0;
+    if(n>highest){best=unit;highest=n;}
+  }
+  return best??next;
+}
 DailyStudy loadDailyStudy(Learning l,DateTime date){
   final key=dailyStudyKey(l.level,date);
   try{
@@ -36,7 +54,7 @@ DailyStudy loadDailyStudy(Learning l,DateTime date){
     }
   }catch(_){}
   final limit=l.dailyMinutes<=5?3:l.dailyMinutes<=10?4:6;
-  return DailyStudy(l.next,limit,[]);
+  return DailyStudy(linaAdaptiveStudyUnit(l,date),limit,[]);
 }
 Future<void> saveDailyStudy(Learning l,DateTime date,DailyStudy session)async{
   if(session.unit.level!=l.level||session.unit.kind!='lesson'||![3,4,6].contains(session.limit)||session.marks.length>session.words.length)throw StateError('Invalid study session');
@@ -91,6 +109,7 @@ class _AcademyDailyStudyPageState extends State<AcademyDailyStudyPage>{
     body:GlassBackdrop(child:ListView(key:ValueKey('$stage-${session.marks.length}'),padding:const EdgeInsets.all(16),children:[
       if(stage==0)...[
         LinaCoach(title:session.unit.title,message:session.unit.goal,mood:'welcome'),
+        if(session.unit.id!=widget.l.next.id)caption('جلسة مراجعة مخصصة: نثبّت درسًا سابقًا قبل متابعة المسار. لا يتغير ترتيب الدروس الأساسية.'),
         const SizedBox(height:12),
         if(session.unit.grammar.isNotEmpty)GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[heading('افهم القاعدة'),Text(session.unit.grammar)])),
         const SizedBox(height:8),

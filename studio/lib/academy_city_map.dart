@@ -164,6 +164,23 @@ class _AcademyGameCityState extends State<AcademyGameCity>{
       if(trailMessage.isNotEmpty)...[const SizedBox(height:6),Text(trailMessage)],
     ]));
   }
+  Widget dailyRoomsCard(){
+    final now=DateTime.now(),rooms=linaCityDailyRooms(now);
+    final done=rooms.where((r)=>linaCityRoomToday(widget.l,r,now)).length;
+    return GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+      Row(children:[Expanded(child:heading('مهمات المدينة اليومية')),PrismRatio(done:done,total:rooms.length)]),
+      caption('ثلاث غرف تتجدد يوميًا. أكمل تحدّي الأشياء في كل غرفة؛ الإنجازات السابقة لا تُحذف.'),
+      progress(done/rooms.length),
+      for(final room in rooms)ListTile(contentPadding:EdgeInsets.zero,
+        leading:Icon(linaCityRoomToday(widget.l,room,now)?Icons.check_circle_outline:Icons.door_front_door_outlined),
+        title:Text(room.title),subtitle:german(room.de,size:14),
+        trailing:const Icon(Icons.chevron_left),
+        onTap:moving||saving?null:()async{
+          await Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyCityRoom(l:widget.l,room:room)));
+          if(mounted)setState((){});
+        }),
+    ]));
+  }
   late final activities=linaCityActivities(widget.l);
   void travel(LinaDistrict next){
     if(moving||saving)return;
@@ -235,6 +252,8 @@ class _AcademyGameCityState extends State<AcademyGameCity>{
         }))),
         const SizedBox(height:10),
         trailCard(),
+        const SizedBox(height:8),
+        dailyRoomsCard(),
         const SizedBox(height:8),
         GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           if(district==null)...[

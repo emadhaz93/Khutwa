@@ -27,11 +27,11 @@ class _AcademyOnlineCupState extends State<AcademyOnlineCup>{
   LinaOnlineRound? round;
   List<SocialRow> board=[];
   final picks=<int,int>{};
-  bool busy=false,loaded=false;
+  bool busy=false,loaded=false,confirming=false;
   String status='';
   @override void initState(){super.initState();unawaited(run(load));}
   Future<void> run(Future<void> Function() action)async{
-    if(busy)return;setState(()=>busy=true);
+    if(busy)return;setState((){busy=true;status='';});
     try{await action();}catch(e){if(mounted)setState((){loaded=false;status='تعذّرت العملية. تحقق من الاتصال وحدّث البطولة.';});}
     finally{if(mounted)setState(()=>busy=false);}
   }
@@ -41,17 +41,21 @@ class _AcademyOnlineCupState extends State<AcademyOnlineCup>{
     if(mounted)setState((){if(round?.week!=next.week||round?.level!=next.level||next.score!=null)picks.clear();round=next;board=rows;loaded=true;});
   }
   Future<void> submit()async{
-    final r=round;if(r==null||picks.length!=3||r.score!=null||busy||!loaded)return;
+    final r=round;if(r==null||picks.length!=3||r.score!=null||busy||!loaded||confirming)return;
+    final choices=[for(int i=0;i<3;i++)picks[i]!];
+    setState(()=>confirming=true);
     final yes=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(title:const Text('أرسل إجاباتك النهائية؟'),content:const Text('المحاولة واحدة في الأسبوع. يحسب الخادم النتيجة وتظهر باسم المستخدم للمشاركين المسموح لهم.'),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('إلغاء')),TextButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('إرسال'))]))??false;
-    if(yes&&mounted)await run(()async{
-      await widget.api.rpc('lina_cup_submit',{'expected_week':r.week,'expected_level':r.level,'choices':[for(int i=0;i<3;i++)picks[i]!]});
+    if(!mounted)return;
+    setState(()=>confirming=false);
+    if(yes&&loaded&&round==r)await run(()async{
+      await widget.api.rpc('lina_cup_submit',{'expected_week':r.week,'expected_level':r.level,'choices':choices});
       await load();
       if(mounted)setState(()=>status='تم تسجيل النتيجة على الخادم.');
     });
   }
   @override Widget build(BuildContext context){
     final r=round;
-    return Scaffold(appBar:AppBar(title:const Text('Lina Online Cup'),actions:[IconButton(tooltip:'تحديث البطولة',onPressed:busy?null:()=>run(load),icon:const Icon(Icons.refresh))]),body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
+    return Scaffold(appBar:AppBar(title:const Text('Lina Online Cup'),actions:[IconButton(tooltip:'تحديث البطولة',onPressed:busy||confirming?null:()=>run(load),icon:const Icon(Icons.refresh))]),body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
       LinaCoach(title:'البطولة الأسبوعية التجريبية',message:'ثلاثة أسئلة لمستواك. محاولة واحدة لكل أسبوع بتوقيت UTC. لا توجد جوائز مالية، والأسئلة الحالية ثابتة خلال الاختبار المغلق.',mood:'welcome'),
       if(r!=null)...[
         heading('${r.level} · ${r.week}'),
@@ -61,15 +65,16 @@ class _AcademyOnlineCupState extends State<AcademyOnlineCup>{
             german('${e.$2['prompt']}',size:20),
             for(final o in (e.$2['options'] as List).indexed)RadioListTile<int>(value:o.$1,groupValue:picks[e.$1],onChanged:busy?null:(v){if(v!=null)setState(()=>picks[e.$1]=v);},title:german('${o.$2}',size:18)),
           ])),
-          PrismAction(label:'إرسال الإجابات',icon:Icons.send,onTap:busy||picks.length!=3?null:submit),
+          PrismAction(label:'إرسال الإجابات',icon:Icons.send,onTap:busy||confirming||picks.length!=3?null:submit),
         ],
         heading('نتائج المشاركين في مستواك'),
-        if(board.isEmpty)caption('لا توجد نتائج حتى الآن.'),
-        for(final e in board.indexed)ListTile(leading:CircleAvatar(child:Text('${e.$1+1}')),title:Text('@${e.$2['username']}'),subtitle:e.$2['mine']==true?const Text('نتيجتك'):null,trailing:Text('${e.$2['score']}/3')),
+        if(!loaded)caption('الترتيب غير محدّث. أعد الاتصال لعرض النتائج.')
+        else if(board.isEmpty)caption('لا توجد نتائج حتى الآن.'),
+        if(loaded)for(final e in board.indexed)ListTile(leading:CircleAvatar(child:Text('${e.$1+1}')),title:Text('@${e.$2['username']}'),subtitle:e.$2['mine']==true?const Text('نتيجتك'):null,trailing:Text('${e.$2['score']}/3')),
       ],
       if(busy)const LinearProgressIndicator(),
       if(status.isNotEmpty)Text(status),
-      if(!loaded)TextButton(onPressed:busy?null:()=>run(load),child:const Text('أعد المحاولة')),
+      if(!loaded)TextButton(onPressed:busy||confirming?null:()=>run(load),child:const Text('أعد المحاولة')),
       caption('النتيجة يحسبها الخادم، لكن هذه مسابقة قصيرة غير مراقبة، وليست اختبارًا معتمدًا أو بطولة مباشرة بين لاعبين.'),
     ])));
   }

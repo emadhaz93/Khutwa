@@ -22,6 +22,15 @@ List<LinaCameraWord> linaCameraMatches(Learning l,String text){
   }
   return found;
 }
+String linaCameraCardId(LinaCameraWord w)=>'academy:camera:${base64Url.encode(utf8.encode(linaCameraNormalize(w.german)))}';
+bool linaCameraSaved(Learning l,LinaCameraWord w)=>l.allWords.any((c)=>linaCameraNormalize(c.german)==linaCameraNormalize(w.german)&&c.arabic.trim()==w.arabic.trim());
+Future<bool> saveLinaCameraWord(Learning l,LinaCameraWord w)async{
+  if(w.german.trim().isEmpty||w.arabic.trim().isEmpty||linaCameraSaved(l,w))return false;
+  final key=linaCameraCardId(w);
+  if(l.replyCards.containsKey(key))return false;
+  l.replyCards[key]=[w.german,w.arabic];
+  try{await l.save();return true;}catch(_){l.replyCards.remove(key);rethrow;}
+}
 class AcademyCameraPage extends StatefulWidget{
   const AcademyCameraPage({super.key,required this.l});
   final Learning l;
@@ -32,7 +41,17 @@ class _AcademyCameraPageState extends State<AcademyCameraPage>{
   bool busy=false;String status='';
   List<LinaCameraWord> matches=[];
   @override void dispose(){controller.dispose();super.dispose();}
-  void findWords(){setState(()=>matches=linaCameraMatches(widget.l,controller.text));}
+  bool savingWord=false;
+  Future<void> saveWord(LinaCameraWord word)async{
+    if(savingWord||busy)return;
+    setState(()=>savingWord=true);
+    try{
+      final added=await saveLinaCameraWord(widget.l,word);
+      if(mounted)setState(()=>status=added?'تم حفظ الكلمة في بطاقات المراجعة.':'الكلمة موجودة في بطاقاتك بالفعل.');
+    }catch(_){if(mounted)setState(()=>status='تعذّر حفظ الكلمة. حاول مرة أخرى.');}
+    finally{if(mounted)setState(()=>savingWord=false);}
+  }
+  void findWords(){setState((){matches=linaCameraMatches(widget.l,controller.text);status='';});}
   void showResult(String text){
     if(!mounted)return;
     final value=String.fromCharCodes(text.runes.take(5000));
@@ -73,7 +92,11 @@ class _AcademyCameraPageState extends State<AcademyCameraPage>{
     TextButton(onPressed:busy?null:()=>setState((){controller.clear();matches=[];status='';}),child:const Text('امحُ النص')),
     heading('كلمات من المنهج · ${matches.length}'),
     if(matches.isEmpty)caption('ستظهر الكلمات التي تعرف عليها قاموس المنهج هنا.'),
-    for(final w in matches)GlassPanel(child:ListTile(title:german(w.german,size:20),subtitle:Text(w.arabic),trailing:IconButton(tooltip:'اسمع الكلمة',onPressed:()=>speak(context,w.german),icon:const Icon(Icons.volume_up_outlined)))),
+    if(matches.isNotEmpty)caption('احفظ الكلمات التي تحتاجها فقط؛ لا يتغير موعد مراجعة البطاقات الموجودة.'),
+    for(final w in matches)Padding(padding:const EdgeInsets.only(bottom:8),child:GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+      ListTile(contentPadding:EdgeInsets.zero,title:german(w.german,size:20),subtitle:Text(w.arabic),trailing:IconButton(tooltip:'اسمع الكلمة',onPressed:()=>speak(context,w.german),icon:const Icon(Icons.volume_up_outlined))),
+      TextButton.icon(onPressed:busy||savingWord||linaCameraSaved(widget.l,w)?null:()=>saveWord(w),icon:Icon(linaCameraSaved(widget.l,w)?Icons.bookmark:Icons.bookmark_outline),label:Text(linaCameraSaved(widget.l,w)?'محفوظ للمراجعة':'احفظ للمراجعة')),
+    ]))),
     caption('قراءة النص ليست ترجمة كاملة للصورة ولا تعرّفًا على الأشياء. الصور لا تُرفع إلى الخادم؛ قد تبقى نسخة مؤقتة في ذاكرة الجهاز. لا تستخدم صور وثائق حساسة.'),
   ])));
 }

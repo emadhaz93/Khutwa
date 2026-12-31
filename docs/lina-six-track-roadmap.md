@@ -1,0 +1,4 @@
+# Lina six-track roadmap
+First source batch: local optional AI note (one, replaceable, deletable; no auto upload); adaptive due-error study without changing the main curriculum; camera vocabulary review cards without resetting schedules; three rotating daily room tasks; elapsed exam timer and original answer comparison; safer cup submission and stale-board handling.
+Before distribution: Flutter analyze/test; Android offline navigation; verify application ID and certificate; update without deleting data; small screens, large text, reduced motion, permission refusal, network errors and persistence.
+Next: voice tutor with consent and verified provider, richer misconception analysis, distinct city dialogues, additional listening and writing exam forms, live friend challenge authorization and anti-abuse, camera contextual translation. No commercial readiness claim or cloud deployment.
