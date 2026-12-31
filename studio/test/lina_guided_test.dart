@@ -7,11 +7,11 @@ import 'package:studio/main.dart';
 void main(){
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(()=>SharedPreferences.setMockInitialValues({}));
-  test('guided pilot maps to existing A1 lessons and practices both recognition and production',()async{
+  test('guided lessons map to existing A1 and A2 units and practice recognition and production',()async{
     final l=await Learning.load();
-    expect(linaGuidedLessons.keys.toSet(),{'greetings','cafe','station','introduce','family','numbers','time','food','shopping','directions','routine','work','health'});
+    expect(linaGuidedLessons.keys.toSet(),{'greetings','cafe','station','introduce','family','numbers','time','food','shopping','directions','routine','work','health','academy-lesson-3','academy-lesson-4','academy-lesson-14'});
     for(final entry in linaGuidedLessons.entries){
-      expect(l.byId(entry.key)?.level,'A1');
+      expect(l.byId(entry.key)?.level,entry.key.startsWith('academy-')?'A2':'A1');
       expect(entry.value.length,5);
       expect(entry.value.where((s)=>s.options.isEmpty&&s.tokens.isEmpty).length,2);
       expect(entry.value.where((s)=>s.tokens.isNotEmpty).length,1);

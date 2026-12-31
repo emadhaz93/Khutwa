@@ -111,6 +111,27 @@ const linaGuidedLessons=<String,List<LinaMicroStep>>{
     LinaMicroStep('٥ · ابنِ الجملة','رتّب الكلمات حسب النمط الذي تعلمته.','Ich habe seit gestern Fieber.','لدي حمى منذ أمس.','رتّب الكلمات لتقول: لدي صداع منذ أمس','Ich habe seit gestern Kopfschmerzen.','habe بعد ich، ثم seit gestern ثم العرض.',tokens:['Kopfschmerzen.','gestern','Ich','seit','habe']),
   ],
 
+  'academy-lesson-3':[
+    LinaMicroStep('١ · احكِ عما فعلت أمس','في الماضي القريب Perfekt نستخدم غالبًا haben مع فعل مثل lernen. يأتي gelernt في آخر الجملة الخبرية.','Ich habe gestern Deutsch gelernt.','درست الألمانية أمس.','أنت عملت أمس. اختر الجملة.','Ich habe gestern gearbeitet.','arbeiten يأخذ haben هنا؛ gearbeitet في آخر الجملة.',options:['Ich bin gestern gearbeitet.','Ich habe gestern gearbeitet.','Ich habe gestern arbeiten.']),
+    LinaMicroStep('٢ · الانتقال من مكان إلى آخر','مع gehen وfahren عند التعبير عن الانتقال نستخدم sein.','Wir sind nach Berlin gefahren.','ذهبنا إلى برلين.','أكمل: Ich ___ nach Hause gegangen.','bin','gehen يدل هنا على الانتقال؛ مع ich نستخدم bin.'),
+    LinaMicroStep('٣ · الأفعال المنفصلة','في anrufen يأتي ge بين an وrufen: angerufen.','Ich habe meinen Bruder angerufen.','اتصلت بأخي.','اختر جملة: تسوّقت أمس.','Ich habe gestern eingekauft.','einkaufen يصبح eingekauft في Perfekt.',options:['Ich habe gestern geeinkauft.','Ich habe gestern einkaufen.','Ich habe gestern eingekauft.']),
+    LinaMicroStep('٤ · صف رحلة قصيرة','ضع الفعل المساعد المصرف بعد الفاعل، واسم المفعول في النهاية.','Ich bin mit dem Bus gefahren.','ذهبت بالحافلة.','اكتب: ذهبنا بالقطار. (mit dem Zug)','Wir sind mit dem Zug gefahren.','مع wir نقول sind، وgefahren في النهاية.',aliases:['Mit dem Zug sind wir gefahren.']),
+    LinaMicroStep('٥ · رتّب الجملة','إذا بدأنا بظرف زمني يبقى الفعل المساعد ثاني عنصر.','Gestern habe ich Deutsch gelernt.','أمس درست الألمانية.','رتب: أمس اتصلت بلينا.','Gestern habe ich Lina angerufen.','Gestern ثم habe ثم ich، وangerufen أخيرًا.',tokens:['Lina','habe','angerufen.','Gestern','ich']),
+  ],
+  'academy-lesson-4':[
+    LinaMicroStep('١ · اذكر السبب','weil تعني لأن؛ يأتي الفعل المصرف في نهاية الجملة التابعة.','Ich bleibe zu Hause, weil ich krank bin.','أبقى في المنزل لأنني مريض.','اختر: سآتي لاحقًا لأنني أعمل.','Ich komme später, weil ich arbeite.','arbeite في نهاية جملة weil.',options:['Ich komme später, weil ich arbeite.','Ich komme später, weil arbeite ich.','Ich komme später, weil ich arbeiten.']),
+    LinaMicroStep('٢ · اذكر النتيجة','deshalb تعني لذلك؛ إذا بدأت بها الجملة الرئيسية يأتي الفعل المصرف بعدها.','Ich bin krank. Deshalb bleibe ich zu Hause.','أنا مريض. لذلك أبقى في المنزل.','أكمل: Ich habe heute keine Zeit. Deshalb ___ ich morgen. (komme)','komme','deshalb في الموضع الأول، komme في الثاني.'),
+    LinaMicroStep('٣ · اطلب موعدًا بديلًا','Könnten wir …? صيغة مهذبة لاقتراح موعد جديد.','Könnten wir den Termin verschieben?','هل يمكننا نقل الموعد؟','اختر اقتراح لقاء يوم الجمعة.','Könnten wir uns am Freitag treffen?','könnten للتلطيف وtreffen في النهاية.',options:['Wir müssen uns am Freitag treffen.','Könnten wir uns am Freitag treffen?','Ich war am Freitag dort.']),
+    LinaMicroStep('٤ · اعتذر واشرح','مع الفعل المساعد Modalverb في جملة weil يأتي المصدر قبل الفعل المصرف.','Ich kann nicht kommen, weil ich lernen muss.','لا أستطيع الحضور لأن علي الدراسة.','اكتب: لا أستطيع الحضور لأن علي العمل.','Ich kann nicht kommen, weil ich arbeiten muss.','arbeiten قبل muss في الجملة التابعة.'),
+    LinaMicroStep('٥ · ابنِ النتيجة','ابدأ بـ Deshalb ثم الفعل.','Deshalb komme ich morgen.','لذلك سآتي غدًا.','رتّب: لذلك سأتصل غدًا.','Deshalb rufe ich morgen an.','rufe ثاني عنصر، والبادئة an في النهاية.',tokens:['morgen','rufe','an.','Deshalb','ich']),
+  ],
+  'academy-lesson-14':[
+    LinaMicroStep('١ · صف العطل','funktionieren تعني يعمل. نضيف nicht لنفي عمل الجهاز في هذا السياق.','Die Heizung funktioniert nicht.','التدفئة لا تعمل.','اختر: الثلاجة لا تعمل. (der Kühlschrank)','Der Kühlschrank funktioniert nicht.','Kühlschrank مذكر؛ funktioniert مع المفرد.',options:['Der Kühlschrank funktioniert nicht.','Der Kühlschrank funktioniert gut.','Die Heizung funktioniert nicht.']),
+    LinaMicroStep('٢ · منذ متى؟','seit مع الداتيف تصف مدة مستمرة. مع zwei Tagen نضيف n لجمع Tage.','Seit zwei Tagen funktioniert die Heizung nicht.','التدفئة لا تعمل منذ يومين.','أكمل: Seit drei ___ funktioniert das Licht nicht. (Tage)','Tagen','seit يتطلب الداتيف، والجمع Tage يصبح Tagen.'),
+    LinaMicroStep('٣ · اطلب المساعدة','Könnten Sie …? طلب رسمي مهذب؛ المصدر في آخر السؤال.','Könnten Sie einen Techniker schicken?','هل يمكنكم إرسال فني؟','اختر طلب إصلاح التدفئة.','Könnten Sie die Heizung reparieren?','reparieren مصدر في نهاية السؤال.',options:['Die Heizung ist neu.','Ich repariere die Heizung.','Könnten Sie die Heizung reparieren?']),
+    LinaMicroStep('٤ · حدّد وقت وجودك','ab تعني ابتداءً من وقت معين.','Ich bin morgen ab neun Uhr zu Hause.','سأكون غدًا في المنزل ابتداءً من التاسعة.','اكتب: سأكون غدًا في المنزل ابتداءً من العاشرة.','Ich bin morgen ab zehn Uhr zu Hause.','ab تحدد بداية الوقت، وzu Hause تعني في المنزل.',aliases:['Morgen bin ich ab zehn Uhr zu Hause.']),
+    LinaMicroStep('٥ · صف مدة العطل','إذا بدأت بـ Seit zwei Tagen، يأتي الفعل مباشرة بعدها.','Seit zwei Tagen funktioniert die Heizung nicht.','التدفئة لا تعمل منذ يومين.','رتب: الضوء لا يعمل منذ ثلاثة أيام.','Seit drei Tagen funktioniert das Licht nicht.','عبارة Seit drei Tagen عنصر واحد؛ funktioniert ثاني عنصر.',tokens:['Licht','drei','funktioniert','Seit','nicht.','Tagen','das']),
+  ],
 };
 
 /// Lesson outcomes and contrastive reminders, independent of scoring.
@@ -128,6 +149,9 @@ const linaGuidedFocus=<String,List<String>>{
   'routine':['أصف يومي وأبدأ جملة بالوقت دون خطأ في ترتيب الفعل.','Ich stehe um acht Uhr auf. / Um acht Uhr stehe ich auf.','الفعل المصرف في الموضع الثاني في الجملة الخبرية الرئيسية؛ عبارة الوقت عنصر واحد، وauf في النهاية هنا.'],
   'work':['أعرّف بمهنتي ومكان عملي.','Ich bin Lehrer. / Ich arbeite in Berlin.','بعد bin نذكر المهنة عادة بلا أداة في التعريف البسيط، وin قبل مدينة العمل.'],
   'health':['أصف عرضًا وأقول متى بدأ وأنفي عرضًا آخر.','Ich habe seit gestern Fieber. / Ich habe kein Fieber.','مع seit والحالة المستمرة حتى الآن نستخدم المضارع في هذا المثال. kein Fieber ينفي وجود الحمى.'],
+  'academy-lesson-3':['أروي ما فعلته أمس وأميز haben وsein في الماضي.','Ich habe gelernt. / Ich bin gegangen.','مع أفعال الانتقال مثل gehen نستخدم sein هنا؛ مع lernen نستخدم haben. الفعل المساعد مصرف وPartizip II في النهاية.'],
+  'academy-lesson-4':['أشرح سبب عدم الحضور وأقترح موعدًا بديلًا بأدب.','weil ich arbeite / deshalb komme ich später','weil تربط السبب وتؤخر الفعل المصرف؛ deshalb تربط النتيجة ويأتي الفعل بعدها إذا بدأت بها الجملة.'],
+  'academy-lesson-14':['أصف عطلًا في المنزل وأحدد مدته وأطلب إصلاحه.','Seit zwei Tagen / ab zehn Uhr','seit للمدة المستمرة وab لوقت البداية. استخدم Könnten Sie لطلب المساعدة بأدب.'],
 };
 
 String linaGuidedProgressKey(Unit u)=>'studio.lina.guided.v1.${u.id}';

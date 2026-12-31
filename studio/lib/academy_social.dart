@@ -189,7 +189,7 @@ class _AcademySocialPageState extends State<AcademySocialPage>{
       if(sent)TextButton(onPressed:busy?null:()=>setState(reset),child:const Text('استخدم بريدًا آخر')),
     ]else...[
       TextButton(onPressed:busy?null:()=>run(()async{try{await api.signOut();}finally{if(mounted)setState(reset);}}),child:const Text('تسجيل الخروج')),
-      if(allowed)GlassPanel(child:ListTile(title:const Text('Lina AI'),subtitle:caption('مدرس ذكي · خدمة تجريبية تحتاج تفعيل المالك'),leading:const Icon(Icons.auto_awesome_outlined),onTap:busy?null:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyAiPage(api:api,level:widget.l?.level??'A1'))))),
+      if(allowed)GlassPanel(child:ListTile(title:const Text('Lina AI'),subtitle:caption('مدرس ذكي · خدمة تجريبية تحتاج تفعيل المالك'),leading:const Icon(Icons.auto_awesome_outlined),onTap:busy?null:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyAiPage(api:api,level:widget.l?.level??'A1',l:widget.l))))),
       if(allowed&&widget.l!=null)GlassPanel(child:ListTile(title:const Text('نسخة التقدم السحابية'),subtitle:caption('حفظ واستعادة نتائج الدروس فقط · اختياري'),leading:const Icon(Icons.cloud_upload_outlined),onTap:busy?null:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyCloudPage(l:widget.l!,api:api))))),
       if(!allowed)...[
         heading('عضوية تجريبية مطلوبة'),caption('الحساب غير مدعو إلى المجتمع المغلق. يمكنك متابعة التعلم دون حساب.'),
