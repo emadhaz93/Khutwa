@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import subprocess
 from render_welcome import main as render_welcome
+from validate_course_text import validate
 
 ASSETS = Path(__file__).resolve().parent / 'assets'
 
@@ -57,6 +58,7 @@ def main():
     if len(manifest)!=6:
         raise ValueError('Expected all six listening sessions')
     (ASSETS/'video.json').write_text(json.dumps(manifest,ensure_ascii=False),encoding='utf-8')
+    validate()
 
 if __name__=='__main__':
     main()

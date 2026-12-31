@@ -49,6 +49,7 @@ def main():
         subprocess.run([sys.executable, 'next/import_academy.py', str(data), 'next'], cwd=ROOT, check=True)
     subprocess.run(['node', 'next/engine.test.cjs'], cwd=ROOT, check=True)
     subprocess.run(['node', 'studio/export.cjs'], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, 'studio/validate_course_text.py'], cwd=ROOT, check=True)
 
 
 if __name__ == '__main__':
