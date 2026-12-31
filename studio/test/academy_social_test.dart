@@ -8,7 +8,9 @@ void main(){
     expect(validSocialEndpoint('https://abc123.supabase.co.evil.test'),isFalse);
     expect(validSocialEndpoint('https://abc123.supabase.co/path'),isFalse);
     expect(socialUsername('lina_123'),isTrue);
-    expect(socialLookup('123456789012'),isTrue);
+    expect(socialLookup('123456789012'),isFalse);
+    expect(socialUsername('1lina'),isFalse);
+    expect(socialUsername('abc'),isFalse);
     expect(socialLookup('a.b@example.com'),isFalse);
     expect(linaSocialConfigured,isFalse);
   });
