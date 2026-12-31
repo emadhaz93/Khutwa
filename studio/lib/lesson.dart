@@ -13,7 +13,8 @@ class _BriefPageState extends State<BriefPage> {
   Unit get u => widget.unit;
   bool get reading => u.kind != 'lesson';
   bool get dialogue => u.context.isNotEmpty;
-  bool slow = false, revealed = false;
+  bool slow = false, revealed = false, recall=false;
+  final revealedWords=<int>{};
   late final Future<HumanVoiceBank> voiceBank=HumanVoiceBank.load();
   final referencePlayer=HumanReferencePlayer();
   @override void dispose(){unawaited(referencePlayer.close().catchError((Object _){}));super.dispose();}
@@ -59,7 +60,7 @@ class _BriefPageState extends State<BriefPage> {
         FutureBuilder<HumanVoiceBank>(future:voiceBank,builder:(context,snap)=>!slow&&snap.data?.match(de)!=null?caption('تسجيل بشري'):const SizedBox.shrink()),
         if(ar.isNotEmpty)...[
           const SizedBox(height:5),
-          Text(ar,style:const TextStyle(fontSize:14,color:muted,height:1.55)),
+          Builder(builder:(context)=>Text(ar,style:TextStyle(fontSize:14,color:auroraMuted(context),height:1.55))),
         ],
       ])),
     ]),color:accent?mint:Colors.white,padding:const EdgeInsets.fromLTRB(13,12,5,12)),
@@ -83,8 +84,8 @@ class _BriefPageState extends State<BriefPage> {
         SizedBox(width:76,child:art(u,height:80)),
         const SizedBox(width:13),
         Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-          Text(reading?'ركّز أثناء القراءة':'هدف الدرس',
-            style:const TextStyle(color:teal,fontSize:12,fontWeight:FontWeight.w700)),
+          Builder(builder:(context)=>Text(reading?'ركّز أثناء القراءة':'هدف الدرس',
+            style:TextStyle(color:auroraAccent(context),fontSize:12,fontWeight:FontWeight.w700))),
           const SizedBox(height:3),
           Text(u.goal,style:const TextStyle(fontSize:17,fontWeight:FontWeight.w800,height:1.45)),
         ])),
@@ -124,7 +125,17 @@ class _BriefPageState extends State<BriefPage> {
       ],
       Row(children:[Expanded(child:heading('مفردات الجلسة')), controls(translate:false)]),
       const SizedBox(height:9),
-      for(final word in u.words) lineCard(word[0],word[1]),
+      if(u.words.isNotEmpty)...[
+        SwitchListTile(contentPadding:EdgeInsets.zero,value:recall,title:const Text('اختبر ذاكرتك'),
+          subtitle:caption('تذكّر المعنى أولًا ثم اكشفه. لا تُحتسب درجة لهذا التدريب.'),
+          onChanged:(value)=>setState((){recall=value;revealedWords.clear();})),
+        if(recall)caption('${revealedWords.length} من ${u.words.length} معاني مكشوفة'),
+      ],
+      for(final entry in u.words.indexed)...[
+        lineCard(entry.$2[0],!recall||revealedWords.contains(entry.$1)?entry.$2[1]:''),
+        if(recall&&!revealedWords.contains(entry.$1))Padding(padding:const EdgeInsets.only(bottom:8),
+          child:OutlinedButton(onPressed:()=>setState(()=>revealedWords.add(entry.$1)),child:const Text('اكشف المعنى'))),
+      ],
       if(u.words.isNotEmpty) OutlinedButton.icon(
         onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>SpeakingPage(unit:u,phrases:u.words))),
         icon:const Icon(Icons.mic_rounded),label:const Text('تدرّب على النطق')),
@@ -164,19 +175,20 @@ class _BriefPageState extends State<BriefPage> {
   }
 
   @override
-  Widget build(BuildContext context) => DefaultTabController(length:3,
+  Widget build(BuildContext context) => Theme(data:auroraTheme(Theme.of(context),widget.l.prefs.getBool(nightPreference)??true),child:Builder(builder:themed));
+  Widget themed(BuildContext context) => DefaultTabController(length:3,
     child:Scaffold(appBar:AppBar(
       title:Text(u.title,maxLines:2,style:const TextStyle(fontSize:17,fontWeight:FontWeight.w800)),
       actions:[Padding(padding:const EdgeInsetsDirectional.only(end:14),child:badge(u.level))],
-      bottom:TabBar(labelColor:teal,unselectedLabelColor:muted,indicatorColor:teal,
+      bottom:TabBar(labelColor:auroraAccent(context),unselectedLabelColor:auroraMuted(context),indicatorColor:auroraAccent(context),
         labelPadding:const EdgeInsets.symmetric(horizontal:3),tabs:[
           Tab(text:reading?'النص':dialogue?'الحوار':'الأمثلة'),
           Tab(text:reading?'المفردات':'الشرح'),
           Tab(text:reading?'دليل الفهم':'دورك'),
         ])),
-      body:SafeArea(bottom:false,child:TabBarView(children:[intro(),explanation(),mission()])),
+      body:GlassBackdrop(child:SafeArea(bottom:false,child:TabBarView(children:[intro(),explanation(),mission()]))),
       bottomNavigationBar:SafeArea(top:false,child:Padding(padding:const EdgeInsets.fromLTRB(16,8,16,12),
-        child:fullButton(widget.l.draft(u)!=null?'استكمل التمارين':'ابدأ التمارين',start,icon:Icons.arrow_forward_rounded))),
+        child:PrismAction(label:widget.l.draft(u)!=null?'استكمل التمارين':'ابدأ التمارين',onTap:start,icon:Icons.arrow_forward_rounded))),
     ));
 }
 

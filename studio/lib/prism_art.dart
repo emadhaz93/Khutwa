@@ -1,0 +1,30 @@
+part of 'main.dart';
+
+// Original artwork sampled from the approved Khutwa design board.
+// Embedded for offline use, rather than retrieved from an external service.
+final _prismSymbols={
+  Icons.forum_outlined:base64Decode('UklGRj4BAABXRUJQVlA4IDIBAABwCACdASowACYAPpU6lkklo6IhON24ALASiWQAuzN2vwfZvZgPz8PDvZhXtVC/v+fJWIWXYV68KyGdEWphRCAsvh8/1To6pp01BjpAAP7ZJ9lmgLpjLRfZzipBVe8HC2BQsgW2JlrljNfi5vLXWEaZMWhS6lsSGrPLUNLDJ9NctXxcbo2ZayFK9Cmwnnl8WJV22BYLlYGHvuQezuBmTpvRWgaxUELzwYp25N4QPxzhGy0qAKG1rpsisXEoFw6PtDiXu9uXMw6VCJu6w8j762/DySXDO1vlgir6cH3vaetdsCxkr6aBb6iWF3ojPjcACxqfXxwNL+uhwaW6oAoulZI3LEz8kNp6c/W9or8WfkcxA35ey6SYV+Vw/NaFjHrPK82NvdFBspW2wtURuXEbdZgAAAA='),
+  Icons.headphones_rounded:base64Decode('UklGRqYBAABXRUJQVlA4IJoBAABwCACdASovACsAPqlQoEymJKMiI4wAwBUJZgCsM32gAFP+QMc5Ne3gQkmKbV6efAr0pxi6w/jx06bAYsfni6+NlSD4NogZiP1uZf5AAP70KHL71QiJITw08cAPI81JDqwtGax0nTHkGcAorMJ+KHUnmtEwPQk5xtgmJzE+ci35vdt8rH3oxWga1f/m5PIG0C7J0TZepvo+jclcJsgy1DzH6EaVVPOaqUFcOLPdUXK/xOxEb47uXJ1qIO1o0a6mLrCQNZZHac3RyI8Yo1s6xIkJeFt2qU1mVE++Ua+7CTVdEupm25b753/Z5gGEYR/V302s63/n188lXGyIRCWTtt35FtJElcM9mm+sVtAq9QXP0FOJd01TJ1NSMhtNhvRt5qUVNl1IUSLJlVIOO4HJR3UkvHGVCRJFu+tjNYUY10dBqfumqLb1B2Slbx9mwzI22ozESKdjlSnT35vPWMuTszmWuNd15vrhJPOUQE/cs5M6GRdTUIXvO13E6FHdO7jSYZvZcIMK/wOf5pn0PqMt+pCuNoY+g5Xn50wAAA=='),
+  Icons.edit_note_rounded:base64Decode('UklGRnoBAABXRUJQVlA4IG4BAACQCQCdASoqACcAPqlEnEkmI6khLjQOYSAVCWwAqScqvAezcX1yXfIukBt5Pp/5KSV4Hu3wj3Bk5phuSnoPLeOiY5KWBOe347Cm0RdkDA6vx3yl+xQAAP7xoQ1+rs/VaKXLf9/fBRc0igb1OSJBkCoA/2pFVirzM83yhkUXc1YY2oZGlOe/bfGuijhEW/KH+9uABES89N5E2U5REMJH3HRtKSRhko65+YWesp5SoIERx8lB3RXkV4hNPU0QY3TIQonZf1NyOoLLJ0OU95cspVattEyXonbC56ph5UU87wQNlQpYSWKk02knwyuiZb/hE3PrGVq/iI4oFeEm4OmsHaCHyJ9WsaSm63SuDJbo0PSpVy2u99C/WNzyFXutWB2w/9xGT0SGWat4gmsYr1PEYfyiPcbcB/g5ksU8Cb5CbzsQKNIyAqbg6CROTumAWMqLYphPdUaaHE5OKXLJioom7FjdNEUuK7ZloBGmigAAAAA='),
+  Icons.mic_none:base64Decode('UklGRkYBAABXRUJQVlA4IDoBAAAQCACdASojACgAPqlGnkomI6KhsdM6AMAVCWYAglyZiWMxy0lidZm67RmqQm/hj+6eV7tNX8iKHzFta1U4hBar9IHnp8RYMXaAAP7YzK4UbkrXI7IEQL/Gbi13AJptrAG/7nai1Qk+2j/6ic1s2NSfH8OF5OVlK4G5kw8AHVfN0V8zZP/UXRMpefGeb5kr2NfuDNrhOuiY9QW+LI/IR2mXYUtayxFVRTg8BKDQRegXzIUCAOcpjisNwEkazuUV1NEbunXnpBiS0ui1aEsn/uJRRjJPuKyjl5+uN8Z9z9WbS152GbRacAHo1N2/sX6ayxN5PbW9cv2lK8RVXyRR8tF0FAZo1idTvz4DE496GC/pqhCQ9yA9+Bj2vF0LdfWE58qN3tM6ms61tv9rCO7/0WePBLNRqwA6U4AAAA=='),
+  Icons.local_library_outlined:base64Decode('UklGRj4BAABXRUJQVlA4IDIBAAAQCACdASowACoAPp1CnEklpCMhMdZt+LATiWIArlWN1xWfINoByddR8GAs+X81HRwbJ6fClMHgM3HJFcQyOq5ZWLJh+Azdm2PwAP7wvVJInoWb/Kr3n7yRU1MZ2HE0Bz5ojjnwRVgc9gE3xDttXJaYNltVgtXJcl0QA+7FCl+7FuYvhITSJGHiwBrrtmBiGofwrFm4Bi+HJkxmaZJGQDV+N2UoYmV4BEgZF3Glkhy0ZnFR20eEetS4G0hWeYnyDea6Hxbxr8AXISl5oW6UmiT1Qu2UvDsuSr25f/t078dVvzvHZJC6F1foOzXod/TGq4EzniQJxrCU3sn3kqQ6V8X6CanI54Ptt0RSS8K3tnBF4rEojV9YdyrXHze2WR8WQdjSSJjCbFXAxQbgCC3nVpCaAAA='),
+};
+
+class PrismSkillArt extends StatelessWidget{
+  const PrismSkillArt({super.key,required this.icon,required this.accent});
+  final IconData icon;
+  final Color accent;
+  @override Widget build(BuildContext context){
+    final bytes=_prismSymbols[icon];
+    if(bytes==null)return LinaGlyph(icon:icon,accent:accent);
+    return ClipRRect(borderRadius:BorderRadius.circular(12),child:Image.memory(bytes,width:44,height:40,fit:BoxFit.contain,
+      errorBuilder:(_,__,___)=>LinaGlyph(icon:icon,accent:accent)));
+  }
+}
+
+class PrismRatio extends StatelessWidget{
+  const PrismRatio({super.key,required this.done,required this.total});
+  final int done,total;
+  @override Widget build(BuildContext context)=>Text('$done / $total',textDirection:TextDirection.ltr,
+    style:TextStyle(color:auroraMuted(context),fontSize:12,height:1.5));
+}

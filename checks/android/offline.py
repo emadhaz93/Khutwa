@@ -129,6 +129,9 @@ def run():
     tap('ابدأ الآن')
     locate('C2')
     capture('02-setup')
+    if PACKAGE == 'app.khutwa.lina.world.studio':
+        tap('التالي')
+        tap('التالي')
     tap('ابدأ رحلتي', scroll=True)
     locate('ابدأ التعلم', scroll=True)
     capture('03-home')
@@ -138,18 +141,37 @@ def run():
     tap('المراجعة')
     locate('دفتر أخطائي')
     capture('05-review')
-    if PACKAGE == 'app.khutwa.lina.method.studio':
+    if PACKAGE in {'app.khutwa.lina.method.studio', 'app.khutwa.lina.world.studio'}:
         tap('تدرّب')
         tap('المحادثات', scroll=True)
     else:
         tap('المحادثة')
     locate('اختر موقفك', scroll=True)
     capture('06-talk')
+    if PACKAGE == 'app.khutwa.lina.world.studio':
+        tap('تدرّب')
+        tap('ادخل المدينة', scroll=True)
+        locate('جواز مدينة لينا')
+        capture('17-world')
+        tap('المقهى', scroll=True)
+        locate('ردّ بأسلوبك')
+        capture('18-world-place')
+        shell('input', 'keyevent', 'BACK')
+        shell('input', 'keyevent', 'BACK')
     tap('ملفي')
     locate('إنجازاتي', scroll=True)
     capture('07-profile')
     tap('الرئيسية')
     tap('ابدأ التعلم', scroll=True)
+    if PACKAGE == 'app.khutwa.lina.world.studio':
+        locate('لاحظ كيف نقولها')
+        capture('60-guided-example')
+        tap('جرّب بنفسك')
+        tap('Guten Abend', scroll=True)
+        tap('تحقق من الإجابة')
+        locate('أحسنت!', scroll=True)
+        capture('61-guided-transfer')
+        tap('الشرح والأمثلة')
     locate('الحوار')
     capture('12-dialogue')
     tap('الشرح')
@@ -177,7 +199,7 @@ def run():
     capture('10-notebook')
     shell('input', 'keyevent', 'BACK')
     tap('الرئيسية')
-    if PACKAGE == 'app.khutwa.lina.method.studio':
+    if PACKAGE in {'app.khutwa.lina.method.studio', 'app.khutwa.lina.world.studio'}:
         tap('تدرّب')
     tap('المكتبة', scroll=True)
     tap('حوارات مسموعة')
@@ -185,7 +207,7 @@ def run():
     tap('استمع')
     locate('إيقاف مؤقت', attempts=2)
     capture('11-local-audio')
-    if PACKAGE in {'app.khutwa.lina.speech.studio', 'app.khutwa.validation.lina', 'app.khutwa.lina.method.studio'}:
+    if PACKAGE in {'app.khutwa.lina.speech.studio', 'app.khutwa.validation.lina', 'app.khutwa.lina.method.studio', 'app.khutwa.lina.world.studio'}:
         shell('input', 'keyevent', 'BACK')
         shell('input', 'keyevent', 'BACK')
         tap('دروس مصورة', scroll=True)

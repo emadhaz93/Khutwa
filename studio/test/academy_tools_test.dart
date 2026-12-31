@@ -1,0 +1,69 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:studio/learning.dart';
+import 'package:studio/main.dart';
+
+void main(){
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(()=>SharedPreferences.setMockInitialValues({}));
+  test('every foundation lesson has an authored listening task and two noun entries',()async{
+    final l=await Learning.load();
+    expect(academyListening.keys.toSet(),linaGuidedLessons.keys.toSet());
+    expect(academyNouns.length,26);
+    for(final entry in academyListening.entries){
+      expect(l.byId(entry.key)?.level,'A1');
+      expect(entry.value.choices.toSet().length,3);
+      expect(entry.value.choices.where((a)=>a==entry.value.ar).length,1);
+      final nouns=academyNounSearch('',unit:entry.key);
+      expect(nouns.length,2);
+      expect(nouns.every((n)=>['der','die','das'].contains(n.article)&&n.plural.startsWith('die ')),isTrue);
+    }
+    expect(academyListening.values.map((q)=>q.choices.indexOf(q.ar)).toSet().length,greaterThan(1));
+    expect(academyNounSearch('Bahnhöfe').single.singular,'der Bahnhof');
+    expect(academyNounSearch('الصيدلية').single.singular,'die Apotheke');
+  });
+  testWidgets('listening hides text until an answer and permits retry without grading', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    final u=l.byId('cafe')!,item=academyListening['cafe']!;
+    String? spoken;
+    bool available=false;
+    await tester.pumpWidget(MaterialApp(home:AcademyListeningPage(l:l,unit:u,playOverride:(de)async{
+      spoken=de;return available;
+    })));
+    await tester.pumpAndSettle();
+    final answer=find.widgetWithText(OutlinedButton,item.ar);
+    expect(tester.widget<OutlinedButton>(answer).onPressed,isNull);
+    expect(find.text(item.de),findsNothing);
+    await tester.tap(find.text('استمع إلى الجملة'));await tester.pumpAndSettle();
+    expect(tester.widget<OutlinedButton>(answer).onPressed,isNull);
+    expect(find.textContaining('الصوت غير متاح'),findsOneWidget);
+    available=true;
+    await tester.tap(find.text('استمع إلى الجملة'));await tester.pumpAndSettle();
+    expect(spoken,item.de);
+    await tester.ensureVisible(answer);await tester.pumpAndSettle();
+    await tester.tap(answer);await tester.pumpAndSettle();
+    final feedback=find.text(item.de);
+    if(feedback.evaluate().isEmpty)await tester.scrollUntilVisible(feedback,100,scrollable:find.byType(Scrollable).first);
+    expect(feedback,findsOneWidget);
+    expect(l.attempted,0);
+    expect(l.due(),isEmpty);
+    final retry=find.text('أعد المحاولة');
+    if(retry.evaluate().isEmpty)await tester.scrollUntilVisible(retry,100,scrollable:find.byType(Scrollable).first);
+    await tester.ensureVisible(retry);await tester.pumpAndSettle();
+    await tester.tap(retry);await tester.pumpAndSettle();
+    expect(find.text(item.de),findsNothing);
+    expect(tester.takeException(),isNull);
+  });
+  testWidgets('dictionary search shows explicitly authored plural and example', (tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    await tester.pumpWidget(MaterialApp(home:AcademyDictionaryPage(l:l)));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField),'Bahnhof');await tester.pumpAndSettle();
+    expect(find.text('der Bahnhof'),findsOneWidget);
+    expect(find.text('die Bahnhöfe'),findsOneWidget);
+    expect(find.text('Wo ist der Bahnhof?'),findsOneWidget);
+    expect(l.attempted,0);
+    expect(tester.takeException(),isNull);
+  });
+}

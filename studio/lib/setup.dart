@@ -32,13 +32,13 @@ class _SetupPageState extends State<SetupPage> {
     if(busy) return;
     FocusScope.of(context).unfocus();
     final l=widget.l;
-    final old=(l.name,l.level,l.goal,l.started);
+    final old=(l.name,l.level,l.goal,l.started,l.dailyMinutes);
     setState(()=>busy=true);
-    l.name=name.text.trim();l.level=level;l.goal=goal;l.started=true;
+    l.name=name.text.trim();l.level=level;if(l.goal!=goal)l.dailyMinutes=[5,10,15][goal-1];l.goal=goal;l.started=true;
     try {
       await l.save();
     } catch(_) {
-      l.name=old.$1;l.level=old.$2;l.goal=old.$3;l.started=old.$4;
+      l.name=old.$1;l.level=old.$2;l.goal=old.$3;l.started=old.$4;l.dailyMinutes=old.$5;
       if(mounted) {
         setState(()=>busy=false);
         ScaffoldMessenger.of(context).showSnackBar(

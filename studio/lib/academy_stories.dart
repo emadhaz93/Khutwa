@@ -1,0 +1,152 @@
+part of 'main.dart';
+
+/// Original narrative reading and transfer activities for the A1 foundation.
+/// No claim of a calibrated proficiency test: completion means all three
+/// practice responses were matched to an authored answer.
+class AcademyStoryTask {
+  const AcademyStoryTask(this.prompt,this.answer,this.why,{this.options=const [],this.aliases=const []});
+  final String prompt,answer,why;
+  final List<String> options,aliases;
+  bool accepts(String value)=>Exercise({'kind':options.isEmpty?'write':'choose',
+    'q':prompt,'answer':answer,'why':why,'opts':options,'aliases':aliases}).accepts(value);
+}
+class AcademyStory {
+  const AcademyStory(this.id,this.title,this.context,this.unit,this.lines,this.tasks);
+  final String id,title,context,unit;
+  final List<List<String>> lines;
+  final List<AcademyStoryTask> tasks;
+}
+const academyStories=[
+  AcademyStory('arrival','الفصل الأول · بداية الرحلة','وصلت لينا إلى ألمانيا. تتعرف إلى زميلتها في دورة اللغة.','greetings',[
+    ['Lina: Guten Morgen! Ich heiße Lina.','لينا: صباح الخير! اسمي لينا.'],
+    ['Sara: Hallo! Ich heiße Sara. Woher kommst du?','سارة: مرحبًا! اسمي سارة. من أين أنتِ؟'],
+    ['Lina: Ich komme aus Jordanien. Ich wohne jetzt in Berlin.','لينا: أنا من الأردن. أسكن الآن في برلين.'],
+    ['Sara: Ich wohne auch in Berlin. Ich habe eine Schwester.','سارة: أسكن أيضًا في برلين. لدي أخت.'],
+  ],[
+    AcademyStoryTask('من أين لينا؟','الأردن','Ich komme aus Jordanien تصف بلد المنشأ.',options:['ألمانيا','الأردن','مصر']),
+    AcademyStoryTask('ما المعلومة التي أعطتها سارة عن عائلتها؟','لديها أخت.','Ich habe eine Schwester تعني لدي أخت.',options:['لديها أخت.','لديها أخوان.','ليس لديها إخوة.']),
+    AcademyStoryTask('أنت من مصر وتسكن في برلين. اكتب الجملتين بالألمانية.','Ich komme aus Ägypten. Ich wohne in Berlin.','aus للأصل، وin لمكان الإقامة.',aliases:['Ich komme aus Ägypten und wohne in Berlin.','Ich komme aus Ägypten und ich wohne in Berlin.']),
+  ]),
+  AcademyStory('cafe_day','الفصل الثاني · استراحة المقهى','بعد الدرس، تذهب لينا وسارة إلى المقهى.','cafe',[
+    ['Lina: Einen Tee ohne Milch, bitte.','لينا: شايًا دون حليب، من فضلك.'],
+    ['Sara: Ich möchte eine Suppe.','سارة: أود حساءً.'],
+    ['Kellner: Das kostet zehn Euro.','النادل: هذا يكلف عشرة يورو.'],
+    ['Lina: Die Rechnung, bitte.','لينا: الحساب من فضلك.'],
+  ],[
+    AcademyStoryTask('ما الإضافة التي لا تريدها لينا؟','الحليب','ohne Milch تعني دون حليب.',options:['السكر','الخبز','الحليب']),
+    AcademyStoryTask('كم ثمن الطلب؟','10','zehn = عشرة.',options:['2','10','20']),
+    AcademyStoryTask('تريد بدل الشاي قهوة مع الحليب. اكتب طلبك.','Einen Kaffee mit Milch, bitte.','Kaffee مذكر: einen؛ mit تعني مع.',aliases:['Ich möchte einen Kaffee mit Milch.','Ich möchte einen Kaffee mit Milch, bitte.','Ich möchte bitte einen Kaffee mit Milch.']),
+  ]),
+  AcademyStory('trip','الفصل الثالث · إلى محطة القطار','تريد لينا زيارة هامبورغ. تسأل عن الطريق وتشتري تذكرة.','station',[
+    ['Lina: Wo ist der Bahnhof?','لينا: أين محطة القطار؟'],
+    ['Sara: Gehen Sie geradeaus und biegen Sie dann rechts ab.','سارة: اذهب مستقيمًا ثم انعطف يمينًا.'],
+    ['Lina: Eine Fahrkarte nach Hamburg, bitte.','لينا: تذكرة إلى هامبورغ، من فضلك.'],
+    ['Lina: Hin und zurück, bitte.','لينا: ذهابًا وإيابًا، من فضلك.'],
+    ['Mitarbeiter: Der Zug fährt um halb neun.','الموظف: ينطلق القطار الساعة الثامنة والنصف.'],
+  ],[
+    AcademyStoryTask('إلى أي اتجاه تنعطف بعد السير مستقيمًا؟','يمينًا','rechts تعني يمينًا.',options:['يمينًا','يسارًا','إلى الخلف']),
+    AcademyStoryTask('متى يغادر القطار؟','08:30','halb neun تعني الثامنة والنصف.',options:['09:30','09:00','08:30']),
+    AcademyStoryTask('اطلب تذكرة إلى ميونخ (München) من فضلك.','Eine Fahrkarte nach München, bitte.','nach تسبق اسم المدينة الوجهة.',aliases:['Ich möchte eine Fahrkarte nach München.','Ich möchte eine Fahrkarte nach München, bitte.']),
+  ]),
+  AcademyStory('daily','الفصل الرابع · يوم جديد','تستعد لينا للعمل، وتشتري سترة، ثم تصف أعراضها في العيادة.','routine',[
+    ['Lina: Um sieben Uhr stehe ich auf.','لينا: في السابعة أنهض.'],
+    ['Lina: Ich arbeite in Berlin.','لينا: أعمل في برلين.'],
+    ['Lina: Haben Sie die Jacke in Größe M?','لينا: هل تتوفر السترة بمقاس M؟'],
+    ['Lina: Ich habe seit gestern Kopfschmerzen.','لينا: لدي صداع منذ أمس.'],
+  ],[
+    AcademyStoryTask('متى تنهض لينا؟','07:00','um sieben Uhr تعني الساعة السابعة.',options:['06:00','07:00','08:00']),
+    AcademyStoryTask('ما المقاس الذي تبحث عنه؟','M','Größe M تعني مقاس M.',options:['L','S','M']),
+    AcademyStoryTask('صف في العيادة: لدي حمى منذ أمس.','Ich habe seit gestern Fieber.','seit gestern منذ أمس، وFieber تعني الحمى.',aliases:['Seit gestern habe ich Fieber.','Ich habe Fieber seit gestern.']),
+  ]),
+];
+
+String academyStoryKey(AcademyStory story)=>'studio.academy.story.v1.'+story.id;
+bool academyStoryDone(Learning l,AcademyStory story)=>l.prefs.getBool(academyStoryKey(story))==true;
+class AcademyStoriesPage extends StatefulWidget{
+  const AcademyStoriesPage({super.key,required this.l});
+  final Learning l;
+  @override State<AcademyStoriesPage> createState()=>_AcademyStoriesPageState();
+}
+class _AcademyStoriesPageState extends State<AcademyStoriesPage>{
+  @override Widget build(BuildContext context)=>Theme(data:auroraTheme(Theme.of(context),widget.l.prefs.getBool(nightPreference)??true),child:Builder(builder:(context)=>Scaffold(
+    appBar:AppBar(title:const Text('رحلة لينا في ألمانيا')),
+    body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
+      LinaCoach(title:'قصة واحدة، مواقف كثيرة',message:'اقرأ القصة، افهم الأحداث، ثم استخدم الألمانية بنفسك.',mood:'welcome'),
+      const SizedBox(height:12),
+      for(final story in academyStories)...[
+        GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          if(widget.l.byId(story.unit) case final u?)art(u,height:110),
+          const SizedBox(height:8),heading(story.title),Text(story.context),
+          if(academyStoryDone(widget.l,story))caption('أكملت تدريبات الفصل سابقًا.'),
+          TextButton(onPressed:()async{
+            await Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyStoryPage(l:widget.l,story:story)));
+            if(mounted)setState((){});
+          },child:Text(academyStoryDone(widget.l,story)?'أعد قراءة الفصل':'اقرأ وتفاعل')),
+        ])),const SizedBox(height:10),
+      ],
+    ])))));
+}
+class AcademyStoryPage extends StatefulWidget{
+  const AcademyStoryPage({super.key,required this.l,required this.story});
+  final Learning l;
+  final AcademyStory story;
+  @override State<AcademyStoryPage> createState()=>_AcademyStoryPageState();
+}
+class _AcademyStoryPageState extends State<AcademyStoryPage>{
+  final input=TextEditingController();
+  bool reading=true,translation=false,checked=false,right=false,finished=false,busy=false;
+  int at=0;
+  String selected='',error='';
+  AcademyStoryTask get task=>widget.story.tasks[at];
+  String get answer=>task.options.isEmpty?input.text:selected;
+  @override void dispose(){input.dispose();super.dispose();}
+  Future<void> next()async{
+    if(busy)return;
+    if(reading){setState(()=>reading=false);return;}
+    if(!checked){
+      if(answer.trim().isEmpty)return;
+      FocusScope.of(context).unfocus();
+      setState((){checked=true;right=task.accepts(answer);});return;
+    }
+    if(!right){setState((){checked=false;selected='';input.clear();});return;}
+    if(at+1<widget.story.tasks.length){
+      setState((){at++;checked=false;right=false;selected='';input.clear();});return;
+    }
+    setState((){busy=true;error='';});
+    try{
+      if(!await widget.l.prefs.setBool(academyStoryKey(widget.story),true))throw StateError('save failed');
+      if(mounted)setState(()=>finished=true);
+    }catch(_){if(mounted)setState(()=>error='تعذّر الحفظ. حاول مرة أخرى.');}
+    finally{if(mounted)setState(()=>busy=false);}
+  }
+  @override Widget build(BuildContext context)=>Theme(data:auroraTheme(Theme.of(context),widget.l.prefs.getBool(nightPreference)??true),child:Builder(builder:(context)=>Scaffold(
+    appBar:AppBar(title:Text(widget.story.title)),
+    body:GlassBackdrop(child:ListView(key:ValueKey('$reading-$at-$finished'),padding:const EdgeInsets.all(16),children:[
+      if(finished)...[
+        LinaCoach(title:'أكملت الفصل!',message:'استطعت فهم القصة وتطبيق العبارات. تابع الفصل التالي.',mood:'cheer'),
+        const SizedBox(height:12),PrismAction(label:'العودة إلى الفصول',onTap:()=>Navigator.pop(context),icon:Icons.arrow_back_rounded),
+      ]else if(reading)...[
+        caption(widget.story.context),
+        SwitchListTile(value:translation,onChanged:(v)=>setState(()=>translation=v),title:const Text('إظهار الترجمة العربية')),
+        for(final line in widget.story.lines)Padding(padding:const EdgeInsets.only(bottom:8),child:GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          german(line.first),if(translation)Text(line.last),
+          TextButton.icon(onPressed:()=>speak(context,line.first.contains(': ')?line.first.split(': ').last:line.first),icon:const Icon(Icons.volume_up_outlined),label:const Text('صوت الجهاز')),
+        ]))),
+      ]else...[
+        Row(children:[Expanded(child:progress(at/widget.story.tasks.length)),const SizedBox(width:10),PrismRatio(done:at+1,total:widget.story.tasks.length)]),
+        const SizedBox(height:12),
+        GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          heading(task.prompt),const SizedBox(height:12),
+          if(task.options.isEmpty)TextField(controller:input,enabled:!checked,textDirection:TextDirection.ltr,autocorrect:false,enableSuggestions:false,onChanged:(_)=>setState((){}),decoration:const InputDecoration(hintText:'Deutsch …',border:OutlineInputBorder()))
+          else for(final option in task.options)Padding(padding:const EdgeInsets.only(bottom:8),child:OutlinedButton(onPressed:checked?null:()=>setState(()=>selected=option),style:OutlinedButton.styleFrom(backgroundColor:selected==option?const Color(0xff7250b3):Colors.transparent,foregroundColor:selected==option?Colors.white:auroraInk(context)),child:Text(option))),
+          if(checked)...[heading(right?'أحسنت!':'قارن وحاول مرة أخرى'),Text(task.why),if(!right)Text(task.answer)],
+        ])),
+        if(error.isNotEmpty)Text(error),
+      ],
+      const SizedBox(height:8),caption('تدريب قراءة وكتابة موجه، وليس تقييمًا معتمدًا للمحادثة.'),
+    ])),
+    bottomNavigationBar:finished?null:SafeArea(child:Padding(padding:const EdgeInsets.all(16),child:PrismAction(
+      label:reading?'اختبر فهمك':!checked?'تحقق من الإجابة':!right?'أعد المحاولة':at+1==widget.story.tasks.length?'إنهاء الفصل':'التالي',
+      onTap:busy||!reading&&!checked&&answer.trim().isEmpty?null:next,icon:Icons.arrow_forward_rounded))),
+  )));
+}

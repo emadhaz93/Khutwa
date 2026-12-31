@@ -123,15 +123,24 @@ void main(){
     await tester.scrollUntilVisible(find.text('ابدأ الآن'),140);
     await tester.tap(find.text('ابدأ الآن'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await capture(tester,shot,'20-setup');
+    await tester.scrollUntilVisible(find.byType(TextField),140,scrollable:find.byType(Scrollable).first);
+    await tester.ensureVisible(find.byType(TextField));await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField),'أحمد');
     tester.testTextInput.hide();await tester.pumpAndSettle();expect(tester.takeException(),isNull);
-    await tester.scrollUntilVisible(find.text('ابدأ رحلتي'),180,scrollable:find.descendant(of:find.byType(ListView),matching:find.byType(Scrollable)).first);await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    await tester.tap(find.text('التالي'));await tester.pumpAndSettle();
+    await capture(tester,shot,'50-onboarding-goals');
+    await tester.tap(find.text('التالي'));await tester.pumpAndSettle();
+    await capture(tester,shot,'51-onboarding-plan');
+await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     expect(find.text('أهلًا أحمد'),findsOneWidget);await capture(tester,shot,'02-home');
     await tester.scrollUntilVisible(find.text('المسار'),160,scrollable:find.byType(Scrollable).first);await tester.tap(find.text('المسار'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     expect(find.byType(LessonRoad),findsOneWidget);await capture(tester,shot,'03-path');
     await tester.tap(find.text('الرئيسية'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
 
     await tester.scrollUntilVisible(find.text('ابدأ التعلم'),160,scrollable:find.byType(Scrollable).first);await tester.tap(find.text('ابدأ التعلم'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
+    expect(find.byType(LinaGuidedPage),findsOneWidget);
+    await capture(tester,shot,'60-guided-first-example');
+    await tester.tap(find.text('الشرح والأمثلة'));await tester.pumpAndSettle();
     expect(find.text('Guten Morgen! Ich heiße Lina.'),findsOneWidget);await capture(tester,shot,'04-brief');
     await tester.tap(find.text('ابدأ التمارين'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await tester.tap(find.text('مساء الخير'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
@@ -221,11 +230,12 @@ void main(){
     addTearDown(tester.view.resetPhysicalSize); addTearDown(tester.view.resetDevicePixelRatio);
     final shot = GlobalKey();
     Future<void> tap(String text) async {
-      final item = find.text(text).first;
-      if (item.evaluate().isEmpty) {
-        await tester.scrollUntilVisible(item, 180,
+      final candidates = find.text(text);
+      if (candidates.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(candidates, 180,
           scrollable: find.byType(Scrollable).first, maxScrolls: 10);
       }
+      final item=candidates.first;
       await tester.ensureVisible(item);
       await tester.pumpAndSettle();
       await tester.tap(item);
@@ -246,6 +256,7 @@ void main(){
     await tap('الرئيسية');
     await tap('المسار');
     await tap('في المقهى');
+    await tap('الشرح والأمثلة');
     await tap('تدرّب على المحادثة · طلب مشروب في المقهى');
     await tap('أظهر المعنى');
     expect(find.text('ماذا تود أن تشرب؟'), findsOneWidget);
@@ -502,8 +513,9 @@ void main(){
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     Future<void> tap(String value) async {
-      final item=find.text(value).first;
-      if(item.evaluate().isEmpty)await tester.scrollUntilVisible(item,160,scrollable:find.byType(Scrollable).first,maxScrolls:20);
+      final candidates=find.text(value);
+      if(candidates.evaluate().isEmpty)await tester.scrollUntilVisible(candidates,160,scrollable:find.byType(Scrollable).first,maxScrolls:20);
+      final item=candidates.first;
       await tester.ensureVisible(item);
       await tester.pumpAndSettle();
       await tester.tap(item);
@@ -616,7 +628,9 @@ void main(){
     await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));
     await tester.pumpAndSettle();
     Future<void> tap(String value) async {
-      final item=find.text(value).first;
+      final candidates=find.text(value);
+      if(candidates.evaluate().isEmpty)await tester.scrollUntilVisible(candidates,120,scrollable:find.byType(Scrollable).first);
+      final item=candidates.first;
       await tester.ensureVisible(item);
       await tester.pumpAndSettle();
       await tester.tap(item);
@@ -624,22 +638,22 @@ void main(){
       expect(tester.takeException(),isNull);
     }
     await tap('ابدأ الآن');
-    final cells=Learning.levels.map((v)=>tester.getCenter(find.text(v))).toList();
-    expect(cells[0].dy,closeTo(cells[1].dy,1));
-    expect(cells[0].dy,closeTo(cells[2].dy,1));
-    expect(cells[3].dy,closeTo(cells[5].dy,1));
-    expect(cells[0].dx,closeTo(cells[3].dx,1));
-    expect(cells[1].dx,closeTo(cells[4].dx,1));
-    expect(cells[2].dx,closeTo(cells[5].dx,1));
-    expect(cells[0].dx,greaterThan(cells[1].dx));
-    expect(find.text('درسان'),findsOneWidget);
+    await tester.scrollUntilVisible(find.text('C2'),150,scrollable:find.byType(Scrollable).first);
     await tap('C2');
-    await tap('ثلاثة دروس');
+    await tap('التالي');
+    await tap('15');
+    await tap('العمل');
+    await tap('الاستماع');
     await capture(tester,shot,'21-setup-compact');
+    await tap('التالي');
+    expect(find.text('المستوى: C2'),findsOneWidget);
     await tap('ابدأ رحلتي');
     final saved=(await tester.runAsync(()=>Learning.load()))!;
     expect(saved.level,'C2');
     expect(saved.goal,3);
+    expect(saved.dailyMinutes,15);
+    expect(saved.learningPurpose,'work');
+    expect(saved.focusSkills,contains('listen'));
     expect(saved.started,isTrue);
     await tap('المراجعة');
     await capture(tester,shot,'22-first-review');
@@ -795,6 +809,38 @@ void main(){
     await capture(tester,shot,'28-c2');
     expect(tester.takeException(),isNull);
   });
+  testWidgets('actual compact dashboard in both palettes',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!..started=true;
+    final shot=GlobalKey();
+    await l.prefs.setBool(nightPreference,true);
+    final codec=await tester.runAsync(()=>ui.instantiateImageCodec(linaConceptPortrait));
+    expect(codec,isNotNull);
+    codec!.dispose();
+    tester.view.physicalSize=const Size(360,780);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));
+    await tester.pumpAndSettle();
+    expect(find.byType(WeekPulse),findsOneWidget);
+    expect(find.byType(GlassLessonHero),findsOneWidget);
+    final cta=find.text('ابدأ التعلم');
+    expect(cta.hitTestable(),findsOneWidget);
+    expect(tester.getSize(find.byType(GlassLessonHero)).height,lessThan(250));
+    expect(Theme.of(tester.element(find.byType(GlassDock))).brightness,Brightness.dark);
+    await capture(tester,shot,'40-prism-home-night');
+    for(final entry in const [('المراجعة','41-prism-review-night'),('تدرّب','42-prism-practice-night'),('ملفي','43-prism-profile-night')]){
+      await tester.tap(find.text(entry.$1).last);await tester.pumpAndSettle();
+      await capture(tester,shot,entry.$2);
+      expect(tester.takeException(),isNull);
+    }
+    await tester.tap(find.text('الرئيسية').last);await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('الوضع الليلي للواجهة'));
+    await tester.pumpAndSettle();
+    expect(Theme.of(tester.element(find.byType(GlassDock))).brightness,Brightness.light);
+    await capture(tester,shot,'44-prism-home-day');
+    expect(tester.takeException(),isNull);
+  });
 }
 
 class FakePracticeAudio implements PracticeAudio {
@@ -805,4 +851,6 @@ class FakePracticeAudio implements PracticeAudio {
   @override Future<void> play()async{plays++;}
   @override Future<void> erase()async{erases++;}
   @override Future<void> close()async{closed=true;}
+
+
 }

@@ -34,12 +34,24 @@ class ReviewHome extends StatelessWidget {
     final hasActivity = l.attempted>0 || l.allWords.isNotEmpty || linaAllModules.any((m)=>LinaReviewPlan.read(l,m)!=null||l.prefs.getBool(linaPassedKey(m))==true);
     return Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
       Text('مراجعة اليوم',style:Theme.of(context).textTheme.headlineMedium),
-      const SizedBox(height:5),
-      caption('راجع ما صعب عليك قبل أن تنتقل إلى درس جديد.'),
-      const SizedBox(height:16),
+      const SizedBox(height:10),
+      LinaCoach(title:'مراجعتك الذكية',message:'ثبّت ما تعلّمته في الوقت المناسب.',mood:'cheer'),
+      const SizedBox(height:10),
+      GlassPanel(padding:const EdgeInsets.all(12),child:Row(children:[
+        SizedBox(width:54,height:54,child:Stack(alignment:Alignment.center,children:[
+          CircularProgressIndicator(value:total+future.length==0?0:future.length/(total+future.length),strokeWidth:5,color:auroraAccent(context),backgroundColor:auroraNight(context)?const Color(0xff483c65):line),
+          Text('${future.length}',style:TextStyle(fontSize:17,fontWeight:FontWeight.w800,color:auroraInk(context))),
+        ])),
+        const SizedBox(width:12),
+        Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+          heading('جدول المراجعة'),
+          caption('$total مستحق الآن · ${future.length} مجدول لاحقًا'),
+        ])),
+      ])),
+      const SizedBox(height:10),
       Container(padding:const EdgeInsets.all(18),
         decoration:BoxDecoration(borderRadius:BorderRadius.circular(22),
-          gradient:const LinearGradient(colors:[Color(0xff293d75),Color(0xff4a578f)],
+          gradient:const LinearGradient(colors:[Color(0xff4f326f),Color(0xff35244e)],
             begin:Alignment.topRight,end:Alignment.bottomLeft)),
         child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           Row(children:[
@@ -60,7 +72,7 @@ class ReviewHome extends StatelessWidget {
               'تعود البطاقات والأسئلة في مواعيدها. يمكنك الآن متابعة تعلّمك.',
               style:const TextStyle(fontSize:14,height:1.6,color:Colors.white)),
           const SizedBox(height:18),
-          FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:Colors.white,foregroundColor:teal),
+          FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:const Color(0xffef94bc),foregroundColor:const Color(0xff332033)),
             onPressed:due>0?questions:cards>0?words:lina>0?(linaReview??learn):learn,icon:const Icon(Icons.play_arrow_rounded),
             label:Text(due>0?'ابدأ المراجعة':cards>0?'راجع البطاقات':lina>0?'راجع منهج لينا':hasActivity?'تابع تعلّمك':'ابدأ الدرس الأول')),
         ])),
@@ -107,7 +119,7 @@ class ReviewHome extends StatelessWidget {
   ]);
 
   Widget tile(IconData icon,String name,String text,String count,VoidCallback tap)=>
-    Builder(builder:(context)=>Material(color:auroraNight(context)?const Color(0xff293d56):Colors.white,shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(18),
+    Builder(builder:(context)=>Material(color:auroraNight(context)?const Color(0xff2a2341):Colors.white,shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(18),
       side:const BorderSide(color:line)),child:InkWell(onTap:tap,borderRadius:BorderRadius.circular(18),
         child:Padding(padding:const EdgeInsets.symmetric(horizontal:12,vertical:15),child:Row(children:[
           CircleAvatar(radius:21,backgroundColor:mint,child:Icon(icon,color:teal,size:23)),

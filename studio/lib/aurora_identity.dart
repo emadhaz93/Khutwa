@@ -1,30 +1,33 @@
 part of 'main.dart';
 
+// Offline artwork cropped from the owner-approved original concept board.
+final linaConceptPortrait=base64Decode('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');
 const nightPreference='studio.aurora.night.v1';
 const coachPreference='studio.aurora.voice.v1';
 bool auroraNight(BuildContext context)=>Theme.of(context).brightness==Brightness.dark;
 Color auroraInk(BuildContext context)=>auroraNight(context)?const Color(0xffedf3ff):ink;
 Color auroraMuted(BuildContext context)=>auroraNight(context)?const Color(0xffb5c4db):muted;
-Color auroraAccent(BuildContext context)=>auroraNight(context)?const Color(0xff9de3e7):teal;
+Color auroraAccent(BuildContext context)=>auroraNight(context)?const Color(0xffd2b3ff):teal;
 
 ThemeData auroraTheme(ThemeData base,bool night){
   if(!night)return base;
-  final scheme=ColorScheme.fromSeed(seedColor:const Color(0xffa0c5ff),brightness:Brightness.dark,surface:const Color(0xff141e36));
-  return base.copyWith(brightness:Brightness.dark,colorScheme:scheme,scaffoldBackgroundColor:const Color(0xff10182e),
+  final scheme=ColorScheme.fromSeed(seedColor:const Color(0xffc391f5),brightness:Brightness.dark,surface:const Color(0xff1b1932));
+  return base.copyWith(brightness:Brightness.dark,colorScheme:scheme,scaffoldBackgroundColor:const Color(0xff111123),
     textTheme:base.textTheme.apply(bodyColor:const Color(0xffedf3ff),displayColor:const Color(0xffedf3ff)),
     navigationBarTheme:base.navigationBarTheme.copyWith(
-      backgroundColor:Colors.transparent,indicatorColor:const Color(0xff385877),
+      backgroundColor:Colors.transparent,indicatorColor:const Color(0xff574080),
       labelTextStyle:WidgetStateProperty.all(const TextStyle(color:Color(0xffeaf2ff),fontSize:11,fontWeight:FontWeight.w700)),
       iconTheme:WidgetStateProperty.all(const IconThemeData(color:Color(0xffeaf2ff),size:24))),
     iconTheme:const IconThemeData(color:Color(0xffd9e8fb)),
-    filledButtonTheme:FilledButtonThemeData(style:FilledButton.styleFrom(
-      backgroundColor:const Color(0xffa0e6df),foregroundColor:const Color(0xff102b38),minimumSize:const Size.fromHeight(50),
-      shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(20)))),
+    filledButtonTheme:FilledButtonThemeData(style:(base.filledButtonTheme.style??const ButtonStyle()).copyWith(
+      backgroundColor:WidgetStateProperty.resolveWith((states)=>states.contains(WidgetState.disabled)?const Color(0xff464052):const Color(0xffef94bc)),
+      foregroundColor:WidgetStateProperty.resolveWith((states)=>states.contains(WidgetState.disabled)?const Color(0xffb1a9bd):const Color(0xff332033)))),
+
   );
 }
 
-/// Original, deterministic character artwork, rendered locally. Layered
-/// gradients give a dimensional look; this is not a rigged 3D model.
+/// The same portrait from the approved design board, rendered offline.
+/// A small expressive badge and motion provide feedback, not a rigged 3D model.
 class LinaAvatar extends StatelessWidget{
   const LinaAvatar({super.key,this.size=100,this.mood='welcome'});
   final double size;
@@ -34,7 +37,13 @@ class LinaAvatar extends StatelessWidget{
     return Semantics(label:'لينا',image:true,child:TweenAnimationBuilder<double>(
       key:ValueKey(mood),tween:Tween(begin:0,end:1),duration:reduce?Duration.zero:const Duration(milliseconds:480),curve:Curves.easeOutBack,
       builder:(context,value,child)=>Transform.translate(offset:Offset(0,8*(1-value)),child:Transform.scale(scale:.91+.09*value,child:child)),
-      child:SizedBox.square(dimension:size,child:CustomPaint(painter:_LinaPortrait(mood))),
+      child:SizedBox.square(dimension:size,child:Stack(fit:StackFit.expand,children:[
+        ClipRRect(borderRadius:BorderRadius.circular(size*.27),child:Image.memory(linaConceptPortrait,fit:BoxFit.cover,
+          errorBuilder:(_,__,___)=>CustomPaint(painter:_LinaPortrait(mood)))),
+        if(mood=='cheer'||mood=='retry')Positioned(bottom:0,right:0,child:Container(padding:const EdgeInsets.all(3),
+          decoration:const BoxDecoration(color:Color(0xfff9d48d),shape:BoxShape.circle),
+          child:Icon(mood=='cheer'?Icons.star_rounded:Icons.favorite_rounded,color:const Color(0xff6a3f8d),size:size*.2))),
+      ])),
     ));
   }
 }

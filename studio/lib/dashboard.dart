@@ -33,10 +33,10 @@ class _DailyHumanPhraseState extends State<DailyHumanPhrase> with WidgetsBinding
       final day=DateTime.utc(now.year,now.month,now.day).difference(DateTime.utc(2026,1,1)).inDays;
       final clip=clips[day%clips.length].clip;
       return Padding(padding:const EdgeInsets.only(top:12),child:GlassPanel(
-        color:const Color(0xffe9e6fc),padding:const EdgeInsets.all(14),
+        color:const Color(0xffe9e6fc),padding:const EdgeInsets.all(12),
         child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           Row(children:[
-            const Icon(Icons.graphic_eq_rounded,color:Color(0xff5947a0),size:22),
+            Icon(Icons.graphic_eq_rounded,color:auroraNight(context)?const Color(0xffc1b5fa):const Color(0xff5947a0),size:20),
             const SizedBox(width:8),Expanded(child:heading('عبارة اليوم')),
             caption('صوت بشري'),
           ]),
@@ -57,29 +57,32 @@ class _DailyHumanPhraseState extends State<DailyHumanPhrase> with WidgetsBinding
 }
 
 /// Visual skill tiles grow with text; no fixed-height label clipping.
-class SkillTile extends StatelessWidget {
-  const SkillTile({super.key,required this.icon,required this.title,required this.detail,required this.color,required this.onTap});
+class SkillTile extends StatelessWidget{
+  const SkillTile({super.key,required this.icon,required this.title,required this.detail,required this.color,required this.onTap,this.wide=false});
   final IconData icon;
   final String title,detail;
   final Color color;
   final VoidCallback onTap;
-  @override Widget build(BuildContext context)=>Material(
-    color:Colors.transparent,borderRadius:BorderRadius.circular(23),child:InkWell(
-      onTap:onTap,borderRadius:BorderRadius.circular(23),
-      child:Container(padding:const EdgeInsets.all(12),decoration:BoxDecoration(
-        gradient:LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:auroraNight(context)?[Color.alphaBlend(color.withValues(alpha:.16),const Color(0xff263451)),const Color(0xff1c2942)]:[color,Colors.white.withValues(alpha:.92)]),
-        border:Border.all(color:auroraNight(context)?const Color(0xff536583):Colors.white),borderRadius:BorderRadius.circular(23)),
-        child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-          Row(children:[
-            LinaGlyph(icon:icon,accent:color),
-            const Spacer(),const Icon(Icons.chevron_left,color:muted,size:18),
-          ]),
-          const SizedBox(height:10),
-          Text(title,style:TextStyle(fontSize:16,fontWeight:FontWeight.w800,color:auroraInk(context))),
-          caption(detail),
-        ]),
-      ),
-    ));
+  final bool wide;
+  @override Widget build(BuildContext context){
+    final night=auroraNight(context);
+    final art=PrismSkillArt(icon:icon,accent:color);
+    final labels=Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:wide?CrossAxisAlignment.start:CrossAxisAlignment.center,children:[
+      Text(title,textAlign:wide?TextAlign.start:TextAlign.center,style:TextStyle(fontSize:15,fontWeight:FontWeight.w800,color:auroraInk(context))),
+      Text(detail,textAlign:wide?TextAlign.start:TextAlign.center,style:TextStyle(fontSize:11,color:auroraMuted(context),height:1.4)),
+    ]);
+    return Material(color:Colors.transparent,borderRadius:BorderRadius.circular(20),child:InkWell(
+      onTap:onTap,borderRadius:BorderRadius.circular(20),child:Container(
+        padding:const EdgeInsets.all(10),decoration:BoxDecoration(
+          gradient:LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:night?
+            [Color.alphaBlend(color.withValues(alpha:.46),const Color(0xff241635)),Color.alphaBlend(color.withValues(alpha:.10),const Color(0xff141329))]:
+            [Color.alphaBlend(color.withValues(alpha:.55),Colors.white),const Color(0xfff8f6fc)]),
+          border:Border.all(color:night?color.withValues(alpha:.58):color.withValues(alpha:.85)),borderRadius:BorderRadius.circular(20),
+          boxShadow:const [BoxShadow(color:Color(0x26090420),blurRadius:10,offset:Offset(0,4))]),
+        child:wide?Row(children:[art,const SizedBox(width:10),Expanded(child:labels),Icon(Icons.chevron_left,color:auroraAccent(context))]):
+          Column(mainAxisAlignment:MainAxisAlignment.center,children:[art,const SizedBox(height:5),labels]),
+      )));
+  }
 }
 Widget skillPair(Widget a,Widget b)=>IntrinsicHeight(child:Row(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
   Expanded(child:a),const SizedBox(width:10),Expanded(child:b),
@@ -108,4 +111,62 @@ class LearningActivity extends StatelessWidget {
     Row(children:[Expanded(child:Text(label)),caption('$count / $total')]),
     const SizedBox(height:6),progress(total==0?0:count/total),
   ]);
+}
+
+/// Two compact tiles, matching the design board: streak and daily target.
+class WeekPulse extends StatelessWidget{
+  const WeekPulse({super.key,required this.l});
+  final Learning l;
+  @override Widget build(BuildContext context){
+    final now=DateTime.now(),night=auroraNight(context);
+    final active=auroraAccent(context),goal=l.goal<1?1:l.goal;
+    final ratio=(l.today/goal).clamp(0.0,1.0).toDouble();
+    return IntrinsicHeight(child:Row(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+      Expanded(flex:5,child:GlassPanel(padding:const EdgeInsets.all(10),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+        Row(children:[const Icon(Icons.local_fire_department_rounded,color:Color(0xffed9967),size:21),const SizedBox(width:4),
+          Expanded(child:Text('${l.streak} يومًا متتاليًا',style:TextStyle(fontSize:13,fontWeight:FontWeight.w800,color:auroraInk(context))))]),
+        const Spacer(),const SizedBox(height:8),
+        Row(children:[for(int i=0;i<7;i++)Expanded(child:Builder(builder:(context){
+          final d=DateTime(now.year,now.month,now.day+i-6),n=l.lessonsOn(d);
+          return Column(children:[
+            Container(width:18,height:18,decoration:BoxDecoration(shape:BoxShape.circle,
+              color:n>0?const Color(0xffc264a1):night?const Color(0xff514463):const Color(0xffe5ddef),
+              border:Border.all(color:i==6?const Color(0xffe9a277):Colors.transparent)),
+              child:Icon(n>0?Icons.check_rounded:Icons.remove_rounded,size:11,color:n>0?Colors.white:auroraMuted(context))),
+            const SizedBox(height:3),Text(const ['','ن','ث','ر','خ','ج','س','ح'][d.weekday],style:TextStyle(fontSize:10,color:auroraMuted(context))),
+          ]);
+        }))]),
+      ]))),
+      const SizedBox(width:8),
+      Expanded(flex:3,child:GlassPanel(padding:const EdgeInsets.all(9),child:Column(children:[
+        Text('هدف اليوم',style:TextStyle(fontSize:12,fontWeight:FontWeight.w700,color:auroraInk(context))),
+        const SizedBox(height:5),
+        SizedBox(width:47,height:47,child:Stack(alignment:Alignment.center,children:[
+          CircularProgressIndicator(value:ratio,strokeWidth:5,color:active,backgroundColor:night?const Color(0xff554361):line),
+          Text('${(100*ratio).round()}%',style:TextStyle(fontSize:11,fontWeight:FontWeight.w800,color:auroraInk(context)),textDirection:TextDirection.ltr),
+        ])),
+        const SizedBox(height:3),PrismRatio(done:l.today,total:goal),
+      ]))),
+    ]));
+  }
+}
+
+class PrismWeekChart extends StatelessWidget{
+  const PrismWeekChart({super.key,required this.l});
+  final Learning l;
+  @override Widget build(BuildContext context){
+    final now=DateTime.now(),days=List.generate(7,(i)=>DateTime(now.year,now.month,now.day+i-6));
+    final counts=days.map(l.lessonsOn).toList(),max=counts.fold<int>(1,(a,b)=>a>b?a:b);
+    return Row(children:[for(int i=0;i<7;i++)Expanded(child:Column(children:[
+      caption('${counts[i]}'),
+      const SizedBox(height:3),
+      SizedBox(height:55,child:Align(alignment:Alignment.bottomCenter,child:Container(
+        width:17,height:counts[i]==0?3:55*counts[i]/max,
+        decoration:BoxDecoration(borderRadius:BorderRadius.circular(5),
+          gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,
+            colors:counts[i]==0?const [Color(0xff9485b1),Color(0xff665980)]:const [Color(0xffee9bc7),Color(0xff9474e1)])),
+      ))),
+      const SizedBox(height:5),caption(const ['','ن','ث','ر','خ','ج','س','ح'][days[i].weekday]),
+    ]))]);
+  }
 }
