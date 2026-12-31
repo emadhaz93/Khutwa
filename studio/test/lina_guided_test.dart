@@ -29,7 +29,15 @@ void main(){
         }
       }
     }
-    expect(linaGuidedLessons['greetings']![1].accepts('Ich heisse Samer.'),isTrue);
+    expect(linaGuidedFocus.keys.toSet(),linaGuidedLessons.keys.toSet());
+    for(final focus in linaGuidedFocus.values){expect(focus.length,3);expect(focus.every((s)=>s.trim().isNotEmpty),isTrue);}
+    final name=linaGuidedLessons['greetings']![1];
+    expect(name.accepts('Ich heisse Samer.'),isTrue);
+    expect(name.accepts('Mein Name ist Samer'),isTrue);
+    expect(name.needsWritingModel('ich heisse samer'),isTrue);
+    expect(name.needsWritingModel('Ich heiße Samer'),isFalse);
+    expect(name.needsWritingModel('xyz'),isFalse);
+    expect(linaGuidedLessons['cafe']!.first.accepts('Ein Tee, bitte.'),isFalse);
     expect(linaGuidedLessons['cafe']![2].accepts('Mit Milch, bitte.'),isFalse);
   });
   test('out-of-range guided progress is ignored and unrelated progress stays intact',()async{

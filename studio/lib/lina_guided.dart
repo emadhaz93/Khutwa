@@ -7,6 +7,7 @@ class LinaMicroStep {
   const LinaMicroStep(this.title,this.rule,this.example,this.translation,this.prompt,this.answer,this.why,{this.options=const [],this.aliases=const [],this.tokens=const []});
   final String title,rule,example,translation,prompt,answer,why;
   final List<String> options,aliases,tokens;
+  bool needsWritingModel(String value)=>options.isEmpty&&tokens.isEmpty&&accepts(value)&&![answer,...aliases].any((a)=>a.trim().replaceAll(RegExp(r'\s+'),' ')==value.trim().replaceAll(RegExp(r'\s+'),' '));
   bool accepts(String value)=>[answer,...aliases].any((a){
     final target=Exercise.normalize(a);
     final pattern=RegExp.escape(target).replaceAll('ä','(?:ä|ae)').replaceAll('ö','(?:ö|oe)').replaceAll('ü','(?:ü|ue)').replaceAll('ß','(?:ß|ss)');
@@ -17,22 +18,22 @@ class LinaMicroStep {
 const linaGuidedLessons=<String,List<LinaMicroStep>>{
   'greetings':[
     LinaMicroStep('١ · حيِّ الشخص','اختر التحية حسب الوقت: Guten Morgen صباحًا، Guten Tag نهارًا، Guten Abend مساءً.','Guten Morgen, Lina!','صباح الخير يا لينا!','وصلت إلى دورة اللغة مساءً. ماذا تقول؟','Guten Abend','Abend يعني المساء، أما Morgen فالصباح.',options:['Guten Morgen','Guten Abend','Gute Nacht']),
-    LinaMicroStep('٢ · عرّف بنفسك','مع ich نستخدم heiße ثم الاسم، أو bin ثم الاسم. لا نجمع الفعلين.','Ich heiße Lina.','اسمي لينا.','اكتب بالألمانية: اسمي سامر (Samer).','Ich heiße Samer','heiße تأتي مع ich، واسم الشخص بعدها مباشرة.',aliases:['Ich bin Samer']),
+    LinaMicroStep('٢ · عرّف بنفسك','مع ich نستخدم heiße ثم الاسم، أو bin ثم الاسم. لا نجمع الفعلين.','Ich heiße Lina.','اسمي لينا.','اكتب بالألمانية: اسمي سامر (Samer).','Ich heiße Samer','heiße تأتي مع ich، واسم الشخص بعدها مباشرة.',aliases:['Ich bin Samer','Mein Name ist Samer']),
     LinaMicroStep('٣ · اسأل بطريقة مناسبة','مع صديق: Wie heißt du? ومع شخص تخاطبه رسميًا: Wie heißen Sie?','Wie heißt du?','ما اسمك؟ (غير رسمي)','أنت أمام موظفة استقبال لا تعرفها. اختر السؤال الرسمي.','Wie heißen Sie?','Sie الرسمية تأخذ heißen، وdu تأخذ heißt.',options:['Wie heißt du?','Wie heißen Sie?','Wer bin ich?']),
-    LinaMicroStep('٤ · استخدم ما تعلّمته','ابدأ بتحية ثم عرّف بنفسك. جملة قصيرة صحيحة أفضل من ترجمة حرفية طويلة.','Hallo! Ich bin Sara.','مرحبًا! أنا سارة.','اكتب: مساء الخير! اسمي ليلى (Leila).','Guten Abend! Ich heiße Leila.','التحية للمساء هي Guten Abend، ثم Ich heiße أو Ich bin مع الاسم.',aliases:['Guten Abend! Ich bin Leila.']),
+    LinaMicroStep('٤ · استخدم ما تعلّمته','ابدأ بتحية ثم عرّف بنفسك. جملة قصيرة صحيحة أفضل من ترجمة حرفية طويلة.','Hallo! Ich bin Sara.','مرحبًا! أنا سارة.','اكتب: مساء الخير! اسمي ليلى (Leila).','Guten Abend! Ich heiße Leila.','التحية للمساء هي Guten Abend، ثم Ich heiße أو Ich bin مع الاسم.',aliases:['Guten Abend! Ich bin Leila.','Guten Abend! Mein Name ist Leila.']),
     LinaMicroStep('٥ · ابنِ الجملة','رتّب الكلمات حسب النمط الذي تعلمته.','Ich bin Lina.','أنا لينا.','رتّب الكلمات لتقول: اسمي سارة','Ich heiße Sara.','الفعل heiße يأتي بعد ich، ثم الاسم.',tokens:['Sara.','heiße','Ich']),
   ],
   'cafe':[
-    LinaMicroStep('١ · اطلب بأدب','Ich möchte تعني أودّ. ويمكن اختصار الطلب إلى اسم المشروب مع bitte.','Ein Wasser, bitte.','ماء من فضلك.','تريد شايًا. اختر الطلب المناسب.','Einen Tee, bitte.','Tee مذكّر. في الطلب نقول einen Tee.',options:['Einen Tee, bitte.','Ich bin Tee.','Der Kaffee, bitte.']),
+    LinaMicroStep('١ · اطلب بأدب','Ich möchte تعني أودّ. ويمكن اختصار الطلب إلى اسم المشروب مع bitte.','Einen Kaffee, bitte.','قهوة من فضلك.','تريد شايًا. اختر الطلب المناسب.','Einen Tee, bitte.','Tee مذكّر. في الطلب نقول einen Tee؛ لا ein ولا eine.',options:['Einen Tee, bitte.','Ein Tee, bitte.','Eine Tee, bitte.']),
     LinaMicroStep('٢ · لاحظ أداة الاسم','der Kaffee وder Tee مذكران، فتأتي einen بعد möchte. das Wasser محايد فتأتي ein.','Ich möchte einen Kaffee.','أودّ قهوة.','أكمل بالكلمة الناقصة: Ich möchte ___ Wasser.','ein','Wasser محايد؛ أداة النكرة في المفعول به هنا ein.'),
-    LinaMicroStep('٣ · حدّد رغبتك','mit = مع، ohne = من دون. لا تغيّر اسم المشروب إذا سُئلت عن الحليب.','Mit Milch, bitte.','مع الحليب من فضلك.','أجب عن سؤال Mit Milch oder ohne Milch? أنت لا تريد الحليب.','Ohne Milch, bitte.','ohne تستبعد الحليب، وbitte تلطف الرد.',options:['Mit Milch, bitte.','Ohne Milch, bitte.','Zwei Milch, bitte.']),
+    LinaMicroStep('٣ · حدّد رغبتك','mit = مع، ohne = من دون. إذا سألك النادل عن الحليب، يكفي أن تجيب بعبارة قصيرة مع bitte.','Mit Milch, bitte.','مع الحليب من فضلك.','أجب عن سؤال Mit Milch oder ohne Milch? أنت لا تريد الحليب.','Ohne Milch, bitte.','ohne تستبعد الحليب، وbitte تلطف الرد.',options:['Mit Milch, bitte.','Ohne Milch, bitte.','Zwei Milch, bitte.']),
     LinaMicroStep('٤ · اطلب مشروبًا جديدًا','اجمع المشروب والإضافة في طلب واحد.','Einen Kaffee ohne Milch, bitte.','قهوة من دون حليب، من فضلك.','اكتب: شايًا مع الحليب، من فضلك.','Einen Tee mit Milch, bitte.','Tee مذكّر في الطلب، لذا einen. استخدم mit لأنك تريد الحليب.',aliases:['Ich möchte einen Tee mit Milch, bitte.','Ich möchte einen Tee mit Milch.']),
     LinaMicroStep('٥ · ابنِ الجملة','رتّب الكلمات حسب النمط الذي تعلمته.','Ich möchte einen Kaffee.','أود قهوة.','رتّب الكلمات لتقول: أود شايًا','Ich möchte einen Tee.','möchte بعد ich، ثم المفعول به einen Tee.',tokens:['Tee.','möchte','einen','Ich']),
   ],
   'station':[
     LinaMicroStep('١ · اسأل عن المكان','Wo ist …? تسأل عن مكان ثابت. Bahnhof تعني محطة القطار، Zug تعني القطار.','Wo ist die Apotheke?','أين الصيدلية؟','اختر السؤال عن مكان محطة القطار.','Wo ist der Bahnhof?','Wo ist يطلب مكانًا، وBahnhof هو اسم المحطة. احفظه مع der.',options:['Wo ist der Bahnhof?','Wann fährt der Zug?','Wie viel kostet das?']),
     LinaMicroStep('٢ · اختر وجهتك','مع أسماء المدن نستخدم nach عند الذهاب إليها، وin عندما نصف مكان وجودنا.','Eine Fahrkarte nach Berlin, bitte.','تذكرة إلى برلين، من فضلك.','أكمل: Eine Fahrkarte ___ Hamburg, bitte.','nach','nach تعني إلى هنا، لأن هامبورغ وجهة السفر.'),
-    LinaMicroStep('٣ · ذهاب أم عودة؟','einfach تعني ذهابًا فقط في سياق التذاكر، hin und zurück تعني ذهابًا وإيابًا.','Hin und zurück, bitte.','ذهابًا وإيابًا، من فضلك.','ستذهب اليوم وتعود غدًا. اختر نوع التذكرة.','Hin und zurück, bitte.','تحتاج رحلة عودة، لذلك اختر hin und zurück.',options:['Einfach, bitte.','Hin und zurück, bitte.','Hier, danke.']),
+    LinaMicroStep('٣ · ذهاب أم عودة؟','einfach تعني ذهابًا فقط في سياق التذاكر، hin und zurück تعني ذهابًا وإيابًا.','Einfach, bitte.','ذهابًا فقط، من فضلك.','ستذهب اليوم وتعود غدًا. اختر نوع التذكرة.','Hin und zurück, bitte.','تحتاج رحلة عودة، لذلك اختر hin und zurück.',options:['Einfach, bitte.','Hin und zurück, bitte.','Hier, danke.']),
     LinaMicroStep('٤ · اطلب تذكرة بنفسك','اجمع التذكرة ووجهة السفر، وأضف bitte.','Eine Fahrkarte nach Hamburg, bitte.','تذكرة إلى هامبورغ، من فضلك.','اكتب: تذكرة إلى كولونيا (Köln)، من فضلك.','Eine Fahrkarte nach Köln, bitte.','Fahrkarte مؤنثة: eine. وتسبق nach اسم المدينة الوجهة.',aliases:['Ich möchte eine Fahrkarte nach Köln, bitte.','Ich möchte eine Fahrkarte nach Köln.']),
     LinaMicroStep('٥ · ابنِ الجملة','رتّب الكلمات حسب النمط الذي تعلمته.','Eine Fahrkarte nach Berlin, bitte.','تذكرة إلى برلين من فضلك.','رتّب الكلمات لتقول: تذكرة إلى هامبورغ من فضلك','Eine Fahrkarte nach Hamburg, bitte.','ابدأ بالتذكرة ثم nach والوجهة واختم بـ bitte.',tokens:['Hamburg,','Fahrkarte','bitte.','Eine','nach']),
   ],
@@ -112,6 +113,23 @@ const linaGuidedLessons=<String,List<LinaMicroStep>>{
 
 };
 
+/// Lesson outcomes and contrastive reminders, independent of scoring.
+const linaGuidedFocus=<String,List<String>>{
+  'greetings':['أحيّي شخصًا بحسب الوقت وأعرّف بنفسي وأسأل عن اسمه.','Wie heißt du? / Wie heißen Sie?','du للمخاطبة غير الرسمية، وSie بحرف كبير للمخاطبة الرسمية. Gute Nacht للوداع قبل النوم، لا للتحية عند اللقاء مساءً.'],
+  'cafe':['أطلب مشروبًا بأدب وأوضح رغبتي في الحليب.','der Tee → einen Tee; das Wasser → ein Wasser','بعد möchte، تتحول ein إلى einen مع الاسم المذكر المفرد فقط. احفظ الاسم مع أداته.'],
+  'station':['أسأل عن محطة القطار وأطلب تذكرة إلى مدينة.','nach Berlin / in Berlin','nach مع وجهة مدينة، وin مع مكان وجودك. Bahnhof المحطة، وZug القطار.'],
+  'introduce':['أقول من أين أتيت وأين أسكن.','Ich komme aus Jordanien. Ich wohne in Berlin.','aus للأصل، وin لمكان السكن. Woher تسأل عن المصدر وWo عن المكان.'],
+  'family':['أقدم أفراد عائلتي وأتكلم عن إخوتي.','Das ist mein Bruder. Ich habe einen Bruder.','في التعريف mein Bruder؛ بعد habe يصبح المذكر المفرد einen Bruder. meine Schwester في التعريف وeine Schwester بعد habe.'],
+  'numbers':['أقرأ أسعارًا وأكتب الأعداد البسيطة.','24 = vierundzwanzig; 42 = zweiundvierzig','في الأعداد من 21 إلى 99 التي تجمع الآحاد والعشرات، نذكر الآحاد أولًا ثم und ثم العشرات، ونكتبها كلمة واحدة.'],
+  'time':['أخبر شخصًا بالوقت وأحدد موعدًا.','Es ist halb acht. / Ich komme um acht Uhr.','halb acht تعني 7:30، لا 8:30. نستخدم um عند تحديد وقت الموعد.'],
+  'food':['أطلب الطعام وأطلب الحساب وأرفض عرضًا بأدب.','Die Speisekarte, bitte. / Die Rechnung, bitte.','Speisekarte قائمة الطعام، أما Rechnung فهي الحساب. استخدم Nein, danke للرفض المهذب.'],
+  'shopping':['أسأل عن المقاس والسعر وأطلب تجربة الملابس.','Kann ich die Hose anprobieren?','في سؤال Kann ich يأتي المصدر anprobieren في نهاية الجملة، لا مباشرة بعد kann.'],
+  'directions':['أعطي توجيهات بسيطة للوصول إلى مكان.','Biegen Sie rechts ab. / Gehen Sie geradeaus.','abbiegen فعل منفصل في هذا الأمر: Biegen Sie … ab. وgeradeaus تعني إلى الأمام مباشرة.'],
+  'routine':['أصف يومي وأبدأ جملة بالوقت دون خطأ في ترتيب الفعل.','Ich stehe um acht Uhr auf. / Um acht Uhr stehe ich auf.','الفعل المصرف في الموضع الثاني في الجملة الخبرية الرئيسية؛ عبارة الوقت عنصر واحد، وauf في النهاية هنا.'],
+  'work':['أعرّف بمهنتي ومكان عملي.','Ich bin Lehrer. / Ich arbeite in Berlin.','بعد bin نذكر المهنة عادة بلا أداة في التعريف البسيط، وin قبل مدينة العمل.'],
+  'health':['أصف عرضًا وأقول متى بدأ وأنفي عرضًا آخر.','Ich habe seit gestern Fieber. / Ich habe kein Fieber.','مع seit والحالة المستمرة حتى الآن نستخدم المضارع في هذا المثال. kein Fieber ينفي وجود الحمى.'],
+};
+
 String linaGuidedProgressKey(Unit u)=>'studio.lina.guided.v1.${u.id}';
 int linaGuidedStage(Learning l,Unit u){
   final length=linaGuidedLessons[u.id]?.length??0;
@@ -173,6 +191,14 @@ class _LinaGuidedPageState extends State<LinaGuidedPage>{
         const SizedBox(height:12),
         LinaCoach(title:step.title,message:practice?'جرّب تطبيق القاعدة في موقف مختلف.':'لاحظ النمط قبل أن تجرّب بنفسك.',mood:checked?(right?'cheer':'retry'):'welcome'),
         const SizedBox(height:12),
+        if(!practice&&at==0&&linaGuidedFocus.containsKey(widget.unit.id))...[
+          GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+            heading('هدف الدرس'),Text(linaGuidedFocus[widget.unit.id]![0]),
+            ExpansionTile(tilePadding:EdgeInsets.zero,title:const Text('انتبه إلى الفرق'),children:[
+              german(linaGuidedFocus[widget.unit.id]![1]),Text(linaGuidedFocus[widget.unit.id]![2]),
+            ]),
+          ])),const SizedBox(height:12),
+        ],
         if(!practice)GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           heading('لاحظ كيف نقولها'),const SizedBox(height:8),Text(step.rule),
           const SizedBox(height:16),german(step.example,size:21),Text(step.translation),
@@ -202,6 +228,7 @@ class _LinaGuidedPageState extends State<LinaGuidedPage>{
               Text(right?'أحسنت!':'قارن وحاول مرة أخرى',style:TextStyle(color:auroraAccent(context),fontWeight:FontWeight.w800)),
               Text(step.why),
               if(!right)german(step.answer),
+              if(right&&step.needsWritingModel(answer))...[caption('إجابتك مقبولة. لاحظ الكتابة النموذجية للأحرف وعلامات الترقيم:'),german(step.answer)],
             ],
             if(!checked)TextButton(onPressed:()=>setState(()=>showModel=!showModel),child:Text(showModel?'أخفِ المثال':'أحتاج مساعدة')),
             if(showModel)...[german(step.example),Text(step.translation)],
