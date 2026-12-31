@@ -70,8 +70,8 @@ class _LinaLaunchGreetingState extends State<LinaLaunchGreeting> with WidgetsBin
   }
   static const sets=[
     ['Bienvenue · Benvenuto · Hola','Olá · Привет · 你好','こんにちは · 안녕하세요 · नमस्ते','Merhaba · Karibu'],
-    ['Welkom · Välkommen · Hej','خوش آمدید · שלום · Γεια σας','Xin chào · สวัสดี · Halo','Cześć · Ahoj · Bun venit'],
-    ['Selamat datang · Mabuhay','স্বাগতম · வணக்கம் · स्वागत छ','Ласкаво просимо · أهلاً','Tervetuloa · Velkommen'],
+    ['Welkom · Välkommen · Hej','خوش آمدید · Ciao · Γεια σας','Xin chào · สวัสดี · Halo','Cześć · Ahoj · Bun venit'],
+    ['Selamat datang · Mabuhay','স্বাগতম · வணக்கம் · स्वागत छ','Ласкаво просимо · Saluton','Tervetuloa · Velkommen'],
   ];
   late final greetings=sets[DateTime.now().second%sets.length];
   Widget staticGreeting()=>TweenAnimationBuilder<double>(
