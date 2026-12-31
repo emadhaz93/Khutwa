@@ -127,6 +127,8 @@ def verify_game_city_and_focus():
     # On the CI emulator only, grant the ordinary runtime permission rather
     # than relying on locale-specific Android permission-dialog labels.
     shell('pm', 'grant', PACKAGE, 'android.permission.POST_NOTIFICATIONS')
+    tap('تدرّب')
+    tap('العالم والألعاب', scroll=True)
     tap('Lina Game City', scroll=True, min_height=60)
     locate('Meine Stadt')
     capture('70-game-city')

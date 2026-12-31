@@ -64,6 +64,11 @@ void main(){
     expect(tester.widget<Text>(find.descendant(of:find.byType(PrismRatio).first,matching:find.byType(Text))).textDirection,TextDirection.ltr);
     expect(find.byType(GlassLessonHero),findsOneWidget);
     expect(tester.widget<Scaffold>(find.byType(Scaffold).first).extendBody,isFalse);
+    expect(find.byType(LinaDailyJourney),findsNothing);
+    await tester.scrollUntilVisible(find.text('خطة اليوم'),150,scrollable:find.byType(Scrollable).first);
+    await tester.ensureVisible(find.text('خطة اليوم'));await tester.pumpAndSettle();
+    await tester.tap(find.text('خطة اليوم'));await tester.pumpAndSettle();
+    expect(find.byType(LinaDailyJourney),findsOneWidget);
     await tester.scrollUntilVisible(find.byType(DailyHumanPhrase),180,scrollable:find.byType(Scrollable).first);
     expect(find.byType(DailyHumanPhrase),findsOneWidget);
     expect(tester.takeException(),isNull);
@@ -78,9 +83,12 @@ void main(){
     expect(find.byType(PrismSkillArt),findsWidgets);
     await tester.scrollUntilVisible(find.text('الكتابة'),180,scrollable:find.byType(Scrollable).first);
     expect(find.text('الكتابة'),findsOneWidget);
-    await tester.tap(find.byTooltip('رجوع إلى أقسام التدريب'));await tester.pumpAndSettle();
+    await tester.binding.handlePopRoute();await tester.pumpAndSettle();
     expect(find.text('مهارات اللغة'),findsOneWidget);
     await tester.scrollUntilVisible(find.text('مكتبة وأدوات'),150,scrollable:find.byType(Scrollable).first);
+    await Scrollable.ensureVisible(tester.element(find.text('مكتبة وأدوات')),alignment:.5);
+    await tester.pumpAndSettle();
+    expect(find.text('مكتبة وأدوات').hitTestable(),findsOneWidget);
     await tester.tap(find.text('مكتبة وأدوات'));await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('Lina Camera'),150,scrollable:find.byType(Scrollable).first);
     expect(find.text('Lina Camera'),findsOneWidget);

@@ -207,7 +207,6 @@ class _ShellState extends State<Shell>{
         const LinaAvatar(size:54),
         const SizedBox(width:12),
         Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-          caption('KHUTWA · LINA'),
           Text(l.name.isEmpty?'أهلًا بك':'أهلًا ${l.name}',maxLines:1,overflow:TextOverflow.ellipsis,
             style:TextStyle(fontSize:23,fontWeight:FontWeight.w800,color:shellInk)),
           caption(draft!=null?'نكمل من آخر تمرين.':'خطوة صغيرة كل يوم.'),
@@ -215,8 +214,6 @@ class _ShellState extends State<Shell>{
         IconButton(tooltip:'الوضع الليلي للواجهة',onPressed:()=>preference(nightPreference,!night),icon:Icon(night?Icons.light_mode_outlined:Icons.dark_mode_outlined,color:shellInk),constraints:const BoxConstraints(minWidth:44,minHeight:48),padding:EdgeInsets.zero),
         badge(l.level),
       ]),
-      const SizedBox(height:12),
-      WeekPulse(l:l),
       const SizedBox(height:12),
       GlassLessonHero(
         image:u.image,
@@ -226,23 +223,6 @@ class _ShellState extends State<Shell>{
         action:draft!=null?'تابع من حيث توقفت':l.completed.containsKey(u.id)?'أعد التدريب':'ابدأ التعلم',
         onTap:()=>draft!=null?resume(u):open(u),
       ),
-      if(l.level=='A1'&&draft==null&&done==0&&nextFoundationTopic(l)!=null)...[
-        const SizedBox(height:8),
-        GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.school_outlined),
-          title:const Text('جديد على الألمانية؟'),subtitle:caption('ابدأ بالأحرف والأصوات ثم تعلّم تكوين الجمل.'),
-          trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyFoundationPage(l:l)))),
-      ],
-      const SizedBox(height:8),
-      LinaDailyJourney(l:l,openLesson:()=>draft!=null?resume(u):open(u),
-        openRecall:()=>openExtra(AcademyDailyStudyPage(l:l)),openChallenge:()=>openExtra(DailyHub(l:l))),
-      DailyHumanPhrase(bank:dailyVoice),
-      if (due > 0) ...[
-        const SizedBox(height: 16),
-        ListTile(tileColor: night?const Color(0xff293d56):mint, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          leading: const Icon(Icons.refresh, color: teal), title: const Text('مراجعة اليوم'),
-          subtitle: Text('${l.due().length} تمارين · ${l.wordsDue().length} بطاقات${linaDue>0?' · $linaDue وحدات لينا':''}'),
-          trailing: const Icon(Icons.chevron_left), onTap: () => selectTab(1)),
-      ],
       const SizedBox(height: 14),
       InkWell(onTap: () => setState(() {showPath=true;browseLevel=l.level;search.clear();searching=false;}), borderRadius: BorderRadius.circular(20),
         child: GlassPanel(padding:const EdgeInsets.all(12),child:Row(children:[
@@ -253,15 +233,33 @@ class _ShellState extends State<Shell>{
           ])),const SizedBox(width:8),Icon(Icons.chevron_left,color:night?const Color(0xffd2b3ff):teal),
         ]))),
       const SizedBox(height:12),
-      heading('استكشف'),
-      const SizedBox(height:8),
-      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.extension_outlined),
-        title:const Text('Lina Game City'),subtitle:caption('مدينة لينا · مغامرات وألعاب تعليمية'),
-        trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyGameCity(l:l)))),
-      const SizedBox(height:8),
-      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.school_outlined),
-        title:const Text('جميع أقسام التدريب'),subtitle:caption('المهارات والأكاديمية والامتحانات والأدوات'),
-        trailing:const Icon(Icons.chevron_left),onTap:()=>selectTab(2))),
+      WeekPulse(l:l),
+      if(l.level=='A1'&&draft==null&&done==0&&nextFoundationTopic(l)!=null)...[
+        const SizedBox(height:8),
+        GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.school_outlined),
+          title:const Text('جديد على الألمانية؟'),subtitle:caption('ابدأ بالأحرف والأصوات ثم تعلّم تكوين الجمل.'),
+          trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyFoundationPage(l:l)))),
+      ],
+      if (due > 0) ...[
+        const SizedBox(height: 16),
+        ListTile(tileColor: night?const Color(0xff293d56):mint, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          leading: const Icon(Icons.refresh, color: teal), title: const Text('مراجعة اليوم'),
+          subtitle: Text('${l.due().length} تمارين · ${l.wordsDue().length} بطاقات${linaDue>0?' · $linaDue وحدات لينا':''}'),
+          trailing: const Icon(Icons.chevron_left), onTap: () => selectTab(1)),
+      ],
+      const SizedBox(height:16),
+      GlassPanel(padding:EdgeInsets.zero,child:ExpansionTile(
+        shape:const Border(),collapsedShape:const Border(),
+        leading:Icon(Icons.checklist_rounded,color:auroraAccent(context)),
+        title:const Text('خطة اليوم',style:TextStyle(fontWeight:FontWeight.w700)),
+        subtitle:caption('أنجزت ${linaDailyRoute(l,DateTime.now()).completed} من 3 مهام'),
+        children:[
+          LinaDailyJourney(l:l,openLesson:()=>draft!=null?resume(u):open(u),
+            openRecall:()=>openExtra(AcademyDailyStudyPage(l:l)),openChallenge:()=>openExtra(DailyHub(l:l))),
+        ],
+      )),
+      const SizedBox(height:16),
+      DailyHumanPhrase(bank:dailyVoice),
     ];
   }
 
@@ -372,7 +370,7 @@ class _ShellState extends State<Shell>{
   }
 
   Widget sectionLink(String title,String detail,IconData icon,VoidCallback action)=>Padding(
-    padding:const EdgeInsets.only(bottom:10),child:GlassPanel(child:ListTile(
+    padding:const EdgeInsets.only(bottom:10),child:GlassPanel(padding:const EdgeInsets.symmetric(horizontal:14,vertical:4),child:ListTile(
       contentPadding:EdgeInsets.zero,
       leading:CircleAvatar(radius:22,backgroundColor:auroraAccent(context).withValues(alpha:.14),
         child:Icon(icon,color:auroraAccent(context),size:23)),
@@ -383,14 +381,13 @@ class _ShellState extends State<Shell>{
   List<Widget> practiceHome(){
     final group=practiceGroup;
     if(group==null)return [
-      title('تدرّب مع لينا','اختر القسم ثم التدريب الذي يناسبك.'),
+      title('تدرّب مع لينا','اختر ما تريد التدرب عليه اليوم.'),
       const SizedBox(height:18),
       sectionLink('مهارات اللغة','محادثة · استماع · نطق · كتابة',Icons.forum_outlined,()=>choosePractice('skills')),
       sectionLink('الأكاديمية والمدرّس','شرح · قواعد · تأسيس · منهج لينا',Icons.school_outlined,()=>choosePractice('academy')),
       sectionLink('العالم والألعاب','المدينة · مغامرات · تحديات',Icons.location_city_outlined,()=>choosePractice('world')),
       sectionLink('الامتحانات والعمل','نماذج تدريبية · لغة مهنية',Icons.assignment_outlined,()=>choosePractice('exam')),
       sectionLink('مكتبة وأدوات','قاموس · كاميرا · قراءة · فيديو',Icons.local_library_outlined,()=>choosePractice('tools')),
-      const SizedBox(height:8),caption('تقدمك محفوظ في جميع الأقسام. اختر مهارة واحدة في كل جلسة.'),
     ];
     final label=switch(group){'skills'=>'مهارات اللغة','academy'=>'الأكاديمية والمدرّس','world'=>'العالم والألعاب','exam'=>'الامتحانات والعمل',_=>'مكتبة وأدوات'};
     return [
@@ -428,7 +425,7 @@ class _ShellState extends State<Shell>{
         sectionLink('Lina Game City','الخريطة والألعاب والمهمات اليومية',Icons.extension_outlined,()=>openExtra(AcademyGameCity(l:l))),
         sectionLink('ادخل المدينة','مواقف الحياة وجواز مدينة لينا',Icons.map_outlined,()=>openExtra(WorldPage(l:l))),
         sectionLink('دليل الحياة','عبارات تحتاجها في ألمانيا',Icons.travel_explore,()=>openExtra(LifeGuide(l:l))),
-        sectionLink('تحدي اليوم','خمس أسئلة مركزة',Icons.bolt_outlined,()=>openExtra(DailyHub(l:l))),
+        sectionLink(l.challengeDrafts.containsKey(l.challengeKey())?'تابع التحدّي':'تحدي اليوم','خمسة أسئلة مركّزة',Icons.bolt_outlined,()=>openExtra(DailyHub(l:l))),
         sectionLink('الأصدقاء والبطولات','Lina Social · الخدمات المتصلة',Icons.people_outline,()=>openExtra(AcademySocialPage(l:l))),
       ],
       if(group=='exam')...[
