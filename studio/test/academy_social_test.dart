@@ -17,12 +17,18 @@ void main(){
     expect(socialUsername('1lina'),isFalse);
     expect(socialUsername('abc'),isFalse);
     expect(socialLookup('a.b@example.com'),isFalse);
-    expect(linaSocialConfigured,isFalse);
+    expect(linaSocialConfigured,const bool.fromEnvironment('LINA_SOCIAL_PILOT'));
   });
-  testWidgets('public preview never requests account credentials',(tester)async{
+  testWidgets('public preview is closed and configured pilot offers email login',(tester)async{
     await tester.pumpWidget(const MaterialApp(home:AcademySocialPage()));await tester.pumpAndSettle();
-    expect(find.text('الخدمة مغلقة مؤقتًا'),findsOneWidget);
-    expect(find.byType(TextField),findsNothing);
+    if(linaSocialConfigured){
+      expect(find.text('البريد الإلكتروني'),findsOneWidget);
+      expect(find.text('أرسل رمز الدخول'),findsOneWidget);
+      expect(find.byType(TextField),findsOneWidget);
+    }else{
+      expect(find.text('الخدمة مغلقة مؤقتًا'),findsOneWidget);
+      expect(find.byType(TextField),findsNothing);
+    }
     expect(tester.takeException(),isNull);
   });
 }

@@ -162,3 +162,44 @@ jobs:
           name: Khutwa-Studio-0.7-Preview
           path: output/Khutwa-Studio-0.7.apk
           if-no-files-found: error
+
+      - name: Test and build separate closed social pilot
+        if: github.ref_name == 'codex/academy-foundation'
+        working-directory: build/studio
+        env:
+          LINA_PILOT_URL: https://xbpcabnmuzmrihbjejpa.supabase.co
+          # This is the verified publishable client key, NOT a secret/service key.
+          LINA_PILOT_KEY: sb_publishable_hvFDdcsPgrsI3RAj3gkL6Q_BYjbsGLR
+        run: |
+          set -euo pipefail
+          args=("--dart-define=LINA_SOCIAL_PILOT=true" "--dart-define=LINA_SOCIAL_URL=$LINA_PILOT_URL" "--dart-define=LINA_SOCIAL_KEY=$LINA_PILOT_KEY")
+          flutter test test/academy_social_test.dart "${args[@]}" --reporter expanded
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('android/app/build.gradle.kts')
+          text=p.read_text()
+          old='applicationId = "app.khutwa.lina.academy.studio"'
+          assert text.count(old)==1
+          p.write_text(text.replace(old,'applicationId = "app.khutwa.lina.academy.pilot"'))
+          manifest=Path('android/app/src/main/AndroidManifest.xml')
+          s=manifest.read_text()
+          assert 'android:label="Khutwa Lina"' in s
+          manifest.write_text(s.replace('android:label="Khutwa Lina"','android:label="Lina Pilot"'))
+          PY
+          flutter build apk --release "${args[@]}"
+      - name: Verify separate pilot APK
+        if: github.ref_name == 'codex/academy-foundation'
+        run: |
+          tool=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          apk=build/studio/build/app/outputs/flutter-apk/app-release.apk
+          "$tool" verify --verbose "$apk"
+          "$(dirname "$tool")/aapt" dump badging "$apk" > "$RUNNER_TEMP/lina-pilot-manifest.txt"
+          grep -F "package: name='app.khutwa.lina.academy.pilot' " "$RUNNER_TEMP/lina-pilot-manifest.txt"
+          mkdir -p output
+          cp "$apk" output/Khutwa-Lina-Pilot.apk
+      - uses: actions/upload-artifact@v4
+        if: github.ref_name == 'codex/academy-foundation'
+        with:
+          name: Khutwa-Lina-Closed-Pilot
+          path: output/Khutwa-Lina-Pilot.apk
+          if-no-files-found: error

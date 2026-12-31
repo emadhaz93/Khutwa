@@ -105,6 +105,7 @@ class LinaSocialClient{
 
 }
 String socialError(Object e){
+  if(e is FormatException)return 'تحقق من صيغة البيانات المدخلة وحاول مرة أخرى.';
   if(e is SocialFailure){
     if(e.status==401)return 'انتهت جلسة الدخول أو رمز التحقق. حاول تسجيل الدخول مجددًا.';
     if(e.status==403)return 'ليس لديك إذن لهذه العملية أو لم يتم تفعيل عضويتك التجريبية.';
@@ -123,13 +124,17 @@ class _AcademySocialPageState extends State<AcademySocialPage>{
   final api=LinaSocialClient();
   final email=TextEditingController(),otp=TextEditingController(),username=TextEditingController(),search=TextEditingController();
   bool sent=false,busy=false,allowed=false;
+  DateTime? resendAfter;
+  Timer? resendTimer;
+  bool get canResend=>resendAfter==null||!DateTime.now().isBefore(resendAfter!);
+  int get resendSeconds=>resendAfter==null?0:math.max(0,resendAfter!.difference(DateTime.now()).inSeconds+1);
   String? verifiedEmail;
   SocialRow? profile;
   List<SocialRow> friends=[],rooms=[];
   String status='',level='A1';
   bool get participating=>profile?['partner_opt_in']==true&&profile?['discoverable']==true;
-  @override void dispose(){api.dispose();for(final c in [email,otp,username,search]){c.dispose();}super.dispose();}
-  void reset(){allowed=false;profile=null;friends=[];rooms=[];sent=false;verifiedEmail=null;otp.clear();email.clear();username.clear();search.clear();status='';}
+  @override void dispose(){resendTimer?.cancel();api.dispose();for(final c in [email,otp,username,search]){c.dispose();}super.dispose();}
+  void reset(){resendTimer?.cancel();resendAfter=null;allowed=false;profile=null;friends=[];rooms=[];sent=false;verifiedEmail=null;otp.clear();email.clear();username.clear();search.clear();status='';}
   Future<void> run(Future<void> Function() action)async{
     if(busy)return;setState(()=>busy=true);
     try{await action();}catch(e){if(mounted)setState((){if(!api.signedIn&&profile!=null)reset();status=socialError(e);});}
@@ -142,11 +147,20 @@ class _AcademySocialPageState extends State<AcademySocialPage>{
     final g=p==null?<SocialRow>[]:await api.rooms();
     if(mounted)setState((){allowed=member;profile=p;friends=f;rooms=g;});
   }
+  Future<void> requestCode(String address)async{
+    if(!RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(address)||address.length>254)throw const FormatException('Email');
+    if(!canResend)return;
+    await api.sendCode(address);
+    if(!mounted)return;
+    setState((){sent=true;verifiedEmail=address;resendAfter=DateTime.now().add(const Duration(seconds:60));status='إذا كان بريدك ضمن المدعوين فستصلك رسالة رمز الدخول.';});
+    resendTimer?.cancel();
+    resendTimer=Timer.periodic(const Duration(seconds:1),(timer){if(!mounted||canResend){timer.cancel();}if(mounted)setState((){});});
+  }
   Future<void> confirm()async{
     final address=verifiedEmail;
     if(address==null||!RegExp(r'^\d{6,10}$').hasMatch(otp.text.trim()))throw const FormatException('Invalid code');
     await api.verify(address,otp.text.trim());if(!mounted)return;
-    otp.clear();setState((){profile=null;allowed=false;friends=[];rooms=[];status='تم التحقق من البريد.';});await load();
+    resendTimer?.cancel();otp.clear();setState((){profile=null;allowed=false;friends=[];rooms=[];status='تم التحقق من البريد.';});await load();
   }
   Future<void> openChat(int thread,String name,{bool room=false})async{
     await Navigator.push(context,MaterialPageRoute(builder:(_)=>_LinaChat(api:api,thread:thread,name:name,room:room)));
@@ -166,9 +180,9 @@ class _AcademySocialPageState extends State<AcademySocialPage>{
       PrismAction(label:sent?'تحقق من الرمز':'أرسل رمز الدخول',icon:Icons.mail_outline,onTap:busy?null:()=>run(()async{
         if(sent){await confirm();return;}
         final address=email.text.trim();
-        if(!address.contains('@')||address.length>254)throw const FormatException('Email');
-        await api.sendCode(address);if(mounted)setState((){sent=true;verifiedEmail=address;status='إذا كان بريدك ضمن المدعوين فستصلك رسالة رمز الدخول.';});
+        await requestCode(address);
       })),
+      if(sent)TextButton(onPressed:busy||!canResend?null:()=>run(()=>requestCode(verifiedEmail!)),child:Text(canResend?'إعادة إرسال الرمز':'إعادة الإرسال بعد $resendSeconds ثانية')),
       if(sent)TextButton(onPressed:busy?null:()=>setState(reset),child:const Text('استخدم بريدًا آخر')),
     ]else...[
       TextButton(onPressed:busy?null:()=>run(()async{try{await api.signOut();}finally{if(mounted)setState(reset);}}),child:const Text('تسجيل الخروج')),
