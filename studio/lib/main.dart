@@ -61,6 +61,7 @@ part 'academy_radio_career.dart';
 part 'academy_time_machine.dart';
 part 'academy_city_map.dart';
 part 'academy_city_rooms.dart';
+part 'academy_update.dart';
 part 'academy_social.dart';
 part 'academy_life_missions.dart';
 part 'academy_daily_study.dart';
@@ -87,7 +88,7 @@ class KhutwaApp extends StatelessWidget{
       value: SystemUiOverlayStyle.dark.copyWith(
         statusBarColor:Colors.transparent, statusBarIconBrightness:Brightness.dark,
         systemNavigationBarColor:Colors.white,systemNavigationBarIconBrightness:Brightness.dark),
-      child:child!),
+      child:linaUpdateConfigured?LinaUpdateGate(child:child!,check:()=>linaCheckUpdate(learning),openStore:linaOpenUpdateStore):child!),
     supportedLocales:const [Locale('ar'),Locale('en')],
     localizationsDelegates:GlobalMaterialLocalizations.delegates,
     theme:ThemeData(useMaterial3:true,colorScheme:ColorScheme.fromSeed(seedColor:teal,surface:cream),scaffoldBackgroundColor:cream,fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans'],

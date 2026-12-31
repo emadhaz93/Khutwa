@@ -69,7 +69,12 @@ cd "$dest"
 flutter pub get
 flutter analyze --no-fatal-infos
 flutter test --reporter expanded
-flutter build appbundle --release --build-name 1.0.0 --build-number "$version_code"
+# Disabled unless the owner configures a verified HTTPS policy endpoint for this release.
+update_args=()
+if [[ -n "${LINA_UPDATE_POLICY_URL:-}" ]]; then
+  update_args+=("--dart-define=LINA_UPDATE_POLICY_URL=$LINA_UPDATE_POLICY_URL")
+fi
+flutter build appbundle --release --build-name 1.0.0 --build-number "$version_code" "${update_args[@]}"
 )
 mkdir -p "$dest/output"
 bundle="$dest/output/Khutwa-Lina-1.0-UNSIGNED.aab"

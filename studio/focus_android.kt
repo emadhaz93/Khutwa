@@ -35,6 +35,35 @@ class MainActivity : FlutterActivity() {
                 else -> result.notImplemented()
             }
         }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "khutwa/update").setMethodCallHandler { call, result ->
+            when (call.method) {
+                "version" -> {
+                    try {
+                        @Suppress("DEPRECATION")
+                        val info = packageManager.getPackageInfo(packageName, 0)
+                        @Suppress("DEPRECATION")
+                        val code = if (Build.VERSION.SDK_INT >= 28) info.longVersionCode else info.versionCode.toLong()
+                        result.success(mapOf("package" to packageName, "versionCode" to code))
+                    } catch (_: Exception) {
+                        result.error("VERSION", "Installed version unavailable", null)
+                    }
+                }
+                "openStore" -> {
+                    val market = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("market://details?id=" + packageName))
+                    market.setPackage("com.android.vending")
+                    try {
+                        startActivity(market)
+                        result.success(true)
+                    } catch (_: ActivityNotFoundException) {
+                        try {
+                            startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://play.google.com/store/apps/details?id=" + packageName)))
+                            result.success(true)
+                        } catch (_: Exception) { result.success(false) }
+                    } catch (_: Exception) { result.success(false) }
+                }
+                else -> result.notImplemented()
+            }
+        }
         if (FocusReminder.enabled(this) && FocusReminder.allowed(this)) FocusReminder.schedule(this)
     }
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
