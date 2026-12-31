@@ -22,7 +22,6 @@ List<CityActivity> linaCityActivities(Learning l)=><CityActivity>[
         ('Lina Brain','بطاقات مقلوبة لتقوية استرجاع مواقع الكلمات ومعانيها',Icons.grid_view_rounded,const Color(0xffb5b2f4),AcademyBrainGame(l:l)),
         ('Lina Battle','منافسة لاعبين على نفس الهاتف · دون حسابات أو إنترنت',Icons.emoji_events_outlined,const Color(0xfff5d486),AcademyLocalBattle(l:l)),
         ('سباق الذاكرة','اختبر سرعتك دون عدّ تنازلي، وحاول تحسين رقمك الشخصي',Icons.speed_rounded,const Color(0xfff5d486),AcademyMemoryGame(l:l,initialTimed:true)),
-        ('الحفظ السريع · 3D','شاهد الكرة وتذكّر حرف الجر',Icons.view_in_ar_rounded,const Color(0xffb5b2f4),SpatialRecall(l:l)),
         ('حديقة الذاكرة','احفظ 6 كلمات من مستواك ثم استرجع معانيها',Icons.psychology_outlined,const Color(0xffb5b2f4),AcademyMemoryGame(l:l)),
         ('مختبر الاسترجاع','استرجع الكلمة الألمانية كتابةً من معناها',Icons.edit_note_rounded,const Color(0xfff5d486),AcademyRecallGame(l:l)),
         ('برج الجمل','كوّن جملًا صحيحة من A1 إلى C2',Icons.extension_outlined,const Color(0xff8ddbd7),AcademyGamesHub(l:l)),
@@ -31,6 +30,7 @@ List<CityActivity> linaCityActivities(Learning l)=><CityActivity>[
         ('ساحة المغامرات','تحديات المحادثة في مدينة لينا',Icons.location_city_rounded,const Color(0xffa8c8fb),WorldPage(l:l)),
         ('تحدّي اليوم','خمسة أسئلة من المنهج',Icons.bolt_outlined,const Color(0xfff5d486),DailyHub(l:l)),
         ('منارة التركيز','إشعار يومي اختياري بسؤال قصير',Icons.notifications_none,const Color(0xffa9d9b4),const AcademyFocusSettings()),
+        ('الحفظ السريع · 3D','شاهد الكرة وتذكّر حرف الجر',Icons.view_in_ar_rounded,const Color(0xffb5b2f4),SpatialRecall(l:l)),
       ];
 
 class LinaDistrict{
@@ -47,7 +47,7 @@ const linaDistricts=[
   LinaDistrict('home','المنزل','Zuhause',Color(0xfff0bd78),Icons.home_rounded,0,0,[5,1,9]),
   LinaDistrict('school','الأكاديمية','Akademie',Color(0xff7c9fdf),Icons.school_rounded,1,0,[4,15,8,16,21,22]),
   LinaDistrict('adventure','المغامرات','Abenteuer',Color(0xffad97dc),Icons.explore_rounded,0,1,[0,2,3,14,25]),
-  LinaDistrict('arcade','الألعاب','Spielpark',Color(0xffe397b4),Icons.sports_esports_rounded,1,1,[6,13,17,18,19,20,23,24]),
+  LinaDistrict('arcade','الألعاب','Spielpark',Color(0xffe397b4),Icons.sports_esports_rounded,1,1,[28,6,13,17,18,19,20,23,24]),
   LinaDistrict('media','الإعلام','Medien',Color(0xff89bfc7),Icons.radio_rounded,0,2,[7,10]),
   LinaDistrict('work','الحياة والعمل','Beruf',Color(0xff86be9d),Icons.work_rounded,1,2,[11,12,26,27]),
 ];
