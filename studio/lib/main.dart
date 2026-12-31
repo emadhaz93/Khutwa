@@ -60,6 +60,7 @@ part 'academy_adventure.dart';
 part 'academy_radio_career.dart';
 part 'academy_time_machine.dart';
 part 'academy_city_map.dart';
+part 'academy_city_rooms.dart';
 part 'academy_social.dart';
 part 'academy_life_missions.dart';
 part 'academy_daily_study.dart';

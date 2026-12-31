@@ -247,6 +247,11 @@ class _AcademyGameCityState extends State<AcademyGameCity>{
         ])),
         if(!moving&&district!=null)...[
           const SizedBox(height:8),
+          GlassPanel(child:ListTile(
+            key:const ValueKey('city-enter-room'),leading:Icon(district!.icon,color:auroraAccent(context)),title:const Text('ادخل المبنى'),
+            subtitle:caption('اكتشف الأشياء وتعلّم أسماءها داخل المكان'),trailing:const Icon(Icons.door_front_door_outlined),
+            onTap:()async{await Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyCityRoom(l:widget.l,room:cityRooms.firstWhere((v)=>v.id==district!.id))));if(mounted)setState((){});},
+          )),
           for(final i in district!.activities)activity(i),
         ],
       ]else...[

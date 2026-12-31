@@ -54,7 +54,7 @@ def locate(needle, *, scroll=False, attempts=8, package=PACKAGE, min_height=1):
     for attempt in range(attempts):
         try:
             items = nodes(package)
-        except (subprocess.CalledProcessError, ET.ParseError):
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired, ET.ParseError):
             time.sleep(1)
             continue
         for label, (x, y, right, bottom) in sorted(items, key=lambda v: len(v[0])):
@@ -212,7 +212,7 @@ def run():
     tap('ابدأ رحلتي', scroll=True)
     locate('ابدأ التعلم', scroll=True)
     capture('03-home')
-    if PACKAGE == 'app.khutwa.lina.academy.studio':
+    if PACKAGE in {'app.khutwa.lina.academy.studio', 'app.khutwa.validation.lina'}:
         verify_game_city_and_focus()
     tap('المسار', scroll=True)
     locate('في المقهى', scroll=True)
@@ -303,6 +303,14 @@ if __name__ == '__main__':
     try:
         run()
     except Exception:
-        capture('failure')
-        print(shell('logcat', '-d', '-t', 80, 'AndroidRuntime:E', 'flutter:E', '*:S'))
+        # Do not replace the original failure when the emulator transport has died.
+        for label, diagnostic in [
+            ('devices', lambda: adb('devices', '-l').decode()),
+            ('screenshot', lambda: capture('failure')),
+            ('logcat', lambda: shell('logcat', '-d', '-t', 120, 'AndroidRuntime:E', 'flutter:E', '*:S')),
+        ]:
+            try:
+                print(label, diagnostic(), flush=True)
+            except Exception as exc:
+                print(f'Diagnostic {label} unavailable: {exc!r}', flush=True)
         raise

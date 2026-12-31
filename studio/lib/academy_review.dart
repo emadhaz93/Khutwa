@@ -79,6 +79,10 @@ List<AcademyWeakness> academyWeaknesses(Learning l){
     final n=trip.gates.indexed.where((e)=>academyLastAnswer(l,'time_machine',timeGateId(trip,e.$1))==false).length;
     if(n>0)result.add(AcademyWeakness('time:${trip.id}','آلة الزمن اللغوية',trip.title,n,()=>AcademyTimePage(l:l,trip:trip)));
   }
+  for(final room in cityRooms){
+    final wrong=room.objects.where((o)=>academyLastAnswer(l,'city_objects',cityObjectId(room,o))==false).length;
+    if(wrong>0)result.add(AcademyWeakness('city-objects:${room.id}','داخل المدينة',room.title,wrong,()=>AcademyCityRoom(l:l,room:room)));
+  }
   final check=AcademyCheckResult.load(l);
   if(check!=null&&check.reviewUnits.isNotEmpty)result.add(AcademyWeakness('foundation-check','الاختبارات','اختبار الأساسيات A1',check.reviewUnits.length,()=>AcademyCheckPage(l:l)));
   return result;

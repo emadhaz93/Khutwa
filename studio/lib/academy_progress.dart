@@ -61,6 +61,7 @@ class _AcademyProgressPageState extends State<AcademyProgressPage>{
           title:const Text('حصتي اليومية مع لينا'),subtitle:caption(dailyStudyStatus(l)),
           trailing:const Icon(Icons.chevron_left),onTap:()=>open(AcademyDailyStudyPage(l:l)))),
         const SizedBox(height:8),
+        completion('داخل مباني المدينة',cityRooms.where((r)=>cityRoomDone(l,r)).length,cityRooms.length,'تعرّف على الأشياء في المشهد من معناها الألماني.',AcademyGameCity(l:l)),
         completion('جولة بريد لينا',linaDeliveryAt(l),linaCityDeliveries.length,'اتبع التعليمات الألمانية واختر المبنى الصحيح.',AcademyGameCity(l:l)),
         evidence('آلة الزمن اللغوية',academyEvidence(l,'time_machine',linaTimeTrips.expand((t)=>t.gates.indexed.map((e)=>timeGateId(t,e.$1)))),
           'تمييز الزمن ومعنى الجمل في سياق قصصي.',()=>open(AcademyTimeHub(l:l))),
