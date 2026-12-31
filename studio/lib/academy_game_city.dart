@@ -464,7 +464,7 @@ class _TableScene extends CustomPainter{
       for(final z in [-.6,.6]){box(x,-.4,z,.09,.76,.09);}
     }
     box(0,.43,0,1.36,.10,.88);
-    final x=target==2?2.0:0.0,y=target==0?.91:-.78;
+    final x=target==2?2.0:0.0,y=target==0 ? 0.91 : -0.78;
     final center=project(x,y,0),radius=.38*scale*10/(10-depth(x,0)*.94-y*.34);
     parts.sort((a,b)=>a.$1.compareTo(b.$1));
     for(final part in parts){part.$2();}
