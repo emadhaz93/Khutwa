@@ -10,7 +10,8 @@ bool validSocialEndpoint(String value){
 }
 bool get linaSocialConfigured=>_socialPilot&&validSocialEndpoint(_socialUrl)&&_socialKey.startsWith('sb_publishable_');
 bool socialUsername(String s)=>RegExp(r'^[a-z][a-z0-9_]{3,23}$').hasMatch(s);
-bool socialLinaId(String s)=>RegExp(r'^[1-9][0-9]{11}
+bool socialLinaId(String s)=>RegExp(r'^[1-9][0-9]{11}$').hasMatch(s);
+bool socialLookup(String s)=>socialUsername(s)||socialLinaId(s);
 bool socialUuid(String s)=>RegExp(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$').hasMatch(s);
 class SocialFailure implements Exception{
   const SocialFailure(this.status);
