@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:studio/main.dart';
@@ -19,5 +20,15 @@ void main(){
    expect(find.text('التقط صورة'),findsOneWidget);
    await tester.enterText(find.byType(TextField),'Guten Morgen');await tester.pumpAndSettle();
    expect(tester.takeException(),isNull);
+ });
+ testWidgets('sample uses native OCR channel and displays recognized words',(tester)async{
+   final l=(await tester.runAsync(()=>Learning.load()))!;
+   final messenger=TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+   messenger.setMockMethodCallHandler(linaOcrChannel,(call)async{expect(call.method,'sample');return 'Guten Morgen';});
+   addTearDown(()=>messenger.setMockMethodCallHandler(linaOcrChannel,null));
+   await tester.pumpWidget(MaterialApp(home:AcademyCameraPage(l:l)));await tester.pumpAndSettle();
+   final button=find.text('جرّب صورة تعليمية جاهزة');await tester.ensureVisible(button);await tester.tap(button);await tester.pumpAndSettle();
+   expect(find.textContaining('تم استخراج النص'),findsOneWidget);
+   expect(tester.widget<TextField>(find.byType(TextField)).controller!.text,'Guten Morgen');
  });
 }

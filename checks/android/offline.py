@@ -197,6 +197,18 @@ def verify_game_city_and_focus():
     print('Game city and real Android notification action verified.',flush=True)
 
 
+def verify_camera_sample():
+    # The actual production feature renders and recognizes a German sample bitmap.
+    tap('تدرّب')
+    tap('Lina Camera', scroll=True, min_height=45)
+    tap('جرّب صورة تعليمية جاهزة', scroll=True, min_height=45)
+    locate('تم استخراج النص', scroll=True, attempts=16)
+    locate('Guten Morgen', scroll=True, attempts=12)
+    capture('78-camera-native-offline')
+    shell('input', 'keyevent', 'BACK')
+    print('Bundled native Latin OCR recognized German sample offline.', flush=True)
+
+
 def run():
     assert shell('getprop', 'ro.kernel.qemu') == '1'
     assert shell('settings', 'get', 'global', 'airplane_mode_on') == '1'
@@ -213,6 +225,8 @@ def run():
     locate('ابدأ التعلم', scroll=True)
     capture('03-home')
     if PACKAGE in {'app.khutwa.lina.academy.studio', 'app.khutwa.validation.lina'}:
+        verify_camera_sample()
+        tap('الرئيسية')
         verify_game_city_and_focus()
     tap('المسار', scroll=True)
     locate('في المقهى', scroll=True)

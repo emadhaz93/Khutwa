@@ -64,6 +64,7 @@ class MainActivity : FlutterActivity() {
                 else -> result.notImplemented()
             }
         }
+        LinaOcr.install(this, flutterEngine.dartExecutor.binaryMessenger)
         if (FocusReminder.enabled(this) && FocusReminder.allowed(this)) FocusReminder.schedule(this)
     }
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {

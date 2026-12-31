@@ -4,6 +4,9 @@ class LinaCameraWord{
   const LinaCameraWord(this.german,this.arabic);
   final String german,arabic;
 }
+const linaOcrChannel=MethodChannel('khutwa/ocr');
+Future<String> linaReadImage(String path)async=>(await linaOcrChannel.invokeMethod<String>('recognize',{'path':path}))??'';
+Future<String> linaReadSample()async=>(await linaOcrChannel.invokeMethod<String>('sample'))??'';
 String linaCameraNormalize(String text)=>text.toLowerCase().replaceAll(RegExp(r'[^a-zäöüß0-9]+'),' ').trim();
 List<LinaCameraWord> linaCameraMatches(Learning l,String text){
   final normalized=' ${linaCameraNormalize(text)} ';
@@ -30,22 +33,28 @@ class _AcademyCameraPageState extends State<AcademyCameraPage>{
   List<LinaCameraWord> matches=[];
   @override void dispose(){controller.dispose();super.dispose();}
   void findWords(){setState(()=>matches=linaCameraMatches(widget.l,controller.text));}
+  void showResult(String text){
+    if(!mounted)return;
+    final value=String.fromCharCodes(text.runes.take(5000));
+    controller.text=value;
+    setState((){matches=linaCameraMatches(widget.l,value);status=value.trim().isEmpty?'لم يتم العثور على نص واضح. جرّب صورة أقرب وإضاءة أفضل.':'تم استخراج النص. راجعه وعدّل أي خطأ قبل التدريب.';});
+  }
+  Future<void> sample()async{
+    if(busy)return;
+    setState((){busy=true;status='';});
+    try{showResult(await linaReadSample());}catch(_){if(mounted)setState(()=>status='تعذر قراءة المثال. حاول مجددًا.');}
+    finally{if(mounted)setState(()=>busy=false);}
+  }
   Future<void> scan(ImageSource source)async{
     if(busy)return;
     setState((){busy=true;status='';});
-    XFile? photo;TextRecognizer? recognizer;
+    XFile? photo;
     try{
       photo=await picker.pickImage(source:source,maxWidth:2200,maxHeight:2200,imageQuality:95,requestFullMetadata:false);
       if(photo==null)return;
-      recognizer=TextRecognizer(script:TextRecognitionScript.latin);
-      final result=await recognizer.processImage(InputImage.fromFilePath(photo.path));
-      if(!mounted)return;
-      final value=String.fromCharCodes(result.text.runes.take(5000));
-      controller.text=value;
-      setState((){matches=linaCameraMatches(widget.l,value);status=value.trim().isEmpty?'لم يتم العثور على نص واضح. جرّب صورة أقرب وإضاءة أفضل.':'تم استخراج النص. راجعه وعدّل أي خطأ قبل التدريب.';});
+      showResult(await linaReadImage(photo.path));
     }catch(_){if(mounted)setState(()=>status='تعذر قراءة الصورة. يمكنك اختيار صورة أخرى أو كتابة النص بنفسك.');}
     finally{
-      try{await recognizer?.close();}catch(_){}
       // A camera capture is an app-cache file. Never remove a gallery original.
       if(source==ImageSource.camera&&photo!=null){try{await File(photo.path).delete();}catch(_){}}
       if(mounted)setState(()=>busy=false);
@@ -56,6 +65,7 @@ class _AcademyCameraPageState extends State<AcademyCameraPage>{
     const SizedBox(height:12),
     PrismAction(label:'التقط صورة',icon:Icons.camera_alt_outlined,onTap:busy?null:()=>scan(ImageSource.camera)),
     PrismAction(label:'اختر صورة من الهاتف',icon:Icons.photo_library_outlined,onTap:busy?null:()=>scan(ImageSource.gallery)),
+    PrismAction(label:'جرّب صورة تعليمية جاهزة',icon:Icons.image_outlined,onTap:busy?null:sample),
     if(busy)const LinearProgressIndicator(),
     if(status.isNotEmpty)Text(status),
     const SizedBox(height:10),
