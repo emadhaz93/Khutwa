@@ -15,16 +15,15 @@ class _PrismOnboardingState extends State<PrismOnboarding>{
   late String level=widget.l.level,native=widget.l.nativeLanguage,purpose=widget.l.learningPurpose;
   late int minutes=widget.l.dailyMinutes;
   late Set<String> skills={...widget.l.focusSkills};
-  int step=0;
+  late bool showPreferences=widget.l.started;
   bool busy=false;
   String error='';
   int get goal=>minutes<=5?1:minutes<=10?2:3;
   @override void dispose(){name.dispose();super.dispose();}
-  void back(){if(busy)return;FocusScope.of(context).unfocus();if(step==0){widget.onBack();}else{setState(()=>step--);}}
+  void back(){if(busy)return;FocusScope.of(context).unfocus();widget.onBack();}
   Future<void> next()async{
     if(busy)return;
     FocusScope.of(context).unfocus();
-    if(step<2){setState(()=>step++);return;}
     final l=widget.l;
     final old=(l.name,l.level,l.goal,l.started,l.nativeLanguage,l.learningPurpose,l.dailyMinutes,l.focusSkills);
     setState((){busy=true;error='';});
@@ -62,70 +61,55 @@ class _PrismOnboardingState extends State<PrismOnboarding>{
       const SizedBox(height:8),...children,
     ]));
   Widget choices(List<Widget> items)=>Wrap(spacing:7,runSpacing:5,children:items);
-  List<Widget> identity()=>[
-    section('لغة الواجهة',Icons.language_rounded,[
-      choices([pick('العربية',true,(){}),pick('English · لاحقًا',false,null),pick('Deutsch · لاحقًا',false,null)]),
-      caption('المحتوى الحالي بالألمانية مع شرح عربي.'),
+  List<Widget> preferences()=>[
+    section('هدفك من الألمانية',Icons.flag_outlined,[
+      choices([for(final entry in prismPurposes.entries)pick(entry.value,purpose==entry.key,()=>setState(()=>purpose=entry.key))]),
     ]),
-    section('لغتك الأم',Icons.person_outline,[
+    section('وقت يومي مناسب لك',Icons.schedule,[
+      choices([for(final n in [5,10,15,20])pick('$n',minutes==n,()=>setState(()=>minutes=n))]),
+      caption('بالدقائق · يمكنك تغييره لاحقًا.'),
+    ]),
+    section('مهارات إضافية',Icons.track_changes,[
+      choices([for(final entry in prismSkills.entries)pick(entry.value,skills.contains(entry.key),()=>setState((){if(skills.contains(entry.key)){skills.remove(entry.key);}else{skills.add(entry.key);}}))]),
+    ]),
+    section('لغتك الأم',Icons.language_outlined,[
       choices([for(final entry in prismNative.entries)pick(entry.value,native==entry.key,()=>setState(()=>native=entry.key))]),
     ]),
-    section('مستواك الحالي',Icons.bar_chart_rounded,[
-      choices([for(final band in Learning.levels)pick(band,level==band,()=>setState(()=>level=band))]),
-      caption(bandHints[Learning.levels.indexOf(level)]),
-      caption('إذا كنت مبتدئًا اختر A1. وإذا لم تعرف مستواك، جرّب اختبار البداية الاختياري.'),
-      OutlinedButton.icon(onPressed:busy?null:placement,icon:const Icon(Icons.quiz_outlined),label:const Text('ساعدني في اختيار المستوى')),
-    ]),
-    GlassPanel(padding:const EdgeInsets.all(10),child:TextField(controller:name,maxLength:30,enabled:!busy,decoration:const InputDecoration(labelText:'الاسم (اختياري)',hintText:'كيف نناديك؟',counterText:'',border:OutlineInputBorder()))),
-  ];
-  List<Widget> goals()=>[
-    section('سبب التعلّم',Icons.flag_outlined,[
-      choices([for(final entry in prismPurposes.entries)pick(entry.value,purpose==entry.key,()=>setState(()=>purpose=entry.key),icon:const {'life':Icons.local_cafe_outlined,'work':Icons.work_outline,'study':Icons.school_outlined,'travel':Icons.flight_takeoff,'exam':Icons.workspace_premium_outlined}[entry.key])]),
-    ]),
-    section('كم دقيقة يوميًا؟',Icons.schedule,[
-      choices([for(final n in [5,10,15,20])pick(n==20?'20+':'$n',minutes==n,()=>setState(()=>minutes=n))]),
-      caption('مدة مستهدفة؛ هدف التطبيق المقابل: ${goalLabels[goal-1]}. الوقت الفعلي يختلف حسب الدرس.'),
-    ]),
-    section('ما المهارات التي تريد التركيز عليها؟',Icons.track_changes,[
-      choices([for(final entry in prismSkills.entries)pick(entry.value,skills.contains(entry.key),()=>setState((){if(skills.contains(entry.key)){skills.remove(entry.key);}else{skills.add(entry.key);}}),icon:const {'talk':Icons.forum_outlined,'listen':Icons.headphones_rounded,'pronounce':Icons.mic_none,'read':Icons.local_library_outlined,'write':Icons.edit_note_rounded}[entry.key])]),
-      caption('يمكنك اختيار أكثر من مهارة أو تركها كلها.'),
-    ]),
-  ];
-  List<Widget> summary()=>[
-    section('خطتك الشخصية',Icons.auto_awesome,[
-      Text('المستوى: $level',style:TextStyle(color:auroraInk(context),fontWeight:FontWeight.w700)),
-      Text('الهدف: ${prismPurposes[purpose]}'),
-      Text('الوقت المستهدف: $minutes دقيقة يوميًا · ${goalLabels[goal-1]}'),
-      Text('التركيز: ${skills.isEmpty?'جميع المهارات':skills.map((s)=>prismSkills[s]).join('، ')}'),
-      caption('مستوى بداية تختاره بنفسك أو بمساعدة الاختبار الكتابي. يمكنك تعديله دون فقد تقدمك.'),
-    ]),
-    section('لمحة عن رحلتك الأولى',Icons.route_outlined,[
-      for(final u in widget.l.forLevel(level).take(3))Padding(padding:const EdgeInsets.only(bottom:7),child:Row(children:[
-        SizedBox(width:52,height:42,child:ClipRRect(borderRadius:BorderRadius.circular(11),child:Image.asset(u.image,fit:BoxFit.cover,errorBuilder:(_,__,___)=>const Icon(Icons.book)))),
-        const SizedBox(width:8),Expanded(child:Text(u.title)),
-      ])),
-    ]),
-    section('اقتراحات لك',Icons.lightbulb_outline,[
-      Text(skills.contains('listen')?'استمع إلى عبارة اليوم والتسجيلات البشرية.':skills.contains('pronounce')?'ابدأ بمختبر النطق وسجّل محاولتك.':skills.contains('write')?'جرّب تدريب الكتابة بعد الدرس.':skills.contains('read')?'اقرأ قصة قصيرة من مكتبة مستواك.':'جرّب المحادثات ومواقف مدينة لينا.'),
-      caption('راجع أخطاءك بانتظام، وابدأ تحدّي اليوم عند توفر وقت إضافي.'),
-    ]),
+    TextField(controller:name,maxLength:30,enabled:!busy,decoration:const InputDecoration(labelText:'الاسم (اختياري)',hintText:'كيف نناديك؟',counterText:'',border:OutlineInputBorder())),
   ];
   @override Widget build(BuildContext context)=>PopScope(canPop:false,onPopInvokedWithResult:(popped,_) {if(!popped)back();},child:Scaffold(
-    body:GlassBackdrop(child:SafeArea(bottom:false,child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:550),child:Column(children:[
-      Padding(padding:const EdgeInsets.fromLTRB(16,10,16,4),child:Row(children:[
-        IconButton(tooltip:'رجوع',onPressed:busy?null:back,icon:const Icon(Icons.arrow_back)),
-        Expanded(child:Column(children:[PrismRatio(done:step+1,total:3),const SizedBox(height:5),progress((step+1)/3)])),
-        const SizedBox(width:12),LinaAvatar(size:65,mood:step==2?'cheer':'welcome'),
-      ])),
-      Expanded(child:ListView(key:ValueKey(step),padding:const EdgeInsets.fromLTRB(16,8,16,16),keyboardDismissBehavior:ScrollViewKeyboardDismissBehavior.onDrag,children:[
-        Text(const ['خلّينا نعرفك','ما هدفك من التعلّم؟','هذا مسارك المقترح'][step],style:TextStyle(fontSize:25,fontWeight:FontWeight.w800,color:auroraInk(context))),
-        caption(const ['لنخصّص مسارك التعليمي.','اختياراتك تساعدك على البدء.','كل خطوة صغيرة تقرّبك من هدفك.'][step]),
-        const SizedBox(height:12),
-        for(final child in (step==0?identity():step==1?goals():summary()))Padding(padding:const EdgeInsets.only(bottom:10),child:child),
+    appBar:AppBar(leading:IconButton(tooltip:'رجوع',onPressed:busy?null:back,icon:const Icon(Icons.arrow_back)),title:Text(widget.l.started?'تعديل خطتي':'خطوتك الأولى')),
+    body:GlassBackdrop(child:SafeArea(bottom:false,child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:550),child:ListView(
+      padding:const EdgeInsets.fromLTRB(16,10,16,20),keyboardDismissBehavior:ScrollViewKeyboardDismissBehavior.onDrag,children:[
+        Text('من أين نبدأ؟',style:TextStyle(fontSize:28,fontWeight:FontWeight.w800,color:auroraInk(context))),
+        caption('اختر نقطة البداية. باقي الاختيارات اختيارية.'),
+        const SizedBox(height:16),
+        for(final band in Learning.levels)Padding(padding:const EdgeInsets.only(bottom:7),child:GlassPanel(
+          padding:const EdgeInsets.symmetric(horizontal:12,vertical:4),
+          child:Semantics(selected:band==level,child:ListTile(contentPadding:EdgeInsets.zero,
+            leading:Container(width:48,height:42,alignment:Alignment.center,decoration:BoxDecoration(
+              color:band==level?const Color(0xff7250b3):auroraAccent(context).withValues(alpha:.12),
+              borderRadius:BorderRadius.circular(12)),
+              child:Text(band,textDirection:TextDirection.ltr,style:TextStyle(fontWeight:FontWeight.bold,fontSize:17,color:band==level?Colors.white:auroraInk(context)))),
+            title:Text(bandNames[Learning.levels.indexOf(band)],style:const TextStyle(fontWeight:FontWeight.w700)),
+            trailing:Icon(band==level?Icons.check_circle:Icons.radio_button_unchecked,color:auroraAccent(context)),
+            onTap:busy?null:()=>setState(()=>level=band),
+          )),
+        )),
+        caption(bandHints[Learning.levels.indexOf(level)]),
+        TextButton.icon(onPressed:busy?null:placement,icon:const Icon(Icons.quiz_outlined),label:const Text('لا أعرف مستواي · اختبار اختياري')),
+        const SizedBox(height:8),
+        GlassPanel(padding:const EdgeInsets.all(12),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          TextButton.icon(onPressed:busy?null:()=>setState(()=>showPreferences=!showPreferences),icon:Icon(showPreferences?Icons.expand_less:Icons.tune_rounded),label:Text(showPreferences?'إخفاء التخصيص':'خصص خطتك (اختياري)')),
+          caption('المستوى: $level · $minutes دقائق يوميًا · ${prismPurposes[purpose]}'),
+          if(showPreferences)...[const SizedBox(height:10),for(final child in preferences())Padding(padding:const EdgeInsets.only(bottom:10),child:child)],
+        ])),
+        const SizedBox(height:8),
+        caption('الشرح بالعربية. يمكنك تغيير كل الاختيارات من ملفك دون فقد تقدمك.'),
         if(error.isNotEmpty)Text(error),
-      ])),
-    ]))))),
-    bottomNavigationBar:SafeArea(top:false,child:Padding(padding:const EdgeInsets.fromLTRB(16,7,16,12),child:PrismAction(label:step==2?'ابدأ رحلتي':'التالي',onTap:busy?null:next,icon:step==2?Icons.rocket_launch_outlined:Icons.arrow_forward_rounded))),
+      ],
+    ))))),
+    bottomNavigationBar:SafeArea(top:false,child:Padding(padding:const EdgeInsets.fromLTRB(16,7,16,12),child:PrismAction(label:widget.l.started?'حفظ الخطة':'ابدأ رحلتي',onTap:busy?null:next,icon:Icons.arrow_forward_rounded))),
   ));
 }
 

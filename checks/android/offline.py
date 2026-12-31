@@ -216,9 +216,9 @@ def run():
     locate('ابدأ الآن', scroll=True)
     capture('01-welcome')
     tap('ابدأ الآن')
-    locate('C2')
+    locate('C2', scroll=True)
     capture('02-setup')
-    if PACKAGE in ACADEMY_PACKAGES:
+    if PACKAGE in ACADEMY_PACKAGES and PACKAGE not in {'app.khutwa.lina.academy.studio', 'app.khutwa.validation.lina'}:
         tap('التالي')
         tap('التالي')
     tap('ابدأ رحلتي', scroll=True)

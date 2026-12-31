@@ -5,39 +5,39 @@ class WelcomePage extends StatelessWidget{
   final VoidCallback onStart;
   final bool night;
   final VoidCallback? onToggle,onTry;
-  @override Widget build(BuildContext context)=>Scaffold(body:GlassBackdrop(child:SafeArea(child:Center(child:ConstrainedBox(
-    constraints:const BoxConstraints(maxWidth:500),
-    child:SingleChildScrollView(padding:const EdgeInsets.all(20),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-      Row(children:[
-        Text('KHUTWA · LINA',textDirection:TextDirection.ltr,style:TextStyle(fontSize:13,letterSpacing:1.5,fontWeight:FontWeight.w800,color:auroraAccent(context))),
-        const Spacer(),
-        if(onToggle!=null)IconButton(tooltip:night?'الثيم النهاري':'الثيم الليلي',onPressed:onToggle,icon:Icon(night?Icons.light_mode_outlined:Icons.dark_mode_outlined,color:auroraInk(context))),
+  @override Widget build(BuildContext context)=>Scaffold(
+    body:GlassBackdrop(child:SafeArea(bottom:false,child:Center(child:ConstrainedBox(
+      constraints:const BoxConstraints(maxWidth:500),
+      child:ListView(padding:const EdgeInsets.fromLTRB(20,12,20,20),children:[
+        Row(children:[
+          brandLogo(size:48),const SizedBox(width:10),
+          Expanded(child:Text('KHUTWA LINA',textDirection:TextDirection.ltr,
+            style:TextStyle(fontSize:16,letterSpacing:1,fontWeight:FontWeight.w800,color:auroraInk(context)))),
+          if(onToggle!=null)IconButton(tooltip:night?'الثيم النهاري':'الثيم الليلي',onPressed:onToggle,icon:Icon(night?Icons.light_mode_outlined:Icons.dark_mode_outlined)),
+        ]),
+        const SizedBox(height:20),
+        ClipRRect(borderRadius:BorderRadius.circular(24),child:berlinPicture(height:156)),
+        const SizedBox(height:20),
+        Text('ألمانية للحياة.',style:TextStyle(fontSize:32,height:1.4,fontWeight:FontWeight.w900,color:auroraInk(context))),
+        Text('تعلّم بثقة، خطوة بخطوة.',style:TextStyle(fontSize:20,fontWeight:FontWeight.w700,color:auroraAccent(context))),
+        const SizedBox(height:8),
+        Text('من أول كلمة إلى المحادثة. شرح بالعربية وتدريب ألماني يناسب مستواك.',style:TextStyle(fontSize:15,height:1.7,color:auroraMuted(context))),
+        const SizedBox(height:20),
+        for(final item in const [(Icons.school_outlined,'مسار من A1 إلى C2'),(Icons.headphones_rounded,'استمع وتحدث وطبّق'),(Icons.offline_bolt_outlined,'تعلّم دون حساب أو إنترنت')])
+          Padding(padding:const EdgeInsets.only(bottom:10),child:Row(children:[
+            Icon(item.$1,size:21,color:auroraAccent(context)),const SizedBox(width:10),Expanded(child:Text(item.$2)),
+          ])),
       ]),
-      const SizedBox(height:14),
-      Center(child:brandLogo(size:104)),
-      const SizedBox(height:14),
-      Text('Khutwa Lina',textDirection:TextDirection.ltr,textAlign:TextAlign.center,style:TextStyle(fontSize:32,fontWeight:FontWeight.w800,color:auroraInk(context))),
-      const SizedBox(height:6),
-      Text('أهلًا وسهلًا! رحلتك إلى الألمانية تبدأ هنا',textAlign:TextAlign.center,style:TextStyle(color:auroraMuted(context),fontSize:15)),
-      const SizedBox(height:20),
-      GlassPanel(padding:const EdgeInsets.all(10),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-        ClipRRect(borderRadius:BorderRadius.circular(15),child:berlinPicture(height:130)),
-        const SizedBox(height:12),
-        Text('تعلّم الألمانية للحياة الحقيقية',textAlign:TextAlign.center,style:TextStyle(fontSize:20,fontWeight:FontWeight.w800,color:auroraInk(context))),
-        const SizedBox(height:6),
-        Text('أنا لينا. خطوة صغيرة كل يوم، نحو لغة تستخدمها بثقة.',textAlign:TextAlign.center,style:TextStyle(color:auroraMuted(context),fontSize:13,height:1.5)),
-        const SizedBox(height:6),
-      ])),
-      const SizedBox(height:18),
-      if(onTry!=null)...[
-        PrismAction(label:'جرّب أول محادثة الآن',onTap:onTry,icon:Icons.play_circle_outline),
-        const SizedBox(height:6),
-        TextButton(onPressed:onStart,child:const Text('ابدأ الآن')),
-      ]else PrismAction(label:'ابدأ الآن',onTap:onStart,icon:Icons.arrow_forward_rounded),
-      const SizedBox(height:10),
-      Center(child:caption('تقدّمك محفوظ على جهازك دون حساب.')),
-    ])),
-  )))));
+    )))),
+    bottomNavigationBar:SafeArea(top:false,child:Align(alignment:Alignment.center,heightFactor:1,child:ConstrainedBox(
+      constraints:const BoxConstraints(maxWidth:500),child:Padding(padding:const EdgeInsets.fromLTRB(20,8,20,12),child:Column(
+        mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          PrismAction(label:'ابدأ الآن',onTap:onStart,icon:Icons.arrow_forward_rounded),
+          if(onTry!=null)TextButton(onPressed:onTry,child:const Text('جرّب أول محادثة الآن')),
+        ],
+      )),
+    ))),
+  );
 }
 
 class GermanRibbon extends StatelessWidget {
