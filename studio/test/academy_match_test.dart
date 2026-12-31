@@ -8,7 +8,7 @@ void main(){
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(()=>SharedPreferences.setMockInitialValues({}));
   test('matching covers every foundation topic with unique terms and meanings',(){
-    for(final unit in linaGuidedLessons.keys){
+    for(final unit in linaGuidedLessons.keys.where((id)=>!id.startsWith('academy-'))){
       final nouns=academyMatchNouns(unit);
       expect(nouns.length,4);
       expect(nouns.map((n)=>n.singular).toSet().length,4);

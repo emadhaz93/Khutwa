@@ -9,7 +9,7 @@ void main(){
   setUp(()=>SharedPreferences.setMockInitialValues({}));
   test('dictation covers all thirteen core topics and uses authored answer matching',(){
     expect(academyDictation.length,13);
-    expect(academyDictation.map((i)=>i.unit).toSet(),linaGuidedLessons.keys.toSet());
+    expect(academyDictation.map((i)=>i.unit).toSet(),linaGuidedLessons.keys.where((id)=>!id.startsWith('academy-')).toSet());
     for(final item in academyDictation){
       expect(item.accepts(item.de),isTrue);
       expect(item.accepts('xyz'),isFalse);

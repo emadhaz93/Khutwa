@@ -21,6 +21,9 @@ void main(){
     await tester.pumpWidget(KhutwaApp(learning:l));
     await tester.pumpAndSettle();
     expect(find.byType(WelcomePage),findsOneWidget);
+    expect(linaWelcomeGreetings.toSet().length,linaWelcomeGreetings.length);
+    expect(linaWelcomeGreetings.length,greaterThanOrEqualTo(25));
+    expect(find.text('Willkommen · Welcome'),findsOneWidget);
     expect(Theme.of(tester.element(find.byType(WelcomePage))).brightness,Brightness.dark);
     await tester.tap(find.byTooltip('الثيم النهاري'));await tester.pumpAndSettle();
     expect(l.prefs.getBool(nightPreference),isFalse);

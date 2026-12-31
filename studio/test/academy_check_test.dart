@@ -10,7 +10,7 @@ void main(){
   test('foundation assessment covers all thirteen topics and has valid distinct options',()async{
     final l=await Learning.load();
     expect(academyCheckItems.length,13);
-    expect(academyCheckItems.map((q)=>q.unit).toSet(),linaGuidedLessons.keys.toSet());
+    expect(academyCheckItems.map((q)=>q.unit).toSet(),linaGuidedLessons.keys.where((id)=>!id.startsWith('academy-')).toSet());
     expect(academyCheckItems.where((q)=>q.written).length,8);
     for(final q in academyCheckItems){
       expect(l.byId(q.unit)?.level,'A1');

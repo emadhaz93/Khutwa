@@ -1,5 +1,7 @@
 part of 'main.dart';
 
+// Multilingual welcome is a greeting, not a claim of full UI localization.
+const linaWelcomeGreetings=['أهلًا وسهلًا','Willkommen','Welcome','Bienvenue','Bienvenido','Benvenuto','Hoş geldiniz','Добро пожаловать','Bem-vindo','欢迎','ようこそ','환영합니다','स्वागत है','Selamat datang','Karibu','Welkom','Välkommen','Tervetuloa','Witamy','Ласкаво просимо','خوش آمدید','Καλώς ήρθατε','ยินดีต้อนรับ','Chào mừng','স্বাগতম','Maligayang pagdating','مرحبا','Velkommen'];
 class WelcomePage extends StatelessWidget{
   const WelcomePage({super.key,required this.onStart,this.night=false,this.onToggle,this.onTry});
   final VoidCallback onStart;
@@ -16,7 +18,17 @@ class WelcomePage extends StatelessWidget{
           if(onToggle!=null)IconButton(tooltip:night?'الثيم النهاري':'الثيم الليلي',onPressed:onToggle,icon:Icon(night?Icons.light_mode_outlined:Icons.dark_mode_outlined)),
         ]),
         const SizedBox(height:20),
-        ClipRRect(borderRadius:BorderRadius.circular(24),child:berlinPicture(height:156)),
+        Center(child:brandLogo(size:110)),
+        const SizedBox(height:8),
+        Text('أهلًا وسهلًا',textAlign:TextAlign.center,style:TextStyle(fontSize:28,fontWeight:FontWeight.w800,color:auroraInk(context))),
+        Text('Willkommen · Welcome',textAlign:TextAlign.center,textDirection:TextDirection.ltr,style:TextStyle(fontSize:19,fontWeight:FontWeight.bold,color:auroraAccent(context))),
+        const SizedBox(height:10),
+        Wrap(alignment:WrapAlignment.center,spacing:8,runSpacing:8,children:[
+          for(final greeting in linaWelcomeGreetings.skip(3))
+            Text(greeting,style:TextStyle(fontSize:13,color:auroraMuted(context))),
+        ]),
+        const SizedBox(height:10),
+        ClipRRect(borderRadius:BorderRadius.circular(18),child:berlinPicture(height:100)),
         const SizedBox(height:20),
         Text('ألمانية للحياة.',style:TextStyle(fontSize:32,height:1.4,fontWeight:FontWeight.w900,color:auroraInk(context))),
         Text('تعلّم بثقة، خطوة بخطوة.',style:TextStyle(fontSize:20,fontWeight:FontWeight.w700,color:auroraAccent(context))),

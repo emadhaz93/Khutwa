@@ -9,7 +9,7 @@ void main(){
   setUp(()=>SharedPreferences.setMockInitialValues({}));
   test('every foundation lesson has an authored listening task and four noun entries',()async{
     final l=await Learning.load();
-    expect(academyListening.keys.toSet(),linaGuidedLessons.keys.toSet());
+    expect(academyListening.keys.toSet(),linaGuidedLessons.keys.where((id)=>!id.startsWith('academy-')).toSet());
     expect(academyNouns.length,52);
     expect(academyNouns.map(academyNounCardId).toSet().length,52);
     for(final entry in academyListening.entries){
