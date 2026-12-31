@@ -74,7 +74,15 @@ update_args=()
 if [[ -n "${LINA_UPDATE_POLICY_URL:-}" ]]; then
   update_args+=("--dart-define=LINA_UPDATE_POLICY_URL=$LINA_UPDATE_POLICY_URL")
 fi
-flutter build appbundle --release --build-name 1.0.0 --build-number "$version_code" "${update_args[@]}"
+# One application: offline learning plus optionally configured closed social services.
+social_args=()
+if [[ -n "${LINA_SOCIAL_URL:-}" || -n "${LINA_SOCIAL_KEY:-}" ]]; then
+  [[ "${LINA_SOCIAL_URL:-}" =~ ^https://[a-z0-9]+\.supabase\.co$ ]] || { echo "Invalid social endpoint"; exit 2; }
+  [[ "${LINA_SOCIAL_KEY:-}" =~ ^sb_publishable_[A-Za-z0-9_-]+$ ]] || { echo "Only a publishable client key is allowed"; exit 2; }
+  social_args+=("--dart-define=LINA_SOCIAL_PILOT=true" "--dart-define=LINA_SOCIAL_URL=$LINA_SOCIAL_URL" "--dart-define=LINA_SOCIAL_KEY=$LINA_SOCIAL_KEY")
+  flutter test test/academy_social_test.dart "${social_args[@]}" --reporter expanded
+fi
+flutter build appbundle --release --build-name 1.0.0 --build-number "$version_code" "${update_args[@]}" "${social_args[@]}"
 )
 mkdir -p "$dest/output"
 bundle="$dest/output/Khutwa-Lina-1.0-UNSIGNED.aab"
