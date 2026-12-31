@@ -80,8 +80,6 @@ class _LinaLaunchGreetingState extends State<LinaLaunchGreeting> with WidgetsBin
       Expanded(child:Center(child:videoReady&&video!=null?
         Semantics(label:'Khutwa Lina · أهلًا بك في عالم لينا',image:true,child:AspectRatio(aspectRatio:9/16,child:VideoPlayer(video!))):
         SingleChildScrollView(padding:const EdgeInsets.all(20),child:staticGreeting()))),
-      Padding(padding:const EdgeInsets.only(bottom:12),child:TextButton(
-        onPressed:finish,child:const Text('متابعة',style:TextStyle(color:Colors.white)))),
     ])),
   );
 }

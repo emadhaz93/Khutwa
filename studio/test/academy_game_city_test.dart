@@ -93,7 +93,12 @@ void main(){
     expect(find.text('Khutwa Lina'),findsOneWidget);
     expect(find.text('Learn. Play. Connect.'),findsOneWidget);
     expect(find.byType(Image),findsOneWidget);
-    await tester.tap(find.text('متابعة'));await tester.pumpAndSettle();
+    expect(find.text('متابعة'),findsNothing);
+    expect(find.byType(TextButton),findsNothing);
+    await tester.pump(const Duration(milliseconds:2199));
+    expect(find.text('Existing shell'),findsNothing);
+    await tester.pump(const Duration(milliseconds:2));
+    await tester.pumpAndSettle();
     expect(find.text('Existing shell'),findsOneWidget);
   });
 }
