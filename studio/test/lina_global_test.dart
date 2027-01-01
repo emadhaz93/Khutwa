@@ -20,7 +20,11 @@ void main(){
     }
     await tapShortcut('global');
     expect(find.byType(LinaGlobalPage),findsOneWidget);
-    await tester.pageBack();await tester.pumpAndSettle();
+    // The route is nested in the localized Directionality/Scaffold. Pop the
+    // actual enclosing navigator instead of assuming a platform back icon.
+    Navigator.of(tester.element(find.byType(LinaGlobalPage))).pop();
+    await tester.pumpAndSettle();
+    expect(find.byType(LinaGlobalPage),findsNothing);
     await tapShortcut('camera');
     expect(find.byType(AcademyCameraPage),findsOneWidget);
     expect(tester.takeException(),isNull);
