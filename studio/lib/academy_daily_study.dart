@@ -60,6 +60,36 @@ Future<void> saveDailyStudy(Learning l,DateTime date,DailyStudy session)async{
   if(session.unit.level!=l.level||session.unit.kind!='lesson'||![3,4,6].contains(session.limit)||session.marks.length>session.words.length)throw StateError('Invalid study session');
   if(!await l.prefs.setString(dailyStudyKey(l.level,date),jsonEncode({'unit':session.unit.id,'limit':session.limit,'marks':session.marks})))throw StateError('Save failed');
 }
+/// Match the chosen session words back to their canonical curriculum IDs.
+List<WordCard> dailyStudyCards(DailyStudy session){
+  final unit=session.unit;
+  return [
+    for(final word in session.words)
+      if(unit.words.indexWhere((pair)=>pair.length>=2&&pair[0]==word.de&&pair[1]==word.ar) case final index when index>=0)
+        WordCard('${unit.id}:$index',word.de,word.ar),
+  ];
+}
+/// Explicit enrollment; never reset a card that already has a schedule.
+/// All changes are saved together in the existing learning snapshot.
+Future<int> enrollDailyStudyCards(Learning l,DailyStudy session,{DateTime? now})async{
+  if(!session.complete||session.unit.level!=l.level)throw StateError('Incomplete or mismatched study session');
+  final words=dailyStudyCards(session);
+  if(words.length!=session.words.length)throw StateError('Unmatched curriculum word');
+  final added=<String>[];
+  try{
+    for(final entry in words.indexed){
+      final word=entry.$2;
+      if(l.cards.containsKey(word.id))continue;
+      l.rate(word,session.marks[entry.$1],now:now);
+      added.add(word.id);
+    }
+    if(added.isNotEmpty)await l.save();
+    return added.length;
+  }catch(_){
+    for(final id in added)l.cards.remove(id);
+    rethrow;
+  }
+}
 String dailyStudyStatus(Learning l){
   final session=loadDailyStudy(l,DateTime.now());
   return session.complete?'أكملت جلسة اليوم · ${session.correct}/${session.words.length}':session.marks.isEmpty?'درس موجّه وتمرين استرجاع':'تابع من حيث توقفت · ${session.marks.length}/${session.words.length}';
@@ -99,6 +129,16 @@ class _AcademyDailyStudyPageState extends State<AcademyDailyStudyPage>{
     try{await saveDailyStudy(widget.l,date,next);if(mounted)setState((){session=next;answeredIndex=index;right=ok;});}
     catch(_){if(mounted)setState(()=>status='تعذّر حفظ الإجابة. حاول مرة أخرى.');}
     finally{if(mounted)setState(()=>busy=false);}
+  }
+  Future<void> enroll()async{
+    if(busy||!session.complete)return;
+    setState((){busy=true;status='';});
+    try{
+      await enrollDailyStudyCards(widget.l,session);
+      if(mounted)setState(()=>status='أُضيفت كلمات الجلسة إلى ذاكرة لينا. المواعيد السابقة محفوظة.');
+    }catch(_){
+      if(mounted)setState(()=>status='تعذّر حفظ البطاقات. حاول مرة أخرى.');
+    }finally{if(mounted)setState(()=>busy=false);}
   }
   void next(){
     if(busy||right==null)return;
@@ -144,6 +184,12 @@ class _AcademyDailyStudyPageState extends State<AcademyDailyStudyPage>{
           Icon(session.marks[e.$1]?Icons.check_circle_outline:Icons.refresh, color:auroraAccent(context)),
           const SizedBox(width:8),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[german(e.$2.de),Text(e.$2.ar)])),
         ]))),
+        const SizedBox(height:8),
+        if(dailyStudyCards(session).any((w)=>!widget.l.cards.containsKey(w.id)))
+          OutlinedButton.icon(onPressed:busy?null:enroll,icon:const Icon(Icons.psychology_outlined),
+            label:const Text('أضف كلمات الجلسة إلى ذاكرة لينا'))
+        else caption('كلمات هذه الجلسة لها مواعيد مراجعة محفوظة.'),
+        const SizedBox(height:8),
         if(session.correct<words.length)PrismAction(label:'راجع الكلمات التي أخطأت فيها',onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyRecallGame(l:widget.l,initialLevel:session.unit.level,initialWords:words.indexed.where((e)=>!session.marks[e.$1]).map((e)=>e.$2).toList()))),icon:Icons.refresh),
         const SizedBox(height:8),
         PrismAction(label:'تابع الدرس الكامل',onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>BriefPage(l:widget.l,unit:session.unit))),icon:Icons.school_outlined),

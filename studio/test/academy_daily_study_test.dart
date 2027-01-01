@@ -28,6 +28,25 @@ void main(){
     restored.level='B1';expect(loadDailyStudy(restored,d).marks,isEmpty);
     expect(restored.attempted,0);
   });
+  test('daily recall enrollment preserves schedule and avoids duplicate cards after lesson completion',()async{
+    final l=await Learning.load(),d=DateTime(2027,1,1);
+    final initial=loadDailyStudy(l,d);
+    final session=DailyStudy(initial.unit,initial.limit,List.generate(initial.words.length,(i)=>i!=0));
+    final words=dailyStudyCards(session);
+    expect(words.length,session.words.length);
+    expect(await enrollDailyStudyCards(l,session,now:d),words.length);
+    expect(l.completed,isEmpty);
+    expect(l.cardDate(words.first),Learning.date(d));
+    expect(l.cardDate(words[1]),Learning.date(d.add(const Duration(days:1))));
+    final before=l.cards.toString();
+    expect(await enrollDailyStudyCards(l,session,now:d.add(const Duration(days:3))),0);
+    expect(l.cards.toString(),before);
+    final restored=await Learning.load();
+    expect(restored.allWords.where((w)=>w.id==words.first.id).length,1);
+    restored.completed[session.unit.id]=session.unit.steps.length;
+    expect(restored.allWords.where((w)=>w.id==words.first.id).length,1);
+    expect(restored.cardDate(words.first),Learning.date(d));
+  });
   testWidgets('daily session resumes at next question after an answer',(tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!,d=DateTime(2026,12,30);
     final s=loadDailyStudy(l,d);
@@ -41,8 +60,8 @@ void main(){
     expect(loadDailyStudy(l,d).marks,[true]);
     await tester.pumpWidget(const SizedBox.shrink());await tester.pumpAndSettle();
     await tester.pumpWidget(MaterialApp(home:AcademyDailyStudyPage(l:l,date:d)));await tester.pumpAndSettle();
-    final resume=find.text('تابع الاسترجاع');
-    await tester.scrollUntilVisible(resume,200,scrollable:find.byType(Scrollable).first);await tester.ensureVisible(resume);await tester.pumpAndSettle();await tester.tap(resume);await tester.pumpAndSettle();
+    expect(find.text('تابع الاسترجاع'),findsNothing);
+    expect(find.text('استرجع من ذاكرتك'),findsOneWidget);
     expect(find.text(s.words[1].ar),findsOneWidget);
     expect(tester.takeException(),isNull);
   });

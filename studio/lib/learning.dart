@@ -230,8 +230,13 @@ class Learning {
   }
 
   List<WordCard> get allWords {
-    final lessonWords = units.where((u)=>completed.containsKey(u.id))
-        .expand((u)=>List.generate(u.words.length,(i)=>WordCard('${u.id}:$i',u.words[i][0],u.words[i][1])));
+    // A word introduced in a daily recall session can join the same
+    // review queue before its full lesson is completed. Keep canonical IDs.
+    final lessonWords = units.expand((u)=>[
+      for(var i=0;i<u.words.length;i++)
+        if(completed.containsKey(u.id)||cards.containsKey('${u.id}:$i'))
+          WordCard('${u.id}:$i',u.words[i][0],u.words[i][1]),
+    ]);
     final replies = replyCards.entries.map((r)=>WordCard(r.key,r.value[0],r.value[1]));
     final guide = <WordCard>[];
     for (final group in phraseGroups) {
