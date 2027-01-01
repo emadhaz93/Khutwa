@@ -9,9 +9,20 @@ void main(){
   setUp(()=>SharedPreferences.setMockInitialValues({}));
   test('original module ids, examples, checks and solutions',(){
     final modules=linaAllModules;
-    expect(modules.length,10);
-    expect(modules.map((m)=>m.id).toSet().length,10);
+    expect(modules.length,22);
+    expect(modules.map((m)=>m.id).toSet().length,modules.length);
     expect(linaMissions.map((m)=>m.level).toSet(),Learning.levels.toSet());
+    for(final level in Learning.levels){
+      final missions=linaMissions.where((m)=>m.level==level);
+      expect(missions.length,3);
+      for(final m in missions){
+        expect(m.checks.length,3);
+        for(final pair in m.examples){
+          expect(pair.length,2);
+          expect(pair.every((s)=>s.trim().isNotEmpty),isTrue);
+        }
+      }
+    }
     for(final m in modules){
       expect(m.examples.length,4);
       expect(m.goal,isNotEmpty);
@@ -79,5 +90,24 @@ void main(){
     expect(restored.prefs.getBool(linaPassedKey(linaMission)),isTrue);
     expect(restored.completed[previous.id],previous.threshold);
     expect(tester.takeException(),isNull);
+  });
+  testWidgets('bridge remembers first-try score and advances only the solved examples',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    final modules=linaMissions.where((m)=>m.level=='A1').toList();
+    await tester.pumpWidget(MaterialApp(home:LinaBridge(l:l,modules:modules)));
+    Future<void> tap(String label)async{
+      final target=find.text(label).first;
+      await tester.ensureVisible(target);await tester.pumpAndSettle();
+      await tester.tap(target);await tester.pumpAndSettle();
+    }
+    for(int i=0;i<4;i++){
+      final words=modules[i%3].examples.first.first.split(' ');
+      for(final word in i==0?words.reversed:words){await tap(word);}
+      await tap('تحقّق');await tap(i==3?'النتيجة':'تابع');
+    }
+    expect(l.prefs.getInt('bridge.best.A1'),2);
+    expect(l.prefs.getInt('bridge.next.cafe_order'),1);
+    expect(l.prefs.getInt('bridge.next.appointment_a1'),isNull);
+    expect(l.completed,isEmpty);
   });
 }

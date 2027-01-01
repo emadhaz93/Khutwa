@@ -322,7 +322,7 @@ class _ShellState extends State<Shell>{
       if (searching) TextField(controller: search, onChanged: (_) => setState(() {}),
         decoration: const InputDecoration(hintText: 'ابحث عن درس أو مفردة', border: OutlineInputBorder())),
       if (visible.isEmpty) const Padding(padding: EdgeInsets.all(24), child: Text('لم نجد درسًا مطابقًا. جرّب كلمة أخرى.')),
-      if(query.isEmpty) Padding(padding:const EdgeInsets.only(bottom:12),child:panel(ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.auto_stories_outlined,color:teal),title:const Text('منهج لينا الخاص'),subtitle:const Text('مهمة إضافية · خطوات لينا الخمس'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(LinaMethodHub(l:l,initialLevel:band))))),
+      if(query.isEmpty) Padding(padding:const EdgeInsets.only(bottom:12),child:panel(ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.auto_stories_outlined,color:teal),title:const Text('منهج لينا الخاص'),subtitle:const Text('٣ مهمات في كل مستوى · تحدّي الاسترجاع'),trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(LinaMethodHub(l:l,initialLevel:band))))),
       if(band=='A1'&&query.isEmpty)Padding(padding:const EdgeInsets.only(bottom:12),child:GlassPanel(child:ListTile(
         contentPadding:EdgeInsets.zero,leading:const Icon(Icons.school_outlined),
         title:const Text('ابدأ من الصفر'),subtitle:caption('الأحرف والأصوات والقواعد · ${foundationTopics.where((t)=>foundationDone(l,t)).length} من ${foundationTopics.length}'),
@@ -397,7 +397,7 @@ class _ShellState extends State<Shell>{
     _Training('dictation','skills','الإملاء الألماني','استمع واكتب دون رؤية النص',Icons.hearing_outlined,()=>openExtra(AcademyDictationPage(l:l))),
     _Training('teacher','academy','معلم لينا الشخصي','شرح وتطبيق حسب المستوى',Icons.school_outlined,()=>openExtra(AcademyTeacherPage(l:l))),
     _Training('foundation','academy','التأسيس من الصفر','الحروف والأصوات والقواعد',Icons.abc,()=>openExtra(AcademyFoundationPage(l:l))),
-    _Training('method','academy','منهج لينا الخاص','خطوات لينا الخمس',Icons.auto_stories_outlined,()=>openExtra(LinaMethodHub(l:l))),
+    _Training('method','academy','منهج لينا الخاص','١٨ مهمة وتحدّيات استرجاع من A1 إلى C2',Icons.auto_stories_outlined,()=>openExtra(LinaMethodHub(l:l))),
     _Training('advanced','academy','مختبر اللغة المتقدمة','B1–C2 · قراءة وتحليل وكتابة',Icons.edit_note_rounded,()=>openExtra(AcademyAdvancedHub(l:l,level:l.level))),
     _Training('ai','academy','المدرس الذكي والحساب','Lina AI · الخدمات المتصلة عند تفعيلها',Icons.auto_awesome_outlined,()=>openExtra(AcademySocialPage(l:l))),
     _Training('quick','skills','حفظ كلمات الدرس','صوت وتلميح واسترجاع سريع',Icons.memory_rounded,()=>openExtra(QuickWords(l:l))),

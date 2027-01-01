@@ -114,6 +114,78 @@ const linaMissions=<LinaModule>[
     ],
     'أعد صياغة اعتراض مباشر بحيث يلائم رسالة إلى لجنة مهنية.',
     'Die vorgeschlagene Lösung erscheint mir angesichts der möglichen Folgen nicht ganz überzeugend. Ich würde eine erneute Prüfung empfehlen.','لا يبدو لي الحل المقترح مقنعًا تمامًا في ضوء الآثار المحتملة. وأوصي بإعادة دراسته.',level:'C2'),
+  LinaModule('cafe_order','أطلب في مقهى لينا · A1',"تطلب مشروبًا وتحدّد إن كنت ستبقى.","بعد möchte نقول einen Kaffee لأن Kaffee مذكّر ومفعول به، ونقول ein Wasser لأن Wasser محايد.",
+    [["Was möchten Sie?","ماذا تودّ؟"],["Einen Kaffee, bitte.","قهوة من فضلك."],["Hier oder zum Mitnehmen?","هنا أم لتأخذه معك؟"],["Ich bleibe hier.","سأبقى هنا."]],[
+      LinaCheck("أي صيغة تطلب بها قهوة؟",["Ich möchte einen Kaffee.","Ich möchte ein Kaffee."],0,"يتغيّر ein إلى einen مع الاسم المذكر هنا."),
+      LinaCheck("تريد الخروج بمشروبك. ماذا تقول؟",["Hier, bitte.","Zum Mitnehmen, bitte."],1,"تعبير zum Mitnehmen يعني أنك ستأخذ الطلب معك."),
+      LinaCheck("___ Kaffee, bitte.",["Einen","Ein"],0,"أكمل الطلب بصيغة المفعول به."),
+    ],"اطلب كوب شاي لتأخذه معك.","Einen Tee zum Mitnehmen, bitte.","شاي لآخذه معي من فضلك.",level:'A1'),
+  LinaModule('cafe_seat','أجد مكانًا وأتعرّف إلى زميل · A1',"تسأل عن كرسي وتعرّف بنفسك.","في سؤال نعم أو لا نبدأ بالفعل. في سؤال الاسم تأتي Wie ثم الفعل ثم الضمير.",
+    [["Ist der Platz frei?","هل هذا المقعد شاغر؟"],["Ja, bitte.","نعم، تفضّل."],["Ich bin Lina. Wie heißt du?","أنا لينا. ما اسمك؟"],["Ich heiße Sami.","اسمي سامي."]],[
+      LinaCheck("أي سؤال عن مقعد؟",["Wo wohnst du?","Ist der Platz frei?"],1,"Platz تعني هنا المقعد."),
+      LinaCheck("كيف تخبر زميلك باسمك؟",["Ich heiße Sami.","Ich heißt Sami."],0,"مع ich ننهي heißen بحرف e."),
+      LinaCheck("Wie ___ du?",["heiße","heißt"],1,"تذكّر صيغة الفعل مع du."),
+    ],"قل إن اسمك نور واسأل زميلك عن اسمه.","Ich bin Nour. Wie heißt du?","أنا نور. ما اسمك؟",level:'A1'),
+  LinaModule('cafe_invite','أدعو زميلًا للقاء اللغة · A2',"تحدّد المكان والوقت وتطلب إحضار شيء.","mitbringen فعل ينفصل. في السؤال يأتي bringst أولًا وتبقى mit في النهاية.",
+    [["Hast du morgen Zeit?","هل لديك وقت غدًا؟"],["Wir treffen uns im Café.","سنلتقي في المقهى."],["Wann geht es los?","متى نبدأ؟"],["Bringst du ein Buch mit?","هل تحضر كتابًا معك؟"]],[
+      LinaCheck("اختر الدعوة للقاء داخل المقهى.",["Wir treffen uns im Café.","Wir treffen uns aus dem Café."],0,"im تعني هنا داخل المكان."),
+      LinaCheck("أي سؤال عن البداية؟",["Was kostet es?","Wann geht es los?"],1,"Wann للسؤال عن الوقت."),
+      LinaCheck("Bringst du ein Buch ___?",["mit","um"],0,"أكمل الفعل mitbringen."),
+    ],"اسأل زميلك إن كان سيحضر قلمًا معه.","Bringst du einen Stift mit?","هل تحضر قلمًا معك؟",level:'A2'),
+  LinaModule('cafe_lost','أستعيد حقيبتي · A2',"تصف شيئًا نسيته وتذكر أين وضعته.","نروي حدثًا انتهى باستخدام habe مع vergessen. عند وصف مكان ثابت على الطاولة نستخدم auf dem Tisch.",
+    [["Ich habe meine Tasche vergessen.","نسيت حقيبتي."],["Welche Farbe hat sie?","ما لونها؟"],["Sie ist blau.","لونها أزرق."],["Sie liegt auf dem Tisch.","هي على الطاولة."]],[
+      LinaCheck("ما الجملة التي تصف شيئًا حدث؟",["Ich vergesse meine Tasche.","Ich habe meine Tasche vergessen."],1,"هنا نحتاج صيغة الماضي."),
+      LinaCheck("أي ضمير يعود على die Tasche؟",["sie","er"],0,"Tasche اسم مؤنث."),
+      LinaCheck("Sie liegt auf ___ Tisch.",["den","dem"],1,"المكان ثابت، وTisch مذكّر."),
+    ],"أخبر العامل أنك نسيت كتابك وأنه على الطاولة.","Ich habe mein Buch vergessen. Es liegt auf dem Tisch.","نسيت كتابي. إنه على الطاولة.",level:'A2'),
+  LinaModule('cafe_group','أقترح تقسيم المجموعة · B1',"تشرح مشكلة وتعرض حلًا مع سبب.","بعد weil يأتي الفعل المصرف في النهاية. بعد deshalb يبدأ الجزء التالي بالفعل إذا جاءت في أوله.",
+    [["Heute sind wir zu viele.","عددنا كبير اليوم."],["Deshalb bilden wir zwei Gruppen.","لذلك نشكّل مجموعتين."],["Warum denn?","ولماذا؟"],["Weil dann alle mehr sprechen können.","لأن الجميع سيتمكنون عندها من التحدث أكثر."]],[
+      LinaCheck("أي اقتراح يغيّر حجم المجموعة؟",["Wir bilden zwei Gruppen.","Wir machen eine Pause."],0,"التقسيم يعالج عدد المشاركين مباشرة."),
+      LinaCheck("اختر ترتيب الجملة بعد weil.",["weil alle können sprechen","weil alle sprechen können"],1,"الفعل الناقص المصرف يأتي أخيرًا."),
+      LinaCheck("Weil dann alle mehr sprechen ___.",["können","kann"],0,"الفاعل alle جمع."),
+    ],"اقترح العمل في أزواج لأن الوقت قصير.","Wir arbeiten zu zweit, weil wir wenig Zeit haben.","نعمل اثنين اثنين لأن وقتنا قليل.",level:'B1'),
+  LinaModule('cafe_noise','أطلب خفض الصوت بلطف · B1',"تشرح أثر الضوضاء دون لوم.","استخدم könnten مع Sie لتلطيف الطلب. اذكر الأثر عليك بدل اتهام الشخص الآخر.",
+    [["Entschuldigung, dürfen wir kurz stören?","عذرًا، هل يمكن أن نقاطعكم للحظة؟"],["Wir verstehen einander kaum.","بالكاد نفهم بعضنا."],["Könnten Sie die Musik leiser stellen?","هل يمكنكم خفض صوت الموسيقى؟"],["Natürlich, kein Problem.","بالطبع، لا مشكلة."]],[
+      LinaCheck("أي عبارة تصف الأثر دون لوم؟",["Sie sind zu laut!","Wir verstehen einander kaum."],1,"الأولى تتّهم الطرف الآخر مباشرة."),
+      LinaCheck("ما الكلمة التي تطلب صوتًا أخفض؟",["leiser","lauter"],0,"lauter تعني أعلى صوتًا."),
+      LinaCheck("___ Sie die Musik leiser stellen?",["Könntest","Könnten"],1,"مع Sie نستخدم صيغة الجمع الرسمية."),
+    ],"اطلب إغلاق النافذة لأن الشارع صاخب.","Könnten Sie das Fenster schließen? Die Straße ist sehr laut.","هل يمكنكم إغلاق النافذة؟ الشارع صاخب جدًا.",level:'B1'),
+  LinaModule('cafe_access','أدافع عن إتاحة اللقاء للجميع · B2',"توازن بين كلفة المكان وإمكانية الوصول إليه.","استخدم zwar ثم aber للاعتراف بميزة قبل طرح عائق. قدّم اقتراحًا يستجيب للعائق.",
+    [["Der Raum ist zwar günstig, aber nur über Treppen erreichbar.","القاعة رخيصة فعلًا، لكن لا يمكن الوصول إليها إلا بالدرج."],["Gibt es eine Alternative?","هل يوجد بديل؟"],["Das Erdgeschoss wäre für alle zugänglich.","الطابق الأرضي سيكون متاحًا للجميع."],["Wir könnten die Mehrkosten teilen.","يمكننا تقاسم الكلفة الإضافية."]],[
+      LinaCheck("ما العائق المذكور؟",["Der Preis ist zu hoch.","Es gibt nur Treppen."],1,"الغرفة رخيصة لكن الدرج يحدّ من إمكانية الوصول."),
+      LinaCheck("أي عبارة تعرض حلًا مشتركًا؟",["Wir könnten die Mehrkosten teilen.","Wir lehnen jede Änderung ab."],0,"تقاسم الزيادة اقتراح قابل للتفاوض."),
+      LinaCheck("Der Raum ist zwar günstig, ___ nur über Treppen erreichbar.",["aber","denn"],0,"المعنى هنا استدراك وليس تعليلًا."),
+    ],"اقترح القاعة الأكبر رغم ارتفاع كلفتها لأنها متاحة للجميع.","Der größere Raum ist zwar teurer, aber für alle zugänglich.","القاعة الأكبر أغلى فعلًا، لكنها متاحة للجميع.",level:'B2'),
+  LinaModule('cafe_feedback','ألخّص آراء المشاركين · B2',"تميّز بين رأي بعض المشاركين ورأي الجميع.","انسب الرأي إلى أصحابه. تربط während بين موقفين متباينين مع وضع الفعل في نهاية الجملة التابعة.",
+    [["Einige wünschen sich längere Gespräche.","البعض يرغب في حوارات أطول."],["Andere hätten lieber mehr Pausen.","آخرون يفضّلون استراحات أكثر."],["Während einige mehr Zeit brauchen, sind andere schon fertig.","بينما يحتاج بعضهم وقتًا إضافيًا، انتهى آخرون بالفعل."],["Wir testen beide Varianten.","سنجرّب الخيارين."]],[
+      LinaCheck("أي تلخيص أمين؟",["Die Wünsche gehen auseinander.","Alle wollen längere Gespräche."],0,"الآراء مختلفة ولا يصح تعميم أحدها."),
+      LinaCheck("أي تركيب صحيح؟",["während einige brauchen mehr Zeit","während einige mehr Zeit brauchen"],1,"الفعل المصرف في آخر الجملة التابعة."),
+      LinaCheck("Andere ___ lieber mehr Pausen.",["wären","hätten"],1,"نقول etwas lieber haben للتعبير عن التفضيل."),
+    ],"قارن بين رغبة بعضهم في القراءة وتفضيل الآخرين الكتابة.","Während einige lesen möchten, schreiben andere lieber.","بينما يرغب بعضهم في القراءة، يفضّل آخرون الكتابة.",level:'B2'),
+  LinaModule('cafe_survey','أقرأ نتائج استبيان المقهى · C1',"تقيّد الاستنتاج بحدود العيّنة.","افصل بين من أجاب عن الاستبيان وكل المشاركين. استخدم sich auf etwas übertragen lassen عند مناقشة قابلية التعميم.",
+    [["Nur zwölf von vierzig Personen antworteten.","أجاب اثنا عشر شخصًا فقط من أصل أربعين."],["Zehn davon waren zufrieden.","كان عشرة منهم راضين."],["Die übrigen Stimmen fehlen.","آراء الباقين غائبة."],["Der Befund lässt sich nur bedingt verallgemeinern.","لا يمكن تعميم النتيجة إلا بتحفّظ."]],[
+      LinaCheck("أي استنتاج تدعمه الأرقام؟",["Die Mehrheit aller Gäste war zufrieden.","Die Mehrheit der Befragten, die antworteten, war zufrieden."],1,"نعرف رأي المجيبين فقط."),
+      LinaCheck("ما الذي يحدّ من التعميم؟",["die geringe Rücklaufquote","die Länge des Berichts"],0,"نسبة الرد منخفضة، وطول التقرير غير مذكور."),
+      LinaCheck("Der Befund lässt sich nur ___ verallgemeinern.",["bedingt","uneingeschränkt"],0,"النتيجة محدودة النطاق."),
+    ],"اذكر بحذر أن النتيجة لا تنطبق بالضرورة على جميع الزوار.","Das Ergebnis lässt sich nicht ohne Weiteres auf alle Gäste übertragen.","لا يمكن تطبيق النتيجة على جميع الزوار دون تحفّظ.",level:'C1'),
+  LinaModule('cafe_minutes','أكتب محضر اجتماع محايدًا · C1',"تفصل بين المقترح والقرار الملزم.","استخدم wurde angeregt للاقتراح وwurde beschlossen للقرار. تجنّب تحويل رغبة شخص واحد إلى التزام جماعي.",
+    [["Eine Teilnehmerin regte einen zweiten Termin an.","اقترحت مشاركة موعدًا ثانيًا."],["Die Finanzierung blieb offen.","بقي التمويل دون حسم."],["Eine Abstimmung fand nicht statt.","لم يجرِ تصويت."],["Der Vorschlag wird im Mai erneut beraten.","سيُناقش الاقتراح مجددًا في مايو."]],[
+      LinaCheck("أي صياغة دقيقة للمحضر؟",["Ein zweiter Termin wurde angeregt.","Ein zweiter Termin wurde beschlossen."],0,"المذكور اقتراح فقط."),
+      LinaCheck("ما الذي بقي معلّقًا؟",["die Teilnehmerliste","die Finanzierung"],1,"بقي التمويل دون حسم."),
+      LinaCheck("Eine Abstimmung fand nicht ___.",["an","statt"],1,"الفعل stattfinden يعني يُعقد أو يجري."),
+    ],"وثّق اقتراح دورة جديدة دون الإيحاء بصدور قرار.","Ein neuer Kurs wurde angeregt. Ein Beschluss steht noch aus.","اقتُرحت دورة جديدة ولم يصدر قرار بعد.",level:'C1'),
+  LinaModule('cafe_irony','ألتقط المفارقة في تعليق · C2',"تستدل على النبرة من التعارض بين الوصف والواقع.","قد تنقلب دلالة المديح عند تعارضه مع الوقائع. افصل القرينة النصية عن تخمين نية الكاتب.",
+    [["Ein Muster an Pünktlichkeit!","يا له من مثال على الالتزام بالوقت!"],["Der Kurs begann mit einer Stunde Verspätung.","بدأت الدورة متأخرة ساعة."],["Niemand hatte uns informiert.","لم يخبرنا أحد."],["Das Lob dürfte ironisch gemeint sein.","يُرجّح أن المديح مقصود به التهكّم."]],[
+      LinaCheck("ما قرينة المفارقة؟",["die bloße Erwähnung eines Kurses","der Widerspruch zwischen Lob und Verspätung"],1,"التناقض هو القرينة وليس ذكر الدورة."),
+      LinaCheck("أي صيغة تتحفّظ في تفسير النية؟",["Das dürfte ironisch gemeint sein.","Die Absicht steht zweifelsfrei fest."],0,"dürfte تفيد الترجيح هنا."),
+      LinaCheck("Das Lob ___ ironisch gemeint sein.",["dürfte","muss"],0,"اختر فعلًا يفيد الترجيح دون الجزم."),
+    ],"حوّل السخرية إلى اعتراض مهني على التأخر وغياب الإبلاغ.","Ich bedauere, dass der Kurs verspätet begann, ohne dass wir vorab informiert wurden.","يؤسفني أن الدورة بدأت متأخرة دون إبلاغنا مسبقًا.",level:'C2'),
+  LinaModule('cafe_charter','أصوغ توصية مشروطة لاستمرار المقهى · C2',"تضبط نطاق التوصية وتحفظ حق المراجعة.","vorbehaltlich تربط الموافقة بشرط، أما ungeachtet فتعني بصرف النظر عن الأمر المذكور. يتبعهما المضاف إليه هنا.",
+    [["Das Projekt soll fortgeführt werden.","المقترح أن يستمر المشروع."],["Die Zusage steht noch aus.","الموافقة لم تصل بعد."],["Vorbehaltlich der Zusage empfehlen wir die Fortführung.","نوصي بالاستمرار رهنًا بالموافقة."],["Eine spätere Neubewertung bleibt möglich.","تظل إعادة التقييم لاحقًا ممكنة."]],[
+      LinaCheck("أي عبارة تجعل الموافقة شرطًا؟",["vorbehaltlich der Zusage","ungeachtet der Zusage"],0,"الثانية تجعل التوصية مستقلة عن الموافقة."),
+      LinaCheck("أي عبارة تترك مجالًا للمراجعة؟",["Die Entscheidung ist unwiderruflich.","Eine Neubewertung bleibt möglich."],1,"unwiderruflich تعني غير قابل للرجوع عنه."),
+      LinaCheck("Vorbehaltlich ___ Zusage empfehlen wir die Fortführung.",["die","der"],1,"Zusage مؤنث مجرور هنا."),
+    ],"أوصِ بالتوسّع بشرط تأمين التمويل واترك الباب مفتوحًا لإعادة التقييم.","Vorbehaltlich der Finanzierung empfehlen wir eine Erweiterung. Eine Neubewertung bleibt möglich.","نوصي بالتوسّع رهنًا بالتمويل، مع إبقاء إمكانية إعادة التقييم.",level:'C2'),
 ];
 
 const linaSoundModules=<LinaModule>[
@@ -199,19 +271,30 @@ class LinaMethodHub extends StatefulWidget {
   @override State<LinaMethodHub> createState()=>_LinaMethodHubState();
 }
 class _LinaMethodHubState extends State<LinaMethodHub>{
+  late String level=widget.initialLevel??widget.l.level;
   Future<void> visit(LinaModule m)async{
     await Navigator.push(context,MaterialPageRoute(builder:(_)=>LinaMethodPage(l:widget.l,module:m)));
     if(mounted)setState((){});
   }
   @override Widget build(BuildContext context){
-    final modules=widget.reviewOnly?linaDueModules(widget.l):widget.soundsOnly?linaSoundModules:linaMissions.where((m)=>m.level==(widget.initialLevel??widget.l.level)).toList();
+    final modules=widget.reviewOnly?linaDueModules(widget.l):widget.soundsOnly?linaSoundModules:linaMissions.where((m)=>m.level==level).toList();
+    final course=!widget.reviewOnly&&!widget.soundsOnly;
+    final count=modules.where((m)=>widget.l.prefs.getBool(linaPassedKey(m))==true).length;
     return Scaffold(appBar:AppBar(title:Text(widget.reviewOnly?'مراجعة منهج لينا':widget.soundsOnly?'مختبر النطق':'منهج لينا الخاص')),
       body:ListView(padding:const EdgeInsets.all(16),children:[
+        if(course)...[
+          Wrap(spacing:6,children:[for(final band in Learning.levels)
+            ChoiceChip(label:Text(band),selected:level==band,onSelected:(_)=>setState(()=>level=band))]),
+          const SizedBox(height:12),
+        ],
         panel(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-          heading('خطوات لينا الخمس'),
+          heading(course?'منهج خطوة · $level':'خطوات لينا الخمس'),
           const SizedBox(height:8),
           const Text('افهم · لاحظ · جرّب · تصرّف · ثبّت'),
-          caption('دروس أصلية للناطقين بالعربية. هذه البداية التجريبية للمنهج، لا اعتماد رسمي للمستويات.'),
+          if(course)...[
+            const SizedBox(height:12),progress(count/modules.length),
+            caption('اجتزت $count من ${modules.length} مهمات · اختيار المستوى هنا لا يغيّر خطتك.'),
+          ],
           caption('النتيجة هنا تعكس فهم الأمثلة، وليست قياسًا آليًا لجودة النطق.'),
         ]),color:mint),
         const SizedBox(height:12),
@@ -222,7 +305,15 @@ class _LinaMethodHubState extends State<LinaMethodHub>{
             leading:Icon(widget.l.prefs.getBool(linaPassedKey(m))==true?Icons.check_circle:Icons.school_outlined,color:teal),
             trailing:const Icon(Icons.chevron_left),onTap:()=>visit(m),
           ))),
-        if(!widget.soundsOnly&&!widget.reviewOnly)caption('مهمة أصلية إضافية في هذا المستوى. تحتاج مواءمة مستويات المنهج إلى مراجعة مستقلة.'),
+        if(course)...[
+          fullButton('تحدّي الاسترجاع · ٣ جمل',()async{
+            await Navigator.push(context,MaterialPageRoute(builder:(_)=>LinaBridge(l:widget.l,modules:modules)));
+            if(mounted)setState((){});
+          },icon:Icons.psychology_outlined),
+          const SizedBox(height:8),
+          caption('أفضل نتيجة من المحاولة الأولى في الجولة · ${widget.l.prefs.getInt("bridge.best.$level")??0} من 3'),
+          caption('هذا تدريب داخلي، ولا يمنح شهادة مستوى.'),
+        ],
       ]));
   }
 }
@@ -275,7 +366,7 @@ class _LinaMethodPageState extends State<LinaMethodPage>{
             Padding(padding:const EdgeInsets.only(top:5),child:OutlinedButton(
               key:ValueKey('lina-$i-$j'),
               onPressed:saving?null:()=>setState((){selected[i]=j;result='';}),
-              style:OutlinedButton.styleFrom(backgroundColor:selected[i]==j?mint:Colors.white),
+              style:OutlinedButton.styleFrom(backgroundColor:selected[i]==j?(auroraNight(context)?const Color(0xff493869):mint):Theme.of(context).colorScheme.surface),
               child:german(m.checks[i].options[j]),
             )),
           if(selected.containsKey(i))Text('${selected[i]==m.checks[i].correct?'صحيح.':'حاول مرة أخرى. '}${m.checks[i].why}'),
@@ -296,4 +387,91 @@ class _LinaMethodPageState extends State<LinaMethodPage>{
         if(result.isNotEmpty)Text(result),
       ])),
     ]));
+}
+
+class LinaBridge extends StatefulWidget{
+  const LinaBridge({super.key,required this.l,required this.modules});
+  final Learning l;
+  final List<LinaModule> modules;
+  @override State<LinaBridge> createState()=>_LinaBridgeState();
+}
+class _LinaBridgeState extends State<LinaBridge>{
+  final deck=<List<String>>[];
+  final answers=<String>[];
+  final pool=<String>[];
+  final missed=<List<String>>[];
+  int at=0,score=0;
+  bool? correct;
+  bool saving=false,failed=false;
+  String get level=>widget.modules.first.level;
+  @override void initState(){super.initState();start();}
+  void start(){
+    deck.clear();missed.clear();at=0;score=0;failed=false;
+    for(final m in widget.modules){
+      final index=widget.l.prefs.getInt('bridge.next.${m.id}')??0;
+      deck.add(m.examples[index%m.examples.length]);
+    }
+    prepare();
+  }
+  void prepare(){
+    correct=null;answers.clear();pool.clear();
+    if(at==deck.length)return;
+    pool.addAll(deck[at].first.split(' '));
+    pool.shuffle();
+    if(pool.length>1&&pool.join(' ')==deck[at].first)pool.add(pool.removeAt(0));
+  }
+  Future<void> check()async{
+    if(saving||correct!=null||pool.isNotEmpty)return;
+    final item=deck[at];
+    final ok=answers.join(' ')==item.first;
+    setState((){
+      correct=ok;saving=true;
+      if(at<widget.modules.length){
+        if(ok){score++;}else{deck.add(item);missed.add(item);}
+      }
+    });
+    try{
+      final prefs=widget.l.prefs;
+      if(ok&&at<widget.modules.length){
+        final key='bridge.next.${widget.modules[at].id}';
+        if(!await prefs.setInt(key,(prefs.getInt(key)??0)+1))failed=true;
+      }
+      if(at+1==deck.length&&score>(prefs.getInt('bridge.best.$level')??0)){
+        if(!await prefs.setInt('bridge.best.$level',score))failed=true;
+      }
+    }catch(_){failed=true;}
+    finally{if(mounted)setState(()=>saving=false);}
+  }
+  @override Widget build(BuildContext context){
+    final done=at==deck.length;
+    return Scaffold(appBar:AppBar(title:Text('تحدّي الاسترجاع · $level')),body:GlassBackdrop(child:SafeArea(child:ListView(padding:const EdgeInsets.all(18),children:[
+      if(done)...[
+        heading('من المحاولة الأولى · $score من ${widget.modules.length}'),
+        if(missed.isEmpty)const Text('أحسنت! جرّب جملًا جديدة.')else caption('راجع الجمل التالية قبل الجولة القادمة'),
+        for(final item in missed)ListTile(title:german(item.first),subtitle:Text(item.last),trailing:IconButton(icon:const Icon(Icons.volume_up),onPressed:()=>speak(context,item.first,slow:true))),
+        fullButton('جولة أخرى',()=>setState(start)),
+      ]else...[
+        progress(at/deck.length),const SizedBox(height:14),
+        caption(at<widget.modules.length?'رتّب الكلمات كما وردت في الدرس':'محاولة ثانية دون تغيير النتيجة'),
+        heading(deck[at].last),const SizedBox(height:14),
+        GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          german(answers.isEmpty?'…':answers.join(' ')),
+          if(correct==null)TextButton(onPressed:answers.isEmpty?null:()=>setState(()=>pool.add(answers.removeLast())),child:const Text('تراجع عن آخر كلمة')),
+        ])),
+        const SizedBox(height:12),
+        if(correct==null)...[
+          Directionality(textDirection:TextDirection.ltr,child:Wrap(spacing:8,runSpacing:6,children:[
+            for(int i=0;i<pool.length;i++)ActionChip(label:Text(pool[i]),onPressed:()=>setState(()=>answers.add(pool.removeAt(i)))),
+          ])),
+          const SizedBox(height:14),fullButton('تحقّق',pool.isEmpty?check:null),
+        ]else...[
+          heading(correct!?'ترتيب مطابق':'قارن ترتيبك بنموذج الدرس'),
+          german(deck[at].first),
+          TextButton.icon(onPressed:()=>speak(context,deck[at].first,slow:true),icon:const Icon(Icons.volume_up),label:const Text('اسمع وردّد')),
+          fullButton(at+1==deck.length?'النتيجة':'تابع',saving?null:()=>setState((){at++;prepare();})),
+        ],
+      ],
+      if(failed)caption('تعذّر حفظ بعض النتائج على الجهاز.'),
+    ]))));
+  }
 }
