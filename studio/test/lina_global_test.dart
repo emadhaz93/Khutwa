@@ -6,6 +6,25 @@ import 'package:studio/learning.dart';
 void main(){
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(()=>SharedPreferences.setMockInitialValues({}));
+  testWidgets('Arabic home exposes direct global course and camera shortcuts',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    l.started=true;l.nativeLanguage='ar';
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();
+    Future<void> tapShortcut(String id)async{
+      final f=find.byKey(ValueKey('home-action:$id'));
+      if(f.evaluate().isEmpty)await tester.scrollUntilVisible(f,120,scrollable:find.byType(Scrollable).first);
+      await tester.ensureVisible(f);await tester.pumpAndSettle();
+      await tester.tap(f);await tester.pumpAndSettle();
+    }
+    await tapShortcut('global');
+    expect(find.byType(LinaGlobalPage),findsOneWidget);
+    await tester.pageBack();await tester.pumpAndSettle();
+    await tapShortcut('camera');
+    expect(find.byType(AcademyCameraPage),findsOneWidget);
+    expect(tester.takeException(),isNull);
+  });
   test('eight dialogues contain 24 localized turns and preserve independent scores',()async{
     final l=await Learning.load(),lesson=linaGlobalLessons.first;
     expect(linaGlobalDialogues.keys.toSet(),linaGlobalLessons.map((v)=>v.id).toSet());

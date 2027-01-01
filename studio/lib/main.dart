@@ -259,6 +259,42 @@ class _ShellState extends State<Shell>{
   }
   void library([String? band]) => openExtra(StudioLibrary(l: l, initialLevel: band ?? l.level));
 
+  Widget homeQuickAction(String id,String label,String detail,IconData icon,Color accent,VoidCallback action){
+    return Semantics(button:true,child:Material(
+      color:night?const Color(0xff29304a):Colors.white,
+      shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(18),side:BorderSide(color:accent.withValues(alpha:.45))),
+      clipBehavior:Clip.antiAlias,
+      child:InkWell(key:ValueKey('home-action:$id'),onTap:action,child:Padding(
+        padding:const EdgeInsets.all(10),
+        child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+          Row(children:[
+            Container(width:36,height:36,decoration:BoxDecoration(color:accent.withValues(alpha:.18),borderRadius:BorderRadius.circular(11)),child:Icon(icon,color:night?accent:shellInk,size:22)),
+            const Spacer(),Icon(Icons.arrow_outward_rounded,size:17,color:shellMuted),
+          ]),
+          const SizedBox(height:7),
+          Text(label,style:TextStyle(color:shellInk,fontSize:15,fontWeight:FontWeight.w800)),
+          const SizedBox(height:3),Text(detail,style:TextStyle(color:shellMuted,fontSize:11)),
+        ]),
+      )),
+    ));
+  }
+  Widget homeActivityGrid(){
+    final language=linaGlobalLanguage(l);
+    return LayoutBuilder(builder:(context,box){
+      final columns=box.maxWidth<280?1:2;
+      final width=(box.maxWidth-(columns-1)*10)/columns;
+      return Wrap(spacing:10,runSpacing:10,children:[
+        for(final item in <(String,String,String,IconData,Color,VoidCallback)>[
+          ('global','أكاديمية لينا العالمية','${linaGlobalLessons.length} دروس · 6 لغات',Icons.language_rounded,const Color(0xffbda7f1),()=>openExtra(LinaGlobalPage(l:l,initialLesson:linaGlobalNextLesson(l,language)))),
+          ('dialogues','محادثات لينا','مواقف حسب مستواك',Icons.forum_outlined,const Color(0xfff0ae95),()=>setState((){tab=2;practiceGroup='skills';showConversations=true;showPath=false;})),
+          ('exam','امتحانات المستوى','نماذج تدريبية A1–C2',Icons.assignment_outlined,const Color(0xff94c9e9),()=>openExtra(AcademyModuleHub(l:l,exam:true))),
+          ('city','مدينة لينا','ألعاب ومهمات يومية',Icons.location_city_outlined,const Color(0xffa8d8b4),()=>openExtra(AcademyGameCity(l:l))),
+          ('camera','كاميرا لينا','استخراج النص الألماني',Icons.document_scanner_outlined,const Color(0xffe5c68b),()=>openExtra(AcademyCameraPage(l:l))),
+          ('social','الأصدقاء والدردشة',linaSocialConfigured?'تجربة مغلقة للحسابات':'يتطلب تفعيل الخدمة',Icons.people_outline,const Color(0xffdfaad8),()=>openExtra(AcademySocialPage(l:l))),
+        ]) SizedBox(width:width,child:homeQuickAction(item.$1,item.$2,item.$3,item.$4,item.$5,item.$6)),
+      ]);
+    });
+  }
   List<Widget> home() {
     final u = l.next;
     final band = l.forLevel(l.level);
@@ -296,11 +332,15 @@ class _ShellState extends State<Shell>{
             const SizedBox(height:6),progress(done / band.length),
           ])),const SizedBox(width:8),Icon(Icons.chevron_left,color:night?const Color(0xffd2b3ff):teal),
         ]))),
-      const SizedBox(height:12),
+      const SizedBox(height:16),
+      heading('استكشف أكاديمية لينا'),
+      caption('تعلّم وتدرّب والعب — مباشرة من الرئيسية.'),
+      const SizedBox(height:10),
+      homeActivityGrid(),
+      const SizedBox(height:16),
       WeekPulse(l:l),
       const SizedBox(height:10),
       sectionLink('الحفظ السريع','٣ كلمات من درس اليوم أو من مراجعاتك',Icons.bolt_rounded,()=>openExtra(QuickWords(l:l))),
-      sectionLink('Learn German · Global','Choose your learning language',Icons.language,()=>openExtra(LinaGlobalPage(l:l))),
       if(l.nativeLanguage!='ar')TextButton.icon(onPressed:()=>setState(()=>arabicAcademy=false),icon:const Icon(Icons.language),label:Text(linaGlobalHomeCopy[linaGlobalLanguage(l)]!.title)),
       if(l.level=='A1'&&draft==null&&done==0&&nextFoundationTopic(l)!=null)...[
         const SizedBox(height:8),
