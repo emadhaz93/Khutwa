@@ -34,6 +34,8 @@ int? linaOlderMessageCursor(List<SocialRow> rows){
   final id=rows.first['message_id'];
   return id is int&&id>0?id:null;
 }
+bool linaIsSignal(Object? frame,String topic)=>frame is Map&&frame['topic']==topic&&frame['event']=='broadcast'&&frame['payload'] is Map&&frame['payload']['event']=='changed';
+
 /// Private user-specific invalidation only. Message content always comes from RPC.
 class LinaRealtimeSignal {
   LinaRealtimeSignal(this.uri,this.token,this.topic,this.onSignal,this.onState);
@@ -71,7 +73,7 @@ class LinaRealtimeSignal {
           if(payload is! Map||payload['status']!='ok')break;
           joined=true;onState(true);onSignal();
         }else if(event=='phx_error'||event=='phx_close'){break;}
-        else if(joined&&event=='broadcast'&&payload is Map&&payload['event']=='changed'){onSignal();}
+        else if(joined&&linaIsSignal(parsed,topic)){onSignal();}
       }
     }catch(_){/* no tokens or network error text logged */}
     finally{close();}
@@ -319,28 +321,29 @@ class LinaChatPage extends StatefulWidget{
   final bool room;
   @override State<LinaChatPage> createState()=>_LinaChatState();
 }
-class _LinaChatState extends State<LinaChatPage>{
+class _LinaChatState extends State<LinaChatPage> with WidgetsBindingObserver{
   final message=TextEditingController();List<SocialRow> rows=[];bool busy=false,blocked=false;String status='';
   Timer? polling;
   LinaRealtimeSignal? signal;
-  bool live=false;
+  bool live=false,disposed=false;
   int revision=0;
   bool fetching=false,disconnected=false;
   int? beforeId;
   bool get canSend=>beforeId==null&&!busy&&!blocked&&widget.api.signedIn&&message.text.trim().isNotEmpty;
   int? get olderCursor=>linaOlderMessageCursor(rows);
   @override void initState(){
-    super.initState();unawaited(refresh());
+    super.initState();WidgetsBinding.instance.addObserver(this);unawaited(refresh());
+    WidgetsBinding.instance.addPostFrameCallback((_){if(mounted&&WidgetsBinding.instance.lifecycleState==AppLifecycleState.resumed&&ModalRoute.of(context)?.isCurrent==true)connectSignal();});
     polling=Timer.periodic(const Duration(seconds:5),(_)async{
       if(!mounted)return;
       if(blocked||!widget.api.signedIn||WidgetsBinding.instance.lifecycleState!=AppLifecycleState.resumed||ModalRoute.of(context)?.isCurrent!=true){stopSignal();return;}
-      if(!widget.room&&(signal==null||signal!.closed))connectSignal();
+      if(signal==null||signal!.closed)connectSignal();
       await poll();
     });
   }
   void connectSignal(){
-    if(widget.room||blocked||!widget.api.signedIn)return;
-    signal=widget.api.privateSignal(()=>unawaited(poll()),(value){if(mounted)setState(()=>live=value);});
+    if(disposed||blocked||!widget.api.signedIn||signal!=null&&!signal!.closed)return;
+    signal=widget.api.privateSignal(()=>unawaited(poll()),(value){if(mounted&&!disposed)setState(()=>live=value);});
     final connection=signal;
     if(connection!=null)unawaited(connection.start());
   }
@@ -355,7 +358,11 @@ class _LinaChatState extends State<LinaChatPage>{
       }catch(e){if(mounted&&ticket==revision)handleChatError(e);}
       finally{fetching=false;}
   }
-  @override void dispose(){polling?.cancel();final old=signal;signal=null;old?.heartbeat?.cancel();if(old!=null){old.closed=true;final ws=old.socket;if(ws!=null)unawaited(ws.close());}message.dispose();super.dispose();}
+  @override void didChangeAppLifecycleState(AppLifecycleState state){
+    if(state!=AppLifecycleState.resumed){stopSignal();return;}
+    if(mounted&&!blocked&&ModalRoute.of(context)?.isCurrent==true){connectSignal();unawaited(poll());}
+  }
+  @override void dispose(){disposed=true;WidgetsBinding.instance.removeObserver(this);polling?.cancel();stopSignal();message.dispose();super.dispose();}
   void handleChatError(Object e){
     if(!mounted)return;
     setState((){
@@ -364,6 +371,7 @@ class _LinaChatState extends State<LinaChatPage>{
         rows=[];message.clear();blocked=true;status=socialError(e);polling?.cancel();
       }else{status=socialError(e);}
     });
+    if(blocked)stopSignal();
   }
   Future<void> run(Future<void> Function() action)async{
     if(busy||blocked)return;revision++;setState((){busy=true;status='';});
@@ -405,7 +413,7 @@ class _LinaChatState extends State<LinaChatPage>{
     final yes=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(title:const Text('حظر المستخدم؟'),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('إلغاء')),TextButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('حظر'))]));
     if(yes==true&&mounted)await run(()async{
       if(widget.room){if(row==null)return;await widget.api.block(widget.thread,roomMessage:row['message_id'] as int);await load();}
-      else{await widget.api.block(widget.thread);if(mounted)setState((){blocked=true;rows=[];status='تم الحظر.';});}
+      else{await widget.api.block(widget.thread);if(mounted){setState((){blocked=true;rows=[];message.clear();status='تم الحظر.';});polling?.cancel();stopSignal();}}
     });
   }
   @override Widget build(BuildContext context){

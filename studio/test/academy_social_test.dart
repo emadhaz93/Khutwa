@@ -14,6 +14,14 @@ class _HistoryClient extends LinaSocialClient{
   }
 }
 void main(){
+  test('realtime invalidation only accepts the matching private topic and event',(){
+    const topic='realtime:lina-user:test';
+    expect(linaIsSignal({'topic':topic,'event':'broadcast','payload':{'event':'changed'}},topic),isTrue);
+    expect(linaIsSignal({'topic':'realtime:lina-user:other','event':'broadcast','payload':{'event':'changed'}},topic),isFalse);
+    expect(linaIsSignal({'topic':topic,'event':'broadcast','payload':{'event':'message'}},topic),isFalse);
+    expect(linaIsSignal({'topic':topic,'event':'phx_reply','payload':{'event':'changed'}},topic),isFalse);
+    expect(linaIsSignal('invalid',topic),isFalse);
+  });
   test('history cursor uses oldest authorized message and stops on short pages',(){
     expect(linaOlderMessageCursor([]),isNull);
     expect(linaOlderMessageCursor([for(var i=1;i<=49;i++){'message_id':i}]),isNull);
