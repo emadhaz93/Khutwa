@@ -3,6 +3,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:studio/main.dart';
 
 void main(){
+  testWidgets('wheel supports drag and accessible arrow selection',(tester)async{
+    var selected='A1';
+    await tester.pumpWidget(MaterialApp(home:Scaffold(body:StatefulBuilder(builder:(context,setState)=>PrismWheel(
+      values:const ['A1','A2','B1','B2','C1','C2'],labels:const ['A1','A2','B1','B2','C1','C2'],
+      value:selected,onChanged:(v)=>setState(()=>selected=v),
+    )))));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('الخيار التالي'));await tester.pumpAndSettle();
+    expect(selected,'A2');
+    await tester.drag(find.byType(ListWheelScrollView),const Offset(0,-100));await tester.pumpAndSettle();
+    expect(['B1','B2','C1','C2'],contains(selected));
+    expect(tester.takeException(),isNull);
+  });
   test('written starting-level screening is complete and conservative',(){
     final correct=prismPlacementItems.map((q)=>q.correct).toList();
     expect(correct.length,12);
