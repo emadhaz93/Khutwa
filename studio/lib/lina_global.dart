@@ -355,6 +355,101 @@ class LinaGlobalHome extends StatelessWidget{
   }
 }
 
+/// Original simulated conversations. Choosing a response is not a speech assessment.
+class LinaGlobalDialogueTurn{
+  const LinaGlobalDialogueTurn(this.prompt,this.options,this.correct,this.meanings);
+  final String prompt;
+  final List<String> options;
+  final int correct;
+  final Map<String,String> meanings;
+}
+const linaGlobalDialogues=<String,List<LinaGlobalDialogueTurn>>{
+  'greetings':[
+    LinaGlobalDialogueTurn("Guten Morgen! Wie heißen Sie?",["Ich heiße Lina.","Um neun Uhr.","Eine Fahrkarte, bitte."],0,{"ar":"اسمي لينا.","en":"My name is Lina.","fr":"Je m’appelle Lina.","tr":"Benim adım Lina.","es":"Me llamo Lina.","de":"Lina stellt sich vor."}),
+    LinaGlobalDialogueTurn("Freut mich! Woher kommen Sie?",["Das kostet fünf Euro.","Ich komme aus Jordanien.","Ich brauche einen Termin."],1,{"ar":"أنا من الأردن.","en":"I come from Jordan.","fr":"Je viens de Jordanie.","tr":"Ürdün’den geliyorum.","es":"Soy de Jordania.","de":"Ich stamme aus Jordanien."}),
+    LinaGlobalDialogueTurn("Auf Wiedersehen!",["Ich bin krank.","Ich arbeite heute.","Auf Wiedersehen!"],2,{"ar":"إلى اللقاء!","en":"Goodbye!","fr":"Au revoir !","tr":"Hoşça kalın!","es":"¡Hasta luego!","de":"Höfliche Verabschiedung."}),
+  ],
+  'cafe':[
+    LinaGlobalDialogueTurn("Guten Tag! Was möchten Sie trinken?",["Ich wohne im zweiten Stock.","Einen Kaffee, bitte.","Ich heiße Lina."],1,{"ar":"قهوة، من فضلك.","en":"A coffee, please.","fr":"Un café, s’il vous plaît.","tr":"Bir kahve, lütfen.","es":"Un café, por favor.","de":"Höfliche Kaffeebestellung."}),
+    LinaGlobalDialogueTurn("Mit Zucker oder ohne?",["Der Zug fährt um neun.","Ich suche eine Wohnung.","Ohne Zucker, bitte."],2,{"ar":"بدون سكر، من فضلك.","en":"Without sugar, please.","fr":"Sans sucre, s’il vous plaît.","tr":"Şekersiz, lütfen.","es":"Sin azúcar, por favor.","de":"Bitte keinen Zucker hinzufügen."}),
+    LinaGlobalDialogueTurn("Das macht drei Euro. Bar oder mit Karte?",["Mit Karte, bitte.","Bis morgen!","Ich habe Kopfschmerzen."],0,{"ar":"بالبطاقة، من فضلك.","en":"By card, please.","fr":"Par carte, s’il vous plaît.","tr":"Kartla, lütfen.","es":"Con tarjeta, por favor.","de":"Bitte per Karte bezahlen."}),
+  ],
+  'work':[
+    LinaGlobalDialogueTurn("Guten Morgen! Wann beginnt die Besprechung?",["Um zehn Uhr.","Die Küche ist klein.","Ein Glas Wasser, bitte."],0,{"ar":"الساعة العاشرة.","en":"At ten o’clock.","fr":"À dix heures.","tr":"Saat onda.","es":"A las diez.","de":"Beginn um zehn Uhr."}),
+    LinaGlobalDialogueTurn("Können Sie mir die Unterlagen schicken?",["Ich habe mich verlaufen.","Ja, ich schicke Ihnen eine E-Mail.","Der Kaffee ist zu teuer."],1,{"ar":"نعم، سأرسل إليكم بريدًا إلكترونيًا.","en":"Yes, I will send you an email.","fr":"Oui, je vous envoie un e-mail.","tr":"Evet, size bir e-posta göndereceğim.","es":"Sí, le enviaré un correo electrónico.","de":"Ich bestätige den Versand per E-Mail."}),
+    LinaGlobalDialogueTurn("Vielen Dank für Ihre Hilfe!",["Ich brauche einen Schlüssel.","Wo ist die Apotheke?","Sehr gern!"],2,{"ar":"بكل سرور!","en":"You're very welcome!","fr":"Avec plaisir !","tr":"Memnuniyetle!","es":"¡Con mucho gusto!","de":"Höfliche Antwort auf einen Dank."}),
+  ],
+};
+const linaGlobalDialogueTitle={"ar":"محادثة تفاعلية","en":"Interactive conversation","fr":"Conversation interactive","tr":"Etkileşimli konuşma","es":"Conversación interactiva","de":"Interaktiver Dialog"};
+const linaGlobalDialogueHint={"ar":"اقرأ أو استمع واختر الرد المناسب. هذه محاكاة وليست تقييمًا للنطق.","en":"Read or listen and select the appropriate reply. This simulation does not assess pronunciation.","fr":"Lisez ou écoutez puis choisissez la réponse adaptée. Cette simulation n’évalue pas la prononciation.","tr":"Oku veya dinle ve uygun yanıtı seç. Bu simülasyon telaffuzu değerlendirmez.","es":"Lee o escucha y elige la respuesta adecuada. Esta simulación no evalúa la pronunciación.","de":"Lies oder höre zu und wähle die passende Antwort. Diese Simulation bewertet keine Aussprache."};
+String linaGlobalDialogueKey(String lang,LinaGlobalLesson lesson)=>'studio.lina.global.dialogue.v1.$lang.${lesson.id}';
+int? linaGlobalDialogueBest(Learning l,String lang,LinaGlobalLesson lesson){
+  final turns=linaGlobalDialogues[lesson.id],n=l.prefs.getInt(linaGlobalDialogueKey(lang,lesson));
+  return turns!=null&&n!=null&&n>=0&&n<=turns.length?n:null;
+}
+Future<void> saveLinaGlobalDialogue(Learning l,String lang,LinaGlobalLesson lesson,int score)async{
+  final turns=linaGlobalDialogues[lesson.id];
+  if(turns==null||!linaGlobalLanguages.containsKey(lang)||score<0||score>turns.length)throw ArgumentError('Invalid dialogue score');
+  if(!await l.prefs.setInt(linaGlobalDialogueKey(lang,lesson),math.max(score,linaGlobalDialogueBest(l,lang,lesson)??0)))throw StateError('Save failed');
+}
+class LinaGlobalDialogue extends StatefulWidget{
+  const LinaGlobalDialogue({super.key,required this.l,required this.language,required this.lesson});
+  final Learning l;
+  final String language;
+  final LinaGlobalLesson lesson;
+  @override State<LinaGlobalDialogue> createState()=>_LinaGlobalDialogueState();
+}
+class _LinaGlobalDialogueState extends State<LinaGlobalDialogue>{
+  int at=0,score=0;
+  int? choice;
+  bool saving=false;
+  String error='';
+  String get lang=>widget.language;
+  List<LinaGlobalDialogueTurn> get turns=>linaGlobalDialogues[widget.lesson.id]!;
+  void choose(int i){
+    if(choice!=null||saving||at>=turns.length)return;
+    setState((){choice=i;if(i==turns[at].correct)score++;});
+  }
+  Future<void> advance()async{
+    if(choice==null||saving||at>=turns.length)return;
+    if(at+1<turns.length){setState((){at++;choice=null;});return;}
+    setState((){saving=true;error='';});
+    try{await saveLinaGlobalDialogue(widget.l,lang,widget.lesson,score);if(mounted)setState(()=>at++);}
+    catch(_){if(mounted)setState(()=>error=linaGlobalSaveError[lang]!);}
+    finally{if(mounted)setState(()=>saving=false);}
+  }
+  @override Widget build(BuildContext context){
+    final copy=linaGlobalCopy[lang]!,item=at<turns.length?turns[at]:null;
+    return Directionality(textDirection:lang=='ar'?TextDirection.rtl:TextDirection.ltr,child:Scaffold(
+      appBar:AppBar(title:Text(linaGlobalDialogueTitle[lang]!)),
+      body:GlassBackdrop(child:SafeArea(child:ListView(padding:const EdgeInsets.all(16),children:[
+        heading(widget.lesson.titles[lang]!),
+        caption(linaGlobalDialogueHint[lang]!),
+        const SizedBox(height:12),progress(at/turns.length),
+        for(var i=0;i<at&&i<turns.length;i++)Padding(padding:const EdgeInsets.only(bottom:8),child:GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          german(turns[i].prompt),german(turns[i].options[turns[i].correct]),
+        ]))),
+        if(item!=null)...[
+          GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+            Row(children:[const LinaAvatar(size:40),const SizedBox(width:8),Expanded(child:german(item.prompt,size:20)),IconButton(tooltip:copy.listen,onPressed:()=>speak(context,item.prompt),icon:const Icon(Icons.volume_up_outlined))]),
+            for(var i=0;i<item.options.length;i++)OutlinedButton(onPressed:choice!=null||saving?null:()=>choose(i),child:Text(item.options[i],textDirection:TextDirection.ltr)),
+            if(choice!=null)...[
+              Text(choice==item.correct?copy.correct:linaGlobalModel[lang]!),
+              german(item.options[item.correct],size:20),
+              Text(item.meanings[lang]!),
+              TextButton.icon(onPressed:()=>speak(context,item.options[item.correct]),icon:const Icon(Icons.volume_up_outlined),label:Text(copy.listen)),
+            ],
+          ])),
+          if(error.isNotEmpty)Text(error),
+          PrismAction(label:copy.next,onTap:choice==null||saving?null:advance,icon:Icons.arrow_forward_rounded),
+        ]else...[
+          GlassPanel(child:Column(children:[heading(copy.done),Text('$score / ${turns.length}')])),
+          OutlinedButton(onPressed:()=>Navigator.pop(context),child:Text(linaGlobalSectionTitle[lang]!)),
+        ],
+      ]))),
+    ));
+  }
+}
 class LinaGlobalPage extends StatefulWidget{
   const LinaGlobalPage({super.key,required this.l,this.initialLocale,this.initialLesson=0});
   final int initialLesson;
@@ -433,6 +528,13 @@ class _LinaGlobalPageState extends State<LinaGlobalPage>{
         if(linaGlobalListeningBest(widget.l,language,lesson) case final best?)caption('${linaGlobalListeningTitle[language]}: $best / ${words.length}'),
         if(linaGlobalGrammarBest(widget.l,language,lesson) case final best?)caption('${linaGlobalGrammarPractice[language]}: $best / ${linaGlobalGrammarItems[lesson.id]!.length}'),
         if(!practice)...[
+          if(linaGlobalDialogues.containsKey(lesson.id))...[
+            OutlinedButton.icon(onPressed:busy?null:()async{
+              await Navigator.push(context,MaterialPageRoute(builder:(_)=>LinaGlobalDialogue(l:widget.l,language:language,lesson:lesson)));
+              if(mounted)setState((){});
+            },icon:const Icon(Icons.forum_outlined),label:Text(linaGlobalDialogueTitle[language]!)),
+            if(linaGlobalDialogueBest(widget.l,language,lesson) case final best?)caption('$best / ${linaGlobalDialogues[lesson.id]!.length}'),
+          ],
           GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
             heading(linaGlobalGrammarLabel[language]!),
             const SizedBox(height:6),

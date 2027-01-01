@@ -6,6 +6,31 @@ import 'package:studio/learning.dart';
 void main(){
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(()=>SharedPreferences.setMockInitialValues({}));
+  test('three dialogues contain nine localized turns and preserve independent scores',()async{
+    final l=await Learning.load(),lesson=linaGlobalLessons.first;
+    expect(linaGlobalDialogues.values.expand((v)=>v).length,9);
+    for(final turn in linaGlobalDialogues.values.expand((v)=>v)){
+      expect(turn.options.toSet().length,3);
+      expect(turn.correct,inInclusiveRange(0,2));
+      expect(turn.meanings.keys.toSet(),linaGlobalLanguages.keys.toSet());
+    }
+    await saveLinaGlobalDialogue(l,'en',lesson,3);
+    await saveLinaGlobalDialogue(l,'en',lesson,1);
+    expect(linaGlobalDialogueBest(await Learning.load(),'en',lesson),3);
+    expect(linaGlobalDialogueBest(l,'fr',lesson),isNull);
+    expect(linaGlobalBest(l,'en',lesson),isNull);
+  });
+  testWidgets('dialogue offers correction in selected language and locks first answer',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!,lesson=linaGlobalLessons.first;
+    await tester.pumpWidget(MaterialApp(home:LinaGlobalDialogue(l:l,language:'en',lesson:lesson)));
+    await tester.pumpAndSettle();
+    expect(find.text('Interactive conversation'),findsOneWidget);
+    final wrong=find.widgetWithText(OutlinedButton,'Um neun Uhr.');
+    await tester.tap(wrong);await tester.pumpAndSettle();
+    expect(find.text('My name is Lina.'),findsOneWidget);
+    expect(tester.widget<OutlinedButton>(wrong).onPressed,isNull);
+    expect(tester.takeException(),isNull);
+  });
   test('suggested activity follows saved scores without treating missing as completed',()async{
     final l=await Learning.load(),lesson=linaGlobalLessons.first;
     expect(linaGlobalNextMode(l,'en',lesson),LinaGlobalMode.meaning);
