@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 PACKAGE = os.environ.get('KHUTWA_TEST_PACKAGE', 'app.khutwa.lina.v07.studio')
 ACADEMY_PACKAGES = {'app.khutwa.lina.world.studio', 'app.khutwa.lina.academy.studio', 'app.khutwa.validation.lina'}
 MODE = os.environ.get('KHUTWA_TEST_MODE', 'full')
-assert MODE in {'full', 'core', 'ocr', 'games'}, MODE
+assert MODE in {'full', 'core', 'ocr', 'games', 'media'}, MODE
 OUT = Path('evidence')
 OUT.mkdir(exist_ok=True)
 
@@ -222,6 +222,28 @@ def verify_camera_sample():
     print('Bundled native Latin OCR recognized German sample offline.', flush=True)
 
 
+def verify_media():
+    if PACKAGE in ACADEMY_PACKAGES | {'app.khutwa.lina.method.studio'}:
+        tap('تدرّب')
+        if PACKAGE in {'app.khutwa.lina.academy.studio', 'app.khutwa.validation.lina'}:
+            tap('مكتبة وأدوات', scroll=True)
+    tap('المكتبة', scroll=True)
+    tap('حوارات مسموعة')
+    tap('التحية والسؤال عن الحال')
+    tap('استمع')
+    locate('إيقاف مؤقت', attempts=2)
+    capture('11-local-audio')
+    if PACKAGE in ACADEMY_PACKAGES | {'app.khutwa.lina.speech.studio', 'app.khutwa.lina.method.studio'}:
+        shell('input', 'keyevent', 'BACK')
+        shell('input', 'keyevent', 'BACK')
+        tap('دروس مصورة', scroll=True)
+        if PACKAGE in ACADEMY_PACKAGES:
+            tap('شاهد المشهد: التحية والسؤال عن الحال', scroll=True)
+        else:
+            tap('التحية والسؤال عن الحال', scroll=True)
+        verify_video()
+
+
 def run():
     assert shell('getprop', 'ro.kernel.qemu') == '1'
     assert shell('settings', 'get', 'global', 'airplane_mode_on') == '1'
@@ -247,6 +269,11 @@ def run():
     tap('ابدأ رحلتي', scroll=True)
     locate('ابدأ التعلم', scroll=True)
     capture('03-home')
+    if MODE == 'media':
+        verify_media()
+        assert shell('settings', 'get', 'global', 'airplane_mode_on') == '1'
+        print('Independent offline audio and video playback verified.', flush=True)
+        return
     if MODE == 'ocr':
         assert PACKAGE in {'app.khutwa.lina.academy.studio', 'app.khutwa.validation.lina'}
         verify_camera_sample()
@@ -344,27 +371,10 @@ def run():
     capture('10-notebook')
     shell('input', 'keyevent', 'BACK')
     tap('الرئيسية')
-    if PACKAGE in ACADEMY_PACKAGES | {'app.khutwa.lina.method.studio'}:
-        tap('تدرّب')
-        if PACKAGE in {'app.khutwa.lina.academy.studio', 'app.khutwa.validation.lina'}:
-            tap('مكتبة وأدوات', scroll=True)
-    tap('المكتبة', scroll=True)
-    tap('حوارات مسموعة')
-    tap('التحية والسؤال عن الحال')
-    tap('استمع')
-    locate('إيقاف مؤقت', attempts=2)
-    capture('11-local-audio')
-    if PACKAGE in ACADEMY_PACKAGES | {'app.khutwa.lina.speech.studio', 'app.khutwa.lina.method.studio'}:
-        shell('input', 'keyevent', 'BACK')
-        shell('input', 'keyevent', 'BACK')
-        tap('دروس مصورة', scroll=True)
-        if PACKAGE in ACADEMY_PACKAGES:
-            tap('شاهد المشهد: التحية والسؤال عن الحال', scroll=True)
-        else:
-            tap('التحية والسؤال عن الحال', scroll=True)
-        verify_video()
+    if MODE == 'full':
+        verify_media()
     assert shell('settings', 'get', 'global', 'airplane_mode_on') == '1'
-    print('Offline install, restart, notebook and playback state verified.')
+    print('Offline install, restart and notebook verified.' + (' Playback verified.' if MODE == 'full' else ''), flush=True)
 
 
 if __name__ == '__main__':
