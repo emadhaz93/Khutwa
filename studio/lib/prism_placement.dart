@@ -35,7 +35,7 @@ String? prismPlacementBand(List<int> answers){
 
 /// Stop after a completed four-question block with fewer than three correct.
 String? prismPlacementAdaptiveBand(List<int> answers){
-  if(answers.length>prismPlacementItems.length||answers.asMap().entries.any((e)=>e.value<0||e.value>=prismPlacementItems[e.key].options.length))return null;
+  if(answers.length>prismPlacementItems.length||answers.asMap().entries.any((e)=>e.value< -1||e.value>=prismPlacementItems[e.key].options.length))return null;
   for(int block=0;block<answers.length~/4;block++){
     var score=0;
     for(int i=block*4;i<block*4+4;i++){if(answers[i]==prismPlacementItems[i].correct)score++;}
@@ -75,11 +75,13 @@ class _PrismPlacementPageState extends State<PrismPlacementPage>{
           ])),
           const SizedBox(height:14),
           PrismAction(label:'التالي',onTap:selected==null?null:()=>setState((){answers.add(selected!);selected=null;}),icon:Icons.arrow_forward_rounded),
+          TextButton(onPressed:()=>setState((){answers.add(-1);selected=null;}),child:const Text('لا أعرف الإجابة')),
         ]else...[
           GlassPanel(child:Column(children:[
             Text(result!,style:TextStyle(fontSize:42,fontWeight:FontWeight.w800,color:auroraAccent(context))),
             const SizedBox(height:8),
             caption('${answers.asMap().entries.where((e)=>e.value==prismPlacementItems[e.key].correct).length} / ${answers.length} إجابات صحيحة'),
+            caption('${answers.where((a)=>a==-1).length} أسئلة تم تجاوزها'),
             const Text('اقتراح بداية مبني على أسئلة قواعد وفهم مكتوبة فقط. لا يقيس الاستماع أو المحادثة أو الكتابة الحرة، ولا يثبت مستوى CEFR. أقصى اقتراح هنا B2.'),
           ])),
           const SizedBox(height:12),

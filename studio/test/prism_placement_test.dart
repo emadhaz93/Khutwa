@@ -35,6 +35,8 @@ void main(){
     expect(prismPlacementAdaptiveBand(answers.take(4).toList()),isNull);
     final wrong=answers.take(4).map((i)=>(i+1)%3).toList();
     expect(prismPlacementAdaptiveBand(wrong),'A1');
+    expect(prismPlacementAdaptiveBand([-1,-1,-1,-1]),'A1');
+    expect(prismPlacementAdaptiveBand([-2,-1,-1,-1]),isNull);
     expect(prismPlacementAdaptiveBand(answers),'B2');
   });
   testWidgets('screening returns a recommendation only after explicit acceptance',(tester)async{
