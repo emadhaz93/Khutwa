@@ -13,6 +13,25 @@ void main(){
       expect(w.meanings.values.every((s)=>s.isNotEmpty),isTrue);
     }
   });
+  test('five lessons cover all locales with unique choices and independent scores',()async{
+    final l=await Learning.load();
+    expect(linaGlobalLessons.length,5);
+    expect(linaGlobalLessons.map((v)=>v.id).toSet().length,5);
+    for(final lesson in linaGlobalLessons){
+      expect(lesson.titles.keys.toSet(),linaGlobalLanguages.keys.toSet());
+      expect(lesson.words.length,6);
+      for(final lang in linaGlobalLanguages.keys){
+        expect(lesson.words.map((w)=>w.meanings[lang]).toSet().length,6);
+        expect(lesson.words.every((w)=>w.meanings[lang]?.isNotEmpty==true),isTrue);
+      }
+    }
+    await saveLinaGlobalBest(l,'en',linaGlobalLessons.first,5);
+    await saveLinaGlobalBest(l,'en',linaGlobalLessons.first,2);
+    expect(linaGlobalBest(await Learning.load(),'en',linaGlobalLessons.first),5);
+    expect(linaGlobalBest(l,'fr',linaGlobalLessons.first),isNull);
+    expect(linaGlobalBest(l,'en',linaGlobalLessons[1]),isNull);
+    expect(l.completed,isEmpty);
+  });
   testWidgets('language choice changes starter explanations and persists',(tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!;
     await tester.pumpWidget(MaterialApp(home:LinaGlobalPage(l:l)));await tester.pumpAndSettle();

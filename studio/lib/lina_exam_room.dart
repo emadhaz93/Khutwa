@@ -159,12 +159,22 @@ class _LinaExamRoomState extends State<LinaExamRoom> with WidgetsBindingObserver
   }
   Future<void> submit({bool timeout=false})async{
     if(saving||finished)return;
-    if(!submitted){
-      setState((){submitted=true;expired=timeout||linaExamSeconds(deadline,DateTime.now())==0;});
-      timer?.cancel();await stopAudio();
+    final first=!submitted;
+    final wasPlaying=playing;
+    setState((){
+      saving=true;status='';
+      if(first){submitted=true;expired=timeout||linaExamSeconds(deadline,DateTime.now())==0;}
+    });
+    if(first){
+      timer?.cancel();
+      // Invalidate pending playback immediately; a native audio call must
+      // not delay submission, even if the device engine does not respond.
+      generation++;
+      playing=false;
+      if(wasPlaying&&widget.playOverride==null){
+        unawaited(tts.stop().timeout(const Duration(seconds:2)).then<void>((_){}).catchError((Object _){}));
+      }
     }
-    if(!mounted)return;
-    setState((){saving=true;status='';});
     try{
       await saveLinaExamResult(widget.l,f,List.of(responses),spoke:spoke,expired:expired);
       if(mounted)setState(()=>finished=true);
@@ -176,7 +186,7 @@ class _LinaExamRoomState extends State<LinaExamRoom> with WidgetsBindingObserver
     final time='${remaining~/60}:${(remaining%60).toString().padLeft(2,'0')}';
     return Scaffold(appBar:AppBar(title:Text('Lina Exam · ${f.band}'),actions:[
       if(!submitted)Padding(padding:const EdgeInsets.all(12),child:Center(child:Text(time,style:const TextStyle(fontWeight:FontWeight.bold)))),
-    ]),body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
+    ]),body:GlassBackdrop(child:ListView(key:ValueKey('exam-$submitted-$finished'),padding:const EdgeInsets.all(16),children:[
       if(finished)...[
         heading(expired?'انتهى الوقت':'تم تسليم الامتحان'),
         GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[

@@ -8,12 +8,12 @@ class LinaGlobalCopy{
   final String title,lesson,choose,practice,next,correct,retry,done,notice,listen;
 }
 const linaGlobalCopy={
-'ar':LinaGlobalCopy('تعلّم الألمانية','التحية والتعارف','اختر لغة الشرح','اختبر نفسك','التالي','صحيح!','حاول مرة أخرى','أكملت التدريب','هذا درس دولي تجريبي. بقية المنهج متاحة حاليًا بالعربية.','استمع'),
-'en':LinaGlobalCopy('Learn German','Greetings and introductions','Choose your learning language','Practice','Next','Correct!','Try again','Practice complete','This is a multilingual starter lesson. The rest of the course is currently in Arabic.','Listen'),
-'fr':LinaGlobalCopy('Apprendre l’allemand','Salutations et présentations','Choisissez votre langue','Exercez-vous','Suivant','Correct !','Réessayez','Exercice terminé','Cette leçon est multilingue. Le reste du cours est actuellement en arabe.','Écouter'),
-'tr':LinaGlobalCopy('Almanca öğren','Selamlaşma ve tanışma','Öğrenme dilini seç','Alıştırma yap','Sonraki','Doğru!','Tekrar dene','Alıştırma tamamlandı','Bu ders çok dillidir. Kursun geri kalanı şu anda Arapçadır.','Dinle'),
-'es':LinaGlobalCopy('Aprende alemán','Saludos y presentaciones','Elige tu idioma de aprendizaje','Practica','Siguiente','¡Correcto!','Inténtalo de nuevo','Práctica terminada','Esta lección es multilingüe. El resto del curso está disponible actualmente en árabe.','Escuchar'),
-'de':LinaGlobalCopy('Deutsch lernen','Begrüßung und Vorstellung','Wähle deine Lernsprache','Üben','Weiter','Richtig!','Versuche es noch einmal','Übung abgeschlossen','Diese Einstiegslektion ist mehrsprachig. Der übrige Kurs ist derzeit auf Arabisch verfügbar.','Anhören'),
+'ar':LinaGlobalCopy('تعلّم الألمانية','التحية والتعارف','اختر لغة الشرح','اختبر نفسك','التالي','صحيح!','حاول مرة أخرى','أكملت التدريب','هذه دروس تأسيسية متعددة اللغات. بقية المنهج متاحة حاليًا بالعربية.','استمع'),
+'en':LinaGlobalCopy('Learn German','Greetings and introductions','Choose your learning language','Practice','Next','Correct!','Try again','Practice complete','These are multilingual starter lessons. The rest of the course is currently in Arabic.','Listen'),
+'fr':LinaGlobalCopy('Apprendre l’allemand','Salutations et présentations','Choisissez votre langue','Exercez-vous','Suivant','Correct !','Réessayez','Exercice terminé','Ces leçons de base sont multilingues. Le reste du cours est actuellement en arabe.','Écouter'),
+'tr':LinaGlobalCopy('Almanca öğren','Selamlaşma ve tanışma','Öğrenme dilini seç','Alıştırma yap','Sonraki','Doğru!','Tekrar dene','Alıştırma tamamlandı','Bu başlangıç dersleri çok dillidir. Kursun geri kalanı şu anda Arapçadır.','Dinle'),
+'es':LinaGlobalCopy('Aprende alemán','Saludos y presentaciones','Elige tu idioma de aprendizaje','Practica','Siguiente','¡Correcto!','Inténtalo de nuevo','Práctica terminada','Estas lecciones iniciales son multilingües. El resto del curso está disponible actualmente en árabe.','Escuchar'),
+'de':LinaGlobalCopy('Deutsch lernen','Begrüßung und Vorstellung','Wähle deine Lernsprache','Üben','Weiter','Richtig!','Versuche es noch einmal','Übung abgeschlossen','Diese Einstiegslektionen sind mehrsprachig. Der übrige Kurs ist derzeit auf Arabisch verfügbar.','Anhören'),
 };
 class LinaGlobalWord{
   const LinaGlobalWord(this.de,this.meanings);
@@ -28,6 +28,59 @@ const linaGlobalWords=[
   LinaGlobalWord('Vielen Dank!',{'ar':'شكرًا جزيلًا!','en':'Thank you very much!','fr':'Merci beaucoup !','tr':'Çok teşekkür ederim!','es':'¡Muchas gracias!','de':'Ein herzlicher Dank'}),
   LinaGlobalWord('Auf Wiedersehen!',{'ar':'إلى اللقاء!','en':'Goodbye!','fr':'Au revoir !','tr':'Hoşça kalın!','es':'¡Hasta luego!','de':'Höfliche Verabschiedung'}),
 ];
+class LinaGlobalLesson{
+  const LinaGlobalLesson(this.id,this.titles,this.words);
+  final String id;
+  final Map<String,String> titles;
+  final List<LinaGlobalWord> words;
+}
+const linaGlobalLessons=[
+  LinaGlobalLesson('greetings',{"ar":"التحية والتعارف","en":"Greetings and introductions","fr":"Salutations et présentations","tr":"Selamlaşma ve tanışma","es":"Saludos y presentaciones","de":"Begrüßung und Vorstellung"},linaGlobalWords),
+  LinaGlobalLesson('travel',{"ar":"السفر والاتجاهات","en":"Travel and directions","fr":"Voyage et orientation","tr":"Seyahat ve yönler","es":"Viajes y direcciones","de":"Reisen und Orientierung"},[
+    LinaGlobalWord("Wo ist der Bahnhof?",{"ar":"أين محطة القطار؟","en":"Where is the train station?","fr":"Où est la gare ?","tr":"Tren istasyonu nerede?","es":"¿Dónde está la estación de tren?","de":"Frage nach dem Standort des Bahnhofs"}),
+    LinaGlobalWord("Eine Fahrkarte, bitte.",{"ar":"تذكرة، من فضلك.","en":"One ticket, please.","fr":"Un billet, s’il vous plaît.","tr":"Bir bilet, lütfen.","es":"Un billete, por favor.","de":"Höfliche Bitte um eine Fahrkarte"}),
+    LinaGlobalWord("Der Zug fährt um neun Uhr.",{"ar":"ينطلق القطار في التاسعة.","en":"The train leaves at nine.","fr":"Le train part à neuf heures.","tr":"Tren saat dokuzda kalkıyor.","es":"El tren sale a las nueve.","de":"Abfahrt des Zuges um neun"}),
+    LinaGlobalWord("Gehen Sie geradeaus.",{"ar":"اذهب مستقيمًا.","en":"Go straight ahead.","fr":"Allez tout droit.","tr":"Dümdüz gidin.","es":"Siga recto.","de":"Anweisung, gerade weiterzugehen"}),
+    LinaGlobalWord("Biegen Sie links ab.",{"ar":"انعطف يسارًا.","en":"Turn left.","fr":"Tournez à gauche.","tr":"Sola dönün.","es":"Gire a la izquierda.","de":"Anweisung, nach links abzubiegen"}),
+    LinaGlobalWord("Ich habe mich verlaufen.",{"ar":"لقد ضللت طريقي.","en":"I am lost.","fr":"Je me suis perdu(e).","tr":"Yolumu kaybettim.","es":"Me he perdido.","de":"Ich finde den richtigen Weg nicht mehr."}),
+  ]),
+  LinaGlobalLesson('cafe',{"ar":"المقهى والتسوق","en":"Café and shopping","fr":"Café et achats","tr":"Kafe ve alışveriş","es":"Café y compras","de":"Café und Einkaufen"},[
+    LinaGlobalWord("Ich möchte einen Kaffee.",{"ar":"أود قهوة.","en":"I would like a coffee.","fr":"Je voudrais un café.","tr":"Bir kahve istiyorum.","es":"Quisiera un café.","de":"Ich bestelle einen Kaffee."}),
+    LinaGlobalWord("Ohne Zucker, bitte.",{"ar":"بدون سكر، من فضلك.","en":"Without sugar, please.","fr":"Sans sucre, s’il vous plaît.","tr":"Şekersiz, lütfen.","es":"Sin azúcar, por favor.","de":"Bitte keinen Zucker hinzufügen."}),
+    LinaGlobalWord("Wie viel kostet das?",{"ar":"كم يكلف هذا؟","en":"How much does that cost?","fr":"Combien cela coûte-t-il ?","tr":"Bu ne kadar?","es":"¿Cuánto cuesta eso?","de":"Frage nach dem Preis"}),
+    LinaGlobalWord("Kann ich mit Karte bezahlen?",{"ar":"هل يمكنني الدفع بالبطاقة؟","en":"Can I pay by card?","fr":"Puis-je payer par carte ?","tr":"Kartla ödeyebilir miyim?","es":"¿Puedo pagar con tarjeta?","de":"Frage nach Kartenzahlung"}),
+    LinaGlobalWord("Die Rechnung, bitte.",{"ar":"الحساب، من فضلك.","en":"The bill, please.","fr":"L’addition, s’il vous plaît.","tr":"Hesap, lütfen.","es":"La cuenta, por favor.","de":"Bitte um die Rechnung"}),
+    LinaGlobalWord("Das ist zu teuer.",{"ar":"هذا غالٍ جدًا.","en":"That is too expensive.","fr":"C’est trop cher.","tr":"Bu çok pahalı.","es":"Eso es demasiado caro.","de":"Der Preis ist zu hoch."}),
+  ]),
+  LinaGlobalLesson('daily',{"ar":"اليوم والمواعيد","en":"Daily life and appointments","fr":"Vie quotidienne et rendez-vous","tr":"Günlük yaşam ve randevular","es":"Vida diaria y citas","de":"Alltag und Termine"},[
+    LinaGlobalWord("Ich stehe um sieben Uhr auf.",{"ar":"أنهض الساعة السابعة.","en":"I get up at seven.","fr":"Je me lève à sept heures.","tr":"Saat yedide kalkarım.","es":"Me levanto a las siete.","de":"Ich verlasse um sieben das Bett."}),
+    LinaGlobalWord("Ich arbeite heute.",{"ar":"أعمل اليوم.","en":"I am working today.","fr":"Je travaille aujourd’hui.","tr":"Bugün çalışıyorum.","es":"Hoy trabajo.","de":"Heute ist ein Arbeitstag für mich."}),
+    LinaGlobalWord("Ich brauche einen Termin.",{"ar":"أحتاج موعدًا.","en":"I need an appointment.","fr":"J’ai besoin d’un rendez-vous.","tr":"Bir randevuya ihtiyacım var.","es":"Necesito una cita.","de":"Ich möchte einen Termin vereinbaren."}),
+    LinaGlobalWord("Haben Sie morgen Zeit?",{"ar":"هل لديكم وقت غدًا؟","en":"Are you free tomorrow?","fr":"Avez-vous du temps demain ?","tr":"Yarın vaktiniz var mı?","es":"¿Tiene tiempo mañana?","de":"Frage nach freier Zeit am nächsten Tag"}),
+    LinaGlobalWord("Ich komme später.",{"ar":"سآتي لاحقًا.","en":"I will come later.","fr":"Je viendrai plus tard.","tr":"Daha sonra geleceğim.","es":"Vendré más tarde.","de":"Ich komme zu einem späteren Zeitpunkt."}),
+    LinaGlobalWord("Bis morgen!",{"ar":"إلى الغد!","en":"See you tomorrow!","fr":"À demain !","tr":"Yarın görüşürüz!","es":"¡Hasta mañana!","de":"Verabschiedung bis zum nächsten Tag"}),
+  ]),
+  LinaGlobalLesson('help',{"ar":"طلب المساعدة","en":"Asking for help","fr":"Demander de l’aide","tr":"Yardım isteme","es":"Pedir ayuda","de":"Um Hilfe bitten"},[
+    LinaGlobalWord("Können Sie mir helfen?",{"ar":"هل يمكنكم مساعدتي؟","en":"Can you help me?","fr":"Pouvez-vous m’aider ?","tr":"Bana yardım edebilir misiniz?","es":"¿Puede ayudarme?","de":"Höfliche Bitte um Hilfe"}),
+    LinaGlobalWord("Ich verstehe das nicht.",{"ar":"لا أفهم ذلك.","en":"I do not understand that.","fr":"Je ne comprends pas cela.","tr":"Bunu anlamıyorum.","es":"No entiendo eso.","de":"Etwas ist mir nicht klar."}),
+    LinaGlobalWord("Sprechen Sie bitte langsamer.",{"ar":"تحدثوا ببطء أكثر من فضلكم.","en":"Please speak more slowly.","fr":"Parlez plus lentement, s’il vous plaît.","tr":"Lütfen daha yavaş konuşun.","es":"Hable más despacio, por favor.","de":"Bitte, das Sprechtempo zu senken"}),
+    LinaGlobalWord("Können Sie das wiederholen?",{"ar":"هل يمكنكم تكرار ذلك؟","en":"Can you repeat that?","fr":"Pouvez-vous répéter cela ?","tr":"Bunu tekrar edebilir misiniz?","es":"¿Puede repetir eso?","de":"Bitte, etwas noch einmal zu sagen"}),
+    LinaGlobalWord("Was bedeutet dieses Wort?",{"ar":"ماذا تعني هذه الكلمة؟","en":"What does this word mean?","fr":"Que signifie ce mot ?","tr":"Bu kelime ne anlama geliyor?","es":"¿Qué significa esta palabra?","de":"Frage nach einer Wortbedeutung"}),
+    LinaGlobalWord("Ich lerne Deutsch.",{"ar":"أنا أتعلم الألمانية.","en":"I am learning German.","fr":"J’apprends l’allemand.","tr":"Almanca öğreniyorum.","es":"Estoy aprendiendo alemán.","de":"Ich übe die deutsche Sprache."}),
+  ]),
+];
+String linaGlobalScoreKey(String language,LinaGlobalLesson lesson)=>'studio.lina.global.score.v1.$language.${lesson.id}';
+int? linaGlobalBest(Learning l,String language,LinaGlobalLesson lesson){
+  final n=l.prefs.getInt(linaGlobalScoreKey(language,lesson));
+  return n!=null&&n>=0&&n<=lesson.words.length?n:null;
+}
+Future<void> saveLinaGlobalBest(Learning l,String language,LinaGlobalLesson lesson,int score)async{
+  if(!linaGlobalLanguages.containsKey(language)||score<0||score>lesson.words.length)throw ArgumentError('Invalid score');
+  final best=math.max(score,linaGlobalBest(l,language,lesson)??0);
+  if(!await l.prefs.setInt(linaGlobalScoreKey(language,lesson),best))throw StateError('Save failed');
+}
+const linaGlobalSectionTitle={'ar':'دروس البداية','en':'Starter lessons','fr':'Leçons de base','tr':'Başlangıç dersleri','es':'Lecciones iniciales','de':'Einstiegslektionen'};
+const linaGlobalSaveError={'ar':'تعذّر الحفظ. حاول مجددًا.','en':'Could not save. Try again.','fr':'Enregistrement impossible. Réessayez.','tr':'Kaydedilemedi. Tekrar deneyin.','es':'No se pudo guardar. Inténtalo de nuevo.','de':'Speichern fehlgeschlagen. Versuche es erneut.'};
 String linaGlobalLanguage(Learning l){
   final saved=l.prefs.getString(linaGlobalLanguageKey);
   if(linaGlobalLanguages.containsKey(saved))return saved!;
@@ -40,7 +93,10 @@ class LinaGlobalPage extends StatefulWidget{
 }
 class _LinaGlobalPageState extends State<LinaGlobalPage>{
   late String language=linaGlobalLanguage(widget.l);
-  int index=0,score=0;
+  int index=0,score=0,lessonIndex=0;
+  LinaGlobalLesson get lesson=>linaGlobalLessons[lessonIndex];
+  List<LinaGlobalWord> get words=>lesson.words;
+  String status='';
   bool practice=false,correct=false,busy=false;
   String? chosen;
   Future<void> select(String value)async{
@@ -48,16 +104,26 @@ class _LinaGlobalPageState extends State<LinaGlobalPage>{
     setState(()=>busy=true);
     try{
       if(!await widget.l.prefs.setString(linaGlobalLanguageKey,value))throw StateError('Save failed');
-      if(mounted)setState((){language=value;index=0;score=0;practice=false;correct=false;chosen=null;});
+      if(mounted)setState((){language=value;index=0;score=0;practice=false;correct=false;chosen=null;status='';});
     }catch(_){
       if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Could not save language.')));
     }finally{if(mounted)setState(()=>busy=false);}
   }
+  Future<void> advance()async{
+    if(busy||!correct)return;
+    if(index+1<words.length){setState((){index++;correct=false;chosen=null;});return;}
+    setState((){busy=true;status='';});
+    try{
+      await saveLinaGlobalBest(widget.l,language,lesson,score);
+      if(mounted)setState(()=>index++);
+    }catch(_){if(mounted)setState(()=>status=linaGlobalSaveError[language]!);}
+    finally{if(mounted)setState(()=>busy=false);}
+  }
   @override Widget build(BuildContext context){
-    final copy=linaGlobalCopy[language]!,done=index>=linaGlobalWords.length;
-    final word=done?null:linaGlobalWords[index];
-    final options=done?<String>[]:[for(final offset in [1,0,2])linaGlobalWords[(index+offset)%linaGlobalWords.length].meanings[language]!];
-    if(!done){final rotation=index%options.length;for(var i=0;i<rotation;i++){options.add(options.removeAt(0));}}
+    final copy=linaGlobalCopy[language]!,done=index>=words.length;
+    final word=done?null:words[index];
+    final options=done?<String>[]:[for(final offset in [1,0,2])words[(index+offset)%words.length].meanings[language]!];
+    if(!done){final rotation=(index+lessonIndex)%options.length;for(var i=0;i<rotation;i++){options.add(options.removeAt(0));}}
     return Directionality(textDirection:language=='ar'?TextDirection.rtl:TextDirection.ltr,child:Scaffold(
       appBar:AppBar(title:Text(copy.title)),
       body:GlassBackdrop(child:SafeArea(child:ListView(padding:const EdgeInsets.all(16),children:[
@@ -68,19 +134,27 @@ class _LinaGlobalPageState extends State<LinaGlobalPage>{
         const SizedBox(height:12),
         Text(copy.notice,style:TextStyle(color:auroraMuted(context))),
         const SizedBox(height:12),
-        heading(copy.lesson),
         if(!practice)...[
-          for(final w in linaGlobalWords)Padding(padding:const EdgeInsets.only(top:8),child:GlassPanel(child:Row(children:[
+          heading(linaGlobalSectionTitle[language]!),
+          const SizedBox(height:8),
+          Wrap(spacing:6,runSpacing:4,children:[for(final e in linaGlobalLessons.indexed)
+            ChoiceChip(label:Text('${e.$1+1}. ${e.$2.titles[language]}'),selected:lessonIndex==e.$1,onSelected:busy?null:(_)=>setState((){lessonIndex=e.$1;index=0;score=0;correct=false;chosen=null;status='';}))]),
+        ],
+        const SizedBox(height:8),
+        heading(lesson.titles[language]!),
+        if(linaGlobalBest(widget.l,language,lesson) case final best?)caption('$best / ${words.length}'),
+        if(!practice)...[
+          for(final w in words)Padding(padding:const EdgeInsets.only(top:8),child:GlassPanel(child:Row(children:[
             Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[german(w.de),Text(w.meanings[language]!) ])),
             IconButton(tooltip:copy.listen,onPressed:()=>speak(context,w.de),icon:const Icon(Icons.volume_up_outlined)),
           ]))),
           const SizedBox(height:12),
-          PrismAction(label:copy.practice,icon:Icons.play_arrow_rounded,onTap:()=>setState(()=>practice=true)),
+          PrismAction(label:copy.practice,icon:Icons.play_arrow_rounded,onTap:busy?null:()=>setState(()=>practice=true)),
         ]else if(done)...[
-          GlassPanel(child:Column(children:[Icon(Icons.check_circle_outline,size:48,color:auroraAccent(context)),heading(copy.done),Text('$score / ${linaGlobalWords.length}')])),
-          const SizedBox(height:12),OutlinedButton(onPressed:()=>setState((){practice=false;index=0;score=0;correct=false;chosen=null;}),child:Text(copy.lesson)),
+          GlassPanel(child:Column(children:[Icon(Icons.check_circle_outline,size:48,color:auroraAccent(context)),heading(copy.done),Text('$score / ${words.length}')])),
+          const SizedBox(height:12),OutlinedButton(onPressed:()=>setState((){practice=false;index=0;score=0;correct=false;chosen=null;}),child:Text(linaGlobalSectionTitle[language]!)),
         ]else...[
-          progress(index/linaGlobalWords.length),
+          progress(index/words.length),
           const SizedBox(height:10),
           GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
             german(word!.de,size:25),
@@ -90,7 +164,8 @@ class _LinaGlobalPageState extends State<LinaGlobalPage>{
               chosen=option;correct=option==word.meanings[language];
             }),child:Text(option)),
             if(chosen!=null)Text(correct?copy.correct:copy.retry),
-            if(correct)PrismAction(label:copy.next,icon:Icons.arrow_forward,onTap:()=>setState((){index++;correct=false;chosen=null;})),
+            if(status.isNotEmpty)Text(status),
+            if(correct)PrismAction(label:copy.next,icon:Icons.arrow_forward,onTap:busy?null:advance),
           ])),
         ],
       ]))),

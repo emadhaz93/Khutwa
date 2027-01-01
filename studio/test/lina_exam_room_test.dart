@@ -38,6 +38,7 @@ void main(){
     await tester.tap(find.text('سلّم الآن'));await tester.pumpAndSettle();
     expect(find.text('تم تسليم الامتحان'),findsOneWidget);
     expect(find.text('Lesen: 0 / 3'),findsOneWidget);
+    expect(l.prefs.getString(linaExamResultKey(linaExamForms.first)),contains('"reading":0'));
     expect(tester.takeException(),isNull);
   });
 }
