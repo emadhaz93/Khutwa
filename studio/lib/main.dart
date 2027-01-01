@@ -189,7 +189,7 @@ class Shell extends StatefulWidget{
   @override State<Shell> createState()=>_ShellState();
 }
 class _ShellState extends State<Shell>{
-  int tab=0;bool welcomed=false;
+  int tab=0;bool welcomed=false,arabicAcademy=false;
   late final Future<HumanVoiceBank> dailyVoice=HumanVoiceBank.load();
   bool get night=>l.prefs.getBool(nightPreference)??true;
   bool get coachVoice=>l.prefs.getBool(coachPreference)??false;
@@ -231,6 +231,14 @@ class _ShellState extends State<Shell>{
   }
   @override Widget build(BuildContext context){
     if(!l.started){if(!welcomed)return Theme(data:auroraTheme(Theme.of(context),night),child:WelcomePage(onStart:()=>setState(()=>welcomed=true),onGlobal:()=>openExtra(LinaGlobalPage(l:l,initialLocale:ui.PlatformDispatcher.instance.locale.languageCode)),onTry:()async{final start=await Navigator.push<bool>(context,MaterialPageRoute(builder:(_)=>Theme(data:auroraTheme(Theme.of(context),night),child:LinaFirstExperience(l:l))));if(mounted&&start==true)setState(()=>welcomed=true);},night:night,onToggle:()=>preference(nightPreference,!night)));return Theme(data:auroraTheme(Theme.of(context),night),child:PrismOnboarding(l:l,onDone:()=>setState((){}),onBack:()=>setState(()=>welcomed=false)));}
+    if(l.nativeLanguage!='ar'&&!arabicAcademy){
+      return Theme(data:auroraTheme(Theme.of(context),night),child:LinaGlobalHome(
+        l:l,openCourse:()=>openExtra(LinaGlobalPage(l:l,initialLesson:linaGlobalNextLesson(l,linaGlobalLanguage(l)))),
+        openReview:()=>openExtra(LinaGlobalMemory(l:l,language:linaGlobalLanguage(l))),
+        openPlan:editPersonalPlan,
+        openArabic:()=>setState(()=>arabicAcademy=true),
+      ));
+    }
     return Theme(data:auroraTheme(Theme.of(context),night),child:AnnotatedRegion<SystemUiOverlayStyle>(
       value:night?SystemUiOverlayStyle.light.copyWith(statusBarColor:Colors.transparent,systemNavigationBarColor:const Color(0xff121e35)):SystemUiOverlayStyle.dark.copyWith(statusBarColor:Colors.transparent,systemNavigationBarColor:const Color(0xffeee7fb)),
       child:PopScope(canPop:!showPath&&!showConversations&&practiceGroup==null,
@@ -293,6 +301,7 @@ class _ShellState extends State<Shell>{
       const SizedBox(height:10),
       sectionLink('الحفظ السريع','٣ كلمات من درس اليوم أو من مراجعاتك',Icons.bolt_rounded,()=>openExtra(QuickWords(l:l))),
       sectionLink('Learn German · Global','Choose your learning language',Icons.language,()=>openExtra(LinaGlobalPage(l:l))),
+      if(l.nativeLanguage!='ar')TextButton.icon(onPressed:()=>setState(()=>arabicAcademy=false),icon:const Icon(Icons.language),label:Text(linaGlobalHomeCopy[linaGlobalLanguage(l)]!.title)),
       if(l.level=='A1'&&draft==null&&done==0&&nextFoundationTopic(l)!=null)...[
         const SizedBox(height:8),
         GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.school_outlined),
@@ -327,7 +336,7 @@ class _ShellState extends State<Shell>{
       data:auroraTheme(Theme.of(pageContext),night),
       child:PrismOnboarding(l:l,onDone:()=>Navigator.pop(pageContext),onBack:()=>Navigator.pop(pageContext)),
     )));
-    if(mounted)setState((){browseLevel=l.level;});
+    if(mounted)setState((){browseLevel=l.level;arabicAcademy=false;});
   }
   void openFocus(PrismFocusPlan plan){
     if(plan.scene!=null){openExtra(DialoguePage(l:l,scene:plan.scene!));return;}

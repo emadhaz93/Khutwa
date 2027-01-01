@@ -93,15 +93,77 @@ String linaGlobalLanguage(Learning l,{String? initialLocale}){
   if(!l.started&&initialLocale!=null)return linaGlobalLanguages.containsKey(initialLocale)?initialLocale:'en';
   return linaGlobalLanguages.containsKey(l.nativeLanguage)?l.nativeLanguage:'en';
 }
+/// Recommend the first lesson not yet mastered in all three starter modes.
+int linaGlobalNextLesson(Learning l,String language){
+  final at=linaGlobalLessons.indexWhere((lesson)=>
+    (linaGlobalBest(l,language,lesson)??-1)<lesson.words.length||
+    (linaGlobalBest(l,language,lesson,writing:true)??-1)<lesson.words.length||
+    (linaGlobalListeningBest(l,language,lesson)??-1)<lesson.words.length);
+  return at<0?0:at;
+}
+int linaGlobalMastered(Learning l,String language)=>linaGlobalLessons.where((lesson)=>
+    linaGlobalBest(l,language,lesson)==lesson.words.length&&
+    linaGlobalBest(l,language,lesson,writing:true)==lesson.words.length&&
+    linaGlobalListeningBest(l,language,lesson)==lesson.words.length).length;
+
+class LinaGlobalHomeCopy{
+  const LinaGlobalHomeCopy(this.title,this.today,this.continueLabel,this.progressLabel,this.plan,this.arabic);
+  final String title,today,continueLabel,progressLabel,plan,arabic;
+}
+const linaGlobalHomeCopy={
+  'ar':LinaGlobalHomeCopy('أكاديمية لينا العالمية','خطوتك اليوم','ابدأ أو تابع التدريب','دروس البداية المكتملة في المهارات الثلاث','خطتي الشخصية','المنهج الكامل بالعربية'),
+  'en':LinaGlobalHomeCopy('Lina Global Academy','Your next step','Start or continue practice','Starter lessons mastered in all three skills','My learning plan','Full course in Arabic'),
+  'de':LinaGlobalHomeCopy('Lina Global Akademie','Dein nächster Schritt','Übung starten oder fortsetzen','Einstiegslektionen in allen drei Fertigkeiten gemeistert','Mein Lernplan','Vollständiger Kurs auf Arabisch'),
+  'fr':LinaGlobalHomeCopy('Académie Lina Global','Votre prochaine étape','Commencer ou reprendre','Leçons de base maîtrisées dans les trois compétences','Mon plan d’apprentissage','Cours complet en arabe'),
+  'tr':LinaGlobalHomeCopy('Lina Global Akademi','Bir sonraki adımın','Alıştırmaya başla veya devam et','Üç beceride tamamlanan başlangıç dersleri','Öğrenme planım','Arapça tam kurs'),
+  'es':LinaGlobalHomeCopy('Academia Lina Global','Tu próximo paso','Inicia o continúa la práctica','Lecciones iniciales dominadas en las tres habilidades','Mi plan de aprendizaje','Curso completo en árabe'),
+};
+
+class LinaGlobalHome extends StatelessWidget{
+  const LinaGlobalHome({super.key,required this.l,required this.openCourse,required this.openReview,required this.openPlan,required this.openArabic});
+  final Learning l;
+  final VoidCallback openCourse,openReview,openPlan,openArabic;
+  @override Widget build(BuildContext context){
+    final language=linaGlobalLanguage(l),copy=linaGlobalHomeCopy[language]!;
+    final lesson=linaGlobalLessons[linaGlobalNextLesson(l,language)];
+    final mastered=linaGlobalMastered(l,language),due=linaGlobalDue(l,language).length;
+    return Directionality(textDirection:language=='ar'?TextDirection.rtl:TextDirection.ltr,child:Scaffold(
+      appBar:AppBar(title:Text(copy.title)),
+      body:GlassBackdrop(child:SafeArea(child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:600),child:ListView(padding:const EdgeInsets.all(16),children:[
+        Row(children:[const LinaAvatar(size:54),const SizedBox(width:12),Expanded(child:heading(l.name.isEmpty?copy.title:l.name)),badge(l.level)]),
+        const SizedBox(height:12),
+        GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          caption(copy.today),const SizedBox(height:8),heading(lesson.titles[language]!),
+          const SizedBox(height:12),
+          PrismAction(label:copy.continueLabel,onTap:openCourse,icon:Icons.play_arrow_rounded),
+        ])),
+        const SizedBox(height:12),
+        GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          caption(copy.progressLabel),heading('$mastered / ${linaGlobalLessons.length}'),
+          progress(mastered/linaGlobalLessons.length),
+        ])),
+        const SizedBox(height:12),
+        OutlinedButton.icon(onPressed:openReview,icon:const Icon(Icons.psychology_outlined),label:Text('${linaGlobalMemoryTitle[language]} · $due')),
+        const SizedBox(height:8),
+        OutlinedButton.icon(onPressed:openPlan,icon:const Icon(Icons.tune),label:Text(copy.plan)),
+        const SizedBox(height:16),
+        Text(linaGlobalCopy[language]!.notice),
+        TextButton.icon(onPressed:openArabic,icon:const Icon(Icons.school_outlined),label:Text(copy.arabic)),
+      ])))))));
+  }
+}
+
 class LinaGlobalPage extends StatefulWidget{
-  const LinaGlobalPage({super.key,required this.l,this.initialLocale});
+  const LinaGlobalPage({super.key,required this.l,this.initialLocale,this.initialLesson=0});
+  final int initialLesson;
   final Learning l;
   final String? initialLocale;
   @override State<LinaGlobalPage> createState()=>_LinaGlobalPageState();
 }
 class _LinaGlobalPageState extends State<LinaGlobalPage>{
   late String language=linaGlobalLanguage(widget.l,initialLocale:widget.initialLocale);
-  int index=0,score=0,lessonIndex=0;
+  int index=0,score=0;
+  late int lessonIndex=widget.initialLesson.clamp(0,linaGlobalLessons.length-1).toInt();
   LinaGlobalLesson get lesson=>linaGlobalLessons[lessonIndex];
   List<LinaGlobalWord> get words=>lesson.words;
   String status='';

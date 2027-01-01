@@ -6,6 +6,30 @@ import 'package:studio/learning.dart';
 void main(){
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(()=>SharedPreferences.setMockInitialValues({}));
+  test('global home recommends a lesson until all three practice modes are mastered',()async{
+    final l=await Learning.load(),lesson=linaGlobalLessons.first;
+    expect(linaGlobalNextLesson(l,'en'),0);
+    await saveLinaGlobalBest(l,'en',lesson,6);
+    await saveLinaGlobalBest(l,'en',lesson,6,writing:true);
+    expect(linaGlobalNextLesson(l,'en'),0);
+    await saveLinaGlobalListening(l,'en',lesson,6);
+    expect(linaGlobalNextLesson(l,'en'),1);
+    expect(linaGlobalMastered(l,'en'),1);
+    expect(linaGlobalMastered(l,'fr'),0);
+    expect(l.completed,isEmpty);
+  });
+  testWidgets('non-Arabic learner lands on a localized dashboard with explicit Arabic course access',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    l.started=true;l.nativeLanguage='en';
+    await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();
+    expect(find.byType(LinaGlobalHome),findsOneWidget);
+    expect(find.text('Start or continue practice'),findsOneWidget);
+    final arabic=find.text('Full course in Arabic');
+    await tester.scrollUntilVisible(arabic,150,scrollable:find.byType(Scrollable).first);await tester.ensureVisible(arabic);
+    await tester.tap(arabic);await tester.pumpAndSettle();
+    expect(find.text('الرئيسية'),findsOneWidget);
+    expect(tester.takeException(),isNull);
+  });
   test('all starter phrases and copy cover every supported language',(){
     expect(linaGlobalLanguages.keys.toSet(),linaGlobalCopy.keys.toSet());
     for(final w in linaGlobalWords){
