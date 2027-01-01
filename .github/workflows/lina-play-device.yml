@@ -108,6 +108,11 @@ jobs:
       - name: Install exact bundle-derived APK and test offline journey
         run: |
           adb install "$RUNNER_TEMP/test.apk"
+          # Stream diagnostics before the failure: a dead ADB transport cannot
+          # recover logcat afterward. No test assertion is bypassed.
+          adb logcat -v threadtime -b crash -b main -b system 'AndroidRuntime:E' 'flutter:E' 'libc:F' 'ActivityManager:W' 'lmkd:W' 'MLKit:W' '*:S' > "$RUNNER_TEMP/device-live.log" 2>&1 &
+          logger_pid=$!
+          trap 'kill "$logger_pid" 2>/dev/null || true; free -m > "$RUNNER_TEMP/host-memory.txt"; df -h >> "$RUNNER_TEMP/host-memory.txt"' EXIT
           if python3 checks/android/offline.py; then exit 0; fi
           # A transport failure is not an app pass. Retry the complete journey
           # once only if the isolated emulator is actually disconnected.
@@ -131,5 +136,7 @@ jobs:
             evidence/
             ${{ runner.temp }}/alignment.txt
             ${{ runner.temp }}/emulator.log
+            ${{ runner.temp }}/device-live.log
+            ${{ runner.temp }}/host-memory.txt
           if-no-files-found: warn
           retention-days: 14

@@ -5,8 +5,9 @@ class LinaCameraWord{
   final String german,arabic;
 }
 const linaOcrChannel=MethodChannel('khutwa/ocr');
-Future<String> linaReadImage(String path)async=>(await linaOcrChannel.invokeMethod<String>('recognize',{'path':path}))??'';
-Future<String> linaReadSample()async=>(await linaOcrChannel.invokeMethod<String>('sample'))??'';
+const linaOcrTimeout=Duration(seconds:30);
+Future<String> linaReadImage(String path)async=>(await linaOcrChannel.invokeMethod<String>('recognize',{'path':path}).timeout(linaOcrTimeout))??'';
+Future<String> linaReadSample()async=>(await linaOcrChannel.invokeMethod<String>('sample').timeout(linaOcrTimeout))??'';
 String linaCameraNormalize(String text)=>text.toLowerCase().replaceAll(RegExp(r'[^a-zäöüß0-9]+'),' ').trim();
 List<LinaCameraWord> linaCameraMatches(Learning l,String text){
   final normalized=' ${linaCameraNormalize(text)} ';
@@ -61,7 +62,9 @@ class _AcademyCameraPageState extends State<AcademyCameraPage>{
   Future<void> sample()async{
     if(busy)return;
     setState((){busy=true;status='';});
-    try{showResult(await linaReadSample());}catch(_){if(mounted)setState(()=>status='تعذر قراءة المثال. حاول مجددًا.');}
+    try{showResult(await linaReadSample());}
+    on TimeoutException{if(mounted)setState(()=>status='استغرقت قراءة الصورة وقتًا طويلًا. يمكنك كتابة النص يدويًا.');}
+    catch(_){if(mounted)setState(()=>status='تعذر قراءة المثال. حاول مجددًا.');}
     finally{if(mounted)setState(()=>busy=false);}
   }
   Future<void> scan(ImageSource source)async{
@@ -72,7 +75,8 @@ class _AcademyCameraPageState extends State<AcademyCameraPage>{
       photo=await picker.pickImage(source:source,maxWidth:2200,maxHeight:2200,imageQuality:95,requestFullMetadata:false);
       if(photo==null)return;
       showResult(await linaReadImage(photo.path));
-    }catch(_){if(mounted)setState(()=>status='تعذر قراءة الصورة. يمكنك اختيار صورة أخرى أو كتابة النص بنفسك.');}
+    }on TimeoutException{if(mounted)setState(()=>status='استغرقت قراءة الصورة وقتًا طويلًا. يمكنك كتابة النص يدويًا.');}
+    catch(_){if(mounted)setState(()=>status='تعذر قراءة الصورة. يمكنك اختيار صورة أخرى أو كتابة النص بنفسك.');}
     finally{
       // A camera capture is an app-cache file. Never remove a gallery original.
       if(source==ImageSource.camera&&photo!=null){try{await File(photo.path).delete();}catch(_){}}
