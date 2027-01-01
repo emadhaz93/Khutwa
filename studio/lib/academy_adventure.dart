@@ -157,7 +157,14 @@ const linaEscapeRooms=[
   EscapeRoom('archive','B2','الأرشيف المغلق',[EscapeStep('time','Der Zugang wird frühestens um 14 Uhr gewährt.','اكتب الساعة بالأرقام.','14','frühestens = في أقرب وقت.'),EscapeStep('paper','Eine schriftliche Genehmigung ist erforderlich.','اكتب اسم الإذن المطلوب دون أداة تعريف.','Genehmigung','Genehmigung = موافقة أو إذن.'),EscapeStep('code','Die Freigabe erfolgt nach der Überprüfung.','اكتب اسم الإجراء الذي يسبق السماح بالدخول.','Überprüfung','Überprüfung = التحقق.')]),
   EscapeRoom('office','C1','مكتب الوثائق',[EscapeStep('condition','Der Zugang steht unter dem Vorbehalt einer Bestätigung.','اكتب الاسم الذي يعني تأكيدًا دون أداة تعريف.','Bestätigung','unter dem Vorbehalt = رهن شرط.'),EscapeStep('record','Die Angaben wurden lediglich vorläufig erfasst.','اكتب الكلمة التي تعني مؤقتًا.','vorläufig','vorläufig = مبدئيًا أو مؤقتًا.'),EscapeStep('exit','Die Unterlagen sind unverzüglich vorzulegen.','اكتب الكلمة التي تعني دون تأخير.','unverzüglich','unverzüglich = فورًا.')]),
   EscapeRoom('research','C2','مختبر الاستنتاج',[EscapeStep('premise','Die Schlussfolgerung beruht auf einer ungesicherten Prämisse.','اكتب الاسم الألماني للمقدمة المنطقية دون أداة التعريف.','Prämisse','Prämisse = مقدمة منطقية.'),EscapeStep('proof','Der Befund ist nicht hinreichend belegt.','اكتب الكلمة التي تعني بما يكفي.','hinreichend','hinreichend = بصورة كافية.'),EscapeStep('limit','Eine Verallgemeinerung wäre voreilig.','اكتب اسم العملية التي يحذر منها النص دون أداة تعريف.','Verallgemeinerung','Verallgemeinerung = تعميم.')]),
+  EscapeRoom('market','A1','السوق',[EscapeStep('fruit','Ich kaufe drei Äpfel.','كم تفاحة؟ اكتب العدد بالأرقام.','3','drei = ثلاثة.'),EscapeStep('price','Das Brot kostet zwei Euro.','اكتب الاسم الألماني للخبز دون أداة تعريف.','Brot','das Brot = الخبز.'),EscapeStep('pay','Ich bezahle mit Karte.','اكتب الاسم الألماني للبطاقة دون أداة تعريف.','Karte','mit Karte = بالبطاقة.')]),
+  EscapeRoom('clinic','A2','مكتب المواعيد',[EscapeStep('day','Ihr Termin wurde auf Mittwoch verschoben.','اكتب اليوم الجديد بالألمانية.','Mittwoch','verschieben = نقل الموعد.'),EscapeStep('time','Bitte kommen Sie zehn Minuten früher.','اكتب عدد الدقائق بالأرقام.','10','früher = أبكر.'),EscapeStep('papers','Bringen Sie bitte Ihre Unterlagen mit.','اكتب الاسم الألماني للمستندات بصيغة الجمع.','Unterlagen','Unterlagen = مستندات.')]),
+  EscapeRoom('workshop','B1','ورشة التدريب',[EscapeStep('notice','Die Anmeldung ist bis zum 15. März möglich.','اكتب اسم الشهر بالألمانية.','März','bis zum يحدد الموعد النهائي.'),EscapeStep('change','Bei einer Absage informieren wir Sie per E-Mail.','اكتب الاسم الألماني للإلغاء دون أداة تعريف.','Absage','Absage = إلغاء.'),EscapeStep('proof','Nach dem Kurs erhalten Sie eine Teilnahmebescheinigung.','اكتب الاسم الألماني لشهادة المشاركة دون أداة تعريف.','Teilnahmebescheinigung','Teilnahmebescheinigung تثبت المشاركة.')]),
+  EscapeRoom('townhall','B2','مجلس المدينة',[EscapeStep('proposal','Der Vorschlag wurde unter bestimmten Auflagen angenommen.','اكتب الاسم الألماني للشروط المفروضة بصيغة الجمع.','Auflagen','unter Auflagen = مع شروط ملزمة.'),EscapeStep('review','Die Maßnahme soll zunächst befristet erprobt werden.','اكتب الكلمة التي تعني محددة المدة.','befristet','befristet = محدد المدة.'),EscapeStep('decision','Die endgültige Entscheidung hängt von der Auswertung ab.','اكتب الاسم الألماني لتقييم النتائج دون أداة تعريف.','Auswertung','von etwas abhängen = يعتمد على شيء.')]),
+  EscapeRoom('seminar','C1','قاعة الندوة',[EscapeStep('method','Die Stichprobe ist nicht repräsentativ.','اكتب الاسم الألماني للعينة دون أداة تعريف.','Stichprobe','Stichprobe = عينة.'),EscapeStep('caution','Die Ergebnisse sind mit Vorsicht zu interpretieren.','اكتب الاسم الألماني للحذر دون أداة تعريف.','Vorsicht','mit Vorsicht = بحذر.'),EscapeStep('inference','Ein kausaler Zusammenhang lässt sich daraus nicht ableiten.','اكتب الفعل في المصدر الذي يعني يستنتج.','ableiten','aus etwas ableiten = يستنتج من شيء.')]),
+  EscapeRoom('editorial','C2','غرفة التحرير',[EscapeStep('precision','Die Aussage bedarf einer begrifflichen Präzisierung.','اكتب الاسم الألماني للتحديد الدقيق دون أداة تعريف.','Präzisierung','Präzisierung = تحديد أدق.'),EscapeStep('scope','Die Schlussfolgerung ist nur eingeschränkt übertragbar.','اكتب الكلمة التي تعني بصورة محدودة.','eingeschränkt','eingeschränkt = بشكل محدود.'),EscapeStep('revision','Der Einwand wurde in der überarbeiteten Fassung berücksichtigt.','اكتب صيغة المصدر من berücksichtigt.','berücksichtigen','berücksichtigen = يأخذ بعين الاعتبار.')]),
 ];
+List<EscapeRoom> linaEscapeRoomsFor(String? level)=>linaEscapeRooms.where((r)=>level==null||r.level==level).toList(growable:false);
 String linaEscapeKey(EscapeRoom r)=>'studio.lina.escape.v1.${r.id}';
 int linaEscapeAt(Learning l,EscapeRoom r)=>(l.prefs.getInt(linaEscapeKey(r))??0).clamp(0,r.steps.length).toInt();
 Future<void> linaEscapeAnswer(Learning l,EscapeRoom room,int index,String answer)async{
@@ -172,9 +179,16 @@ class AcademyEscapeHub extends StatefulWidget{
   @override State<AcademyEscapeHub> createState()=>_AcademyEscapeHubState();
 }
 class _AcademyEscapeHubState extends State<AcademyEscapeHub>{
+  String? level;
   @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('Lina Escape Room')),body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
     LinaCoach(title:'مغامرة الأبواب',message:'حل ثلاثة ألغاز لغوية في كل غرفة لفتح الباب التالي. لا مؤقت ولا عقوبة. التقدم محفوظ محليًا.',mood:'welcome'),
-    for(final room in linaEscapeRooms)Padding(padding:const EdgeInsets.only(top:8),child:GlassPanel(child:ListTile(leading:Icon(linaEscapeAt(widget.l,room)==room.steps.length?Icons.lock_open:Icons.lock_outline),title:Text(room.title),subtitle:caption('${room.level} · ${linaEscapeAt(widget.l,room)}/${room.steps.length}'),onTap:()async{
+    const SizedBox(height:8),
+    Wrap(spacing:6,runSpacing:4,children:[
+      ChoiceChip(label:const Text('كل المستويات'),selected:level==null,onSelected:(_)=>setState(()=>level=null)),
+      for(final band in Learning.levels)ChoiceChip(label:Text(band),selected:level==band,onSelected:(_)=>setState(()=>level=band)),
+    ]),
+    caption('${linaEscapeRoomsFor(level).where((r)=>linaEscapeAt(widget.l,r)==r.steps.length).length} / ${linaEscapeRoomsFor(level).length} غرف مكتملة'),
+    for(final room in linaEscapeRoomsFor(level))Padding(padding:const EdgeInsets.only(top:8),child:GlassPanel(child:ListTile(leading:Icon(linaEscapeAt(widget.l,room)==room.steps.length?Icons.lock_open:Icons.lock_outline),title:Text(room.title),subtitle:caption('${room.level} · ${linaEscapeAt(widget.l,room)}/${room.steps.length}'),onTap:()async{
       await Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyEscapePage(l:widget.l,room:room)));if(mounted)setState((){});
     }))),
   ])));
@@ -188,13 +202,22 @@ class AcademyEscapePage extends StatefulWidget{
 class _AcademyEscapePageState extends State<AcademyEscapePage>{
   late int at=linaEscapeAt(widget.l,widget.room);
   final input=TextEditingController();
-  bool hint=false,busy=false;String status='';
+  bool hint=false,busy=false,replaying=false;String status='';
   @override void dispose(){input.dispose();super.dispose();}
   Future<void> check()async{
     if(busy||at>=widget.room.steps.length||input.text.trim().isEmpty)return;
     setState(()=>busy=true);
     try{
-      final prev=at;await linaEscapeAnswer(widget.l,widget.room,at,input.text);
+      final prev=at;
+      if(replaying){
+        final ok=typingMatches(widget.room.steps[at].answer,input.text);
+        if(mounted)setState((){
+          if(ok){at++;input.clear();hint=false;status='فتحت الباب!';}
+          else{hint=true;status='حاول مرة أخرى باستخدام التلميح.';}
+        });
+        return;
+      }
+      await linaEscapeAnswer(widget.l,widget.room,at,input.text);
       if(mounted)setState((){at=linaEscapeAt(widget.l,widget.room);if(at>prev){input.clear();hint=false;status='فتحت الباب!';}else{hint=true;status='حاول مرة أخرى باستخدام التلميح.';}});
     }catch(_){if(mounted)setState(()=>status='تعذّر حفظ الإجابة.');}
     finally{if(mounted)setState(()=>busy=false);}
@@ -205,8 +228,15 @@ class _AcademyEscapePageState extends State<AcademyEscapePage>{
       body:GlassBackdrop(child:ListView(key:ValueKey(at),padding:const EdgeInsets.all(16),children:[
         Icon(done?Icons.emoji_events_outlined:Icons.lock_outline,size:80,color:auroraAccent(context)),
         Text('${widget.room.level} · $at/${widget.room.steps.length}'),progress(at/widget.room.steps.length),
+        if(replaying)caption('إعادة تدريب · لا تغيّر الإنجاز المحفوظ'),
         if(status.isNotEmpty)Text(status),
-        if(step==null)...[heading('نجحت في الخروج!'),TextButton(onPressed:()=>Navigator.pop(context),child:const Text('العودة إلى الغرف'))]
+        if(step==null)...[
+          heading('نجحت في الخروج!'),
+          caption('إنجازك محفوظ. يمكنك إعادة التدريب دون تغيير سجل تقدمك.'),
+          const SizedBox(height:8),
+          fullButton('أعد المغامرة',()=>setState((){replaying=true;at=0;input.clear();hint=false;status='';}),icon:Icons.replay),
+          TextButton(onPressed:()=>Navigator.pop(context),child:const Text('العودة إلى الغرف')),
+        ]
         else...[
           GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[heading('الدليل'),german(step.clue,size:24),Text(step.question)])),
           TextField(key:const ValueKey('escape-input'),controller:input,enabled:!busy,textDirection:TextDirection.ltr,autocorrect:false,enableSuggestions:false,onChanged:(_)=>setState((){}),decoration:const InputDecoration(labelText:'Deutsch',border:OutlineInputBorder())),
