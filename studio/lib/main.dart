@@ -308,10 +308,10 @@ class _ShellState extends State<Shell>{
         shape:const Border(),collapsedShape:const Border(),
         leading:Icon(Icons.checklist_rounded,color:auroraAccent(context)),
         title:const Text('خطة اليوم',style:TextStyle(fontWeight:FontWeight.w700)),
-        subtitle:caption('أنجزت ${linaDailyRoute(l,DateTime.now()).completed} من 3 مهام'),
+        subtitle:caption('أنجزت ${linaDailyRoute(l,DateTime.now()).completed} من 3 مهام · ${linaFlowHint(linaFlowFor(l,DateTime.now()))}'),
         children:[
           LinaDailyJourney(l:l,openLesson:()=>draft!=null?resume(u):open(u),
-            openRecall:()=>openExtra(AcademyDailyStudyPage(l:l)),openChallenge:()=>openExtra(DailyHub(l:l))),
+            openRecall:()=>openExtra(AcademyDailyStudyPage(l:l)),openChallenge:()=>openExtra(DailyHub(l:l)),openConversation:openScenario),
         ],
       )),
       const SizedBox(height:16),

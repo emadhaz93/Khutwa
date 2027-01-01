@@ -115,6 +115,44 @@ class LearningActivity extends StatelessWidget {
 
 /// Two compact tiles, matching the design board: streak and daily target.
 /// A daily route built from saved learning activity, not decorative progress.
+enum LinaFlowStep {lesson,recall,challenge,complete}
+
+/// Resume unfinished work before suggesting fresh activities.
+/// Recommendations never change the course order or award progress.
+LinaFlowStep linaNextFlow(LinaDailyRoute route,{
+  bool lessonDraft=false,bool recallDraft=false,bool challengeDraft=false,
+}){
+  if(lessonDraft&&!route.lessonDone)return LinaFlowStep.lesson;
+  if(recallDraft&&!route.recallDone)return LinaFlowStep.recall;
+  if(challengeDraft&&route.challengeScore==null)return LinaFlowStep.challenge;
+  if(!route.lessonDone)return LinaFlowStep.lesson;
+  if(!route.recallDone)return LinaFlowStep.recall;
+  if(route.challengeScore==null)return LinaFlowStep.challenge;
+  return LinaFlowStep.complete;
+}
+LinaFlowStep linaFlowFor(Learning l,DateTime now){
+  final session=loadDailyStudy(l,now);
+  return linaNextFlow(linaDailyRoute(l,now),lessonDraft:l.draft(l.next)!=null,
+    recallDraft:session.marks.isNotEmpty&&!session.complete,
+    challengeDraft:l.challengeDrafts.containsKey(l.challengeKey(now)));
+}
+String linaFlowHint(LinaFlowStep step)=>switch(step){
+  LinaFlowStep.lesson=>'التالي: درس من المنهج',
+  LinaFlowStep.recall=>'التالي: ثبّت الكلمات في ذاكرتك',
+  LinaFlowStep.challenge=>'التالي: اختبر نفسك',
+  LinaFlowStep.complete=>'أكملت خطتك اليوم',
+};
+Scenario? linaFlowConversation(Learning l){
+  final matching=scenarios.where((s)=>s.level==l.level).toList();
+  if(matching.isEmpty)return null;
+  for(final scene in matching){
+    if(l.dialogueDrafts.containsKey(scene.id))return scene;
+  }
+  for(final scene in matching){
+    if(!l.conversations.containsKey(scene.id))return scene;
+  }
+  return matching.first;
+}
 class LinaDailyRoute {
   const LinaDailyRoute(this.lessonCount,this.lessonGoal,this.recallDone,this.challengeScore);
   final int lessonCount,lessonGoal;
@@ -127,11 +165,14 @@ LinaDailyRoute linaDailyRoute(Learning l,DateTime now)=>LinaDailyRoute(
   l.lessonsOn(now),math.max(1,l.goal),loadDailyStudy(l,now).complete,l.challenges[l.challengeKey(now)],
 );
 class LinaDailyJourney extends StatelessWidget{
-  const LinaDailyJourney({super.key,required this.l,required this.openLesson,required this.openRecall,required this.openChallenge});
+  const LinaDailyJourney({super.key,required this.l,required this.openLesson,required this.openRecall,required this.openChallenge,this.openConversation});
   final Learning l;
   final VoidCallback openLesson,openRecall,openChallenge;
+  final ValueChanged<Scenario>? openConversation;
   @override Widget build(BuildContext context){
-    final route=linaDailyRoute(l,DateTime.now());
+    final now=DateTime.now(),route=linaDailyRoute(l,DateTime.now());
+    final next=linaFlowFor(l,now);
+    final scene=linaFlowConversation(l);
     Widget step(int number,IconData icon,String title,String detail,bool done,VoidCallback action)=>Padding(
       padding:const EdgeInsets.only(top:6),child:ListTile(contentPadding:EdgeInsets.zero,dense:true,
         leading:CircleAvatar(radius:20,backgroundColor:auroraAccent(context).withValues(alpha:.15),
@@ -140,12 +181,25 @@ class LinaDailyJourney extends StatelessWidget{
         subtitle:caption(detail),trailing:const Icon(Icons.chevron_left),onTap:action));
     return Padding(padding:const EdgeInsets.fromLTRB(16,0,16,12),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
       progress(route.completed/3),
+      const SizedBox(height:8),
+      if(next!=LinaFlowStep.complete)...[
+        caption(linaFlowHint(next)),
+        const SizedBox(height:6),
+        fullButton('ابدأ الخطوة التالية',switch(next){LinaFlowStep.lesson=>openLesson,LinaFlowStep.recall=>openRecall,LinaFlowStep.challenge=>openChallenge,LinaFlowStep.complete=>null},icon:Icons.play_arrow_rounded),
+      ],
       step(1,Icons.auto_stories_outlined,'درس من المنهج','${route.lessonCount} من ${route.lessonGoal} دروس اليوم',route.lessonDone,openLesson),
       const Divider(height:1),
       step(2,Icons.psychology_outlined,'حصتي اليومية مع لينا',dailyStudyStatus(l),route.recallDone,openRecall),
       const Divider(height:1),
       step(3,Icons.bolt_outlined,'اختبر نفسك اليوم',route.challengeScore==null?'خمسة أسئلة تناسب مستواك':'نتيجتك ${route.challengeScore} من 5',route.challengeScore!=null,openChallenge),
-      if(route.completed==3) caption('أنجزت مهام اليوم كلها!'),
+      if(route.completed==3)...[
+        const SizedBox(height:8),
+        heading('أنجزت مهام اليوم كلها!'),
+        caption('تقدّمك محفوظ. خذ استراحة أو جرّب محادثة إضافية إذا أحببت.'),
+        if(scene!=null&&openConversation!=null)OutlinedButton.icon(
+          onPressed:()=>openConversation!(scene),icon:const Icon(Icons.forum_outlined),
+          label:Text('محادثة إضافية: ${scene.title}')),
+      ],
     ]));
   }
 }
