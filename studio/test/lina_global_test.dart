@@ -46,6 +46,8 @@ void main(){
     expect(linaGlobalNextMode(l,'en',lesson),LinaGlobalMode.grammar);
     expect(linaGlobalModeBest(l,'en',lesson,LinaGlobalMode.grammar),0);
     await saveLinaGlobalGrammar(l,'en',lesson,3);
+    expect(linaGlobalNextMode(l,'en',lesson),LinaGlobalMode.dialogue);
+    await saveLinaGlobalDialogue(l,'en',lesson,3);
     expect(linaGlobalNextMode(l,'en',lesson),isNull);
     expect(linaGlobalNextMode(l,'fr',lesson),LinaGlobalMode.meaning);
   });
@@ -76,7 +78,7 @@ void main(){
     expect(find.text(linaGlobalGrammarNotes[lesson.id]!['en']!),findsOneWidget);
     expect(tester.takeException(),isNull);
   });
-  test('global home recommends a lesson until all four practice modes have full marks',()async{
+  test('global home recommends a lesson until all five practice modes have full marks',()async{
     final l=await Learning.load(),lesson=linaGlobalLessons.first;
     expect(linaGlobalNextLesson(l,'en'),0);
     await saveLinaGlobalBest(l,'en',lesson,6);
@@ -85,6 +87,9 @@ void main(){
     await saveLinaGlobalListening(l,'en',lesson,6);
     expect(linaGlobalNextLesson(l,'en'),0);
     await saveLinaGlobalGrammar(l,'en',lesson,3);
+    expect(linaGlobalNextLesson(l,'en'),0);
+    expect(linaGlobalMastered(l,'en'),0);
+    await saveLinaGlobalDialogue(l,'en',lesson,3);
     expect(linaGlobalNextLesson(l,'en'),1);
     expect(linaGlobalMastered(l,'en'),1);
     expect(linaGlobalMastered(l,'fr'),0);
