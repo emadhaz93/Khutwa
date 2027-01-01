@@ -95,6 +95,7 @@ jobs:
           printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=%s\n' "$avd_dir" "$api" > "$ANDROID_AVD_HOME/lina16.ini"
           nohup "$ANDROID_HOME/emulator/emulator" -avd lina16 -no-window -no-audio -gpu swiftshader_indirect -no-boot-anim -no-snapshot -no-metrics -memory 6144 -cores 4 > "$RUNNER_TEMP/emulator.log" 2>&1 </dev/null &
           pid=$!
+          echo "$pid" > "$RUNNER_TEMP/lina-emulator.pid"
           for _ in {1..100}; do
             if ! kill -0 "$pid" 2>/dev/null; then break; fi
             if adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; then break; fi
@@ -125,15 +126,55 @@ jobs:
           logger_pid=$!
           trap 'kill "$logger_pid" 2>/dev/null || true; free -m > "$RUNNER_TEMP/host-memory.txt"; df -h >> "$RUNNER_TEMP/host-memory.txt"' EXIT
           if python3 checks/android/offline.py; then exit 0; fi
-          # A transport failure is not an app pass. Retry the complete journey
-          # once only if the isolated emulator is actually disconnected.
-          state=$(timeout 10s adb get-state 2>/dev/null || true)
-          if [ "$state" = device ]; then exit 1; fi
+          # An application assertion on a healthy device is a hard failure.
+          # A dead guest or stale ADB transport gets one fresh cold boot; the
+          # full same journey must succeed, not just the failed last step.
+          if timeout 10s adb shell getconf PAGE_SIZE | tr -d '\r' | grep -qx 16384; then
+            echo "Guest responsive; application/test assertion failed."
+            exit 1
+          fi
+          echo "Guest transport unresponsive; preserve evidence and cold boot once."
+          kill "$logger_pid" 2>/dev/null || true
           mkdir -p "$RUNNER_TEMP/first-attempt"
           cp -a evidence/. "$RUNNER_TEMP/first-attempt/"
-          timeout 90s adb wait-for-device
+          cp "$RUNNER_TEMP/emulator.log" "$RUNNER_TEMP/device-live.log" "$RUNNER_TEMP/first-attempt/"
+          timeout 10s adb emu kill || true
+          old_pid=$(cat "$RUNNER_TEMP/lina-emulator.pid")
+          if kill -0 "$old_pid" 2>/dev/null; then kill "$old_pid" || true; fi
+          for _ in {1..15}; do
+            if ! kill -0 "$old_pid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if kill -0 "$old_pid" 2>/dev/null; then
+            echo "Previous emulator did not exit; refusing overlapping guest"
+            exit 1
+          fi
+          timeout 15s adb kill-server || true
+          adb start-server
+          export ANDROID_USER_HOME="$RUNNER_TEMP/android-user"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd lina16 -wipe-data -no-window -no-audio -gpu swiftshader_indirect -no-boot-anim -no-snapshot -no-metrics -memory 6144 -cores 4 > "$RUNNER_TEMP/emulator.log" 2>&1 </dev/null &
+          pid=$!
+          for _ in {1..100}; do
+            kill -0 "$pid" 2>/dev/null || break
+            if timeout 10s adb shell getprop sys.boot_completed 2>/dev/null | grep -qx 1; then break; fi
+            sleep 3
+          done
+          test "$(timeout 15s adb shell getprop sys.boot_completed | tr -d '\r')" = 1
           test "$(timeout 15s adb shell getconf PAGE_SIZE | tr -d '\r')" = 16384
-          timeout 30s adb shell pm clear "$KHUTWA_TEST_PACKAGE" | grep -q Success
+          adb shell input keyevent 82
+          adb shell wm size 720x1536
+          adb shell wm density 320
+          adb shell cmd connectivity airplane-mode enable
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          sleep 20
+          adb install "$RUNNER_TEMP/test.apk"
+          adb logcat -v threadtime -b crash -b main -b system 'AndroidRuntime:E' 'flutter:E' 'libc:F' 'ActivityManager:W' 'lmkd:W' 'MLKit:W' 'LinaOcr:I' '*:S' > "$RUNNER_TEMP/device-live.log" 2>&1 &
+          logger_pid=$!
           rm -rf evidence
           mkdir -p evidence/first-attempt
           cp -a "$RUNNER_TEMP/first-attempt/." evidence/first-attempt/
@@ -145,6 +186,7 @@ jobs:
           name: Khutwa-Play-16KB-device-evidence-${{ matrix.mode }}
           path: |
             evidence/
+            ${{ runner.temp }}/first-attempt/
             ${{ runner.temp }}/alignment.txt
             ${{ runner.temp }}/emulator.log
             ${{ runner.temp }}/device-live.log
