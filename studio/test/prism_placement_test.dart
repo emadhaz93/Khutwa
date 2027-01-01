@@ -3,6 +3,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:studio/main.dart';
 
 void main(){
+  test('setup localization covers six languages with safe fallback',(){
+    expect(prismSetupText('ar','التالي'),'التالي');
+    expect(prismSetupText('en','التالي'),'Next');
+    expect(prismSetupText('fr','التالي'),'Suivant');
+    expect(prismSetupText('de','التالي'),'Weiter');
+    expect(prismSetupText('tr','التالي'),'İleri');
+    expect(prismSetupText('es','التالي'),'Siguiente');
+    expect(prismSetupText('other','التالي'),'Next');
+    for(final locale in ['ar','en','fr','de','tr','es']){
+      for(var i=0;i<6;i++){expect(prismSetupBand(locale,i),isNotEmpty);}
+    }
+  });
   testWidgets('wheel supports drag and accessible arrow selection',(tester)async{
     var selected='A1';
     await tester.pumpWidget(MaterialApp(home:Scaffold(body:StatefulBuilder(builder:(context,setState)=>PrismWheel(
