@@ -1,7 +1,48 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:studio/main.dart';
+class _HistoryClient extends LinaSocialClient{
+  final calls=<int?>[];
+  bool deny=false;
+  @override bool get signedIn=>true;
+  @override Future<List<SocialRow>> messages(int thread,{bool room=false,int? beforeId})async{
+    calls.add(beforeId);
+    if(deny)throw const SocialFailure(403);
+    final start=beforeId==null?51:1;
+    final end=beforeId==null?100:50;
+    return [for(var i=start;i<=end;i++){'message_id':i,'mine':true,'body':'Message $i'}];
+  }
+}
 void main(){
+  test('history cursor uses oldest authorized message and stops on short pages',(){
+    expect(linaOlderMessageCursor([]),isNull);
+    expect(linaOlderMessageCursor([for(var i=1;i<=49;i++){'message_id':i}]),isNull);
+    expect(linaOlderMessageCursor([for(var i=51;i<=100;i++){'message_id':i}]),51);
+  });
+  testWidgets('older chat page disables sending and access denial clears messages',(tester)async{
+    final api=_HistoryClient();
+    addTearDown(api.dispose);
+    await tester.pumpWidget(MaterialApp(home:LinaChatPage(api:api,thread:1,name:'Test')));
+    await tester.pumpAndSettle();
+    expect(api.calls,[null]);
+    expect(find.byType(TextField),findsOneWidget);
+    expect(find.text('Message 100'),findsOneWidget);
+    await tester.tap(find.text('رسائل أقدم'));await tester.pumpAndSettle();
+    expect(api.calls,[null,51]);
+    expect(find.byType(TextField),findsNothing);
+    expect(find.text('Message 100'),findsNothing);
+    expect(find.text('Message 50'),findsOneWidget);
+    await tester.tap(find.text('أحدث الرسائل'));await tester.pumpAndSettle();
+    expect(api.calls,[null,51,null]);
+    expect(find.byType(TextField),findsOneWidget);
+    api.deny=true;
+    await tester.tap(find.byTooltip('تحديث الرسائل'));await tester.pumpAndSettle();
+    expect(find.text('Message 100'),findsNothing);
+    expect(find.byType(TextField),findsNothing);
+    expect(find.text('المحادثة غير متاحة'),findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    expect(tester.takeException(),isNull);
+  });
   test('social configuration rejects HTTP, redirects and unsafe hosts',(){
     expect(validSocialEndpoint('https://abc123.supabase.co'),isTrue);
     expect(validSocialEndpoint('http://abc123.supabase.co'),isFalse);

@@ -28,6 +28,12 @@ List<SocialRow> socialRows(dynamic value){
   if(value is! List)throw const FormatException('Unexpected response');
   return value.map((v)=>Map<String,dynamic>.from(v as Map)).toList();
 }
+/// Only the current server-authorized page is retained in memory.
+int? linaOlderMessageCursor(List<SocialRow> rows){
+  if(rows.length<50)return null;
+  final id=rows.first['message_id'];
+  return id is int&&id>0?id:null;
+}
 class LinaSocialClient{
   LinaSocialClient():_http=HttpClient()..connectionTimeout=const Duration(seconds:12);
   final HttpClient _http;
@@ -87,9 +93,17 @@ class LinaSocialClient{
     await rpc('request_learner',{'exact_username':name});
   }
   Future<void> reply(int id,bool accept)async{await rpc('answer_learner_request',{'request_id':id,'accept':accept});}
-  Future<List<SocialRow>> messages(int thread,{bool room=false})async{
-    final rows=socialRows(await rpc(room?'read_learning_room':'read_partner_messages',{(room?'room':'thread_id'):thread,'before_id':null}));
-    return rows.reversed.toList();
+  Future<List<SocialRow>> messages(int thread,{bool room=false,int? beforeId})async{
+    if(beforeId!=null&&beforeId<=0)throw const FormatException('Invalid message cursor');
+    try{
+      final rows=socialRows(await rpc(room?'read_learning_room':'read_partner_messages',{(room?'room':'thread_id'):thread,'before_id':beforeId}));
+      return rows.reversed.toList();
+    }on SocialFailure catch(e){
+      // The existing access-check RPCs raise "unavailable" (PostgREST 400).
+      // Treat a rejected read as unavailable; never keep stale chat content.
+      if(e.status==400)throw const SocialFailure(403);
+      rethrow;
+    }
   }
   Future<void> send(int thread,String body,{bool room=false})async{
     if(body.trim().isEmpty||body.length>(room?500:1000))throw const FormatException('Invalid message');
@@ -170,7 +184,7 @@ class _AcademySocialPageState extends State<AcademySocialPage>{
     resendTimer?.cancel();otp.clear();setState((){profile=null;allowed=false;friends=[];rooms=[];status='تم التحقق من البريد.';});await load();
   }
   Future<void> openChat(int thread,String name,{bool room=false})async{
-    await Navigator.push(context,MaterialPageRoute(builder:(_)=>_LinaChat(api:api,thread:thread,name:name,room:room)));
+    await Navigator.push(context,MaterialPageRoute(builder:(_)=>LinaChatPage(api:api,thread:thread,name:name,room:room)));
     if(mounted)await run(load);
   }
   Future<void> block(int id)async{
@@ -241,20 +255,22 @@ class _AcademySocialPageState extends State<AcademySocialPage>{
     caption('تجربة مغلقة: الرسائل محفوظة على الخادم وليست مشفرة من طرف إلى طرف. لا تكتب معلومات شخصية حساسة. عند إغلاق الشاشة تنتهي جلسة التطبيق المحلية.'),
   ])));
 }
-class _LinaChat extends StatefulWidget{
-  const _LinaChat({required this.api,required this.thread,required this.name,this.room=false});
+class LinaChatPage extends StatefulWidget{
+  const LinaChatPage({super.key,required this.api,required this.thread,required this.name,this.room=false});
   final LinaSocialClient api;
   final int thread;
   final String name;
   final bool room;
-  @override State<_LinaChat> createState()=>_LinaChatState();
+  @override State<LinaChatPage> createState()=>_LinaChatState();
 }
-class _LinaChatState extends State<_LinaChat>{
+class _LinaChatState extends State<LinaChatPage>{
   final message=TextEditingController();List<SocialRow> rows=[];bool busy=false,blocked=false;String status='';
   Timer? polling;
   int revision=0;
   bool fetching=false,disconnected=false;
-  bool get canSend=>!busy&&!blocked&&widget.api.signedIn&&message.text.trim().isNotEmpty;
+  int? beforeId;
+  bool get canSend=>beforeId==null&&!busy&&!blocked&&widget.api.signedIn&&message.text.trim().isNotEmpty;
+  int? get olderCursor=>linaOlderMessageCursor(rows);
   @override void initState(){
     super.initState();unawaited(refresh());
     polling=Timer.periodic(const Duration(seconds:5),(_)async{
@@ -262,7 +278,7 @@ class _LinaChatState extends State<_LinaChat>{
       final ticket=revision;
       fetching=true;
       try{
-        final data=await widget.api.messages(widget.thread,room:widget.room);
+        final data=await widget.api.messages(widget.thread,room:widget.room,beforeId:beforeId);
         if(mounted&&!blocked&&ticket==revision)setState((){rows=data;disconnected=false;});
       }catch(e){if(mounted&&ticket==revision)handleChatError(e);}
       finally{fetching=false;}
@@ -274,7 +290,7 @@ class _LinaChatState extends State<_LinaChat>{
     setState((){
       disconnected=true;
       if(e is SocialFailure&&(e.status==401||e.status==403)){
-        rows=[];blocked=true;status=socialError(e);polling?.cancel();
+        rows=[];message.clear();blocked=true;status=socialError(e);polling?.cancel();
       }else{status=socialError(e);}
     });
   }
@@ -283,9 +299,15 @@ class _LinaChatState extends State<_LinaChat>{
     try{await action();}catch(e){handleChatError(e);}
     finally{if(mounted)setState(()=>busy=false);}
   }
-  Future<void> load()async{
-    final data=await widget.api.messages(widget.thread,room:widget.room);
-    if(mounted&&!blocked)setState((){rows=data;disconnected=false;});
+  Future<void> loadPage(int? cursor)async{
+    final data=await widget.api.messages(widget.thread,room:widget.room,beforeId:cursor);
+    if(mounted&&!blocked)setState((){rows=data;beforeId=cursor;disconnected=false;});
+  }
+  Future<void> load()=>loadPage(beforeId);
+  Future<void> latest()=>run(()=>loadPage(null));
+  Future<void> older()async{
+    final cursor=olderCursor;
+    if(cursor!=null)await run(()=>loadPage(cursor));
   }
   Future<void> sendMessage()async{
     if(!canSend)return;
@@ -321,9 +343,13 @@ class _LinaChatState extends State<_LinaChat>{
       IconButton(tooltip:'تحديث الرسائل',onPressed:busy||blocked?null:refresh,icon:const Icon(Icons.refresh)),
       if(!widget.room)IconButton(tooltip:'حظر',onPressed:busy||blocked?null:()=>block(),icon:const Icon(Icons.block)),
     ]),body:GlassBackdrop(child:SafeArea(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-      Padding(padding:const EdgeInsets.fromLTRB(16,8,16,4),child:caption(blocked?'المحادثة غير متاحة':disconnected?'تعذّر التحديث، نحاول مجددًا':'آخر 50 رسالة · تحديث تلقائي كل 5 ثوانٍ')),
+      Padding(padding:const EdgeInsets.fromLTRB(16,8,16,4),child:caption(blocked?'المحادثة غير متاحة':disconnected?'تعذّر التحديث، نحاول مجددًا':beforeId!=null?'رسائل سابقة · عد إلى الأحدث للإرسال':'آخر 50 رسالة · تحديث تلقائي كل 5 ثوانٍ')),
+      if(!blocked)Padding(padding:const EdgeInsets.symmetric(horizontal:12),child:Wrap(spacing:6,children:[
+        if(olderCursor!=null)TextButton.icon(onPressed:busy?null:older,icon:const Icon(Icons.history),label:const Text('رسائل أقدم')),
+        if(beforeId!=null)TextButton.icon(onPressed:busy?null:latest,icon:const Icon(Icons.arrow_downward),label:const Text('أحدث الرسائل')),
+      ])),
       if(busy)const LinearProgressIndicator(),
-      Expanded(child:rows.isEmpty?Center(child:Padding(padding:const EdgeInsets.all(16),child:Text(blocked?'لا يمكن عرض المحادثة.':busy?'جاري تحميل الرسائل…':'لا توجد رسائل بعد. ابدأ بتحية تعليمية.'))):
+      Expanded(child:rows.isEmpty?Center(child:Padding(padding:const EdgeInsets.all(16),child:Text(blocked?'لا يمكن عرض المحادثة.':busy?'جاري تحميل الرسائل…':beforeId!=null?'لا توجد رسائل أقدم.':'لا توجد رسائل بعد. ابدأ بتحية تعليمية.'))):
         ListView.builder(reverse:true,padding:const EdgeInsets.fromLTRB(12,8,12,8),itemCount:rows.length,itemBuilder:(context,i){
           final r=rows[rows.length-1-i],mine=r['mine']==true;
           return Align(alignment:mine?AlignmentDirectional.centerEnd:AlignmentDirectional.centerStart,child:Padding(
@@ -337,7 +363,7 @@ class _LinaChatState extends State<_LinaChat>{
                 ])))));
         })),
       if(status.isNotEmpty)Padding(padding:const EdgeInsets.symmetric(horizontal:16,vertical:6),child:Text(status,style:TextStyle(color:scheme.onSurfaceVariant))),
-      if(!blocked)Material(color:scheme.surface,child:Padding(padding:const EdgeInsets.fromLTRB(8,8,8,4),child:Row(crossAxisAlignment:CrossAxisAlignment.center,children:[
+      if(!blocked&&beforeId==null)Material(color:scheme.surface,child:Padding(padding:const EdgeInsets.fromLTRB(8,8,8,4),child:Row(crossAxisAlignment:CrossAxisAlignment.center,children:[
         PopupMenuButton<String>(tooltip:'عبارات ألمانية جاهزة',enabled:!busy,icon:const Icon(Icons.auto_awesome_outlined),
           onSelected:(phrase)=>setState(()=>message.value=TextEditingValue(text:phrase,selection:TextSelection.collapsed(offset:phrase.length))),
           itemBuilder:(_)=>[for(final phrase in ['Hallo! Wie geht’s?','Wollen wir zusammen üben?','Kannst du mir ein Beispiel geben?'])PopupMenuItem(value:phrase,child:Text(phrase,textDirection:TextDirection.ltr))]),
