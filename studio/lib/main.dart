@@ -541,6 +541,7 @@ class _ShellState extends State<Shell>{
     final coach=makeCoachPlan(l);
     return [
     ReviewHome(learning:l, questions:review, words:openWords,
+      memory:(){final batch=l.memoryBatch(limit:l.dailyMinutes<=5?5:l.dailyMinutes<=10?10:15);openExtra(batch.isEmpty?AcademyDailyStudyPage(l:l):VocabularyPage(l:l,words:batch,smart:true));},
       notebook:()=>openExtra(ErrorNotebook(l:l)),academyReview:()=>openExtra(AcademyReviewPage(l:l)),
       learn:()=>l.draft(l.next)==null?open(l.next):resume(l.next),
       guide:()=>openExtra(LifeGuide(l:l)),linaReview:()=>openExtra(LinaMethodHub(l:l,reviewOnly:true))),

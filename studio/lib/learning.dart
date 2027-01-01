@@ -253,6 +253,22 @@ class Learning {
     final today=date(now??DateTime.now());
     return allWords.where((w)=>cardDate(w).compareTo(today)<=0).toList();
   }
+  /// Short due-only recall batch; missed cards precede overdue and new cards.
+  List<WordCard> memoryBatch({required int limit,DateTime? now}){
+    if(limit<=0)return [];
+    final due=wordsDue(now);
+    int priority(WordCard w){
+      final stage=cards[w.id]?['stage'];
+      return stage==0&&cardDate(w).isNotEmpty?0:cardDate(w).isNotEmpty?1:2;
+    }
+    due.sort((a,b){
+      final rank=priority(a).compareTo(priority(b));
+      if(rank!=0)return rank;
+      final day=cardDate(a).compareTo(cardDate(b));
+      return day!=0?day:a.id.compareTo(b.id);
+    });
+    return due.take(limit).toList(growable:false);
+  }
   void rate(WordCard word,bool known,{DateTime? now}){
     final stage=known?math.min(4,(cards[word.id]?['stage'] as int? ?? 0)+1):0;
     final d=now??DateTime.now();

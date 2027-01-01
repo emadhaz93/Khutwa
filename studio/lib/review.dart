@@ -11,10 +11,10 @@ String reviewDate(String value) {
 
 class ReviewHome extends StatelessWidget {
   const ReviewHome({super.key, required this.learning, required this.questions,
-    required this.words, required this.notebook, required this.learn, required this.guide,this.linaReview,this.academyReview});
+    required this.words, required this.notebook, required this.learn, required this.guide,this.linaReview,this.academyReview,this.memory});
   final Learning learning;
   final VoidCallback questions, words, notebook, learn, guide;
-  final VoidCallback? linaReview,academyReview;
+  final VoidCallback? linaReview,academyReview,memory;
 
   @override
   Widget build(BuildContext context) {
@@ -67,6 +67,12 @@ class ReviewHome extends StatelessWidget {
         all.isEmpty?'هنا تجد السؤال والتصحيح معًا.':'اطّلع على إجابتك والتصحيح وموعد التكرار.',
         all.isEmpty?'':'${all.length}',notebook),
       const SizedBox(height:10),
+      if(memory!=null)...[
+        tile(Icons.psychology_outlined,'ذاكرة لينا الذكية',
+          cards==0?'استرجع كلمات درس اليوم.':'جلسة قصيرة تبدأ بالكلمات المنسية وتنوّع بين المعنى والكتابة.',
+          cards==0?'':'${math.min(cards,l.dailyMinutes<=5?5:l.dailyMinutes<=10?10:15)}',memory!),
+        const SizedBox(height:10),
+      ],
       tile(Icons.style_outlined,'بطاقات الكلمات والعبارات',
         cards==0?'أضف عبارة من دليل الحياة إلى مفضّلتك.':'من دروسك ومحادثاتك وعباراتك المفضلة',
         cards==0?'':'$cards',cards>0?words:guide),

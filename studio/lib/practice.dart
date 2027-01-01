@@ -335,12 +335,13 @@ class _DialoguePageState extends State<DialoguePage> {
 }
 
 class VocabularyPage extends StatefulWidget{
-  const VocabularyPage({super.key,required this.l,required this.words});final Learning l;final List<WordCard> words;
+  const VocabularyPage({super.key,required this.l,required this.words,this.smart=false});final Learning l;final List<WordCard> words;final bool smart;
   @override State<VocabularyPage> createState()=>_VocabularyPageState();
 }
 class _VocabularyPageState extends State<VocabularyPage>{
   int at=0,known=0;
-  bool reveal=false,saving=false,writing=false,matched=false;
+  bool reveal=false,saving=false,matched=false;
+  late bool writing=widget.smart;
   final typed=TextEditingController();
   @override void dispose(){typed.dispose();super.dispose();}
 
@@ -373,7 +374,7 @@ class _VocabularyPageState extends State<VocabularyPage>{
       }
       return;
     }
-    if(mounted)setState((){if(yes)known++;at++;reveal=false;matched=false;typed.clear();saving=false;});
+    if(mounted)setState((){if(yes)known++;at++;reveal=false;matched=false;typed.clear();saving=false;if(widget.smart)writing=at.isEven;});
   }
   @override Widget build(BuildContext context){
     final total=widget.words.length;
@@ -413,6 +414,7 @@ class _VocabularyPageState extends State<VocabularyPage>{
         fullButton('تذكرتها',saving?null:()=>rate(true)),const SizedBox(height:10),
         OutlinedButton(onPressed:saving?null:()=>rate(false),child:const Text('لم أتذكرها')),
       ],
+      if(widget.smart&&writing&&!reveal)TextButton(onPressed:saving?null:()=>setState((){matched=false;reveal=true;}),child:const Text('لا أتذكر الكلمة')),
       const SizedBox(height:12),caption('المفردات التي تتذكرها تعود بعد 1، 3، 7 ثم 14 يومًا. وما لم تتذكره يبقى مستحقًا اليوم.'),
     ]));
   }
