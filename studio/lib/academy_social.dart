@@ -34,11 +34,67 @@ int? linaOlderMessageCursor(List<SocialRow> rows){
   final id=rows.first['message_id'];
   return id is int&&id>0?id:null;
 }
+/// Private user-specific invalidation only. Message content always comes from RPC.
+class LinaRealtimeSignal {
+  LinaRealtimeSignal(this.uri,this.token,this.topic,this.onSignal,this.onState);
+  final Uri uri;
+  final String token,topic;
+  final VoidCallback onSignal;
+  final ValueChanged<bool> onState;
+  WebSocket? socket;
+  Timer? heartbeat;
+  bool closed=false,joined=false;
+  int sequence=1;
+  void frame(String event,String channel,Map<String,dynamic> payload,String ref){
+    socket?.add(jsonEncode({'event':event,'topic':channel,'payload':payload,'ref':ref,'join_ref':channel==topic?'1':null}));
+  }
+  Future<void> start()async{
+    try{
+      final pending=WebSocket.connect(uri.toString());
+      // Close a connection that arrives after the deadline or disposal.
+      unawaited(pending.then<void>((ws){if(closed)unawaited(ws.close());},onError:(Object _){}));
+      final ws=await pending.timeout(const Duration(seconds:12));
+      if(closed){await ws.close();return;}
+      socket=ws;
+      frame('phx_join',topic,{'config':{'private':true,'broadcast':{'ack':false,'self':false},'presence':{'enabled':false},'postgres_changes':[]},'access_token':token},'1');
+      heartbeat=Timer.periodic(const Duration(seconds:20),(_){
+        if(!joined){close();return;}
+        try{frame('heartbeat','phoenix',{},'${++sequence}');}catch(_){close();}
+      });
+      await for(final raw in ws.timeout(const Duration(seconds:45))){
+        if(closed)break;
+        if(raw is! String)continue;
+        final parsed=jsonDecode(raw);
+        if(parsed is! Map||parsed['topic']!=topic)continue;
+        final event=parsed['event'],payload=parsed['payload'];
+        if(event=='phx_reply'&&parsed['ref']=='1'){
+          if(payload is! Map||payload['status']!='ok')break;
+          joined=true;onState(true);onSignal();
+        }else if(event=='phx_error'||event=='phx_close'){break;}
+        else if(joined&&event=='broadcast'&&payload is Map&&payload['event']=='changed'){onSignal();}
+      }
+    }catch(_){/* no tokens or network error text logged */}
+    finally{close();}
+  }
+  void close(){
+    if(closed)return;
+    closed=true;joined=false;heartbeat?.cancel();
+    final ws=socket;socket=null;
+    if(ws!=null)unawaited(ws.close());
+    onState(false);
+  }
+}
+
 class LinaSocialClient{
   LinaSocialClient():_http=HttpClient()..connectionTimeout=const Duration(seconds:12);
   final HttpClient _http;
   String? _token,userId;
   bool get signedIn=>_token!=null&&userId!=null;
+  LinaRealtimeSignal? privateSignal(VoidCallback onSignal,ValueChanged<bool> onState){
+    if(!linaSocialConfigured||!signedIn||_token==null||userId==null||!socialUuid(userId!))return null;
+    final uri=Uri.parse(_socialUrl).replace(scheme:'wss',path:'/realtime/v1/websocket',queryParameters:{'apikey':_socialKey,'vsn':'1.0.0'});
+    return LinaRealtimeSignal(uri,_token!,'realtime:lina-user:$userId',onSignal,onState);
+  }
   void clear(){_token=null;userId=null;}
   void dispose(){clear();_http.close(force:true);}
   Future<dynamic> call(String method,String path,{Map<String,String>? query,Map<String,dynamic>? body,bool auth=true,bool rows=false})async{
@@ -266,6 +322,8 @@ class LinaChatPage extends StatefulWidget{
 class _LinaChatState extends State<LinaChatPage>{
   final message=TextEditingController();List<SocialRow> rows=[];bool busy=false,blocked=false;String status='';
   Timer? polling;
+  LinaRealtimeSignal? signal;
+  bool live=false;
   int revision=0;
   bool fetching=false,disconnected=false;
   int? beforeId;
@@ -274,6 +332,20 @@ class _LinaChatState extends State<LinaChatPage>{
   @override void initState(){
     super.initState();unawaited(refresh());
     polling=Timer.periodic(const Duration(seconds:5),(_)async{
+      if(!mounted)return;
+      if(blocked||!widget.api.signedIn||WidgetsBinding.instance.lifecycleState!=AppLifecycleState.resumed||ModalRoute.of(context)?.isCurrent!=true){stopSignal();return;}
+      if(!widget.room&&(signal==null||signal!.closed))connectSignal();
+      await poll();
+    });
+  }
+  void connectSignal(){
+    if(widget.room||blocked||!widget.api.signedIn)return;
+    signal=widget.api.privateSignal(()=>unawaited(poll()),(value){if(mounted)setState(()=>live=value);});
+    final connection=signal;
+    if(connection!=null)unawaited(connection.start());
+  }
+  void stopSignal(){final old=signal;signal=null;old?.close();}
+  Future<void> poll()async{
       if(!mounted||busy||blocked||fetching||WidgetsBinding.instance.lifecycleState!=AppLifecycleState.resumed||ModalRoute.of(context)?.isCurrent!=true)return;
       final ticket=revision;
       fetching=true;
@@ -282,9 +354,8 @@ class _LinaChatState extends State<LinaChatPage>{
         if(mounted&&!blocked&&ticket==revision)setState((){rows=data;disconnected=false;});
       }catch(e){if(mounted&&ticket==revision)handleChatError(e);}
       finally{fetching=false;}
-    });
   }
-  @override void dispose(){polling?.cancel();message.dispose();super.dispose();}
+  @override void dispose(){polling?.cancel();final old=signal;signal=null;old?.heartbeat?.cancel();if(old!=null){old.closed=true;final ws=old.socket;if(ws!=null)unawaited(ws.close());}message.dispose();super.dispose();}
   void handleChatError(Object e){
     if(!mounted)return;
     setState((){
@@ -343,7 +414,7 @@ class _LinaChatState extends State<LinaChatPage>{
       IconButton(tooltip:'تحديث الرسائل',onPressed:busy||blocked?null:refresh,icon:const Icon(Icons.refresh)),
       if(!widget.room)IconButton(tooltip:'حظر',onPressed:busy||blocked?null:()=>block(),icon:const Icon(Icons.block)),
     ]),body:GlassBackdrop(child:SafeArea(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-      Padding(padding:const EdgeInsets.fromLTRB(16,8,16,4),child:caption(blocked?'المحادثة غير متاحة':disconnected?'تعذّر التحديث، نحاول مجددًا':beforeId!=null?'رسائل سابقة · عد إلى الأحدث للإرسال':'آخر 50 رسالة · تحديث تلقائي كل 5 ثوانٍ')),
+      Padding(padding:const EdgeInsets.fromLTRB(16,8,16,4),child:caption(blocked?'المحادثة غير متاحة':disconnected?'تعذّر التحديث، نحاول مجددًا':beforeId!=null?'رسائل سابقة · عد إلى الأحدث للإرسال':live?'آخر 50 رسالة · اتصال لحظي مع مزامنة احتياطية':'آخر 50 رسالة · تحديث تلقائي كل 5 ثوانٍ')),
       if(!blocked)Padding(padding:const EdgeInsets.symmetric(horizontal:12),child:Wrap(spacing:6,children:[
         if(olderCursor!=null)TextButton.icon(onPressed:busy?null:older,icon:const Icon(Icons.history),label:const Text('رسائل أقدم')),
         if(beforeId!=null)TextButton.icon(onPressed:busy?null:latest,icon:const Icon(Icons.arrow_downward),label:const Text('أحدث الرسائل')),
