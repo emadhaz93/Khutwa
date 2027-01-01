@@ -114,7 +114,7 @@ const linaGlobalGrammarItems=<String,List<LinaGrammarItem>>{
   'greetings':[
     LinaGrammarItem("Ich ___ Paul.",["heiße","heißt","heißen"],0),
     LinaGrammarItem("Wie ___ Sie?",["heiße","heißen","heißt"],1),
-    LinaGrammarItem("Guten Tag, Frau Klein. Wie geht es ___?",["dir","du","Ihnen"],2),
+    LinaGrammarItem("Guten Tag, Frau Klein. ___ Sie Klein?",["Heißt","Heiße","Heißen"],2),
   ],
   'travel':[
     LinaGrammarItem("Wo ___ die Haltestelle?",["sein","ist","sind"],1),
@@ -127,9 +127,9 @@ const linaGlobalGrammarItems=<String,List<LinaGrammarItem>>{
     LinaGrammarItem("Wir möchten ___ Kaffee.",["einem","ein","einen"],2),
   ],
   'daily':[
-    LinaGrammarItem("Ich stehe jeden Morgen früh ___.",["an","auf","ein"],1),
+    LinaGrammarItem("Ich ___ jeden Morgen früh auf.",["stehen","stehe","steht"],1),
     LinaGrammarItem("Der Kurs fängt um neun Uhr ___.",["an","ein","aus"],0),
-    LinaGrammarItem("Wann kommst du ___?",["zurück","kommt","zurückkommen"],0),
+    LinaGrammarItem("Wir ___ morgen früh auf.",["stehen","steht","stehe"],0),
   ],
   'help':[
     LinaGrammarItem("Können Sie das bitte ___?",["wiederholen","wiederholt","wiederholst"],0),
@@ -144,7 +144,7 @@ const linaGlobalGrammarItems=<String,List<LinaGrammarItem>>{
   'health':[
     LinaGrammarItem("Ich bin ___ gestern krank.",["um","seit","in"],1),
     LinaGrammarItem("Ich ___ seit zwei Tagen Husten.",["habe","habt","haben"],0),
-    LinaGrammarItem("___ ist kalt.",["Mich","Ich","Mir"],2),
+    LinaGrammarItem("Seit zwei Wochen ___ ich krank.",["sind","ist","bin"],2),
   ],
   'work':[
     LinaGrammarItem("Ich schicke ___ eine E-Mail. (Herr Weber)",["Ihnen","Sie","Ihr"],0),
@@ -203,7 +203,7 @@ class _LinaGlobalGrammarState extends State<LinaGlobalGrammar>{
             german(item.prompt,size:24),
             for(var i=0;i<item.options.length;i++)OutlinedButton(onPressed:selected!=null||saving?null:()=>choose(i),child:Text(item.options[i],textDirection:TextDirection.ltr)),
             if(selected!=null)...[
-              Text(selected==item.correct?copy.correct:copy.retry),
+              Text(selected==item.correct?copy.correct:linaGlobalModel[lang]!),
               german(item.prompt.replaceFirst('___',item.options[item.correct]),size:20),
               Text(linaGlobalGrammarNotes[widget.lesson.id]![lang]!),
             ],
@@ -244,30 +244,32 @@ String linaGlobalLanguage(Learning l,{String? initialLocale}){
   if(!l.started&&initialLocale!=null)return linaGlobalLanguages.containsKey(initialLocale)?initialLocale:'en';
   return linaGlobalLanguages.containsKey(l.nativeLanguage)?l.nativeLanguage:'en';
 }
-/// Recommend the first lesson not yet mastered in all three starter modes.
+/// Recommend the first lesson with a practice mode still below full marks.
 int linaGlobalNextLesson(Learning l,String language){
   final at=linaGlobalLessons.indexWhere((lesson)=>
     (linaGlobalBest(l,language,lesson)??-1)<lesson.words.length||
     (linaGlobalBest(l,language,lesson,writing:true)??-1)<lesson.words.length||
-    (linaGlobalListeningBest(l,language,lesson)??-1)<lesson.words.length);
+    (linaGlobalListeningBest(l,language,lesson)??-1)<lesson.words.length||
+    (linaGlobalGrammarBest(l,language,lesson)??-1)<linaGlobalGrammarItems[lesson.id]!.length);
   return at<0?0:at;
 }
 int linaGlobalMastered(Learning l,String language)=>linaGlobalLessons.where((lesson)=>
     linaGlobalBest(l,language,lesson)==lesson.words.length&&
     linaGlobalBest(l,language,lesson,writing:true)==lesson.words.length&&
-    linaGlobalListeningBest(l,language,lesson)==lesson.words.length).length;
+    linaGlobalListeningBest(l,language,lesson)==lesson.words.length&&
+    linaGlobalGrammarBest(l,language,lesson)==linaGlobalGrammarItems[lesson.id]!.length).length;
 
 class LinaGlobalHomeCopy{
   const LinaGlobalHomeCopy(this.title,this.today,this.continueLabel,this.progressLabel,this.plan,this.arabic);
   final String title,today,continueLabel,progressLabel,plan,arabic;
 }
 const linaGlobalHomeCopy={
-  'ar':LinaGlobalHomeCopy('أكاديمية لينا العالمية','خطوتك اليوم','ابدأ أو تابع التدريب','دروس البداية المكتملة في المهارات الثلاث','خطتي الشخصية','المنهج الكامل بالعربية'),
-  'en':LinaGlobalHomeCopy('Lina Global Academy','Your next step','Start or continue practice','Starter lessons mastered in all three skills','My learning plan','Full course in Arabic'),
-  'de':LinaGlobalHomeCopy('Lina Global Akademie','Dein nächster Schritt','Übung starten oder fortsetzen','Einstiegslektionen in allen drei Fertigkeiten gemeistert','Mein Lernplan','Vollständiger Kurs auf Arabisch'),
-  'fr':LinaGlobalHomeCopy('Académie Lina Global','Votre prochaine étape','Commencer ou reprendre','Leçons de base maîtrisées dans les trois compétences','Mon plan d’apprentissage','Cours complet en arabe'),
-  'tr':LinaGlobalHomeCopy('Lina Global Akademi','Bir sonraki adımın','Alıştırmaya başla veya devam et','Üç beceride tamamlanan başlangıç dersleri','Öğrenme planım','Arapça tam kurs'),
-  'es':LinaGlobalHomeCopy('Academia Lina Global','Tu próximo paso','Inicia o continúa la práctica','Lecciones iniciales dominadas en las tres habilidades','Mi plan de aprendizaje','Curso completo en árabe'),
+  'ar':LinaGlobalHomeCopy('أكاديمية لينا العالمية','خطوتك اليوم','ابدأ أو تابع التدريب','دروس البداية المكتملة بالدرجة الكاملة في الأنشطة الأربعة','خطتي الشخصية','المنهج الكامل بالعربية'),
+  'en':LinaGlobalHomeCopy('Lina Global Academy','Your next step','Start or continue practice','Starter lessons with full marks in all four practice modes','My learning plan','Full course in Arabic'),
+  'de':LinaGlobalHomeCopy('Lina Global Akademie','Dein nächster Schritt','Übung starten oder fortsetzen','Einstiegslektionen mit voller Punktzahl in allen vier Übungsarten','Mein Lernplan','Vollständiger Kurs auf Arabisch'),
+  'fr':LinaGlobalHomeCopy('Académie Lina Global','Votre prochaine étape','Commencer ou reprendre','Leçons de base avec tous les points dans les quatre activités','Mon plan d’apprentissage','Cours complet en arabe'),
+  'tr':LinaGlobalHomeCopy('Lina Global Akademi','Bir sonraki adımın','Alıştırmaya başla veya devam et','Dört alıştırma türünde tam puan alınan başlangıç dersleri','Öğrenme planım','Arapça tam kurs'),
+  'es':LinaGlobalHomeCopy('Academia Lina Global','Tu próximo paso','Inicia o continúa la práctica','Lecciones iniciales con puntuación máxima en las cuatro actividades','Mi plan de aprendizaje','Curso completo en árabe'),
 };
 
 class LinaGlobalHome extends StatelessWidget{

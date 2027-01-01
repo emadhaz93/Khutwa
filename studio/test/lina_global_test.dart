@@ -33,13 +33,15 @@ void main(){
     expect(find.text(linaGlobalGrammarNotes[lesson.id]!['en']!),findsOneWidget);
     expect(tester.takeException(),isNull);
   });
-  test('global home recommends a lesson until all three practice modes are mastered',()async{
+  test('global home recommends a lesson until all four practice modes have full marks',()async{
     final l=await Learning.load(),lesson=linaGlobalLessons.first;
     expect(linaGlobalNextLesson(l,'en'),0);
     await saveLinaGlobalBest(l,'en',lesson,6);
     await saveLinaGlobalBest(l,'en',lesson,6,writing:true);
     expect(linaGlobalNextLesson(l,'en'),0);
     await saveLinaGlobalListening(l,'en',lesson,6);
+    expect(linaGlobalNextLesson(l,'en'),0);
+    await saveLinaGlobalGrammar(l,'en',lesson,3);
     expect(linaGlobalNextLesson(l,'en'),1);
     expect(linaGlobalMastered(l,'en'),1);
     expect(linaGlobalMastered(l,'fr'),0);
@@ -114,7 +116,10 @@ void main(){
     await tester.pumpWidget(MaterialApp(home:LinaGlobalPage(l:l)));await tester.pumpAndSettle();
     await tester.tap(find.text('English'));await tester.pumpAndSettle();
     expect(find.text('Learn German'),findsOneWidget);
-    expect(find.text('Good morning!'),findsOneWidget);
+    final meaning=find.text('Good morning!');
+    if(meaning.evaluate().isEmpty)await tester.scrollUntilVisible(meaning,120,scrollable:find.byType(Scrollable).first);
+    await tester.ensureVisible(meaning);await tester.pumpAndSettle();
+    expect(meaning,findsOneWidget);
     expect(linaGlobalLanguage(l),'en');
     expect(l.completed,isEmpty);
   });
