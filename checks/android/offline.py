@@ -9,6 +9,8 @@ import xml.etree.ElementTree as ET
 
 PACKAGE = os.environ.get('KHUTWA_TEST_PACKAGE', 'app.khutwa.lina.v07.studio')
 ACADEMY_PACKAGES = {'app.khutwa.lina.world.studio', 'app.khutwa.lina.academy.studio', 'app.khutwa.validation.lina'}
+MODE = os.environ.get('KHUTWA_TEST_MODE', 'full')
+assert MODE in {'full', 'core', 'ocr'}, MODE
 OUT = Path('evidence')
 OUT.mkdir(exist_ok=True)
 
@@ -205,7 +207,14 @@ def verify_camera_sample():
     tap('مكتبة وأدوات', scroll=True)
     tap('Lina Camera', scroll=True, min_height=45)
     tap('جرّب صورة تعليمية جاهزة', scroll=True, min_height=45)
-    locate('تم استخراج النص', scroll=True, attempts=16)
+    # Do not repeatedly drive UIAutomator while the bundled native model
+    # initializes. Wait for the app's bounded OCR interval, checking the
+    # actual device and process rather than issuing blind scrolling events.
+    for second in range(7):
+        time.sleep(5)
+        assert shell('pidof', PACKAGE), 'App process exited during OCR'
+        print(f'OCR process responsive after {(second+1)*5}s', flush=True)
+    locate('تم استخراج النص', scroll=True, attempts=8)
     locate('Guten Morgen', scroll=True, attempts=12)
     capture('78-camera-native-offline')
     shell('input', 'keyevent', 'BACK')
@@ -237,9 +246,18 @@ def run():
     tap('ابدأ رحلتي', scroll=True)
     locate('ابدأ التعلم', scroll=True)
     capture('03-home')
-    if PACKAGE in {'app.khutwa.lina.academy.studio', 'app.khutwa.validation.lina'}:
+    if MODE == 'ocr':
+        assert PACKAGE in {'app.khutwa.lina.academy.studio', 'app.khutwa.validation.lina'}
         verify_camera_sample()
         tap('الرئيسية')
+        locate('ابدأ التعلم', scroll=True)
+        assert shell('settings', 'get', 'global', 'airplane_mode_on') == '1'
+        print('Independent native OCR and return to learning passed.', flush=True)
+        return
+    if PACKAGE in {'app.khutwa.lina.academy.studio', 'app.khutwa.validation.lina'}:
+        if MODE == 'full':
+            verify_camera_sample()
+            tap('الرئيسية')
         verify_game_city_and_focus()
     tap('المسار', scroll=True)
     locate('في المقهى', scroll=True)

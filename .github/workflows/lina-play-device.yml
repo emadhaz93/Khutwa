@@ -14,9 +14,14 @@ jobs:
   offline-16kb:
     if: github.ref_name == 'codex/lina-speech-feedback' || github.ref_name == 'codex/academy-foundation'
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [core, ocr]
     env:
       KHUTWA_TEST_PACKAGE: app.khutwa.validation.lina
+      KHUTWA_TEST_MODE: ${{ matrix.mode }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -88,7 +93,7 @@ jobs:
           test -s "$avd_dir/config.ini"
           api=$(printf '%s' "$image" | cut -d';' -f2)
           printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=%s\n' "$avd_dir" "$api" > "$ANDROID_AVD_HOME/lina16.ini"
-          nohup "$ANDROID_HOME/emulator/emulator" -avd lina16 -no-window -no-audio -gpu swiftshader_indirect -no-boot-anim -no-snapshot -no-metrics -memory 3072 -cores 2 > "$RUNNER_TEMP/emulator.log" 2>&1 </dev/null &
+          nohup "$ANDROID_HOME/emulator/emulator" -avd lina16 -no-window -no-audio -gpu swiftshader_indirect -no-boot-anim -no-snapshot -no-metrics -memory 6144 -cores 4 > "$RUNNER_TEMP/emulator.log" 2>&1 </dev/null &
           pid=$!
           for _ in {1..100}; do
             if ! kill -0 "$pid" 2>/dev/null; then break; fi
@@ -105,12 +110,18 @@ jobs:
           adb shell cmd connectivity airplane-mode enable
           adb shell svc wifi disable
           adb shell svc data disable
-      - name: Install exact bundle-derived APK and test offline journey
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          adb shell cat /proc/meminfo > "$RUNNER_TEMP/guest-memory-before.txt"
+          free -m > "$RUNNER_TEMP/host-memory-before.txt"
+          sleep 20
+      - name: Install exact bundle-derived APK and test isolated offline journey
         run: |
           adb install "$RUNNER_TEMP/test.apk"
           # Stream diagnostics before the failure: a dead ADB transport cannot
           # recover logcat afterward. No test assertion is bypassed.
-          adb logcat -v threadtime -b crash -b main -b system 'AndroidRuntime:E' 'flutter:E' 'libc:F' 'ActivityManager:W' 'lmkd:W' 'MLKit:W' '*:S' > "$RUNNER_TEMP/device-live.log" 2>&1 &
+          adb logcat -v threadtime -b crash -b main -b system 'AndroidRuntime:E' 'flutter:E' 'libc:F' 'ActivityManager:W' 'lmkd:W' 'MLKit:W' 'LinaOcr:I' '*:S' > "$RUNNER_TEMP/device-live.log" 2>&1 &
           logger_pid=$!
           trap 'kill "$logger_pid" 2>/dev/null || true; free -m > "$RUNNER_TEMP/host-memory.txt"; df -h >> "$RUNNER_TEMP/host-memory.txt"' EXIT
           if python3 checks/android/offline.py; then exit 0; fi
@@ -131,12 +142,14 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Khutwa-Play-16KB-device-evidence
+          name: Khutwa-Play-16KB-device-evidence-${{ matrix.mode }}
           path: |
             evidence/
             ${{ runner.temp }}/alignment.txt
             ${{ runner.temp }}/emulator.log
             ${{ runner.temp }}/device-live.log
             ${{ runner.temp }}/host-memory.txt
+            ${{ runner.temp }}/host-memory-before.txt
+            ${{ runner.temp }}/guest-memory-before.txt
           if-no-files-found: warn
           retention-days: 14
