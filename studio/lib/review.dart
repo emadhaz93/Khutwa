@@ -102,7 +102,7 @@ class ReviewHome extends StatelessWidget {
 
   Widget tile(IconData icon,String name,String text,String count,VoidCallback tap)=>
     Builder(builder:(context)=>Material(color:auroraNight(context)?const Color(0xff2a2341):Colors.white,shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(18),
-      side:const BorderSide(color:line)),child:InkWell(onTap:tap,borderRadius:BorderRadius.circular(18),
+      side:BorderSide(color:Theme.of(context).colorScheme.outlineVariant)),child:InkWell(onTap:tap,borderRadius:BorderRadius.circular(18),
         child:Padding(padding:const EdgeInsets.symmetric(horizontal:12,vertical:15),child:Row(children:[
           CircleAvatar(radius:21,backgroundColor:mint,child:Icon(icon,color:teal,size:23)),
           const SizedBox(width:10),
@@ -152,7 +152,7 @@ class _ErrorNotebookState extends State<ErrorNotebook> {
               if(all.isNotEmpty)...[
                 TextField(onChanged:(s)=>setState(()=>query=s.trim().toLowerCase()),
                   decoration:InputDecoration(hintText:'ابحث بالعربية أو الألمانية',prefixIcon:const Icon(Icons.search),
-                  filled:true,fillColor:Colors.white,border:OutlineInputBorder(borderRadius:BorderRadius.circular(16)))),
+                  filled:true,fillColor:Theme.of(context).colorScheme.surfaceContainerHigh,border:OutlineInputBorder(borderRadius:BorderRadius.circular(16)))),
                 const SizedBox(height:8),
                 Wrap(spacing:7,children:[
                   for(final f in const [(0,'الكل'),(1,'اليوم'),(2,'لاحقًا')])
@@ -161,7 +161,7 @@ class _ErrorNotebookState extends State<ErrorNotebook> {
                 const SizedBox(height:12),
               ],
               if(results.isEmpty) panel(Column(children:[
-                const Icon(Icons.menu_book_rounded,color:teal,size:45),const SizedBox(height:14),
+                Icon(Icons.menu_book_rounded,color:auroraAccent(context),size:45),const SizedBox(height:14),
                 heading(all.isEmpty?'دفترك فارغ':'لا توجد أسئلة مطابقة'),
                 const SizedBox(height:8),
                 caption(all.isEmpty?'عند الإجابة بشكل غير صحيح، يظهر السؤال هنا مع الشرح.':'جرّب تغيير البحث أو موعد المراجعة.'),
@@ -175,11 +175,11 @@ class _ErrorNotebookState extends State<ErrorNotebook> {
             return Padding(key:ValueKey(row.key),padding:const EdgeInsets.only(bottom:14),
               child:panel(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
                 Row(children:[badge(unit.level),const SizedBox(width:7),Expanded(child:caption(unit.title)),
-                  Text(reviewDate(row.due),style:const TextStyle(color:teal,fontWeight:FontWeight.w700,fontSize:13))]),
+                  Text(reviewDate(row.due),style:TextStyle(color:auroraAccent(context),fontWeight:FontWeight.w700,fontSize:13))]),
                 const SizedBox(height:14),heading(e.question),
                 if(e.german!=null)Row(children:[
                   Expanded(child:german(e.solution??e.german!,size:17)),
-                  IconButton(tooltip:'استمع',onPressed:()=>speak(context,e.solution??e.german!),icon:const Icon(Icons.volume_up_rounded,color:teal)),
+                  IconButton(tooltip:'استمع',onPressed:()=>speak(context,e.solution??e.german!),icon:Icon(Icons.volume_up_rounded,color:auroraAccent(context))),
                 ]),
                 const SizedBox(height:10),
                 if(wrong!=null)answer('آخر إجابة خاطئة',wrong,const Color(0xff98451f),const Color(0xfffff1e8)),
@@ -191,7 +191,7 @@ class _ErrorNotebookState extends State<ErrorNotebook> {
                   fullButton('أعد المحاولة',()=>retry(row),icon:Icons.refresh_rounded),
                 ]else ...[
                   const Divider(height:24),
-                  Row(children:[const Icon(Icons.event_available_outlined,color:teal,size:20),const SizedBox(width:8),
+                  Row(children:[Icon(Icons.event_available_outlined,color:auroraAccent(context),size:20),const SizedBox(width:8),
                     Expanded(child:caption('المراجعة التالية ${reviewDate(row.due)}'))]),
                 ],
               ])));

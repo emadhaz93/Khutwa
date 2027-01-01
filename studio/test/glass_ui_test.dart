@@ -113,6 +113,28 @@ void main(){
     expect(find.byType(LinaAvatar),findsWidgets);
     expect(tester.takeException(),isNull);
   });
+  testWidgets('error notebook inherits night palette and search uses a dark surface',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!..started=true;
+    l.record(l.next,0,false);
+    await l.prefs.setBool(nightPreference,true);
+    tester.view.physicalSize=const Size(390,844);
+    tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();
+    await tester.tap(find.text('المراجعة'));await tester.pumpAndSettle();
+    final notebook=find.text('دفتر أخطائي');
+    if(notebook.evaluate().isEmpty)await tester.scrollUntilVisible(notebook,120,scrollable:find.byType(Scrollable).first);
+    await tester.ensureVisible(notebook);await tester.pumpAndSettle();
+    await tester.tap(notebook);await tester.pumpAndSettle();
+    expect(find.byType(ErrorNotebook),findsOneWidget);
+    final field=find.byType(TextField);
+    final theme=Theme.of(tester.element(field));
+    expect(theme.brightness,Brightness.dark);
+    expect(tester.widget<TextField>(field).decoration!.fillColor,theme.colorScheme.surfaceContainerHigh);
+    await tester.enterText(field,'xyz-no-match');await tester.pumpAndSettle();
+    expect(find.text('لا توجد أسئلة مطابقة'),findsOneWidget);
+    expect(tester.takeException(),isNull);
+  });
   testWidgets('Arabic search, pinning and shortcut navigation persist across a remount',(tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!..started=true;
     tester.view.physicalSize=const Size(360,740);

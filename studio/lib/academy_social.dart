@@ -242,6 +242,7 @@ class _LinaChatState extends State<_LinaChat>{
   Timer? polling;
   int revision=0;
   bool fetching=false,disconnected=false;
+  bool get canSend=>!busy&&!blocked&&widget.api.signedIn&&message.text.trim().isNotEmpty;
   @override void initState(){
     super.initState();unawaited(refresh());
     polling=Timer.periodic(const Duration(seconds:5),(_)async{
@@ -251,17 +252,43 @@ class _LinaChatState extends State<_LinaChat>{
       try{
         final data=await widget.api.messages(widget.thread,room:widget.room);
         if(mounted&&!blocked&&ticket==revision)setState((){rows=data;disconnected=false;});
-      }catch(_){if(mounted&&ticket==revision)setState(()=>disconnected=true);}
+      }catch(e){if(mounted&&ticket==revision)handleChatError(e);}
       finally{fetching=false;}
     });
   }
   @override void dispose(){polling?.cancel();message.dispose();super.dispose();}
+  void handleChatError(Object e){
+    if(!mounted)return;
+    setState((){
+      disconnected=true;
+      if(e is SocialFailure&&(e.status==401||e.status==403)){
+        rows=[];blocked=true;status=socialError(e);polling?.cancel();
+      }else{status=socialError(e);}
+    });
+  }
   Future<void> run(Future<void> Function() action)async{
-    if(busy||blocked)return;revision++;setState(()=>busy=true);
-    try{await action();}catch(e){if(mounted)setState(()=>status=socialError(e));}
+    if(busy||blocked)return;revision++;setState((){busy=true;status='';});
+    try{await action();}catch(e){handleChatError(e);}
     finally{if(mounted)setState(()=>busy=false);}
   }
-  Future<void> load()async{final data=await widget.api.messages(widget.thread,room:widget.room);if(mounted)setState(()=>rows=data);}
+  Future<void> load()async{
+    final data=await widget.api.messages(widget.thread,room:widget.room);
+    if(mounted&&!blocked)setState((){rows=data;disconnected=false;});
+  }
+  Future<void> sendMessage()async{
+    if(!canSend)return;
+    final body=message.text.trim();
+    await run(()async{
+      await widget.api.send(widget.thread,body,room:widget.room);
+      if(!mounted)return;
+      message.clear();
+      try{await load();}
+      catch(e){
+        handleChatError(e);
+        if(mounted&&!blocked)setState(()=>status='أُرسلت الرسالة، لكن تعذّر تحديث القائمة.');
+      }
+    });
+  }
   Future<void> refresh()=>run(load);
   Future<void> report(SocialRow row)async{
     final reason=await showDialog<String>(context:context,builder:(ctx)=>SimpleDialog(title:const Text('سبب الإبلاغ'),children:[
@@ -276,26 +303,37 @@ class _LinaChatState extends State<_LinaChat>{
       else{await widget.api.block(widget.thread);if(mounted)setState((){blocked=true;rows=[];status='تم الحظر.';});}
     });
   }
-  @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:Text(widget.name),actions:[
-    IconButton(tooltip:'تحديث الرسائل',onPressed:busy||blocked?null:refresh,icon:const Icon(Icons.refresh)),
-    if(!widget.room)IconButton(tooltip:'حظر',onPressed:busy||blocked?null:()=>block(),icon:const Icon(Icons.block)),
-  ]),body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
-    caption(disconnected?'تعذّر التحديث، نحاول مجددًا':'آخر 50 رسالة · تحديث تلقائي كل 5 ثوانٍ'),
-    for(final r in rows)Align(alignment:r['mine']==true?AlignmentDirectional.centerEnd:AlignmentDirectional.centerStart,child:Padding(padding:const EdgeInsets.symmetric(vertical:4),child:GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-      if(widget.room&&r['username']!=null)caption('${r['username']}'),
-      Text('${r['body']}'),
-      if(r['mine']!=true)Wrap(children:[TextButton(onPressed:busy?null:()=>report(r),child:const Text('إبلاغ')),if(widget.room)TextButton(onPressed:busy?null:()=>block(r),child:const Text('حظر'))]),
-    ])))),
-    if(rows.isEmpty&&!busy&&!blocked)caption('لا توجد رسائل.'),
-    if(status.isNotEmpty)Text(status),
-    if(busy)const LinearProgressIndicator(),
-    if(!blocked)...[
-      if(message.text.isEmpty)Wrap(spacing:6,children:[
-        for(final phrase in ['Hallo! Wie geht’s?','Wollen wir zusammen üben?','Kannst du mir ein Beispiel geben?'])
-          ActionChip(label:Text(phrase,textDirection:TextDirection.ltr),onPressed:busy?null:()=>setState(()=>message.value=TextEditingValue(text:phrase,selection:TextSelection.collapsed(offset:phrase.length)))),
-      ]),
-      TextField(controller:message,enabled:!busy,maxLength:widget.room?500:1000,minLines:1,maxLines:4,onChanged:(_)=>setState((){}),decoration:const InputDecoration(labelText:'رسالتك')),
-      PrismAction(label:'إرسال',icon:Icons.send,onTap:busy||message.text.trim().isEmpty?null:()=>run(()async{await widget.api.send(widget.thread,message.text,room:widget.room);if(mounted)message.clear();await load();})),
-    ],
-  ])));
+  @override Widget build(BuildContext context){
+    final scheme=Theme.of(context).colorScheme;
+    return Scaffold(appBar:AppBar(title:Text(widget.name),actions:[
+      IconButton(tooltip:'تحديث الرسائل',onPressed:busy||blocked?null:refresh,icon:const Icon(Icons.refresh)),
+      if(!widget.room)IconButton(tooltip:'حظر',onPressed:busy||blocked?null:()=>block(),icon:const Icon(Icons.block)),
+    ]),body:GlassBackdrop(child:SafeArea(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+      Padding(padding:const EdgeInsets.fromLTRB(16,8,16,4),child:caption(blocked?'المحادثة غير متاحة':disconnected?'تعذّر التحديث، نحاول مجددًا':'آخر 50 رسالة · تحديث تلقائي كل 5 ثوانٍ')),
+      if(busy)const LinearProgressIndicator(),
+      Expanded(child:rows.isEmpty?Center(child:Padding(padding:const EdgeInsets.all(16),child:Text(blocked?'لا يمكن عرض المحادثة.':busy?'جاري تحميل الرسائل…':'لا توجد رسائل بعد. ابدأ بتحية تعليمية.'))):
+        ListView.builder(reverse:true,padding:const EdgeInsets.fromLTRB(12,8,12,8),itemCount:rows.length,itemBuilder:(context,i){
+          final r=rows[rows.length-1-i],mine=r['mine']==true;
+          return Align(alignment:mine?AlignmentDirectional.centerEnd:AlignmentDirectional.centerStart,child:Padding(
+            padding:const EdgeInsets.symmetric(vertical:4),child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:440),
+              child:Container(padding:const EdgeInsets.all(12),decoration:BoxDecoration(
+                color:mine?scheme.primaryContainer:scheme.surfaceContainerHigh,borderRadius:BorderRadius.circular(18)),
+                child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,children:[
+                  if(widget.room&&r['username']!=null)caption('${r['username']}'),
+                  Text('${r['body']}',style:TextStyle(color:mine?scheme.onPrimaryContainer:scheme.onSurface)),
+                  if(!mine)Wrap(children:[TextButton(onPressed:busy?null:()=>report(r),child:const Text('إبلاغ')),if(widget.room)TextButton(onPressed:busy?null:()=>block(r),child:const Text('حظر'))]),
+                ])))));
+        })),
+      if(status.isNotEmpty)Padding(padding:const EdgeInsets.symmetric(horizontal:16,vertical:6),child:Text(status,style:TextStyle(color:scheme.onSurfaceVariant))),
+      if(!blocked)Material(color:scheme.surface,child:Padding(padding:const EdgeInsets.fromLTRB(8,8,8,4),child:Row(crossAxisAlignment:CrossAxisAlignment.center,children:[
+        PopupMenuButton<String>(tooltip:'عبارات ألمانية جاهزة',enabled:!busy,icon:const Icon(Icons.auto_awesome_outlined),
+          onSelected:(phrase)=>setState(()=>message.value=TextEditingValue(text:phrase,selection:TextSelection.collapsed(offset:phrase.length))),
+          itemBuilder:(_)=>[for(final phrase in ['Hallo! Wie geht’s?','Wollen wir zusammen üben?','Kannst du mir ein Beispiel geben?'])PopupMenuItem(value:phrase,child:Text(phrase,textDirection:TextDirection.ltr))]),
+        Expanded(child:TextField(controller:message,enabled:!busy,maxLength:widget.room?500:1000,minLines:1,maxLines:3,onChanged:(_)=>setState((){}),
+          decoration:const InputDecoration(labelText:'رسالتك',border:OutlineInputBorder(),isDense:true))),
+        const SizedBox(width:6),
+        IconButton.filled(tooltip:'إرسال',onPressed:canSend?sendMessage:null,icon:const Icon(Icons.send)),
+      ]))),
+    ]))));
+  }
 }

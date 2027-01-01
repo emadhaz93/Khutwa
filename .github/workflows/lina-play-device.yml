@@ -108,6 +108,19 @@ jobs:
       - name: Install exact bundle-derived APK and test offline journey
         run: |
           adb install "$RUNNER_TEMP/test.apk"
+          if python3 checks/android/offline.py; then exit 0; fi
+          # A transport failure is not an app pass. Retry the complete journey
+          # once only if the isolated emulator is actually disconnected.
+          state=$(timeout 10s adb get-state 2>/dev/null || true)
+          if [ "$state" = device ]; then exit 1; fi
+          mkdir -p "$RUNNER_TEMP/first-attempt"
+          cp -a evidence/. "$RUNNER_TEMP/first-attempt/"
+          timeout 90s adb wait-for-device
+          test "$(timeout 15s adb shell getconf PAGE_SIZE | tr -d '\r')" = 16384
+          timeout 30s adb shell pm clear "$KHUTWA_TEST_PACKAGE" | grep -q Success
+          rm -rf evidence
+          mkdir -p evidence/first-attempt
+          cp -a "$RUNNER_TEMP/first-attempt/." evidence/first-attempt/
           python3 checks/android/offline.py
       - name: Preserve test evidence only
         if: always()
