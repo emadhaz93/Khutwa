@@ -3,10 +3,10 @@ part of 'main.dart';
 // Multilingual welcome is a greeting, not a claim of full UI localization.
 const linaWelcomeGreetings=['أهلًا وسهلًا','Willkommen','Welcome','Bienvenue','Bienvenido','Benvenuto','Hoş geldiniz','Добро пожаловать','Bem-vindo','欢迎','ようこそ','환영합니다','स्वागत है','Selamat datang','Karibu','Welkom','Välkommen','Tervetuloa','Witamy','Ласкаво просимо','خوش آمدید','Καλώς ήρθατε','ยินดีต้อนรับ','Chào mừng','স্বাগতম','Maligayang pagdating','مرحبا','Velkommen'];
 class WelcomePage extends StatelessWidget{
-  const WelcomePage({super.key,required this.onStart,this.night=false,this.onToggle,this.onTry});
+  const WelcomePage({super.key,required this.onStart,this.night=false,this.onToggle,this.onTry,this.onGlobal});
   final VoidCallback onStart;
   final bool night;
-  final VoidCallback? onToggle,onTry;
+  final VoidCallback? onToggle,onTry,onGlobal;
   @override Widget build(BuildContext context)=>Scaffold(
     body:GlassBackdrop(child:SafeArea(bottom:false,child:Center(child:ConstrainedBox(
       constraints:const BoxConstraints(maxWidth:500),
@@ -17,6 +17,8 @@ class WelcomePage extends StatelessWidget{
             style:TextStyle(fontSize:16,letterSpacing:1,fontWeight:FontWeight.w800,color:auroraInk(context)))),
           if(onToggle!=null)IconButton(tooltip:night?'الثيم النهاري':'الثيم الليلي',onPressed:onToggle,icon:Icon(night?Icons.light_mode_outlined:Icons.dark_mode_outlined)),
         ]),
+        if(onGlobal!=null)Padding(padding:const EdgeInsets.only(top:8),child:OutlinedButton.icon(
+          onPressed:onGlobal,icon:const Icon(Icons.language),label:const Text('Learn German · Sprache wählen',textDirection:TextDirection.ltr))),
         const SizedBox(height:20),
         Center(child:brandLogo(size:110)),
         const SizedBox(height:8),

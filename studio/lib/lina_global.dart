@@ -87,18 +87,20 @@ const linaGlobalModel={'ar':'النموذج المقترح','en':'Model answer',
 const linaGlobalCompare={'ar':'قارن بالنموذج؛ قد توجد صياغات صحيحة أخرى.','en':'Compare with the model; other valid answers may exist.','fr':'Comparez au modèle ; d’autres réponses peuvent être valables.','tr':'Örnekle karşılaştır; başka doğru cevaplar olabilir.','es':'Compara con el modelo; puede haber otras respuestas válidas.','de':'Vergleiche mit dem Muster; andere richtige Antworten sind möglich.'};
 const linaGlobalSectionTitle={'ar':'دروس البداية','en':'Starter lessons','fr':'Leçons de base','tr':'Başlangıç dersleri','es':'Lecciones iniciales','de':'Einstiegslektionen'};
 const linaGlobalSaveError={'ar':'تعذّر الحفظ. حاول مجددًا.','en':'Could not save. Try again.','fr':'Enregistrement impossible. Réessayez.','tr':'Kaydedilemedi. Tekrar deneyin.','es':'No se pudo guardar. Inténtalo de nuevo.','de':'Speichern fehlgeschlagen. Versuche es erneut.'};
-String linaGlobalLanguage(Learning l){
+String linaGlobalLanguage(Learning l,{String? initialLocale}){
   final saved=l.prefs.getString(linaGlobalLanguageKey);
   if(linaGlobalLanguages.containsKey(saved))return saved!;
+  if(!l.started&&initialLocale!=null)return linaGlobalLanguages.containsKey(initialLocale)?initialLocale:'en';
   return linaGlobalLanguages.containsKey(l.nativeLanguage)?l.nativeLanguage:'en';
 }
 class LinaGlobalPage extends StatefulWidget{
-  const LinaGlobalPage({super.key,required this.l});
+  const LinaGlobalPage({super.key,required this.l,this.initialLocale});
   final Learning l;
+  final String? initialLocale;
   @override State<LinaGlobalPage> createState()=>_LinaGlobalPageState();
 }
 class _LinaGlobalPageState extends State<LinaGlobalPage>{
-  late String language=linaGlobalLanguage(widget.l);
+  late String language=linaGlobalLanguage(widget.l,initialLocale:widget.initialLocale);
   int index=0,score=0,lessonIndex=0;
   LinaGlobalLesson get lesson=>linaGlobalLessons[lessonIndex];
   List<LinaGlobalWord> get words=>lesson.words;
@@ -159,6 +161,7 @@ class _LinaGlobalPageState extends State<LinaGlobalPage>{
         heading(lesson.titles[language]!),
         if(linaGlobalBest(widget.l,language,lesson) case final best?)caption('${copy.practice}: $best / ${words.length}'),
         if(linaGlobalBest(widget.l,language,lesson,writing:true) case final best?)caption('${linaGlobalWritingLabel[language]}: $best / ${words.length}'),
+        if(linaGlobalListeningBest(widget.l,language,lesson) case final best?)caption('${linaGlobalListeningTitle[language]}: $best / ${words.length}'),
         if(!practice)...[
           for(final w in words)Padding(padding:const EdgeInsets.only(top:8),child:GlassPanel(child:Row(children:[
             Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[german(w.de),Text(w.meanings[language]!) ])),
@@ -168,6 +171,11 @@ class _LinaGlobalPageState extends State<LinaGlobalPage>{
           PrismAction(label:copy.practice,icon:Icons.play_arrow_rounded,onTap:busy?null:()=>begin(false)),
           const SizedBox(height:8),
           OutlinedButton.icon(onPressed:busy?null:()=>begin(true),icon:const Icon(Icons.edit_outlined),label:Text(linaGlobalWritingLabel[language]!)),
+          const SizedBox(height:6),
+          OutlinedButton.icon(onPressed:busy?null:()async{
+            await Navigator.push(context,MaterialPageRoute(builder:(_)=>LinaGlobalListening(l:widget.l,language:language,lesson:lesson)));
+            if(mounted)setState((){});
+          },icon:const Icon(Icons.headphones),label:Text(linaGlobalListeningTitle[language]!)),
         ]else if(done)...[
           GlassPanel(child:Column(children:[Icon(Icons.check_circle_outline,size:48,color:auroraAccent(context)),heading(copy.done),Text('$score / ${words.length}')])),
           const SizedBox(height:12),OutlinedButton(onPressed:()=>setState(resetRound),child:Text(linaGlobalSectionTitle[language]!)),
@@ -207,6 +215,115 @@ class _LinaGlobalPageState extends State<LinaGlobalPage>{
           ])),
         ],
       ]))),
+    ));
+  }
+}
+
+const linaGlobalListeningTitle={'ar':'اختبر الاستماع','en':'Listening practice','fr':'Exercice d’écoute','tr':'Dinleme alıştırması','es':'Práctica auditiva','de':'Hörverstehen'};
+const linaGlobalListeningHint={'ar':'استمع بالألمانية ثم اختر المعنى. يمكنك تجاوز السؤال.','en':'Listen in German, then choose the meaning. You can skip a question.','fr':'Écoutez en allemand, puis choisissez le sens. Vous pouvez passer une question.','tr':'Almanca dinle ve anlamı seç. Soruyu geçebilirsin.','es':'Escucha en alemán y elige el significado. Puedes omitir una pregunta.','de':'Höre auf Deutsch und wähle die Bedeutung. Du kannst eine Frage überspringen.'};
+const linaGlobalAudioUnavailable={'ar':'الصوت الألماني غير متاح. يمكنك تجاوز السؤال.','en':'German audio is unavailable. You can skip this question.','fr':'Audio allemand indisponible. Vous pouvez passer la question.','tr':'Almanca ses kullanılamıyor. Soruyu geçebilirsin.','es':'Audio alemán no disponible. Puedes omitir la pregunta.','de':'Deutscher Ton nicht verfügbar. Du kannst die Frage überspringen.'};
+const linaGlobalSkip={'ar':'تجاوز السؤال','en':'Skip question','fr':'Passer la question','tr':'Soruyu geç','es':'Omitir pregunta','de':'Frage überspringen'};
+String linaGlobalListeningKey(String lang,LinaGlobalLesson lesson)=>'studio.lina.global.listening.v1.$lang.${lesson.id}';
+int? linaGlobalListeningBest(Learning l,String lang,LinaGlobalLesson lesson){
+  final n=l.prefs.getInt(linaGlobalListeningKey(lang,lesson));
+  return n!=null&&n>=0&&n<=lesson.words.length?n:null;
+}
+Future<void> saveLinaGlobalListening(Learning l,String lang,LinaGlobalLesson lesson,int score)async{
+  if(!linaGlobalLanguages.containsKey(lang)||score<0||score>lesson.words.length)throw ArgumentError('Invalid score');
+  if(!await l.prefs.setInt(linaGlobalListeningKey(lang,lesson),math.max(score,linaGlobalListeningBest(l,lang,lesson)??0)))throw StateError('Save failed');
+}
+class LinaGlobalListening extends StatefulWidget{
+  const LinaGlobalListening({super.key,required this.l,required this.language,required this.lesson,this.playOverride});
+  final Learning l;
+  final String language;
+  final LinaGlobalLesson lesson;
+  final Future<bool> Function(String)? playOverride;
+  @override State<LinaGlobalListening> createState()=>_LinaGlobalListeningState();
+}
+class _LinaGlobalListeningState extends State<LinaGlobalListening> with WidgetsBindingObserver{
+  final tts=FlutterTts();
+  int index=0,score=0,generation=0;
+  bool heard=false,playing=false,checked=false,right=false,saving=false;
+  String status='';
+  List<LinaGlobalWord> get words=>widget.lesson.words;
+  String get lang=>widget.language;
+  @override void initState(){super.initState();WidgetsBinding.instance.addObserver(this);}
+  void stop(){
+    generation++;
+    if(mounted&&playing)setState(()=>playing=false);
+    if(widget.playOverride==null)unawaited(tts.stop().timeout(const Duration(seconds:2)).then<void>((_){}).catchError((Object _){}));
+  }
+  @override void didChangeAppLifecycleState(AppLifecycleState state){if(state!=AppLifecycleState.resumed&&playing)stop();}
+  @override void dispose(){
+    WidgetsBinding.instance.removeObserver(this);generation++;
+    if(playing&&widget.playOverride==null)unawaited(tts.stop().timeout(const Duration(seconds:2)).then<void>((_){}).catchError((Object _){}));
+    super.dispose();
+  }
+  Future<void> play()async{
+    if(playing||checked||saving||index>=words.length)return;
+    final token=++generation,phrase=words[index].de;
+    setState((){playing=true;status='';});
+    try{
+      if(widget.playOverride!=null){
+        if(!await widget.playOverride!(phrase).timeout(const Duration(seconds:20)))throw StateError('Unavailable');
+      }else{
+        final available=await tts.isLanguageAvailable('de-DE').timeout(const Duration(seconds:5));
+        if(available!=true&&available!=1)throw StateError('Unavailable');
+        await tts.setLanguage('de-DE').timeout(const Duration(seconds:5));
+        await tts.setSpeechRate(.43).timeout(const Duration(seconds:5));
+        await tts.awaitSpeakCompletion(true).timeout(const Duration(seconds:5));
+        if(!mounted||token!=generation)return;
+        final result=await tts.speak(phrase).timeout(const Duration(seconds:20));
+        if(result!=true&&result!=1)throw StateError('Unavailable');
+      }
+      if(mounted&&token==generation)setState(()=>heard=true);
+    }catch(_){
+      if(mounted&&token==generation){
+        stop();
+        setState(()=>status=linaGlobalAudioUnavailable[lang]!);
+      }
+    }finally{if(mounted&&token==generation)setState(()=>playing=false);}
+  }
+  void answer(String? value){
+    if(checked||playing||saving||(!heard&&value!=null))return;
+    setState((){checked=true;right=value!=null&&value==words[index].meanings[lang];if(right)score++;status='';});
+  }
+  Future<void> advance()async{
+    if(!checked||saving)return;
+    if(index+1<words.length){setState((){index++;heard=false;checked=false;right=false;status='';});return;}
+    setState(()=>saving=true);
+    try{
+      await saveLinaGlobalListening(widget.l,lang,widget.lesson,score);
+      if(mounted)setState(()=>index++);
+    }catch(_){if(mounted)setState(()=>status=linaGlobalSaveError[lang]!);}
+    finally{if(mounted)setState(()=>saving=false);}
+  }
+  @override Widget build(BuildContext context){
+    final copy=linaGlobalCopy[lang]!,done=index>=words.length;
+    final options=done?<String>[]:[for(final offset in [0,1,2])words[(index+offset)%words.length].meanings[lang]!];
+    if(!done){for(var n=0;n<(index+1)%3;n++)options.add(options.removeAt(0));}
+    return Directionality(textDirection:lang=='ar'?TextDirection.rtl:TextDirection.ltr,child:Scaffold(
+      appBar:AppBar(title:Text(linaGlobalListeningTitle[lang]!)),
+      body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
+        heading(widget.lesson.titles[lang]!),
+        if(done)...[
+          const SizedBox(height:12),heading(copy.done),Text('$score / ${words.length}'),
+          const SizedBox(height:12),fullButton(linaGlobalSectionTitle[lang]!,()=>Navigator.pop(context)),
+        ]else...[
+          const SizedBox(height:8),progress(index/words.length),caption('${index+1} / ${words.length}'),
+          const SizedBox(height:12),Text(linaGlobalListeningHint[lang]!),
+          if(!checked)...[
+            OutlinedButton.icon(onPressed:playing?stop:play,icon:Icon(playing?Icons.stop:Icons.volume_up_outlined),label:Text(playing?'Stop':copy.listen)),
+            for(final option in options)OutlinedButton(onPressed:!heard||playing?null:()=>answer(option),child:Text(option)),
+            TextButton(onPressed:playing?null:()=>answer(null),child:Text(linaGlobalSkip[lang]!)),
+          ]else...[
+            Text(right?copy.correct:linaGlobalCompare[lang]!),
+            german(words[index].de),Text(words[index].meanings[lang]!),
+            fullButton(copy.next,saving?null:advance),
+          ],
+          if(status.isNotEmpty)Text(status),
+        ],
+      ])),
     ));
   }
 }

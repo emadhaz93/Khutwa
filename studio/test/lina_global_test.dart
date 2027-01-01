@@ -64,6 +64,49 @@ void main(){
     expect(linaGlobalLanguage(l),'en');
     expect(l.completed,isEmpty);
   });
+  test('device language is offered before setup without replacing a saved choice',()async{
+    final l=await Learning.load();
+    expect(linaGlobalLanguage(l,initialLocale:'fr'),'fr');
+    expect(linaGlobalLanguage(l,initialLocale:'xx'),'en');
+    await l.prefs.setString(linaGlobalLanguageKey,'tr');
+    expect(linaGlobalLanguage(l,initialLocale:'fr'),'tr');
+  });
+  testWidgets('global entry can open before Arabic onboarding',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();
+    await tester.tap(find.text('Learn German · Sprache wählen'));await tester.pumpAndSettle();
+    expect(find.byType(LinaGlobalPage),findsOneWidget);
+    expect(l.started,isFalse);
+    expect(tester.takeException(),isNull);
+  });
+  testWidgets('listening hides German phrase and unlocks choices only after playback',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    final lesson=linaGlobalLessons.first;
+    final heard=<String>[];
+    await tester.pumpWidget(MaterialApp(home:LinaGlobalListening(l:l,language:'en',lesson:lesson,
+      playOverride:(s)async{heard.add(s);return true;})));
+    await tester.pumpAndSettle();
+    expect(find.text('Guten Morgen!'),findsNothing);
+    final answer=find.widgetWithText(OutlinedButton,'Good morning!');
+    expect(tester.widget<OutlinedButton>(answer).onPressed,isNull);
+    await tester.tap(find.text('Listen'));await tester.pumpAndSettle();
+    expect(heard,['Guten Morgen!']);
+    expect(tester.widget<OutlinedButton>(answer).onPressed,isNotNull);
+    await tester.tap(answer);await tester.pumpAndSettle();
+    expect(find.text('Guten Morgen!'),findsOneWidget);
+    expect(find.text('Correct!'),findsOneWidget);
+    await tester.tap(find.text('Next'));await tester.pumpAndSettle();
+    expect(find.text('Guten Morgen!'),findsNothing);
+    expect(tester.takeException(),isNull);
+  });
+  test('listening scores are independent of written and choice scores',()async{
+    final l=await Learning.load(),lesson=linaGlobalLessons.first;
+    await saveLinaGlobalListening(l,'fr',lesson,4);
+    expect(linaGlobalListeningBest(await Learning.load(),'fr',lesson),4);
+    expect(linaGlobalBest(l,'fr',lesson),isNull);
+    expect(linaGlobalBest(l,'fr',lesson,writing:true),isNull);
+    expect(linaGlobalListeningBest(l,'en',lesson),isNull);
+  });
   test('friend filters keep accepted, incoming and outgoing requests distinct',(){
     final rows=<SocialRow>[{'state':'accepted'},{'state':'pending','incoming':true},{'state':'pending','incoming':false},{'state':'declined'}];
     expect(linaFilterFriends(rows,0).length,4);
