@@ -138,7 +138,7 @@ class Learning {
       }
       name=raw['name'] as String? ?? '';level=levels.contains(raw['level'])?raw['level']:'A1';
       goal=(raw['goal'] is int && [1,2,3].contains(raw['goal']))?raw['goal']:1;
-      nativeLanguage=const ['ar','en','de','tr','fr','other'].contains(raw['nativeLanguage'])?raw['nativeLanguage'] as String:'ar';
+      nativeLanguage=const ['ar','en','de','tr','fr','es','other'].contains(raw['nativeLanguage'])?raw['nativeLanguage'] as String:'ar';
       learningPurpose=const ['life','work','study','travel','exam'].contains(raw['learningPurpose'])?raw['learningPurpose'] as String:'life';
       dailyMinutes=const [5,10,15,20].contains(raw['dailyMinutes'])?raw['dailyMinutes'] as int:[5,10,15][goal-1];
       final focus=raw['focusSkills'];

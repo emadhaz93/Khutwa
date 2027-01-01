@@ -219,11 +219,21 @@ def run():
     locate('ابدأ الآن', scroll=True)
     capture('01-welcome')
     tap('ابدأ الآن')
-    locate('C2', scroll=True)
-    capture('02-setup')
-    if PACKAGE in ACADEMY_PACKAGES and PACKAGE not in {'app.khutwa.lina.academy.studio', 'app.khutwa.validation.lina'}:
+    if PACKAGE in {'app.khutwa.lina.academy.studio', 'app.khutwa.validation.lina', 'app.khutwa.lina.academy.pilot'}:
+        locate('Choose your language', scroll=True)
+        capture('02-language-wheel')
         tap('التالي')
+        locate('من أين نبدأ؟', scroll=True)
+        capture('02-level-wheel')
         tap('التالي')
+        locate('خطتك الشخصية', scroll=True)
+        capture('02-setup')
+    else:
+        locate('C2', scroll=True)
+        capture('02-setup')
+        if PACKAGE in ACADEMY_PACKAGES:
+            tap('التالي')
+            tap('التالي')
     tap('ابدأ رحلتي', scroll=True)
     locate('ابدأ التعلم', scroll=True)
     capture('03-home')

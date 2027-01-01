@@ -46,6 +46,8 @@ void main(){
     expect(l.started,isFalse);
     expect(l.attempted,0);
     await tap(find.text('خصص رحلتك التعليمية'));
+    expect(find.text('اختر لغتك · Choose your language'),findsOneWidget);
+    await tap(find.text('التالي'));
     expect(find.text('من أين نبدأ؟'),findsOneWidget);
     expect(tester.takeException(),isNull);
   });

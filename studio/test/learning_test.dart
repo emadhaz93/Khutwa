@@ -123,9 +123,7 @@ void main(){
     await tester.ensureVisible(find.text('ابدأ الآن'));
     await tester.tap(find.text('ابدأ الآن'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await capture(tester,shot,'20-setup');
-    await tester.scrollUntilVisible(find.text('خصص خطتك (اختياري)'),140,scrollable:find.byType(Scrollable).first);
-    await tester.ensureVisible(find.text('خصص خطتك (اختياري)'));
-    await tester.tap(find.text('خصص خطتك (اختياري)'));await tester.pumpAndSettle();
+    for(int i=0;i<2;i++){await tester.tap(find.text('التالي'));await tester.pumpAndSettle();}
     await tester.scrollUntilVisible(find.byType(TextField),140,scrollable:find.byType(Scrollable).first);
     await tester.ensureVisible(find.byType(TextField));await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField),'أحمد');
@@ -648,9 +646,9 @@ await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();
       expect(tester.takeException(),isNull);
     }
     await tap('ابدأ الآن');
-    await tester.scrollUntilVisible(find.text('C2'),150,scrollable:find.byType(Scrollable).first);
-    await tap('C2');
-    await tap('خصص خطتك (اختياري)');
+    await tap('التالي');
+    for(int i=0;i<5;i++){await tester.tap(find.byTooltip('الخيار التالي'));await tester.pumpAndSettle();}
+    await tap('التالي');
     await tap('15');
     await tap('العمل');
     await tap('الاستماع');

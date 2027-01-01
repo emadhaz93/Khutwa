@@ -16,6 +16,14 @@ void main(){
     }
     expect(prismPlacementItems.every((q)=>q.options.toSet().length==3&&q.correct>=0&&q.correct<3),isTrue);
   });
+  test('adaptive screening stops after the first weak block',(){
+    final answers=prismPlacementItems.map((i)=>i.correct).toList();
+    expect(prismPlacementAdaptiveBand(answers.take(3).toList()),isNull);
+    expect(prismPlacementAdaptiveBand(answers.take(4).toList()),isNull);
+    final wrong=answers.take(4).map((i)=>(i+1)%3).toList();
+    expect(prismPlacementAdaptiveBand(wrong),'A1');
+    expect(prismPlacementAdaptiveBand(answers),'B2');
+  });
   testWidgets('screening returns a recommendation only after explicit acceptance',(tester)async{
     tester.view.physicalSize=const Size(360,768);
     tester.view.devicePixelRatio=1;

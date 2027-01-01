@@ -2,7 +2,7 @@ part of 'main.dart';
 
 const prismPurposes={'life':'الحياة اليومية','work':'العمل','study':'الدراسة','travel':'السفر','exam':'امتحان اللغة'};
 const prismSkills={'talk':'المحادثة','listen':'الاستماع','pronounce':'النطق','read':'القراءة','write':'الكتابة'};
-const prismNative={'ar':'العربية','en':'English','de':'Deutsch','tr':'Türkçe','fr':'Français','other':'أخرى'};
+const prismNative={'ar':'العربية','en':'English','de':'Deutsch','tr':'Türkçe','fr':'Français','es':'Español','other':'أخرى'};
 
 class PrismOnboarding extends StatefulWidget{
   const PrismOnboarding({super.key,required this.l,required this.onDone,required this.onBack});
@@ -15,15 +15,16 @@ class _PrismOnboardingState extends State<PrismOnboarding>{
   late String level=widget.l.level,native=widget.l.nativeLanguage,purpose=widget.l.learningPurpose;
   late int minutes=widget.l.dailyMinutes;
   late Set<String> skills={...widget.l.focusSkills};
-  late bool showPreferences=widget.l.started;
+  int step=0;
   bool busy=false;
   String error='';
   int get goal=>minutes<=5?1:minutes<=10?2:3;
   @override void dispose(){name.dispose();super.dispose();}
-  void back(){if(busy)return;FocusScope.of(context).unfocus();widget.onBack();}
+  void back(){if(busy)return;FocusScope.of(context).unfocus();if(step>0){setState(()=>step--);}else{widget.onBack();}}
   Future<void> next()async{
     if(busy)return;
     FocusScope.of(context).unfocus();
+    if(step<2){setState(()=>step++);return;}
     final l=widget.l;
     final old=(l.name,l.level,l.goal,l.started,l.nativeLanguage,l.learningPurpose,l.dailyMinutes,l.focusSkills);
     setState((){busy=true;error='';});
@@ -72,45 +73,88 @@ class _PrismOnboardingState extends State<PrismOnboarding>{
     section('مهارات إضافية',Icons.track_changes,[
       choices([for(final entry in prismSkills.entries)pick(entry.value,skills.contains(entry.key),()=>setState((){if(skills.contains(entry.key)){skills.remove(entry.key);}else{skills.add(entry.key);}}))]),
     ]),
-    section('لغتك الأم',Icons.language_outlined,[
-      choices([for(final entry in prismNative.entries)pick(entry.value,native==entry.key,()=>setState(()=>native=entry.key))]),
-    ]),
     TextField(controller:name,maxLength:30,enabled:!busy,decoration:const InputDecoration(labelText:'الاسم (اختياري)',hintText:'كيف نناديك؟',counterText:'',border:OutlineInputBorder())),
   ];
   @override Widget build(BuildContext context)=>PopScope(canPop:false,onPopInvokedWithResult:(popped,_) {if(!popped)back();},child:Scaffold(
     appBar:AppBar(leading:IconButton(tooltip:'رجوع',onPressed:busy?null:back,icon:const Icon(Icons.arrow_back)),title:Text(widget.l.started?'تعديل خطتي':'خطوتك الأولى')),
     body:GlassBackdrop(child:SafeArea(bottom:false,child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:550),child:ListView(
-      padding:const EdgeInsets.fromLTRB(16,10,16,20),keyboardDismissBehavior:ScrollViewKeyboardDismissBehavior.onDrag,children:[
-        Text('من أين نبدأ؟',style:TextStyle(fontSize:28,fontWeight:FontWeight.w800,color:auroraInk(context))),
-        caption('اختر نقطة البداية. باقي الاختيارات اختيارية.'),
-        const SizedBox(height:16),
-        for(final band in Learning.levels)Padding(padding:const EdgeInsets.only(bottom:7),child:GlassPanel(
-          padding:const EdgeInsets.symmetric(horizontal:12,vertical:4),
-          child:Semantics(selected:band==level,child:ListTile(contentPadding:EdgeInsets.zero,
-            leading:Container(width:48,height:42,alignment:Alignment.center,decoration:BoxDecoration(
-              color:band==level?const Color(0xff7250b3):auroraAccent(context).withValues(alpha:.12),
-              borderRadius:BorderRadius.circular(12)),
-              child:Text(band,textDirection:TextDirection.ltr,style:TextStyle(fontWeight:FontWeight.bold,fontSize:17,color:band==level?Colors.white:auroraInk(context)))),
-            title:Text(bandNames[Learning.levels.indexOf(band)],style:const TextStyle(fontWeight:FontWeight.w700)),
-            trailing:Icon(band==level?Icons.check_circle:Icons.radio_button_unchecked,color:auroraAccent(context)),
-            onTap:busy?null:()=>setState(()=>level=band),
-          )),
-        )),
-        caption(bandHints[Learning.levels.indexOf(level)]),
-        TextButton.icon(onPressed:busy?null:placement,icon:const Icon(Icons.quiz_outlined),label:const Text('لا أعرف مستواي · اختبار اختياري')),
-        const SizedBox(height:8),
-        GlassPanel(padding:const EdgeInsets.all(12),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-          TextButton.icon(onPressed:busy?null:()=>setState(()=>showPreferences=!showPreferences),icon:Icon(showPreferences?Icons.expand_less:Icons.tune_rounded),label:Text(showPreferences?'إخفاء التخصيص':'خصص خطتك (اختياري)')),
+      key:ValueKey(step),padding:const EdgeInsets.fromLTRB(16,10,16,20),keyboardDismissBehavior:ScrollViewKeyboardDismissBehavior.onDrag,children:[
+        Row(children:[Expanded(child:progress((step+1)/3)),const SizedBox(width:12),caption('${step+1} / 3')]),
+        const SizedBox(height:20),
+        if(step==0)...[
+          Icon(Icons.language_rounded,size:58,color:auroraAccent(context)),
+          const SizedBox(height:12),
+          heading('اختر لغتك · Choose your language'),
+          caption('اسحب لأعلى أو لأسفل · Scroll to choose'),
+          const SizedBox(height:12),
+          PrismWheel(key:const ValueKey('language-wheel'),values:prismNative.keys.toList(),labels:prismNative.values.toList(),value:native,onChanged:(v)=>setState(()=>native=v)),
+          const SizedBox(height:12),
+          Text(linaGlobalCopy[native]?.notice??linaGlobalCopy['en']!.notice,textAlign:TextAlign.center),
+        ]else if(step==1)...[
+          Icon(Icons.school_outlined,size:58,color:auroraAccent(context)),
+          const SizedBox(height:12),
+          Text('من أين نبدأ؟',style:TextStyle(fontSize:28,fontWeight:FontWeight.w800,color:auroraInk(context))),
+          caption('اسحب لاختيار المستوى · Scroll to choose'),
+          const SizedBox(height:12),
+          PrismWheel(key:const ValueKey('level-wheel'),values:Learning.levels,labels:Learning.levels,value:level,onChanged:(v)=>setState(()=>level=v)),
+          const SizedBox(height:10),
+          GlassPanel(child:Column(children:[heading(bandNames[Learning.levels.indexOf(level)]),Text(bandHints[Learning.levels.indexOf(level)],textAlign:TextAlign.center)])),
+          TextButton.icon(onPressed:busy?null:placement,icon:const Icon(Icons.quiz_outlined),label:const Text('لا أعرف مستواي · اختبار اختياري')),
+        ]else...[
+          heading('خطتك الشخصية'),
+          caption('الاختيارات اختيارية، ويمكن تعديلها لاحقًا.'),
+          const SizedBox(height:12),
+          for(final child in preferences())Padding(padding:const EdgeInsets.only(bottom:10),child:child),
           caption('المستوى: $level · $minutes دقائق يوميًا · ${prismPurposes[purpose]}'),
-          if(showPreferences)...[const SizedBox(height:10),for(final child in preferences())Padding(padding:const EdgeInsets.only(bottom:10),child:child)],
-        ])),
-        const SizedBox(height:8),
-        caption('الشرح بالعربية. يمكنك تغيير كل الاختيارات من ملفك دون فقد تقدمك.'),
+        ],
         if(error.isNotEmpty)Text(error),
       ],
     ))))),
-    bottomNavigationBar:SafeArea(top:false,child:Padding(padding:const EdgeInsets.fromLTRB(16,7,16,12),child:PrismAction(label:widget.l.started?'حفظ الخطة':'ابدأ رحلتي',onTap:busy?null:next,icon:Icons.arrow_forward_rounded))),
+    bottomNavigationBar:SafeArea(top:false,child:Padding(padding:const EdgeInsets.fromLTRB(16,7,16,12),child:PrismAction(label:step<2?'التالي':widget.l.started?'حفظ الخطة':'ابدأ رحلتي',onTap:busy?null:next,icon:Icons.arrow_forward_rounded))),
   ));
+}
+
+/// A finite, snap-to-item wheel. Arrow controls provide a non-gesture alternative.
+class PrismWheel extends StatefulWidget{
+  const PrismWheel({super.key,required this.values,required this.labels,required this.value,required this.onChanged});
+  final List<String> values,labels;
+  final String value;
+  final ValueChanged<String> onChanged;
+  @override State<PrismWheel> createState()=>_PrismWheelState();
+}
+class _PrismWheelState extends State<PrismWheel>{
+  late final controller=FixedExtentScrollController(initialItem:widget.values.indexOf(widget.value).clamp(0,widget.values.length-1).toInt());
+  @override void dispose(){controller.dispose();super.dispose();}
+  @override void didUpdateWidget(covariant PrismWheel old){
+    super.didUpdateWidget(old);
+    final target=widget.values.indexOf(widget.value);
+    if(target>=0&&controller.hasClients&&controller.selectedItem!=target)controller.jumpToItem(target);
+  }
+  void move(int offset){
+    if(!controller.hasClients)return;
+    final next=(controller.selectedItem+offset).clamp(0,widget.values.length-1).toInt();
+    controller.animateToItem(next,duration:const Duration(milliseconds:250),curve:Curves.easeOutCubic);
+  }
+  @override Widget build(BuildContext context){
+    final at=widget.values.indexOf(widget.value);
+    return Column(children:[
+      IconButton(tooltip:'الخيار السابق',onPressed:at>0?()=>move(-1):null,icon:const Icon(Icons.keyboard_arrow_up)),
+      SizedBox(height:210,child:Stack(alignment:Alignment.center,children:[
+        IgnorePointer(child:Container(height:70,decoration:BoxDecoration(borderRadius:BorderRadius.circular(22),
+          color:auroraAccent(context).withValues(alpha:.12),border:Border.all(color:auroraAccent(context),width:1.5)))),
+        ListWheelScrollView.useDelegate(controller:controller,itemExtent:70,diameterRatio:1.6,perspective:.003,
+          physics:const FixedExtentScrollPhysics(),onSelectedItemChanged:(i){
+            if(widget.value!=widget.values[i]){HapticFeedback.selectionClick();widget.onChanged(widget.values[i]);}
+          },childDelegate:ListWheelChildBuilderDelegate(childCount:widget.values.length,builder:(context,i){
+            final selected=widget.value==widget.values[i];
+            return Semantics(selected:selected,child:Center(child:Text(widget.labels[i],textAlign:TextAlign.center,
+              style:TextStyle(fontSize:selected?28:20,fontWeight:selected?FontWeight.w800:FontWeight.w500,
+                color:selected?auroraInk(context):auroraMuted(context)))));
+          })),
+      ])),
+      IconButton(tooltip:'الخيار التالي',onPressed:at<widget.values.length-1?()=>move(1):null,icon:const Icon(Icons.keyboard_arrow_down)),
+    ]);
+  }
 }
 
 class PrismAction extends StatelessWidget{
