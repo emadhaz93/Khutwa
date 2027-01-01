@@ -104,6 +104,122 @@ const linaGlobalGrammarNotes=<String,Map<String,String>>{
   'work':{"ar":"في Ich schicke Ihnen eine E-Mail، يأتي Ihnen في الداتيف للمستلم، وeine E-Mail في الأكوزاتيف للشيء المرسل.","en":"In Ich schicke Ihnen eine E-Mail, Ihnen is the dative recipient and eine E-Mail is the accusative object.","fr":"Dans Ich schicke Ihnen eine E-Mail, Ihnen est le destinataire au datif et eine E-Mail l’objet à l’accusatif.","tr":"Ich schicke Ihnen eine E-Mail cümlesinde Ihnen alıcı olarak dativ, eine E-Mail nesne olarak akkusativ durumundadır.","es":"En Ich schicke Ihnen eine E-Mail, Ihnen es el destinatario en dativo y eine E-Mail el objeto en acusativo.","de":"In Ich schicke Ihnen eine E-Mail steht Ihnen als Empfänger im Dativ und eine E-Mail als Objekt im Akkusativ."},
 };
 const linaGlobalGrammarLabel={"ar":"لاحظ القاعدة","en":"Notice the grammar","fr":"Observez la grammaire","tr":"Dil bilgisine dikkat et","es":"Observa la gramática","de":"Achte auf die Grammatik"};
+class LinaGrammarItem{
+  const LinaGrammarItem(this.prompt,this.options,this.correct);
+  final String prompt;
+  final List<String> options;
+  final int correct;
+}
+const linaGlobalGrammarItems=<String,List<LinaGrammarItem>>{
+  'greetings':[
+    LinaGrammarItem("Ich ___ Paul.",["heiße","heißt","heißen"],0),
+    LinaGrammarItem("Wie ___ Sie?",["heiße","heißen","heißt"],1),
+    LinaGrammarItem("Guten Tag, Frau Klein. Wie geht es ___?",["dir","du","Ihnen"],2),
+  ],
+  'travel':[
+    LinaGrammarItem("Wo ___ die Haltestelle?",["sein","ist","sind"],1),
+    LinaGrammarItem("Wann ___ der Bus?",["fährt","fahren","fahre"],0),
+    LinaGrammarItem("___ kostet die Fahrkarte?",["Wo","Wer","Wie viel"],2),
+  ],
+  'cafe':[
+    LinaGrammarItem("Ich möchte ___ Tee.",["ein","einen","einem"],1),
+    LinaGrammarItem("Ich möchte ___ Wasser.",["ein","einen","einem"],0),
+    LinaGrammarItem("Wir möchten ___ Kaffee.",["einem","ein","einen"],2),
+  ],
+  'daily':[
+    LinaGrammarItem("Ich stehe jeden Morgen früh ___.",["an","auf","ein"],1),
+    LinaGrammarItem("Der Kurs fängt um neun Uhr ___.",["an","ein","aus"],0),
+    LinaGrammarItem("Wann kommst du ___?",["zurück","kommt","zurückkommen"],0),
+  ],
+  'help':[
+    LinaGrammarItem("Können Sie das bitte ___?",["wiederholen","wiederholt","wiederholst"],0),
+    LinaGrammarItem("___ du mir helfen?",["Kann","Kannst","Können"],1),
+    LinaGrammarItem("Könnt ihr langsamer ___?",["sprecht","spricht","sprechen"],2),
+  ],
+  'housing':[
+    LinaGrammarItem("Wir wohnen ___ dritten Stock.",["in den","im","ins"],1),
+    LinaGrammarItem("Ich habe ___ Schlüssel.",["einen","ein","einem"],0),
+    LinaGrammarItem("Das Bett steht ___ Schlafzimmer.",["ins","in das","im"],2),
+  ],
+  'health':[
+    LinaGrammarItem("Ich bin ___ gestern krank.",["um","seit","in"],1),
+    LinaGrammarItem("Ich ___ seit zwei Tagen Husten.",["habe","habt","haben"],0),
+    LinaGrammarItem("___ ist kalt.",["Mich","Ich","Mir"],2),
+  ],
+  'work':[
+    LinaGrammarItem("Ich schicke ___ eine E-Mail. (Herr Weber)",["Ihnen","Sie","Ihr"],0),
+    LinaGrammarItem("Ich gebe der Kollegin ___ Stift.",["ein","einen","einem"],1),
+    LinaGrammarItem("Wir schicken dem Chef ___ Nachricht.",["einen","einem","eine"],2),
+  ],
+};
+const linaGlobalGrammarPractice={'ar':'تدريب القواعد','en':'Grammar practice','fr':'Exercice de grammaire','tr':'Dil bilgisi alıştırması','es':'Práctica de gramática','de':'Grammatikübung'};
+const linaGlobalGrammarHint={'ar':'أكمل الجملة. اختر إجابة واحدة ثم راجع القاعدة.','en':'Complete the sentence. Choose one answer, then review the rule.','fr':'Complétez la phrase. Choisissez une réponse, puis révisez la règle.','tr':'Cümleyi tamamla. Bir yanıt seç ve kuralı gözden geçir.','es':'Completa la frase. Elige una respuesta y revisa la regla.','de':'Ergänze den Satz. Wähle eine Antwort und wiederhole die Regel.'};
+String linaGlobalGrammarKey(String lang,LinaGlobalLesson lesson)=>'studio.lina.global.grammar.v1.$lang.${lesson.id}';
+int? linaGlobalGrammarBest(Learning l,String lang,LinaGlobalLesson lesson){
+  final n=l.prefs.getInt(linaGlobalGrammarKey(lang,lesson)),count=linaGlobalGrammarItems[lesson.id]!.length;
+  return n!=null&&n>=0&&n<=count?n:null;
+}
+Future<void> saveLinaGlobalGrammar(Learning l,String lang,LinaGlobalLesson lesson,int score)async{
+  if(!linaGlobalLanguages.containsKey(lang)||score<0||score>linaGlobalGrammarItems[lesson.id]!.length)throw ArgumentError('Invalid score');
+  if(!await l.prefs.setInt(linaGlobalGrammarKey(lang,lesson),math.max(score,linaGlobalGrammarBest(l,lang,lesson)??0)))throw StateError('Save failed');
+}
+class LinaGlobalGrammar extends StatefulWidget{
+  const LinaGlobalGrammar({super.key,required this.l,required this.language,required this.lesson});
+  final Learning l;
+  final String language;
+  final LinaGlobalLesson lesson;
+  @override State<LinaGlobalGrammar> createState()=>_LinaGlobalGrammarState();
+}
+class _LinaGlobalGrammarState extends State<LinaGlobalGrammar>{
+  int index=0,score=0;
+  int? selected;
+  bool saving=false;
+  String error='';
+  List<LinaGrammarItem> get questions=>linaGlobalGrammarItems[widget.lesson.id]!;
+  String get lang=>widget.language;
+  void choose(int i){
+    if(selected!=null||saving||index>=questions.length)return;
+    setState((){selected=i;if(i==questions[index].correct)score++;});
+  }
+  Future<void> next()async{
+    if(selected==null||saving)return;
+    if(index+1<questions.length){setState((){index++;selected=null;});return;}
+    setState((){saving=true;error='';});
+    try{await saveLinaGlobalGrammar(widget.l,lang,widget.lesson,score);if(mounted)setState(()=>index++);}
+    catch(_){if(mounted)setState(()=>error=linaGlobalSaveError[lang]!);}
+    finally{if(mounted)setState(()=>saving=false);}
+  }
+  @override Widget build(BuildContext context){
+    final copy=linaGlobalCopy[lang]!,done=index>=questions.length,item=done?null:questions[index];
+    return Directionality(textDirection:lang=='ar'?TextDirection.rtl:TextDirection.ltr,child:Scaffold(
+      appBar:AppBar(title:Text(linaGlobalGrammarPractice[lang]!)),
+      body:GlassBackdrop(child:SafeArea(child:ListView(padding:const EdgeInsets.all(16),children:[
+        heading(widget.lesson.titles[lang]!),
+        caption(linaGlobalGrammarHint[lang]!),
+        const SizedBox(height:12),progress(index/questions.length),
+        if(item!=null)...[
+          caption('${index+1} / ${questions.length}'),
+          GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+            german(item.prompt,size:24),
+            for(var i=0;i<item.options.length;i++)OutlinedButton(onPressed:selected!=null||saving?null:()=>choose(i),child:Text(item.options[i],textDirection:TextDirection.ltr)),
+            if(selected!=null)...[
+              Text(selected==item.correct?copy.correct:copy.retry),
+              german(item.prompt.replaceFirst('___',item.options[item.correct]),size:20),
+              Text(linaGlobalGrammarNotes[widget.lesson.id]![lang]!),
+            ],
+          ])),
+          if(error.isNotEmpty)Text(error),
+          const SizedBox(height:12),
+          PrismAction(label:copy.next,onTap:selected==null||saving?null:next,icon:Icons.arrow_forward_rounded),
+        ]else...[
+          GlassPanel(child:Column(children:[heading(copy.done),Text('$score / ${questions.length}')])),
+          const SizedBox(height:12),
+          OutlinedButton(onPressed:()=>Navigator.pop(context),child:Text(linaGlobalSectionTitle[lang]!)),
+        ],
+      ]))),
+    ));
+  }
+}
 String linaGlobalScoreKey(String language,LinaGlobalLesson lesson,{bool writing=false})=>writing?'studio.lina.global.writing.v1.$language.${lesson.id}':'studio.lina.global.score.v1.$language.${lesson.id}';
 int? linaGlobalBest(Learning l,String language,LinaGlobalLesson lesson,{bool writing=false}){
   final n=l.prefs.getInt(linaGlobalScoreKey(language,lesson,writing:writing));
@@ -264,11 +380,17 @@ class _LinaGlobalPageState extends State<LinaGlobalPage>{
         if(linaGlobalBest(widget.l,language,lesson) case final best?)caption('${copy.practice}: $best / ${words.length}'),
         if(linaGlobalBest(widget.l,language,lesson,writing:true) case final best?)caption('${linaGlobalWritingLabel[language]}: $best / ${words.length}'),
         if(linaGlobalListeningBest(widget.l,language,lesson) case final best?)caption('${linaGlobalListeningTitle[language]}: $best / ${words.length}'),
+        if(linaGlobalGrammarBest(widget.l,language,lesson) case final best?)caption('${linaGlobalGrammarPractice[language]}: $best / ${linaGlobalGrammarItems[lesson.id]!.length}'),
         if(!practice)...[
           GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
             heading(linaGlobalGrammarLabel[language]!),
             const SizedBox(height:6),
             Text(linaGlobalGrammarNotes[lesson.id]![language]!),
+            const SizedBox(height:8),
+            OutlinedButton.icon(onPressed:busy?null:()async{
+              await Navigator.push(context,MaterialPageRoute(builder:(_)=>LinaGlobalGrammar(l:widget.l,language:language,lesson:lesson)));
+              if(mounted)setState((){});
+            },icon:const Icon(Icons.school_outlined),label:Text(linaGlobalGrammarPractice[language]!)),
           ])),
           for(final w in words)Padding(padding:const EdgeInsets.only(top:8),child:GlassPanel(child:Row(children:[
             Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[german(w.de),Text(w.meanings[language]!) ])),
