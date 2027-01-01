@@ -44,18 +44,20 @@ String? prismPlacementAdaptiveBand(List<int> answers){
   return answers.length==prismPlacementItems.length?'B2':null;
 }
 class PrismPlacementPage extends StatefulWidget{
-  const PrismPlacementPage({super.key});
+  const PrismPlacementPage({super.key,this.language='ar'});
+  final String language;
   @override State<PrismPlacementPage> createState()=>_PrismPlacementPageState();
 }
 class _PrismPlacementPageState extends State<PrismPlacementPage>{
+  String tr(String value)=>prismSetupText(widget.language,value);
   final answers=<int>[];
   int? selected;
   @override Widget build(BuildContext context){
     final result=prismPlacementAdaptiveBand(answers),finished=result!=null;
     final item=finished?null:prismPlacementItems[answers.length];
-    return Scaffold(appBar:AppBar(title:const Text('اختبار البداية')),
+    return Directionality(textDirection:widget.language=='ar'?TextDirection.rtl:TextDirection.ltr,child:Scaffold(appBar:AppBar(title:Text(tr('اختبار البداية'))),
       body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
-        LinaCoach(title:finished?'نقطة بدايتك المقترحة':'خلينا نعرف من وين تبدأ',message:finished?'يمكنك قبول الاقتراح أو الرجوع واختيار مستواك.':'من 4 إلى 12 سؤالًا مكتوبًا، دون وقت محدد. ينتقل الاختبار إلى مستوى أصعب حسب إجاباتك.',mood:finished?'cheer':'welcome'),
+        LinaCoach(title:tr(finished?'نقطة بدايتك المقترحة':'خلينا نعرف من وين تبدأ'),message:tr(finished?'يمكنك قبول الاقتراح أو الرجوع واختيار مستواك.':'من 4 إلى 12 سؤالًا مكتوبًا، دون وقت محدد. ينتقل الاختبار إلى مستوى أصعب حسب إجاباتك.'),mood:finished?'cheer':'welcome'),
         const SizedBox(height:12),
         progress(finished?1:answers.length/prismPlacementItems.length),
         const SizedBox(height:8),
@@ -63,33 +65,33 @@ class _PrismPlacementPageState extends State<PrismPlacementPage>{
           PrismRatio(done:answers.length+1,total:prismPlacementItems.length),
           const SizedBox(height:10),
           GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-            heading(item.prompt),
+            Directionality(textDirection:TextDirection.ltr,child:heading(item.prompt)),
             const SizedBox(height:14),
             for(int i=0;i<item.options.length;i++)Padding(padding:const EdgeInsets.only(bottom:9),child:OutlinedButton(
               onPressed:()=>setState(()=>selected=i),
               style:OutlinedButton.styleFrom(backgroundColor:selected==i?const Color(0xff7250b3):Colors.transparent,
                 foregroundColor:selected==i?Colors.white:auroraInk(context),
                 padding:const EdgeInsets.all(12)),
-              child:Text(item.options[i],textAlign:TextAlign.center),
+              child:Text(item.options[i],textAlign:TextAlign.center,textDirection:TextDirection.ltr),
             )),
           ])),
           const SizedBox(height:14),
-          PrismAction(label:'التالي',onTap:selected==null?null:()=>setState((){answers.add(selected!);selected=null;}),icon:Icons.arrow_forward_rounded),
-          TextButton(onPressed:()=>setState((){answers.add(-1);selected=null;}),child:const Text('لا أعرف الإجابة')),
+          PrismAction(label:tr('التالي'),onTap:selected==null?null:()=>setState((){answers.add(selected!);selected=null;}),icon:Icons.arrow_forward_rounded),
+          TextButton(onPressed:()=>setState((){answers.add(-1);selected=null;}),child:Text(tr('لا أعرف الإجابة'))),
         ]else...[
           GlassPanel(child:Column(children:[
             Text(result!,style:TextStyle(fontSize:42,fontWeight:FontWeight.w800,color:auroraAccent(context))),
             const SizedBox(height:8),
-            caption('${answers.asMap().entries.where((e)=>e.value==prismPlacementItems[e.key].correct).length} / ${answers.length} إجابات صحيحة'),
-            caption('${answers.where((a)=>a==-1).length} أسئلة تم تجاوزها'),
-            const Text('اقتراح بداية مبني على أسئلة قواعد وفهم مكتوبة فقط. لا يقيس الاستماع أو المحادثة أو الكتابة الحرة، ولا يثبت مستوى CEFR. أقصى اقتراح هنا B2.'),
+            caption('${answers.asMap().entries.where((e)=>e.value==prismPlacementItems[e.key].correct).length} / ${answers.length} ${tr('إجابات صحيحة')}'),
+            caption('${answers.where((a)=>a==-1).length} ${tr('أسئلة تم تجاوزها')}'),
+            Text(tr('اقتراح بداية مبني على أسئلة قواعد وفهم مكتوبة فقط. لا يقيس الاستماع أو المحادثة أو الكتابة الحرة، ولا يثبت مستوى CEFR. أقصى اقتراح هنا B2.')),
           ])),
           const SizedBox(height:12),
-          PrismAction(label:'اعتمد المستوى المقترح',onTap:()=>Navigator.pop(context,result),icon:Icons.check_rounded),
-          TextButton(onPressed:()=>Navigator.pop(context),child:const Text('اختيار المستوى بنفسي')),
+          PrismAction(label:tr('اعتمد المستوى المقترح'),onTap:()=>Navigator.pop(context,result),icon:Icons.check_rounded),
+          TextButton(onPressed:()=>Navigator.pop(context),child:Text(tr('اختيار المستوى بنفسي'))),
         ],
         const SizedBox(height:8),
-        caption('الاختبار اختياري؛ لا تُحفظ إجاباتك ولا تتغير درجات الدروس.'),
-      ])));
+        caption(tr('الاختبار اختياري؛ لا تُحفظ إجاباتك ولا تتغير درجات الدروس.')),
+      ]))));
   }
 }

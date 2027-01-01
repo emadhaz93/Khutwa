@@ -3,6 +3,20 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:studio/main.dart';
 
 void main(){
+  testWidgets('English placement instructions and German questions stay distinct',(tester)async{
+    await tester.pumpWidget(const MaterialApp(home:PrismPlacementPage(language:'en')));
+    await tester.pumpAndSettle();
+    expect(find.text('Placement check'),findsOneWidget);
+    expect(find.text(prismPlacementItems.first.prompt),findsOneWidget);
+    final skip=find.text("I don't know");
+    for(var i=0;i<4;i++){
+      await tester.ensureVisible(skip);await tester.tap(skip);await tester.pumpAndSettle();
+    }
+    expect(find.text('A1'),findsOneWidget);
+    expect(find.text('0 / 4 correct answers'),findsOneWidget);
+    expect(find.text('4 questions skipped'),findsOneWidget);
+    expect(tester.takeException(),isNull);
+  });
   test('setup localization covers six languages with safe fallback',(){
     expect(prismSetupText('ar','التالي'),'التالي');
     expect(prismSetupText('en','التالي'),'Next');

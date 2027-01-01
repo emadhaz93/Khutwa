@@ -4,15 +4,27 @@ const prismPurposes={'life':'الحياة اليومية','work':'العمل','s
 const prismSkills={'talk':'المحادثة','listen':'الاستماع','pronounce':'النطق','read':'القراءة','write':'الكتابة'};
 const prismNative={'ar':'العربية','en':'English','de':'Deutsch','tr':'Türkçe','fr':'Français','es':'Español','other':'أخرى'};
 
-/// Localized setup only; the existing course and placement instructions remain Arabic.
+/// Localized setup and written screening interface; existing course content is unchanged.
 const _prismSetupLanguages=['en','de','tr','fr','es'];
 const _prismSetupCopy=<String,List<String>>{
+  "اختبار البداية":["Placement check","Einstufungstest","Seviye testi","Test de niveau","Prueba de nivel"],
+  "نقطة بدايتك المقترحة":["Your suggested starting level","Dein empfohlenes Startniveau","Önerilen başlangıç seviyen","Votre niveau de départ conseillé","Tu nivel inicial recomendado"],
+  "خلينا نعرف من وين تبدأ":["Find your starting level","Finde dein Startniveau","Başlangıç seviyeni bul","Trouvez votre niveau de départ","Encuentra tu nivel inicial"],
+  "يمكنك قبول الاقتراح أو الرجوع واختيار مستواك.":["Accept the suggestion or go back and choose your level.","Übernimm die Empfehlung oder wähle dein Niveau selbst.","Öneriyi kabul et veya dönüp seviyeni seç.","Acceptez la suggestion ou choisissez votre niveau vous-même.","Acepta la sugerencia o vuelve y elige tu nivel."],
+  "من 4 إلى 12 سؤالًا مكتوبًا، دون وقت محدد. ينتقل الاختبار إلى مستوى أصعب حسب إجاباتك.":["4 to 12 written questions, untimed. The test gets harder depending on your answers.","4 bis 12 schriftliche Fragen ohne Zeitlimit. Je nach Antworten wird der Test schwieriger.","Süre sınırı olmadan 4–12 yazılı soru. Yanıtlarına göre test zorlaşır.","4 à 12 questions écrites, sans limite de temps. La difficulté dépend de vos réponses.","De 4 a 12 preguntas escritas, sin límite de tiempo. La dificultad aumenta según tus respuestas."],
+  "لا أعرف الإجابة":["I don't know","Ich weiß es nicht","Bilmiyorum","Je ne sais pas","No lo sé"],
+  "إجابات صحيحة":["correct answers","richtige Antworten","doğru yanıt","bonnes réponses","respuestas correctas"],
+  "أسئلة تم تجاوزها":["questions skipped","übersprungene Fragen","atlanan soru","questions ignorées","preguntas omitidas"],
+  "اقتراح بداية مبني على أسئلة قواعد وفهم مكتوبة فقط. لا يقيس الاستماع أو المحادثة أو الكتابة الحرة، ولا يثبت مستوى CEFR. أقصى اقتراح هنا B2.":["Based only on written grammar and comprehension questions. It does not assess listening, speaking or free writing, and does not certify a CEFR level. The highest recommendation is B2.","Nur schriftliche Grammatik- und Verständnisfragen. Hörverstehen, Sprechen und freies Schreiben werden nicht geprüft; kein GER-Nachweis. Höchste Empfehlung: B2.","Yalnızca yazılı dil bilgisi ve anlama sorularına dayanır. Dinleme, konuşma veya serbest yazmayı ölçmez; CEFR düzeyini belgelemez. En yüksek öneri B2.","Uniquement des questions écrites de grammaire et de compréhension. Ne mesure ni l’écoute, ni l’oral, ni la rédaction libre ; ne certifie pas un niveau CECRL. Suggestion maximale : B2.","Solo se basa en preguntas escritas de gramática y comprensión. No evalúa escucha, conversación ni escritura libre y no certifica un nivel MCER. Recomendación máxima: B2."],
+  "اعتمد المستوى المقترح":["Use suggested level","Empfohlenes Niveau übernehmen","Önerilen seviyeyi kullan","Utiliser le niveau conseillé","Usar el nivel recomendado"],
+  "اختيار المستوى بنفسي":["Choose my own level","Niveau selbst wählen","Seviyemi kendim seç","Choisir mon niveau","Elegir mi nivel"],
+  "الاختبار اختياري؛ لا تُحفظ إجاباتك ولا تتغير درجات الدروس.":["Optional. Your answers are not saved and lesson scores are unchanged.","Freiwillig. Antworten werden nicht gespeichert; Lektionsergebnisse bleiben unverändert.","İsteğe bağlıdır. Yanıtların kaydedilmez ve ders puanların değişmez.","Facultatif. Vos réponses ne sont pas enregistrées et vos scores restent inchangés.","Opcional. No se guardan tus respuestas ni cambian tus puntuaciones."],
   "رجوع":["Back","Zurück","Geri","Retour","Atrás"],
   "تعديل خطتي":["Edit my plan","Lernplan ändern","Planımı düzenle","Modifier mon plan","Editar mi plan"],
   "خطوتك الأولى":["Your first step","Dein erster Schritt","İlk adımın","Votre premier pas","Tu primer paso"],
   "من أين نبدأ؟":["Where should we start?","Wo fangen wir an?","Nereden başlayalım?","Par où commencer ?","¿Por dónde empezamos?"],
   "اسحب لاختيار المستوى · Scroll to choose":["Scroll to choose your level","Wische, um dein Niveau zu wählen","Seviyeni seçmek için kaydır","Faites défiler pour choisir votre niveau","Desliza para elegir tu nivel"],
-  "لا أعرف مستواي · اختبار اختياري":["Not sure? Optional placement test (Arabic instructions)","Unsicher? Optionaler Einstufungstest (arabische Hinweise)","Emin değil misin? İsteğe bağlı seviye testi (Arapça yönergeler)","Un doute ? Test facultatif (consignes en arabe)","¿Tienes dudas? Prueba opcional (instrucciones en árabe)"],
+  "لا أعرف مستواي · اختبار اختياري":["Not sure? Optional placement test","Unsicher? Optionaler Einstufungstest","Emin değil misin? İsteğe bağlı seviye testi","Un doute ? Test facultatif","¿Tienes dudas? Prueba opcional"],
   "خطتك الشخصية":["Your personal plan","Dein persönlicher Lernplan","Kişisel öğrenme planın","Votre plan personnalisé","Tu plan personal"],
   "الاختيارات اختيارية، ويمكن تعديلها لاحقًا.":["All choices are optional and can be changed later.","Alle Angaben sind freiwillig und später änderbar.","Tüm seçimler isteğe bağlıdır ve sonradan değiştirilebilir.","Tous les choix sont facultatifs et modifiables.","Todas las opciones son voluntarias y se pueden cambiar."],
   "هدفك من الألمانية":["Your goal for German","Dein Ziel für Deutsch","Almanca öğrenme hedefin","Votre objectif en allemand","Tu objetivo con el alemán"],
@@ -88,7 +100,7 @@ class _PrismOnboardingState extends State<PrismOnboarding>{
   }
   Future<void> placement()async{
     final result=await Navigator.push<String>(context,MaterialPageRoute(builder:(pageContext)=>Theme(
-      data:auroraTheme(Theme.of(pageContext),auroraNight(context)),child:const PrismPlacementPage())));
+      data:auroraTheme(Theme.of(pageContext),auroraNight(context)),child:PrismPlacementPage(language:native))));
     if(mounted&&result!=null&&Learning.levels.contains(result))setState(()=>level=result);
   }
   Widget pick(String title,bool selected,VoidCallback? tap,{IconData? icon}){

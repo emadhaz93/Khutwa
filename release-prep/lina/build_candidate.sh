@@ -82,7 +82,29 @@ if [[ -n "${LINA_SOCIAL_URL:-}" || -n "${LINA_SOCIAL_KEY:-}" ]]; then
   social_args+=("--dart-define=LINA_SOCIAL_PILOT=true" "--dart-define=LINA_SOCIAL_URL=$LINA_SOCIAL_URL" "--dart-define=LINA_SOCIAL_KEY=$LINA_SOCIAL_KEY")
   flutter test test/academy_social_test.dart "${social_args[@]}" --reporter expanded
 fi
-flutter build appbundle --release --build-name 1.0.0 --build-number "$version_code" "${update_args[@]}" "${social_args[@]}"
+build_log=$(mktemp)
+if ! flutter build appbundle --release --build-name 1.0.0 --build-number "$version_code" "${update_args[@]}" "${social_args[@]}" 2>&1 | tee "$build_log"; then
+  # Retry only Maven Central throttling, never a compile/test failure.
+  grep -qE 'repo.maven.apache.org.*(429|Too Many Requests)' "$build_log" || exit 1
+  init="${GRADLE_USER_HOME:-$HOME/.gradle}/init.d"
+  mkdir -p "$init"
+  cat > "$init/khutwa-central.gradle" <<'GRADLE'
+def centralMirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+beforeSettings { settings ->
+    settings.pluginManagement.repositories {
+        maven { url = centralMirror }
+        google()
+        gradlePluginPortal()
+    }
+}
+allprojects {
+    buildscript.repositories { maven { url = centralMirror } }
+    repositories { maven { url = centralMirror } }
+}
+GRADLE
+  flutter build appbundle --release --build-name 1.0.0 --build-number "$version_code" "${update_args[@]}" "${social_args[@]}"
+fi
+rm -f "$build_log"
 )
 mkdir -p "$dest/output"
 bundle="$dest/output/Khutwa-Lina-1.0-UNSIGNED.aab"
