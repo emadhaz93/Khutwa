@@ -381,11 +381,11 @@ class _ShellState extends State<Shell>{
         title:const Text('ابدأ من الصفر'),subtitle:caption('الأحرف والأصوات والقواعد · ${foundationTopics.where((t)=>foundationDone(l,t)).length} من ${foundationTopics.length}'),
         trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyFoundationPage(l:l))))),
       LessonRoad(units: visible, learning: l, onOpen: open),
-      if(band=='A1'&&query.isEmpty)Padding(padding:const EdgeInsets.only(top:12),child:GlassPanel(child:ListTile(
+      if(query.isEmpty)Padding(padding:const EdgeInsets.only(top:12),child:GlassPanel(child:ListTile(
         contentPadding:EdgeInsets.zero,leading:const Icon(Icons.auto_stories_rounded),
         title:const Text('رحلة لينا في ألمانيا'),
-        subtitle:caption('${academyStories.where((s)=>academyStoryDone(l,s)).length} من ${academyStories.length} فصول · قراءة وتطبيق'),
-        trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyStoriesPage(l:l))))),
+        subtitle:caption('$band · ${academyStoriesFor(band).where((s)=>academyStoryDone(l,s)).length} من ${academyStoriesFor(band).length} فصول · قراءة وتطبيق'),
+        trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyStoriesPage(l:l,initialLevel:band))))),
       if(band=='A1'&&query.isEmpty)Padding(padding:const EdgeInsets.only(top:12),child:GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
         heading('اختبار الأساسيات A1'),
         const SizedBox(height:6),

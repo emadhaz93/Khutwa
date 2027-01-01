@@ -7,12 +7,15 @@ import 'package:studio/main.dart';
 void main(){
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(()=>SharedPreferences.setMockInitialValues({}));
-  test('four original chapters have coherent task data and valid authored answers',()async{
+  test('nine original chapters cover A1–C2 with coherent tasks and valid answers',()async{
     final l=await Learning.load();
-    expect(academyStories.length,4);
-    expect(academyStories.map((s)=>s.id).toSet().length,4);
+    expect(academyStories.length,9);
+    expect(academyStories.map((s)=>s.id).toSet().length,9);
+    expect(academyStories.map((s)=>s.level).toSet(),Learning.levels.toSet());
+    expect(academyStoriesFor('A1').length,4);
+    expect(academyStoriesFor('B2').single.id,'negotiation');
     for(final story in academyStories){
-      expect(l.byId(story.unit)?.level,'A1');
+      if(story.unit.isNotEmpty)expect(l.byId(story.unit)?.level,story.level);
       expect(story.lines.length,greaterThanOrEqualTo(4));
       expect(story.lines.every((line)=>line.length==2&&line.every((v)=>v.isNotEmpty)),isTrue);
       expect(story.tasks.length,3);
@@ -24,6 +27,17 @@ void main(){
         for(final alias in task.aliases){expect(task.accepts(alias),isTrue);}
       }
     }
+  });
+  testWidgets('story library filters by band and retains access to other chapters',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    await tester.pumpWidget(MaterialApp(home:AcademyStoriesPage(l:l,initialLevel:'B2')));
+    await tester.pumpAndSettle();
+    expect(find.text('قرار الفريق'),findsOneWidget);
+    expect(find.text('موعد الإصلاح'),findsNothing);
+    await tester.tap(find.widgetWithText(ChoiceChip,'C2'));await tester.pumpAndSettle();
+    expect(find.text('دقة التعبير'),findsOneWidget);
+    expect(find.text('قرار الفريق'),findsNothing);
+    expect(tester.takeException(),isNull);
   });
   testWidgets('chapter reveals translation on request, retries and persists completion separately',(tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!;

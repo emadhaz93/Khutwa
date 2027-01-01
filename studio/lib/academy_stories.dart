@@ -1,6 +1,6 @@
 part of 'main.dart';
 
-/// Original narrative reading and transfer activities for the A1 foundation.
+/// Original narrative reading and transfer activities across A1–C2.
 /// No claim of a calibrated proficiency test: completion means all three
 /// practice responses were matched to an authored answer.
 class AcademyStoryTask {
@@ -11,8 +11,8 @@ class AcademyStoryTask {
     'q':prompt,'answer':answer,'why':why,'opts':options,'aliases':aliases}).accepts(value);
 }
 class AcademyStory {
-  const AcademyStory(this.id,this.title,this.context,this.unit,this.lines,this.tasks);
-  final String id,title,context,unit;
+  const AcademyStory(this.id,this.title,this.context,this.unit,this.lines,this.tasks,{this.level='A1'});
+  final String id,title,context,unit,level;
   final List<List<String>> lines;
   final List<AcademyStoryTask> tasks;
 }
@@ -58,25 +58,85 @@ const academyStories=[
     AcademyStoryTask('ما المقاس الذي تبحث عنه؟','M','Größe M تعني مقاس M.',options:['L','S','M']),
     AcademyStoryTask('صف في العيادة: لدي حمى منذ أمس.','Ich habe seit gestern Fieber.','seit gestern منذ أمس، وFieber تعني الحمى.',aliases:['Seit gestern habe ich Fieber.','Ich habe Fieber seit gestern.']),
   ]),
+  AcademyStory('repair','موعد الإصلاح','تتعطل التدفئة في منزل لينا، فتتصل بمسؤول المبنى.','',[
+    ['Lina: Seit gestern funktioniert die Heizung nicht.','لينا: التدفئة لا تعمل منذ أمس.'],
+    ['Hausmeister: Kann ich morgen Vormittag vorbeikommen?','مسؤول المبنى: هل يمكنني المرور غدًا قبل الظهر؟'],
+    ['Lina: Leider arbeite ich bis zwölf Uhr. Ab zwei bin ich zu Hause.','لينا: للأسف أعمل حتى الثانية عشرة. سأكون في المنزل ابتداءً من الثانية.'],
+    ['Hausmeister: Dann komme ich um drei Uhr. Bitte halten Sie den Zugang zur Heizung frei.','مسؤول المبنى: إذن سآتي في الثالثة. يرجى إبقاء الوصول إلى جهاز التدفئة متاحًا.'],
+  ],[
+    AcademyStoryTask('منذ متى لا تعمل التدفئة؟','منذ أمس','seit gestern تعبر عن بداية حالة مستمرة.',options:['منذ أسبوع','منذ أمس','منذ صباح اليوم']),
+    AcademyStoryTask('متى اتفقا على الزيارة؟','الثالثة','um drei Uhr تحدد وقت الموعد.',options:['الثانية','الثانية عشرة','الثالثة']),
+    AcademyStoryTask('أكمل: Ich kann erst um zwei kommen, weil ich bis zwölf ___.','arbeite','في الجملة التابعة مع weil يأتي الفعل المصرف في النهاية.'),
+  ],level:'A2'),
+  AcademyStory('job_change','فرصة في العمل','تتلقى لينا عرضًا للمشاركة في تدريب مهني، لكن موعده يتعارض مع دوامها.','',[
+    ['Lina: Ich würde gern an der Fortbildung teilnehmen, muss aber am Montag arbeiten.','لينا: أود المشاركة في التدريب المهني، لكن عليّ العمل يوم الاثنين.'],
+    ['Kollege: Könntest du vielleicht deine Schicht tauschen?','الزميل: هل يمكنك ربما تبديل مناوبتك؟'],
+    ['Lina: Das wäre möglich, wenn jemand meine Schicht übernehmen könnte.','لينا: سيكون ذلك ممكنًا إذا تمكن أحد من تولي مناوبتي.'],
+    ['Kollege: Ich frage im Team nach. Bis morgen sollten wir Bescheid wissen.','الزميل: سأسأل الفريق. يفترض أن نعرف الرد بحلول الغد.'],
+  ],[
+    AcademyStoryTask('لماذا لا تستطيع لينا حضور التدريب بسهولة؟','لديها دوام يوم الاثنين','muss aber am Montag arbeiten يوضح التعارض.',options:['التدريب ملغى','لديها دوام يوم الاثنين','لا ترغب في التدريب']),
+    AcademyStoryTask('ما الحل المقترح؟','تبديل المناوبة','eine Schicht tauschen يعني تبديل مناوبة.',options:['تبديل المناوبة','ترك العمل','دفع رسوم التدريب']),
+    AcademyStoryTask('أكمل الطلب المهذب: ___ Sie mir bitte Bescheid geben? (können بصيغة Konjunktiv II)','Könnten','صيغة Könnten Sie طلب مهذب.'),
+  ],level:'B1'),
+  AcademyStory('negotiation','قرار الفريق','يناقش فريق لينا تنظيم العمل عن بعد ومخاوف زملائه.','',[
+    ['Lina: Homeoffice könnte unsere Fahrzeiten verkürzen, sofern klare Regeln gelten.','لينا: قد يقلل العمل من المنزل أوقات التنقل بشرط وجود قواعد واضحة.'],
+    ['Mara: Allerdings befürchte ich, dass der persönliche Austausch darunter leidet.','مارا: لكنني أخشى أن يتضرر التواصل الشخصي من ذلك.'],
+    ['Lina: Anstatt sofort eine feste Regelung einzuführen, könnten wir einen Pilotversuch starten.','لينا: بدلًا من تطبيق نظام دائم فورًا، يمكننا بدء تجربة محدودة.'],
+    ['Mara: Einverstanden, vorausgesetzt, wir werten die Erfahrungen gemeinsam aus.','مارا: موافقة، شريطة أن نقيم التجربة معًا.'],
+  ],[
+    AcademyStoryTask('ما تحفظ مارا؟','قد يتضرر التواصل الشخصي','darunter leiden تعني أن شيئًا يتأثر سلبًا.',options:['ارتفاع تكلفة التنقل','قد يتضرر التواصل الشخصي','لا توجد قواعد مكتوبة']),
+    AcademyStoryTask('ما الحل الذي اتفق عليه الفريق؟','تجربة محدودة مع تقييم مشترك','Pilotversuch تجربة أولية وauswerten تقييم النتائج.',options:['إلغاء العمل عن بعد','اعتماد دائم فورًا','تجربة محدودة مع تقييم مشترك']),
+    AcademyStoryTask('أكمل: Wir beginnen mit dem Versuch, ___ wir die Ergebnisse gemeinsam auswerten. (بشرط أن؛ استخدم sofern)','sofern','sofern تدخل جملة شرطية والفعل المصرف في آخرها.'),
+  ],level:'B2'),
+  AcademyStory('evidence','بين الرأي والدليل','تستمع لينا في ندوة جامعية إلى نقاش عن دراسة تعليمية.','',[
+    ['Referentin: Die Befragung legt nahe, dass flexible Lernzeiten mit höherer Zufriedenheit einhergehen.','المحاضرة: يوحي الاستبيان بأن أوقات التعلم المرنة تقترن برضا أعلى.'],
+    ['Lina: Lässt sich daraus ableiten, dass Flexibilität die Zufriedenheit verursacht?','لينا: هل يمكن استنتاج أن المرونة تسبب الرضا؟'],
+    ['Referentin: Nicht ohne Weiteres. Die Teilnehmenden haben sich selbst für das Angebot entschieden.','المحاضرة: ليس دون تحفظ. فقد اختار المشاركون العرض بأنفسهم.'],
+    ['Lina: Dann wäre eine Vergleichsgruppe sinnvoll, um alternative Erklärungen zu prüfen.','لينا: إذن ستكون مجموعة مقارنة مفيدة لفحص التفسيرات البديلة.'],
+  ],[
+    AcademyStoryTask('ما حدود نتيجة الاستبيان؟','ارتباط لا يثبت السببية','einhergehen mit لا يثبت أن أحد المتغيرين سبب الآخر.',options:['يثبت السببية بصورة قاطعة','ارتباط لا يثبت السببية','لا يتضمن أي نتائج']),
+    AcademyStoryTask('ما الذي اقترحته لينا؟','مجموعة مقارنة','Vergleichsgruppe تساعد في فحص تفسيرات بديلة.',options:['حذف بيانات المشاركين','زيادة ساعات الدراسة للجميع','مجموعة مقارنة']),
+    AcademyStoryTask('أكمل نقل الكلام غير المباشر: Sie sagt, die Befragung ___ einen Zusammenhang nahe. (legen في Konjunktiv I)','lege','die Befragung مفرد مؤنث؛ Konjunktiv I من legen هو lege.'),
+  ],level:'C1'),
+  AcademyStory('register','دقة التعبير','تراجع لينا مع زميلها نصًا رسميًا عن مشروع ثقافي.','',[
+    ['Jonas: Der Entwurf bezeichnet das Projekt als uneingeschränkten Erfolg.','يوناس: تصف المسودة المشروع بأنه نجاح غير مشروط.'],
+    ['Lina: Das scheint mir insofern zu weitgehend, als bisher lediglich die Besucherzahlen ausgewertet wurden.','لينا: يبدو هذا تعميمًا زائدًا من حيث إن أعداد الزوار وحدها خضعت للتقييم حتى الآن.'],
+    ['Jonas: Wir sollten also zwischen Reichweite und nachhaltiger Wirkung unterscheiden.','يوناس: ينبغي إذن التمييز بين مدى الوصول والأثر المستدام.'],
+    ['Lina: Genau. Ein erfreulicher Befund ist nicht mit einem abschließenden Urteil gleichzusetzen.','لينا: بالضبط. لا ينبغي مساواة نتيجة إيجابية بحكم نهائي.'],
+  ],[
+    AcademyStoryTask('ما الإشكال في المسودة؟','الحكم أوسع من الأدلة المتاحة','lediglich تشير إلى حدود البيانات المستخدمة.',options:['لا تتناول المشروع','الحكم أوسع من الأدلة المتاحة','ترفض كل النتائج الإيجابية']),
+    AcademyStoryTask('ماذا يريد الفريق التمييز بينه؟','مدى الوصول والأثر المستدام','Reichweite وnachhaltige Wirkung معياران مختلفان.',options:['السعر والتمويل','الزوار والموظفين','مدى الوصول والأثر المستدام']),
+    AcademyStoryTask('أكمل التركيب الدال على عدم المساواة: Reichweite ist nicht mit Wirkung ___.','gleichzusetzen','nicht mit etwas gleichzusetzen sein يعني عدم مساواة أمر بآخر.'),
+  ],level:'C2'),
 ];
 
+List<AcademyStory> academyStoriesFor(String? level)=>academyStories.where((s)=>level==null||s.level==level).toList(growable:false);
 String academyStoryKey(AcademyStory story)=>'studio.academy.story.v1.'+story.id;
 bool academyStoryDone(Learning l,AcademyStory story)=>l.prefs.getBool(academyStoryKey(story))==true;
 class AcademyStoriesPage extends StatefulWidget{
-  const AcademyStoriesPage({super.key,required this.l});
+  const AcademyStoriesPage({super.key,required this.l,this.initialLevel});
   final Learning l;
+  final String? initialLevel;
   @override State<AcademyStoriesPage> createState()=>_AcademyStoriesPageState();
 }
 class _AcademyStoriesPageState extends State<AcademyStoriesPage>{
+  late String? level=Learning.levels.contains(widget.initialLevel)?widget.initialLevel:null;
   @override Widget build(BuildContext context)=>Theme(data:auroraTheme(Theme.of(context),widget.l.prefs.getBool(nightPreference)??true),child:Builder(builder:(context)=>Scaffold(
     appBar:AppBar(title:const Text('رحلة لينا في ألمانيا')),
     body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
       LinaCoach(title:'قصة واحدة، مواقف كثيرة',message:'اقرأ القصة، افهم الأحداث، ثم استخدم الألمانية بنفسك.',mood:'welcome'),
       const SizedBox(height:12),
-      for(final story in academyStories)...[
+      Wrap(spacing:6,runSpacing:4,children:[
+        ChoiceChip(label:const Text('كل المستويات'),selected:level==null,onSelected:(_)=>setState(()=>level=null)),
+        for(final band in Learning.levels)ChoiceChip(label:Text(band),selected:level==band,onSelected:(_)=>setState(()=>level=band)),
+      ]),
+      const SizedBox(height:8),
+      caption('${academyStoriesFor(level).where((s)=>academyStoryDone(widget.l,s)).length} / ${academyStoriesFor(level).length} فصول مكتملة'),
+      const SizedBox(height:8),
+      for(final story in academyStoriesFor(level))...[
         GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           if(widget.l.byId(story.unit) case final u?)art(u,height:110),
-          const SizedBox(height:8),heading(story.title),Text(story.context),
+          const SizedBox(height:8),Row(children:[Expanded(child:heading(story.title)),badge(story.level)]),Text(story.context),
           if(academyStoryDone(widget.l,story))caption('أكملت تدريبات الفصل سابقًا.'),
           TextButton(onPressed:()async{
             await Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyStoryPage(l:widget.l,story:story)));
