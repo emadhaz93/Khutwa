@@ -63,6 +63,10 @@ void main(){
     await tester.tap(find.byKey(const ValueKey('city-district:home')));await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('وصلت إلى المنزل'),140,scrollable:find.byType(Scrollable).first);await tester.pumpAndSettle();
     expect(find.text('وصلت إلى المنزل'),findsOneWidget);
+    final mission=find.text('ابدأ جولة البريد');
+    if(mission.evaluate().isEmpty)await tester.scrollUntilVisible(mission,100,scrollable:find.byType(Scrollable).first);
+    await tester.ensureVisible(mission);await tester.pumpAndSettle();
+    expect(mission,findsOneWidget);
     final home=find.text('Lina Home');
     await tester.scrollUntilVisible(home,160,scrollable:find.byType(Scrollable).first);await tester.pumpAndSettle();await tester.tap(home);await tester.pumpAndSettle();
     expect(find.text('منزلك في مدينة لينا'),findsOneWidget);

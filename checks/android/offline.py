@@ -138,12 +138,13 @@ def verify_game_city_and_focus():
     tap('Zuhause', min_height=40)
     locate('وصلت إلى المنزل', scroll=True)
     capture('73-city-arrival')
-    for _ in range(3):
-        shell('input', 'swipe', 370, 490, 370, 1250, 400)
+    # Arrival and mission actions are now adjacent; search forward from
+    # arrival rather than jumping back across the full map and room list.
     tap('ابدأ جولة البريد', scroll=True, min_height=45)
-    for _ in range(3):
-        shell('input', 'swipe', 370, 490, 370, 1250, 400)
-    locate('Hole den Brief zu Hause ab.')
+    # The clue sits above the map after starting the mission.
+    for _ in range(2):
+        shell('input', 'swipe', 370, 550, 370, 1100, 350)
+    locate('Hole den Brief zu Hause ab.', scroll=True)
     tap('نفّذ المهمة هنا', scroll=True, min_height=45)
     locate('Hier ist dein Brief!', scroll=True)
     capture('74-city-first-delivery')

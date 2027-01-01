@@ -41,4 +41,4 @@ jobs:
           flutter pub get
           flutter analyze --no-fatal-infos
           flutter test test/academy_social_test.dart --reporter expanded
-          flutter test test/prism_placement_test.dart test/academy_camera_test.dart test/lina_global_test.dart --reporter expanded
+          flutter test test/prism_placement_test.dart test/academy_camera_test.dart test/lina_global_test.dart test/academy_city_map_test.dart --reporter expanded

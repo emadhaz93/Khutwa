@@ -222,7 +222,7 @@ class _AcademyGameCityState extends State<AcademyGameCity>{
             if(hint)Text(linaCityDeliveries[trailAt].translation),
           ])),
         ]))),
-        ClipRRect(borderRadius:BorderRadius.circular(20),child:AspectRatio(aspectRatio:360/416,child:LayoutBuilder(builder:(context,box){
+        RepaintBoundary(child:ClipRRect(borderRadius:BorderRadius.circular(20),child:AspectRatio(aspectRatio:360/416,child:LayoutBuilder(builder:(context,box){
           final sx=box.maxWidth/360,sy=box.maxHeight/416;
           return TweenAnimationBuilder<double>(
             key:ValueKey(journey),tween:Tween(begin:moving?0.0:1.0,end:1.0),
@@ -230,7 +230,7 @@ class _AcademyGameCityState extends State<AcademyGameCity>{
             onEnd:arrive,builder:(context,fraction,_){
               final avatar=linaCityWalk(from,to,fraction);
               return Stack(children:[
-                Positioned.fill(child:CustomPaint(painter:LinaCityPainter(district?.id,night:night))),
+                Positioned.fill(child:RepaintBoundary(child:CustomPaint(painter:LinaCityPainter(district?.id,night:night)))),
                 for(final d in linaDistricts)Positioned(
                   left:(d.building.dx-70)*sx,top:(d.building.dy-52)*sy,width:140*sx,height:94*sy,
                   child:Semantics(button:true,label:d.name,selected:district==d,child:InkWell(
@@ -250,12 +250,8 @@ class _AcademyGameCityState extends State<AcademyGameCity>{
               ]);
             },
           );
-        }))),
+        })))),
         const SizedBox(height:10),
-        trailCard(),
-        const SizedBox(height:8),
-        dailyRoomsCard(),
-        const SizedBox(height:8),
         GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           if(district==null)...[
             heading('ابدأ جولتك'),caption('اختر أحد الأحياء الستة. ستسير شخصيتك إلى المدخل، ثم تستطيع فتح الأنشطة هناك.'),
@@ -265,6 +261,9 @@ class _AcademyGameCityState extends State<AcademyGameCity>{
             if(!moving)Text('${district!.activities.length} أنشطة في هذا الحي'),
           ],
         ])),
+        const SizedBox(height:8),
+        trailCard(),
+        const SizedBox(height:8),
         if(!moving&&district!=null)...[
           const SizedBox(height:8),
           GlassPanel(child:ListTile(
@@ -274,6 +273,7 @@ class _AcademyGameCityState extends State<AcademyGameCity>{
           )),
           for(final i in district!.activities)activity(i),
         ],
+        dailyRoomsCard(),
       ]else...[
         heading('كل الألعاب'),
         caption('قائمة بديلة للوصول المباشر إلى جميع الأنشطة.'),
