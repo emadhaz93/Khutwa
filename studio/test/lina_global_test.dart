@@ -37,12 +37,15 @@ void main(){
       expect(w.meanings.values.every((s)=>s.isNotEmpty),isTrue);
     }
   });
-  test('five lessons cover all locales with unique choices and independent scores',()async{
+  test('eight lessons cover all locales with unique choices and independent scores',()async{
     final l=await Learning.load();
-    expect(linaGlobalLessons.length,5);
-    expect(linaGlobalLessons.map((v)=>v.id).toSet().length,5);
+    expect(linaGlobalLessons.length,8);
+    expect(linaGlobalGrammarNotes.keys.toSet(),linaGlobalLessons.map((v)=>v.id).toSet());
+    expect(linaGlobalLessons.map((v)=>v.id).toSet().length,8);
     for(final lesson in linaGlobalLessons){
       expect(lesson.titles.keys.toSet(),linaGlobalLanguages.keys.toSet());
+      expect(linaGlobalGrammarNotes[lesson.id]!.keys.toSet(),linaGlobalLanguages.keys.toSet());
+      expect(linaGlobalGrammarNotes[lesson.id]!.values.every((v)=>v.isNotEmpty),isTrue);
       expect(lesson.words.length,6);
       for(final lang in linaGlobalLanguages.keys){
         expect(lesson.words.map((w)=>w.meanings[lang]).toSet().length,6);
