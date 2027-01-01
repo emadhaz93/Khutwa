@@ -81,7 +81,57 @@ const ink=Color(0xff182842), teal=Color(0xff165b75), cream=Color(0xffedf2fa), mi
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try{runApp(KhutwaApp(learning:await Learning.load(),showGreeting:true));}
-  catch(_){runApp(const MaterialApp(home:Scaffold(body:Center(child:Text('تعذر تحميل المحتوى التعليمي. أعد تثبيت النسخة الصحيحة.')))));}
+  catch(_){runApp(const LinaStartupRecovery());}
+}
+/// A failed asset/preferences load must not ask learners to uninstall or
+/// clear their data. Retry the same read without writing a replacement.
+class LinaStartupRecovery extends StatefulWidget {
+  const LinaStartupRecovery({super.key,this.loadLearning=Learning.load});
+  final Future<Learning> Function() loadLearning;
+  @override State<LinaStartupRecovery> createState()=>_LinaStartupRecoveryState();
+}
+class _LinaStartupRecoveryState extends State<LinaStartupRecovery>{
+  bool busy=false;
+  Learning? learning;
+  Future<void> retry()async{
+    if(busy)return;
+    setState(()=>busy=true);
+    try{
+      final result=await widget.loadLearning();
+      if(mounted)setState(()=>learning=result);
+    }catch(_){
+      // Keep existing on-device data and allow another attempt.
+    }finally{
+      if(mounted)setState(()=>busy=false);
+    }
+  }
+  @override Widget build(BuildContext context){
+    final ready=learning;
+    if(ready!=null)return KhutwaApp(learning:ready,showGreeting:true);
+    return MaterialApp(title:'Khutwa Lina',debugShowCheckedModeBanner:false,
+      locale:const Locale('ar'),supportedLocales:const [Locale('ar'),Locale('en')],
+      localizationsDelegates:GlobalMaterialLocalizations.delegates,
+      theme:ThemeData(useMaterial3:true,brightness:Brightness.dark,
+        colorScheme:ColorScheme.fromSeed(seedColor:const Color(0xffc391f5),brightness:Brightness.dark),
+        fontFamily:'NotoSansArabic',fontFamilyFallback:const ['NotoSans']),
+      home:Scaffold(body:SafeArea(child:Center(child:ConstrainedBox(
+        constraints:const BoxConstraints(maxWidth:420),child:SingleChildScrollView(
+          padding:const EdgeInsets.all(24),child:Column(mainAxisSize:MainAxisSize.min,
+            crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+            const Icon(Icons.sync_problem_rounded,size:56),
+            const SizedBox(height:20),
+            Text(busy?'جاري تحميل المحتوى…':'تعذّر تحميل التطبيق',textAlign:TextAlign.center,
+              style:const TextStyle(fontSize:23,fontWeight:FontWeight.w800)),
+            const SizedBox(height:12),
+            const Text('أعد المحاولة. لا تحذف التطبيق أو بياناته، حتى تحافظ على تقدّمك التعليمي.',textAlign:TextAlign.center),
+            const SizedBox(height:20),
+            if(busy)const LinearProgressIndicator()
+            else FilledButton.icon(onPressed:retry,icon:const Icon(Icons.refresh_rounded),
+              label:const Text('أعد المحاولة')),
+            const SizedBox(height:12),
+            const Text('إذا استمرت المشكلة، تحقّق من توفر مساحة تخزين وأعد تشغيل الجهاز.',textAlign:TextAlign.center),
+          ])))))));
+  }
 }
 final _themeChanges=ValueNotifier<int>(0);
 class KhutwaApp extends StatelessWidget{
