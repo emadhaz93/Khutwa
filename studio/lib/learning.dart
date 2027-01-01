@@ -35,8 +35,37 @@ class Mission {
     translation=m['translation']??'',why=m['why'];
   final String task,model,other,translation,why;
 }
+// Meanings in the context of this course, not literal word-for-word glosses.
+const _courseMeanings=<String,String>{
+  'dazu':'معه أو إلى جانبه، مثل الخبز مع الشوربة',
+  'zum Mitnehmen':'لأخذه معي خارج المطعم',
+  'die Fahrkarte':'تذكرة سفر أو مواصلات',
+  'das Gleis':'مسار القطار في المحطة',
+  'geradeaus':'مباشرة إلى الأمام',
+  'die Schmerzen':'الآلام',
+  'anrufen':'يتّصل بشخص هاتفيًا',
+  'verschieben':'يؤجّل الموعد أو ينقله إلى وقت آخر',
+  'absagen':'يلغي الموعد',
+  'die Rückerstattung':'استرداد المبلغ المدفوع',
+  'sich wenden an':'يتواصل مع شخص أو جهة لطلب المساعدة',
+  'laut':'بحسب مصدر، مثل بحسب التقرير',
+  'der Antrag':'طلب رسمي',
+  'nahelegen':'يوحي بشيء دون أن يثبته',
+  'die Stichprobe':'عيّنة من مجموعة أكبر للدراسة',
+  'warten':'يصون جهازًا، وليس ينتظر في هذا السياق',
+  'kaum':'بالكاد، أو من المستبعد حسب السياق',
+  'mitnichten':'ليس كذلك إطلاقًا',
+  'zu kurz greifen':'لا يقدّم تفسيرًا كافيًا',
+  'die Auslastung':'نسبة استخدام السعة المتاحة',
+  'geschweige denn':'فما بالك بـ، بعد نفي شيء أسهل',
+};
+List<String> _coursePair(List<dynamic> raw){
+  final pair=List<String>.from(raw);
+  if(pair.length>=2)pair[1]=_courseMeanings[pair.first]??pair[1];
+  return pair;
+}
 class Unit {
-  Unit(Map<String,dynamic> m): id=m['id'],context=m['context']??'',soundTip=m['soundTip']??'',mission=Mission(m['mission']),level=m['level'],kind=m['kind'],title=m['title'],subtitle=m['subtitle'],goal=m['goal'],art=m['art'],grammar=m['grammar']??'',words=(m['words'] as List).map((w)=>List<String>.from(w)).toList(),pairs=(m['pairs'] as List? ?? []).map((w)=>List<String>.from(w)).toList(),steps=(m['steps'] as List).map((e)=>Exercise(Map<String,dynamic>.from(e))).toList();
+  Unit(Map<String,dynamic> m): id=m['id'],context=m['context']??'',soundTip=m['soundTip']??'',mission=Mission(m['mission']),level=m['level'],kind=m['kind'],title=m['title'],subtitle=m['subtitle'],goal=m['goal'],art=m['art'],grammar=m['grammar']??'',words=(m['words'] as List).map((w)=>_coursePair(w as List)).toList(),pairs=(m['pairs'] as List? ?? []).map((w)=>List<String>.from(w)).toList(),steps=(m['steps'] as List).map((e)=>Exercise(Map<String,dynamic>.from(e))).toList();
   final String id,level,kind,title,subtitle,goal,grammar,context,soundTip;
   final Mission mission;
   List<String> get readingLines => pairs.first.first.split(

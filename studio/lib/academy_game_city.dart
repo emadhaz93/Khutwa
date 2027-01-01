@@ -472,3 +472,151 @@ class _TableScene extends CustomPainter{
     canvas.drawCircle(center,radius,Paint()..shader=const RadialGradient(center:Alignment(-.4,-.5),radius:.8,colors:[Color(0xffffecd2),Color(0xffff5677),Color(0xff930b46)],stops:[0,.4,1]).createShader(Rect.fromCircle(center:center,radius:radius)));
   }
 }
+
+class QuickCard{
+  const QuickCard(this.unit,this.word);
+  final Unit unit;
+  final List<String> word;
+  String get de=>word.first;
+  String get ar=>word[1];
+  String get key=>'quick.v1.${unit.id}.$de';
+  List<String>? get example{
+    final needle=de.toLowerCase().replaceFirst(RegExp(r'^(der|die|das) '),'').replaceAll(RegExp(r'[!?….,]'),'').trim();
+    for(final line in unit.pairs){
+      if(line.length>1&&line.first.length<125&&RegExp('(^|[^a-zäöüß])'+RegExp.escape(needle)+r'([^a-zäöüß]|$)').hasMatch(line.first.toLowerCase()))return line;
+    }
+    return null;
+  }
+}
+List<QuickCard> quickRound(Learning l,Unit unit,{bool includeDue=true}){
+  final today=Learning.date(DateTime.now());
+  final due=<QuickCard>[],fresh=<QuickCard>[],later=<QuickCard>[];
+  for(final u in l.units.where((e)=>e.level==unit.level)){
+    for(final word in u.words){
+      final card=QuickCard(u,word),day=l.prefs.getString(card.key);
+      if(day!=null&&day.compareTo(today)<=0&&(includeDue||u.id==unit.id)){
+        due.add(card);
+      }else if(u.id==unit.id){
+        if(day==null){fresh.add(card);}else{later.add(card);}
+      }
+    }
+  }
+  String date(QuickCard c)=>l.prefs.getString(c.key)??'';
+  due.sort((a,b)=>date(a).compareTo(date(b)));
+  later.sort((a,b)=>date(a).compareTo(date(b)));
+  final seen=<String>{};
+  return [...due,...fresh,...later].where((c)=>seen.add(Exercise.normalize(c.de))).take(3).toList();
+}
+class QuickWords extends StatefulWidget{
+  const QuickWords({super.key,required this.l});
+  final Learning l;
+  @override State<QuickWords> createState()=>_QuickWordsState();
+}
+class _QuickWordsState extends State<QuickWords>{
+  late Unit unit=widget.l.next;
+  late List<QuickCard> cards=quickRound(widget.l,unit);
+  final input=TextEditingController();
+  final weak=<String>{};
+  int index=0,hints=0;
+  bool testing=false,busy=false,failed=false;
+  bool? right;
+  @override void dispose(){input.dispose();super.dispose();}
+  void reset(Unit u,{bool auto=false}){
+    setState((){
+      unit=u;cards=quickRound(widget.l,u,includeDue:auto);
+      index=0;hints=0;testing=false;right=null;weak.clear();input.clear();failed=false;
+    });
+  }
+  Future<void> select()async{
+    final picked=await showModalBottomSheet<Unit>(context:context,useSafeArea:true,builder:(context)=>ListView(children:[
+      for(final u in widget.l.units.where((v)=>v.level==unit.level&&v.words.isNotEmpty))
+        ListTile(title:Text(u.title),subtitle:Text(u.subtitle),selected:u.id==unit.id,onTap:()=>Navigator.pop(context,u)),
+    ]));
+    if(mounted&&picked!=null)reset(picked);
+  }
+  void next(){
+    FocusScope.of(context).unfocus();
+    setState((){
+      index++;
+      if(!testing&&index==cards.length){
+        testing=true;index=0;
+        if(cards.length>1)cards.add(cards.removeAt(0));
+      }
+      input.clear();hints=0;right=null;
+    });
+  }
+  Future<void> check({bool skip=false})async{
+    if(busy||right!=null||(!skip&&input.text.trim().isEmpty))return;
+    FocusScope.of(context).unfocus();
+    final card=cards[index];
+    final correct=!skip&&acceptsMemoryWord(MemoryWord(card.de,card.ar),input.text);
+    final independent=correct&&hints==0;
+    setState((){
+      busy=true;right=correct;
+      if(!independent&&weak.add(card.key))cards.add(card);
+    });
+    final prefs=widget.l.prefs;
+    final streak=prefs.getInt('${card.key}.streak')??0;
+    final now=DateTime.now();
+    final spacing=independent&&!weak.contains(card.key)?[1,3,7,14][math.min(streak,3)]:0;
+    final date=Learning.date(DateTime(now.year,now.month,now.day+spacing));
+    try{
+      final previous=prefs.getString(card.key);
+      if(!independent||previous==null||previous.compareTo(Learning.date(now))<=0){
+        if(!await prefs.setString(card.key,date)||!await prefs.setInt('${card.key}.streak',spacing==0?0:streak+1))throw StateError('save');
+      }
+    }catch(_){failed=true;}
+    finally{if(mounted)setState(()=>busy=false);}
+  }
+  @override Widget build(BuildContext context){
+    final card=index<cards.length?cards[index]:null;
+    final show=!testing||right!=null;
+    final example=card?.example;
+    return Scaffold(appBar:AppBar(title:const Text('الحفظ السريع'),actions:[
+      IconButton(tooltip:'اختر درسًا',onPressed:busy?null:select,icon:const Icon(Icons.library_books_outlined)),
+    ]),body:GlassBackdrop(child:SafeArea(child:ListView(padding:const EdgeInsets.all(18),children:[
+      if(card==null)...[
+        heading(weak.isEmpty?'تذكّرت الكلمات دون مساعدة!':'انتهت الجولة، وخطوتك التالية جاهزة'),
+        const SizedBox(height:12),
+        for(final c in cards.toSet())ListTile(title:german(c.de),subtitle:Text(c.ar),trailing:IconButton(icon:const Icon(Icons.volume_up),onPressed:()=>speak(context,c.de))),
+        if(weak.isNotEmpty)caption('سنقدّم الكلمات التي احتجت فيها مساعدة في الجولة التالية.'),
+        const SizedBox(height:16),
+        fullButton('جولة أخرى',()=>reset(unit,auto:true)),
+        TextButton(onPressed:select,child:const Text('اختر درسًا آخر')),
+      ]else...[
+        caption('${card.unit.title} · ${testing?'استرجاع':'تعرّف'} · ${index+1} من ${cards.length}'),
+        const SizedBox(height:10),progress((index+1)/cards.length),const SizedBox(height:18),
+        GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          if(show)german(card.de,size:25),
+          heading(card.ar),
+          if(show)...[
+            TextButton.icon(onPressed:()=>speak(context,card.de,slow:true),icon:const Icon(Icons.volume_up_outlined),label:const Text('اسمع ببطء')),
+            if(example!=null)...[
+              const Divider(),german(example.first,size:16),caption(example[1]),
+            ],
+          ],
+        ])),
+        const SizedBox(height:18),
+        if(!testing)...[
+          caption('اقرأها بصوتك، ثم غطِّ الكلمة وحاول تذكّرها.'),
+          const SizedBox(height:12),fullButton(index+1==cards.length?'اختبر ذاكرتي':'الكلمة التالية',next),
+        ]else if(right==null)...[
+          TextField(key:ValueKey(index),controller:input,textDirection:TextDirection.ltr,autocorrect:false,enableSuggestions:false,
+            decoration:const InputDecoration(labelText:'اكتب بالألمانية'),onChanged:(_)=>setState((){}),onSubmitted:(_)=>check()),
+          if(hints>0)Padding(padding:const EdgeInsets.symmetric(vertical:10),child:german(card.de.split(' ').map((word)=>word.isEmpty?'':word.substring(0,1)+'·'*(word.length-1)).join(' '))),
+          Wrap(alignment:WrapAlignment.spaceBetween,children:[
+            TextButton(onPressed:(){if(hints>0)speak(context,card.de,slow:true);setState(()=>hints++);},child:Text(hints==0?'أول حرف':'تلميح صوتي')),
+            TextButton(onPressed:()=>check(skip:true),child:const Text('نسيت، أرني الكلمة')),
+          ]),
+          fullButton('تحقّق',input.text.trim().isEmpty?null:()=>check()),
+        ]else...[
+          heading(right!?'أحسنت!':'خلّينا نجرّبها مرة ثانية'),
+          if(!right!&&input.text.isNotEmpty)german(input.text),
+          if(!right!||hints>0)caption('ردّد الكلمة مرة بهدوء. سنعود إليها.'),
+          const SizedBox(height:12),fullButton(index+1==cards.length?'نتيجة الجولة':'تابع',busy?null:next),
+        ],
+      ],
+      if(failed)const Text('تعذّر حفظ بعض مواعيد المراجعة على الجهاز.'),
+    ]))));
+  }
+}

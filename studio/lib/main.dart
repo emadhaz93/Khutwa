@@ -238,6 +238,8 @@ class _ShellState extends State<Shell>{
         ]))),
       const SizedBox(height:12),
       WeekPulse(l:l),
+      const SizedBox(height:10),
+      sectionLink('الحفظ السريع','٣ كلمات من درس اليوم أو من مراجعاتك',Icons.bolt_rounded,()=>openExtra(QuickWords(l:l))),
       if(l.level=='A1'&&draft==null&&done==0&&nextFoundationTopic(l)!=null)...[
         const SizedBox(height:8),
         GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.school_outlined),
@@ -398,6 +400,7 @@ class _ShellState extends State<Shell>{
     _Training('method','academy','منهج لينا الخاص','خطوات لينا الخمس',Icons.auto_stories_outlined,()=>openExtra(LinaMethodHub(l:l))),
     _Training('advanced','academy','مختبر اللغة المتقدمة','B1–C2 · قراءة وتحليل وكتابة',Icons.edit_note_rounded,()=>openExtra(AcademyAdvancedHub(l:l,level:l.level))),
     _Training('ai','academy','المدرس الذكي والحساب','Lina AI · الخدمات المتصلة عند تفعيلها',Icons.auto_awesome_outlined,()=>openExtra(AcademySocialPage(l:l))),
+    _Training('quick','skills','حفظ كلمات الدرس','صوت وتلميح واسترجاع سريع',Icons.memory_rounded,()=>openExtra(QuickWords(l:l))),
     _Training('spatial','world','الحفظ السريع · 3D','حرّك المشهد وتذكّر مكان الكرة',Icons.view_in_ar_rounded,()=>openExtra(SpatialRecall(l:l))),
     _Training('game','world','Lina Game City','الخريطة والألعاب والمهمات اليومية',Icons.extension_outlined,()=>openExtra(AcademyGameCity(l:l))),
     _Training('city','world','ادخل المدينة','مواقف الحياة وجواز مدينة لينا',Icons.map_outlined,()=>openExtra(WorldPage(l:l))),
