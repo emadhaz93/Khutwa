@@ -154,6 +154,11 @@ class _LinaGlobalPageState extends State<LinaGlobalPage>{
         if(!practice)...[
           heading(linaGlobalSectionTitle[language]!),
           const SizedBox(height:8),
+          OutlinedButton.icon(onPressed:busy?null:()async{
+            await Navigator.push(context,MaterialPageRoute(builder:(_)=>LinaGlobalMemory(l:widget.l,language:language)));
+            if(mounted)setState((){});
+          },icon:const Icon(Icons.psychology_outlined),label:Text('${linaGlobalMemoryTitle[language]} · ${linaGlobalDue(widget.l,language).length}')),
+          const SizedBox(height:8),
           Wrap(spacing:6,runSpacing:4,children:[for(final e in linaGlobalLessons.indexed)
             ChoiceChip(label:Text('${e.$1+1}. ${e.$2.titles[language]}'),selected:lessonIndex==e.$1,onSelected:busy?null:(_)=>setState((){lessonIndex=e.$1;resetRound();}))]),
         ],
@@ -198,8 +203,8 @@ class _LinaGlobalPageState extends State<LinaGlobalPage>{
                 const SizedBox(height:8),
                 Text(correct?copy.correct:linaGlobalCompare[language]!),
                 caption(linaGlobalModel[language]!),
-                german(word!.de,size:22),
-                TextButton.icon(onPressed:()=>speak(context,word!.de),icon:const Icon(Icons.volume_up_outlined),label:Text(copy.listen)),
+                german(word.de,size:22),
+                TextButton.icon(onPressed:()=>speak(context,word.de),icon:const Icon(Icons.volume_up_outlined),label:Text(copy.listen)),
               ],
             ]else...[
             german(word!.de,size:25),
@@ -313,7 +318,7 @@ class _LinaGlobalListeningState extends State<LinaGlobalListening> with WidgetsB
           const SizedBox(height:8),progress(index/words.length),caption('${index+1} / ${words.length}'),
           const SizedBox(height:12),Text(linaGlobalListeningHint[lang]!),
           if(!checked)...[
-            OutlinedButton.icon(onPressed:playing?stop:play,icon:Icon(playing?Icons.stop:Icons.volume_up_outlined),label:Text(playing?'Stop':copy.listen)),
+            OutlinedButton.icon(onPressed:playing?stop:play,icon:Icon(playing?Icons.stop:Icons.volume_up_outlined),label:Text(playing?linaGlobalStop[lang]!:copy.listen)),
             for(final option in options)OutlinedButton(onPressed:!heard||playing?null:()=>answer(option),child:Text(option)),
             TextButton(onPressed:playing?null:()=>answer(null),child:Text(linaGlobalSkip[lang]!)),
           ]else...[
@@ -322,6 +327,115 @@ class _LinaGlobalListeningState extends State<LinaGlobalListening> with WidgetsB
             fullButton(copy.next,saving?null:advance),
           ],
           if(status.isNotEmpty)Text(status),
+        ],
+      ])),
+    ));
+  }
+}
+
+const linaGlobalMemoryTitle={'ar':'ذاكرة لينا','en':'Lina Memory','fr':'Mémoire Lina','tr':'Lina Hafıza','es':'Memoria Lina','de':'Lina Gedächtnis'};
+const linaGlobalMemoryHint={'ar':'حاول تذكّر العبارة ثم اكشفها. اختر تقييمك بصدق.','en':'Recall the phrase, then reveal it. Rate your own recall.','fr':'Rappelez-vous la phrase, puis affichez-la. Évaluez votre mémoire.','tr':'İfadeyi hatırla, sonra göster. Kendini değerlendir.','es':'Recuerda la frase y muéstrala. Evalúa tu recuerdo.','de':'Erinnere dich an den Satz, decke ihn auf und bewerte dich selbst.'};
+const linaGlobalReveal={'ar':'اعرض العبارة','en':'Reveal answer','fr':'Afficher la réponse','tr':'Cevabı göster','es':'Mostrar respuesta','de':'Antwort zeigen'};
+const linaGlobalRemember={'ar':'تذكّرتها','en':'I remembered','fr':'Je m’en souviens','tr':'Hatırladım','es':'Lo recordé','de':'Ich wusste es'};
+const linaGlobalNoDue={'ar':'لا توجد بطاقات مستحقة. أكمل تدريبًا في أحد الدروس أولًا، أو عد عند موعد المراجعة.','en':'No cards due. Complete a lesson practice first, or return when reviews are due.','fr':'Aucune carte à revoir. Terminez un exercice ou revenez à la date prévue.','tr':'Tekrar zamanı gelen kart yok. Bir alıştırmayı tamamla veya tekrar zamanı gelince dön.','es':'No hay tarjetas pendientes. Completa una práctica o vuelve cuando toque repasar.','de':'Keine Karten fällig. Schließe zuerst eine Übung ab oder komme zum Wiederholungstermin zurück.'};
+const linaGlobalStop={'ar':'إيقاف','en':'Stop','fr':'Arrêter','tr':'Durdur','es':'Detener','de':'Stopp'};
+class LinaGlobalCard{
+  const LinaGlobalCard(this.lesson,this.word);
+  final LinaGlobalLesson lesson;
+  final LinaGlobalWord word;
+  String get id=>'${lesson.id}.${base64Url.encode(utf8.encode(word.de))}';
+}
+String linaGlobalMemoryKey(String lang,LinaGlobalCard card)=>'studio.lina.global.memory.v1.$lang.${card.id}';
+({int stage,String due})? linaGlobalSchedule(Learning l,String lang,LinaGlobalCard card){
+  try{
+    final raw=jsonDecode(l.prefs.getString(linaGlobalMemoryKey(lang,card))??'null');
+    if(raw is! Map||raw['stage'] is! int||raw['due'] is! String)return null;
+    final stage=raw['stage'] as int,due=raw['due'] as String;
+    final date=DateTime.tryParse(due);
+    if(stage<0||stage>5||date==null||Learning.date(date)!=due)return null;
+    return (stage:stage,due:due);
+  }catch(_){return null;}
+}
+List<LinaGlobalCard> linaGlobalDue(Learning l,String lang,{DateTime? now,int limit=30}){
+  if(!linaGlobalLanguages.containsKey(lang)||limit<=0)return [];
+  final today=Learning.date(now??DateTime.now());
+  final cards=<LinaGlobalCard>[];
+  for(final lesson in linaGlobalLessons){
+    final practiced=linaGlobalBest(l,lang,lesson)!=null||linaGlobalBest(l,lang,lesson,writing:true)!=null||linaGlobalListeningBest(l,lang,lesson)!=null;
+    for(final word in lesson.words){
+      final card=LinaGlobalCard(lesson,word),plan=linaGlobalSchedule(l,lang,LinaGlobalCard(lesson,word));
+      if((practiced||plan!=null)&&(plan==null||plan.due.compareTo(today)<=0))cards.add(card);
+    }
+  }
+  int priority(LinaGlobalCard c){
+    final plan=linaGlobalSchedule(l,lang,c);
+    return plan==null?2:plan.stage==0?0:1;
+  }
+  cards.sort((a,b){
+    final p=priority(a).compareTo(priority(b));
+    if(p!=0)return p;
+    final d=(linaGlobalSchedule(l,lang,a)?.due??'').compareTo(linaGlobalSchedule(l,lang,b)?.due??'');
+    return d==0?a.id.compareTo(b.id):d;
+  });
+  return cards.take(limit).toList(growable:false);
+}
+Future<void> linaGlobalRate(Learning l,String lang,LinaGlobalCard card,bool known,{DateTime? now})async{
+  final date=now??DateTime.now(),today=Learning.date(date);
+  if(!linaGlobalDue(l,lang,now:date).any((c)=>c.id==card.id))throw StateError('Card not due');
+  final old=linaGlobalSchedule(l,lang,card);
+  if(old!=null&&old.due.compareTo(today)>0)throw StateError('Card not due');
+  final stage=known?math.min((old?.stage??0)+1,5):0;
+  const intervals=[0,1,3,7,14,30];
+  final due=Learning.date(DateTime(date.year,date.month,date.day+intervals[stage]));
+  if(!await l.prefs.setString(linaGlobalMemoryKey(lang,card),jsonEncode({'stage':stage,'due':due})))throw StateError('Save failed');
+}
+class LinaGlobalMemory extends StatefulWidget{
+  const LinaGlobalMemory({super.key,required this.l,required this.language});
+  final Learning l;
+  final String language;
+  @override State<LinaGlobalMemory> createState()=>_LinaGlobalMemoryState();
+}
+class _LinaGlobalMemoryState extends State<LinaGlobalMemory>{
+  late final cards=linaGlobalDue(widget.l,widget.language,limit:10);
+  int index=0,remembered=0;
+  bool revealed=false,busy=false;
+  String status='';
+  Future<void> rate(bool known)async{
+    if(busy||!revealed||index>=cards.length)return;
+    setState(()=>busy=true);
+    try{
+      await linaGlobalRate(widget.l,widget.language,cards[index],known);
+      if(mounted)setState((){index++;if(known)remembered++;revealed=false;status='';});
+    }catch(_){if(mounted)setState(()=>status=linaGlobalSaveError[widget.language]!);}
+    finally{if(mounted)setState(()=>busy=false);}
+  }
+  @override Widget build(BuildContext context){
+    final lang=widget.language,copy=linaGlobalCopy[widget.language]!,done=index>=cards.length;
+    return Directionality(textDirection:lang=='ar'?TextDirection.rtl:TextDirection.ltr,child:Scaffold(
+      appBar:AppBar(title:Text(linaGlobalMemoryTitle[lang]!)),
+      body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
+        if(done)...[
+          heading(cards.isEmpty?linaGlobalMemoryTitle[lang]!:copy.done),
+          const SizedBox(height:8),
+          Text(cards.isEmpty?linaGlobalNoDue[lang]!:'$remembered / ${cards.length}'),
+          const SizedBox(height:12),
+          fullButton(linaGlobalSectionTitle[lang]!,()=>Navigator.pop(context)),
+        ]else...[
+          progress(index/cards.length),caption('${index+1} / ${cards.length}'),
+          const SizedBox(height:10),Text(linaGlobalMemoryHint[lang]!),
+          const SizedBox(height:12),
+          GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+            heading(cards[index].word.meanings[lang]!),
+            const SizedBox(height:8),
+            if(!revealed)fullButton(linaGlobalReveal[lang]!,()=>setState(()=>revealed=true),icon:Icons.visibility_outlined)
+            else...[
+              german(cards[index].word.de,size:24),
+              TextButton.icon(onPressed:busy?null:()=>speak(context,cards[index].word.de),icon:const Icon(Icons.volume_up_outlined),label:Text(copy.listen)),
+              fullButton(linaGlobalRemember[lang]!,busy?null:()=>rate(true)),
+              TextButton(onPressed:busy?null:()=>rate(false),child:Text(linaGlobalForgot[lang]!)),
+            ],
+            if(status.isNotEmpty)Text(status),
+          ])),
         ],
       ])),
     ));

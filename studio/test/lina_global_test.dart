@@ -107,6 +107,25 @@ void main(){
     expect(linaGlobalBest(l,'fr',lesson,writing:true),isNull);
     expect(linaGlobalListeningBest(l,'en',lesson),isNull);
   });
+  test('global recall uses language-specific due dates and prioritizes forgotten cards',()async{
+    final l=await Learning.load(),lesson=linaGlobalLessons.first,day=DateTime(2027,1,1);
+    expect(linaGlobalDue(l,'en',now:day),isEmpty);
+    await saveLinaGlobalBest(l,'en',lesson,3);
+    final due=linaGlobalDue(l,'en',now:day);
+    expect(due.length,6);
+    final known=due.first,forgotten=due[1];
+    await linaGlobalRate(l,'en',known,true,now:day);
+    await linaGlobalRate(l,'en',forgotten,false,now:day);
+    expect(linaGlobalSchedule(l,'en',known),(stage:1,due:'2027-01-02'));
+    expect(linaGlobalDue(l,'en',now:day).first.id,forgotten.id);
+    expect(linaGlobalDue(l,'en',now:day).any((c)=>c.id==known.id),isFalse);
+    await expectLater(linaGlobalRate(l,'en',known,true,now:day),throwsStateError);
+    expect(linaGlobalDue(l,'fr',now:day),isEmpty);
+    final restored=await Learning.load();
+    await linaGlobalRate(restored,'en',known,true,now:DateTime(2027,1,2));
+    expect(linaGlobalSchedule(restored,'en',known),(stage:2,due:'2027-01-05'));
+    expect(restored.completed,isEmpty);
+  });
   test('friend filters keep accepted, incoming and outgoing requests distinct',(){
     final rows=<SocialRow>[{'state':'accepted'},{'state':'pending','incoming':true},{'state':'pending','incoming':false},{'state':'declined'}];
     expect(linaFilterFriends(rows,0).length,4);
