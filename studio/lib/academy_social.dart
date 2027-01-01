@@ -38,7 +38,8 @@ bool linaIsSignal(Object? frame,String topic)=>frame is Map&&frame['topic']==top
 
 /// Private user-specific invalidation only. Message content always comes from RPC.
 class LinaRealtimeSignal {
-  LinaRealtimeSignal(this.uri,this.token,this.topic,this.onSignal,this.onState);
+  LinaRealtimeSignal(this.uri,this.token,this.topic,this.onSignal,this.onState,{Future<WebSocket> Function(Uri)? connect}) : connect=connect??((uri)=>WebSocket.connect(uri.toString()));
+  final Future<WebSocket> Function(Uri) connect;
   final Uri uri;
   final String token,topic;
   final VoidCallback onSignal;
@@ -47,12 +48,13 @@ class LinaRealtimeSignal {
   Timer? heartbeat;
   bool closed=false,joined=false;
   int sequence=1;
+  String? heartbeatRef;
   void frame(String event,String channel,Map<String,dynamic> payload,String ref){
     socket?.add(jsonEncode({'event':event,'topic':channel,'payload':payload,'ref':ref,'join_ref':channel==topic?'1':null}));
   }
   Future<void> start()async{
     try{
-      final pending=WebSocket.connect(uri.toString());
+      final pending=connect(uri);
       // Close a connection that arrives after the deadline or disposal.
       unawaited(pending.then<void>((ws){if(closed)unawaited(ws.close());},onError:(Object _){}));
       final ws=await pending.timeout(const Duration(seconds:12));
@@ -60,18 +62,24 @@ class LinaRealtimeSignal {
       socket=ws;
       frame('phx_join',topic,{'config':{'private':true,'broadcast':{'ack':false,'self':false},'presence':{'enabled':false},'postgres_changes':[]},'access_token':token},'1');
       heartbeat=Timer.periodic(const Duration(seconds:20),(_){
-        if(!joined){close();return;}
-        try{frame('heartbeat','phoenix',{},'${++sequence}');}catch(_){close();}
+        if(!joined||heartbeatRef!=null){close();return;}
+        heartbeatRef='${++sequence}';
+        try{frame('heartbeat','phoenix',{},heartbeatRef!);}catch(_){close();}
       });
       await for(final raw in ws.timeout(const Duration(seconds:45))){
         if(closed)break;
         if(raw is! String)continue;
         final parsed=jsonDecode(raw);
-        if(parsed is! Map||parsed['topic']!=topic)continue;
+        if(parsed is! Map)continue;
         final event=parsed['event'],payload=parsed['payload'];
+        if(parsed['topic']=='phoenix'&&event=='phx_reply'&&heartbeatRef!=null&&parsed['ref']==heartbeatRef){
+          if(payload is! Map||payload['status']!='ok')break;
+          heartbeatRef=null;continue;
+        }
+        if(parsed['topic']!=topic)continue;
         if(event=='phx_reply'&&parsed['ref']=='1'){
           if(payload is! Map||payload['status']!='ok')break;
-          joined=true;onState(true);onSignal();
+          if(!joined){joined=true;onState(true);onSignal();}
         }else if(event=='phx_error'||event=='phx_close'){break;}
         else if(joined&&linaIsSignal(parsed,topic)){onSignal();}
       }
@@ -80,7 +88,7 @@ class LinaRealtimeSignal {
   }
   void close(){
     if(closed)return;
-    closed=true;joined=false;heartbeat?.cancel();
+    closed=true;joined=false;heartbeatRef=null;heartbeat?.cancel();
     final ws=socket;socket=null;
     if(ws!=null)unawaited(ws.close());
     onState(false);
@@ -327,7 +335,7 @@ class _LinaChatState extends State<LinaChatPage> with WidgetsBindingObserver{
   LinaRealtimeSignal? signal;
   bool live=false,disposed=false;
   int revision=0;
-  bool fetching=false,disconnected=false;
+  bool fetching=false,disconnected=false,signalPending=false;
   int? beforeId;
   bool get canSend=>beforeId==null&&!busy&&!blocked&&widget.api.signedIn&&message.text.trim().isNotEmpty;
   int? get olderCursor=>linaOlderMessageCursor(rows);
@@ -343,20 +351,22 @@ class _LinaChatState extends State<LinaChatPage> with WidgetsBindingObserver{
   }
   void connectSignal(){
     if(disposed||blocked||!widget.api.signedIn||signal!=null&&!signal!.closed)return;
-    signal=widget.api.privateSignal(()=>unawaited(poll()),(value){if(mounted&&!disposed)setState(()=>live=value);});
+    signal=widget.api.privateSignal(()=>unawaited(poll(fromSignal:true)),(value){if(mounted&&!disposed)setState(()=>live=value);});
     final connection=signal;
     if(connection!=null)unawaited(connection.start());
   }
   void stopSignal(){final old=signal;signal=null;old?.close();}
-  Future<void> poll()async{
-      if(!mounted||busy||blocked||fetching||WidgetsBinding.instance.lifecycleState!=AppLifecycleState.resumed||ModalRoute.of(context)?.isCurrent!=true)return;
+  Future<void> poll({bool fromSignal=false})async{
+      if(!mounted||disposed||blocked||WidgetsBinding.instance.lifecycleState!=AppLifecycleState.resumed||ModalRoute.of(context)?.isCurrent!=true)return;
+      if(busy||fetching){if(fromSignal)signalPending=true;return;}
+      signalPending=false;
       final ticket=revision;
       fetching=true;
       try{
         final data=await widget.api.messages(widget.thread,room:widget.room,beforeId:beforeId);
         if(mounted&&!blocked&&ticket==revision)setState((){rows=data;disconnected=false;});
       }catch(e){if(mounted&&ticket==revision)handleChatError(e);}
-      finally{fetching=false;}
+      finally{fetching=false;if(signalPending&&!busy&&!blocked&&mounted)unawaited(poll());}
   }
   @override void didChangeAppLifecycleState(AppLifecycleState state){
     if(state!=AppLifecycleState.resumed){stopSignal();return;}
@@ -376,7 +386,7 @@ class _LinaChatState extends State<LinaChatPage> with WidgetsBindingObserver{
   Future<void> run(Future<void> Function() action)async{
     if(busy||blocked)return;revision++;setState((){busy=true;status='';});
     try{await action();}catch(e){handleChatError(e);}
-    finally{if(mounted)setState(()=>busy=false);}
+    finally{if(mounted){setState(()=>busy=false);if(signalPending&&!fetching&&!blocked)unawaited(poll());}}
   }
   Future<void> loadPage(int? cursor)async{
     final data=await widget.api.messages(widget.thread,room:widget.room,beforeId:cursor);

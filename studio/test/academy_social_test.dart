@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:studio/main.dart';
@@ -13,7 +16,40 @@ class _HistoryClient extends LinaSocialClient{
     return [for(var i=start;i<=end;i++){'message_id':i,'mine':true,'body':'Message $i'}];
   }
 }
+class _TestSocket extends Stream<dynamic> implements WebSocket {
+  final input=StreamController<dynamic>();
+  final sent=<Map<String,dynamic>>[];
+  @override StreamSubscription<dynamic> listen(void Function(dynamic)? onData,{Function? onError,void Function()? onDone,bool? cancelOnError})=>input.stream.listen(onData,onError:onError,onDone:onDone,cancelOnError:cancelOnError);
+  @override void add(dynamic data){sent.add(Map<String,dynamic>.from(jsonDecode(data as String) as Map));}
+  @override Future<dynamic> close([int? code,String? reason])=>input.close();
+  void incoming(Map<String,dynamic> frame)=>input.add(jsonEncode(frame));
+  @override dynamic noSuchMethod(Invocation invocation)=>super.noSuchMethod(invocation);
+}
 void main(){
+  test('private WebSocket joins, filters notifications and closes on server denial',()async{
+    final ws=_TestSocket(),states=<bool>[];
+    var updates=0;
+    const topic='realtime:lina-user:fixture';
+    final signal=LinaRealtimeSignal(Uri.parse('wss://example.invalid'),'test-token',topic,()=>updates++,states.add,connect:(_)async=>ws);
+    final done=signal.start();
+    await Future<void>.delayed(Duration.zero);
+    expect(ws.sent.single['event'],'phx_join');
+    expect(ws.sent.single['payload']['config']['private'],isTrue);
+    expect(ws.sent.single['payload']['access_token'],'test-token');
+    ws.incoming({'topic':topic,'event':'broadcast','payload':{'event':'changed'}});
+    await Future<void>.delayed(Duration.zero);
+    expect(updates,0);
+    ws.incoming({'topic':topic,'event':'phx_reply','ref':'1','payload':{'status':'ok'}});
+    await Future<void>.delayed(Duration.zero);
+    expect(states,[true]);expect(updates,1);
+    ws.incoming({'topic':'realtime:lina-user:other','event':'broadcast','payload':{'event':'changed'}});
+    ws.incoming({'topic':topic,'event':'broadcast','payload':{'event':'changed'}});
+    await Future<void>.delayed(Duration.zero);
+    expect(updates,2);
+    ws.incoming({'topic':topic,'event':'phx_error','payload':{}});
+    await done.timeout(const Duration(seconds:2));
+    expect(states,[true,false]);expect(signal.closed,isTrue);
+  });
   test('realtime invalidation only accepts the matching private topic and event',(){
     const topic='realtime:lina-user:test';
     expect(linaIsSignal({'topic':topic,'event':'broadcast','payload':{'event':'changed'}},topic),isTrue);

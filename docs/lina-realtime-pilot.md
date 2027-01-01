@@ -3,3 +3,6 @@ Private per-user topic with only an invalidation event, no message contents, IDs
 
 ## Deployment evidence
 Migration lina_closed_pilot_private_realtime applied successfully to the closed pilot. Catalog checks confirm both triggers, receive-only RLS policy, no authenticated direct SELECT/INSERT on message tables and no anonymous execution of signal functions. A transactional synthetic delivery test failed on missing broadcast row and rolled back; catalog shows no daily realtime.messages partitions. Supabase documents that a live WebSocket subscriber initializes the daily partitions, so no managed schema modifications are made. The next acceptance gate is actual authenticated WebSocket join and delivery between two invited test accounts, including negative tests and room delivery. Until then periodic authorized reads remain enabled. https://supabase.com/kb/troubleshooting/realtime-warn-sending-broadcast-message
+
+## Client hardening
+Match heartbeat replies by reference and reconnect on missing acknowledgement; queue a pending invalidation when an RPC is already active, so notification bursts do not wait unnecessarily for the periodic fallback. Added an injected WebSocket fixture test for private join, pre-join and wrong-topic rejection, valid notification and server denial. This is not a live-account test.
