@@ -6,6 +6,21 @@ import 'package:studio/learning.dart';
 void main(){
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(()=>SharedPreferences.setMockInitialValues({}));
+  test('suggested activity follows saved scores without treating missing as completed',()async{
+    final l=await Learning.load(),lesson=linaGlobalLessons.first;
+    expect(linaGlobalNextMode(l,'en',lesson),LinaGlobalMode.meaning);
+    await saveLinaGlobalBest(l,'en',lesson,6);
+    expect(linaGlobalNextMode(l,'en',lesson),LinaGlobalMode.writing);
+    await saveLinaGlobalBest(l,'en',lesson,6,writing:true);
+    await saveLinaGlobalListening(l,'en',lesson,6);
+    expect(linaGlobalNextMode(l,'en',lesson),LinaGlobalMode.grammar);
+    await saveLinaGlobalGrammar(l,'en',lesson,0);
+    expect(linaGlobalNextMode(l,'en',lesson),LinaGlobalMode.grammar);
+    expect(linaGlobalModeBest(l,'en',lesson,LinaGlobalMode.grammar),0);
+    await saveLinaGlobalGrammar(l,'en',lesson,3);
+    expect(linaGlobalNextMode(l,'en',lesson),isNull);
+    expect(linaGlobalNextMode(l,'fr',lesson),LinaGlobalMode.meaning);
+  });
   test('grammar bank covers all eight lessons, with independent language scores',()async{
     final l=await Learning.load(),lesson=linaGlobalLessons.first;
     expect(linaGlobalGrammarItems.keys.toSet(),linaGlobalLessons.map((l)=>l.id).toSet());
@@ -52,7 +67,10 @@ void main(){
     l.started=true;l.nativeLanguage='en';
     await tester.pumpWidget(KhutwaApp(learning:l));await tester.pumpAndSettle();
     expect(find.byType(LinaGlobalHome),findsOneWidget);
-    expect(find.text('Start or continue practice'),findsOneWidget);
+    expect(find.text('Suggested activity: Practice'),findsOneWidget);
+    final start=find.text('Start or continue practice');
+    if(start.evaluate().isEmpty)await tester.scrollUntilVisible(start,100,scrollable:find.byType(Scrollable).first);
+    expect(start,findsOneWidget);
     final arabic=find.text('Full course in Arabic');
     await tester.scrollUntilVisible(arabic,150,scrollable:find.byType(Scrollable).first);await tester.ensureVisible(arabic);
     await tester.tap(arabic);await tester.pumpAndSettle();

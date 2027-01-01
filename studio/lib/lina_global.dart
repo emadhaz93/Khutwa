@@ -259,6 +259,53 @@ int linaGlobalMastered(Learning l,String language)=>linaGlobalLessons.where((les
     linaGlobalListeningBest(l,language,lesson)==lesson.words.length&&
     linaGlobalGrammarBest(l,language,lesson)==linaGlobalGrammarItems[lesson.id]!.length).length;
 
+/// The four modes have separate best scores. Full marks describe these exercises,
+/// not a CEFR certification or a claim of general language proficiency.
+enum LinaGlobalMode { meaning, writing, listening, grammar }
+int linaGlobalModeTotal(LinaGlobalLesson lesson,LinaGlobalMode mode)=>
+  mode==LinaGlobalMode.grammar?linaGlobalGrammarItems[lesson.id]!.length:lesson.words.length;
+int? linaGlobalModeBest(Learning l,String language,LinaGlobalLesson lesson,LinaGlobalMode mode)=>switch(mode){
+  LinaGlobalMode.meaning=>linaGlobalBest(l,language,lesson),
+  LinaGlobalMode.writing=>linaGlobalBest(l,language,lesson,writing:true),
+  LinaGlobalMode.listening=>linaGlobalListeningBest(l,language,lesson),
+  LinaGlobalMode.grammar=>linaGlobalGrammarBest(l,language,lesson),
+};
+LinaGlobalMode? linaGlobalNextMode(Learning l,String language,LinaGlobalLesson lesson){
+  for(final mode in LinaGlobalMode.values){
+    if((linaGlobalModeBest(l,language,lesson,mode)??-1)<linaGlobalModeTotal(lesson,mode))return mode;
+  }
+  return null;
+}
+String linaGlobalModeLabel(String lang,LinaGlobalMode mode)=>switch(mode){
+  LinaGlobalMode.meaning=>linaGlobalCopy[lang]!.practice,
+  LinaGlobalMode.writing=>linaGlobalWritingLabel[lang]!,
+  LinaGlobalMode.listening=>linaGlobalListeningTitle[lang]!,
+  LinaGlobalMode.grammar=>linaGlobalGrammarPractice[lang]!,
+};
+const linaGlobalNextActivity={'ar':'النشاط المقترح','en':'Suggested activity','fr':'Activité conseillée','tr':'Önerilen alıştırma','es':'Actividad sugerida','de':'Empfohlene Übung'};
+const linaGlobalReviewActivity={'ar':'أعد التدريب أو راجع الكلمات','en':'Repeat practice or review words','fr':'Refaites un exercice ou révisez les mots','tr':'Alıştırmayı veya kelimeleri tekrar et','es':'Repite una actividad o repasa palabras','de':'Übung oder Wörter wiederholen'};
+const linaGlobalNotAttempted={'ar':'لم تبدأ بعد','en':'Not attempted','fr':'Pas encore essayé','tr':'Henüz denenmedi','es':'Sin intentar','de':'Noch nicht versucht'};
+class LinaGlobalSkillProgress extends StatelessWidget{
+  const LinaGlobalSkillProgress({super.key,required this.l,required this.language,required this.lesson});
+  final Learning l;
+  final String language;
+  final LinaGlobalLesson lesson;
+  @override Widget build(BuildContext context){
+    final next=linaGlobalNextMode(l,language,lesson);
+    return Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+      for(final mode in LinaGlobalMode.values)...[
+        Builder(builder:(context){
+          final best=linaGlobalModeBest(l,language,lesson,mode),total=linaGlobalModeTotal(lesson,mode);
+          return Padding(padding:const EdgeInsets.only(bottom:8),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+            Row(children:[Expanded(child:Text(linaGlobalModeLabel(language,mode))),const SizedBox(width:8),caption(best==null?linaGlobalNotAttempted[language]!:'$best / $total')]),
+            const SizedBox(height:4),progress((best??0)/total),
+          ]));
+        }),
+      ],
+      caption('${linaGlobalNextActivity[language]}: ${next==null?linaGlobalReviewActivity[language]:linaGlobalModeLabel(language,next)}'),
+    ]);
+  }
+}
 class LinaGlobalHomeCopy{
   const LinaGlobalHomeCopy(this.title,this.today,this.continueLabel,this.progressLabel,this.plan,this.arabic);
   final String title,today,continueLabel,progressLabel,plan,arabic;
@@ -287,6 +334,8 @@ class LinaGlobalHome extends StatelessWidget{
         const SizedBox(height:12),
         GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           caption(copy.today),const SizedBox(height:8),heading(lesson.titles[language]!),
+          const SizedBox(height:12),
+          LinaGlobalSkillProgress(l:l,language:language,lesson:lesson),
           const SizedBox(height:12),
           PrismAction(label:copy.continueLabel,onTap:openCourse,icon:Icons.play_arrow_rounded),
         ])),
@@ -338,7 +387,7 @@ class _LinaGlobalPageState extends State<LinaGlobalPage>{
       if(!await widget.l.prefs.setString(linaGlobalLanguageKey,value))throw StateError('Save failed');
       if(mounted)setState((){language=value;resetRound();});
     }catch(_){
-      if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Could not save language.')));
+      if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(linaGlobalSaveError[language]!)));
     }finally{if(mounted)setState(()=>busy=false);}
   }
   Future<void> advance()async{
