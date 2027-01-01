@@ -73,7 +73,7 @@ class AcademyDailyStudyPage extends StatefulWidget{
 class _AcademyDailyStudyPageState extends State<AcademyDailyStudyPage>{
   late final date=widget.date??DateTime.now();
   late DailyStudy session=loadDailyStudy(widget.l,date);
-  late int stage=session.complete?2:0;
+  late int stage=session.complete?2:session.marks.isNotEmpty?1:0;
   final input=TextEditingController();
   bool busy=false,translated=false,hint=false;
   bool? right;
@@ -89,11 +89,11 @@ class _AcademyDailyStudyPageState extends State<AcademyDailyStudyPage>{
     catch(_){if(mounted)setState(()=>status='تعذّر حفظ الجلسة. حاول مرة أخرى.');}
     finally{if(mounted)setState(()=>busy=false);}
   }
-  Future<void> check()async{
-    if(busy||right!=null||input.text.trim().isEmpty||session.complete)return;
+  Future<void> check({bool skipped=false})async{
+    if(busy||right!=null||(!skipped&&input.text.trim().isEmpty)||session.complete)return;
     FocusScope.of(context).unfocus();
     final index=session.marks.length;
-    final ok=acceptsMemoryWord(words[index],input.text);
+    final ok=!skipped&&acceptsMemoryWord(words[index],input.text);
     final next=DailyStudy(session.unit,session.limit,[...session.marks,ok]);
     setState((){busy=true;status='';});
     try{await saveDailyStudy(widget.l,date,next);if(mounted)setState((){session=next;answeredIndex=index;right=ok;});}
@@ -133,6 +133,7 @@ class _AcademyDailyStudyPageState extends State<AcademyDailyStudyPage>{
           if(right==null)TextButton(onPressed:()=>setState(()=>hint=!hint),child:Text(hint?'أخفِ التلميح':'تلميح')),
           if(hint&&right==null)caption('تبدأ بـ ${current.de.characters.first}'),
           TextField(controller:input,enabled:!busy&&right==null,textDirection:TextDirection.ltr,autocorrect:false,enableSuggestions:false,onChanged:(_)=>setState((){}),decoration:const InputDecoration(labelText:'Deutsch',border:OutlineInputBorder())),
+          if(right==null)TextButton(onPressed:busy?null:()=>check(skipped:true),child:const Text('لا أتذكر، أرني الإجابة')),
           if(right!=null)...[const Divider(),heading(right!?'أحسنت!':'راجع النموذج'),german(current.de),Text(current.ar),TextButton.icon(onPressed:()=>speak(context,current.de),icon:const Icon(Icons.volume_up_outlined),label:const Text('استمع'))],
         ])),
         const SizedBox(height:8),caption('النتيجة مستقلة عن درجة الدرس؛ قد توجد تعبيرات صحيحة أخرى غير النموذج.'),
@@ -154,6 +155,6 @@ class _AcademyDailyStudyPageState extends State<AcademyDailyStudyPage>{
     ])),
     bottomNavigationBar:stage!=1?null:SafeArea(child:Padding(padding:const EdgeInsets.all(12),child:PrismAction(
       label:right==null?'تحقق من الإجابة':session.complete?'نتيجة الجلسة':'الكلمة التالية',
-      onTap:busy?null:right!=null?next:input.text.trim().isNotEmpty?check:null,icon:Icons.arrow_forward_rounded))),
+      onTap:busy?null:right!=null?next:input.text.trim().isNotEmpty?()=>check():null,icon:Icons.arrow_forward_rounded))),
   )));
 }

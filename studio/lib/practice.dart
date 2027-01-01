@@ -335,13 +335,15 @@ class _DialoguePageState extends State<DialoguePage> {
 }
 
 class VocabularyPage extends StatefulWidget{
-  const VocabularyPage({super.key,required this.l,required this.words,this.smart=false});final Learning l;final List<WordCard> words;final bool smart;
+  const VocabularyPage({super.key,required this.l,required this.words,this.smart=false,this.allowRetry=true});final Learning l;final List<WordCard> words;final bool smart,allowRetry;
   @override State<VocabularyPage> createState()=>_VocabularyPageState();
 }
 class _VocabularyPageState extends State<VocabularyPage>{
   int at=0,known=0;
   bool reveal=false,saving=false,matched=false;
   late bool writing=widget.smart;
+  final missed=<WordCard>[];
+  bool retryOpened=false;
   final typed=TextEditingController();
   @override void dispose(){typed.dispose();super.dispose();}
 
@@ -374,12 +376,37 @@ class _VocabularyPageState extends State<VocabularyPage>{
       }
       return;
     }
-    if(mounted)setState((){if(yes)known++;at++;reveal=false;matched=false;typed.clear();saving=false;if(widget.smart)writing=at.isEven;});
+    if(mounted)setState((){if(yes)known++;else missed.add(word);at++;reveal=false;matched=false;typed.clear();saving=false;if(widget.smart)writing=at.isEven;});
   }
   @override Widget build(BuildContext context){
     final total=widget.words.length;
     if(at==total)return Scaffold(appBar:AppBar(title:const Text('المفردات')),body:ListView(padding:const EdgeInsets.all(20),children:[
-      const SizedBox(height:30),const CircleAvatar(radius:45,backgroundColor:mint,child:Icon(Icons.auto_awesome,color:teal,size:42)),const SizedBox(height:20),Text('أكملت مراجعة المفردات',textAlign:TextAlign.center,style:Theme.of(context).textTheme.headlineMedium),const SizedBox(height:15),panel(Column(children:[heading('$known / $total'),caption('بطاقات تذكرتها في هذه الجولة')])),const SizedBox(height:15),fullButton('العودة للمراجعة',()=>Navigator.pop(context))]));
+      const SizedBox(height:20),
+      LinaCoach(title:'أكملت مراجعة المفردات',message:known==total?'أحسنت! تذكرت جميع بطاقات هذه الجولة.':'كل محاولة تساعدك على التعلم. الكلمات الصعبة محفوظة للمراجعة.',mood:'cheer'),
+      const SizedBox(height:15),
+      panel(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+        heading('$known / $total'),caption('بطاقات تذكرتها في هذه الجولة'),
+        const SizedBox(height:8),if(total>0)progress(known/total),
+        if(missed.isNotEmpty)...[
+          const SizedBox(height:12),heading('كلمات تحتاج تدريبًا إضافيًا'),
+          for(final w in missed.take(5))Padding(padding:const EdgeInsets.only(top:8),child:Row(children:[
+            Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[german(w.german),Text(w.arabic)])),
+            IconButton(tooltip:'استمع',onPressed:()=>speak(context,w.german),icon:const Icon(Icons.volume_up_outlined)),
+          ])),
+          if(missed.length>5)caption('و ${missed.length-5} بطاقات أخرى محفوظة للمراجعة.'),
+        ],
+      ])),
+      const SizedBox(height:15),
+      if(widget.smart&&widget.allowRetry&&missed.isNotEmpty&&!retryOpened)...[
+        OutlinedButton.icon(onPressed:()async{
+          setState(()=>retryOpened=true);
+          await Navigator.push(context,MaterialPageRoute(builder:(_)=>VocabularyPage(l:widget.l,words:missed.take(5).toList(),smart:true,allowRetry:false)));
+        },icon:const Icon(Icons.refresh),label:const Text('جرّب الكلمات الصعبة مرة أخرى')),
+        const SizedBox(height:8),
+      ],
+      fullButton('العودة للمراجعة',()=>Navigator.pop(context)),
+      if(widget.smart)caption('حفظنا نتائجك. يمكنك أخذ استراحة والعودة عندما يناسبك.'),
+    ]));
     final w=widget.words[at];
     return Scaffold(appBar:AppBar(title:const Text('بطاقات المفردات')),body:ListView(key:ValueKey(at),padding:const EdgeInsets.all(20),children:[
       progress(at/total),const SizedBox(height:9),caption('${at+1} / $total'),const SizedBox(height:18),
@@ -387,7 +414,7 @@ class _VocabularyPageState extends State<VocabularyPage>{
       panel(Column(children:[
         const SizedBox(height:20),const Icon(Icons.style_outlined,color:teal,size:37),const SizedBox(height:16),
         if(writing) ...[
-          Text(w.arabic,textAlign:TextAlign.center,style:const TextStyle(fontSize:25,fontWeight:FontWeight.bold,color:teal)),
+          Text(w.arabic,textAlign:TextAlign.center,style:TextStyle(fontSize:25,fontWeight:FontWeight.bold,color:auroraAccent(context))),
           if(!reveal)...[
             const SizedBox(height:16),
             TextField(controller:typed,textDirection:TextDirection.ltr,autocorrect:false,enableSuggestions:false,
@@ -400,7 +427,7 @@ class _VocabularyPageState extends State<VocabularyPage>{
         ]else ...[
           german(w.german,size:30,weight:FontWeight.w800),
           const SizedBox(height:8),
-          if(reveal)Text(w.arabic,style:const TextStyle(fontSize:25,fontWeight:FontWeight.bold,color:teal))else caption('حاول تذكّر المعنى قبل الكشف'),
+          if(reveal)Text(w.arabic,style:TextStyle(fontSize:25,fontWeight:FontWeight.bold,color:auroraAccent(context)))else caption('حاول تذكّر المعنى قبل الكشف'),
         ],
         if(!writing||reveal)IconButton.filledTonal(onPressed:()=>speak(context,w.german),icon:const Icon(Icons.volume_up_rounded),tooltip:'استمع'),
         const SizedBox(height:20),
