@@ -30,12 +30,12 @@ class _LifeGuideState extends State<LifeGuide>{
         Positioned.fill(child:DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(colors:[navy.withValues(alpha:.65),navy.withValues(alpha:.95)])))),
         const Padding(padding:EdgeInsets.all(20),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('الألمانية في جيبك',style:TextStyle(fontSize:24,fontWeight:FontWeight.w800,color:Colors.white)),SizedBox(height:5),Text('احفظ العبارة لتظهر في بطاقات المراجعة',style:TextStyle(color:Colors.white70,fontSize:13))]))
       ])),const SizedBox(height:14),
-      TextField(onChanged:(v)=>setState(()=>query=v),decoration:InputDecoration(prefixIcon:const Icon(Icons.search),hintText:'ابحث بالعربية أو الألمانية',filled:true,fillColor:Colors.white,border:OutlineInputBorder(borderRadius:BorderRadius.circular(16)))),
+      TextField(onChanged:(v)=>setState(()=>query=v),decoration:InputDecoration(prefixIcon:const Icon(Icons.search),hintText:'ابحث بالعربية أو الألمانية',filled:true,fillColor:Theme.of(context).colorScheme.surfaceContainerHigh,border:OutlineInputBorder(borderRadius:BorderRadius.circular(16)))),
       const SizedBox(height:10),
       Wrap(spacing:6,runSpacing:4,children:[for(final entry in [('all','الكل'),('saved','المفضلة'),...phraseGroups.map((g)=>(g.id,g.name))])ChoiceChip(label:Text(entry.$2),selected:group==entry.$1,onSelected:(_)=>setState(()=>group=entry.$1))]),
       const SizedBox(height:12),caption('${visible.length} عبارة'),
       if(visible.isEmpty)const Padding(padding:EdgeInsets.all(20),child:Text('لا توجد عبارات مطابقة.')),
-      for(final p in visible)Padding(padding:const EdgeInsets.only(bottom:9),child:panel(Row(children:[IconButton.filledTonal(onPressed:()=>speak(context,p.de),icon:const Icon(Icons.volume_up_rounded),tooltip:'استمع'),const SizedBox(width:8),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[caption(p.group.name),german(p.de,size:16),const SizedBox(height:5),Text(p.ar)])),IconButton(onPressed:saving?null:()=>toggle(p.id),icon:Icon(widget.l.favorites.contains(p.id)?Icons.bookmark_rounded:Icons.bookmark_border_rounded,color:teal),tooltip:widget.l.favorites.contains(p.id)?'إزالة من المفضلة والبطاقات':'حفظ العبارة')]),padding:const EdgeInsets.all(10))),
+      for(final p in visible)Padding(padding:const EdgeInsets.only(bottom:9),child:panel(Row(children:[IconButton.filledTonal(onPressed:()=>speak(context,p.de),icon:const Icon(Icons.volume_up_rounded),tooltip:'استمع'),const SizedBox(width:8),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[caption(p.group.name),german(p.de,size:16),const SizedBox(height:5),Text(p.ar)])),IconButton(onPressed:saving?null:()=>toggle(p.id),icon:Icon(widget.l.favorites.contains(p.id)?Icons.bookmark_rounded:Icons.bookmark_border_rounded,color:auroraAccent(context)),tooltip:widget.l.favorites.contains(p.id)?'إزالة من المفضلة والبطاقات':'حفظ العبارة')]),padding:const EdgeInsets.all(10))),
     ])));
   }
 }
@@ -115,10 +115,10 @@ class _DailyHubState extends State<DailyHub> {
             icon:score!=null?Icons.home_outlined:Icons.play_arrow_rounded),
           const SizedBox(height:14),
           panel(Row(crossAxisAlignment:CrossAxisAlignment.start,children:[
-            const Icon(Icons.history_rounded,color:teal), const SizedBox(width:10),
+            Icon(Icons.history_rounded,color:auroraAccent(context)), const SizedBox(width:10),
             Expanded(child:Text(score!=null?'ستجد الأسئلة التي أخطأت فيها في «دفتر أخطائي». يتجدّد التحدّي غدًا.':
               'يمكنك الخروج والعودة في اليوم نفسه. تُحفظ نتيجة واحدة لكل مستوى، ولا يُحتسب التحدّي درسًا.',
-              style:const TextStyle(fontSize:14,height:1.65,color:ink))),
+              style:TextStyle(fontSize:14,height:1.65,color:auroraInk(context)))),
           ]),color:mint),
           if(history.isNotEmpty)...[
             const SizedBox(height:22),heading('نتائجك السابقة'),const SizedBox(height:9),
@@ -127,7 +127,7 @@ class _DailyHubState extends State<DailyHub> {
                 badge(entry.key.split(':').last),const SizedBox(width:12),
                 Expanded(child:Text(entry.key.split(':').first,textDirection:TextDirection.ltr)),
                 Text('${entry.value} / 5',textDirection:TextDirection.ltr,
-                  style:const TextStyle(fontWeight:FontWeight.bold,color:teal)),
+                  style:TextStyle(fontWeight:FontWeight.bold,color:auroraAccent(context))),
               ]))),
           ],
         ])))));

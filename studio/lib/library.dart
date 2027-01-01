@@ -42,22 +42,23 @@ class _StudioLibraryState extends State<StudioLibrary> {
   @override
   Widget build(BuildContext context) {
     final l = widget.l;
+    final scheme=Theme.of(context).colorScheme;
     final readings = l.forLevel(level, reading: true).where((u) =>
       [u.title, u.subtitle, ...u.pairs.expand((p) => p), ...u.words.expand((w) => w)]
           .join(' ').toLowerCase().contains(query)).toList();
     return Scaffold(appBar: AppBar(title: const Text('مكتبة خطوة')), body: SafeArea(child: Center(
       child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 600),
         child: ListView(padding: const EdgeInsets.fromLTRB(18, 6, 18, 28), children: [
-          Material(color: mint, borderRadius: BorderRadius.circular(18), child: Column(children: [
-            ListTile(leading: const Icon(Icons.headphones_rounded, color: teal),
+          Material(color: scheme.surfaceContainer, borderRadius: BorderRadius.circular(18), child: Column(children: [
+            ListTile(leading: Icon(Icons.headphones_rounded, color: auroraAccent(context)),
               title: const Text('حوارات مسموعة'), subtitle: const Text('صوت بشري مع ترجمة · دون إنترنت'),
               trailing: const Icon(Icons.chevron_left), onTap: () => visit(const ListeningLibrary())),
             const Divider(height: 1, indent: 16, endIndent: 16),
-            ListTile(leading: const Icon(Icons.video_library_outlined, color: teal),
+            ListTile(leading: Icon(Icons.video_library_outlined, color: auroraAccent(context)),
               title: const Text('دروس مصوّرة'), subtitle: const Text('فيديوهات تعليمية بالتسجيلات الأصلية'),
               trailing: const Icon(Icons.chevron_left), onTap: () => visit(AcademyCinemaHub(l:l))),
             const Divider(height: 1, indent: 16, endIndent: 16),
-            ListTile(leading: const Icon(Icons.school_outlined, color: teal),
+            ListTile(leading: Icon(Icons.school_outlined, color: auroraAccent(context)),
               title: const Text('مرجع القواعد'),
               subtitle: const Text('شرح الدروس بحسب المستوى والموضوع'),
               trailing: const Icon(Icons.chevron_left), onTap: () => visit(GrammarLibrary(l: l, initialLevel: level))),
@@ -68,18 +69,18 @@ class _StudioLibraryState extends State<StudioLibrary> {
           const SizedBox(height: 8),
           TextField(onChanged: (s) => setState(() => query = s.toLowerCase().trim()),
             decoration: InputDecoration(prefixIcon: const Icon(Icons.search),hintText:'ابحث بالعربية أو الألمانية',
-              filled: true, fillColor: Colors.white,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: const BorderSide(color: line)))),
+              filled: true, fillColor: scheme.surfaceContainerHigh,
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: BorderSide(color: scheme.outlineVariant)))),
           const SizedBox(height: 12),
           if (readings.isEmpty) caption('لا توجد قراءة مطابقة في هذا المستوى.'),
           for (final u in readings) Padding(padding: const EdgeInsets.only(bottom: 10),
-            child: Material(color: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(17),side: const BorderSide(color:line)),
+            child: Material(color: scheme.surfaceContainer, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(17),side: BorderSide(color:scheme.outlineVariant)),
               child: InkWell(borderRadius: BorderRadius.circular(17), onTap: () => visit(BriefPage(l: l, unit: u)),
                 child: Padding(padding: const EdgeInsets.all(14), child: Row(children: [
-                  Icon(l.completed.containsKey(u.id) ? Icons.check_circle : Icons.auto_stories, color: teal),
+                  Icon(l.completed.containsKey(u.id) ? Icons.check_circle : Icons.auto_stories, color: auroraAccent(context)),
                   const SizedBox(width: 13), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start,children:[
                     caption(u.kind == 'story' ? 'قصة' : 'مقال'), heading(u.title), german(u.subtitle, size: 14),
-                  ])), const Icon(Icons.chevron_left, color: muted),
+                  ])), Icon(Icons.chevron_left, color: auroraMuted(context)),
                 ]))))),
         ])),
     )));
