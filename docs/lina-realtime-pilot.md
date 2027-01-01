@@ -6,3 +6,6 @@ Migration lina_closed_pilot_private_realtime applied successfully to the closed 
 
 ## Client hardening
 Match heartbeat replies by reference and reconnect on missing acknowledgement; queue a pending invalidation when an RPC is already active, so notification bursts do not wait unnecessarily for the periodic fallback. Added an injected WebSocket fixture test for private join, pre-join and wrong-topic rejection, valid notification and server denial. This is not a live-account test.
+
+## Additional database verification
+A rollback-only SQL test with three synthetic accounts passed authorized private send/read, block revocation and disabled-membership denial. No test accounts or test messages were retained. This does not prove live broadcast delivery. A dedicated Flutter regression workflow now runs on this branch independently of the Android release queue, testing the socket fixture, social access, placement and OCR timeout; its results are pending.
