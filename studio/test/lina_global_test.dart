@@ -6,13 +6,16 @@ import 'package:studio/learning.dart';
 void main(){
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(()=>SharedPreferences.setMockInitialValues({}));
-  test('three dialogues contain nine localized turns and preserve independent scores',()async{
+  test('eight dialogues contain 24 localized turns and preserve independent scores',()async{
     final l=await Learning.load(),lesson=linaGlobalLessons.first;
-    expect(linaGlobalDialogues.values.expand((v)=>v).length,9);
+    expect(linaGlobalDialogues.keys.toSet(),linaGlobalLessons.map((v)=>v.id).toSet());
+    expect(linaGlobalDialogues.values.expand((v)=>v).length,24);
+    expect(linaGlobalDialogues.values.every((v)=>v.length==3),isTrue);
     for(final turn in linaGlobalDialogues.values.expand((v)=>v)){
       expect(turn.options.toSet().length,3);
       expect(turn.correct,inInclusiveRange(0,2));
       expect(turn.meanings.keys.toSet(),linaGlobalLanguages.keys.toSet());
+      expect(turn.meanings.values.every((v)=>v.trim().isNotEmpty),isTrue);
     }
     await saveLinaGlobalDialogue(l,'en',lesson,3);
     await saveLinaGlobalDialogue(l,'en',lesson,1);
