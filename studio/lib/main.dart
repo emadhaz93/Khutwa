@@ -31,6 +31,7 @@ part 'dashboard.dart';
 part 'aurora_identity.dart';
 part 'prism_art.dart';
 part 'prism_onboarding.dart';
+part 'lina_global.dart';
 part 'prism_placement.dart';
 part 'lina_guided.dart';
 part 'academy_listening.dart';
@@ -290,6 +291,7 @@ class _ShellState extends State<Shell>{
       WeekPulse(l:l),
       const SizedBox(height:10),
       sectionLink('الحفظ السريع','٣ كلمات من درس اليوم أو من مراجعاتك',Icons.bolt_rounded,()=>openExtra(QuickWords(l:l))),
+      sectionLink('Learn German · Global','Choose your learning language',Icons.language,()=>openExtra(LinaGlobalPage(l:l))),
       if(l.level=='A1'&&draft==null&&done==0&&nextFoundationTopic(l)!=null)...[
         const SizedBox(height:8),
         GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.school_outlined),

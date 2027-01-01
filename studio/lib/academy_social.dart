@@ -18,6 +18,12 @@ class SocialFailure implements Exception{
   final int status;
 }
 typedef SocialRow=Map<String,dynamic>;
+List<SocialRow> linaFilterFriends(List<SocialRow> rows,int filter)=>rows.where((r)=>switch(filter){
+  1=>r['state']=='accepted',
+  2=>r['state']=='pending'&&r['incoming']==true,
+  3=>r['state']=='pending'&&r['incoming']==false,
+  _=>true,
+}).toList(growable:false);
 List<SocialRow> socialRows(dynamic value){
   if(value is! List)throw const FormatException('Unexpected response');
   return value.map((v)=>Map<String,dynamic>.from(v as Map)).toList();
@@ -131,10 +137,11 @@ class _AcademySocialPageState extends State<AcademySocialPage>{
   String? verifiedEmail;
   SocialRow? profile;
   List<SocialRow> friends=[],rooms=[];
+  int friendFilter=0;
   String status='',level='A1';
   bool get participating=>profile?['partner_opt_in']==true&&profile?['discoverable']==true;
   @override void dispose(){resendTimer?.cancel();api.dispose();for(final c in [email,otp,username,search]){c.dispose();}super.dispose();}
-  void reset(){resendTimer?.cancel();resendAfter=null;allowed=false;profile=null;friends=[];rooms=[];sent=false;verifiedEmail=null;otp.clear();email.clear();username.clear();search.clear();status='';}
+  void reset(){friendFilter=0;resendTimer?.cancel();resendAfter=null;allowed=false;profile=null;friends=[];rooms=[];sent=false;verifiedEmail=null;otp.clear();email.clear();username.clear();search.clear();status='';}
   Future<void> run(Future<void> Function() action)async{
     if(busy)return;setState(()=>busy=true);
     try{await action();}catch(e){if(mounted)setState((){if(!api.signedIn&&profile!=null)reset();status=socialError(e);});}
@@ -208,14 +215,19 @@ class _AcademySocialPageState extends State<AcademySocialPage>{
           PrismAction(label:'أرسل طلب صداقة',icon:Icons.person_add,onTap:busy?null:()=>run(()async{await api.requestFriend(search.text.trim().toLowerCase());await load();if(mounted)setState(()=>status='تمت معالجة الطلب. سيظهر في القائمة إن كان متاحًا.');})),
         ],
         Row(children:[Expanded(child:heading('الأصدقاء والطلبات')),IconButton(tooltip:'حدّث القائمة',onPressed:busy?null:()=>run(load),icon:const Icon(Icons.refresh))]),
-        for(final f in friends)GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+        Wrap(spacing:6,runSpacing:4,children:[
+          for(final entry in ['الكل','الأصدقاء','طلبات واردة','طلبات صادرة'].indexed)
+            ChoiceChip(label:Text(entry.$2),selected:friendFilter==entry.$1,onSelected:busy?null:(_)=>setState(()=>friendFilter=entry.$1)),
+        ]),
+        const SizedBox(height:8),
+        for(final f in linaFilterFriends(friends,friendFilter))GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           Text('@${f['username']}'),
           caption(f['state']=='accepted'?'صديق':f['state']=='declined'?'مرفوض':f['incoming']==true?'طلب وارد':'بانتظار الموافقة'),
           if(participating&&f['state']=='pending'&&f['incoming']==true)Wrap(children:[TextButton(onPressed:busy?null:()=>run(()async{await api.reply(f['request_id'] as int,true);await load();}),child:const Text('قبول')),TextButton(onPressed:busy?null:()=>run(()async{await api.reply(f['request_id'] as int,false);await load();}),child:const Text('رفض'))]),
           if(participating&&f['state']=='accepted')TextButton.icon(onPressed:busy?null:()=>openChat(f['request_id'] as int,'@${f['username']}'),icon:const Icon(Icons.chat_bubble_outline),label:const Text('افتح المحادثة')),
           TextButton(onPressed:busy?null:()=>block(f['request_id'] as int),child:const Text('حظر')),
         ])),
-        if(friends.isEmpty)caption('لا توجد طلبات أو أصدقاء.'),
+        if(linaFilterFriends(friends,friendFilter).isEmpty)caption('لا توجد عناصر في هذه القائمة.'),
         if(participating)...[
           GlassPanel(child:ListTile(title:const Text('Lina Online Cup'),subtitle:caption('بطولة أسبوعية تجريبية حسب المستوى'),leading:const Icon(Icons.emoji_events_outlined),onTap:busy?null:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyOnlineCup(api:api))))),
           heading('غرف مستوى اللغة الألمانية'),
