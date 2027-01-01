@@ -32,6 +32,29 @@ void main(){
     expect(linaGlobalBest(l,'en',linaGlobalLessons[1]),isNull);
     expect(l.completed,isEmpty);
   });
+  test('writing accepts German keyboard substitutions and stores a separate score',()async{
+    final l=await Learning.load(),lesson=linaGlobalLessons.first;
+    expect(linaGlobalAcceptsWriting(lesson.words[2],'Wie heissen Sie?'),isTrue);
+    expect(linaGlobalAcceptsWriting(lesson.words[2],''),isFalse);
+    expect(linaGlobalAcceptsWriting(lesson.words[2],'Wie geht es Ihnen?'),isFalse);
+    await saveLinaGlobalBest(l,'en',lesson,4,writing:true);
+    expect(linaGlobalBest(l,'en',lesson),isNull);
+    expect(linaGlobalBest(await Learning.load(),'en',lesson,writing:true),4);
+  });
+  testWidgets('international writing hides the answer until recall or skip',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    await l.prefs.setString(linaGlobalLanguageKey,'en');
+    await tester.pumpWidget(MaterialApp(home:LinaGlobalPage(l:l)));await tester.pumpAndSettle();
+    final begin=find.text('Recall and write in German');
+    await tester.scrollUntilVisible(begin,200,scrollable:find.byType(Scrollable).first);await tester.ensureVisible(begin);
+    await tester.tap(begin);await tester.pumpAndSettle();
+    expect(find.text('Guten Morgen!'),findsNothing);
+    final skip=find.text('I don’t remember');
+    await tester.scrollUntilVisible(skip,150,scrollable:find.byType(Scrollable).first);await tester.ensureVisible(skip);
+    await tester.tap(skip);await tester.pumpAndSettle();
+    expect(find.text('Guten Morgen!'),findsOneWidget);
+    expect(tester.takeException(),isNull);
+  });
   testWidgets('language choice changes starter explanations and persists',(tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!;
     await tester.pumpWidget(MaterialApp(home:LinaGlobalPage(l:l)));await tester.pumpAndSettle();

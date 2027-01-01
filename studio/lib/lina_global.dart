@@ -69,16 +69,22 @@ const linaGlobalLessons=[
     LinaGlobalWord("Ich lerne Deutsch.",{"ar":"أنا أتعلم الألمانية.","en":"I am learning German.","fr":"J’apprends l’allemand.","tr":"Almanca öğreniyorum.","es":"Estoy aprendiendo alemán.","de":"Ich übe die deutsche Sprache."}),
   ]),
 ];
-String linaGlobalScoreKey(String language,LinaGlobalLesson lesson)=>'studio.lina.global.score.v1.$language.${lesson.id}';
-int? linaGlobalBest(Learning l,String language,LinaGlobalLesson lesson){
-  final n=l.prefs.getInt(linaGlobalScoreKey(language,lesson));
+String linaGlobalScoreKey(String language,LinaGlobalLesson lesson,{bool writing=false})=>writing?'studio.lina.global.writing.v1.$language.${lesson.id}':'studio.lina.global.score.v1.$language.${lesson.id}';
+int? linaGlobalBest(Learning l,String language,LinaGlobalLesson lesson,{bool writing=false}){
+  final n=l.prefs.getInt(linaGlobalScoreKey(language,lesson,writing:writing));
   return n!=null&&n>=0&&n<=lesson.words.length?n:null;
 }
-Future<void> saveLinaGlobalBest(Learning l,String language,LinaGlobalLesson lesson,int score)async{
+Future<void> saveLinaGlobalBest(Learning l,String language,LinaGlobalLesson lesson,int score,{bool writing=false})async{
   if(!linaGlobalLanguages.containsKey(language)||score<0||score>lesson.words.length)throw ArgumentError('Invalid score');
-  final best=math.max(score,linaGlobalBest(l,language,lesson)??0);
-  if(!await l.prefs.setInt(linaGlobalScoreKey(language,lesson),best))throw StateError('Save failed');
+  final best=math.max(score,linaGlobalBest(l,language,lesson,writing:writing)??0);
+  if(!await l.prefs.setInt(linaGlobalScoreKey(language,lesson,writing:writing),best))throw StateError('Save failed');
 }
+bool linaGlobalAcceptsWriting(LinaGlobalWord word,String response)=>response.trim().isNotEmpty&&Exercise({'kind':'write','q':'','answer':word.de,'why':''}).accepts(response);
+const linaGlobalWritingLabel={'ar':'استرجع واكتب بالألمانية','en':'Recall and write in German','fr':'Retrouvez et écrivez en allemand','tr':'Hatırla ve Almanca yaz','es':'Recuerda y escribe en alemán','de':'Erinnere dich und schreibe auf Deutsch'};
+const linaGlobalCheck={'ar':'تحقق من الإجابة','en':'Check answer','fr':'Vérifier la réponse','tr':'Cevabı kontrol et','es':'Comprobar respuesta','de':'Antwort prüfen'};
+const linaGlobalForgot={'ar':'لا أتذكر','en':'I don’t remember','fr':'Je ne me souviens pas','tr':'Hatırlamıyorum','es':'No lo recuerdo','de':'Ich weiß es nicht mehr'};
+const linaGlobalModel={'ar':'النموذج المقترح','en':'Model answer','fr':'Réponse modèle','tr':'Örnek cevap','es':'Respuesta modelo','de':'Musterantwort'};
+const linaGlobalCompare={'ar':'قارن بالنموذج؛ قد توجد صياغات صحيحة أخرى.','en':'Compare with the model; other valid answers may exist.','fr':'Comparez au modèle ; d’autres réponses peuvent être valables.','tr':'Örnekle karşılaştır; başka doğru cevaplar olabilir.','es':'Compara con el modelo; puede haber otras respuestas válidas.','de':'Vergleiche mit dem Muster; andere richtige Antworten sind möglich.'};
 const linaGlobalSectionTitle={'ar':'دروس البداية','en':'Starter lessons','fr':'Leçons de base','tr':'Başlangıç dersleri','es':'Lecciones iniciales','de':'Einstiegslektionen'};
 const linaGlobalSaveError={'ar':'تعذّر الحفظ. حاول مجددًا.','en':'Could not save. Try again.','fr':'Enregistrement impossible. Réessayez.','tr':'Kaydedilemedi. Tekrar deneyin.','es':'No se pudo guardar. Inténtalo de nuevo.','de':'Speichern fehlgeschlagen. Versuche es erneut.'};
 String linaGlobalLanguage(Learning l){
@@ -97,24 +103,33 @@ class _LinaGlobalPageState extends State<LinaGlobalPage>{
   LinaGlobalLesson get lesson=>linaGlobalLessons[lessonIndex];
   List<LinaGlobalWord> get words=>lesson.words;
   String status='';
-  bool practice=false,correct=false,busy=false;
+  bool practice=false,correct=false,busy=false,writing=false,checked=false;
+  final typed=TextEditingController();
   String? chosen;
+  @override void dispose(){typed.dispose();super.dispose();}
+  void resetRound(){index=0;score=0;practice=false;correct=false;checked=false;chosen=null;status='';typed.clear();}
+  void begin(bool mode){if(busy)return;setState((){resetRound();writing=mode;practice=true;});}
+  void checkWriting({bool skip=false}){
+    if(busy||checked||(!skip&&typed.text.trim().isEmpty))return;
+    FocusScope.of(context).unfocus();
+    setState((){checked=true;correct=!skip&&linaGlobalAcceptsWriting(words[index],typed.text);if(correct)score++;});
+  }
   Future<void> select(String value)async{
     if(busy||!linaGlobalLanguages.containsKey(value))return;
     setState(()=>busy=true);
     try{
       if(!await widget.l.prefs.setString(linaGlobalLanguageKey,value))throw StateError('Save failed');
-      if(mounted)setState((){language=value;index=0;score=0;practice=false;correct=false;chosen=null;status='';});
+      if(mounted)setState((){language=value;resetRound();});
     }catch(_){
       if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Could not save language.')));
     }finally{if(mounted)setState(()=>busy=false);}
   }
   Future<void> advance()async{
-    if(busy||!correct)return;
-    if(index+1<words.length){setState((){index++;correct=false;chosen=null;});return;}
+    if(busy||!(writing?checked:correct))return;
+    if(index+1<words.length){setState((){index++;correct=false;checked=false;chosen=null;typed.clear();});return;}
     setState((){busy=true;status='';});
     try{
-      await saveLinaGlobalBest(widget.l,language,lesson,score);
+      await saveLinaGlobalBest(widget.l,language,lesson,score,writing:writing);
       if(mounted)setState(()=>index++);
     }catch(_){if(mounted)setState(()=>status=linaGlobalSaveError[language]!);}
     finally{if(mounted)setState(()=>busy=false);}
@@ -138,25 +153,47 @@ class _LinaGlobalPageState extends State<LinaGlobalPage>{
           heading(linaGlobalSectionTitle[language]!),
           const SizedBox(height:8),
           Wrap(spacing:6,runSpacing:4,children:[for(final e in linaGlobalLessons.indexed)
-            ChoiceChip(label:Text('${e.$1+1}. ${e.$2.titles[language]}'),selected:lessonIndex==e.$1,onSelected:busy?null:(_)=>setState((){lessonIndex=e.$1;index=0;score=0;correct=false;chosen=null;status='';}))]),
+            ChoiceChip(label:Text('${e.$1+1}. ${e.$2.titles[language]}'),selected:lessonIndex==e.$1,onSelected:busy?null:(_)=>setState((){lessonIndex=e.$1;resetRound();}))]),
         ],
         const SizedBox(height:8),
         heading(lesson.titles[language]!),
-        if(linaGlobalBest(widget.l,language,lesson) case final best?)caption('$best / ${words.length}'),
+        if(linaGlobalBest(widget.l,language,lesson) case final best?)caption('${copy.practice}: $best / ${words.length}'),
+        if(linaGlobalBest(widget.l,language,lesson,writing:true) case final best?)caption('${linaGlobalWritingLabel[language]}: $best / ${words.length}'),
         if(!practice)...[
           for(final w in words)Padding(padding:const EdgeInsets.only(top:8),child:GlassPanel(child:Row(children:[
             Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[german(w.de),Text(w.meanings[language]!) ])),
             IconButton(tooltip:copy.listen,onPressed:()=>speak(context,w.de),icon:const Icon(Icons.volume_up_outlined)),
           ]))),
           const SizedBox(height:12),
-          PrismAction(label:copy.practice,icon:Icons.play_arrow_rounded,onTap:busy?null:()=>setState(()=>practice=true)),
+          PrismAction(label:copy.practice,icon:Icons.play_arrow_rounded,onTap:busy?null:()=>begin(false)),
+          const SizedBox(height:8),
+          OutlinedButton.icon(onPressed:busy?null:()=>begin(true),icon:const Icon(Icons.edit_outlined),label:Text(linaGlobalWritingLabel[language]!)),
         ]else if(done)...[
           GlassPanel(child:Column(children:[Icon(Icons.check_circle_outline,size:48,color:auroraAccent(context)),heading(copy.done),Text('$score / ${words.length}')])),
-          const SizedBox(height:12),OutlinedButton(onPressed:()=>setState((){practice=false;index=0;score=0;correct=false;chosen=null;}),child:Text(linaGlobalSectionTitle[language]!)),
+          const SizedBox(height:12),OutlinedButton(onPressed:()=>setState(resetRound),child:Text(linaGlobalSectionTitle[language]!)),
         ]else...[
           progress(index/words.length),
           const SizedBox(height:10),
           GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+            if(writing)...[
+              heading(linaGlobalWritingLabel[language]!),
+              Text(word!.meanings[language]!,style:const TextStyle(fontSize:20)),
+              const SizedBox(height:8),
+              TextField(controller:typed,enabled:!checked&&!busy,textDirection:TextDirection.ltr,
+                autocorrect:false,enableSuggestions:false,onChanged:(_)=>setState((){}),
+                decoration:const InputDecoration(labelText:'Deutsch',border:OutlineInputBorder())),
+              if(!checked)...[
+                const SizedBox(height:8),
+                FilledButton(onPressed:typed.text.trim().isEmpty?null:()=>checkWriting(),child:Text(linaGlobalCheck[language]!)),
+                TextButton(onPressed:()=>checkWriting(skip:true),child:Text(linaGlobalForgot[language]!)),
+              ]else...[
+                const SizedBox(height:8),
+                Text(correct?copy.correct:linaGlobalCompare[language]!),
+                caption(linaGlobalModel[language]!),
+                german(word!.de,size:22),
+                TextButton.icon(onPressed:()=>speak(context,word!.de),icon:const Icon(Icons.volume_up_outlined),label:Text(copy.listen)),
+              ],
+            ]else...[
             german(word!.de,size:25),
             const SizedBox(height:8),
             for(final option in options)OutlinedButton(onPressed:correct?null:()=>setState((){
@@ -164,8 +201,9 @@ class _LinaGlobalPageState extends State<LinaGlobalPage>{
               chosen=option;correct=option==word.meanings[language];
             }),child:Text(option)),
             if(chosen!=null)Text(correct?copy.correct:copy.retry),
+            ],
             if(status.isNotEmpty)Text(status),
-            if(correct)PrismAction(label:copy.next,icon:Icons.arrow_forward,onTap:busy?null:advance),
+            if(writing?checked:correct)PrismAction(label:copy.next,icon:Icons.arrow_forward,onTap:busy?null:advance),
           ])),
         ],
       ]))),
