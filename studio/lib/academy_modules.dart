@@ -130,6 +130,16 @@ class _AcademyModuleHubState extends State<AcademyModuleHub>{
       LinaCoach(title:widget.exam?'اختبر فهمك وكتابتك':'تواصل في بيئة العمل',
         message:widget.exam?'نماذج تدريبية أصلية قصيرة. النتيجة والتصحيح بعد الانتهاء، وليست امتحانات Goethe أو telc الرسمية ولا شهادة مستوى.':'مواقف لغوية للتواصل في العمل والدراسة. لا تقدم اعتمادًا مهنيًا أو تعليمات طبية أو هندسية.',mood:'welcome'),
       const SizedBox(height:12),
+      if(widget.exam)...[
+        GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          heading('Lina Exam Room'),
+          caption('محاكاة مصغّرة بأربع مهارات · مؤقت · تسليم وتصحيح منفصل'),
+          const SizedBox(height:8),
+          PrismAction(label:'ادخل قاعة الامتحان',icon:Icons.timer_outlined,
+            onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>LinaExamHub(l:widget.l)))),
+        ])),
+        const SizedBox(height:10),
+      ],
       if(widget.exam)OutlinedButton.icon(onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyCheckPage(l:widget.l))),icon:const Icon(Icons.assignment_outlined),label:const Text('اختبار الأساسيات A1')),
       for(final m in academyModulesFor(widget.exam))Padding(padding:const EdgeInsets.only(bottom:10),child:GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
         Row(children:[Expanded(child:heading(m.title)),badge(m.band)]),

@@ -1,0 +1,243 @@
+part of 'main.dart';
+
+/// Original mini mocks. Not official exams or calibrated CEFR assessments.
+class LinaExamContent{
+  const LinaExamContent(this.band,this.minutes,this.audio,this.listening,this.writing,this.speaking);
+  final String band,audio,writing,speaking;
+  final int minutes;
+  final List<AcademyModuleItem> listening;
+  List<AcademyModuleItem> get reading=>academyModulesFor(true).firstWhere((m)=>m.band==band).items.where((i)=>i.passage.isNotEmpty&&!i.written).toList();
+  List<AcademyModuleItem> get objective=>[...reading,...listening];
+  int get count=>objective.length+2;
+}
+const linaExamForms=[
+  LinaExamContent('A1',12,'Guten Tag. Der Kurs beginnt morgen um acht Uhr. Bitte bringen Sie einen Stift mit.',[
+    AcademyModuleItem('','Wann beginnt der Kurs?',['Um sieben Uhr','Um acht Uhr','Um neun Uhr'],'Um acht Uhr','Der Kurs beginnt um acht Uhr.',[]),
+    AcademyModuleItem('','Was soll man mitbringen?',['Ein Buch','Eine Tasche','Einen Stift'],'Einen Stift','Bitte bringen Sie einen Stift mit.',[]),
+  ],'Schreiben Sie eine kurze Nachricht an Ihre Freundin: Sie kommen am Samstag. Nennen Sie die Uhrzeit und fragen Sie nach der Adresse.','Stellen Sie sich vor: Name, Herkunft, Wohnort und ein Hobby.'),
+  LinaExamContent('A2',15,'Wegen einer Reparatur bleibt das Schwimmbad heute geschlossen. Morgen öffnet es wieder um zehn Uhr. Bereits gekaufte Eintrittskarten gelten auch morgen.',[
+    AcademyModuleItem('','Warum ist das Schwimmbad geschlossen?',['Wegen einer Reparatur','Wegen eines Feiertags','Wegen schlechten Wetters'],'Wegen einer Reparatur','Wegen einer Reparatur bleibt es geschlossen.',[]),
+    AcademyModuleItem('','Was gilt für gekaufte Karten?',['Sie sind ungültig','Sie gelten auch morgen','Man muss neue kaufen'],'Sie gelten auch morgen','Die Karten gelten auch morgen.',[]),
+  ],'Schreiben Sie Ihrem Vermieter: Die Heizung ist kaputt. Beschreiben Sie das Problem, schlagen Sie einen Termin vor und bitten Sie um eine Antwort.','Erzählen Sie von einem Ausflug: Wohin sind Sie gefahren, was haben Sie gemacht und wie hat es Ihnen gefallen?'),
+  LinaExamContent('B1',20,'Die Stadtbibliothek bietet ab Februar einen kostenlosen Bewerbungskurs an. Anmelden kann man sich bis zum zwanzigsten Januar. Wer keinen Computer hat, kann vor Ort einen benutzen. Die Teilnahme ist auf zwölf Personen begrenzt.',[
+    AcademyModuleItem('','Was müssen Interessierte tun?',['Bis 20. Januar anmelden','Im Februar bezahlen','Einen Computer kaufen'],'Bis 20. Januar anmelden','Die Anmeldung endet am 20. Januar.',[]),
+    AcademyModuleItem('','Was wird für Personen ohne Computer angeboten?',['Ein Gerät vor Ort','Ein kostenloses Handy','Ein Kurs zu Hause'],'Ein Gerät vor Ort','Man kann vor Ort einen Computer benutzen.',[]),
+  ],'Schreiben Sie eine E-Mail an die Kursleitung: Erklären Sie Ihr Interesse, beschreiben Sie Ihre bisherige Erfahrung und fragen Sie nach den Unterrichtszeiten.','Sollten öffentliche Verkehrsmittel günstiger sein? Nennen Sie Ihre Meinung, zwei Gründe und ein Beispiel.'),
+  LinaExamContent('B2',25,'Ein Betrieb testet die Vier-Tage-Woche zunächst in zwei Abteilungen. Die Beschäftigten berichten von weniger Stress, doch die Kundenzufriedenheit wurde noch nicht ausgewertet. Die Geschäftsleitung will deshalb vor einer Ausweitung weitere Daten sammeln.',[
+    AcademyModuleItem('','Welche Aussage trifft zu?',['Alle Abteilungen nehmen teil','Der Versuch ist begrenzt','Das Modell wurde abgeschafft'],'Der Versuch ist begrenzt','Zunächst nehmen zwei Abteilungen teil.',[]),
+    AcademyModuleItem('','Warum wird noch nicht ausgeweitet?',['Weil Daten fehlen','Weil niemand teilnehmen möchte','Weil Stress gestiegen ist'],'Weil Daten fehlen','Die Kundenzufriedenheit wurde noch nicht ausgewertet.',[]),
+  ],'Verfassen Sie eine Stellungnahme zur Vier-Tage-Woche. Wägen Sie Vorteile und Risiken ab, nennen Sie Bedingungen und ziehen Sie ein begründetes Fazit.','Vergleichen Sie Präsenzunterricht und Onlineunterricht. Erläutern Sie Vor- und Nachteile und schlagen Sie eine sinnvolle Kombination vor.'),
+  LinaExamContent('C1',30,'Eine Untersuchung deutet darauf hin, dass flexible Lernzeiten die Motivation fördern könnten. Allerdings beruht sie auf freiwilligen Angaben einer kleinen Stichprobe. Die Forschenden betonen, dass keine kausalen Schlüsse möglich sind, und empfehlen eine kontrollierte Folgestudie.',[
+    AcademyModuleItem('','Welche Einschränkung wird genannt?',['Keine kausalen Schlüsse möglich','Die Daten wurden gefälscht','Die Motivation wurde nicht erwähnt'],'Keine kausalen Schlüsse möglich','Die Studie erlaubt keine kausalen Schlüsse.',[]),
+    AcademyModuleItem('','Welche Maßnahme empfehlen die Forschenden?',['Sofortige allgemeine Einführung','Eine kontrollierte Folgestudie','Verzicht auf Forschung'],'Eine kontrollierte Folgestudie','Eine kontrollierte Folgestudie soll folgen.',[]),
+  ],'Verfassen Sie eine kritische Stellungnahme zur Nutzung digitaler Lernplattformen. Unterscheiden Sie empirische Befunde, plausible Annahmen und offene Fragen. Entwickeln Sie eine begründete Empfehlung.','Erörtern Sie, unter welchen Voraussetzungen künstliche Intelligenz die Bildung verbessern kann. Gehen Sie auf Grenzen, Gegenargumente und Verantwortlichkeiten ein.'),
+  LinaExamContent('C2',35,'Die Kommission hält die Reform insofern für tragfähig, als sie Zuständigkeiten klärt. Daraus lässt sich jedoch weder eine generelle Effizienzsteigerung noch eine gerechtere Verteilung ableiten. Eine abschließende Beurteilung setzt voraus, dass auch unbeabsichtigte Folgen untersucht werden.',[
+    AcademyModuleItem('','Worauf ist das positive Urteil beschränkt?',['Auf geklärte Zuständigkeiten','Auf eine gerechtere Verteilung','Auf sämtliche Folgen'],'Auf geklärte Zuständigkeiten','Insofern als beschränkt das Urteil auf diesen Aspekt.',[]),
+    AcademyModuleItem('','Was verlangt die Kommission vor dem abschließenden Urteil?',['Auch unbeabsichtigte Folgen untersuchen','Die Reform sofort widerrufen','Nur die Effizienz messen'],'Auch unbeabsichtigte Folgen untersuchen','Die Beurteilung setzt diese Untersuchung voraus.',[]),
+  ],'Schreiben Sie einen differenzierten Kommentar zu einer Reform, die Verfahrensabläufe vereinfacht, deren gesellschaftliche Auswirkungen aber offen sind. Trennen Sie Bewertungskriterien, Evidenz und Schlussfolgerungen.','Verteidigen Sie eine nuancierte Position zur Rolle öffentlicher Institutionen bei technologischen Umbrüchen. Antizipieren Sie einen starken Einwand und reagieren Sie präzise darauf.'),
+];
+({int reading,int listening}) linaExamScore(LinaExamContent form,List<String> responses){
+  if(responses.length!=form.count)throw ArgumentError('Incomplete response list');
+  final reading=form.reading;
+  return (reading:reading.indexed.where((e)=>e.$2.accepts(responses[e.$1])).length,
+    listening:form.listening.indexed.where((e)=>e.$2.accepts(responses[reading.length+e.$1])).length);
+}
+int linaExamSeconds(DateTime deadline,DateTime now)=>math.max(0,(deadline.difference(now).inMilliseconds/1000).ceil());
+String linaExamResultKey(LinaExamContent f)=>'studio.lina.exam-room.v1.${f.band}';
+Future<void> saveLinaExamResult(Learning l,LinaExamContent f,List<String> responses,{required bool spoke,required bool expired})async{
+  final score=linaExamScore(f,responses);
+  final ok=await l.prefs.setString(linaExamResultKey(f),jsonEncode({
+    'reading':score.reading,'listening':score.listening,'writingSubmitted':responses[f.objective.length].trim().isNotEmpty,
+    'speakingSelfReported':spoke,'expired':expired,'date':Learning.date(DateTime.now()),
+  }));
+  if(!ok)throw StateError('Save failed');
+}
+class LinaExamHub extends StatefulWidget{
+  const LinaExamHub({super.key,required this.l});
+  final Learning l;
+  @override State<LinaExamHub> createState()=>_LinaExamHubState();
+}
+class _LinaExamHubState extends State<LinaExamHub>{
+  late String band=widget.l.level;
+  @override Widget build(BuildContext context){
+    final f=linaExamForms.firstWhere((v)=>v.band==band);
+    return Scaffold(appBar:AppBar(title:const Text('Lina Exam Room')),body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
+      LinaCoach(title:'قاعة الامتحان',message:'محاكاة تدريبية مصغّرة وليست نموذجًا رسميًا أو شهادة. القراءة والاستماع بتصحيح موضوعي، والكتابة والتحدث للتقييم الذاتي.',mood:'welcome'),
+      const SizedBox(height:12),
+      Wrap(spacing:8,children:[for(final v in linaExamForms)ChoiceChip(label:Text(v.band),selected:band==v.band,onSelected:(_)=>setState(()=>band=v.band))]),
+      const SizedBox(height:12),
+      GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+        heading('$band · ${f.minutes} دقيقة تدريبية'),
+        Text('Lesen · Hören · Schreiben · Sprechen'),
+        const SizedBox(height:8),
+        caption('${f.reading.length} قراءة · ${f.listening.length} استماع · مهمة كتابة · مهمة تحدث'),
+        caption('الصوت من محرك النطق الألماني في الجهاز. يمكن تجاوز الاستماع إذا لم يتوفر. التحدث بصوت عالٍ دون تسجيل أو تقييم آلي. لا تظهر الحلول حتى التسليم.'),
+        const SizedBox(height:12),
+        PrismAction(label:'ابدأ الامتحان',icon:Icons.timer_outlined,onTap:()async{
+          await Navigator.push(context,MaterialPageRoute(builder:(_)=>LinaExamRoom(l:widget.l,form:f)));
+          if(mounted)setState((){});
+        }),
+      ])),
+    ])));
+  }
+}
+class LinaExamRoom extends StatefulWidget{
+  const LinaExamRoom({super.key,required this.l,required this.form,this.playOverride});
+  final Learning l;
+  final LinaExamContent form;
+  final Future<bool> Function(String)? playOverride;
+  @override State<LinaExamRoom> createState()=>_LinaExamRoomState();
+}
+class _LinaExamRoomState extends State<LinaExamRoom> with WidgetsBindingObserver{
+  LinaExamContent get f=>widget.form;
+  late final items=f.objective;
+  late final responses=List<String>.filled(f.count,'');
+  late final deadline=DateTime.now().add(Duration(minutes:f.minutes));
+  final input=TextEditingController(),tts=FlutterTts();
+  Timer? timer;
+  int at=0,plays=0,generation=0;
+  bool heard=false,playing=false,spoke=false,finished=false,saving=false,expired=false,submitted=false;
+  String status='';
+  late int remaining=linaExamSeconds(deadline,DateTime.now());
+  bool get locked=>submitted||saving||remaining==0;
+  bool get listening=>at>=f.reading.length&&at<items.length;
+  @override void initState(){
+    super.initState();WidgetsBinding.instance.addObserver(this);
+    timer=Timer.periodic(const Duration(seconds:1),(_)=>tick());
+  }
+  void tick(){
+    if(!mounted||submitted)return;
+    final value=linaExamSeconds(deadline,DateTime.now());
+    if(value==0){setState(()=>remaining=0);unawaited(submit(timeout:true));}
+    else if(value!=remaining)setState(()=>remaining=value);
+  }
+  Future<void> stopAudio()async{
+    generation++;
+    if(mounted)setState(()=>playing=false);
+    if(widget.playOverride==null){try{await tts.stop();}catch(_){}}
+  }
+  @override void didChangeAppLifecycleState(AppLifecycleState state){
+    if(state==AppLifecycleState.resumed){tick();}
+    else{unawaited(stopAudio());}
+  }
+  @override void dispose(){
+    WidgetsBinding.instance.removeObserver(this);timer?.cancel();generation++;input.dispose();
+    if(widget.playOverride==null)unawaited(tts.stop().then<void>((_){}).catchError((Object _){}));
+    super.dispose();
+  }
+  Future<void> play()async{
+    if(locked||playing||plays>=2)return;
+    final token=++generation;
+    setState((){playing=true;status='';});
+    try{
+      if(widget.playOverride!=null){
+        if(!await widget.playOverride!(f.audio))throw StateError('Unavailable');
+      }else{
+        final ready=await tts.isLanguageAvailable('de-DE');
+        if(ready!=true&&ready!=1)throw StateError('Unavailable');
+        await tts.setLanguage('de-DE');await tts.setSpeechRate(.43);await tts.awaitSpeakCompletion(true);
+        if(!mounted||token!=generation)return;
+        final result=await tts.speak(f.audio);
+        if(result!=1&&result!=true)throw StateError('Unavailable');
+      }
+      if(mounted&&token==generation&&!locked)setState((){heard=true;plays++;});
+    }catch(_){if(mounted&&token==generation)setState(()=>status='تعذّر تشغيل الصوت. يمكنك تجاوز الاستماع.');}
+    finally{if(mounted&&token==generation)setState(()=>playing=false);}
+  }
+  void go(int next){
+    if(locked||playing||next<0||next>=f.count)return;
+    FocusScope.of(context).unfocus();
+    setState((){at=next;status='';input.text=at==items.length?responses[at]:'';});
+  }
+  Future<void> confirm()async{
+    if(locked)return;
+    final unanswered=responses.take(items.length).where((r)=>r.isEmpty).length;
+    final yes=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(
+      title:const Text('تسليم الامتحان؟'),content:Text('$unanswered سؤال موضوعي بلا إجابة. بعد التسليم لا يمكن تعديل الإجابات.'),
+      actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('متابعة الامتحان')),FilledButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('سلّم الآن'))]));
+    if(yes==true&&mounted&&!submitted)await submit();
+  }
+  Future<void> submit({bool timeout=false})async{
+    if(saving||finished)return;
+    if(!submitted){
+      setState((){submitted=true;expired=timeout||linaExamSeconds(deadline,DateTime.now())==0;});
+      timer?.cancel();await stopAudio();
+    }
+    if(!mounted)return;
+    setState((){saving=true;status='';});
+    try{
+      await saveLinaExamResult(widget.l,f,List.of(responses),spoke:spoke,expired:expired);
+      if(mounted)setState(()=>finished=true);
+    }catch(_){if(mounted)setState(()=>status='تعذّر حفظ التقرير. أعد المحاولة دون تغيير الإجابات.');}
+    finally{if(mounted)setState(()=>saving=false);}
+  }
+  @override Widget build(BuildContext context){
+    final score=linaExamScore(f,responses);
+    final time='${remaining~/60}:${(remaining%60).toString().padLeft(2,'0')}';
+    return Scaffold(appBar:AppBar(title:Text('Lina Exam · ${f.band}'),actions:[
+      if(!submitted)Padding(padding:const EdgeInsets.all(12),child:Center(child:Text(time,style:const TextStyle(fontWeight:FontWeight.bold)))),
+    ]),body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
+      if(finished)...[
+        heading(expired?'انتهى الوقت':'تم تسليم الامتحان'),
+        GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          Text('Lesen: ${score.reading} / ${f.reading.length}'),
+          Text('Hören: ${score.listening} / ${f.listening.length}'),
+          caption('الكتابة والتحدث غير مصححين آليًا. هذه ليست نتيجة مستوى معتمدة.'),
+        ])),
+        for(final entry in items.indexed)Padding(padding:const EdgeInsets.only(top:8),child:GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          if(entry.$1>=f.reading.length)german(f.audio,size:15)else german(entry.$2.passage,size:15),
+          Text(entry.$2.prompt),caption('إجابتك: ${responses[entry.$1].isEmpty?'لم تجب':responses[entry.$1]}'),Text(entry.$2.model),Text(entry.$2.why),
+        ]))),
+        const SizedBox(height:10),
+        heading('Schreiben · تقييم ذاتي'),Text(f.writing),
+        SelectableText(responses[items.length].isEmpty?'لم تسلّم نصًا':responses[items.length]),
+        const Text('راجع إنجاز المطلوب، الترابط، المفردات والقواعد والإملاء. اطلب تصحيحًا بشريًا قبل اعتبار المهمة متقنة.'),
+        const SizedBox(height:10),
+        heading('Sprechen · تقييم ذاتي'),Text(f.speaking),
+        caption(spoke?'أشرت إلى أنك أجبت شفهيًا.':'لم تؤكد الإجابة الشفهية.'),
+        const Text('راجع وضوح النطق، الطلاقة، تنظيم الأفكار وإنجاز المطلوب. لم يسجل التطبيق صوتك أو يقيمه.'),
+        const SizedBox(height:12),
+        fullButton('العودة إلى مركز الامتحانات',()=>Navigator.pop(context)),
+      ]else if(submitted)...[
+        heading('تم إغلاق الإجابات'),if(status.isNotEmpty)Text(status),
+        if(saving)const LinearProgressIndicator()else fullButton('أعد حفظ التقرير',()=>submit()),
+      ]else...[
+        progress((at+1)/f.count),
+        caption('${at+1} / ${f.count} · الوقت المتبقي $time'),
+        const SizedBox(height:10),
+        Wrap(spacing:5,runSpacing:4,children:[for(var i=0;i<f.count;i++)ChoiceChip(
+          label:Text('${i+1}'),selected:i==at,onSelected:playing||locked?null:(_)=>go(i))]),
+        const SizedBox(height:10),
+        if(at<items.length)...[
+          heading(listening?'Hören · الاستماع':'Lesen · القراءة'),
+          const SizedBox(height:8),
+          if(listening)...[
+            OutlinedButton.icon(onPressed:playing?()=>stopAudio():plays>=2||locked?null:play,icon:Icon(playing?Icons.stop:Icons.headphones),label:Text(playing?'إيقاف':'استمع · $plays / 2')),
+            if(!heard)caption('أكمل تشغيل المقطع قبل الإجابة، أو انتقل للسؤال التالي.'),
+          ]else german(items[at].passage,size:18),
+          const SizedBox(height:8),Text(items[at].prompt),
+          for(final option in items[at].options)Padding(padding:const EdgeInsets.only(top:7),child:OutlinedButton(
+            style:OutlinedButton.styleFrom(backgroundColor:responses[at]==option?const Color(0xff7250b3):null,foregroundColor:responses[at]==option?Colors.white:null),
+            onPressed:locked||playing||(listening&&!heard)?null:()=>setState(()=>responses[at]=option),child:Text(option))),
+        ]else if(at==items.length)...[
+          heading('Schreiben · الكتابة'),Text(f.writing),const SizedBox(height:8),
+          TextField(controller:input,enabled:!locked,textDirection:TextDirection.ltr,minLines:5,maxLines:10,maxLength:4000,onChanged:(v)=>responses[at]=v,
+            decoration:const InputDecoration(labelText:'Ihre Antwort',border:OutlineInputBorder())),
+        ]else...[
+          heading('Sprechen · التحدث'),Text(f.speaking),
+          caption('تحدث بصوت عالٍ. لا تسجيل ولا تصحيح آلي في هذه المحاكاة.'),
+          CheckboxListTile(value:spoke,onChanged:locked?null:(v)=>setState(()=>spoke=v??false),title:const Text('أجبت شفهيًا')),
+        ],
+        if(status.isNotEmpty)Text(status),
+        const SizedBox(height:12),
+        Row(children:[
+          Expanded(child:OutlinedButton(onPressed:at==0||playing||locked?null:()=>go(at-1),child:const Text('السابق'))),
+          const SizedBox(width:8),
+          Expanded(child:FilledButton(onPressed:playing||locked?null:at==f.count-1?confirm:()=>go(at+1),child:Text(at==f.count-1?'التسليم':'التالي'))),
+        ]),
+        TextButton(onPressed:locked||playing?null:confirm,child:const Text('تسليم الامتحان')),
+        caption('الإجابات تُحفظ في هذه المحاولة حتى التسليم. الخروج قبل التسليم يفقد المحاولة غير المكتملة.'),
+      ],
+    ])));
+  }
+}

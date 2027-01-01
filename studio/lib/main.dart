@@ -47,6 +47,7 @@ part 'academy_written.dart';
 part 'academy_progress.dart';
 part 'academy_teacher.dart';
 part 'academy_modules.dart';
+part 'lina_exam_room.dart';
 part 'academy_review.dart';
 part 'academy_shadowing.dart';
 part 'academy_sentence_game.dart';
@@ -459,7 +460,7 @@ class _ShellState extends State<Shell>{
     _Training('life','world','دليل الحياة','عبارات تحتاجها في ألمانيا',Icons.travel_explore,()=>openExtra(LifeGuide(l:l))),
     _Training('challenge','world',l.challengeDrafts.containsKey(l.challengeKey())?'تابع التحدّي':'تحدي اليوم','خمسة أسئلة مركّزة',Icons.bolt_outlined,()=>openExtra(DailyHub(l:l))),
     _Training('social','world','الأصدقاء والبطولات','Lina Social · الخدمات المتصلة',Icons.people_outline,()=>openExtra(AcademySocialPage(l:l))),
-    _Training('exam','exam','مركز الامتحانات','A1–C2 · نماذج تدريبية قصيرة',Icons.assignment_outlined,()=>openExtra(AcademyModuleHub(l:l,exam:true))),
+    _Training('exam','exam','مركز الامتحانات','A1–C2 · محاكاة ونماذج تدريبية',Icons.assignment_outlined,()=>openExtra(AcademyModuleHub(l:l,exam:true))),
     _Training('work','exam','اللغة المهنية','مواقف العمل حسب المسار',Icons.work_outline,()=>openExtra(AcademyModuleHub(l:l,exam:false))),
     _Training('library','tools','المكتبة','قراءة وقواعد ودروس مصورة',Icons.local_library_outlined,()=>library()),
     _Training('cinema','tools','سينما لينا','شاهد وافهم وكرّر',Icons.video_library_outlined,()=>openExtra(AcademyCinemaHub(l:l))),
