@@ -84,6 +84,8 @@ class ReviewHome extends StatelessWidget {
           '${academyWeaknesses(l).length}',academyReview!),
         const SizedBox(height:10),
       ],
+      LinaMemoryOverview(learning:l),
+      const SizedBox(height:10),
       GlassPanel(padding:EdgeInsets.zero,child:ExpansionTile(
         shape:const Border(),collapsedShape:const Border(),
         leading:const Icon(Icons.calendar_month_outlined),
@@ -214,5 +216,34 @@ class _ErrorNotebookState extends State<ErrorNotebook> {
           Text(value,textDirection:latin?TextDirection.ltr:TextDirection.rtl,
             style:TextStyle(color:ink,fontFamily:latin?'NotoSans':'NotoSansArabic',fontSize:16,fontWeight:FontWeight.w700)),
         ]))));
+  }
+}
+
+/// A compact, optional view of the real vocabulary review queue.
+class LinaMemoryOverview extends StatelessWidget{
+  const LinaMemoryOverview({super.key,required this.learning});
+  final Learning learning;
+  @override Widget build(BuildContext context){
+    final counts=learning.memoryOverview();
+    final total=counts.fresh+counts.missed+counts.due+counts.later;
+    final scheme=Theme.of(context).colorScheme;
+    Widget entry(String label,int count,IconData icon)=>ListTile(
+      dense:true,contentPadding:EdgeInsets.zero,leading:Icon(icon,color:scheme.onSurfaceVariant),
+      title:Text(label),trailing:Text('$count',style:TextStyle(color:scheme.onSurface,fontWeight:FontWeight.w700)));
+    return GlassPanel(padding:EdgeInsets.zero,child:ExpansionTile(
+      key:const PageStorageKey('lina-memory-overview'),
+      shape:const Border(),collapsedShape:const Border(),
+      leading:Icon(Icons.account_tree_outlined,color:auroraAccent(context)),
+      title:const Text('خريطة ذاكرتي',style:TextStyle(fontWeight:FontWeight.w700)),
+      subtitle:caption(total==0?'تبدأ مع أول كلماتك':'$total بطاقة · ${counts.fresh+counts.missed+counts.due} للمراجعة الآن'),
+      childrenPadding:const EdgeInsets.fromLTRB(16,0,16,12),
+      children:[
+        entry('كلمات جديدة',counts.fresh,Icons.auto_awesome_outlined),
+        entry('كلمات تحتاج إعادة المحاولة',counts.missed,Icons.refresh),
+        entry('حان موعد مراجعتها',counts.due,Icons.event_available_outlined),
+        entry('مراجعة مجدولة لاحقًا',counts.later,Icons.calendar_today_outlined),
+        caption('هذه حالة مواعيد البطاقات، وليست نسبة إتقان اللغة.'),
+      ],
+    ));
   }
 }

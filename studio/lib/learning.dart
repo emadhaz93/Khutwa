@@ -258,6 +258,19 @@ class Learning {
     final today=date(now??DateTime.now());
     return allWords.where((w)=>cardDate(w).compareTo(today)<=0).toList();
   }
+  /// Observable scheduling states, not a measure of language mastery.
+  ({int fresh,int missed,int due,int later}) memoryOverview([DateTime? now]){
+    final today=date(now??DateTime.now());
+    int fresh=0,missed=0,due=0,later=0;
+    for(final word in allWords){
+      final scheduled=cardDate(word);
+      if(scheduled.isEmpty){fresh++;}
+      else if(scheduled.compareTo(today)>0){later++;}
+      else if(cards[word.id]?['stage']==0){missed++;}
+      else{due++;}
+    }
+    return (fresh:fresh,missed:missed,due:due,later:later);
+  }
   /// Short due-only recall batch; missed cards precede overdue and new cards.
   List<WordCard> memoryBatch({required int limit,DateTime? now}){
     if(limit<=0)return [];
