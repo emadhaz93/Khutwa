@@ -828,13 +828,21 @@ await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(RepaintBoundary(key:shot,child:KhutwaApp(learning:l)));
     await tester.pumpAndSettle();
-    expect(find.byType(WeekPulse),findsOneWidget);
     expect(find.byType(GlassLessonHero),findsOneWidget);
     final cta=find.text('ابدأ التعلم');
     expect(cta.hitTestable(),findsOneWidget);
     expect(tester.getSize(find.byType(GlassLessonHero)).height,lessThan(250));
     expect(Theme.of(tester.element(find.byType(GlassDock))).brightness,Brightness.dark);
     await capture(tester,shot,'40-prism-home-night');
+    // The new quick-access grid places weekly progress below the fold.
+    final week=find.byType(WeekPulse);
+    if(week.evaluate().isEmpty)await tester.scrollUntilVisible(week,160,scrollable:find.byType(Scrollable).first);
+    await tester.ensureVisible(week);await tester.pumpAndSettle();
+    expect(week,findsOneWidget);
+    final dashboardAction=find.byKey(const ValueKey('home-action:global'));
+    await tester.scrollUntilVisible(dashboardAction,-160,scrollable:find.byType(Scrollable).first);
+    await tester.ensureVisible(dashboardAction);await tester.pumpAndSettle();
+    await capture(tester,shot,'45-prism-home-shortcuts');
     for(final entry in const [('المراجعة','41-prism-review-night'),('تدرّب','42-prism-practice-night'),('ملفي','43-prism-profile-night')]){
       await tester.tap(find.text(entry.$1).last);await tester.pumpAndSettle();
       await capture(tester,shot,entry.$2);
