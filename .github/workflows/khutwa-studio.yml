@@ -2,7 +2,7 @@ name: Khutwa Flutter Studio
 on:
   push:
     branches: [flutter-studio, 'codex/khutwa-lina', 'codex/lina-advanced-dialogues', 'codex/lina-active-recall', 'codex/lina-speech-feedback', 'codex/lina-original-method', 'codex/lina-world', 'codex/academy-foundation']
-    paths: ['studio/**', 'next/engine*', 'next/import_academy.py', 'upgrade*/*.json', 'khutwa64-*.bin', '.github/workflows/khutwa-studio.yml']
+    paths: ['studio/**', 'next/engine*', 'next/import_academy.py', 'upgrade*/*.json', 'khutwa64-*.bin', 'checks/android/**', 'release-prep/lina/**', '.github/workflows/khutwa-studio.yml', '.github/workflows/khutwa-emulator.yml', '.github/workflows/lina-play-candidate.yml', '.github/workflows/lina-play-device.yml']
   workflow_dispatch:
 permissions:
   contents: read

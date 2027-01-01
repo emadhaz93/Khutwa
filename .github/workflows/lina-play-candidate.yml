@@ -2,10 +2,7 @@ name: Khutwa Play bundle verification
 on:
   push:
     branches: ['codex/lina-speech-feedback', 'codex/academy-foundation']
-    paths:
-      - 'release-prep/lina/**'
-      - '.github/workflows/lina-play-candidate.yml'
-      - 'studio/**'
+    paths: ['studio/**', 'next/engine*', 'next/import_academy.py', 'upgrade*/*.json', 'khutwa64-*.bin', 'checks/android/**', 'release-prep/lina/**', '.github/workflows/khutwa-studio.yml', '.github/workflows/khutwa-emulator.yml', '.github/workflows/lina-play-candidate.yml', '.github/workflows/lina-play-device.yml']
   workflow_dispatch:
 permissions:
   contents: read

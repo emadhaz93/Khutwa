@@ -2,7 +2,7 @@ name: Khutwa Play bundle device acceptance
 on:
   push:
     branches: ['codex/lina-speech-feedback', 'codex/academy-foundation']
-    paths: ['.github/workflows/lina-play-device.yml', 'checks/android/**', 'studio/**', 'release-prep/lina/**', '.github/workflows/lina-play-candidate.yml']
+    paths: ['studio/**', 'next/engine*', 'next/import_academy.py', 'upgrade*/*.json', 'khutwa64-*.bin', 'checks/android/**', 'release-prep/lina/**', '.github/workflows/khutwa-studio.yml', '.github/workflows/khutwa-emulator.yml', '.github/workflows/lina-play-candidate.yml', '.github/workflows/lina-play-device.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [core, ocr]
+        mode: [core, ocr, games]
     env:
       KHUTWA_TEST_PACKAGE: app.khutwa.validation.lina
       KHUTWA_TEST_MODE: ${{ matrix.mode }}
@@ -35,10 +35,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          BUNDLE_SHA=$(git log -1 --format=%H -- studio release-prep/lina .github/workflows/lina-play-candidate.yml)
+          BUNDLE_SHA="$GITHUB_SHA"
           test -n "$BUNDLE_SHA"
           for _ in {1..30}; do
-            BUNDLE_RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/lina-play-candidate.yml/runs?head_sha=$BUNDLE_SHA&event=push" --jq '.workflow_runs[0].id // empty')
+            BUNDLE_RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/lina-play-candidate.yml/runs?head_sha=$BUNDLE_SHA&event=$GITHUB_EVENT_NAME" --jq '.workflow_runs[0].id // empty')
             if [ -n "$BUNDLE_RUN" ]; then break; fi
             sleep 5
           done

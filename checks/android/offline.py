@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 PACKAGE = os.environ.get('KHUTWA_TEST_PACKAGE', 'app.khutwa.lina.v07.studio')
 ACADEMY_PACKAGES = {'app.khutwa.lina.world.studio', 'app.khutwa.lina.academy.studio', 'app.khutwa.validation.lina'}
 MODE = os.environ.get('KHUTWA_TEST_MODE', 'full')
-assert MODE in {'full', 'core', 'ocr'}, MODE
+assert MODE in {'full', 'core', 'ocr', 'games'}, MODE
 OUT = Path('evidence')
 OUT.mkdir(exist_ok=True)
 
@@ -254,10 +254,16 @@ def run():
         assert shell('settings', 'get', 'global', 'airplane_mode_on') == '1'
         print('Independent native OCR and return to learning passed.', flush=True)
         return
-    if PACKAGE in {'app.khutwa.lina.academy.studio', 'app.khutwa.validation.lina'}:
-        if MODE == 'full':
-            verify_camera_sample()
-            tap('الرئيسية')
+    if MODE == 'games':
+        assert PACKAGE in {'app.khutwa.lina.academy.studio', 'app.khutwa.validation.lina'}
+        verify_game_city_and_focus()
+        locate('ابدأ التعلم', scroll=True)
+        assert shell('settings', 'get', 'global', 'airplane_mode_on') == '1'
+        print('Independent game city and notification gate passed.', flush=True)
+        return
+    if MODE == 'full' and PACKAGE in {'app.khutwa.lina.academy.studio', 'app.khutwa.validation.lina'}:
+        verify_camera_sample()
+        tap('الرئيسية')
         verify_game_city_and_focus()
     tap('المسار', scroll=True)
     locate('في المقهى', scroll=True)
