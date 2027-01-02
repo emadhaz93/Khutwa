@@ -4,19 +4,35 @@ class ListeningSession {
   final String title,subtitle,level,audio,art,prompt,reveal;
   final List<Map<String,dynamic>> pairs;
 }
-class ListeningLibrary extends StatelessWidget{
-  const ListeningLibrary({super.key});
-  Future<List<ListeningSession>> load()async=>(jsonDecode(await rootBundle.loadString('assets/listening.json')) as List).map((m)=>ListeningSession(Map<String,dynamic>.from(m))).toList();
-  @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('الاستماع الحقيقي')),body:FutureBuilder<List<ListeningSession>>(future:load(),builder:(context,snap){
-    if(snap.hasError)return const Center(child:Text('تعذر فتح التسجيلات.'));
-    if(!snap.hasData)return const Center(child:CircularProgressIndicator());
-    return ListView(padding:const EdgeInsets.all(18),children:[
-      panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('ألمانية كما تسمعها في الحياة'),const SizedBox(height:7),caption('تسجيلات بشرية مدمجة مع النص والترجمة، تعمل دون إنترنت.')]),color:mint),const SizedBox(height:14),
-      panel(ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.hearing,color:teal),title:const Text('اختبر فهمك بالصوت البشري'),subtitle:const Text('استمع دون نص، ثم اختر المعنى'),trailing:const Icon(Icons.chevron_left),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>HumanListeningDrill(bank:HumanVoiceBank(snap.data!)))))),
-      const SizedBox(height:12),
-      ...snap.data!.map((s)=>Padding(padding:const EdgeInsets.only(bottom:10),child:InkWell(onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>ListeningPage(session:s))),borderRadius:BorderRadius.circular(20),child:panel(Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.headphones_rounded,color:teal)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(s.title),german(s.subtitle,size:13),caption(s.level)])),const Icon(Icons.chevron_left,color:teal)]))))),
-    ]);
-  }));
+class ListeningLibrary extends StatefulWidget{
+  const ListeningLibrary({super.key,this.loader});
+  final Future<List<ListeningSession>> Function()? loader;
+  Future<List<ListeningSession>> load()async{
+    if(loader!=null)return loader!();
+    final data=jsonDecode(await rootBundle.loadString('assets/listening.json')) as List;
+    return data.map((m)=>ListeningSession(Map<String,dynamic>.from(m))).toList();
+  }
+  @override State<ListeningLibrary> createState()=>_ListeningLibraryState();
+}
+class _ListeningLibraryState extends State<ListeningLibrary>{
+  late Future<List<ListeningSession>> sessions=widget.load();
+  @override Widget build(BuildContext context)=>Scaffold(
+    appBar:AppBar(title:const Text('الاستماع الحقيقي')),
+    body:FutureBuilder<List<ListeningSession>>(future:sessions,builder:(context,snap){
+      if(snap.hasError)return Center(child:Column(mainAxisSize:MainAxisSize.min,children:[
+        const Text('تعذر فتح التسجيلات.'),
+        TextButton.icon(onPressed:()=>setState(()=>sessions=widget.load()),icon:const Icon(Icons.refresh),label:const Text('إعادة المحاولة')),
+      ]));
+      if(!snap.hasData)return const Center(child:CircularProgressIndicator());
+      final items=snap.data!;
+      return ListView.builder(padding:const EdgeInsets.all(18),itemCount:items.length+2,itemBuilder:(context,index){
+        if(index==0)return Padding(padding:const EdgeInsets.only(bottom:14),child:panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('ألمانية كما تسمعها في الحياة'),const SizedBox(height:7),caption('تسجيلات بشرية مدمجة مع النص والترجمة، تعمل دون إنترنت.')]),color:mint));
+        if(index==1)return Padding(padding:const EdgeInsets.only(bottom:12),child:panel(ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.hearing,color:teal),title:const Text('اختبر فهمك بالصوت البشري'),subtitle:const Text('استمع دون نص، ثم اختر المعنى'),trailing:const Icon(Icons.chevron_left),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>HumanListeningDrill(bank:HumanVoiceBank(items)))))));
+        final s=items[index-2];
+        return Padding(padding:const EdgeInsets.only(bottom:10),child:InkWell(onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>ListeningPage(session:s))),borderRadius:BorderRadius.circular(20),child:panel(Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.headphones_rounded,color:teal)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(s.title),german(s.subtitle,size:13),caption(s.level)])),const Icon(Icons.chevron_left,color:teal)]))));
+      });
+    }),
+  );
 }
 class ListeningPage extends StatefulWidget {
   const ListeningPage({super.key,required this.session});final ListeningSession session;

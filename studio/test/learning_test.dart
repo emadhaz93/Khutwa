@@ -815,6 +815,25 @@ await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();
     await capture(tester,shot,'28-c2');
     expect(tester.takeException(),isNull);
   });
+  testWidgets('listening library retries failed local load and does not reload on rebuild',(tester)async{
+    int calls=0;
+    final item=ListeningSession({'title':'Test recording','subtitle':'Guten Morgen','level':'A1','audio':'test.mp3','art':'test.png','pairs':[]});
+    Future<List<ListeningSession>> load()async{
+      calls++;
+      if(calls==1)throw StateError('test failure');
+      return [item];
+    }
+    final library=ListeningLibrary(loader:load);
+    await tester.pumpWidget(MaterialApp(home:library));await tester.pumpAndSettle();
+    expect(find.text('تعذر فتح التسجيلات.'),findsOneWidget);
+    await tester.tap(find.text('إعادة المحاولة'));await tester.pumpAndSettle();
+    expect(find.text('Test recording'),findsOneWidget);
+    expect(calls,2);
+    await tester.pumpWidget(MaterialApp(theme:ThemeData.dark(),home:ListeningLibrary(loader:load)));await tester.pumpAndSettle();
+    expect(find.text('Test recording'),findsOneWidget);
+    expect(calls,2);
+    expect(tester.takeException(),isNull);
+  });
   testWidgets('actual compact dashboard in both palettes',(tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!..started=true;
     final shot=GlobalKey();
