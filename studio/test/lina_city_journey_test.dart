@@ -25,7 +25,7 @@ void main(){
     await saveLifeRound(l,airport,[for(final s in airport.steps)(s.correct+1)%3]);
     expect(linaCityJourney(l,now).first.state,LinaCityMissionState.correction);
     await saveLifeRound(l,airport,[for(final s in airport.steps)s.correct]);
-    final restored=await Learning.load()..level='A1';
+    final restored=(await Learning.load())..level='A1';
     final complete=linaCityJourney(restored,now).firstWhere((m)=>m.id=='life:city-airport');
     expect(complete.state,LinaCityMissionState.mastered);
     expect(complete.correct,3);
