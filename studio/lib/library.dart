@@ -52,7 +52,7 @@ class _StudioLibraryState extends State<StudioLibrary> {
           Material(color: scheme.surfaceContainer, borderRadius: BorderRadius.circular(18), child: Column(children: [
             ListTile(leading: Icon(Icons.headphones_rounded, color: auroraAccent(context)),
               title: const Text('حوارات مسموعة'), subtitle: const Text('صوت بشري مع ترجمة · دون إنترنت'),
-              trailing: const Icon(Icons.chevron_left), onTap: () => visit(const ListeningLibrary())),
+              trailing: const Icon(Icons.chevron_left), onTap: () => visit(ListeningLibrary(l:l))),
             const Divider(height: 1, indent: 16, endIndent: 16),
             ListTile(leading: Icon(Icons.video_library_outlined, color: auroraAccent(context)),
               title: const Text('دروس مصوّرة'), subtitle: const Text('فيديوهات تعليمية بالتسجيلات الأصلية'),
