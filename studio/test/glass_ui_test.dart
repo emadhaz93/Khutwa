@@ -61,7 +61,9 @@ void main(){
     expect(find.byType(GlassDock),findsOneWidget);
     expect(find.byType(NavigationDestination),findsNWidgets(4));
     expect(find.byType(GlassLessonHero),findsOneWidget);
-    await tester.scrollUntilVisible(find.byType(PrismRatio).first,120,scrollable:find.byType(Scrollable).first);
+    // A lazy ListView has no matching element until it scrolls into range.
+    // Do not use .first on an empty finder during scrollUntilVisible.
+    await tester.scrollUntilVisible(find.byType(PrismRatio),120,scrollable:find.byType(Scrollable).first);
     expect(tester.widget<Text>(find.descendant(of:find.byType(PrismRatio).first,matching:find.byType(Text))).textDirection,TextDirection.ltr);
     await tester.scrollUntilVisible(find.byType(WeekPulse),120,scrollable:find.byType(Scrollable).first);
     expect(find.byType(WeekPulse),findsOneWidget);
