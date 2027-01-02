@@ -123,7 +123,13 @@ class _VoiceReplayPageState extends State<VoiceReplayPage> with WidgetsBindingOb
       await widget.onSelfReview!(needsPractice);
       if(mounted)setState((){reviewSaved=true;message='حُفظ تقييمك الذاتي دون حفظ التسجيل.';});
     }catch(_){if(mounted)setState(()=>message='تعذّر حفظ التقييم الذاتي. حاول مرة أخرى.');}
-    finally{if(mounted)setState(()=>busy=false);}
+    finally{
+      if(!foreground){
+        try{await audio.erase();}catch(_){}
+        if(mounted)setState((){recording=false;hasTake=false;replayed=false;});
+      }
+      if(mounted)setState(()=>busy=false);
+    }
   }
   void erase()=>perform(()async{
     limit?.cancel();
