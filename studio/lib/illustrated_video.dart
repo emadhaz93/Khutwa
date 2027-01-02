@@ -37,15 +37,18 @@ class IllustratedVideoLibrary extends StatelessWidget{
 }
 
 class IllustratedVideoPage extends StatefulWidget{
-  const IllustratedVideoPage({super.key,required this.lesson,this.onPractice});
+  const IllustratedVideoPage({super.key,required this.lesson,this.onPractice,this.l,this.cinemaScene});
   final IllustratedVideoLesson lesson;
   final Future<void> Function()? onPractice;
+  final Learning? l;
+  final AcademyCinemaScene? cinemaScene;
   @override State<IllustratedVideoPage> createState()=>_IllustratedVideoPageState();
 }
 class _IllustratedVideoPageState extends State<IllustratedVideoPage> with WidgetsBindingObserver{
   late final VideoPlayerController player;
   late final Future<void> initialized;
   late final Future<List<ListeningSession>> sessions;
+  bool translation=true;
   @override void initState(){
     super.initState();WidgetsBinding.instance.addObserver(this);
     player=VideoPlayerController.asset('assets/${widget.lesson.asset}');
@@ -88,12 +91,15 @@ class _IllustratedVideoPageState extends State<IllustratedVideoPage> with Widget
           ]);
         });
       }),
-      if(widget.onPractice!=null)...[
+      if(widget.onPractice!=null||widget.l!=null&&widget.cinemaScene!=null)...[
         const SizedBox(height:12),
-        PrismAction(label:'ابدأ تدريب فهم المشهد',onTap:()async{try{await player.pause();}catch(_){}if(mounted)await widget.onPractice!();},icon:Icons.school_outlined),
+        PrismAction(label:'ابدأ تدريب فهم المشهد',onTap:()async{try{await player.pause();}catch(_){}if(!mounted)return;
+          if(widget.onPractice!=null){await widget.onPractice!();}
+          else{await Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyCinemaPractice(l:widget.l!,scene:widget.cinemaScene!)));}},icon:Icons.school_outlined),
       ],
       const SizedBox(height:18),heading('النص والترجمة'),const SizedBox(height:8),
       caption('النص مرجع للدرس، وليس ترجمة متزامنة مع توقيت الفيديو.'),
+      SwitchListTile(value:translation,title:const Text('إظهار الترجمة العربية'),onChanged:(v)=>setState(()=>translation=v)),
       FutureBuilder<List<ListeningSession>>(future:sessions,builder:(context,snap){
         if(snap.hasError)return const Text('تعذّر فتح النص.');
         if(!snap.hasData)return const Center(child:CircularProgressIndicator());
@@ -103,7 +109,8 @@ class _IllustratedVideoPageState extends State<IllustratedVideoPage> with Widget
           if(s.prompt.isNotEmpty)panel(Text(s.prompt),color:mint),
           if(s.reveal.isNotEmpty)ExpansionTile(title:const Text('تحقّق من فهمك'),children:[Text(s.reveal)]),
           for(final p in s.pairs)Padding(padding:const EdgeInsets.only(bottom:8),child:panel(Column(
-            crossAxisAlignment:CrossAxisAlignment.start,children:[german(p['de'] as String),const SizedBox(height:6),Text(p['ar'] as String)]))),
+            crossAxisAlignment:CrossAxisAlignment.start,children:[german(p['de'] as String),if(translation)...[const SizedBox(height:6),Text(p['ar'] as String)],
+              if(widget.l!=null)LinaMediaPhraseButton(l:widget.l!,de:p['de'] as String,ar:p['ar'] as String)]))),
         ]);
       }),
     ]));

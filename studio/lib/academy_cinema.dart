@@ -50,7 +50,7 @@ class AcademyCinemaHub extends StatefulWidget{
 class _AcademyCinemaHubState extends State<AcademyCinemaHub>{
   late final scenes=loadCinemaScenes();
   Future<void> watch(AcademyCinemaScene s)async{
-    await Navigator.push(context,MaterialPageRoute(builder:(ctx)=>IllustratedVideoPage(lesson:s.video,onPractice:()async{
+    await Navigator.push(context,MaterialPageRoute(builder:(ctx)=>IllustratedVideoPage(lesson:s.video,l:widget.l,onPractice:()async{
       await Navigator.push(ctx,MaterialPageRoute(builder:(_)=>AcademyCinemaPractice(l:widget.l,scene:s)));
     })));
     if(mounted)setState((){});

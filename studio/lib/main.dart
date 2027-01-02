@@ -257,7 +257,7 @@ class _ShellState extends State<Shell>{
     await Navigator.push(context,MaterialPageRoute(builder:(_)=>page));
     if(mounted)setState((){});
   }
-  void library([String? band]) => openExtra(StudioLibrary(l: l, initialLevel: band ?? l.level));
+  void library([String? band]) => openExtra(LinaMediaCenter(l:l,initialLevel:band??l.level));
 
   Widget homeQuickAction(String id,String label,String detail,IconData icon,Color accent,VoidCallback action){
     return Semantics(button:true,child:Material(
@@ -371,6 +371,7 @@ class _ShellState extends State<Shell>{
       const SizedBox(height:16),
       WeekPulse(l:l),
       const SizedBox(height:10),
+      sectionLink('مكتبة لينا الإعلامية','شاهد واستمع واحفظ العبارات',Icons.video_library_outlined,()=>library()),
       sectionLink('تحليل مستواي','نتائج المهارات · تقدّمك · توصية لينا',Icons.insights_outlined,()=>openExtra(LinaAnalyticsPage(l:l))),
       sectionLink('الحفظ السريع','٣ كلمات من درس اليوم أو من مراجعاتك',Icons.bolt_rounded,()=>openExtra(QuickWords(l:l))),
       if(l.nativeLanguage!='ar')TextButton.icon(onPressed:()=>setState(()=>arabicAcademy=false),icon:const Icon(Icons.language),label:Text(linaGlobalHomeCopy[linaGlobalLanguage(l)]!.title)),
@@ -396,7 +397,7 @@ class _ShellState extends State<Shell>{
     if(plan.scene!=null){openExtra(DialoguePage(l:l,scene:plan.scene!));return;}
     if(plan.unit!=null){open(plan.unit!);return;}
     if(plan.refs.isNotEmpty){openExtra(ExercisePage(l:l,items:plan.refs));return;}
-    if(plan.skill=='listen'){openExtra(const ListeningLibrary());}
+    if(plan.skill=='listen'){openExtra(ListeningLibrary(l:l));}
     else if(plan.skill=='pronounce'){openExtra(LinaVoiceLab(l:l));}
   }
 
@@ -525,7 +526,7 @@ class _ShellState extends State<Shell>{
     _Training('social','world','الأصدقاء والبطولات','Lina Social · الخدمات المتصلة',Icons.people_outline,()=>openExtra(AcademySocialPage(l:l))),
     _Training('exam','exam','مركز الامتحانات','A1–C2 · محاكاة ونماذج تدريبية',Icons.assignment_outlined,()=>openExtra(LinaExamHub(l:l))),
     _Training('work','exam','اللغة المهنية','مواقف العمل حسب المسار',Icons.work_outline,()=>openExtra(AcademyModuleHub(l:l,exam:false))),
-    _Training('library','tools','المكتبة','قراءة وقواعد ودروس مصورة',Icons.local_library_outlined,()=>library()),
+    _Training('library','tools','مكتبة لينا الإعلامية','فيديو · صوت · قصص · عبارات محفوظة',Icons.local_library_outlined,()=>library()),
     _Training('cinema','tools','سينما لينا','شاهد وافهم وكرّر',Icons.video_library_outlined,()=>openExtra(AcademyCinemaHub(l:l))),
     _Training('camera','tools','Lina Camera','قراءة النص الألماني وحفظ الكلمات',Icons.document_scanner_outlined,()=>openExtra(AcademyCameraPage(l:l))),
     _Training('dictionary','tools','قاموس لينا','الأسماء وأدوات التعريف والأمثلة',Icons.menu_book_rounded,()=>openExtra(AcademyDictionaryPage(l:l))),

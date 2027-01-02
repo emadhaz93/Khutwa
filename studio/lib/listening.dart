@@ -5,7 +5,8 @@ class ListeningSession {
   final List<Map<String,dynamic>> pairs;
 }
 class ListeningLibrary extends StatefulWidget{
-  const ListeningLibrary({super.key,this.loader});
+  const ListeningLibrary({super.key,this.loader,this.l});
+  final Learning? l;
   final Future<List<ListeningSession>> Function()? loader;
   Future<List<ListeningSession>> load()async{
     if(loader!=null)return loader!();
@@ -29,25 +30,32 @@ class _ListeningLibraryState extends State<ListeningLibrary>{
         if(index==0)return Padding(padding:const EdgeInsets.only(bottom:14),child:panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('ألمانية كما تسمعها في الحياة'),const SizedBox(height:7),caption('تسجيلات بشرية مدمجة مع النص والترجمة، تعمل دون إنترنت.')]),color:mint));
         if(index==1)return Padding(padding:const EdgeInsets.only(bottom:12),child:panel(ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.hearing,color:teal),title:const Text('اختبر فهمك بالصوت البشري'),subtitle:const Text('استمع دون نص، ثم اختر المعنى'),trailing:const Icon(Icons.chevron_left),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>HumanListeningDrill(bank:HumanVoiceBank(items)))))));
         final s=items[index-2];
-        return Padding(padding:const EdgeInsets.only(bottom:10),child:InkWell(onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>ListeningPage(session:s))),borderRadius:BorderRadius.circular(20),child:panel(Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.headphones_rounded,color:teal)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(s.title),german(s.subtitle,size:13),caption(s.level)])),const Icon(Icons.chevron_left,color:teal)]))));
+        return Padding(padding:const EdgeInsets.only(bottom:10),child:InkWell(onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>ListeningPage(session:s,l:widget.l))),borderRadius:BorderRadius.circular(20),child:panel(Row(children:[const CircleAvatar(backgroundColor:mint,child:Icon(Icons.headphones_rounded,color:teal)),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading(s.title),german(s.subtitle,size:13),caption(s.level)])),const Icon(Icons.chevron_left,color:teal)]))));
       });
     }),
   );
 }
 class ListeningPage extends StatefulWidget {
-  const ListeningPage({super.key,required this.session});final ListeningSession session;
+  const ListeningPage({super.key,required this.session,this.l});final ListeningSession session;
+  final Learning? l;
   @override State<ListeningPage> createState()=>_ListeningPageState();
 }
-class _ListeningPageState extends State<ListeningPage>{
-  final player=AudioPlayer();String? current;bool busy=false;
-  @override void dispose(){player.dispose();super.dispose();}
+class _ListeningPageState extends State<ListeningPage> with WidgetsBindingObserver{
+  final player=AudioPlayer();String? current;bool busy=false,translation=true,foreground=true;
+  @override void initState(){super.initState();WidgetsBinding.instance.addObserver(this);}
+  @override void didChangeAppLifecycleState(AppLifecycleState state){
+    foreground=state==AppLifecycleState.resumed;
+    if(!foreground)unawaited(player.pause().catchError((Object _){}));
+  }
+  @override void dispose(){WidgetsBinding.instance.removeObserver(this);unawaited(player.dispose());super.dispose();}
   Future<void> play(String file)async{
-    if(busy)return;setState(()=>busy=true);
+    if(busy||!foreground)return;setState(()=>busy=true);
     try{
       if(current==file&&player.state==PlayerState.playing){await player.pause();}
       else if(current==file&&player.state==PlayerState.paused){await player.resume();}
       else{await player.stop();await player.play(AssetSource(file));current=file;}
     }catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذر تشغيل المقطع.')));}
+    if(!foreground){try{await player.pause();}catch(_){}}
     if(mounted)setState(()=>busy=false);
   }
   Widget control(String file)=>StreamBuilder<PlayerState>(stream:player.onPlayerStateChanged,initialData:player.state,builder:(context,snap){
@@ -61,7 +69,9 @@ class _ListeningPageState extends State<ListeningPage>{
       const SizedBox(height:12),badge(s.level),const SizedBox(height:9),heading(s.title),german(s.subtitle),const SizedBox(height:14),
       panel(Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[heading('استمع إلى الحوار كاملًا'),const SizedBox(height:8),control(s.audio),if(s.prompt.isNotEmpty)...[const SizedBox(height:10),Text(s.prompt)],if(s.reveal.isNotEmpty)ExpansionTile(title:const Text('تحقّق من فهمك'),children:[Text(s.reveal)])]),color:mint),
       const SizedBox(height:15),heading('النص والترجمة'),const SizedBox(height:8),
-      for(final p in s.pairs)Padding(padding:const EdgeInsets.only(bottom:8),child:panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[german(p['de'] as String),const SizedBox(height:6),Text(p['ar'] as String),if(p['audio'] is String)control(p['audio'] as String)]))),
+      SwitchListTile(value:translation,title:const Text('إظهار الترجمة العربية'),onChanged:(v)=>setState(()=>translation=v)),
+      for(final p in s.pairs)Padding(padding:const EdgeInsets.only(bottom:8),child:panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[german(p['de'] as String),if(translation)...[const SizedBox(height:6),Text(p['ar'] as String)],if(p['audio'] is String)control(p['audio'] as String),
+          if(widget.l!=null)LinaMediaPhraseButton(l:widget.l!,de:p['de'] as String,ar:p['ar'] as String)]))),
     ]));
   }
 }

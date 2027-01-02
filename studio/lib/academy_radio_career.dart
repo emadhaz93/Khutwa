@@ -162,7 +162,7 @@ class _AcademyRadioPageState extends State<AcademyRadioPage> with WidgetsBinding
       if(selected!=null)TextButton(onPressed:busy||playing?null:()=>setState((){selected=null;heard=false;transcript=false;status='';}),child:const Text('أعد التدريب')),
     ],
     TextButton(onPressed:()=>setState(()=>transcript=!transcript),child:Text(transcript?'أخفِ النص والترجمة':'اعرض النص والترجمة')),
-    if(transcript)GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[german(e.de,size:20),const SizedBox(height:8),Text(e.ar)])),
+    if(transcript)GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[german(e.de,size:20),const SizedBox(height:8),Text(e.ar),LinaMediaPhraseButton(l:widget.l,de:e.de,ar:e.ar)])),
     caption('نتيجة سؤال فهم واحد ليست قياسًا شاملًا للاستماع؛ يمكن استخدام النص للمساعدة.'),
   ])));
 }
