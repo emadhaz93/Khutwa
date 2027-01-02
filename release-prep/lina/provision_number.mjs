@@ -12,7 +12,7 @@ const number=String(randomInt(100000000000,1000000000000));
 const password=randomBytes(24).toString('base64url');
 let userId;
 async function request(path,method,body){
-  const result=await fetch(base+path,{method,redirect:'error',signal:AbortSignal.timeout(20000),headers:{apikey:key,authorization:'Bearer '+key,'content-type':'application/json',prefer:'return=minimal'},body:body===undefined?undefined:JSON.stringify(body)});
+  const result=await fetch(base+path,{method,redirect:'error',signal:AbortSignal.timeout(20000),headers:{apikey:key,authorization:'Bearer '+key,'content-type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});
   if(!result.ok)throw new Error('Provisioning request failed: '+result.status);
   const raw=await result.text();
   return raw?JSON.parse(raw):null;
@@ -21,8 +21,7 @@ try{
   const created=await request('/auth/v1/admin/users','POST',{email:number+'@lina.invalid',password,email_confirm:true});
   userId=created?.id??created?.user?.id;
   if(typeof userId!=='string'||!/^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/.test(userId))throw new Error('Invalid admin response');
-  await request('/rest/v1/learner_profiles','POST',{user_id:userId,username:'lina_'+number,lina_id:Number(number),discoverable:false,partner_opt_in:false,practice_level:level,practice_language:'de'});
-  await request('/rest/v1/chat_pilot_members','POST',{user_id:userId,enabled:true});
+  await request('/rest/v1/rpc/provision_lina_number','POST',{p_user_id:userId,p_lina_id:Number(number),p_level:level});
   console.log('Lina ID:',number);
   console.log('Initial password (deliver securely to tester):',password);
 }catch(error){

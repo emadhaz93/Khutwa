@@ -21,7 +21,7 @@ class _ListeningLibraryState extends State<ListeningLibrary>{
     body:FutureBuilder<List<ListeningSession>>(future:sessions,builder:(context,snap){
       if(snap.hasError)return Center(child:Column(mainAxisSize:MainAxisSize.min,children:[
         const Text('تعذر فتح التسجيلات.'),
-        TextButton.icon(onPressed:()=>setState(()=>sessions=widget.load()),icon:const Icon(Icons.refresh),label:const Text('إعادة المحاولة')),
+        TextButton.icon(onPressed:(){final next=widget.load();setState((){sessions=next;});},icon:const Icon(Icons.refresh),label:const Text('إعادة المحاولة')),
       ]));
       if(!snap.hasData)return const Center(child:CircularProgressIndicator());
       final items=snap.data!;

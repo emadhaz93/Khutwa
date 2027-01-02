@@ -265,25 +265,29 @@ class _AcademySocialPageState extends State<AcademySocialPage>{
       if(mounted)setState(()=>status='أدخل رقم لينا من 12 خانة وكلمة مرور من 12 حرفًا على الأقل.');
       return;
     }
+    bool authenticated=false;
     try{
       await api.signInNumber(id,password.text);
+      authenticated=true;
       password.clear();
       if(!mounted)return;
       await load();
-      // A numeric account must have the provisioned, matching profile.
-      // Never accept a valid Auth session alone as membership or identity.
       if(!mounted)return;
       if(!allowed||profile==null||'${profile!['lina_id']}'!=id){
         api.clear();
-        setState(()=>status='هذا الحساب غير مفعّل ضمن تجربة لينا. تواصل مع المشرف.');
+        setState((){allowed=false;profile=null;friends=[];rooms=[];status='هذا الحساب غير مفعّل ضمن تجربة لينا. تواصل مع المشرف.';});
         return;
       }
       setState(()=>status='أهلًا بك في مجتمع لينا.');
-    }on SocialFailure catch(e){
-      if(e.status==400||e.status==401||e.status==422){
-        api.clear();
-        if(mounted)setState(()=>status='رقم لينا أو كلمة المرور غير صحيحين، أو لم يتم تفعيل الحساب.');
-      }else{rethrow;}
+    }catch(e){
+      // A profile lookup failure must not leave a partially signed-in user.
+      api.clear();
+      if(mounted)setState((){
+        allowed=false;profile=null;friends=[];rooms=[];
+        status=!authenticated&&e is SocialFailure&&[400,401,422].contains(e.status)
+          ?'رقم لينا أو كلمة المرور غير صحيحين، أو لم يتم تفعيل الحساب.'
+          :socialError(e);
+      });
     }finally{password.clear();}
   }
   Future<void> requestCode(String address)async{
