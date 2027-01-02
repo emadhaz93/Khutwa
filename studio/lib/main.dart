@@ -288,7 +288,7 @@ class _ShellState extends State<Shell>{
           ('global','أكاديمية لينا العالمية','${linaGlobalLessons.length} دروس · 6 لغات',Icons.language_rounded,const Color(0xffbda7f1),()=>openExtra(LinaGlobalPage(l:l,initialLesson:linaGlobalNextLesson(l,language)))),
           ('dialogues','محادثات لينا','مواقف حسب مستواك',Icons.forum_outlined,const Color(0xfff0ae95),()=>setState((){tab=2;practiceGroup='skills';showConversations=true;showPath=false;})),
           ('exam','امتحانات المستوى','نماذج تدريبية A1–C2',Icons.assignment_outlined,const Color(0xff94c9e9),()=>openExtra(AcademyModuleHub(l:l,exam:true))),
-          ('city','مدينة لينا','ألعاب ومهمات يومية',Icons.location_city_outlined,const Color(0xffa8d8b4),()=>openExtra(AcademyGameCity(l:l))),
+          ('city','مدينة لينا','خريطة ورحلة مخصصة حسب مستواك',Icons.location_city_outlined,const Color(0xffa8d8b4),()=>openExtra(AcademyGameCity(l:l))),
           ('camera','كاميرا لينا','استخراج النص الألماني',Icons.document_scanner_outlined,const Color(0xffe5c68b),()=>openExtra(AcademyCameraPage(l:l))),
           ('social','الأصدقاء والدردشة',linaSocialConfigured?'تجربة مغلقة للحسابات':'يتطلب تفعيل الخدمة',Icons.people_outline,const Color(0xffdfaad8),()=>openExtra(AcademySocialPage(l:l))),
         ]) SizedBox(width:width,child:homeQuickAction(item.$1,item.$2,item.$3,item.$4,item.$5,item.$6)),
