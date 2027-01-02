@@ -1,7 +1,7 @@
 name: Khutwa Flutter Studio
 on:
   push:
-    branches: [flutter-studio, 'codex/khutwa-lina', 'codex/lina-advanced-dialogues', 'codex/lina-active-recall', 'codex/lina-speech-feedback', 'codex/lina-original-method', 'codex/lina-world', 'codex/academy-foundation', 'codex/lina-onboarding-519', 'codex/lina-smart-home', 'codex/lina-personal-teacher']
+    branches: [flutter-studio, 'codex/khutwa-lina', 'codex/lina-advanced-dialogues', 'codex/lina-active-recall', 'codex/lina-speech-feedback', 'codex/lina-original-method', 'codex/lina-world', 'codex/academy-foundation', 'codex/lina-onboarding-519', 'codex/lina-smart-home', 'codex/lina-personal-teacher', 'codex/lina-city-journey']
     paths: ['studio/**', 'next/engine*', 'next/import_academy.py', 'upgrade*/*.json', 'khutwa64-*.bin', 'checks/android/**', 'release-prep/lina/**', '.github/workflows/khutwa-studio.yml', '.github/workflows/khutwa-emulator.yml', '.github/workflows/lina-play-candidate.yml', '.github/workflows/lina-play-device.yml']
   workflow_dispatch:
 permissions:
@@ -64,6 +64,9 @@ jobs:
           elif [ "$GITHUB_REF_NAME" = "codex/lina-world" ]; then
             org=app.khutwa.lina.world
             export KHUTWA_LABEL="خطوة لينا - المدينة"
+          elif [ "$GITHUB_REF_NAME" = "codex/lina-city-journey" ]; then
+            org=app.khutwa.lina.cityjourney
+            export KHUTWA_LABEL="Khutwa Lina City"
           elif [ "$GITHUB_REF_NAME" = "codex/lina-personal-teacher" ]; then
             org=app.khutwa.lina.teacher
             export KHUTWA_LABEL="Khutwa Lina Teacher"
