@@ -58,16 +58,17 @@ class LocalPracticeAudio implements PracticeAudio {
 }
 
 class VoiceReplayPage extends StatefulWidget{
-  const VoiceReplayPage({super.key,required this.model,required this.translation,this.audio,this.reference});
+  const VoiceReplayPage({super.key,required this.model,required this.translation,this.audio,this.reference,this.onSelfReview});
   final String model,translation;
   final PracticeAudio? audio;
   final HumanClip? reference;
+  final Future<void> Function(bool needsPractice)? onSelfReview;
   @override State<VoiceReplayPage> createState()=>_VoiceReplayPageState();
 }
 class _VoiceReplayPageState extends State<VoiceReplayPage> with WidgetsBindingObserver{
   late final PracticeAudio audio=widget.audio??LocalPracticeAudio();
   final referencePlayer=HumanReferencePlayer();
-  bool recording=false,hasTake=false,busy=false,foreground=true;
+  bool recording=false,hasTake=false,busy=false,foreground=true,replayed=false,reviewSaved=false;
   String message='';
   Timer? limit;
   Future<void>? operation;
@@ -100,7 +101,7 @@ class _VoiceReplayPageState extends State<VoiceReplayPage> with WidgetsBindingOb
     await referencePlayer.stop();
     final ok=await audio.start();
     if(!mounted||!foreground){await audio.erase();return;}
-    setState((){recording=ok;hasTake=false;message=ok?'':'يلزم السماح باستخدام الميكروفون.';});
+    setState((){recording=ok;hasTake=false;replayed=false;reviewSaved=false;message=ok?'':'يلزم السماح باستخدام الميكروفون.';});
     if(ok)limit=Timer(const Duration(seconds:20),stop);
   });
 
@@ -109,11 +110,31 @@ class _VoiceReplayPageState extends State<VoiceReplayPage> with WidgetsBindingOb
     final ok=await audio.finish();
     if(mounted)setState((){recording=false;hasTake=ok;message=ok?'':'لم يُحفظ تسجيل صالح. أعد المحاولة.';});
   });
-  void play()=>perform(()async{if(hasTake)await audio.play();});
+  void play()=>perform(()async{
+    if(!hasTake)return;
+    await referencePlayer.stop();
+    await audio.play();
+    if(mounted)setState(()=>replayed=true);
+  });
+  Future<void> selfReview(bool needsPractice)async{
+    if(busy||!hasTake||!replayed||reviewSaved||widget.onSelfReview==null)return;
+    setState(()=>busy=true);
+    try{
+      await widget.onSelfReview!(needsPractice);
+      if(mounted)setState((){reviewSaved=true;message='حُفظ تقييمك الذاتي دون حفظ التسجيل.';});
+    }catch(_){if(mounted)setState(()=>message='تعذّر حفظ التقييم الذاتي. حاول مرة أخرى.');}
+    finally{
+      if(!foreground){
+        try{await audio.erase();}catch(_){}
+        if(mounted)setState((){recording=false;hasTake=false;replayed=false;});
+      }
+      if(mounted)setState(()=>busy=false);
+    }
+  }
   void erase()=>perform(()async{
     limit?.cancel();
     await audio.erase();
-    if(mounted)setState((){recording=false;hasTake=false;message='';});
+    if(mounted)setState((){recording=false;hasTake=false;replayed=false;reviewSaved=false;message='';});
   });
 
   @override void didChangeAppLifecycleState(AppLifecycleState state){
@@ -159,6 +180,12 @@ class _VoiceReplayPageState extends State<VoiceReplayPage> with WidgetsBindingOb
           const SizedBox(height:8),
           OutlinedButton.icon(onPressed:busy?null:play,icon:const Icon(Icons.play_arrow),label:const Text('استمع إلى تسجيلك')),
           TextButton.icon(onPressed:busy?null:erase,icon:const Icon(Icons.delete_outline),label:const Text('احذف التسجيل')),
+        ],
+        if(widget.onSelfReview!=null&&hasTake&&replayed&&!recording)...[
+          const Divider(),heading('كيف وجدت نطقك؟'),
+          caption('تقييمك الشخصي بعد الاستماع، وليس تحليلًا آليًا للصوت.'),
+          OutlinedButton.icon(onPressed:busy||reviewSaved?null:()=>selfReview(true),icon:const Icon(Icons.refresh),label:const Text('أحتاج إلى مزيد من التدريب')),
+          OutlinedButton.icon(onPressed:busy||reviewSaved?null:()=>selfReview(false),icon:const Icon(Icons.check),label:const Text('أصبحت أكثر ارتياحًا للنطق')),
         ],
         if(message.isNotEmpty)Text(message),
       ])),

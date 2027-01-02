@@ -396,7 +396,7 @@ class _ShellState extends State<Shell>{
     if(plan.unit!=null){open(plan.unit!);return;}
     if(plan.refs.isNotEmpty){openExtra(ExercisePage(l:l,items:plan.refs));return;}
     if(plan.skill=='listen'){openExtra(const ListeningLibrary());}
-    else if(plan.skill=='pronounce'){openExtra(LinaMethodHub(l:l,soundsOnly:true));}
+    else if(plan.skill=='pronounce'){openExtra(LinaVoiceLab(l:l));}
   }
 
   void runCoach(CoachPlan plan){
@@ -502,7 +502,7 @@ class _ShellState extends State<Shell>{
   List<_Training> trainingCatalog()=>[
     _Training('talk','skills','المحادثات','مواقف واقعية',Icons.forum_outlined,()=>setState((){practiceGroup='skills';showConversations=true;}),color:const Color(0xffeb9c9f)),
     _Training('listen','skills','الاستماع','صوت بشري',Icons.headphones_rounded,()=>openExtra(const ListeningLibrary()),color:const Color(0xffad93ee)),
-    _Training('pronounce','skills','مختبر النطق','اسمع وسجّل وقارن',Icons.mic_none,()=>openExtra(LinaMethodHub(l:l,soundsOnly:true)),color:const Color(0xffe6a076)),
+    _Training('pronounce','skills','مختبر النطق','اسمع وسجّل وقارن',Icons.mic_none,()=>openExtra(LinaVoiceLab(l:l)),color:const Color(0xffe6a076)),
     _Training('write','skills','الكتابة','استرجع واكتب',Icons.edit_note_rounded,(){
             final refs=[for(final u in l.forLevel(l.level))for(int i=0;i<u.steps.length;i++)if(u.steps[i].kind=='write')QuestionRef(u,i)];
             if(refs.isNotEmpty)openExtra(ExercisePage(l:l,items:refs.take(5).toList()));else openExtra(AcademyTypingHub(l:l));
