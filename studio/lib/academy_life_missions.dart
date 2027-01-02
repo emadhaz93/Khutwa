@@ -78,6 +78,16 @@ const academyLifeMissions=<LifeMission>[
     LifeStep('alternative','Eine Kontrollgruppe fehlt; saisonale Einflüsse wurden nicht berücksichtigt.','ما النقص المنهجي؟',['غياب مجموعة ضابطة وعدم مراعاة الموسمية','وجود عينات كثيرة جدًا','عدم وجود أي بيانات'],0,'Kontrollgruppe مجموعة ضابطة؛ saisonale Einflüsse تأثيرات موسمية.'),
     LifeStep('verdict','Die Befunde sind mit mehreren Erklärungen vereinbar.','اختر الخلاصة الأدق.',['Nur eine Erklärung ist denkbar.','Die Befunde sind bedeutungslos.','Eine eindeutige Ursache lässt sich daraus nicht ableiten.'],2,'vereinbar تعني متوافق؛ لا يمكن استنتاج سبب واحد قاطع من المعطيات.'),
   ]),
+  LifeMission('city-airport','A1','في المطار','اقرأ بطاقة الرحلة واتبع تعليمات المطار.',false,[
+    LifeStep('gate','Flug LH 123 nach Berlin: Gate B12.','إلى أي بوابة تذهب؟',['A12','B12','B21'],1,'Gate B12 هي بوابة الرحلة إلى برلين.'),
+    LifeStep('boarding','Das Boarding beginnt um 14:30 Uhr.','متى يبدأ الصعود إلى الطائرة؟',['14:30','13:40','15:30'],0,'beginnt تعني يبدأ؛ 14:30 هي الساعة الثانية والنصف بعد الظهر.'),
+    LifeStep('change','Achtung: Ihr Flug geht jetzt von Gate B15 ab.','ما الذي تغير؟',['الوجهة','رقم الرحلة','بوابة المغادرة إلى B15'],2,'jetzt von Gate B15 تعني أن المغادرة الآن من البوابة B15.'),
+  ]),
+  LifeMission('city-bank','A2','زيارة البنك','افهم إرشادات فتح حساب وحجز موعد في بنك خيالي.',false,[
+    LifeStep('documents','Bitte bringen Sie zum Termin Ihren Ausweis mit.','ماذا يطلب الموظف إحضاره؟',['بطاقة الهوية','تذكرة القطار','فاتورة المطعم'],0,'Ausweis يعني وثيقة الهوية؛ mitbringen تعني إحضار شيء معك.'),
+    LifeStep('fee','Das Konto kostet fünf Euro im Monat.','ما الرسوم المذكورة؟',['خمسة يورو في السنة','خمسة يورو شهريًا','خمسون يورو شهريًا'],1,'im Monat تعني شهريًا.'),
+    LifeStep('appointment','Am Dienstag haben wir keinen freien Termin. Am Mittwoch um zehn Uhr ist ein Termin möglich.','ما الموعد المتاح؟',['الثلاثاء الساعة العاشرة','الأربعاء الساعة الثانية','الأربعاء الساعة العاشرة'],2,'möglich تعني ممكن أو متاح؛ الأربعاء الساعة العاشرة هو الموعد المقترح.'),
+  ]),
 ];
 String lifeStepId(LifeMission m,LifeStep s)=>'${m.id}:${s.id}';
 AcademyEvidence lifeMissionEvidence(Learning l,LifeMission m)=>academyEvidence(l,'life_mission',m.steps.map((s)=>lifeStepId(m,s)));
