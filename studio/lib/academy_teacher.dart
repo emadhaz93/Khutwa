@@ -82,6 +82,10 @@ String academyTeacherStatus(Learning l,AcademyTeacherTask t)=>switch(academyTeac
   AcademyTeacherReason.newTopic=>'لم تبدأ',
   AcademyTeacherReason.review=>'مكتمل',
 };
+/// Resume a passed choice at its unfinished written recall, even after restart.
+bool academyTeacherResumeRecall(Learning l,AcademyTeacherTask t)=>t.recallPrompt.isNotEmpty&&
+  academyLastAnswer(l,'teacher',academyTeacherId(t))==true&&
+  academyLastAnswer(l,'teacher_recall',academyTeacherId(t))!=true;
 class AcademyTeacherPage extends StatefulWidget{
   const AcademyTeacherPage({super.key,required this.l,this.initialTask});
   final Learning l;
@@ -92,10 +96,16 @@ class _AcademyTeacherPageState extends State<AcademyTeacherPage>{
   late AcademyTeacherTask task=widget.initialTask??academyTeacherNext(widget.l,widget.l.level);
   final input=TextEditingController();
   String? chosen,typed;
-  bool busy=false;
+  bool busy=false,recallResume=false;
+  int sessionRevision=0;
+  @override void initState(){super.initState();resumeIfNeeded();}
+  void resumeIfNeeded(){
+    recallResume=academyTeacherResumeRecall(widget.l,task);
+    if(recallResume)chosen=task.answer;
+  }
   String error='';
   @override void dispose(){input.dispose();super.dispose();}
-  void open(AcademyTeacherTask next){if(busy)return;setState((){task=next;chosen=null;typed=null;error='';input.clear();});}
+  void open(AcademyTeacherTask next,{bool restart=false}){if(busy)return;FocusScope.of(context).unfocus();setState((){task=next;chosen=null;typed=null;recallResume=false;error='';input.clear();sessionRevision++;if(!restart)resumeIfNeeded();});}
   Future<void> answer(String value,{bool recall=false})async{
     if(busy||(recall?typed!=null:chosen!=null)||value.trim().isEmpty)return;
     setState((){busy=true;error='';});
@@ -110,7 +120,7 @@ class _AcademyTeacherPageState extends State<AcademyTeacherPage>{
     final recommended=academyTeacherNext(widget.l,task.level);
     final reason=academyTeacherReason(widget.l,recommended);
     return Scaffold(appBar:AppBar(title:const Text('معلم لينا الشخصي')),
-    body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
+    body:GlassBackdrop(child:ListView(key:ValueKey('teacher-session:$sessionRevision'),padding:const EdgeInsets.all(16),children:[
       LinaCoach(title:'تعلّم ثم طبّق',message:'شرح عربي وأمثلة وتطبيق. أعطي الأولوية لأخطائك المسجلة ثم الاسترجاع والموضوعات الجديدة. يعمل هذا المدرس على الجهاز دون اتصال.',mood:'welcome'),
       const SizedBox(height:12),
       Wrap(spacing:6,children:[for(final level in Learning.levels)ChoiceChip(label:Text(level),selected:task.level==level,onSelected:busy?null:(_)=>open(academyTeacherNext(widget.l,level)))]),
@@ -125,12 +135,17 @@ class _AcademyTeacherPageState extends State<AcademyTeacherPage>{
       ])),
       const SizedBox(height:12),
       GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-        heading(task.title),Text(task.rule),const SizedBox(height:8),
+        heading(task.title),
+        if(recallResume)...[
+          caption('حفظنا إجابتك الصحيحة. نكمل الآن من الكتابة دون إعادة السؤال الأول.'),
+          TextButton.icon(onPressed:busy?null:()=>open(task,restart:true),icon:const Icon(Icons.refresh),label:const Text('أعد شرح الموضوع من البداية')),
+        ]else...[Text(task.rule),const SizedBox(height:8),
         Row(children:[Expanded(child:german(task.example,size:18)),IconButton(onPressed:()=>speak(context,task.example),icon:const Icon(Icons.volume_up_outlined))]),
         Text(task.translation),const Divider(),heading(task.prompt),
         for(final option in task.options)Padding(padding:const EdgeInsets.only(top:6),child:OutlinedButton(onPressed:busy||chosen!=null?null:()=>answer(option),child:Text(option))),
         if(chosen!=null)...[const SizedBox(height:8),heading(chosen==task.answer?'أحسنت!':'راجع القاعدة'),Text(task.explanation),Text(task.answer),
           if(chosen!=task.answer)TextButton(onPressed:busy?null:()=>setState(()=>chosen=null),child:const Text('أعد المحاولة'))],
+        ],
         if(chosen==task.answer&&task.recallPrompt.isNotEmpty)...[
           const Divider(),heading('استرجع بنفسك'),Text(task.recallPrompt),
           TextField(controller:input,textDirection:TextDirection.ltr,enabled:!busy&&typed==null,
@@ -143,7 +158,10 @@ class _AcademyTeacherPageState extends State<AcademyTeacherPage>{
         if(error.isNotEmpty)Text(error),
         if(chosen==task.answer&&(task.recallPrompt.isEmpty||(typed!=null&&task.acceptsRecall(typed!))))...[
           const SizedBox(height:8),caption('تم تسجيل نجاحك في هذا الموضوع.'),
-          PrismAction(label:'الموضوع التالي',onTap:busy?null:()=>open(academyTeacherNext(widget.l,task.level)),icon:Icons.arrow_forward_rounded),
+          if(mastered==topics.length)...[
+            LinaCoach(title:'أكملت موضوعات هذا المستوى!',message:'أنجزت تدريبات المدرّسة الستة في ${task.level}. يمكنك مراجعتها أو اختيار مستوى آخر. هذه نتيجة تدريبية وليست شهادة إتقان.',mood:'cheer'),
+            PrismAction(label:'راجع موضوعات المستوى',onTap:busy?null:()=>open(topics.first,restart:true),icon:Icons.refresh),
+          ]else PrismAction(label:'الموضوع التالي',onTap:busy?null:()=>open(academyTeacherNext(widget.l,task.level)),icon:Icons.arrow_forward_rounded),
         ],
       ])),
       const SizedBox(height:12),

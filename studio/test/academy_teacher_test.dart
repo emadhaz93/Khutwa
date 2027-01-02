@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:studio/main.dart';
@@ -36,6 +37,23 @@ void main(){
     await saveAcademyAnswer(l,'teacher_recall',academyTeacherId(recall),true);
     expect(academyTeacherNext(await Learning.load(),'A1'),first);
     expect(academyTeacherReason(l,wrong),AcademyTeacherReason.review);
+  });
+  testWidgets('teacher resumes saved choice directly in writing without showing answer options',(tester)async{
+    final l=await Learning.load();
+    final task=academyTeacherFor('A1')[1];
+    expect(academyTeacherResumeRecall(l,task),isFalse);
+    await saveAcademyAnswer(l,'teacher',academyTeacherId(task),true);
+    final restored=await Learning.load();
+    expect(academyTeacherResumeRecall(restored,task),isTrue);
+    await tester.pumpWidget(MaterialApp(home:AcademyTeacherPage(l:restored,initialTask:task)));
+    await tester.pumpAndSettle();
+    final recall=find.text('استرجع بنفسك');
+    if(recall.evaluate().isEmpty)await tester.scrollUntilVisible(recall,150,scrollable:find.byType(Scrollable).first);
+    expect(recall,findsOneWidget);
+    expect(find.text(task.prompt),findsNothing);
+    expect(find.text('أعد شرح الموضوع من البداية'),findsOneWidget);
+    await saveAcademyAnswer(restored,'teacher_recall',academyTeacherId(task),true);
+    expect(academyTeacherResumeRecall(restored,task),isFalse);
   });
   test('next topic requires successful recall when present and survives restart',()async{
     final l=await Learning.load();
