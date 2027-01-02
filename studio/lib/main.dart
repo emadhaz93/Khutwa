@@ -301,6 +301,7 @@ class _ShellState extends State<Shell>{
     final done = band.where((v) => l.completed.containsKey(v.id)).length;
     final draft = l.draft(u);
     final plan=linaHomePlan(l,DateTime.now());
+    final tutor=linaTutorPlan(l,DateTime.now());
     void openStep(LinaFlowStep step){
       switch(step){
         case LinaFlowStep.lesson: if(draft!=null){resume(u);}else{open(u);}break;
@@ -346,6 +347,12 @@ class _ShellState extends State<Shell>{
       const SizedBox(height:12),
       LinaSmartHomeCard(plan:plan,l:l,openStep:openStep,openReview:()=>selectTab(1),
         editPlan:editPersonalPlan,openFocus:openFocus),
+      const SizedBox(height:12),
+      GlassPanel(child:ListTile(key:const ValueKey('home-personal-teacher'),contentPadding:EdgeInsets.zero,
+        leading:const LinaAvatar(size:44),title:const Text('مدرّستك الشخصية لينا'),
+        subtitle:caption(tutor.recommendation),
+        trailing:const Icon(Icons.chevron_left),
+        onTap:()=>openExtra(LinaPersonalTeacherPage(l:l)))),
       const SizedBox(height: 14),
       InkWell(onTap: () => setState(() {showPath=true;browseLevel=l.level;search.clear();searching=false;}), borderRadius: BorderRadius.circular(20),
         child: GlassPanel(padding:const EdgeInsets.all(12),child:Row(children:[
@@ -361,12 +368,6 @@ class _ShellState extends State<Shell>{
       const SizedBox(height:10),
       homeActivityGrid(),
       const SizedBox(height:12),
-      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,
-        leading:Icon(Icons.school_outlined,color:auroraAccent(context)),
-        title:const Text('مدرّستك الشخصية لينا'),
-        subtitle:caption('${academyTeacherNext(l,l.level).title} · ${academyTeacherReasonLabel(academyTeacherReason(l,academyTeacherNext(l,l.level)))}'),
-        trailing:const Icon(Icons.chevron_left),
-        onTap:()=>openExtra(AcademyTeacherPage(l:l)))),
       const SizedBox(height:16),
       WeekPulse(l:l),
       const SizedBox(height:10),
@@ -509,7 +510,7 @@ class _ShellState extends State<Shell>{
     _Training('typing','skills','مختبر الكتابة','نسخ وإكمال واسترجاع',Icons.keyboard_outlined,()=>openExtra(AcademyTypingHub(l:l))),
     _Training('shadow','skills','التقليد الصوتي','Shadowing · تسجيلات بشرية',Icons.record_voice_over_outlined,()=>openExtra(AcademyShadowingHub(l:l))),
     _Training('dictation','skills','الإملاء الألماني','استمع واكتب دون رؤية النص',Icons.hearing_outlined,()=>openExtra(AcademyDictationPage(l:l))),
-    _Training('teacher','academy','معلم لينا الشخصي','شرح وتطبيق حسب المستوى',Icons.school_outlined,()=>openExtra(AcademyTeacherPage(l:l))),
+    _Training('teacher','academy','معلم لينا الشخصي','ذاكرة تعليمية وشرح وتدريب حسب المستوى',Icons.school_outlined,()=>openExtra(LinaPersonalTeacherPage(l:l))),
     _Training('foundation','academy','التأسيس من الصفر','الحروف والأصوات والقواعد',Icons.abc,()=>openExtra(AcademyFoundationPage(l:l))),
     _Training('method','academy','منهج لينا الخاص','١٨ مهمة وتحدّيات استرجاع من A1 إلى C2',Icons.auto_stories_outlined,()=>openExtra(LinaMethodHub(l:l))),
     _Training('advanced','academy','مختبر اللغة المتقدمة','B1–C2 · قراءة وتحليل وكتابة',Icons.edit_note_rounded,()=>openExtra(AcademyAdvancedHub(l:l,level:l.level))),
