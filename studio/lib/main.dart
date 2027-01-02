@@ -300,8 +300,15 @@ class _ShellState extends State<Shell>{
     final band = l.forLevel(l.level);
     final done = band.where((v) => l.completed.containsKey(v.id)).length;
     final draft = l.draft(u);
-    final linaDue=linaDueModules(l).length;
-    final due = l.due().length + l.wordsDue().length+linaDue;
+    final plan=linaHomePlan(l,DateTime.now());
+    void openStep(LinaFlowStep step){
+      switch(step){
+        case LinaFlowStep.lesson: if(draft!=null){resume(u);}else{open(u);}break;
+        case LinaFlowStep.recall: openExtra(AcademyDailyStudyPage(l:l));break;
+        case LinaFlowStep.challenge: openExtra(DailyHub(l:l));break;
+        case LinaFlowStep.complete: break;
+      }
+    }
     return [
       Row(children:[
         const LinaAvatar(size:54),
@@ -309,20 +316,36 @@ class _ShellState extends State<Shell>{
         Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
           Text(l.name.isEmpty?'أهلًا بك':'أهلًا ${l.name}',maxLines:1,overflow:TextOverflow.ellipsis,
             style:TextStyle(fontSize:23,fontWeight:FontWeight.w800,color:shellInk)),
-          caption(draft!=null?'نكمل من آخر تمرين.':'خطوة صغيرة كل يوم.'),
+          caption(plan.next==LinaFlowStep.complete?'أنجزت خطتك اليوم.':draft!=null?'نكمل من آخر تمرين.':'جهزنا خطتك حسب وقتك ومستواك.'),
         ])),
         IconButton(tooltip:'الوضع الليلي للواجهة',onPressed:()=>preference(nightPreference,!night),icon:Icon(night?Icons.light_mode_outlined:Icons.dark_mode_outlined,color:shellInk),constraints:const BoxConstraints(minWidth:44,minHeight:48),padding:EdgeInsets.zero),
         badge(l.level),
       ]),
       const SizedBox(height:12),
-      GlassLessonHero(
-        image:u.image,
-        eyebrow:draft!=null?'تابع الدرس':done==band.length?'مراجعة المستوى':'خطوتك اليوم',
-        title:u.title,
-        detail:draft==null?u.goal:'التمرين ${(draft["at"] as int)+1} من ${u.steps.length}',
-        action:draft!=null?'تابع من حيث توقفت':l.completed.containsKey(u.id)?'أعد التدريب':'ابدأ التعلم',
-        onTap:()=>draft!=null?resume(u):open(u),
-      ),
+      if(plan.next!=LinaFlowStep.complete)
+        GlassLessonHero(
+          image:plan.next==LinaFlowStep.recall?plan.recall.unit.image:u.image,
+          eyebrow:plan.next==LinaFlowStep.lesson?(draft!=null?'تابع الدرس':done==band.length?'مراجعة المستوى':'خطوتك اليوم'):'خطوتك التالية',
+          title:switch(plan.next){
+            LinaFlowStep.recall=>'استرجاع الكلمات',
+            LinaFlowStep.challenge=>'اختبر نفسك اليوم',
+            _=>u.title,
+          },
+          detail:switch(plan.next){
+            LinaFlowStep.recall=>'${plan.recall.unit.title} · ${plan.recall.words.length} كلمات',
+            LinaFlowStep.challenge=>'خمسة أسئلة من مستواك ${l.level}',
+            _=>draft==null?u.goal:'التمرين ${(draft["at"] as int)+1} من ${u.steps.length}',
+          },
+          action:switch(plan.next){
+            LinaFlowStep.recall=>'ابدأ الاسترجاع',
+            LinaFlowStep.challenge=>'ابدأ التحدي',
+            _=>draft!=null?'تابع من حيث توقفت':l.completed.containsKey(u.id)?'أعد التدريب':'ابدأ التعلم',
+          },
+          onTap:()=>openStep(plan.next),
+        ),
+      const SizedBox(height:12),
+      LinaSmartHomeCard(plan:plan,l:l,openStep:openStep,openReview:()=>selectTab(1),
+        editPlan:editPersonalPlan,openFocus:openFocus),
       const SizedBox(height: 14),
       InkWell(onTap: () => setState(() {showPath=true;browseLevel=l.level;search.clear();searching=false;}), borderRadius: BorderRadius.circular(20),
         child: GlassPanel(padding:const EdgeInsets.all(12),child:Row(children:[
@@ -355,24 +378,6 @@ class _ShellState extends State<Shell>{
           title:const Text('جديد على الألمانية؟'),subtitle:caption('ابدأ بالأحرف والأصوات ثم تعلّم تكوين الجمل.'),
           trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyFoundationPage(l:l)))),
       ],
-      if (due > 0) ...[
-        const SizedBox(height: 16),
-        ListTile(tileColor: night?const Color(0xff293d56):mint, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          leading: const Icon(Icons.refresh, color: teal), title: const Text('مراجعة اليوم'),
-          subtitle: Text('${l.due().length} تمارين · ${l.wordsDue().length} بطاقات${linaDue>0?' · $linaDue وحدات لينا':''}'),
-          trailing: const Icon(Icons.chevron_left), onTap: () => selectTab(1)),
-      ],
-      const SizedBox(height:16),
-      GlassPanel(padding:EdgeInsets.zero,child:ExpansionTile(
-        shape:const Border(),collapsedShape:const Border(),
-        leading:Icon(Icons.checklist_rounded,color:auroraAccent(context)),
-        title:const Text('خطة اليوم',style:TextStyle(fontWeight:FontWeight.w700)),
-        subtitle:caption('أنجزت ${linaDailyRoute(l,DateTime.now()).completed} من 3 مهام · ${linaFlowHint(linaFlowFor(l,DateTime.now()))}'),
-        children:[
-          LinaDailyJourney(l:l,openLesson:()=>draft!=null?resume(u):open(u),
-            openRecall:()=>openExtra(AcademyDailyStudyPage(l:l)),openChallenge:()=>openExtra(DailyHub(l:l)),openConversation:openScenario),
-        ],
-      )),
       const SizedBox(height:16),
       DailyHumanPhrase(bank:dailyVoice),
     ];
