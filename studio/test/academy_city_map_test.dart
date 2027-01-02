@@ -79,7 +79,10 @@ void main(){
       final menu=find.byKey(const ValueKey('city-mail-destination'));
       await tester.ensureVisible(menu);await tester.pumpAndSettle();
       await tester.tap(menu);await tester.pumpAndSettle();
-      await tester.tap(find.text(destination).last);await tester.pumpAndSettle();
+      final choice=find.descendant(of:find.byType(PopupMenuItem<LinaDistrict>),matching:find.text(destination));
+      expect(choice,findsOneWidget);
+      await tester.tap(choice);await tester.pump();
+      await tester.pump(const Duration(seconds:1));await tester.pumpAndSettle();
       await showAndTap('نفّذ المهمة هنا');
     }
     await choose('Spielpark');

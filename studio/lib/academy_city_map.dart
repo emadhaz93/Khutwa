@@ -98,6 +98,8 @@ class _AcademyGameCityState extends State<AcademyGameCity>{
   Offset from=initial,to=initial;
   LinaDistrict? district;
   int journey=0;
+  Timer? arrivalTimer;
+  @override void dispose(){arrivalTimer?.cancel();super.dispose();}
   bool moving=false,all=false,trailStarted=false,hint=false,saving=false;
   late bool night=widget.l.prefs.getBool(linaCityNightKey)??false;
   late int outfit=linaCityOutfit(widget.l);
@@ -208,9 +210,14 @@ class _AcademyGameCityState extends State<AcademyGameCity>{
     if(moving||saving)return;
     if(district==next){setState(()=>all=false);return;}
     final noMotion=MediaQuery.disableAnimationsOf(context);
+    arrivalTimer?.cancel();
     setState((){from=to;to=next.door;district=next;all=false;journey++;moving=!noMotion;});
+    // ListView may dispose the offscreen map while the user is selecting
+    // a destination from the mail card. Arrival cannot depend on a painter
+    // or animation that may not be mounted.
+    if(!noMotion)arrivalTimer=Timer(const Duration(milliseconds:850),arrive);
   }
-  void arrive(){if(mounted&&moving)setState(()=>moving=false);}
+  void arrive(){arrivalTimer?.cancel();arrivalTimer=null;if(mounted&&moving)setState(()=>moving=false);}
   Future<void> open(int i)async{
     if(moving||saving)return;
     await Navigator.push(context,MaterialPageRoute(builder:(_)=>activities[i].$5));
@@ -241,7 +248,7 @@ class _AcademyGameCityState extends State<AcademyGameCity>{
           return TweenAnimationBuilder<double>(
             key:ValueKey(journey),tween:Tween(begin:moving?0.0:1.0,end:1.0),
             duration:moving?const Duration(milliseconds:850):Duration.zero,curve:Curves.easeInOut,
-            onEnd:arrive,builder:(context,fraction,_){
+            builder:(context,fraction,_){
               final avatar=linaCityWalk(from,to,fraction);
               return Stack(children:[
                 Positioned.fill(child:RepaintBoundary(child:CustomPaint(painter:LinaCityPainter(district?.id,night:night)))),
