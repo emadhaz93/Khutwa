@@ -362,6 +362,12 @@ class _LinaPersonalTeacherPageState extends State<LinaPersonalTeacherPage>{
               subtitle:caption('${plan.scene!.title} · محادثة موجهة'),
               trailing:const Icon(Icons.chevron_left),onTap:()=>conversation(plan.scene!))),
           ],
+          const SizedBox(height:8),
+          GlassPanel(child:ListTile(key:const ValueKey('lina-tutor:city'),contentPadding:EdgeInsets.zero,
+            leading:Icon(Icons.location_city_outlined,color:auroraAccent(context)),
+            title:const Text('طبّق ما تعلمته في المدينة'),
+            subtitle:caption('مهمات ومواقف مرتبطة بمستواك وأخطائك المسجلة'),
+            trailing:const Icon(Icons.chevron_left),onTap:()=>open(LinaCityJourneyPage(l:l)))),
           if(plan.focus.isNotEmpty)...[
             const SizedBox(height:16),heading('تدريب حسب هدفك'),
             for(final p in plan.focus)GlassPanel(padding:const EdgeInsets.all(8),child:ListTile(

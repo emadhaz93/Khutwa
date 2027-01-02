@@ -247,6 +247,16 @@ class _AcademyGameCityState extends State<AcademyGameCity>{
       heading('Meine Stadt'),
       caption('المس مبنى لتتحرك إليه · ${linaPassportStamps(widget.l).where((s)=>s.done).length} أختام · ${linaCoinsBalance(widget.l)} عملة'),
       Align(alignment:AlignmentDirectional.centerStart,child:TextButton.icon(key:const ValueKey('city-focus-shortcut'),onPressed:moving||saving?null:()=>open(27),icon:const Icon(Icons.notifications_none),label:const Text('سؤال التركيز اليومي'))),
+      GlassPanel(padding:const EdgeInsets.all(8),child:ListTile(
+        key:const ValueKey('city-personal-journey'),contentPadding:EdgeInsets.zero,
+        leading:Icon(Icons.explore_outlined,color:auroraAccent(context)),
+        title:const Text('رحلتي في المدينة'),
+        subtitle:caption('وجهات حسب مستواك وهدفك ونتائجك'),
+        trailing:const Icon(Icons.chevron_left),
+        onTap:moving||saving?null:()async{
+          await Navigator.push(context,MaterialPageRoute(builder:(_)=>LinaCityJourneyPage(l:widget.l)));
+          if(mounted)setState((){});
+        })),
       const SizedBox(height:8),
       if(!all)...[
         RepaintBoundary(child:ClipRRect(borderRadius:BorderRadius.circular(20),child:AspectRatio(aspectRatio:360/416,child:LayoutBuilder(builder:(context,box){
@@ -405,4 +415,145 @@ class _CityAvatarPainter extends CustomPainter{
     p.color=const Color(0xff322c56);c.drawCircle(const Offset(13,11),1,p);c.drawCircle(const Offset(19,11),1,p);
   }
   @override bool shouldRepaint(covariant _CityAvatarPainter oldDelegate)=>oldDelegate.outfit!=outfit||oldDelegate.stride!=stride;
+}
+
+enum LinaCityMissionState {resume,correction,newMission,mastered}
+class LinaCityMission {
+  const LinaCityMission({required this.id,required this.place,required this.title,
+    required this.tags,required this.state,required this.correct,required this.total,
+    this.scene,this.life,this.linkedLesson=false,this.weakLesson=false});
+  final String id,place,title;
+  final Set<String> tags;
+  final LinaCityMissionState state;
+  final int correct,total;
+  final Scenario? scene;
+  final LifeMission? life;
+  final bool linkedLesson,weakLesson;
+  String get status=>switch(state){
+    LinaCityMissionState.resume=>'تابع من حيث توقفت',
+    LinaCityMissionState.correction=>'أعد التدريب لتصحيح الإجابات',
+    LinaCityMissionState.newMission=>'مهمة جديدة',
+    LinaCityMissionState.mastered=>'جميع الإجابات صحيحة',
+  };
+}
+/// Build a level-specific route from existing dialogue and life-mission
+/// records. Browsing or entering a place never grants completion.
+List<LinaCityMission> linaCityJourney(Learning l,DateTime now){
+  const scenarioTags=<String,Set<String>>{
+    'intro':{'life','study'},'order':{'life','travel'},'travel':{'travel','life'},
+    'shop':{'life','travel'},'doctor':{'life'},'work':{'work'},
+    'housing':{'life'},'appointment':{'life','work'},'complaint_b1':{'life','work'},
+    'meeting_b2':{'work','study'},'evidence_c1':{'study','exam'},'nuance_c2':{'study','exam','work'},
+  };
+  const lifePlaces=<String,(String,Set<String>)>{
+    'train':('محطة القطار',{'travel','life'}),'market':('السوق',{'life'}),
+    'appointment':('العيادة',{'life'}),'housing':('حي السكن',{'life'}),
+    'work':('مركز الأعمال',{'work'}),'lost-bag':('المفقودات',{'travel'}),
+    'library':('المكتبة',{'study'}),'archive':('الأرشيف',{'study','exam'}),
+    'contract':('مركز الأعمال',{'work'}),'civic':('المجلس البلدي',{'life','exam'}),
+    'keys':('المنزل',{'life'}),'parcel':('البريد',{'life','work'}),
+    'research':('الجامعة',{'study','exam'}),'city-airport':('المطار',{'travel'}),
+    'city-bank':('البنك',{'life','work'}),
+  };
+  final weakScenes=<String>{};
+  for(final item in l.due(now)){
+    final unit=l.byId(item.unit);
+    if(unit!=null&&unit.level==l.level&&item.stage==0){
+      final scene=scenarioFor(unit);
+      if(scene!=null&&scene.level==l.level)weakScenes.add(scene.id);
+    }
+  }
+  final linked=scenarioFor(l.next)?.id;
+  final out=<LinaCityMission>[];
+  for(final place in worldPlaces){
+    for(final scene in place.scenes.where((s)=>s.level==l.level)){
+      final saved=l.conversations[scene.id];
+      final state=l.dialogueDrafts.containsKey(scene.id)?LinaCityMissionState.resume
+        :worldMastered(l,scene)?LinaCityMissionState.mastered
+        :saved!=null?LinaCityMissionState.correction:LinaCityMissionState.newMission;
+      out.add(LinaCityMission(id:'dialogue:${scene.id}',place:place.name,title:scene.title,
+        tags:scenarioTags[scene.id]??const <String>{},state:state,correct:saved??0,
+        total:scene.turns.length,scene:scene,linkedLesson:linked==scene.id,
+        weakLesson:weakScenes.contains(scene.id)));
+    }
+  }
+  for(final mission in academyLifeMissions.where((m)=>m.level==l.level)){
+    final choices=loadLifeRound(l,mission);
+    final score=lifeRoundScore(mission,choices);
+    final state=choices.isEmpty?LinaCityMissionState.newMission
+      :choices.length<mission.steps.length?LinaCityMissionState.resume
+      :score==mission.steps.length?LinaCityMissionState.mastered:LinaCityMissionState.correction;
+    final place=lifePlaces[mission.id];
+    out.add(LinaCityMission(id:'life:${mission.id}',place:place?.$1??'المدينة',
+      title:mission.title,tags:place?.$2??const <String>{},state:state,
+      correct:score,total:mission.steps.length,life:mission));
+  }
+  int rank(LinaCityMission m)=>switch(m.state){
+    LinaCityMissionState.resume=>0,LinaCityMissionState.correction=>1,
+    LinaCityMissionState.newMission=>2,LinaCityMissionState.mastered=>3,
+  };
+  int relevance(LinaCityMission m)=>(m.weakLesson?8:0)+(m.tags.contains(l.learningPurpose)?4:0)
+    +(m.linkedLesson?2:0)+(m.scene!=null&&l.focusSkills.contains('talk')?1:0);
+  out.sort((a,b){
+    final state=rank(a).compareTo(rank(b));
+    if(state!=0)return state;
+    final score=relevance(b).compareTo(relevance(a));
+    return score!=0?score:a.id.compareTo(b.id);
+  });
+  return out;
+}
+
+class LinaCityJourneyPage extends StatefulWidget{
+  const LinaCityJourneyPage({super.key,required this.l});
+  final Learning l;
+  @override State<LinaCityJourneyPage> createState()=>_LinaCityJourneyPageState();
+}
+class _LinaCityJourneyPageState extends State<LinaCityJourneyPage>{
+  Learning get l=>widget.l;
+  Future<void> open(LinaCityMission m)async{
+    await Navigator.push(context,MaterialPageRoute(builder:(_)=>m.scene!=null
+      ?DialoguePage(l:l,scene:m.scene!):AcademyLifePage(l:l,mission:m.life!)));
+    if(mounted)setState((){});
+  }
+  @override Widget build(BuildContext context){
+    final missions=linaCityJourney(l,DateTime.now());
+    final mastered=missions.where((m)=>m.state==LinaCityMissionState.mastered).length;
+    final next=missions.firstOrNull;
+    return Scaffold(appBar:AppBar(title:const Text('رحلتي في مدينة لينا')),
+      body:GlassBackdrop(child:SafeArea(top:false,child:Center(child:ConstrainedBox(
+        constraints:const BoxConstraints(maxWidth:600),child:ListView(
+          padding:const EdgeInsets.all(16),children:[
+            LinaCoach(title:'عِش الألمانية داخل المدينة',
+              message:'اخترنا مهمات تناسب مستواك وهدفك. أكمل الحوار أو اقرأ وثائق المكان وتعلّم من النتيجة.',mood:'welcome'),
+            const SizedBox(height:12),
+            Wrap(spacing:8,runSpacing:5,children:[badge(l.level),
+              if(prismPurposes.containsKey(l.learningPurpose))badge(prismPurposes[l.learningPurpose]!)]),
+            const SizedBox(height:10),
+            GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+              Row(children:[Expanded(child:heading('جواز رحلتي')),PrismRatio(done:mastered,total:missions.length)]),
+              const SizedBox(height:6),progress(missions.isEmpty?0:mastered/missions.length),
+              caption('مهمات جميع إجاباتها صحيحة في مستواك، وليست شهادة إتقان.'),
+              if(next!=null)...[
+                const SizedBox(height:10),heading(mastered==missions.length?'راجع إحدى مهماتك':'وجهتك التالية'),
+                Text(next.place),caption(next.title),
+                caption(next.weakLesson?'تطبيق مرتبط بخطأ مسجل في المنهج':next.status),
+                const SizedBox(height:8),
+                PrismAction(label:'ابدأ وجهتك',onTap:()=>open(next),icon:Icons.explore_outlined),
+              ],
+            ])),
+            const SizedBox(height:14),heading('محطات الرحلة'),
+            const SizedBox(height:8),
+            for(final m in missions)Padding(padding:const EdgeInsets.only(bottom:8),child:GlassPanel(
+              padding:const EdgeInsets.all(10),child:ListTile(
+                key:ValueKey('city-journey:${m.id}'),contentPadding:EdgeInsets.zero,
+                leading:Icon(m.state==LinaCityMissionState.mastered?Icons.check_circle_outline
+                  :m.scene!=null?Icons.forum_outlined:Icons.assignment_outlined,color:auroraAccent(context)),
+                title:Text(m.place),subtitle:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+                  Text(m.title),caption(m.status),
+                  if(m.state!=LinaCityMissionState.newMission)caption('${m.correct} / ${m.total} إجابات صحيحة'),
+                ]),trailing:const Icon(Icons.chevron_left),onTap:()=>open(m)))),
+            caption('المهمات محاكاة تعليمية محلية. لا تتغير درجات الدروس عند تصفح الخريطة.'),
+          ]),
+        )))));
+  }
 }

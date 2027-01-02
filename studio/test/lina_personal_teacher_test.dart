@@ -61,13 +61,16 @@ void main(){
     expect(find.text('مدرّستي لينا'),findsOneWidget);
     final error=find.byKey(ValueKey('lina-tutor-error:${u.id}:0'));
     if(error.evaluate().isEmpty)await tester.scrollUntilVisible(error,160,scrollable:find.byType(Scrollable).first);
-    await tester.ensureVisible(error);await tester.tap(error);await tester.pumpAndSettle();
+    await Scrollable.ensureVisible(tester.element(error),alignment:.25);await tester.pumpAndSettle();
+    expect(error.hitTestable(),findsOneWidget);
+    await tester.tap(error);await tester.pumpAndSettle();
     final explanation=find.text(u.steps.first.why);
     await tester.ensureVisible(explanation);
     expect(explanation,findsOneWidget);
     expect(find.text('my prior answer'),findsOneWidget);
     final retry=find.text('أعد التدريب على هذا السؤال');
-    await tester.ensureVisible(retry);await tester.pumpAndSettle();await tester.tap(retry);await tester.pumpAndSettle();
+    await Scrollable.ensureVisible(tester.element(retry),alignment:.4);await tester.pumpAndSettle();
+    expect(retry.hitTestable(),findsOneWidget);await tester.tap(retry);await tester.pumpAndSettle();
     expect(find.byType(ExercisePage),findsOneWidget);
     expect(l.attempted,before);
     expect(tester.takeException(),isNull);

@@ -9,7 +9,7 @@ void main(){
   setUp(()=>SharedPreferences.setMockInitialValues({}));
   test('missions have unique stable steps and valid answer choices',(){
     final ids=<String>{};
-    expect(academyLifeMissions.length,13);
+    expect(academyLifeMissions.length,15);
     expect(academyLifeMissions.where((m)=>m.detective).length,6);
     for(final m in academyLifeMissions){
       expect(Learning.levels,contains(m.level));
@@ -21,7 +21,7 @@ void main(){
         expect(s.explanation,isNotEmpty);
       }
     }
-    expect(ids.length,39);
+    expect(ids.length,45);
     expect(lifeMissionsFor('A2',true).first.id,'lost-bag');
   });
   test('life evidence persists and corrections remove review entries',()async{
