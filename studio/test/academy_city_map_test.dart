@@ -75,6 +75,19 @@ void main(){
     expect(linaDeliveryAt(l),1);
     expect(find.text('Bring den Brief zur Akademie.'),findsOneWidget);
     expect(find.text('Hier ist dein Brief!'),findsOneWidget);
+    Future<void> choose(String destination)async{
+      final menu=find.byKey(const ValueKey('city-mail-destination'));
+      await tester.ensureVisible(menu);await tester.pumpAndSettle();
+      await tester.tap(menu);await tester.pumpAndSettle();
+      await tester.tap(find.text(destination).last);await tester.pumpAndSettle();
+      await showAndTap('نفّذ المهمة هنا');
+    }
+    await choose('Spielpark');
+    expect(linaDeliveryAt(l),1);
+    expect(find.textContaining('هذا ليس المكان المطلوب'),findsOneWidget);
+    await choose('Akademie');
+    expect(linaDeliveryAt(l),2);
+    expect(find.text('Danke! Hier ist der nächste Hinweis.'),findsOneWidget);
     expect(tester.takeException(),isNull);
   });
   testWidgets('tap building and enter existing home activity',(tester)async{

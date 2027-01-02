@@ -160,7 +160,22 @@ class _AcademyGameCityState extends State<AcademyGameCity>{
         caption('وجهتك التالية · ${at+1}/${linaCityDeliveries.length}'),
         german(clue.clue,size:16),
         if(hint)Text(clue.translation),
-        caption('اختر المبنى على الخريطة ثم نفّذ المهمة.'),
+        caption('اختر المبنى على الخريطة أو من قائمة الوجهات ثم نفّذ المهمة.'),
+        PopupMenuButton<LinaDistrict>(
+          key:const ValueKey('city-mail-destination'),
+          enabled:!moving&&!saving,
+          tooltip:'اختر وجهتك',
+          onSelected:travel,
+          itemBuilder:(_)=>[
+            for(final d in linaDistricts)PopupMenuItem(value:d,child:Row(children:[
+              Icon(d.icon),const SizedBox(width:8),Expanded(child:Text(d.german,textDirection:TextDirection.ltr)),
+            ])),
+          ],
+          child:Padding(padding:const EdgeInsets.symmetric(vertical:12),child:Row(children:[
+            const Icon(Icons.map_outlined),const SizedBox(width:8),
+            const Expanded(child:Text('اختر وجهتك')),const Icon(Icons.arrow_drop_down),
+          ])),
+        ),
         TextButton.icon(onPressed:()=>speak(context,clue.clue),icon:const Icon(Icons.volume_up_outlined),label:const Text('استمع إلى الدليل')),
         TextButton(onPressed:()=>setState(()=>hint=!hint),child:Text(hint?'أخفِ الترجمة':'أحتاج ترجمة')),
         if(district!=null&&!moving)...[
@@ -210,6 +225,7 @@ class _AcademyGameCityState extends State<AcademyGameCity>{
   }
   @override Widget build(BuildContext context)=>Theme(data:auroraTheme(Theme.of(context),widget.l.prefs.getBool(nightPreference)??true),child:Builder(builder:(context)=>Scaffold(
     appBar:AppBar(title:const Text('Lina City',maxLines:1),actions:[
+      IconButton(tooltip:'افتح سؤال التركيز اليومي',onPressed:moving||saving?null:()=>open(27),icon:const Icon(Icons.notifications_none)),
       IconButton(tooltip:'شخصيتي',onPressed:moving||saving?null:customize,icon:const Icon(Icons.checkroom_outlined)),
       IconButton(tooltip:night?'خريطة نهارية':'خريطة ليلية',onPressed:moving||saving?null:setNight,icon:Icon(night?Icons.wb_sunny_outlined:Icons.nights_stay_outlined)),
       IconButton(tooltip:all?'عرض الخريطة':'كل الألعاب',onPressed:moving||saving?null:()=>setState(()=>all=!all),icon:Icon(all?Icons.map_outlined:Icons.list)),

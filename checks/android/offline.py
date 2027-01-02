@@ -146,21 +146,17 @@ def verify_game_city_and_focus():
     tap('نفّذ المهمة هنا', scroll=True, min_height=45)
     locate('Hier ist dein Brief!', scroll=True)
     capture('74-city-first-delivery')
-    # Return to the map and exercise a wrong destination before the next
-    # correct one. The clue must not advance on the wrong destination.
-    for _ in range(4):
-        shell('input', 'swipe', 370, 490, 370, 1250, 400)
+    # Use the learner-facing destination menu; it calls the same travel
+    # action as the map. A wrong destination must not advance the clue.
+    tap('اختر وجهتك', scroll=True)
     tap('Spielpark', min_height=40)
-    for _ in range(2):
-        shell('input', 'swipe', 370, 490, 370, 1250, 400)
+    time.sleep(1.2)
     tap('نفّذ المهمة هنا', scroll=True, min_height=45)
     locate('هذا ليس المكان المطلوب', scroll=True)
     capture('75-city-wrong-destination')
-    for _ in range(4):
-        shell('input', 'swipe', 370, 490, 370, 1250, 400)
+    tap('اختر وجهتك', scroll=True)
     tap('Akademie', min_height=40)
-    for _ in range(2):
-        shell('input', 'swipe', 370, 490, 370, 1250, 400)
+    time.sleep(1.2)
     tap('نفّذ المهمة هنا', scroll=True, min_height=45)
     locate('Danke! Hier ist der nächste Hinweis.', scroll=True)
     capture('76-city-second-delivery')
@@ -169,9 +165,7 @@ def verify_game_city_and_focus():
     tap('Lina Game City', scroll=True, min_height=60)
     locate('Gehe zum Radio und frage nach der Nachricht.', scroll=True)
     capture('77-city-resumed')
-    for _ in range(4):
-        shell('input', 'swipe', 370, 490, 370, 1250, 400)
-    tap('سؤال التركيز اليومي', min_height=40)
+    tap('افتح سؤال التركيز اليومي', min_height=40)
     locate('تفعيل السؤال اليومي')
     tap('تفعيل السؤال اليومي')
     tap('جرّب إشعارًا الآن', scroll=True)
