@@ -146,6 +146,21 @@ class _AcademyGameCityState extends State<AcademyGameCity>{
     }catch(_){if(mounted)setState(()=>trailMessage='تعذّر حفظ الرحلة. حاول مرة أخرى.');}
     finally{if(mounted)setState(()=>saving=false);}
   }
+  Future<void> chooseDestination()async{
+    if(moving||saving)return;
+    final next=await showDialog<LinaDistrict>(context:context,builder:(ctx)=>SimpleDialog(
+      title:const Text('وجهات المدينة'),
+      children:[
+        for(final d in linaDistricts)SimpleDialogOption(
+          key:ValueKey('city-destination:${d.id}'),
+          onPressed:()=>Navigator.pop(ctx,d),
+          child:Row(children:[Icon(d.icon),const SizedBox(width:12),Expanded(child:Text(d.german,textDirection:TextDirection.ltr)),if(district==d)const Icon(Icons.check)]),
+        ),
+        TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('إلغاء')),
+      ],
+    ));
+    if(next!=null&&mounted)travel(next);
+  }
   Widget trailCard(){
     final at=trailAt,done=at==linaCityDeliveries.length;
     final clue=done?null:linaCityDeliveries[at];
@@ -163,20 +178,11 @@ class _AcademyGameCityState extends State<AcademyGameCity>{
         german(clue.clue,size:16),
         if(hint)Text(clue.translation),
         caption('اختر المبنى على الخريطة أو من قائمة الوجهات ثم نفّذ المهمة.'),
-        PopupMenuButton<LinaDistrict>(
+        OutlinedButton.icon(
           key:const ValueKey('city-mail-destination'),
-          enabled:!moving&&!saving,
-          tooltip:'اختر وجهتك',
-          onSelected:travel,
-          itemBuilder:(_)=>[
-            for(final d in linaDistricts)PopupMenuItem(value:d,child:Row(children:[
-              Icon(d.icon),const SizedBox(width:8),Expanded(child:Text(d.german,textDirection:TextDirection.ltr)),
-            ])),
-          ],
-          child:Padding(padding:const EdgeInsets.symmetric(vertical:12),child:Row(children:[
-            const Icon(Icons.map_outlined),const SizedBox(width:8),
-            const Expanded(child:Text('اختر وجهتك')),const Icon(Icons.arrow_drop_down),
-          ])),
+          onPressed:moving||saving?null:chooseDestination,
+          icon:const Icon(Icons.map_outlined),
+          label:const Text('اختر وجهتك'),
         ),
         TextButton.icon(onPressed:()=>speak(context,clue.clue),icon:const Icon(Icons.volume_up_outlined),label:const Text('استمع إلى الدليل')),
         TextButton(onPressed:()=>setState(()=>hint=!hint),child:Text(hint?'أخفِ الترجمة':'أحتاج ترجمة')),

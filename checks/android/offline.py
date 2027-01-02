@@ -148,13 +148,15 @@ def verify_game_city_and_focus():
     capture('74-city-first-delivery')
     # Use the learner-facing destination menu; it calls the same travel
     # action as the map. A wrong destination must not advance the clue.
-    tap('اختر وجهتك', scroll=True)
+    tap('اختر وجهتك', scroll=True, min_height=40)
+    locate('وجهات المدينة')
     tap('Spielpark', min_height=40)
     time.sleep(1.2)
     tap('نفّذ المهمة هنا', scroll=True, min_height=45)
     locate('هذا ليس المكان المطلوب', scroll=True)
     capture('75-city-wrong-destination')
-    tap('اختر وجهتك', scroll=True)
+    tap('اختر وجهتك', scroll=True, min_height=40)
+    locate('وجهات المدينة')
     tap('Akademie', min_height=40)
     time.sleep(1.2)
     tap('نفّذ المهمة هنا', scroll=True, min_height=45)
