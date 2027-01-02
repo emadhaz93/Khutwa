@@ -179,3 +179,199 @@ class _AcademyTeacherPageState extends State<AcademyTeacherPage>{
     ])));
   }));
 }
+
+
+/// Personal teaching uses only the existing local exercise and teacher
+/// records. It never treats missing evidence as a weakness or changes scores
+/// simply because a recommendation is displayed.
+enum LinaTutorAction {correct,grammar,conversation,review}
+class LinaTutorPlan {
+  const LinaTutorPlan({required this.level,required this.errors,required this.due,
+    required this.topic,required this.topicReason,required this.mastered,
+    required this.total,required this.scene,required this.action,required this.focus});
+  final String level;
+  final List<DueItem> errors,due;
+  final AcademyTeacherTask topic;
+  final AcademyTeacherReason topicReason;
+  final int mastered,total;
+  final Scenario? scene;
+  final LinaTutorAction action;
+  final List<PrismFocusPlan> focus;
+  String get recommendation=>switch(action){
+    LinaTutorAction.correct=>'لنصحّح خطأً من تدريباتك السابقة',
+    LinaTutorAction.grammar=>academyTeacherReasonLabel(topicReason),
+    LinaTutorAction.conversation=>'لنتدرّب على محادثة تناسب مستواك',
+    LinaTutorAction.review=>'حان موعد تثبيت ما تعلّمته',
+  };
+}
+LinaTutorPlan linaTutorPlan(Learning l,DateTime now){
+  final due=l.due(now).where((r)=>l.byId(r.unit)?.level==l.level).toList();
+  final errors=due.where((r)=>r.stage==0).toList();
+  final topics=academyTeacherFor(l.level);
+  final topic=academyTeacherNext(l,l.level);
+  final reason=academyTeacherReason(l,topic);
+  final focus=prismFocusPlans(l);
+  final matching=scenarios.where((s)=>s.level==l.level).toList();
+  Scenario? scene;
+  for(final s in matching){
+    if(l.dialogueDrafts.containsKey(s.id)){scene=s;break;}
+  }
+  if(scene==null){
+    for(final p in focus){
+      if(p.scene!=null&&p.scene!.level==l.level){scene=p.scene;break;}
+    }
+  }
+  scene??=linaFlowConversation(l);
+  final action=errors.isNotEmpty?LinaTutorAction.correct
+    :reason==AcademyTeacherReason.correction||reason==AcademyTeacherReason.recall?LinaTutorAction.grammar
+    :due.isNotEmpty?LinaTutorAction.review
+    :scene!=null&&(l.dialogueDrafts.containsKey(scene.id)||l.focusSkills.contains('talk')&&reason==AcademyTeacherReason.review)?LinaTutorAction.conversation
+    :LinaTutorAction.grammar;
+  return LinaTutorPlan(level:l.level,errors:errors,due:due,topic:topic,topicReason:reason,
+    mastered:topics.where((t)=>academyTeacherMastered(l,t)).length,total:topics.length,
+    scene:scene,action:action,focus:focus);
+}
+
+/// Local explanation and personalized routes, with explicit provenance:
+/// each correction comes from an authored curriculum exercise and the existing
+/// review schedule. The learner can practice again through the real exercise
+/// engine; the existing scheduler owns all progress updates.
+class LinaPersonalTeacherPage extends StatefulWidget{
+  const LinaPersonalTeacherPage({super.key,required this.l});
+  final Learning l;
+  @override State<LinaPersonalTeacherPage> createState()=>_LinaPersonalTeacherPageState();
+}
+class _LinaPersonalTeacherPageState extends State<LinaPersonalTeacherPage>{
+  Learning get l=>widget.l;
+  Future<void> open(Widget page)async{
+    await Navigator.push(context,MaterialPageRoute(builder:(_)=>page));
+    if(mounted)setState((){});
+  }
+  void retry(List<DueItem> items){
+    final refs=<QuestionRef>[];
+    for(final item in items){
+      final unit=l.byId(item.unit);
+      if(unit!=null&&item.index>=0&&item.index<unit.steps.length){
+        refs.add(QuestionRef(unit,item.index));
+      }
+    }
+    if(refs.isNotEmpty)open(ExercisePage(l:l,items:refs));
+  }
+  void topic(AcademyTeacherTask task)=>open(AcademyTeacherPage(l:l,initialTask:task));
+  void conversation(Scenario scene)=>open(DialoguePage(l:l,scene:scene));
+  void focus(PrismFocusPlan p){
+    if(p.scene!=null){conversation(p.scene!);return;}
+    if(p.unit!=null){open(BriefPage(l:l,unit:p.unit!));return;}
+    if(p.refs.isNotEmpty){open(ExercisePage(l:l,items:p.refs));return;}
+    if(p.skill=='listen')open(const ListeningLibrary());
+    else if(p.skill=='pronounce')open(LinaMethodHub(l:l,soundsOnly:true));
+  }
+  void recommended(LinaTutorPlan plan){
+    switch(plan.action){
+      case LinaTutorAction.correct:retry(plan.errors.take(3).toList());break;
+      case LinaTutorAction.grammar:topic(plan.topic);break;
+      case LinaTutorAction.conversation:if(plan.scene!=null)conversation(plan.scene!);break;
+      case LinaTutorAction.review:retry(plan.due.take(5).toList());break;
+    }
+  }
+  Widget correction(DueItem item){
+    final unit=l.byId(item.unit)!;
+    final exercise=unit.steps[item.index];
+    final previous=l.lastWrong[item.key];
+    return Padding(padding:const EdgeInsets.only(bottom:8),child:GlassPanel(
+      padding:EdgeInsets.zero,child:ExpansionTile(
+        key:ValueKey('lina-tutor-error:${item.key}'),
+        leading:Icon(Icons.lightbulb_outline,color:auroraAccent(context)),
+        title:Text(unit.title),subtitle:caption(exercise.question),
+        childrenPadding:const EdgeInsets.fromLTRB(14,0,14,14),
+        children:[Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          if(previous!=null&&previous.isNotEmpty)...[
+            caption('إجابتك السابقة'),SelectableText(previous),
+          ],
+          const SizedBox(height:6),caption('الإجابة المرجعية'),SelectableText(exercise.answer,
+            style:TextStyle(color:auroraInk(context),fontWeight:FontWeight.w700)),
+          const SizedBox(height:8),heading('لماذا؟'),Text(exercise.why),
+          if(unit.grammar.isNotEmpty)...[const SizedBox(height:8),caption('قاعدة الدرس'),Text(unit.grammar)],
+          if(exercise.german!=null&&exercise.german!.isNotEmpty)TextButton.icon(
+            onPressed:()=>speak(context,exercise.german!),icon:const Icon(Icons.volume_up_outlined),
+            label:const Text('استمع إلى المثال')),
+          const SizedBox(height:8),PrismAction(label:'أعد التدريب على هذا السؤال',
+            onTap:()=>retry([item]),icon:Icons.refresh_rounded),
+        ])],
+      ),
+    ));
+  }
+  @override Widget build(BuildContext context){
+    final plan=linaTutorPlan(l,DateTime.now());
+    final name=l.name.trim();
+    return Scaffold(appBar:AppBar(title:const Text('مدرّستي لينا')),
+      body:GlassBackdrop(child:SafeArea(top:false,child:Center(child:ConstrainedBox(
+        constraints:const BoxConstraints(maxWidth:600),
+        child:ListView(padding:const EdgeInsets.all(16),children:[
+          LinaCoach(title:name.isEmpty?'أهلًا! أنا لينا':'أهلًا $name، أنا لينا',
+            message:plan.errors.isEmpty?'سنتمرّن حسب مستواك وهدفك، ونبني على ما تعلمته.':'وجدت أخطاء تحتاج إلى مراجعة. سنفهمها معًا قبل أن نعيد التدريب.',
+            mood:'welcome'),
+          const SizedBox(height:10),
+          Wrap(spacing:7,runSpacing:5,children:[
+            badge(plan.level),badge('${l.dailyMinutes} دقيقة مستهدفة'),
+            if(prismPurposes.containsKey(l.learningPurpose))badge(prismPurposes[l.learningPurpose]!),
+          ]),
+          const SizedBox(height:12),
+          GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+            Row(children:[Icon(Icons.auto_awesome_outlined,color:auroraAccent(context)),
+              const SizedBox(width:8),Expanded(child:heading('توصيتي لك الآن'))]),
+            const SizedBox(height:8),Text(plan.recommendation),
+            caption(switch(plan.action){
+              LinaTutorAction.correct=>'${plan.errors.length} سؤال يحتاج إلى تصحيح في مستواك',
+              LinaTutorAction.grammar=>plan.topic.title,
+              LinaTutorAction.conversation=>plan.scene?.title??'',
+              LinaTutorAction.review=>'${plan.due.length} مراجعة مستحقة في مستواك',
+            }),
+            const SizedBox(height:12),
+            PrismAction(label:'ابدأ التدريب مع لينا',onTap:()=>recommended(plan),icon:Icons.play_arrow_rounded),
+          ])),
+          const SizedBox(height:12),
+          GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+            heading('ذاكرتي التعليمية'),
+            const SizedBox(height:6),
+            caption('تعتمد على نتائجك المحفوظة محليًا، لا على تخمين مستواك.'),
+            const SizedBox(height:8),
+            Row(children:[Expanded(child:Text('موضوعات القواعد المكتملة')),caption('${plan.mastered} / ${plan.total}')]),
+            const SizedBox(height:5),progress(plan.total==0?0:plan.mastered/plan.total),
+            const SizedBox(height:10),
+            Text('${plan.errors.length} أخطاء مستحقة · ${plan.due.length} أسئلة للمراجعة'),
+            if(plan.errors.isEmpty)caption('لا توجد أخطاء مستحقة مسجلة في هذا المستوى الآن.'),
+          ])),
+          if(plan.errors.isNotEmpty)...[
+            const SizedBox(height:16),heading('لنتعلّم من أخطائنا'),
+            caption('افتح السؤال لتراجع شرح الإجابة وتجرّب مرة أخرى.'),
+            const SizedBox(height:8),
+            for(final item in plan.errors.take(3))correction(item),
+            if(plan.errors.length>3)TextButton.icon(onPressed:()=>open(ErrorNotebook(l:l)),
+              icon:const Icon(Icons.list_alt),label:const Text('عرض دفتر الأخطاء الكامل')),
+          ],
+          const SizedBox(height:12),
+          GlassPanel(child:ListTile(key:const ValueKey('lina-tutor:grammar'),contentPadding:EdgeInsets.zero,
+            leading:Icon(Icons.school_outlined,color:auroraAccent(context)),title:const Text('اشرح لي القاعدة'),
+            subtitle:caption('${plan.topic.title} · ${academyTeacherReasonLabel(plan.topicReason)}'),
+            trailing:const Icon(Icons.chevron_left),onTap:()=>topic(plan.topic))),
+          if(plan.scene!=null)...[
+            const SizedBox(height:8),
+            GlassPanel(child:ListTile(key:const ValueKey('lina-tutor:conversation'),contentPadding:EdgeInsets.zero,
+              leading:Icon(Icons.forum_outlined,color:auroraAccent(context)),title:const Text('تحدّث معي بالألمانية'),
+              subtitle:caption('${plan.scene!.title} · محادثة موجهة'),
+              trailing:const Icon(Icons.chevron_left),onTap:()=>conversation(plan.scene!))),
+          ],
+          if(plan.focus.isNotEmpty)...[
+            const SizedBox(height:16),heading('تدريب حسب هدفك'),
+            for(final p in plan.focus)GlassPanel(padding:const EdgeInsets.all(8),child:ListTile(
+              key:ValueKey('lina-tutor:focus:${p.skill}'),contentPadding:EdgeInsets.zero,
+              title:Text(prismSkills[p.skill]??p.skill),subtitle:caption(p.label),
+              trailing:const Icon(Icons.chevron_left),onTap:()=>focus(p))),
+          ],
+          const SizedBox(height:14),
+          caption('المدرّسة المحلية تستخدم شروحًا وتمارين ومحادثات موجهة من المنهج، ولا ترسل ذاكرتك إلى خادم. ليست محادثة ذكاء اصطناعي مفتوحة أو تقييمًا معتمدًا للغة.'),
+        ]),
+      )))));
+  }
+}
