@@ -371,6 +371,7 @@ class _ShellState extends State<Shell>{
       const SizedBox(height:16),
       WeekPulse(l:l),
       const SizedBox(height:10),
+      sectionLink('تحليل مستواي','نتائج المهارات · تقدّمك · توصية لينا',Icons.insights_outlined,()=>openExtra(LinaAnalyticsPage(l:l))),
       sectionLink('الحفظ السريع','٣ كلمات من درس اليوم أو من مراجعاتك',Icons.bolt_rounded,()=>openExtra(QuickWords(l:l))),
       if(l.nativeLanguage!='ar')TextButton.icon(onPressed:()=>setState(()=>arabicAcademy=false),icon:const Icon(Icons.language),label:Text(linaGlobalHomeCopy[linaGlobalLanguage(l)]!.title)),
       if(l.level=='A1'&&draft==null&&done==0&&nextFoundationTopic(l)!=null)...[
@@ -665,6 +666,12 @@ const SizedBox(height:10),panel(Row(children:[trophyTile('أول درس',Icons.s
       profileSection('النشاط والتقدّم',Icons.insights_outlined,[
       const SizedBox(height:12),panel(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('آخر سبعة أيام'),const SizedBox(height:8),PrismWeekChart(l:l)])),
       const SizedBox(height:14),LearningActivity(l:l),
+      const SizedBox(height:10),GlassPanel(child:ListTile(
+        key:const ValueKey('profile-analytics'),contentPadding:EdgeInsets.zero,
+        leading:Icon(Icons.insights_outlined,color:auroraAccent(context)),
+        title:const Text('تحليل مستواي · Lina Analytics'),
+        subtitle:caption('نتائج مهاراتك المسجلة وخطوتك التعليمية التالية'),
+        trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(LinaAnalyticsPage(l:l)))),
       const SizedBox(height:10),GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.insights_outlined),
         title:const Text('تقدّمي في الأكاديمية'),subtitle:caption('نتائج فعلية ومراجعة نقاط الضعف'),
         trailing:const Icon(Icons.chevron_left),onTap:()=>openExtra(AcademyProgressPage(l:l)))),
