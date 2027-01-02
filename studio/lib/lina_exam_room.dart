@@ -2,11 +2,12 @@ part of 'main.dart';
 
 /// Original mini mocks. Not official exams or calibrated CEFR assessments.
 class LinaExamContent{
-  const LinaExamContent(this.band,this.minutes,this.audio,this.listening,this.writing,this.speaking);
-  final String band,audio,writing,speaking;
+  const LinaExamContent(this.band,this.minutes,this.audio,this.listening,this.writing,this.speaking,{this.variant='a',this.readingOverride});
+  final String band,audio,writing,speaking,variant;
+  final List<AcademyModuleItem>? readingOverride;
   final int minutes;
   final List<AcademyModuleItem> listening;
-  List<AcademyModuleItem> get reading=>academyModulesFor(true).firstWhere((m)=>m.band==band).items.where((i)=>i.passage.isNotEmpty&&!i.written).toList();
+  List<AcademyModuleItem> get reading=>readingOverride??academyModulesFor(true).firstWhere((m)=>m.band==band).items.where((i)=>i.passage.isNotEmpty&&!i.written).toList();
   List<AcademyModuleItem> get objective=>[...reading,...listening];
   int get count=>objective.length+2;
 }
@@ -35,6 +36,61 @@ const linaExamForms=[
     AcademyModuleItem('','Worauf ist das positive Urteil beschränkt?',['Auf geklärte Zuständigkeiten','Auf eine gerechtere Verteilung','Auf sämtliche Folgen'],'Auf geklärte Zuständigkeiten','Insofern als beschränkt das Urteil auf diesen Aspekt.',[]),
     AcademyModuleItem('','Was verlangt die Kommission vor dem abschließenden Urteil?',['Auch unbeabsichtigte Folgen untersuchen','Die Reform sofort widerrufen','Nur die Effizienz messen'],'Auch unbeabsichtigte Folgen untersuchen','Die Beurteilung setzt diese Untersuchung voraus.',[]),
   ],'Schreiben Sie einen differenzierten Kommentar zu einer Reform, die Verfahrensabläufe vereinfacht, deren gesellschaftliche Auswirkungen aber offen sind. Trennen Sie Bewertungskriterien, Evidenz und Schlussfolgerungen.','Verteidigen Sie eine nuancierte Position zur Rolle öffentlicher Institutionen bei technologischen Umbrüchen. Antizipieren Sie einen starken Einwand und reagieren Sie präzise darauf.'),
+];
+/// A second independently authored mini mock at each band. These are
+/// skill-practice forms, not replicas of any provider's official exam.
+const linaExamAlternateForms=[
+  LinaExamContent('A1',12,'Die Apotheke öffnet um neun Uhr. Heute schließt sie schon um sechzehn Uhr.',[
+    AcademyModuleItem('','Wann öffnet die Apotheke?',['Um acht Uhr','Um neun Uhr','Um zehn Uhr'],'Um neun Uhr','öffnet um neun Uhr تعني تفتح الساعة التاسعة.',[]),
+    AcademyModuleItem('','Wann schließt sie heute?',['Um 16 Uhr','Um 18 Uhr','Um 19 Uhr'],'Um 16 Uhr','sechzehn Uhr تعني الرابعة مساءً.',[]),
+  ],'Schreiben Sie an einen Freund: Sie möchten am Sonntag zusammen frühstücken. Nennen Sie einen Ort und eine Uhrzeit.','Beschreiben Sie Ihren Alltag: Wann stehen Sie auf, was essen Sie morgens und was machen Sie abends?',variant:'b',readingOverride:[
+    AcademyModuleItem('Heute gibt es Suppe für drei Euro. Ein Brötchen kostet einen Euro.','كم سعر الشوربة؟',['يورو واحد','ثلاثة يورو','أربعة يورو'],'ثلاثة يورو','für drei Euro تعني بسعر ثلاثة يورو.',[]),
+    AcademyModuleItem('Der Bus nach Bonn fährt von Haltestelle 4.','من أي موقف تنطلق الحافلة؟',['4','5','9'],'4','Haltestelle تعني موقف الحافلة.',[]),
+    AcademyModuleItem('Hallo Max, ich bin im Supermarkt. Ich komme in zehn Minuten nach Hause.','أين يوجد المرسل الآن؟',['في البيت','في المدرسة','في السوبرماركت'],'في السوبرماركت','im Supermarkt تعني في السوبرماركت.',[]),
+  ]),
+  LinaExamContent('A2',15,'Der Zug nach Köln fällt heute aus. Fahrgäste können den nächsten Zug um elf Uhr nehmen. Die Fahrkarten bleiben gültig.',[
+    AcademyModuleItem('','Was ist passiert?',['Der Zug fällt aus','Der Zug fährt früher','Die Fahrkarten sind ungültig'],'Der Zug fällt aus','fällt aus تعني أُلغي.',[]),
+    AcademyModuleItem('','Wann fährt der nächste Zug?',['Um zehn Uhr','Um elf Uhr','Um zwölf Uhr'],'Um elf Uhr','الموعد البديل هو الحادية عشرة.',[]),
+  ],'Schreiben Sie an eine Kollegin: Sie können morgen nicht zur Arbeit kommen. Erklären Sie kurz warum und bitten Sie um eine Nachricht.','Beschreiben Sie Ihre Wohnung und erklären Sie, was Ihnen in Ihrer Wohngegend gefällt.',variant:'b',readingOverride:[
+    AcademyModuleItem('Bitte melden Sie sich bis Donnerstag für den Ausflug an. Die Fahrt kostet 15 Euro.','متى ينتهي التسجيل؟',['الأربعاء','الخميس','الجمعة'],'الخميس','bis Donnerstag يحدد آخر موعد.',[]),
+    AcademyModuleItem('Die Praxis zieht nächste Woche in die Gartenstraße 8. Die Telefonnummer bleibt gleich.','ما الذي سيتغير؟',['العنوان','رقم الهاتف','اسم الطبيب'],'العنوان','zieht ... in تدل على الانتقال إلى عنوان آخر.',[]),
+    AcademyModuleItem('Ich kann heute nicht kochen. Wollen wir stattdessen etwas bestellen?','ماذا يقترح الكاتب؟',['الطبخ معًا','طلب الطعام','إلغاء العشاء'],'طلب الطعام','bestellen تعني الطلب.',[]),
+  ]),
+  LinaExamContent('B1',20,'Das Jugendzentrum sucht Ehrenamtliche für einen Sprachclub. Die Treffen finden zweimal im Monat statt. Vorkenntnisse sind nicht nötig, aber Interessierte müssen an einer kurzen Einführung teilnehmen.',[
+    AcademyModuleItem('','Wie oft trifft sich der Sprachclub?',['Jeden Tag','Zweimal im Monat','Einmal im Jahr'],'Zweimal im Monat','zweimal im Monat تعني مرتين في الشهر.',[]),
+    AcademyModuleItem('','Was müssen Interessierte tun?',['Eine Einführung besuchen','Eine Prüfung bestehen','Eine Gebühr bezahlen'],'Eine Einführung besuchen','يجب حضور لقاء تعريفي.',[]),
+  ],'Schreiben Sie eine E-Mail an einen Verein. Fragen Sie nach einer freiwilligen Tätigkeit, erklären Sie Ihre Motivation und nennen Sie Ihre verfügbaren Zeiten.','Sollten Schulen mehr praktische Projekte anbieten? Begründen Sie Ihre Meinung und nennen Sie ein Beispiel.',variant:'b',readingOverride:[
+    AcademyModuleItem('Die Reparatur ist kostenlos, sofern das Gerät noch unter Garantie steht. Schäden durch falsche Bedienung sind ausgeschlossen.','متى يكون الإصلاح مجانيًا؟',['دون شروط','ضمن الضمان مع مراعاة الاستثناء','بعد انتهاء الضمان'],'ضمن الضمان مع مراعاة الاستثناء','sofern تحدد الشرط وausgeschlossen يوضح الاستثناء.',[]),
+    AcademyModuleItem('Viele Mitarbeitende begrüßen das Homeoffice. Manche wünschen sich jedoch regelmäßige Treffen, um den persönlichen Austausch zu erhalten.','ما التحفظ المذكور؟',['رفض العمل عن بعد','الرغبة في لقاءات منتظمة','رفض التواصل الشخصي'],'الرغبة في لقاءات منتظمة','jedoch يقدم تحفظًا.',[]),
+    AcademyModuleItem('Der Kurs findet nur statt, wenn sich mindestens acht Personen anmelden. Andernfalls erhalten Sie Ihr Geld zurück.','ماذا يحدث إذا لم يكتمل العدد؟',['تسترد الرسوم','تدفع مبلغًا إضافيًا','تعقد الدورة حتمًا'],'تسترد الرسوم','andernfalls تعني وإلا.',[]),
+  ]),
+  LinaExamContent('B2',25,'Die Hochschule erprobt ein digitales Beratungssystem. Erste Rückmeldungen sind positiv, allerdings wurden Studierende ohne regelmäßigen Internetzugang bislang kaum berücksichtigt. Vor der dauerhaften Einführung soll deshalb eine breitere Befragung stattfinden.',[
+    AcademyModuleItem('','Welche Einschränkung gibt es?',['Alle Gruppen sind vertreten','Eine Gruppe wurde kaum berücksichtigt','Es gibt keine Rückmeldungen'],'Eine Gruppe wurde kaum berücksichtigt','kaum berücksichtigt تعني لم تؤخذ في الاعتبار إلا قليلًا.',[]),
+    AcademyModuleItem('','Was soll vor der Einführung geschehen?',['Eine breitere Befragung','Eine sofortige Abschaltung','Eine Preiserhöhung'],'Eine breitere Befragung','المطلوب استطلاع أوسع.',[]),
+  ],'Nehmen Sie Stellung zur Einführung digitaler Beratungsangebote. Erläutern Sie Nutzen und mögliche Zugangshürden und schlagen Sie Maßnahmen vor.','Diskutieren Sie, wie Unternehmen Weiterbildung und Arbeitsbelastung miteinander vereinbaren können.',variant:'b',readingOverride:[
+    AcademyModuleItem('Die Maßnahme senkt zwar den Energieverbrauch im Betrieb, erfordert jedoch beträchtliche Anfangsinvestitionen.','ما التوازن الذي يعرضه النص؟',['توفير الطاقة مقابل تكلفة البداية','عدم وجود تكاليف','زيادة الاستهلاك دائمًا'],'توفير الطاقة مقابل تكلفة البداية','zwar ... jedoch تقابل الفائدة بالقيد.',[]),
+    AcademyModuleItem('Die Förderung wird nur gewährt, sofern das Vorhaben vor der Antragstellung noch nicht begonnen wurde.','ما شرط التمويل؟',['بدء المشروع قبل الطلب','عدم بدء المشروع قبل الطلب','انتهاء المشروع'],'عدم بدء المشروع قبل الطلب','sofern تحدد شرطًا.',[]),
+    AcademyModuleItem('Die Nachfrage hat zugenommen. Ob dies dauerhaft ist, hängt unter anderem von der weiteren Preisentwicklung ab.','ما الذي لا يزال غير محسوم؟',['ارتفاع الطلب سابقًا','استمرار ارتفاع الطلب','وجود الأسعار'],'استمرار ارتفاع الطلب','dauerhaft تشير إلى الاستمرار.',[]),
+  ]),
+  LinaExamContent('C1',30,'Eine Evaluation bescheinigt dem Programm eine hohe Akzeptanz unter den Teilnehmenden. Die Befragung erfasst jedoch weder langfristige Lernerfolge noch Personen, die das Programm abgebrochen haben. Die Aussagekraft der Ergebnisse ist somit begrenzt.',[
+    AcademyModuleItem('','Was wurde festgestellt?',['Hohe Akzeptanz unter Teilnehmenden','Gesicherte langfristige Lernerfolge','Ergebnisse aller Abbrechenden'],'Hohe Akzeptanz unter Teilnehmenden','Akzeptanz لا تعني بالضرورة نجاحًا طويل الأمد.',[]),
+    AcademyModuleItem('','Warum ist die Aussagekraft begrenzt?',['Wichtige Gruppen und Ergebnisse fehlen','Alle Daten sind erfunden','Es gab keine Teilnehmenden'],'Wichtige Gruppen und Ergebnisse fehlen','لم تشمل الدراسة المنسحبين والنتائج طويلة الأمد.',[]),
+  ],'Verfassen Sie eine differenzierte Bewertung eines Bildungsprogramms. Trennen Sie Zufriedenheit, nachgewiesene Lernerfolge und methodische Grenzen.','Erörtern Sie, wie Institutionen mit unvollständiger Evidenz umgehen sollten, und begründen Sie konkrete Kriterien.',variant:'b',readingOverride:[
+    AcademyModuleItem('Die Autorin bestreitet nicht, dass die Reform Vorteile haben könnte. Sie bezweifelt vielmehr, dass die vorliegenden Zahlen deren Umfang belegen.','ما موضع اعتراض الكاتبة؟',['إمكان وجود أي فائدة','قدرة الأرقام على إثبات حجم الفائدة','وجود الإصلاح نفسه'],'قدرة الأرقام على إثبات حجم الفائدة','vielmehr يحدد موضع الاعتراض.',[]),
+    AcademyModuleItem('Aus der beobachteten Entwicklung lässt sich ohne Kenntnis der Ausgangsbedingungen kein belastbarer Vergleich ableiten.','ما الشرط اللازم للمقارنة؟',['معرفة ظروف البداية','تجاهل ظروف البداية','زيادة عدد الاستنتاجات'],'معرفة ظروف البداية','ohne Kenntnis تعني دون معرفة.',[]),
+    AcademyModuleItem('Der Bericht empfiehlt eine schrittweise Einführung, nicht zuletzt um mögliche Nebenwirkungen frühzeitig erfassen zu können.','لماذا يوصى بالتدرج؟',['لاستبعاد التقييم','لرصد الآثار الجانبية مبكرًا','لإلغاء المشروع'],'لرصد الآثار الجانبية مبكرًا','frühzeitig erfassen تعني رصدًا مبكرًا.',[]),
+  ]),
+  LinaExamContent('C2',35,'Der Ausschuss betrachtet die bisherigen Resultate als ermutigend, ohne daraus bereits einen Anspruch auf flächendeckende Übertragbarkeit abzuleiten. Ausschlaggebend sei, ob die Voraussetzungen in anderen Kontexten hinreichend vergleichbar seien.',[
+    AcademyModuleItem('','Welche Schlussfolgerung wird ausdrücklich vermieden?',['Eine generelle Übertragbarkeit','Eine positive Zwischenbewertung','Die Untersuchung weiterer Kontexte'],'Eine generelle Übertragbarkeit','لم يُستنتج إمكان التعميم.',[]),
+    AcademyModuleItem('','Worauf kommt es laut Ausschuss an?',['Auf vergleichbare Voraussetzungen','Auf eine möglichst kurze Debatte','Auf die bloße Zahl der Berichte'],'Auf vergleichbare Voraussetzungen','hinreichend vergleichbar تعني قابلة للمقارنة بدرجة كافية.',[]),
+  ],'Analysieren Sie eine positive Zwischenbilanz einer Reform, deren Übertragbarkeit ungeklärt ist. Entwickeln Sie eine Empfehlung mit überprüfbaren Bedingungen und Grenzen.','Verteidigen Sie eine Position zur Abwägung zwischen Innovationsfreiheit und öffentlicher Verantwortung. Präzisieren Sie mögliche Ausnahmen.',variant:'b',readingOverride:[
+    AcademyModuleItem('Dass die Einwände bislang nicht entkräftet wurden, bedeutet keineswegs, dass die vorgeschlagene Lösung grundsätzlich untauglich wäre.','ما الذي لا يمكن استنتاجه؟',['أن الاعتراضات لم تُدحض','أن الحل غير صالح من حيث المبدأ','أن الاعتراضات موجودة'],'أن الحل غير صالح من حيث المبدأ','keineswegs تنفي لزوم الاستنتاج.',[]),
+    AcademyModuleItem('Die Zustimmung erfolgte vorbehaltlich einer erneuten Prüfung, falls sich die Rahmenbedingungen wesentlich ändern sollten.','ما القيد على الموافقة؟',['موافقة غير مشروطة','مراجعة جديدة عند تغير الظروف جوهريًا','رفض مسبق لجميع التغييرات'],'مراجعة جديدة عند تغير الظروف جوهريًا','vorbehaltlich تدل على شرط أو تحفظ.',[]),
+    AcademyModuleItem('Der Verfasser räumt dem Gegenargument Gewicht ein, hält dessen Konsequenzen jedoch für weiterreichend, als die Daten rechtfertigen.','كيف يقيّم الحجة المعارضة؟',['يعترف بوزنها لكن ينتقد تجاوز النتائج للأدلة','يرفضها دون نقاش','يقبل نتائجها دون قيد'],'يعترف بوزنها لكن ينتقد تجاوز النتائج للأدلة','weiterreichend als ... rechtfertigen تعني أبعد مما تبرره الأدلة.',[]),
+  ]),
+];
+List<LinaExamContent> linaExamFormsFor(String band)=>[
+  ...linaExamForms.where((f)=>f.band==band),...linaExamAlternateForms.where((f)=>f.band==band),
 ];
 ({int reading,int listening}) linaExamScore(LinaExamContent form,List<String> responses){
   if(responses.length!=form.count)throw ArgumentError('Incomplete response list');
