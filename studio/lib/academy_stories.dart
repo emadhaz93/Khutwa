@@ -190,6 +190,7 @@ class _AcademyStoryPageState extends State<AcademyStoryPage>{
         SwitchListTile(value:translation,onChanged:(v)=>setState(()=>translation=v),title:const Text('إظهار الترجمة العربية')),
         for(final line in widget.story.lines)Padding(padding:const EdgeInsets.only(bottom:8),child:GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
           german(line.first),if(translation)Text(line.last),
+          LinaMediaPhraseButton(l:widget.l,de:line.first,ar:line.last),
           TextButton.icon(onPressed:()=>speak(context,line.first.contains(': ')?line.first.split(': ').last:line.first),icon:const Icon(Icons.volume_up_outlined),label:const Text('صوت الجهاز')),
         ]))),
       ]else...[
