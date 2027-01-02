@@ -14,6 +14,7 @@ begin
     raise exception 'invalid provisioning inputs' using errcode='22023';
   end if;
   insert into public.learner_profiles(user_id,username,lina_id,discoverable,partner_opt_in,practice_level,practice_language)
+    overriding system value
     values(p_user_id,'lina_'||p_lina_id::text,p_lina_id,false,false,p_level,'de');
   insert into public.chat_pilot_members(user_id,enabled) values(p_user_id,true);
 end;
