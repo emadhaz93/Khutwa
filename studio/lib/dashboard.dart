@@ -203,6 +203,135 @@ class LinaDailyJourney extends StatelessWidget{
     ]));
   }
 }
+/// The dashboard is a read-only projection of the existing local learning
+/// records. The time budget is a suggestion, not a measured duration or a
+/// promise that a full lesson fits within that time.
+class LinaHomePlan {
+  const LinaHomePlan({
+    required this.minutes,required this.route,required this.recall,
+    required this.questionDue,required this.wordDue,required this.moduleDue,
+    required this.weakQuestions,required this.next,
+  });
+  final int minutes,questionDue,wordDue,moduleDue,weakQuestions;
+  final LinaDailyRoute route;
+  final DailyStudy recall;
+  final LinaFlowStep next;
+  int get dueCount=>questionDue+wordDue+moduleDue;
+  bool get includesRecall=>minutes>=10;
+  bool get includesChallenge=>minutes>=15;
+  List<LinaFlowStep> get steps=>[
+    LinaFlowStep.lesson,
+    if(includesRecall)LinaFlowStep.recall,
+    if(includesChallenge)LinaFlowStep.challenge,
+  ];
+  bool isDone(LinaFlowStep step)=>switch(step){
+    LinaFlowStep.lesson=>route.lessonDone,
+    LinaFlowStep.recall=>route.recallDone,
+    LinaFlowStep.challenge=>route.challengeScore!=null,
+    LinaFlowStep.complete=>true,
+  };
+  int get completed=>steps.where(isDone).length;
+  double get ratio=>completed/steps.length;
+}
+LinaHomePlan linaHomePlan(Learning l,DateTime now){
+  final minutes=const [5,10,15,20,30].contains(l.dailyMinutes)?l.dailyMinutes:5;
+  final recall=loadDailyStudy(l,now);
+  final route=linaDailyRoute(l,now);
+  final questions=l.due(now),words=l.wordsDue(now),modules=linaDueModules(l,now:now);
+  final unfinished=<LinaFlowStep>[
+    if(!route.lessonDone)LinaFlowStep.lesson,
+    if(minutes>=10&&!route.recallDone)LinaFlowStep.recall,
+    if(minutes>=15&&route.challengeScore==null)LinaFlowStep.challenge,
+  ];
+  var next=unfinished.isEmpty?LinaFlowStep.complete:unfinished.first;
+  if(unfinished.contains(LinaFlowStep.lesson)&&l.draft(l.next)!=null){
+    next=LinaFlowStep.lesson;
+  }else if(unfinished.contains(LinaFlowStep.recall)&&recall.marks.isNotEmpty){
+    next=LinaFlowStep.recall;
+  }else if(unfinished.contains(LinaFlowStep.challenge)&&l.challengeDrafts.containsKey(l.challengeKey(now))){
+    next=LinaFlowStep.challenge;
+  }else if(unfinished.contains(LinaFlowStep.recall)&&questions.any((q)=>q.stage==0&&l.byId(q.unit)?.level==l.level)){
+    // The existing adaptive study session uses the most relevant weak lesson.
+    next=LinaFlowStep.recall;
+  }
+  return LinaHomePlan(minutes:minutes,route:route,recall:recall,
+    questionDue:questions.length,wordDue:words.length,moduleDue:modules.length,
+    weakQuestions:questions.where((q)=>q.stage==0&&l.byId(q.unit)?.level==l.level).length,next:next);
+}
+
+class LinaSmartHomeCard extends StatelessWidget{
+  const LinaSmartHomeCard({super.key,required this.plan,required this.l,
+    required this.openStep,required this.openReview,required this.editPlan,required this.openFocus});
+  final LinaHomePlan plan;
+  final Learning l;
+  final ValueChanged<LinaFlowStep> openStep;
+  final VoidCallback openReview,editPlan;
+  final ValueChanged<PrismFocusPlan> openFocus;
+  Widget task(BuildContext context,LinaFlowStep step){
+    final finished=plan.isDone(step),next=plan.next==step;
+    final icon=switch(step){
+      LinaFlowStep.lesson=>Icons.auto_stories_outlined,
+      LinaFlowStep.recall=>Icons.psychology_outlined,
+      _=>Icons.bolt_outlined,
+    };
+    final label=switch(step){
+      LinaFlowStep.lesson=>'درس من المنهج',
+      LinaFlowStep.recall=>'استرجاع الكلمات',
+      _=>'اختبر نفسك اليوم',
+    };
+    final detail=switch(step){
+      LinaFlowStep.lesson=>'${plan.route.lessonCount} من ${plan.route.lessonGoal} دروس اليوم',
+      LinaFlowStep.recall=>plan.recall.complete?'نتيجتك ${plan.recall.correct} من ${plan.recall.words.length}':plan.recall.unit.title,
+      _=>plan.route.challengeScore==null?'خمسة أسئلة حسب مستواك':'نتيجتك ${plan.route.challengeScore} من 5',
+    };
+    return Semantics(button:true,label:finished?'مكتمل: $label':next?'الخطوة التالية: $label':label,
+      child:ListTile(key:ValueKey('smart-home:${step.name}'),contentPadding:EdgeInsets.zero,
+        leading:CircleAvatar(radius:18,backgroundColor:auroraAccent(context).withValues(alpha:.15),
+          child:Icon(finished?Icons.check_rounded:icon,color:auroraAccent(context),size:20)),
+        title:Text(label,style:TextStyle(fontWeight:next?FontWeight.w800:FontWeight.w600)),
+        subtitle:caption(detail),trailing:Icon(finished?Icons.check_circle_outline:Icons.chevron_left,
+          color:auroraAccent(context),size:20),onTap:()=>openStep(step)));
+  }
+  @override Widget build(BuildContext context){
+    final focus=prismFocusPlans(l);
+    final selected=focus.isEmpty?null:focus.first;
+    return GlassPanel(padding:const EdgeInsets.all(14),child:Column(
+      crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+        Row(children:[
+          Expanded(child:heading('خطة اليوم')),
+          IconButton(tooltip:'تعديل الخطة الشخصية',onPressed:editPlan,
+            icon:Icon(Icons.tune_rounded,color:auroraAccent(context))),
+        ]),
+        Wrap(spacing:8,runSpacing:5,children:[
+          badge('${plan.minutes} دقيقة مستهدفة'),badge(l.level),
+          if(prismPurposes.containsKey(l.learningPurpose))badge(prismPurposes[l.learningPurpose]!),
+        ]),
+        const SizedBox(height:10),
+        Row(children:[Expanded(child:caption('أنجزت ${plan.completed} من ${plan.steps.length} مهام')),caption('${(plan.ratio*100).round()}%')]),
+        const SizedBox(height:6),progress(plan.ratio),
+        if(plan.next==LinaFlowStep.complete)...[
+          const SizedBox(height:8),heading('أكملت خطتك اليوم!'),
+          caption('تقدّمك محفوظ. يمكنك التوقف أو اختيار تدريب إضافي.'),
+        ]else if(plan.weakQuestions>0&&plan.next==LinaFlowStep.recall)...[
+          const SizedBox(height:8),caption('نراجع أولًا نقاط الضعف المسجلة في مستواك.'),
+        ],
+        for(final step in plan.steps)task(context,step),
+        const Divider(height:12),
+        ListTile(key:const ValueKey('smart-home:review'),contentPadding:EdgeInsets.zero,
+          leading:Icon(Icons.refresh_rounded,color:auroraAccent(context)),
+          title:const Text('مراجعة اليوم'),
+          subtitle:caption(plan.dueCount==0?'لا مراجعات مستحقة الآن':'${plan.questionDue} تمارين · ${plan.wordDue} بطاقات · ${plan.moduleDue} وحدات لينا'),
+          trailing:const Icon(Icons.chevron_left),onTap:openReview),
+        if(selected!=null)ListTile(key:const ValueKey('smart-home:focus'),contentPadding:EdgeInsets.zero,
+          leading:Icon(Icons.track_changes_rounded,color:auroraAccent(context)),
+          title:Text('تدريب إضافي: ${prismSkills[selected.skill]??selected.skill}'),
+          subtitle:caption(selected.label),trailing:const Icon(Icons.chevron_left),
+          onTap:()=>openFocus(selected)),
+        caption('المدة هدف مرن وليست وقتًا مقاسًا. يمكنك إكمال التمارين على راحتك.'),
+      ]));
+  }
+}
+
 class WeekPulse extends StatelessWidget{
   const WeekPulse({super.key,required this.l});
   final Learning l;
