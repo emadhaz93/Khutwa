@@ -123,12 +123,15 @@ void main(){
     await tester.ensureVisible(find.text('ابدأ الآن'));
     await tester.tap(find.text('ابدأ الآن'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     await capture(tester,shot,'20-setup');
-    for(int i=0;i<2;i++){await tester.tap(find.text('التالي'));await tester.pumpAndSettle();}
+    await tester.tap(find.text('التالي'));await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.byType(TextField),140,scrollable:find.byType(Scrollable).first);
     await tester.ensureVisible(find.byType(TextField));await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField),'أحمد');
     tester.testTextInput.hide();await tester.pumpAndSettle();expect(tester.takeException(),isNull);
-    await capture(tester,shot,'50-onboarding-goals');
+    for(int i=0;i<3;i++){
+      await tester.tap(find.text('التالي'));await tester.pumpAndSettle();
+      await capture(tester,shot,'50-onboarding-preference-$i');
+    }
 await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
     expect(find.text('أهلًا أحمد'),findsOneWidget);await capture(tester,shot,'02-home');
     await tester.scrollUntilVisible(find.text('المسار'),160,scrollable:find.byType(Scrollable).first);await tester.tap(find.text('المسار'));await tester.pumpAndSettle();expect(tester.takeException(),isNull);
@@ -649,17 +652,26 @@ await tester.tap(find.text('ابدأ رحلتي'));await tester.pumpAndSettle();
     await tap('التالي');
     for(int i=0;i<5;i++){await tester.tap(find.byTooltip('الخيار التالي'));await tester.pumpAndSettle();}
     await tap('التالي');
-    await tap('15');
+    expect(find.text('1 / 3'),findsOneWidget);
     await tap('العمل');
+    await tap('التالي');
+    expect(find.text('2 / 3'),findsOneWidget);
+    await tap('30 دقيقة');
+    await tester.tap(find.byTooltip('رجوع'));await tester.pumpAndSettle();
+    expect(find.text('1 / 3'),findsOneWidget);
+    await tap('التالي');
+    expect(find.text('2 / 3'),findsOneWidget);
+    await tap('التالي');
+    expect(find.text('3 / 3'),findsOneWidget);
     await tap('الاستماع');
     await capture(tester,shot,'21-setup-compact');
     await tap('ابدأ رحلتي');
     final saved=(await tester.runAsync(()=>Learning.load()))!;
     expect(saved.level,'C2');
     expect(saved.goal,3);
-    expect(saved.dailyMinutes,15);
+    expect(saved.dailyMinutes,30);
     expect(saved.learningPurpose,'work');
-    expect(saved.focusSkills,contains('listen'));
+    expect(saved.focusSkills,{'listen'});
     expect(saved.started,isTrue);
     await tap('المراجعة');
     await capture(tester,shot,'22-first-review');
