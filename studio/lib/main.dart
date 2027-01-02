@@ -287,7 +287,7 @@ class _ShellState extends State<Shell>{
         for(final item in <(String,String,String,IconData,Color,VoidCallback)>[
           ('global','أكاديمية لينا العالمية','${linaGlobalLessons.length} دروس · 6 لغات',Icons.language_rounded,const Color(0xffbda7f1),()=>openExtra(LinaGlobalPage(l:l,initialLesson:linaGlobalNextLesson(l,language)))),
           ('dialogues','محادثات لينا','مواقف حسب مستواك',Icons.forum_outlined,const Color(0xfff0ae95),()=>setState((){tab=2;practiceGroup='skills';showConversations=true;showPath=false;})),
-          ('exam','امتحانات المستوى','نماذج تدريبية A1–C2',Icons.assignment_outlined,const Color(0xff94c9e9),()=>openExtra(AcademyModuleHub(l:l,exam:true))),
+          ('exam','امتحانات المستوى','نماذج تدريبية A1–C2',Icons.assignment_outlined,const Color(0xff94c9e9),()=>openExtra(LinaExamHub(l:l))),
           ('city','مدينة لينا','خريطة ورحلة مخصصة حسب مستواك',Icons.location_city_outlined,const Color(0xffa8d8b4),()=>openExtra(AcademyGameCity(l:l))),
           ('camera','كاميرا لينا','استخراج النص الألماني',Icons.document_scanner_outlined,const Color(0xffe5c68b),()=>openExtra(AcademyCameraPage(l:l))),
           ('social','الأصدقاء والدردشة',linaSocialConfigured?'تجربة مغلقة للحسابات':'يتطلب تفعيل الخدمة',Icons.people_outline,const Color(0xffdfaad8),()=>openExtra(AcademySocialPage(l:l))),
@@ -523,7 +523,7 @@ class _ShellState extends State<Shell>{
     _Training('life','world','دليل الحياة','عبارات تحتاجها في ألمانيا',Icons.travel_explore,()=>openExtra(LifeGuide(l:l))),
     _Training('challenge','world',l.challengeDrafts.containsKey(l.challengeKey())?'تابع التحدّي':'تحدي اليوم','خمسة أسئلة مركّزة',Icons.bolt_outlined,()=>openExtra(DailyHub(l:l))),
     _Training('social','world','الأصدقاء والبطولات','Lina Social · الخدمات المتصلة',Icons.people_outline,()=>openExtra(AcademySocialPage(l:l))),
-    _Training('exam','exam','مركز الامتحانات','A1–C2 · محاكاة ونماذج تدريبية',Icons.assignment_outlined,()=>openExtra(AcademyModuleHub(l:l,exam:true))),
+    _Training('exam','exam','مركز الامتحانات','A1–C2 · محاكاة ونماذج تدريبية',Icons.assignment_outlined,()=>openExtra(LinaExamHub(l:l))),
     _Training('work','exam','اللغة المهنية','مواقف العمل حسب المسار',Icons.work_outline,()=>openExtra(AcademyModuleHub(l:l,exam:false))),
     _Training('library','tools','المكتبة','قراءة وقواعد ودروس مصورة',Icons.local_library_outlined,()=>library()),
     _Training('cinema','tools','سينما لينا','شاهد وافهم وكرّر',Icons.video_library_outlined,()=>openExtra(AcademyCinemaHub(l:l))),
