@@ -82,6 +82,10 @@ jobs:
           fi
           echo "Selected $image"
           "$sdk" --install "$image" emulator platform-tools
+          # Even -no-audio and -version load QEMU's linked PulseAudio library.
+          # Install the runtime dependency before executing the emulator.
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libpulse0
           "$ANDROID_HOME/emulator/emulator" -version > "$RUNNER_TEMP/emulator-version.txt" 2>&1
           "$ANDROID_HOME/emulator/emulator" -help-gpu > "$RUNNER_TEMP/emulator-gpu-options.txt" 2>&1
           cat "$RUNNER_TEMP/emulator-version.txt" "$RUNNER_TEMP/emulator-gpu-options.txt"
