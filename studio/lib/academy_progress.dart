@@ -132,3 +132,234 @@ class _AcademyProgressPageState extends State<AcademyProgressPage>{
       ])));
   }));
 }
+
+
+/// Each indicator has its own denominator and evidence source. In particular,
+/// best guided-dialogue answers, latest written answers and subjective audio
+/// reviews are never combined into a proficiency score.
+enum LinaAnalyticsSkill {talk,listen,read,write,grammar,pronounce}
+enum LinaAnalyticsAction {review,lesson,talk,listen,read,write,grammar,pronounce}
+class LinaSkillEvidence {
+  const LinaSkillEvidence(this.skill,this.correct,this.observed,this.available,this.note);
+  final LinaAnalyticsSkill skill;
+  final int correct,observed,available;
+  final String note;
+  int? get percent=>observed==0||skill==LinaAnalyticsSkill.pronounce?null:(100*correct/observed).round();
+  int get needsPractice=>observed-correct;
+  String get label=>switch(skill){
+    LinaAnalyticsSkill.talk=>'المحادثة الموجهة',
+    LinaAnalyticsSkill.listen=>'الاستماع',
+    LinaAnalyticsSkill.read=>'القراءة وفهم الوثائق',
+    LinaAnalyticsSkill.write=>'الكتابة والاسترجاع',
+    LinaAnalyticsSkill.grammar=>'القواعد',
+    LinaAnalyticsSkill.pronounce=>'النطق · تقييم ذاتي',
+  };
+}
+class LinaAnalyticsDay{
+  const LinaAnalyticsDay(this.date,this.lessons);
+  final DateTime date;
+  final int lessons;
+}
+class LinaAnalyticsSnapshot{
+  const LinaAnalyticsSnapshot({required this.level,required this.skills,
+    required this.week,required this.lessonsDone,required this.lessonsTotal,
+    required this.due,required this.wordsDue,required this.cityDone,required this.cityTotal,
+    required this.dailyDone,required this.dailyTotal,required this.action,required this.reason});
+  final String level,reason;
+  final List<LinaSkillEvidence> skills;
+  final List<LinaAnalyticsDay> week;
+  final int lessonsDone,lessonsTotal,wordsDue,cityDone,cityTotal,dailyDone,dailyTotal;
+  final List<DueItem> due;
+  final LinaAnalyticsAction action;
+  int get activeDays=>week.where((d)=>d.lessons>0).length;
+  int get weeklyCompletions=>week.fold(0,(n,d)=>n+d.lessons);
+}
+LinaAnalyticsSnapshot linaAnalytics(Learning l,DateTime now){
+  final level=l.level;
+  final lessons=l.forLevel(level);
+  final conversations=scenarios.where((s)=>s.level==level).toList();
+  var talkCorrect=0,talkObserved=0,talkAvailable=0;
+  for(final scene in conversations){
+    talkAvailable+=scene.turns.length;
+    final score=l.conversations[scene.id];
+    if(score!=null&&score>=0&&score<=scene.turns.length){
+      talkCorrect+=score;talkObserved+=scene.turns.length;
+    }
+  }
+  final listen=academyEvidence(l,'listen',academyListening.keys.where((id)=>l.byId(id)?.level==level));
+  final read=academyEvidence(l,'life_mission',academyLifeMissions.where((m)=>m.level==level)
+    .expand((m)=>m.steps.map((s)=>lifeStepId(m,s))));
+  final write=academyEvidence(l,typingKind(TypingMode.recall),[
+    for(final sentences in [false,true])...typingItems(l,level,sentences).map((t)=>t.id),
+  ]);
+  final topics=academyTeacherFor(level);
+  final grammar=academyEvidence(l,'teacher',topics.map(academyTeacherId));
+  final grammarRecall=academyEvidence(l,'teacher_recall',topics.where((t)=>t.recallPrompt.isNotEmpty).map(academyTeacherId));
+  final targets=linaVoiceTargets(level);
+  final ratings=targets.map((t)=>linaVoiceReview(l,t)).whereType<bool>().toList();
+  final skills=[
+    LinaSkillEvidence(LinaAnalyticsSkill.talk,talkCorrect,talkObserved,talkAvailable,'أفضل نتيجة محفوظة لكل حوار موجّه مكتمل، لا تقيس المحادثة الشفوية الحرة.'),
+    LinaSkillEvidence(LinaAnalyticsSkill.listen,listen.correct,listen.attempted,listen.total,'آخر إجابة لكل تمرين فهم مسموع في مستواك.'),
+    LinaSkillEvidence(LinaAnalyticsSkill.read,read.correct,read.attempted,read.total,'آخر إجابة في مهمات قراءة الوثائق والأدلة داخل المدينة.'),
+    LinaSkillEvidence(LinaAnalyticsSkill.write,write.correct,write.attempted,write.total,'آخر إجابة في استرجاع الكلمات والجمل كتابةً؛ لا يقيس التعبير الحر.'),
+    LinaSkillEvidence(LinaAnalyticsSkill.grammar,grammar.correct+grammarRecall.correct,
+      grammar.attempted+grammarRecall.attempted,grammar.total+grammarRecall.total,'آخر إجابة في تدريبات القواعد والاسترجاع الكتابي لدى المدرّسة.'),
+    LinaSkillEvidence(LinaAnalyticsSkill.pronounce,ratings.where((r)=>!r).length,ratings.length,targets.length,'تقييمك الشخصي بعد الاستماع إلى تسجيلك، وليس درجة صوتية آلية.'),
+  ];
+  final week=[for(int i=6;i>=0;i--)
+    LinaAnalyticsDay(DateTime(now.year,now.month,now.day-i),l.lessonsOn(DateTime(now.year,now.month,now.day-i)))];
+  final due=l.due(now).where((r)=>l.byId(r.unit)?.level==level).toList();
+  final daily=linaHomePlan(l,now);
+  final city=linaCityJourney(l,now);
+  final tutor=academyTeacherNext(l,level);
+  final tutorReason=academyTeacherReason(l,tutor);
+  var action=LinaAnalyticsAction.lesson;
+  var reason='تابع الدرس التالي في مسارك التعليمي.';
+  LinaAnalyticsAction skillAction(LinaAnalyticsSkill s)=>switch(s){
+    LinaAnalyticsSkill.talk=>LinaAnalyticsAction.talk,LinaAnalyticsSkill.listen=>LinaAnalyticsAction.listen,
+    LinaAnalyticsSkill.read=>LinaAnalyticsAction.read,LinaAnalyticsSkill.write=>LinaAnalyticsAction.write,
+    LinaAnalyticsSkill.grammar=>LinaAnalyticsAction.grammar,LinaAnalyticsSkill.pronounce=>LinaAnalyticsAction.pronounce,
+  };
+  String focusKey(LinaAnalyticsSkill s)=>switch(s){
+    LinaAnalyticsSkill.talk=>'talk',LinaAnalyticsSkill.listen=>'listen',
+    LinaAnalyticsSkill.read=>'read',LinaAnalyticsSkill.write=>'write',
+    LinaAnalyticsSkill.pronounce=>'pronounce',LinaAnalyticsSkill.grammar=>'grammar',
+  };
+  if(due.isNotEmpty){
+    action=LinaAnalyticsAction.review;
+    reason='لديك ${due.length} سؤال مراجعة مستحق في مستواك.';
+  }else if(tutorReason==AcademyTeacherReason.correction||tutorReason==AcademyTeacherReason.recall){
+    action=LinaAnalyticsAction.grammar;
+    reason=academyTeacherReasonLabel(tutorReason);
+  }else{
+    // Respect the selected focus before other recorded practice needs.
+    // No sorting or comparison of unrelated accuracy percentages.
+    final focused=skills.where((s)=>l.focusSkills.contains(focusKey(s.skill))).toList();
+    final others=skills.where((s)=>!l.focusSkills.contains(focusKey(s.skill))).toList();
+    final candidate=[...focused,...others].where((s)=>s.needsPractice>0).firstOrNull;
+    final untouched=focused.where((s)=>s.observed==0&&s.available>0).firstOrNull;
+    if(candidate!=null){
+      action=skillAction(candidate.skill);
+      reason=candidate.skill==LinaAnalyticsSkill.pronounce?'حددت أهدافًا صوتية تحتاج إلى مزيد من التدريب.'
+        :'راجع تدريبات ${candidate.label} التي لم تجب عنها بشكل صحيح.';
+    }else if(untouched!=null){
+      action=skillAction(untouched.skill);
+      reason='ابدأ تدريب ${untouched.label} وفق المهارة التي اخترتها؛ لا توجد نتائج كافية بعد.';
+    }
+  }
+  return LinaAnalyticsSnapshot(level:level,skills:skills,week:week,
+    lessonsDone:lessons.where((u)=>l.completed.containsKey(u.id)).length,lessonsTotal:lessons.length,
+    due:due,wordsDue:l.wordsDue(now).length,cityDone:city.where((m)=>m.state==LinaCityMissionState.mastered).length,
+    cityTotal:city.length,dailyDone:daily.completed,dailyTotal:daily.steps.length,action:action,reason:reason);
+}
+
+class LinaAnalyticsPage extends StatefulWidget{
+  const LinaAnalyticsPage({super.key,required this.l});
+  final Learning l;
+  @override State<LinaAnalyticsPage> createState()=>_LinaAnalyticsPageState();
+}
+class _LinaAnalyticsPageState extends State<LinaAnalyticsPage>{
+  Learning get l=>widget.l;
+  Future<void> open(Widget page)async{
+    await Navigator.push(context,MaterialPageRoute(builder:(_)=>page));
+    if(mounted)setState((){});
+  }
+  void train(LinaAnalyticsAction action,LinaAnalyticsSnapshot data){
+    switch(action){
+      case LinaAnalyticsAction.review:
+        final refs=<QuestionRef>[];
+        for(final item in data.due.take(5)){
+          final unit=l.byId(item.unit);
+          if(unit!=null&&item.index>=0&&item.index<unit.steps.length)refs.add(QuestionRef(unit,item.index));
+        }
+        if(refs.isNotEmpty)open(ExercisePage(l:l,items:refs));
+        break;
+      case LinaAnalyticsAction.lesson:open(BriefPage(l:l,unit:l.next));break;
+      case LinaAnalyticsAction.talk:
+        final pool=scenarios.where((s)=>s.level==l.level).toList();
+        final scene=pool.where((s)=>l.dialogueDrafts.containsKey(s.id)).firstOrNull
+          ??pool.where((s)=>l.conversations.containsKey(s.id)&&!worldMastered(l,s)).firstOrNull
+          ??linaFlowConversation(l);
+        if(scene!=null)open(DialoguePage(l:l,scene:scene));
+        break;
+      case LinaAnalyticsAction.listen:
+        final ids=academyListening.keys.where((id)=>l.byId(id)?.level==l.level).toList();
+        final id=ids.where((id)=>academyLastAnswer(l,'listen',id)==false).firstOrNull
+          ??ids.where((id)=>academyLastAnswer(l,'listen',id)==null).firstOrNull??ids.firstOrNull;
+        if(id!=null&&l.byId(id)!=null){open(AcademyListeningPage(l:l,unit:l.byId(id)!));}
+        else{open(const ListeningLibrary());}
+        break;
+      case LinaAnalyticsAction.read:open(LinaCityJourneyPage(l:l));break;
+      case LinaAnalyticsAction.write:open(AcademyTypingHub(l:l));break;
+      case LinaAnalyticsAction.grammar:open(LinaPersonalTeacherPage(l:l));break;
+      case LinaAnalyticsAction.pronounce:open(LinaVoiceLab(l:l));break;
+    }
+  }
+  LinaAnalyticsAction actionFor(LinaAnalyticsSkill s)=>switch(s){
+    LinaAnalyticsSkill.talk=>LinaAnalyticsAction.talk,LinaAnalyticsSkill.listen=>LinaAnalyticsAction.listen,
+    LinaAnalyticsSkill.read=>LinaAnalyticsAction.read,LinaAnalyticsSkill.write=>LinaAnalyticsAction.write,
+    LinaAnalyticsSkill.grammar=>LinaAnalyticsAction.grammar,LinaAnalyticsSkill.pronounce=>LinaAnalyticsAction.pronounce,
+  };
+  Widget skillCard(LinaSkillEvidence s,LinaAnalyticsSnapshot data){
+    final voice=s.skill==LinaAnalyticsSkill.pronounce;
+    return Padding(padding:const EdgeInsets.only(bottom:8),child:GlassPanel(
+      padding:const EdgeInsets.all(12),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+        Row(children:[Expanded(child:heading(s.label)),
+          if(s.percent!=null)Text('${s.percent}%',style:TextStyle(color:auroraAccent(context),fontWeight:FontWeight.bold)),
+        ]),
+        const SizedBox(height:6),
+        if(s.observed==0)const Text('لا توجد نتائج مسجلة بعد')
+        else if(voice)Text('${s.correct} أكثر ارتياحًا · ${s.needsPractice} تحتاج تدريبًا')
+        else...[
+          Text('${s.correct} من ${s.observed} إجابات صحيحة'),
+          const SizedBox(height:5),progress(s.correct/s.observed),
+        ],
+        caption('${s.observed} من ${s.available} أهداف لها نتائج مسجلة'),
+        const SizedBox(height:4),caption(s.note),
+        TextButton.icon(key:ValueKey('analytics:skill:${s.skill.name}'),
+          onPressed:()=>train(actionFor(s.skill),data),icon:const Icon(Icons.arrow_forward_rounded),label:const Text('تدرّب على هذه المهارة')),
+      ])));
+  }
+  @override Widget build(BuildContext context)=>Theme(data:auroraTheme(Theme.of(context),l.prefs.getBool(nightPreference)??true),
+    child:Builder(builder:(context){
+      final data=linaAnalytics(l,DateTime.now());
+      return Scaffold(appBar:AppBar(title:const Text('Lina Analytics · تحليلي')),
+        body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
+          LinaCoach(title:'اعرف تقدمك خطوة بخطوة',
+            message:'هذه مؤشرات من نشاطك الفعلي. لا نخلط بين درجات التمارين ومستوى اللغة أو جودة النطق.',mood:'welcome'),
+          const SizedBox(height:12),
+          GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+            heading('مساري التعليمي · ${data.level}'),
+            caption('المستوى الذي اخترته، وليس مستوى مقاسًا تلقائيًا.'),
+            const SizedBox(height:8),
+            Text('الدروس المجتازة: ${data.lessonsDone} / ${data.lessonsTotal}'),
+            const SizedBox(height:5),progress(data.lessonsTotal==0?0:data.lessonsDone/data.lessonsTotal),
+            const SizedBox(height:10),
+            Text('خطة اليوم: ${data.dailyDone} / ${data.dailyTotal} مهام'),
+            Text('مهمات المدينة الصحيحة بالكامل: ${data.cityDone} / ${data.cityTotal}'),
+            Text('المراجعات المستحقة في مستواك: ${data.due.length}'),
+            Text('بطاقات الكلمات المتاحة للمراجعة أو التعلم: ${data.wordsDue}'),
+          ])),
+          const SizedBox(height:12),
+          GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+            heading('توصية لينا التالية'),const SizedBox(height:6),Text(data.reason),
+            const SizedBox(height:8),PrismAction(key:const ValueKey('analytics:recommendation'),
+              label:'ابدأ التدريب المقترح',onTap:()=>train(data.action,data),icon:Icons.play_arrow_rounded),
+          ])),
+          const SizedBox(height:12),
+          GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+            heading('آخر سبعة أيام'),
+            caption('${data.activeDays} أيام فيها دروس مجتازة · ${data.weeklyCompletions} إنجازات يومية للدروس'),
+            const SizedBox(height:8),PrismWeekChart(l:l),
+            caption('الرسم يعرض الدروس المجتازة فقط، وليس ساعات الدراسة أو جميع الأنشطة.'),
+          ])),
+          const SizedBox(height:14),heading('نتائج المهارات'),
+          caption('النسبة داخل كل بطاقة تخص الإجابات المسجلة فيها فقط. لا تمثل طلاقتك ولا تُجمع في نسبة عامة.'),
+          const SizedBox(height:8),
+          for(final skill in data.skills)skillCard(skill,data),
+          GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.insights_outlined),
+            title:const Text('التقرير التفصيلي للأكاديمية'),subtitle:caption('نتائج بقية التدريبات والألعاب والامتحانات'),
+            trailing:const Icon(Icons.chevron_left),onTap:()=>open(AcademyProgressPage(l:l)))),
+        ])));
+    }));
+}
