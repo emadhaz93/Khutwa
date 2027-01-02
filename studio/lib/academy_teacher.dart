@@ -49,11 +49,39 @@ String academyTeacherId(AcademyTeacherTask task)=>task.id.isEmpty?task.level:tas
 List<AcademyTeacherTask> academyTeacherFor(String level)=>academyTeacherTasks.where((t)=>t.level==level).toList();
 bool academyTeacherMastered(Learning l,AcademyTeacherTask t)=>academyLastAnswer(l,'teacher',academyTeacherId(t))==true&&
   (t.recallPrompt.isEmpty||academyLastAnswer(l,'teacher_recall',academyTeacherId(t))==true);
+/// Distinguish recorded errors from untouched lessons; never infer a weakness
+/// merely because a learner has not attempted a topic.
+enum AcademyTeacherReason { correction, recall, newTopic, review }
+AcademyTeacherReason academyTeacherReason(Learning l,AcademyTeacherTask t){
+  final id=academyTeacherId(t);
+  final choice=academyLastAnswer(l,'teacher',id);
+  final recall=academyLastAnswer(l,'teacher_recall',id);
+  if(choice==false||(t.recallPrompt.isNotEmpty&&recall==false))return AcademyTeacherReason.correction;
+  if(choice==true&&t.recallPrompt.isNotEmpty&&recall!=true)return AcademyTeacherReason.recall;
+  return academyTeacherMastered(l,t)?AcademyTeacherReason.review:AcademyTeacherReason.newTopic;
+}
+String academyTeacherReasonLabel(AcademyTeacherReason reason)=>switch(reason){
+  AcademyTeacherReason.correction=>'لنراجع خطأً من محاولاتك السابقة',
+  AcademyTeacherReason.recall=>'أكمل استرجاع القاعدة بالكتابة',
+  AcademyTeacherReason.newTopic=>'تعلّم موضوعًا جديدًا في مستواك',
+  AcademyTeacherReason.review=>'راجع موضوعًا أكملته سابقًا',
+};
 AcademyTeacherTask academyTeacherNext(Learning l,String level){
   final candidates=academyTeacherFor(level);
   if(candidates.isEmpty)return academyTeacherTasks.first;
-  return candidates.firstWhere((t)=>!academyTeacherMastered(l,t),orElse:()=>candidates.first);
+  for(final reason in [AcademyTeacherReason.correction,AcademyTeacherReason.recall,AcademyTeacherReason.newTopic]){
+    for(final t in candidates){
+      if(academyTeacherReason(l,t)==reason)return t;
+    }
+  }
+  return candidates.first;
 }
+String academyTeacherStatus(Learning l,AcademyTeacherTask t)=>switch(academyTeacherReason(l,t)){
+  AcademyTeacherReason.correction=>'يحتاج تصحيحًا',
+  AcademyTeacherReason.recall=>'بقي الاسترجاع',
+  AcademyTeacherReason.newTopic=>'لم تبدأ',
+  AcademyTeacherReason.review=>'مكتمل',
+};
 class AcademyTeacherPage extends StatefulWidget{
   const AcademyTeacherPage({super.key,required this.l,this.initialTask});
   final Learning l;
@@ -79,17 +107,22 @@ class _AcademyTeacherPageState extends State<AcademyTeacherPage>{
   @override Widget build(BuildContext context)=>Theme(data:auroraTheme(Theme.of(context),widget.l.prefs.getBool(nightPreference)??true),child:Builder(builder:(context){
     final topics=academyTeacherFor(task.level);
     final mastered=topics.where((t)=>academyTeacherMastered(widget.l,t)).length;
+    final recommended=academyTeacherNext(widget.l,task.level);
+    final reason=academyTeacherReason(widget.l,recommended);
     return Scaffold(appBar:AppBar(title:const Text('معلم لينا الشخصي')),
     body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
-      LinaCoach(title:'تعلّم ثم طبّق',message:'شرح عربي، مثال، اختيار، ثم استرجاع بالكتابة عند توفره. أتابع نتائجك على الجهاز وأقترح الموضوع الذي لم تُكمله بعد.',mood:'welcome'),
+      LinaCoach(title:'تعلّم ثم طبّق',message:'شرح عربي وأمثلة وتطبيق. أعطي الأولوية لأخطائك المسجلة ثم الاسترجاع والموضوعات الجديدة. يعمل هذا المدرس على الجهاز دون اتصال.',mood:'welcome'),
       const SizedBox(height:12),
       Wrap(spacing:6,children:[for(final level in Learning.levels)ChoiceChip(label:Text(level),selected:task.level==level,onSelected:busy?null:(_)=>open(academyTeacherNext(widget.l,level)))]),
       Row(children:[Expanded(child:heading('موضوعات ${task.level}')),PrismRatio(done:mastered,total:topics.length)]),
       const SizedBox(height:6),progress(mastered/topics.length),
       const SizedBox(height:8),
-      for(final t in topics)Padding(padding:const EdgeInsets.only(bottom:4),child:ListTile(
-        dense:true,selected:t==task,leading:Icon(academyTeacherMastered(widget.l,t)?Icons.check_circle_outline:Icons.radio_button_unchecked),
-        title:Text(t.title),onTap:busy?null:()=>open(t))),
+      GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+        Row(children:[Icon(Icons.auto_awesome_outlined,color:auroraAccent(context)),const SizedBox(width:8),Expanded(child:heading('توصية لينا لك'))]),
+        const SizedBox(height:6),Text(recommended.title,style:const TextStyle(fontWeight:FontWeight.bold)),
+        caption(academyTeacherReasonLabel(reason)),
+        if(recommended!=task)TextButton.icon(onPressed:busy?null:()=>open(recommended),icon:const Icon(Icons.play_arrow_rounded),label:const Text('ابدأ التوصية')),
+      ])),
       const SizedBox(height:12),
       GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
         heading(task.title),Text(task.rule),const SizedBox(height:8),
@@ -113,6 +146,17 @@ class _AcademyTeacherPageState extends State<AcademyTeacherPage>{
           PrismAction(label:'الموضوع التالي',onTap:busy?null:()=>open(academyTeacherNext(widget.l,task.level)),icon:Icons.arrow_forward_rounded),
         ],
       ])),
+      const SizedBox(height:12),
+      GlassPanel(padding:EdgeInsets.zero,child:ExpansionTile(
+        title:Text('جميع موضوعات ${task.level}'),
+        subtitle:caption('$mastered من ${topics.length} مكتملة'),
+        children:[
+          for(final t in topics)ListTile(
+            selected:t==task,leading:Icon(academyTeacherMastered(widget.l,t)?Icons.check_circle_outline:Icons.radio_button_unchecked),
+            title:Text(t.title),subtitle:caption(academyTeacherStatus(widget.l,t)),
+            onTap:busy?null:()=>open(t)),
+        ],
+      )),
       const SizedBox(height:8),caption('هذه تدريبات قواعد ودقة لغوية، وليست قياسًا معتمدًا للمستوى أو محادثة ذكاء اصطناعي.'),
     ])));
   }));

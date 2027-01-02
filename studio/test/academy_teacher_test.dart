@@ -19,6 +19,24 @@ void main(){
       }
     }
   });
+  test('personal teacher prioritizes actual mistakes then unfinished recall and never mixes levels',()async{
+    final l=await Learning.load();
+    final topics=academyTeacherFor('A1');
+    final first=topics.first,wrong=topics.last,recall=topics[1];
+    expect(academyTeacherReason(l,wrong),AcademyTeacherReason.newTopic);
+    await saveAcademyAnswer(l,'teacher',academyTeacherId(recall),true);
+    expect(academyTeacherNext(l,'A1'),recall);
+    expect(academyTeacherReason(l,recall),AcademyTeacherReason.recall);
+    await saveAcademyAnswer(l,'teacher',academyTeacherId(wrong),false);
+    expect(academyTeacherNext(l,'A1'),wrong);
+    expect(academyTeacherReason(l,wrong),AcademyTeacherReason.correction);
+    expect(academyTeacherNext(l,'C2').level,'C2');
+    await saveAcademyAnswer(l,'teacher',academyTeacherId(wrong),true);
+    await saveAcademyAnswer(l,'teacher_recall',academyTeacherId(wrong),true);
+    await saveAcademyAnswer(l,'teacher_recall',academyTeacherId(recall),true);
+    expect(academyTeacherNext(await Learning.load(),'A1'),first);
+    expect(academyTeacherReason(l,wrong),AcademyTeacherReason.review);
+  });
   test('next topic requires successful recall when present and survives restart',()async{
     final l=await Learning.load();
     final topics=academyTeacherFor('A2');
