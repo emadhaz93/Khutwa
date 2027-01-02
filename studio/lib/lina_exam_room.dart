@@ -211,6 +211,12 @@ class _LinaExamHubState extends State<LinaExamHub>{
           if(mounted)setState((){});
         }),
       ])),
+      const SizedBox(height:12),
+      GlassPanel(child:ListTile(contentPadding:EdgeInsets.zero,
+        leading:const Icon(Icons.assignment_outlined),title:const Text('نماذج القراءة والقواعد القصيرة'),
+        subtitle:caption('التدريبات الأصلية السابقة واختبار أساسيات A1'),
+        trailing:const Icon(Icons.chevron_left),onTap:()=>Navigator.push(context,
+          MaterialPageRoute(builder:(_)=>AcademyModuleHub(l:widget.l,exam:true))))),
     ])));
   }
 }
