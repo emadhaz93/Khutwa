@@ -264,7 +264,7 @@ class _LinaPersonalTeacherPageState extends State<LinaPersonalTeacherPage>{
     if(p.unit!=null){open(BriefPage(l:l,unit:p.unit!));return;}
     if(p.refs.isNotEmpty){open(ExercisePage(l:l,items:p.refs));return;}
     if(p.skill=='listen')open(const ListeningLibrary());
-    else if(p.skill=='pronounce')open(LinaMethodHub(l:l,soundsOnly:true));
+    else if(p.skill=='pronounce')open(LinaVoiceLab(l:l));
   }
   void recommended(LinaTutorPlan plan){
     switch(plan.action){
