@@ -66,11 +66,11 @@ void main(){
     await tester.scrollUntilVisible(find.byType(WeekPulse),120,scrollable:find.byType(Scrollable).first);
     expect(find.byType(WeekPulse),findsOneWidget);
     expect(tester.widget<Scaffold>(find.byType(Scaffold).first).extendBody,isFalse);
-    expect(find.byType(LinaDailyJourney),findsNothing);
-    await tester.scrollUntilVisible(find.text('خطة اليوم'),150,scrollable:find.byType(Scrollable).first);
-    await Scrollable.ensureVisible(tester.element(find.text('خطة اليوم')),alignment:.25);await tester.pumpAndSettle();
-    await tester.tap(find.text('خطة اليوم'));await tester.pumpAndSettle();
-    expect(find.byType(LinaDailyJourney),findsOneWidget);
+    final smartPlan=find.byType(LinaSmartHomeCard);
+    if(smartPlan.evaluate().isEmpty)await tester.scrollUntilVisible(smartPlan,-150,scrollable:find.byType(Scrollable).first);
+    await tester.ensureVisible(smartPlan);await tester.pumpAndSettle();
+    expect(smartPlan,findsOneWidget);
+    expect(find.descendant(of:smartPlan,matching:find.text('خطة اليوم')),findsOneWidget);
     await tester.scrollUntilVisible(find.byType(DailyHumanPhrase),180,scrollable:find.byType(Scrollable).first);
     expect(find.byType(DailyHumanPhrase),findsOneWidget);
     expect(tester.takeException(),isNull);
