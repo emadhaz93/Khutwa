@@ -54,6 +54,29 @@ void main(){
     await tester.tap(shortcut);await tester.pumpAndSettle();
     expect(find.byType(AcademyFocusSettings),findsOneWidget);
   });
+  testWidgets('mail clue, translation and delivery are in one reachable card',(tester)async{
+    final l=(await tester.runAsync(()=>Learning.load()))!;
+    tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;
+    addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(home:AcademyGameCity(l:l)));await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('city-district:home')));await tester.pumpAndSettle();
+    Future<void> showAndTap(String label)async{
+      final f=find.text(label);
+      if(f.evaluate().isEmpty)await tester.scrollUntilVisible(f,100,scrollable:find.byType(Scrollable).first);
+      await tester.ensureVisible(f);await tester.pumpAndSettle();
+      await tester.tap(f);await tester.pumpAndSettle();
+    }
+    await showAndTap('ابدأ جولة البريد');
+    final clue=find.text('Hole den Brief zu Hause ab.');
+    expect(clue,findsOneWidget);
+    await showAndTap('أحتاج ترجمة');
+    expect(find.text('استلم الرسالة من المنزل.'),findsOneWidget);
+    await showAndTap('نفّذ المهمة هنا');
+    expect(linaDeliveryAt(l),1);
+    expect(find.text('Bring den Brief zur Akademie.'),findsOneWidget);
+    expect(find.text('Hier ist dein Brief!'),findsOneWidget);
+    expect(tester.takeException(),isNull);
+  });
   testWidgets('tap building and enter existing home activity',(tester)async{
     final l=(await tester.runAsync(()=>Learning.load()))!;
     tester.view.physicalSize=const Size(390,844);tester.view.devicePixelRatio=1;

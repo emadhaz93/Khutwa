@@ -141,9 +141,7 @@ def verify_game_city_and_focus():
     # Arrival and mission actions are now adjacent; search forward from
     # arrival rather than jumping back across the full map and room list.
     tap('ابدأ جولة البريد', scroll=True, min_height=45)
-    # The clue sits above the map after starting the mission.
-    for _ in range(2):
-        shell('input', 'swipe', 370, 550, 370, 1100, 350)
+    # The clue, translation and action now share a single card.
     locate('Hole den Brief zu Hause ab.', scroll=True)
     tap('نفّذ المهمة هنا', scroll=True, min_height=45)
     locate('Hier ist dein Brief!', scroll=True)
@@ -169,7 +167,7 @@ def verify_game_city_and_focus():
     # Close and reopen the real screen to verify saved progress.
     shell('input', 'keyevent', 'BACK')
     tap('Lina Game City', scroll=True, min_height=60)
-    locate('Gehe zum Radio und frage nach der Nachricht.')
+    locate('Gehe zum Radio und frage nach der Nachricht.', scroll=True)
     capture('77-city-resumed')
     for _ in range(4):
         shell('input', 'swipe', 370, 490, 370, 1250, 400)

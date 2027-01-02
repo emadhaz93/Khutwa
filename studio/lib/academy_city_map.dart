@@ -157,10 +157,16 @@ class _AcademyGameCityState extends State<AcademyGameCity>{
         caption('مهمة A1–A2: اقرأ التوجيه بالألمانية، وابحث عن المكان على الخريطة، وسلّم الرسالة أو استلمها.'),
         PrismAction(label:'ابدأ جولة البريد',icon:Icons.explore_outlined,onTap:()=>setState(()=>trailStarted=true)),
       ]else if(clue!=null)...[
-        caption('اتبع الدليل أعلى الخريطة. اختر المبنى ثم نفّذ المهمة.'),
+        caption('وجهتك التالية · ${at+1}/${linaCityDeliveries.length}'),
+        german(clue.clue,size:16),
+        if(hint)Text(clue.translation),
+        caption('اختر المبنى على الخريطة ثم نفّذ المهمة.'),
         TextButton.icon(onPressed:()=>speak(context,clue.clue),icon:const Icon(Icons.volume_up_outlined),label:const Text('استمع إلى الدليل')),
         TextButton(onPressed:()=>setState(()=>hint=!hint),child:Text(hint?'أخفِ الترجمة':'أحتاج ترجمة')),
-        if(district!=null&&!moving)PrismAction(label:'نفّذ المهمة هنا',icon:Icons.local_post_office_outlined,onTap:saving?null:deliver),
+        if(district!=null&&!moving)...[
+          caption('موقعك الحالي: ${district!.german}'),
+          PrismAction(label:'نفّذ المهمة هنا',icon:Icons.local_post_office_outlined,onTap:saving?null:deliver),
+        ],
       ],
       if(trailMessage.isNotEmpty)...[const SizedBox(height:6),Text(trailMessage)],
     ]));
@@ -214,14 +220,6 @@ class _AcademyGameCityState extends State<AcademyGameCity>{
       Align(alignment:AlignmentDirectional.centerStart,child:TextButton.icon(key:const ValueKey('city-focus-shortcut'),onPressed:moving||saving?null:()=>open(27),icon:const Icon(Icons.notifications_none),label:const Text('سؤال التركيز اليومي'))),
       const SizedBox(height:8),
       if(!all)...[
-        if(trailActive&&trailAt<linaCityDeliveries.length)Padding(padding:const EdgeInsets.only(bottom:8),child:GlassPanel(child:Row(children:[
-          const Icon(Icons.mail_outline,size:20),
-          const SizedBox(width:8),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-            caption('وجهتك التالية · ${trailAt+1}/${linaCityDeliveries.length}'),
-            german(linaCityDeliveries[trailAt].clue,size:16),
-            if(hint)Text(linaCityDeliveries[trailAt].translation),
-          ])),
-        ]))),
         RepaintBoundary(child:ClipRRect(borderRadius:BorderRadius.circular(20),child:AspectRatio(aspectRatio:360/416,child:LayoutBuilder(builder:(context,box){
           final sx=box.maxWidth/360,sy=box.maxHeight/416;
           return TweenAnimationBuilder<double>(
