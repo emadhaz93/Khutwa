@@ -140,7 +140,7 @@ class Learning {
       goal=(raw['goal'] is int && [1,2,3].contains(raw['goal']))?raw['goal']:1;
       nativeLanguage=const ['ar','en','de','tr','fr','es','other'].contains(raw['nativeLanguage'])?raw['nativeLanguage'] as String:'ar';
       learningPurpose=const ['life','work','study','travel','exam'].contains(raw['learningPurpose'])?raw['learningPurpose'] as String:'life';
-      dailyMinutes=const [5,10,15,20].contains(raw['dailyMinutes'])?raw['dailyMinutes'] as int:[5,10,15][goal-1];
+      dailyMinutes=const [5,10,15,20,30].contains(raw['dailyMinutes'])?raw['dailyMinutes'] as int:[5,10,15][goal-1];
       final focus=raw['focusSkills'];
       if(focus is List)focusSkills=focus.whereType<String>().where(const ['talk','listen','pronounce','read','write'].contains).toSet();
       started=raw['started']==true;attempted=raw['attempted'] as int? ?? 0;correct=raw['correct'] as int? ?? 0;
