@@ -82,6 +82,9 @@ jobs:
           fi
           echo "Selected $image"
           "$sdk" --install "$image" emulator platform-tools
+          "$ANDROID_HOME/emulator/emulator" -version > "$RUNNER_TEMP/emulator-version.txt" 2>&1
+          "$ANDROID_HOME/emulator/emulator" -help-gpu > "$RUNNER_TEMP/emulator-gpu-options.txt" 2>&1
+          cat "$RUNNER_TEMP/emulator-version.txt" "$RUNNER_TEMP/emulator-gpu-options.txt"
           export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           adb start-server
@@ -93,7 +96,9 @@ jobs:
           test -s "$avd_dir/config.ini"
           api=$(printf '%s' "$image" | cut -d';' -f2)
           printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=%s\n' "$avd_dir" "$api" > "$ANDROID_AVD_HOME/lina16.ini"
-          nohup "$ANDROID_HOME/emulator/emulator" -avd lina16 -no-window -no-audio -gpu swiftshader_indirect -no-boot-anim -no-snapshot -no-metrics -memory 6144 -cores 4 > "$RUNNER_TEMP/emulator.log" 2>&1 </dev/null &
+          # Modern emulator releases deprecate swiftshader_indirect.
+          # Start with the supported SwiftShader mode; retain the exact 16KB image.
+          nohup "$ANDROID_HOME/emulator/emulator" -avd lina16 -no-window -no-audio -gpu swiftshader -no-boot-anim -no-snapshot -no-metrics -memory 6144 -cores 4 > "$RUNNER_TEMP/emulator.log" 2>&1 </dev/null &
           pid=$!
           echo "$pid" > "$RUNNER_TEMP/lina-emulator.pid"
           for _ in {1..100}; do
@@ -133,7 +138,10 @@ jobs:
             echo "Guest responsive; application/test assertion failed."
             exit 1
           fi
-          echo "Guest transport unresponsive; preserve evidence and cold boot once."
+          echo "Guest transport unresponsive; preserve evidence and cold boot with alternative software renderer once."
+          timeout 10s adb devices -l > "$RUNNER_TEMP/adb-failure.txt" 2>&1 || true
+          ps -eo pid,ppid,stat,%cpu,%mem,comm > "$RUNNER_TEMP/host-processes-failure.txt"
+          timeout 10s sudo dmesg --ctime > "$RUNNER_TEMP/host-kernel-failure.txt" 2>&1 || true
           kill "$logger_pid" 2>/dev/null || true
           mkdir -p "$RUNNER_TEMP/first-attempt"
           cp -a evidence/. "$RUNNER_TEMP/first-attempt/"
@@ -153,11 +161,16 @@ jobs:
           adb start-server
           export ANDROID_USER_HOME="$RUNNER_TEMP/android-user"
           export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
-          nohup "$ANDROID_HOME/emulator/emulator" -avd lina16 -wipe-data -no-window -no-audio -gpu swiftshader_indirect -no-boot-anim -no-snapshot -no-metrics -memory 6144 -cores 4 > "$RUNNER_TEMP/emulator.log" 2>&1 </dev/null &
+          # Change graphics backend on retry rather than repeat the same setup.
+          # A successful retry still requires the entire unchanged journey.
+          gpu=software
+          if grep -qw lavapipe "$RUNNER_TEMP/emulator-gpu-options.txt"; then gpu=lavapipe; fi
+          echo "Retry renderer: $gpu"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd lina16 -wipe-data -no-window -no-audio -gpu "$gpu" -no-boot-anim -no-snapshot -no-metrics -memory 6144 -cores 4 > "$RUNNER_TEMP/emulator.log" 2>&1 </dev/null &
           pid=$!
           for _ in {1..100}; do
             kill -0 "$pid" 2>/dev/null || break
-            if timeout 10s adb shell getprop sys.boot_completed 2>/dev/null | grep -qx 1; then break; fi
+            if timeout 10s adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' | grep -qx 1; then break; fi
             sleep 3
           done
           test "$(timeout 15s adb shell getprop sys.boot_completed | tr -d '\r')" = 1
@@ -193,5 +206,10 @@ jobs:
             ${{ runner.temp }}/host-memory.txt
             ${{ runner.temp }}/host-memory-before.txt
             ${{ runner.temp }}/guest-memory-before.txt
+            ${{ runner.temp }}/emulator-version.txt
+            ${{ runner.temp }}/emulator-gpu-options.txt
+            ${{ runner.temp }}/adb-failure.txt
+            ${{ runner.temp }}/host-processes-failure.txt
+            ${{ runner.temp }}/host-kernel-failure.txt
           if-no-files-found: warn
           retention-days: 14
