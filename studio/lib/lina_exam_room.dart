@@ -99,14 +99,77 @@ List<LinaExamContent> linaExamFormsFor(String band)=>[
     listening:form.listening.indexed.where((e)=>e.$2.accepts(responses[reading.length+e.$1])).length);
 }
 int linaExamSeconds(DateTime deadline,DateTime now)=>math.max(0,(deadline.difference(now).inMilliseconds/1000).ceil());
-String linaExamResultKey(LinaExamContent f)=>'studio.lina.exam-room.v1.${f.band}';
+String linaExamResultKey(LinaExamContent f)=>'studio.lina.exam-room.v1.${f.band}${f.variant=='a'?'':'.${f.variant}'}';
+class LinaExamAttempt {
+  const LinaExamAttempt(this.reading,this.listening,this.writingSubmitted,this.spoken,
+    this.expired,this.date,this.missed,this.unanswered);
+  final int reading,listening;
+  final bool writingSubmitted,spoken,expired;
+  final String date;
+  final List<int> missed,unanswered;
+  Map<String,dynamic> toJson()=>{'reading':reading,'listening':listening,
+    'writingSubmitted':writingSubmitted,'speakingSelfReported':spoken,'expired':expired,'date':date,
+    'missed':missed,'unanswered':unanswered};
+  static LinaExamAttempt? parse(Object? raw,LinaExamContent f){
+    if(raw is! Map)return null;
+    final r=raw['reading'],h=raw['listening'],date=raw['date'];
+    if(r is! int||h is! int||r<0||r>f.reading.length||h<0||h>f.listening.length||
+      date is! String||DateTime.tryParse(date)==null)return null;
+    List<int> indexes(Object? value)=>value is List
+      ?value.whereType<int>().where((i)=>i>=0&&i<f.objective.length).toSet().toList():[];
+    return LinaExamAttempt(r,h,raw['writingSubmitted']==true,raw['speakingSelfReported']==true,
+      raw['expired']==true,date,indexes(raw['missed']),indexes(raw['unanswered']));
+  }
+}
+List<LinaExamAttempt> linaExamHistory(Learning l,LinaExamContent f){
+  try{
+    final raw=jsonDecode(l.prefs.getString(linaExamResultKey(f))??'null');
+    if(raw is! Map)return [];
+    final history=raw['history'];
+    if(history is List)return history.map((v)=>LinaExamAttempt.parse(v,f)).whereType<LinaExamAttempt>().take(10).toList();
+    final old=LinaExamAttempt.parse(raw,f);
+    return old==null?[]:[old];
+  }catch(_){return [];}
+}
 Future<void> saveLinaExamResult(Learning l,LinaExamContent f,List<String> responses,{required bool spoke,required bool expired})async{
   final score=linaExamScore(f,responses);
-  final ok=await l.prefs.setString(linaExamResultKey(f),jsonEncode({
-    'reading':score.reading,'listening':score.listening,'writingSubmitted':responses[f.objective.length].trim().isNotEmpty,
-    'speakingSelfReported':spoke,'expired':expired,'date':Learning.date(DateTime.now()),
-  }));
-  if(!ok)throw StateError('Save failed');
+  final attempt=LinaExamAttempt(score.reading,score.listening,responses[f.objective.length].trim().isNotEmpty,
+    spoke,expired,Learning.date(DateTime.now()),
+    [for(final e in f.objective.indexed)if(!e.$2.accepts(responses[e.$1]))e.$1],
+    [for(final e in f.objective.indexed)if(responses[e.$1].trim().isEmpty)e.$1]);
+  final history=[attempt,...linaExamHistory(l,f)].take(10).map((a)=>a.toJson()).toList();
+  if(!await l.prefs.setString(linaExamResultKey(f),jsonEncode({...attempt.toJson(),'history':history})))throw StateError('Save failed');
+}
+class LinaExamHistoryPage extends StatelessWidget{
+  const LinaExamHistoryPage({super.key,required this.l,required this.form});
+  final Learning l;
+  final LinaExamContent form;
+  @override Widget build(BuildContext context){
+    final history=linaExamHistory(l,form);
+    return Scaffold(appBar:AppBar(title:Text('نتائجي · ${form.band} / ${form.variant.toUpperCase()}')),
+      body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
+        LinaCoach(title:'راجع محاولاتك',message:'آخر عشر محاولات لهذا النموذج على الجهاز. لا نحفظ نصوص إجاباتك أو تسجيلاتك.',mood:'welcome'),
+        const SizedBox(height:12),
+        if(history.isEmpty)const Text('لا توجد محاولات محفوظة بعد.'),
+        for(final entry in history.indexed)Padding(padding:const EdgeInsets.only(bottom:10),child:GlassPanel(
+          child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+            heading(entry.$1==0?'آخر محاولة':entry.$2.date),
+            caption('${entry.$2.date} · ${entry.$2.expired?'انتهى الوقت':'تم التسليم'}'),
+            Text('Lesen: ${entry.$2.reading} / ${form.reading.length}'),
+            Text('Hören: ${entry.$2.listening} / ${form.listening.length}'),
+            caption(entry.$2.writingSubmitted?'سلّمت مهمة الكتابة (غير مصححة آليًا)':'لم تسلّم كتابة'),
+            caption(entry.$2.spoken?'أفدت بأنك أجبت شفهيًا':'لم تؤكد الإجابة الشفهية'),
+            if(entry.$2.missed.isNotEmpty)ExpansionTile(tilePadding:EdgeInsets.zero,title:const Text('راجع الأسئلة التي تحتاج تدريبًا'),
+              children:[for(final i in entry.$2.missed)Padding(padding:const EdgeInsets.only(bottom:12),child:Column(
+                crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+                  caption(entry.$2.unanswered.contains(i)?'سؤال بلا إجابة':'إجابة تحتاج مراجعة'),
+                  german(i<form.reading.length?form.objective[i].passage:form.audio,size:15),
+                  Text(form.objective[i].prompt),Text(form.objective[i].model),caption(form.objective[i].why),
+                ]))]),
+          ]))),
+        caption('النتائج خاصة بكل نموذج، ولا تعادل درجات أو شهادات Goethe أو telc أو ÖSD.'),
+      ])));
+  }
 }
 class LinaExamHub extends StatefulWidget{
   const LinaExamHub({super.key,required this.l});
@@ -115,12 +178,19 @@ class LinaExamHub extends StatefulWidget{
 }
 class _LinaExamHubState extends State<LinaExamHub>{
   late String band=widget.l.level;
+  String variant='a';
   @override Widget build(BuildContext context){
-    final f=linaExamForms.firstWhere((v)=>v.band==band);
-    return Scaffold(appBar:AppBar(title:const Text('Lina Exam Room')),body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
-      LinaCoach(title:'قاعة الامتحان',message:'محاكاة تدريبية مصغّرة وليست نموذجًا رسميًا أو شهادة. القراءة والاستماع بتصحيح موضوعي، والكتابة والتحدث للتقييم الذاتي.',mood:'welcome'),
+    final forms=linaExamFormsFor(band);
+    final f=forms.firstWhere((v)=>v.variant==variant);
+    final history=linaExamHistory(widget.l,f);
+    return Scaffold(appBar:AppBar(title:const Text('Lina Exam Center')),body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
+      LinaCoach(title:'قاعة الامتحان',message:'اختر نموذجًا أصليًا A أو B لكل مستوى. تمارين قصيرة لأربع مهارات، مستوحاة من أنواع المهام الشائعة، وليست نماذج رسمية أو شهادات Goethe أو telc أو ÖSD. القراءة والاستماع بتصحيح موضوعي، والكتابة والتحدث للتقييم الذاتي.',mood:'welcome'),
       const SizedBox(height:12),
       Wrap(spacing:8,children:[for(final v in linaExamForms)ChoiceChip(label:Text(v.band),selected:band==v.band,onSelected:(_)=>setState(()=>band=v.band))]),
+      const SizedBox(height:12),
+      Wrap(spacing:8,children:[for(final form in forms)ChoiceChip(
+        key:ValueKey('exam-variant:${form.variant}'),label:Text('النموذج ${form.variant.toUpperCase()}'),
+        selected:variant==form.variant,onSelected:(_)=>setState(()=>variant=form.variant))]),
       const SizedBox(height:12),
       GlassPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
         heading('$band · ${f.minutes} دقيقة تدريبية'),
@@ -128,6 +198,13 @@ class _LinaExamHubState extends State<LinaExamHub>{
         const SizedBox(height:8),
         caption('${f.reading.length} قراءة · ${f.listening.length} استماع · مهمة كتابة · مهمة تحدث'),
         caption('الصوت من محرك النطق الألماني في الجهاز. يمكن تجاوز الاستماع إذا لم يتوفر. التحدث بصوت عالٍ دون تسجيل أو تقييم آلي. لا تظهر الحلول حتى التسليم.'),
+        if(history.isNotEmpty)...[
+          const SizedBox(height:8),
+          Text('آخر نتيجة: قراءة ${history.first.reading}/${f.reading.length} · استماع ${history.first.listening}/${f.listening.length}'),
+          TextButton.icon(key:const ValueKey('exam-history'),onPressed:()=>Navigator.push(context,
+            MaterialPageRoute(builder:(_)=>LinaExamHistoryPage(l:widget.l,form:f))),
+            icon:const Icon(Icons.history),label:Text('سجل المحاولات (${history.length})')),
+        ],
         const SizedBox(height:12),
         PrismAction(label:'ابدأ الامتحان',icon:Icons.timer_outlined,onTap:()async{
           await Navigator.push(context,MaterialPageRoute(builder:(_)=>LinaExamRoom(l:widget.l,form:f)));
@@ -272,7 +349,9 @@ class _LinaExamRoomState extends State<LinaExamRoom> with WidgetsBindingObserver
         caption('${at+1} / ${f.count} · الوقت المتبقي $time'),
         const SizedBox(height:10),
         Wrap(spacing:5,runSpacing:4,children:[for(var i=0;i<f.count;i++)ChoiceChip(
-          label:Text('${i+1}'),selected:i==at,onSelected:playing||locked?null:(_)=>go(i))]),
+          label:Text('${i+1}'),avatar:(i==f.count-1?spoke:responses[i].trim().isNotEmpty)?const Icon(Icons.check,size:14):null,
+          selected:i==at,onSelected:playing||locked?null:(_)=>go(i))]),
+        caption('تمت الإجابة عن ${responses.take(f.count-1).where((r)=>r.trim().isNotEmpty).length+(spoke?1:0)} من ${f.count} مهام'),
         const SizedBox(height:10),
         if(at<items.length)...[
           heading(listening?'Hören · الاستماع':'Lesen · القراءة'),
