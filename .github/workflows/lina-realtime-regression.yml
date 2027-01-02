@@ -41,4 +41,9 @@ jobs:
           flutter pub get
           flutter analyze --no-fatal-infos
           flutter test test/academy_social_test.dart --reporter expanded
+          # Exercise the enabled login UI with a non-routable fixture host and
+          # fake publishable key. No real account or network request is used.
+          flutter test test/academy_social_test.dart --reporter expanded --dart-define=LINA_SOCIAL_PILOT=true --dart-define=LINA_SOCIAL_URL=https://fixture123.supabase.co --dart-define=LINA_SOCIAL_KEY=sb_publishable_fixture
           flutter test --reporter expanded
+      - name: Validate operator provisioning script syntax
+        run: node --check release-prep/lina/provision_number.mjs
