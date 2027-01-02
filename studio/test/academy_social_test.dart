@@ -25,7 +25,26 @@ class _TestSocket extends Stream<dynamic> implements WebSocket {
   void incoming(Map<String,dynamic> frame)=>input.add(jsonEncode(frame));
   @override dynamic noSuchMethod(Invocation invocation)=>super.noSuchMethod(invocation);
 }
+class _NumberLoginClient extends LinaSocialClient{
+  String? path,method;Map<String,String>? query;Map<String,dynamic>? body;bool? auth;
+  @override Future<dynamic> call(String method,String path,{Map<String,String>? query,Map<String,dynamic>? body,bool auth=true,bool rows=false})async{
+    this.method=method;this.path=path;this.query=query;this.body=body;this.auth=auth;
+    return {'access_token':'fixture-token','user':{'id':'00000000-0000-4000-8000-000000000001'}};
+  }
+}
 void main(){
+  test('number login uses a private internal alias and password, never OTP',()async{
+    final api=_NumberLoginClient();addTearDown(api.dispose);
+    expect(normalizeLinaNumber('١٢٣٤ ۵۶۷۸-٩٠١٢'),'123456789012');
+    expect(linaNumberAlias('1234 5678 9012'),'123456789012@lina.invalid');
+    expect(()=>linaNumberAlias('+962791234567'),throwsFormatException);
+    expect(()=>linaNumberAlias('someone@example.com'),throwsFormatException);
+    await expectLater(api.signInNumber('123456789012','short'),throwsFormatException);
+    await api.signInNumber('1234 5678 9012','fixture-password-long');
+    expect(api.path,'/auth/v1/token');expect(api.query,{'grant_type':'password'});
+    expect(api.auth,isFalse);expect(api.body?['email'],'123456789012@lina.invalid');
+    expect(api.signedIn,isTrue);
+  });
   test('private WebSocket joins, filters notifications and closes on server denial',()async{
     final ws=_TestSocket(),states=<bool>[];
     var updates=0;
@@ -104,16 +123,17 @@ void main(){
     expect(socialLookup('a.b@example.com'),isFalse);
     expect(linaSocialConfigured,const bool.fromEnvironment('LINA_SOCIAL_PILOT'));
   });
-  testWidgets('public preview is closed and configured pilot offers email login',(tester)async{
+  testWidgets('public preview is closed and configured pilot starts with Lina ID',(tester)async{
     await tester.pumpWidget(const MaterialApp(home:AcademySocialPage()));await tester.pumpAndSettle();
     if(linaSocialConfigured){
-      expect(find.text('البريد الإلكتروني'),findsOneWidget);
-      expect(find.text('أرسل رمز الدخول'),findsOneWidget);
-      expect(find.byType(TextField),findsOneWidget);
-      await tester.ensureVisible(find.text('أرسل رمز الدخول'));
-      await tester.tap(find.text('أرسل رمز الدخول'));
-      await tester.pumpAndSettle();
-      expect(find.text('تحقق من صيغة البيانات المدخلة وحاول مرة أخرى.'),findsOneWidget);
+      expect(find.text('رقم لينا الخاص بك'),findsOneWidget);
+      expect(find.text('البريد الإلكتروني'),findsNothing);
+      expect(find.byType(TextField),findsNWidgets(2));
+      final signIn=find.text('دخول برقم لينا');
+      await tester.ensureVisible(signIn);await tester.tap(signIn);await tester.pumpAndSettle();
+      final hint=find.text('أدخل رقم لينا من 12 خانة وكلمة مرور من 12 حرفًا على الأقل.');
+      if(hint.evaluate().isEmpty)await tester.scrollUntilVisible(hint,100,scrollable:find.byType(Scrollable).first);
+      expect(hint,findsOneWidget);
     }else{
       expect(find.text('الخدمة مغلقة مؤقتًا'),findsOneWidget);
       expect(find.byType(TextField),findsNothing);

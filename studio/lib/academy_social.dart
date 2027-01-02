@@ -11,7 +11,21 @@ bool validSocialEndpoint(String value){
 bool get linaSocialConfigured=>_socialPilot&&validSocialEndpoint(_socialUrl)&&_socialKey.startsWith('sb_publishable_');
 bool socialUsername(String s)=>RegExp(r'^[a-z][a-z0-9_]{3,23}$').hasMatch(s);
 bool socialLinaId(String s)=>RegExp(r'^[1-9][0-9]{11}$').hasMatch(s);
-bool socialLookup(String s)=>socialUsername(s)||socialLinaId(s);
+/// The same public 12-digit number is used for login and friend lookup.
+/// Accept Arabic/Persian digits and visual grouping, never real phone prefixes.
+String normalizeLinaNumber(String raw)=>raw.trim().replaceAllMapped(RegExp('[٠-٩۰-۹]'),(m){
+  final n=m[0]!.codeUnitAt(0);
+  return (n>=0x06f0?n-0x06f0:n-0x0660).toString();
+}).replaceAll(RegExp(r'[\s-]'),'');
+String linaNumberAlias(String raw){
+  final number=normalizeLinaNumber(raw);
+  if(!socialLinaId(number))throw const FormatException('Invalid Lina ID');
+  // Reserved non-deliverable domain. This is an internal Auth identifier,
+  // never a mailbox, never shown to a learner, and not a login secret.
+  return '$number@lina.invalid';
+}
+bool validLinaPassword(String value)=>value.length>=12&&value.length<=128;
+bool socialLookup(String s)=>socialUsername(s)||socialLinaId(normalizeLinaNumber(s));
 bool socialUuid(String s)=>RegExp(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$').hasMatch(s);
 class SocialFailure implements Exception{
   const SocialFailure(this.status);
@@ -130,7 +144,17 @@ class LinaSocialClient{
   }
   Future<void> verify(String email,String code)async{
     final r=await call('POST','/auth/v1/verify',body:{'email':email,'token':code,'type':'email'},auth:false);
-    if(r is! Map||r['access_token'] is! String||r['user'] is! Map)throw const FormatException('Missing session');
+    acceptSession(r);
+  }
+  Future<void> signInNumber(String number,String password)async{
+    final alias=linaNumberAlias(number);
+    if(!validLinaPassword(password))throw const FormatException('Invalid password');
+    clear();
+    final r=await call('POST','/auth/v1/token',query:{'grant_type':'password'},body:{'email':alias,'password':password},auth:false);
+    acceptSession(r);
+  }
+  void acceptSession(dynamic r){
+    if(r is! Map||r['access_token'] is! String||(r['access_token'] as String).isEmpty||r['user'] is! Map)throw const FormatException('Missing session');
     final id=r['user']['id'];
     if(id is! String||!socialUuid(id))throw const FormatException('Missing user');
     _token=r['access_token'] as String;userId=id;
@@ -156,7 +180,7 @@ class LinaSocialClient{
   Future<List<SocialRow>> friends()async=>socialRows(await rpc('my_learner_requests',{}));
   Future<void> requestFriend(String name)async{
     if(!socialLookup(name))throw const FormatException('Invalid username or Lina ID');
-    await rpc('request_learner',{'exact_username':name});
+    await rpc('request_learner',{'exact_username':socialUsername(name)?name:normalizeLinaNumber(name)});
   }
   Future<void> reply(int id,bool accept)async{await rpc('answer_learner_request',{'request_id':id,'accept':accept});}
   Future<List<SocialRow>> messages(int thread,{bool room=false,int? beforeId})async{
@@ -192,6 +216,7 @@ class LinaSocialClient{
 }
 String socialError(Object e){
   if(e is FormatException)return 'تحقق من صيغة البيانات المدخلة وحاول مرة أخرى.';
+  if(e is TimeoutException||e is SocketException)return 'تعذر الوصول إلى الخادم. تحقق من اتصال الإنترنت وحاول مرة أخرى.';
   if(e is SocialFailure){
     if(e.status==401)return 'انتهت جلسة الدخول أو رمز التحقق. حاول تسجيل الدخول مجددًا.';
     if(e.status==403)return 'ليس لديك إذن لهذه العملية أو لم يتم تفعيل عضويتك التجريبية.';
@@ -208,8 +233,8 @@ class AcademySocialPage extends StatefulWidget{
 }
 class _AcademySocialPageState extends State<AcademySocialPage>{
   final api=LinaSocialClient();
-  final email=TextEditingController(),otp=TextEditingController(),username=TextEditingController(),search=TextEditingController();
-  bool sent=false,busy=false,allowed=false;
+  final email=TextEditingController(),otp=TextEditingController(),username=TextEditingController(),search=TextEditingController(),number=TextEditingController(),password=TextEditingController();
+  bool sent=false,busy=false,allowed=false,legacyEmail=false,hidePassword=true;
   DateTime? resendAfter;
   Timer? resendTimer;
   bool get canResend=>resendAfter==null||!DateTime.now().isBefore(resendAfter!);
@@ -220,8 +245,8 @@ class _AcademySocialPageState extends State<AcademySocialPage>{
   int friendFilter=0;
   String status='',level='A1';
   bool get participating=>profile?['partner_opt_in']==true&&profile?['discoverable']==true;
-  @override void dispose(){resendTimer?.cancel();api.dispose();for(final c in [email,otp,username,search]){c.dispose();}super.dispose();}
-  void reset(){friendFilter=0;resendTimer?.cancel();resendAfter=null;allowed=false;profile=null;friends=[];rooms=[];sent=false;verifiedEmail=null;otp.clear();email.clear();username.clear();search.clear();status='';}
+  @override void dispose(){resendTimer?.cancel();api.dispose();for(final c in [email,otp,username,search,number,password]){c.dispose();}super.dispose();}
+  void reset(){friendFilter=0;resendTimer?.cancel();resendAfter=null;allowed=false;profile=null;friends=[];rooms=[];sent=false;verifiedEmail=null;otp.clear();email.clear();username.clear();search.clear();number.clear();password.clear();legacyEmail=false;hidePassword=true;status='';}
   Future<void> run(Future<void> Function() action)async{
     if(busy)return;setState(()=>busy=true);
     try{await action();}catch(e){if(mounted)setState((){if(!api.signedIn&&profile!=null)reset();status=socialError(e);});}
@@ -234,10 +259,41 @@ class _AcademySocialPageState extends State<AcademySocialPage>{
     final g=p==null?<SocialRow>[]:await api.rooms();
     if(mounted)setState((){allowed=member;profile=p;friends=f;rooms=g;});
   }
+  Future<void> loginByNumber()async{
+    final id=normalizeLinaNumber(number.text);
+    if(!socialLinaId(id)||!validLinaPassword(password.text)){
+      if(mounted)setState(()=>status='أدخل رقم لينا من 12 خانة وكلمة مرور من 12 حرفًا على الأقل.');
+      return;
+    }
+    try{
+      await api.signInNumber(id,password.text);
+      password.clear();
+      if(!mounted)return;
+      await load();
+      // A numeric account must have the provisioned, matching profile.
+      // Never accept a valid Auth session alone as membership or identity.
+      if(!mounted)return;
+      if(!allowed||profile==null||'${profile!['lina_id']}'!=id){
+        api.clear();
+        setState(()=>status='هذا الحساب غير مفعّل ضمن تجربة لينا. تواصل مع المشرف.');
+        return;
+      }
+      setState(()=>status='أهلًا بك في مجتمع لينا.');
+    }on SocialFailure catch(e){
+      if(e.status==400||e.status==401||e.status==422){
+        api.clear();
+        if(mounted)setState(()=>status='رقم لينا أو كلمة المرور غير صحيحين، أو لم يتم تفعيل الحساب.');
+      }else{rethrow;}
+    }finally{password.clear();}
+  }
   Future<void> requestCode(String address)async{
     if(!RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(address)||address.length>254)throw const FormatException('Email');
     if(!canResend)return;
-    await api.sendCode(address);
+    if(address.toLowerCase().endsWith('@lina.invalid'))throw const FormatException('Internal ID');
+    try{await api.sendCode(address);}on SocialFailure catch(e){
+      if(e.status==400||e.status==422){if(mounted)setState(()=>status='لم يتوفر تسجيل الدخول بالبريد. استخدم رقم لينا المخصص لك أو تواصل مع المشرف.');return;}
+      rethrow;
+    }
     if(!mounted)return;
     setState((){sent=true;verifiedEmail=address;resendAfter=DateTime.now().add(const Duration(seconds:60));status='إذا كان بريدك ضمن المدعوين فستصلك رسالة رمز الدخول.';});
     resendTimer?.cancel();
@@ -258,11 +314,22 @@ class _AcademySocialPageState extends State<AcademySocialPage>{
     if(yes==true&&mounted)await run(()async{await api.block(id);await load();});
   }
   @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('Lina Social')),body:GlassBackdrop(child:ListView(padding:const EdgeInsets.all(16),children:[
-    LinaCoach(title:'مجتمع لينا',message:linaSocialConfigured?'اختبار مغلق للبالغين المدعوين. تواصل باسم المستخدم أو رقم لينا، وليس رقم الهاتف.':'الحسابات والدردشة غير مفعلة في هذه النسخة. يمكنك الاستمرار بالتعلّم دون حساب.',mood:'welcome'),
+    LinaCoach(title:'مجتمع لينا',message:linaSocialConfigured?'اختبار مغلق للبالغين المدعوين. رقم لينا هو هويتك داخل المجتمع، وليس رقم هاتفك.':'الحسابات والدردشة غير مفعلة في هذه النسخة. يمكنك الاستمرار بالتعلّم دون حساب.',mood:'welcome'),
     if(!linaSocialConfigured)...[
       const SizedBox(height:12),GlassPanel(child:Column(children:[const Icon(Icons.lock_outline,size:40),heading('الخدمة مغلقة مؤقتًا'),caption('لا نطلب بريدك ولا نرسل أي بيانات حتى يتم التحقق من الخادم.')])),
     ]else if(!api.signedIn)...[
       const SizedBox(height:12),
+      if(!legacyEmail)...[
+        heading('رقم لينا الخاص بك'),
+        caption('رقم فريد من 12 خانة، تحصل عليه عند تفعيل حسابك.'),
+        TextField(key:const ValueKey('lina-login-number'),controller:number,enabled:!busy,keyboardType:TextInputType.number,autocorrect:false,enableSuggestions:false,textDirection:TextDirection.ltr,decoration:const InputDecoration(hintText:'1234 5678 9012',labelText:'Lina ID',border:OutlineInputBorder(),prefixIcon:Icon(Icons.dialpad))),
+        const SizedBox(height:12),
+        TextField(key:const ValueKey('lina-login-password'),controller:password,enabled:!busy,obscureText:hidePassword,autocorrect:false,enableSuggestions:false,textDirection:TextDirection.ltr,decoration:InputDecoration(labelText:'كلمة المرور',border:const OutlineInputBorder(),prefixIcon:const Icon(Icons.lock_outline),suffixIcon:IconButton(tooltip:hidePassword?'إظهار كلمة المرور':'إخفاء كلمة المرور',onPressed:busy?null:()=>setState(()=>hidePassword=!hidePassword),icon:Icon(hidePassword?Icons.visibility_outlined:Icons.visibility_off_outlined)))),
+        const SizedBox(height:12),
+        PrismAction(label:'دخول برقم لينا',icon:Icons.login,onTap:busy?null:()=>run(loginByNumber)),
+        caption('ليس لديك رقم؟ اطلب تفعيل حسابك التجريبي من المشرف. التعلم لا يتطلب حسابًا.'),
+        TextButton(onPressed:busy?null:()=>setState((){legacyEmail=true;status='';password.clear();}),child:const Text('لدي دعوة بريد قديمة')),
+      ]else...[
       heading('البريد الإلكتروني'),
       Semantics(label:'حقل البريد الإلكتروني',child:TextField(controller:email,enabled:!busy&&!sent,keyboardType:TextInputType.emailAddress,autocorrect:false,enableSuggestions:false,textDirection:TextDirection.ltr,decoration:const InputDecoration(hintText:'name@example.com',border:OutlineInputBorder()))),
       caption('استخدم البريد الذي دُعيت به. لا تحتاج إلى كلمة مرور.'),
@@ -273,7 +340,9 @@ class _AcademySocialPageState extends State<AcademySocialPage>{
         await requestCode(address);
       })),
       if(sent)TextButton(onPressed:busy||!canResend?null:()=>run(()=>requestCode(verifiedEmail!)),child:Text(canResend?'إعادة إرسال الرمز':'إعادة الإرسال بعد $resendSeconds ثانية')),
-      if(sent)TextButton(onPressed:busy?null:()=>setState(reset),child:const Text('استخدم بريدًا آخر')),
+      if(sent)TextButton(onPressed:busy?null:()=>setState((){reset();legacyEmail=true;}),child:const Text('استخدم بريدًا آخر')),
+      TextButton(onPressed:busy?null:()=>setState(reset),child:const Text('العودة إلى رقم لينا')),
+      ],
     ]else...[
       TextButton(onPressed:busy?null:()=>run(()async{try{await api.signOut();}finally{if(mounted)setState(reset);}}),child:const Text('تسجيل الخروج')),
       if(allowed)GlassPanel(child:ListTile(title:const Text('Lina AI'),subtitle:caption('مدرس ذكي · خدمة تجريبية تحتاج تفعيل المالك'),leading:const Icon(Icons.auto_awesome_outlined),onTap:busy?null:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>AcademyAiPage(api:api,level:widget.l?.level??'A1',l:widget.l))))),
@@ -287,11 +356,11 @@ class _AcademySocialPageState extends State<AcademySocialPage>{
         PrismAction(label:'أنشئ ملفي',icon:Icons.person_add,onTap:busy?null:()=>run(()async{await api.createProfile(username.text.trim().toLowerCase(),level);await load();})),
         TextButton(onPressed:busy?null:()=>run(load),child:const Text('حدّث الملف')),
       ]else...[
-        GlassPanel(child:Column(children:[heading('@${profile!['username']}'),caption('رقم لينا الخاص بك · Lina ID'),SelectableText('${profile!['lina_id']}',textDirection:TextDirection.ltr,style:const TextStyle(fontSize:25,fontWeight:FontWeight.bold)),TextButton.icon(key:const ValueKey('copy-lina-id'),onPressed:()=>Clipboard.setData(ClipboardData(text:'${profile!['lina_id']}')),icon:const Icon(Icons.copy),label:const Text('انسخ رقم لينا')),caption('رقم داخلي وليس رقم هاتف أو رمز دخول.'),caption('مستوى المحادثة: ${profile!['practice_level']??'غير محدد'}'),
+        GlassPanel(child:Column(children:[heading('@${profile!['username']}'),caption('رقم لينا الخاص بك · Lina ID'),SelectableText('${profile!['lina_id']}',textDirection:TextDirection.ltr,style:const TextStyle(fontSize:25,fontWeight:FontWeight.bold)),TextButton.icon(key:const ValueKey('copy-lina-id'),onPressed:()=>Clipboard.setData(ClipboardData(text:'${profile!['lina_id']}')),icon:const Icon(Icons.copy),label:const Text('انسخ رقم لينا')),caption('رقم داخلي للمشاركة وإضافة الأصدقاء. كلمة المرور وحدها سرية.'),caption('مستوى المحادثة: ${profile!['practice_level']??'غير محدد'}'),
           SwitchListTile(title:const Text('أرغب في التواصل مع شركاء التعلم'),subtitle:caption('يتيح طلبات الصداقة بالاسم أو رقم لينا وغرف مستواك. يمكنك إيقافه.'),value:participating,onChanged:busy?null:(v)=>run(()async{await api.setParticipation(v);await load();})),
           TextButton.icon(onPressed:()=>Clipboard.setData(ClipboardData(text:'${profile!['username']}')),icon:const Icon(Icons.copy),label:const Text('انسخ اسم المستخدم'))])),
         if(participating)...[
-          TextField(controller:search,enabled:!busy,decoration:const InputDecoration(labelText:'اسم المستخدم أو رقم لينا (12 خانة)'),textDirection:TextDirection.ltr),
+          TextField(controller:search,enabled:!busy,decoration:const InputDecoration(labelText:'رقم لينا (12 خانة) أو اسم المستخدم'),textDirection:TextDirection.ltr),
           PrismAction(label:'أرسل طلب صداقة',icon:Icons.person_add,onTap:busy?null:()=>run(()async{await api.requestFriend(search.text.trim().toLowerCase());await load();if(mounted)setState(()=>status='تمت معالجة الطلب. سيظهر في القائمة إن كان متاحًا.');})),
         ],
         Row(children:[Expanded(child:heading('الأصدقاء والطلبات')),IconButton(tooltip:'حدّث القائمة',onPressed:busy?null:()=>run(load),icon:const Icon(Icons.refresh))]),
